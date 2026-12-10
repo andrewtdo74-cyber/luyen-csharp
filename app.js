@@ -64,7 +64,7 @@ function levelComplete(n) {
 }
 function levelPct(n) {
   const L = LV[n]; if (!L || L.upcoming) return 0;
-  const hw = levelEx(n).filter(isHW);
+  const hw = levelEx(n).filter(e => isHW(e) && !e.extra);
   const total = L.lessons.length + hw.length;
   const done = L.lessons.filter(lessonDone).length + hw.filter(e => exDone(e.id)).length;
   return total ? done / total : 0;
@@ -112,7 +112,7 @@ function nextLessons() {
   for (const L of D.levels) { if (L.upcoming || !levelUnlocked(L.n)) continue; for (const lid of L.lessons) if (!lessonDone(lid)) out.push(lid); }
   return out;
 }
-function pendingHW() { return D.exercises.filter(e => isHW(e) && homeworkOpen(e) && !exDone(e.id)); }
+function pendingHW() { const p = D.exercises.filter(e => isHW(e) && homeworkOpen(e) && !exDone(e.id)); return p.filter(e => !e.extra).concat(p.filter(e => e.extra)); }
 function ensureDay(date = today()) {
   if (S.days[date]?.plan) return S.days[date];
   const goal = dailyGoal(date), plan = [];
@@ -299,13 +299,18 @@ function renderLearn() {
     lock = `<div class="notice"><b>Chưa mở.</b> ${esc(why)}<div class="row" style="margin-top:10px"><button class="btn small ghost" data-unlock="${L.n}">Tôi đã biết phần này — mở sớm</button></div><div id="unlock-confirm"></div></div>`;
   }
   const rows = L.lessons.map((lid, i) => {
-    const l = LS[lid], g = exOf(lid, 'guided'), h = exOf(lid, 'homework');
+    const l = LS[lid], g = exOf(lid, 'guided'), h = exOf(lid, 'homework').filter(e => !e.extra), hx = exOf(lid, 'homework').filter(e => e.extra);
     const st = lessonDone(lid) ? ['Đã học', 'ok'] : g.some(e => exDone(e.id)) ? ['Đang học', 'warn'] : ['Chưa học', ''];
     const hd = h.filter(e => exDone(e.id)).length;
-    return `<a class="item ${lessonDone(lid) ? '' : ''}" href="#lesson-${lid}"><span class="tag">Bài ${i + 1}</span><span><span class="t">${esc(l.title)}</span><br><span class="s">${g.length} bài có hướng dẫn${h.length ? ` · về nhà ${hd}/${h.length}` : ''}</span></span><span class="chip ${st[1]}">${st[0]}</span></a>`;
+    return `<a class="item ${lessonDone(lid) ? '' : ''}" href="#lesson-${lid}"><span class="tag">Bài ${i + 1}</span><span><span class="t">${esc(l.title)}</span><br><span class="s">${g.length} bài có hướng dẫn${h.length ? ` · về nhà ${hd}/${h.length}` : ''}${hx.length ? ` · ${hx.length} bài luyện thêm` : ''}</span></span><span class="chip ${st[1]}">${st[0]}</span></a>`;
   }).join('');
   const keyLine = k ? `<div class="card" style="margin-top:16px"><span class="chip key">Nhiệm vụ bắt buộc</span> <b>${esc(k.id)} · ${esc(k.title)}</b><p class="muted" style="margin:6px 0 0">Tự làm bài này (không mở trợ giúp) để mở Level ${L.n + 1}. ${exDone(k.id) ? (S.ex[k.id].mode === 'independent' ? 'Đã đạt.' : 'Bạn đã làm nhưng có dùng trợ giúp — làm lại khi đến lượt ôn để đạt.') : ''}</p></div>` : '';
-  $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted" style="margin:6px 0 0">${esc(L.goal)}</p></div><div style="min-width:180px"><div class="bar"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></div><span class="muted" style="font-size:13px">${Math.round(levelPct(L.n) * 100)}% hoàn thành</span></div></div>${lock}<div class="list">${rows}</div>${keyLine}`;
+  $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted" style="margin:6px 0 0">${esc(L.goal)}</p></div><div style="min-width:180px"><div class="bar"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></div><span class="muted" style="font-size:13px">${Math.round(levelPct(L.n) * 100)}% hoàn thành</span></div></div>${lock}<div class="list">${rows}</div>${keyLine}${linksHTML(L)}`;
+}
+
+function linksHTML(L) {
+  if (!L.links?.length) return '';
+  return `<div class="sec"><h2 style="font-size:19px">Luyện thêm bên ngoài</h2><p class="muted" style="margin:0 0 10px;font-size:14px">Các trang luyện tập miễn phí, đúng chủ đề level này. Mở trong tab mới.</p><div class="list">${L.links.map(k => `<a class="item" href="${esc(k.url)}" target="_blank" rel="noopener"><span class="tag">Link</span><span><span class="t">${esc(k.title)}</span><br><span class="s">${esc(k.note)}</span></span><span class="chip">Mở ↗</span></a>`).join('')}</div></div>`;
 }
 
 /* ---------- BAI HOC ---------- */
@@ -328,8 +333,9 @@ function renderLesson(lid) {
 function exRow(e, open = true) {
   const st = S.ex[e.id]; const dn = st?.status === 'done';
   const chip = !open ? ['Khóa', ''] : dn ? (st.mode === 'independent' || st.mode === 'learned' ? ['Xong', 'ok'] : st.mode === 'solution' ? ['Xem lời giải', 'bad'] : ['Có trợ giúp', 'warn']) : st?.status === 'doing' ? ['Đang làm', 'warn'] : ['Chưa làm', ''];
-  const inner = `<span class="tag">${esc(e.id)}</span><span><span class="t">${esc(e.title)}</span>${e.key ? ' <span class="chip key">Bắt buộc</span>' : ''}<br><span class="s">${TYPE[e.type]} · ${stars(e.difficulty)}</span></span><span class="chip ${chip[1]}">${chip[0]}</span>`;
-  return open ? `<a class="item" href="#${hashFor(e.id)}">${inner}</a>` : `<div class="item" style="opacity:.6">${inner}</div>`;
+  const inner = `<span class="tag">${esc(e.id)}</span><span><span class="t">${esc(e.title)}</span>${e.key ? ' <span class="chip key">Bắt buộc</span>' : ''}${e.extra ? ' <span class="chip">Luyện thêm</span>' : ''}<br><span class="s">${TYPE[e.type]} · ${stars(e.difficulty)}</span></span><span class="chip ${chip[1]}">${chip[0]}</span>`;
+  const sol = e.type === 'task' ? '' : `<button class="btn small ghost solbtn" data-sol="${esc(e.id)}" aria-label="Bài giải ${esc(e.id)}">Bài giải</button>`;
+  return `<div class="rowx">${open ? `<a class="item" href="#${hashFor(e.id)}">${inner}</a>` : `<div class="item" style="opacity:.6">${inner}</div>`}${sol}</div>`;
 }
 
 /* ---------- BAI VE NHA ---------- */
@@ -345,8 +351,9 @@ function renderHomework() {
       const hw = exOf(lid, 'homework'); if (!hw.length) return '';
       const l = LS[lid];
       if (!levelUnlocked(L.n) || !lessonDone(lid)) return S.hwFilter === 'all' ? `<div class="item" style="opacity:.6"><span class="tag">Khóa</span><span><span class="t">${esc(l.title)}</span><br><span class="s">Học xong bài này ở tab Học để mở ${hw.length} bài về nhà</span></span><a class="btn small ghost" href="#lesson-${lid}">Mở bài học</a></div>` : '';
-      const list = hw.filter(match); if (!list.length) return '';
-      return `<h3 style="font-size:15px;margin:16px 0 8px" class="muted">${esc(l.title)}</h3><div class="list">${list.map(e => exRow(e)).join('')}</div>`;
+      const list = hw.filter(e => !e.extra && match(e)), xs = hw.filter(e => e.extra && match(e));
+      if (!list.length && !xs.length) return '';
+      return `<h3 style="font-size:15px;margin:16px 0 8px" class="muted">${esc(l.title)}</h3><div class="list">${list.map(e => exRow(e)).join('')}</div>${xs.length ? `<details class="xtra"${S.hwFilter === 'all' ? '' : ' open'}><summary>Luyện thêm · ${xs.filter(e => exDone(e.id)).length}/${xs.length} bài</summary><div class="list">${xs.map(e => exRow(e)).join('')}</div></details>` : ''}`;
     }).join('');
     if (blocks.trim()) out.push(`<div class="sec"><h2>Level ${L.n} · ${esc(L.name)}</h2>${blocks}</div>`);
   }
@@ -404,7 +411,7 @@ function renderEx() {
   const badge = W.review ? '<span class="chip warn">Ôn tập</span>' : hw ? '<span class="chip">Về nhà</span>' : '<span class="chip ok">Có hướng dẫn</span>';
   const L = [];
   L.push(`<a class="crumb" href="${back}">← ${e.part === 'guided' ? esc(LS[e.lesson].title) : 'Bài về nhà'}</a>`);
-  L.push(`<div class="ws-top"><span class="tag">${esc(e.id)}</span><h1>${esc(e.title)}</h1>${badge}${e.key ? '<span class="chip key">Nhiệm vụ bắt buộc</span>' : ''}<span class="chip">${TYPE[e.type]} · ${stars(e.difficulty)}</span><span class="timer" id="ex-timer" title="Thời gian đã làm bài này">${fmtT(st.timeSec)}</span></div>`);
+  L.push(`<div class="ws-top"><span class="tag">${esc(e.id)}</span><h1>${esc(e.title)}</h1>${badge}${e.key ? '<span class="chip key">Nhiệm vụ bắt buộc</span>' : ''}<span class="chip">${TYPE[e.type]} · ${stars(e.difficulty)}</span><span class="timer" id="ex-timer" title="Thời gian đã làm bài này">${fmtT(st.timeSec)}</span>${e.type !== 'task' ? `<button class="btn small ghost" data-sol="${esc(e.id)}">Bài giải</button>` : ''}</div>`);
   if (dn) L.push(doneBox(e, st));
   L.push('<div class="ws"><div>');
   // cot trai: de bai
@@ -522,6 +529,28 @@ function finishEx(e, extra = {}) {
   refreshMet(); save(true); renderEx(); renderMeta();
 }
 function finishLesson(lid) { if (lessonDone(lid)) return; S.lessons[lid] = today(); logDone('L:' + lid); refreshMet(); save(true); renderLesson(lid); renderMeta(); toast('Đã hoàn thành bài học'); }
+
+function solutionHTML(e) {
+  if (e.type === 'quiz' || e.type === 'read') return `${e.code ? codeBlock(e.code, 'csharp') : ''}<p><b>Đáp án:</b> <code>${esc(e.options[e.answer])}</code></p><div class="md">${md(e.why)}</div>`;
+  return `${codeBlock(e.solution || '', 'csharp')}${e.expect ? `<h3 style="font-size:15px;margin:14px 0 6px" class="muted">Kết quả khi chạy</h3><div class="expect">${expectHTML(e.expect)}</div>` : ''}<p class="muted" style="font-size:14px">Đây là một cách giải. Code của bạn khác nhưng chạy ra đúng kết quả thì vẫn đúng.</p>`;
+}
+function showSolution(id, force) {
+  const e = EX[id]; if (!e) return;
+  const st = S.ex[id];
+  const costly = isHW(e) && st?.status !== 'done' && !st?.solution && !(W?.review && W.id === id ? W.rv.solution : false);
+  if (costly && !force) {
+    modal(`Bài giải ${e.id}`, `<p>Đây là bài về nhà chưa làm xong. Mở bài giải lúc này thì bài còn <b>0 điểm</b> và được ghi là "xem lời giải" (sẽ quay lại ở lượt ôn).</p><p class="muted" style="font-size:14px">Muốn gợi ý nhẹ hơn, đóng hộp này và dùng mục "Tôi đang kẹt" trong bài.</p><div class="row"><button class="btn" data-sol="${esc(id)}" data-sol-force="1">Vẫn mở bài giải</button><button class="btn ghost" id="modal-close2">Thôi, tự làm tiếp</button></div>`);
+    return;
+  }
+  if (isHW(e) && st?.status !== 'done') {
+    const s2 = exS(id);
+    if (W?.review && W.id === id) { W.rv.solution = true; W.reviewHelp = true; } else s2.solution = true;
+    if (s2.status === 'new') s2.status = 'doing';
+    save();
+  } else if (isHW(e) && W?.review && W.id === id) { W.rv.solution = true; W.reviewHelp = true; }
+  modal(`Bài giải ${e.id} · ${e.title}`, solutionHTML(e));
+  if (W && W.id === id) renderEx();
+}
 
 /* ---------- KIEM TRA THANG ---------- */
 function eligibleLevels() { return D.levels.filter(L => !L.upcoming && L.n > 0 && levelComplete(L.n)).map(L => L.n); }
@@ -707,7 +736,8 @@ document.addEventListener('click', async ev => {
   if (d.hwf) { S.hwFilter = d.hwf; save(); return renderHomework(); }
   if (d.finishLesson) return finishLesson(d.finishLesson);
   if (d.theory) { const l = LS[d.theory]; return modal(l.title, `<div class="md">${md(l.md)}</div>`); }
-  if (b.id === 'modal-close') return closeModal();
+  if (b.id === 'modal-close' || b.id === 'modal-close2') return closeModal();
+  if (d.sol) { const back = location.hash; showSolution(d.sol, !!d.solForce); if (!W && location.hash === back) { const h = back.slice(1); if (h === 'homework') renderHomework(); else if (h.startsWith('lesson-')) renderLesson(h.slice(7)); else if (h === 'stats') renderStats(); } return; }
   if (b.id === 'btn-settings') { modal('Cài đặt', settingsHTML()); return; }
   if ('ics' in d) { if (!download('luyen-csharp.ics', icsText(), 'text/calendar')) toast('Không tải được ở chế độ xem này — dùng "Sao chép nội dung .ics"'); return; }
   if ('icsCopy' in d) return copyText(icsText(), 'Đã sao chép nội dung file lịch');

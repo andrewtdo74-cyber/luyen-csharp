@@ -1,0 +1,557 @@
+=== LEVEL 1 | In chữ ra màn hình |
+--- EX 1.12 | code | t1a | Thực đơn quán cà phê | 1 | h,x
+TASK:
+In thực đơn 5 dòng như mẫu, mỗi dòng một lệnh `WriteLine`. Dòng đầu và dòng cuối là đường kẻ.
+EXPECT:
+==========
+THUC DON
+Ca phe sua
+Tra dao
+==========
+HINT:
+Đường kẻ cũng chỉ là chuỗi chữ: `"=========="`.
+SOL:
+Console.WriteLine("==========");
+Console.WriteLine("THUC DON");
+Console.WriteLine("Ca phe sua");
+Console.WriteLine("Tra dao");
+Console.WriteLine("==========");
+--- EX 1.13 | code | t1c | Mũi tên bằng ký tự | 2 | h,x
+TASK:
+Dùng **một lệnh** `Console.WriteLine` duy nhất để vẽ mũi tên:
+```text
+  *
+ ***
+*****
+  *
+  *
+```
+EXPECT:
+  *
+ ***
+*****
+  *
+  *
+HINT:
+Ghép 5 dòng bằng `\n`, giữ đúng số khoảng trắng ở đầu mỗi dòng.
+SOL:
+Console.WriteLine("  *\n ***\n*****\n  *\n  *");
+--- EX 1.14 | fix | t1c | Sửa lỗi: đường dẫn Windows | 1 | h,x
+TASK:
+Rider báo lỗi ở chuỗi đường dẫn. Sửa để in đúng đường dẫn.
+STARTER:
+Console.WriteLine("Duong dan: C:\Temp\new");
+EXPECT:
+Duong dan: C:\Temp\new
+HINT:
+Trong chuỗi, `\` báo hiệu ký tự đặc biệt. `\T` không phải ký tự đặc biệt hợp lệ.
+SOL:
+Console.WriteLine("Duong dan: C:\\Temp\\new");
+--- EX 1.15 | read | t1a | Đọc code: chú thích | 1 | h,x
+Q:
+Chương trình in ra bao nhiêu dòng?
+CODE:
+// Console.WriteLine("Mot");
+Console.WriteLine("Hai");
+/* Console.WriteLine("Ba");
+Console.WriteLine("Bon"); */
+Console.WriteLine("Nam");
+OPT: 1 dòng
+OPT: 2 dòng
+OPT: 3 dòng
+OPT: 5 dòng
+ANS: 2
+WHY:
+Dòng bắt đầu bằng `//` và mọi thứ nằm giữa `/*` và `*/` là chú thích, máy bỏ qua. Chỉ còn "Hai" và "Nam".
+
+=== LEVEL 2 | Biến & kiểu dữ liệu |
+--- EX 2.10 | code | t2a | Thông tin sản phẩm | 1 | h,x
+TASK:
+Tạo 4 biến cho một sản phẩm: tên (`string`), giá (`decimal`), số lượng (`int`), còn hàng (`bool`). In mỗi thông tin kèm nhãn.
+EXPECT:
+Ten: Ban phim co
+Gia: 450000
+So luong: 12
+Con hang: True
+HINT:
+Giá kiểu `decimal` cần hậu tố `m`: `decimal gia = 450000m;`
+SOL:
+string ten = "Ban phim co";
+decimal gia = 450000m;
+int soLuong = 12;
+bool conHang = true;
+Console.WriteLine($"Ten: {ten}");
+Console.WriteLine($"Gia: {gia}");
+Console.WriteLine($"So luong: {soLuong}");
+Console.WriteLine($"Con hang: {conHang}");
+--- EX 2.11 | code | t2b | Năm sau và 10 năm nữa | 1 | h,x
+TASK:
+Với biến `ten = "Lan"` và `tuoi = 22`, in 2 câu theo mẫu, phép cộng viết ngay trong `{ }`.
+EXPECT:
+Nam sau Lan 23 tuoi
+10 nam nua Lan 32 tuoi
+HINT:
+`$"Nam sau {ten} {tuoi + 1} tuoi"`
+SOL:
+string ten = "Lan";
+int tuoi = 22;
+Console.WriteLine($"Nam sau {ten} {tuoi + 1} tuoi");
+Console.WriteLine($"10 nam nua {ten} {tuoi + 10} tuoi");
+--- EX 2.12 | read | t2a | Đọc code: hai biến đổi chỗ | 2 | h,x
+Q:
+Kẻ bảng theo dõi. Cuối cùng `a` và `b` bằng bao nhiêu?
+CODE:
+int a = 3;
+int b = a * 2;
+a = a + b;
+b = a - b;
+OPT: a = 9, b = 3
+OPT: a = 9, b = 6
+OPT: a = 3, b = 6
+OPT: a = 6, b = 3
+ANS: 1
+WHY:
+Sau dòng 2: a = 3, b = 6. Dòng 3: a = 3 + 6 = 9. Dòng 4: b = 9 − 6 = 3.
+--- EX 2.13 | fix | t2b | Sửa lỗi: biến không hiện ra | 1 | h,x
+TASK:
+Chương trình chạy được nhưng in ra `Xin chao {ten}` thay vì tên thật. Sửa lại.
+STARTER:
+string ten = "Lan";
+Console.WriteLine("Xin chao {ten}");
+EXPECT:
+Xin chao Lan
+HINT:
+Muốn máy thay `{ten}` bằng giá trị, chuỗi phải bắt đầu bằng ký hiệu gì?
+SOL:
+string ten = "Lan";
+Console.WriteLine($"Xin chao {ten}");
+--- EX 2.14 | code | t2b | Đổi tiền USD sang VND | 2 | h,x
+TASK:
+Tạo hằng `TyGia = 25000m` (1 USD = 25.000 VND) và biến `usd = 12`. In kết quả quy đổi.
+EXPECT:
+12 USD = 300000 VND
+HINT:
+Hằng số: `const decimal TyGia = 25000m;`
+SOL:
+const decimal TyGia = 25000m;
+decimal usd = 12;
+Console.WriteLine($"{usd} USD = {usd * TyGia} VND");
+
+=== LEVEL 3 | Toán tử & biểu thức |
+--- EX 3.7 | code | t3a | Độ C sang độ F | 1 | x
+TASK:
+Cho `c = 37` (độ C). Đổi sang độ F theo công thức F = C × 9 / 5 + 32 và in với 1 chữ số lẻ.
+EXPECT:
+37 do C = 98.6 do F
+HINT:
+Dùng `double` để không bị cắt phần lẻ, in bằng `{f:F1}`.
+SOL:
+double c = 37;
+double f = c * 9 / 5 + 32;
+Console.WriteLine($"{c} do C = {f:F1} do F");
+--- EX 3.8 | code | t3a | Chia kẹo | 1 | x
+TASK:
+Có 23 viên kẹo chia đều cho 5 bạn. In mỗi bạn được mấy viên và còn dư mấy viên.
+EXPECT:
+Moi ban duoc 4 vien, con du 3 vien
+HINT:
+Phép chia số nguyên `/` và phép chia lấy dư `%`.
+SOL:
+int keo = 23, ban = 5;
+Console.WriteLine($"Moi ban duoc {keo / ban} vien, con du {keo % ban} vien");
+--- EX 3.9 | code | t3b | Tiền gửi tiết kiệm | 2 | x
+TASK:
+Gửi 10.000.000 đồng, lãi 6%/năm, lãi nhập gốc sau mỗi năm. Tính số tiền sau 3 năm theo công thức gốc × (1 + lãi)^năm, in có phân cách hàng nghìn, không lẻ.
+EXPECT:
+Sau 3 nam: 11,910,160 dong
+HINT:
+`Math.Pow(1 + lai, nam)` cho phần lũy thừa.
+SOL:
+double goc = 10000000;
+double lai = 0.06;
+int nam = 3;
+double tien = goc * Math.Pow(1 + lai, nam);
+Console.WriteLine($"Sau {nam} nam: {tien:N0} dong");
+--- EX 3.10 | code | t3b | Diện tích tam giác (Heron) | 2 | x
+TASK:
+Cho 3 cạnh `a = 3`, `b = 4`, `c = 5`. Tính nửa chu vi s = (a + b + c) / 2 rồi diện tích = √(s(s−a)(s−b)(s−c)).
+EXPECT:
+Nua chu vi: 6
+Dien tich: 6
+HINT:
+Khai báo các cạnh là `double` để chia 2 không mất phần lẻ.
+SOL:
+double a = 3, b = 4, c = 5;
+double s = (a + b + c) / 2;
+double area = Math.Sqrt(s * (s - a) * (s - b) * (s - c));
+Console.WriteLine($"Nua chu vi: {s}");
+Console.WriteLine($"Dien tich: {area}");
+--- EX 3.11 | read | t3a | Đọc code: thứ tự ưu tiên | 2 | x
+Q:
+Biểu thức sau có giá trị bao nhiêu?
+CODE:
+int x = 2 + 3 * 4 % 5;
+OPT: 4
+OPT: 0
+OPT: 14
+OPT: 1
+ANS: 1
+WHY:
+`*` và `%` cùng mức ưu tiên, làm từ trái sang phải: 3 × 4 = 12, 12 % 5 = 2. Sau đó mới cộng: 2 + 2 = 4.
+--- EX 3.12 | code | t3a | Tách 4 chữ số | 2 | x
+TASK:
+Cho `n = 5739`. Không dùng vòng lặp, in từng chữ số hàng nghìn, trăm, chục, đơn vị.
+EXPECT:
+Hang nghin: 5
+Hang tram: 7
+Hang chuc: 3
+Hang don vi: 9
+HINT:
+Hàng trăm: `n / 100 % 10`.
+SOL:
+int n = 5739;
+Console.WriteLine($"Hang nghin: {n / 1000}");
+Console.WriteLine($"Hang tram: {n / 100 % 10}");
+Console.WriteLine($"Hang chuc: {n / 10 % 10}");
+Console.WriteLine($"Hang don vi: {n % 10}");
+
+=== LEVEL 4 | Nhập dữ liệu & ép kiểu |
+--- EX 4.7 | code | t4a | Chu vi và diện tích hình chữ nhật | 1 | x
+TASK:
+Nhập chiều dài và chiều rộng (số nguyên). In chu vi và diện tích.
+EXPECT:
+Chieu dai: [[8]]
+Chieu rong: [[5]]
+Chu vi: 26
+Dien tich: 40
+HINT:
+Chu vi = 2 × (dài + rộng).
+SOL:
+Console.Write("Chieu dai: ");
+int dai = int.Parse(Console.ReadLine());
+Console.Write("Chieu rong: ");
+int rong = int.Parse(Console.ReadLine());
+Console.WriteLine($"Chu vi: {2 * (dai + rong)}");
+Console.WriteLine($"Dien tich: {dai * rong}");
+--- EX 4.8 | code | t4b | Hóa đơn tiền điện | 2 | x
+TASK:
+Nhập số kWh đã dùng. Đơn giá 2.500 đồng/kWh, thuế VAT 10%. In tiền điện, tiền thuế và tổng cộng, có phân cách hàng nghìn.
+EXPECT:
+So kWh: [[120]]
+Tien dien: 300,000
+VAT 10%: 30,000
+Tong cong: 330,000
+HINT:
+Thuế = tiền điện × 10 / 100. Dùng `decimal` cho tiền.
+SOL:
+Console.Write("So kWh: ");
+int kwh = int.Parse(Console.ReadLine());
+decimal tien = kwh * 2500m;
+decimal vat = tien * 10 / 100;
+Console.WriteLine($"Tien dien: {tien:N0}");
+Console.WriteLine($"VAT 10%: {vat:N0}");
+Console.WriteLine($"Tong cong: {tien + vat:N0}");
+--- EX 4.9 | code | t4a | Đổi phút ra giờ | 1 | x
+TASK:
+Nhập tổng số phút, in ra số giờ và số phút còn lại.
+EXPECT:
+Tong so phut: [[135]]
+135 phut = 2 gio 15 phut
+HINT:
+Giờ = phút / 60, phút còn lại = phút % 60.
+SOL:
+Console.Write("Tong so phut: ");
+int phut = int.Parse(Console.ReadLine());
+Console.WriteLine($"{phut} phut = {phut / 60} gio {phut % 60} phut");
+--- EX 4.10 | fix | t4a | Sửa lỗi: chuỗi không thành số | 1 | x
+TASK:
+Rider gạch đỏ dòng 2. Sửa để chương trình chạy đúng.
+STARTER:
+Console.Write("Nhap tuoi: ");
+int tuoi = Console.ReadLine();
+Console.WriteLine($"Nam sau ban {tuoi + 1} tuoi");
+EXPECT:
+Nhap tuoi: [[20]]
+Nam sau ban 21 tuoi
+HINT:
+`Console.ReadLine()` luôn trả về kiểu gì? Biến `tuoi` cần kiểu gì?
+SOL:
+Console.Write("Nhap tuoi: ");
+int tuoi = int.Parse(Console.ReadLine());
+Console.WriteLine($"Nam sau ban {tuoi + 1} tuoi");
+--- EX 4.11 | code | t4b | Hóa đơn căn lề | 2 | x
+TASK:
+In hóa đơn 3 dòng: tên món căn trái rộng 12 ký tự, số tiền căn phải rộng 10 ký tự có phân cách hàng nghìn.
+STARTER:
+string mon1 = "Ca phe", mon2 = "Banh mi";
+int gia1 = 35000, gia2 = 20000;
+EXPECT:
+Ca phe          35,000
+Banh mi         20,000
+Tong            55,000
+HINT:
+`{mon1,-12}{gia1,10:N0}`
+SOL:
+string mon1 = "Ca phe", mon2 = "Banh mi";
+int gia1 = 35000, gia2 = 20000;
+Console.WriteLine($"{mon1,-12}{gia1,10:N0}");
+Console.WriteLine($"{mon2,-12}{gia2,10:N0}");
+Console.WriteLine($"{"Tong",-12}{gia1 + gia2,10:N0}");
+
+=== LEVEL 5 | Rẽ nhánh |
+--- EX 5.9 | code | t5a | Phân loại tam giác | 2 | x
+TASK:
+Nhập 3 cạnh (số nguyên dương). In một trong các kết quả, xét theo thứ tự: `Khong phai tam giac` (tổng 2 cạnh bất kỳ không lớn hơn cạnh còn lại), `Tam giac deu`, `Tam giac can`, `Tam giac vuong`, `Tam giac thuong`.
+EXPECT:
+a = [[3]]
+b = [[4]]
+c = [[5]]
+Tam giac vuong
+HINT:
+Tam giác vuông: bình phương một cạnh bằng tổng bình phương hai cạnh kia — phải kiểm tra cả 3 trường hợp.
+SOL:
+Console.Write("a = "); int a = int.Parse(Console.ReadLine());
+Console.Write("b = "); int b = int.Parse(Console.ReadLine());
+Console.Write("c = "); int c = int.Parse(Console.ReadLine());
+if (a + b <= c || a + c <= b || b + c <= a) Console.WriteLine("Khong phai tam giac");
+else if (a == b && b == c) Console.WriteLine("Tam giac deu");
+else if (a == b || b == c || a == c) Console.WriteLine("Tam giac can");
+else if (a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a) Console.WriteLine("Tam giac vuong");
+else Console.WriteLine("Tam giac thuong");
+--- EX 5.10 | code | t5a | Chỉ số BMI | 2 | x
+TASK:
+Nhập cân nặng (kg) và chiều cao (cm), đều là số nguyên. BMI = cân nặng / (chiều cao tính bằng mét)². In BMI 2 chữ số lẻ và phân loại: dưới 18.5 `Gay`, dưới 25 `Binh thuong`, dưới 30 `Thua can`, còn lại `Beo phi`.
+EXPECT:
+Can nang (kg): [[60]]
+Chieu cao (cm): [[170]]
+BMI: 20.76 - Binh thuong
+HINT:
+Đổi cm ra mét: `double m = cm / 100.0;` (chia cho `100.0` để có phần lẻ).
+SOL:
+Console.Write("Can nang (kg): ");
+int kg = int.Parse(Console.ReadLine());
+Console.Write("Chieu cao (cm): ");
+int cm = int.Parse(Console.ReadLine());
+double m = cm / 100.0;
+double bmi = kg / (m * m);
+string loai;
+if (bmi < 18.5) loai = "Gay";
+else if (bmi < 25) loai = "Binh thuong";
+else if (bmi < 30) loai = "Thua can";
+else loai = "Beo phi";
+Console.WriteLine($"BMI: {bmi:F2} - {loai}");
+--- EX 5.11 | code | t5b | Phân loại ký tự | 1 | x
+TASK:
+Nhập một ký tự. In `Chu cai`, `Chu so` hoặc `Ky tu khac`. Dùng toán tử ba ngôi lồng nhau hoặc if.
+EXPECT:
+Nhap 1 ky tu: [[7]]
+Chu so
+HINT:
+Lấy ký tự đầu của chuỗi nhập: `char ch = Console.ReadLine()[0];` rồi dùng `char.IsLetter`, `char.IsDigit`.
+SOL:
+Console.Write("Nhap 1 ky tu: ");
+char ch = Console.ReadLine()[0];
+string kq = char.IsLetter(ch) ? "Chu cai" : char.IsDigit(ch) ? "Chu so" : "Ky tu khac";
+Console.WriteLine(kq);
+--- EX 5.12 | code | t5b | Ngày trong tuần | 1 | x
+TASK:
+Nhập số 1–7 (1 là thứ Hai, 7 là Chủ nhật). Dùng switch expression in tên ngày; thứ Bảy và Chủ nhật thêm ` - cuoi tuan`. Số khác in `Khong hop le`.
+EXPECT:
+Nhap so: [[7]]
+Chu nhat - cuoi tuan
+HINT:
+`6 => "Thu bay - cuoi tuan",` và `_ => "Khong hop le"`.
+SOL:
+Console.Write("Nhap so: ");
+int d = int.Parse(Console.ReadLine());
+string ten = d switch
+{
+    1 => "Thu hai",
+    2 => "Thu ba",
+    3 => "Thu tu",
+    4 => "Thu nam",
+    5 => "Thu sau",
+    6 => "Thu bay - cuoi tuan",
+    7 => "Chu nhat - cuoi tuan",
+    _ => "Khong hop le"
+};
+Console.WriteLine(ten);
+--- EX 5.13 | read | t5a | Đọc code: AND và OR | 2 | x
+Q:
+In ra gì?
+CODE:
+int x = 5;
+bool r = x > 3 && x < 5 || x == 5;
+Console.WriteLine(r);
+OPT: True
+OPT: False
+OPT: Báo lỗi
+OPT: 5
+ANS: 1
+WHY:
+`&&` được tính trước `||`. `x > 3 && x < 5` là True && False = False. Sau đó False `||` (x == 5 là True) = True.
+--- EX 5.14 | fix | t5a | Sửa lỗi: = và == | 1 | x
+TASK:
+Rider báo lỗi ở dòng `if`. Sửa để chương trình chạy đúng.
+STARTER:
+Console.Write("Nhap diem: ");
+int diem = int.Parse(Console.ReadLine());
+if (diem = 10)
+    Console.WriteLine("Diem tuyet doi!");
+else
+    Console.WriteLine("Co gang them nhe");
+EXPECT:
+Nhap diem: [[10]]
+Diem tuyet doi!
+HINT:
+`=` là gán giá trị, còn so sánh bằng thì viết thế nào?
+SOL:
+Console.Write("Nhap diem: ");
+int diem = int.Parse(Console.ReadLine());
+if (diem == 10)
+    Console.WriteLine("Diem tuyet doi!");
+else
+    Console.WriteLine("Co gang them nhe");
+
+=== LEVEL 6 | Vòng lặp |
+--- EX 6.12 | code | t6a | Tổng các số chẵn | 1 | x
+TASK:
+Nhập n, tính tổng các số chẵn từ 1 đến n.
+EXPECT:
+Nhap n: [[10]]
+Tong so chan = 30
+HINT:
+Cho `i` bắt đầu từ 2 và tăng mỗi lần 2: `i += 2`.
+SOL:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+int sum = 0;
+for (int i = 2; i <= n; i += 2) sum += i;
+Console.WriteLine($"Tong so chan = {sum}");
+--- EX 6.13 | code | t6a | Giai thừa | 1 | x
+TASK:
+Nhập n, tính n! = 1 × 2 × ... × n. Dùng kiểu `long` vì kết quả lớn rất nhanh.
+EXPECT:
+Nhap n: [[6]]
+6! = 720
+HINT:
+Biến tích bắt đầu bằng 1 (không phải 0).
+SOL:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+long p = 1;
+for (int i = 2; i <= n; i++) p *= i;
+Console.WriteLine($"{n}! = {p}");
+--- EX 6.14 | code | t6a | Đếm và cộng chữ số | 2 | x
+TASK:
+Nhập số nguyên dương, dùng `while` đếm số chữ số và tính tổng các chữ số.
+EXPECT:
+Nhap so: [[90210]]
+So chu so: 5
+Tong chu so: 12
+HINT:
+Mỗi vòng: lấy `n % 10` cộng vào tổng, rồi `n /= 10`, tăng biến đếm.
+SOL:
+Console.Write("Nhap so: ");
+int n = int.Parse(Console.ReadLine());
+int count = 0, sum = 0;
+while (n > 0)
+{
+    sum += n % 10;
+    n /= 10;
+    count++;
+}
+Console.WriteLine($"So chu so: {count}");
+Console.WriteLine($"Tong chu so: {sum}");
+--- EX 6.15 | code | t6b | Hình vuông rỗng | 2 | x
+TASK:
+Nhập n, in hình vuông rỗng cạnh n bằng dấu `*`. Với n = 4:
+```text
+****
+*  *
+*  *
+****
+```
+EXPECT:
+Nhap n: [[4]]
+****
+*  *
+*  *
+****
+HINT:
+Ô (hàng, cột) là `*` khi nằm ở hàng đầu, hàng cuối, cột đầu hoặc cột cuối.
+SOL:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+for (int r = 0; r < n; r++)
+{
+    for (int c = 0; c < n; c++)
+        Console.Write(r == 0 || r == n - 1 || c == 0 || c == n - 1 ? "*" : " ");
+    Console.WriteLine();
+}
+--- EX 6.16 | code | t6a | Liệt kê ước số | 1 | x
+TASK:
+Nhập n, in tất cả ước số dương của n trên một dòng, sau đó in số lượng ước.
+EXPECT:
+Nhap n: [[18]]
+1 2 3 6 9 18
+So uoc: 6
+HINT:
+`i` là ước của n khi `n % i == 0`.
+SOL:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+int count = 0;
+for (int i = 1; i <= n; i++)
+{
+    if (n % i == 0)
+    {
+        Console.Write(i + " ");
+        count++;
+    }
+}
+Console.WriteLine();
+Console.WriteLine($"So uoc: {count}");
+--- EX 6.17 | code | t6a | Đăng nhập tối đa 3 lần | 2 | x
+TASK:
+Mật khẩu đúng là `csharp`. Cho nhập tối đa 3 lần. Sai thì báo số lần còn lại; đúng thì in `Dang nhap thanh cong` và dừng; hết 3 lần thì in `Tai khoan bi khoa`.
+EXPECT:
+Mat khau: [[abc]]
+Sai mat khau (con 2 lan)
+Mat khau: [[123]]
+Sai mat khau (con 1 lan)
+Mat khau: [[csharp]]
+Dang nhap thanh cong
+HINT:
+Vòng `for (int lan = 1; lan <= 3; lan++)` và `break` khi đúng. Sau vòng lặp cần biết đã đăng nhập được chưa.
+SOL:
+bool ok = false;
+for (int lan = 1; lan <= 3; lan++)
+{
+    Console.Write("Mat khau: ");
+    string mk = Console.ReadLine();
+    if (mk == "csharp")
+    {
+        ok = true;
+        break;
+    }
+    if (lan < 3) Console.WriteLine($"Sai mat khau (con {3 - lan} lan)");
+}
+Console.WriteLine(ok ? "Dang nhap thanh cong" : "Tai khoan bi khoa");
+--- EX 6.18 | read | t6b | Đọc code: continue và break | 2 | x
+Q:
+In ra gì?
+CODE:
+for (int i = 1; i <= 10; i++)
+{
+    if (i % 2 == 0) continue;
+    if (i > 7) break;
+    Console.Write(i + " ");
+}
+OPT: 1 3 5 7
+OPT: 1 3 5 7 9
+OPT: 2 4 6
+OPT: 1 2 3 4 5 6 7
+ANS: 1
+WHY:
+Số chẵn bị `continue` bỏ qua. Số lẻ đầu tiên lớn hơn 7 là 9, gặp `break` nên dừng trước khi in.

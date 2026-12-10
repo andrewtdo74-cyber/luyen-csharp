@@ -1,0 +1,724 @@
+=== LEVEL 7 | Mảng |
+--- EX 7.8 | code | t7a | Đếm số dương, âm, số 0 | 1 | x
+TASK:
+Với mảng cho sẵn, đếm có bao nhiêu số dương, số âm và số 0.
+STARTER:
+int[] a = { 4, -2, 0, 7, -5, 0, 3 };
+EXPECT:
+Duong: 3
+Am: 2
+Bang 0: 2
+HINT:
+Ba biến đếm, một vòng `foreach`, một chuỗi `if / else if / else`.
+SOL:
+int[] a = { 4, -2, 0, 7, -5, 0, 3 };
+int duong = 0, am = 0, khong = 0;
+foreach (int x in a)
+{
+    if (x > 0) duong++;
+    else if (x < 0) am++;
+    else khong++;
+}
+Console.WriteLine($"Duong: {duong}");
+Console.WriteLine($"Am: {am}");
+Console.WriteLine($"Bang 0: {khong}");
+--- EX 7.9 | code | t7a | Tìm kiếm tuyến tính | 1 | x
+TASK:
+Nhập một số, tìm trong mảng. Có thì in vị trí đầu tiên, không có thì báo không tìm thấy. Không dùng `Array.IndexOf`.
+STARTER:
+int[] a = { 15, 8, 23, 42, 4, 42 };
+EXPECT:
+Can tim: [[42]]
+Tim thay 42 tai vi tri 3
+HINT:
+Gán `int pos = -1;` trước vòng lặp; tìm thấy thì gán vị trí và `break`.
+SOL:
+int[] a = { 15, 8, 23, 42, 4, 42 };
+Console.Write("Can tim: ");
+int x = int.Parse(Console.ReadLine());
+int pos = -1;
+for (int i = 0; i < a.Length; i++)
+{
+    if (a[i] == x) { pos = i; break; }
+}
+Console.WriteLine(pos >= 0 ? $"Tim thay {x} tai vi tri {pos}" : $"Khong tim thay {x}");
+--- EX 7.10 | code | t7a | Gộp hai mảng | 2 | x
+TASK:
+Tạo mảng mới chứa các phần tử của `a` rồi đến các phần tử của `b`. In mảng mới và độ dài của nó.
+STARTER:
+int[] a = { 1, 3, 5 };
+int[] b = { 2, 4, 6, 8 };
+EXPECT:
+1 3 5 2 4 6 8
+Do dai: 7
+HINT:
+Mảng mới dài `a.Length + b.Length`. Phần tử `b[i]` đặt vào vị trí `a.Length + i`.
+SOL:
+int[] a = { 1, 3, 5 };
+int[] b = { 2, 4, 6, 8 };
+int[] c = new int[a.Length + b.Length];
+for (int i = 0; i < a.Length; i++) c[i] = a[i];
+for (int i = 0; i < b.Length; i++) c[a.Length + i] = b[i];
+Console.WriteLine(string.Join(" ", c));
+Console.WriteLine($"Do dai: {c.Length}");
+--- EX 7.11 | code | t7b | Ma trận chuyển vị | 2 | x
+TASK:
+Cho ma trận 2 hàng 3 cột. Tạo ma trận chuyển vị (3 hàng 2 cột: hàng thành cột) và in ra.
+STARTER:
+int[,] m = {
+    { 1, 2, 3 },
+    { 4, 5, 6 }
+};
+EXPECT:
+1 4
+2 5
+3 6
+HINT:
+Ma trận mới `t[c, r] = m[r, c]`, kích thước `new int[m.GetLength(1), m.GetLength(0)]`.
+SOL:
+int[,] m = {
+    { 1, 2, 3 },
+    { 4, 5, 6 }
+};
+int rows = m.GetLength(0), cols = m.GetLength(1);
+int[,] t = new int[cols, rows];
+for (int r = 0; r < rows; r++)
+    for (int c = 0; c < cols; c++)
+        t[c, r] = m[r, c];
+for (int r = 0; r < cols; r++)
+{
+    for (int c = 0; c < rows; c++)
+        Console.Write(t[r, c] + (c < rows - 1 ? " " : ""));
+    Console.WriteLine();
+}
+--- EX 7.12 | code | t7a | Xoay mảng sang trái | 2 | x
+TASK:
+Dịch mọi phần tử sang trái một vị trí, phần tử đầu tiên chuyển xuống cuối. Làm trực tiếp trên mảng.
+STARTER:
+int[] a = { 1, 2, 3, 4, 5 };
+EXPECT:
+2 3 4 5 1
+HINT:
+Giữ `a[0]` trong biến tạm, dời `a[i] = a[i + 1]`, cuối cùng đặt biến tạm vào ô cuối.
+SOL:
+int[] a = { 1, 2, 3, 4, 5 };
+int first = a[0];
+for (int i = 0; i < a.Length - 1; i++) a[i] = a[i + 1];
+a[a.Length - 1] = first;
+Console.WriteLine(string.Join(" ", a));
+--- EX 7.13 | fix | t7a | Sửa lỗi: vượt chỉ số mảng | 1 | x
+TASK:
+Chương trình sập với `IndexOutOfRangeException`. Sửa để in đúng tổng.
+STARTER:
+int[] a = { 2, 4, 6, 8 };
+int sum = 0;
+for (int i = 0; i <= a.Length; i++)
+    sum += a[i];
+Console.WriteLine($"Tong = {sum}");
+EXPECT:
+Tong = 20
+HINT:
+Mảng 4 phần tử có chỉ số lớn nhất là bao nhiêu? Vòng lặp đang chạy đến đâu?
+SOL:
+int[] a = { 2, 4, 6, 8 };
+int sum = 0;
+for (int i = 0; i < a.Length; i++)
+    sum += a[i];
+Console.WriteLine($"Tong = {sum}");
+
+=== LEVEL 8 | Chuỗi & ký tự |
+--- EX 8.8 | code | t8a | Đếm một ký tự | 1 | x
+TASK:
+Đếm ký tự `a` xuất hiện bao nhiêu lần trong chuỗi `banana`, và in vị trí lần xuất hiện đầu tiên, cuối cùng.
+EXPECT:
+So lan: 3
+Dau tien: 1
+Cuoi cung: 5
+HINT:
+`IndexOf('a')` và `LastIndexOf('a')`.
+SOL:
+string s = "banana";
+int count = 0;
+foreach (char c in s) if (c == 'a') count++;
+Console.WriteLine($"So lan: {count}");
+Console.WriteLine($"Dau tien: {s.IndexOf('a')}");
+Console.WriteLine($"Cuoi cung: {s.LastIndexOf('a')}");
+--- EX 8.9 | code | t8a | Tạo tên đăng nhập | 2 | x
+TASK:
+Từ họ tên `Nguyen Van An`, tạo tên đăng nhập: tên chính viết thường + chữ cái đầu của các phần còn lại.
+EXPECT:
+Ho ten: Nguyen Van An
+Ten dang nhap: annv
+HINT:
+Tách bằng `Split(' ')`: tên chính là phần cuối cùng `parts[parts.Length - 1]`.
+HINT:
+Lấy chữ đầu của từng phần trước đó: `parts[i][0]`, cuối cùng `.ToLower()`.
+SOL:
+string hoTen = "Nguyen Van An";
+string[] parts = hoTen.Split(' ');
+string user = parts[parts.Length - 1];
+for (int i = 0; i < parts.Length - 1; i++) user += parts[i][0];
+Console.WriteLine($"Ho ten: {hoTen}");
+Console.WriteLine($"Ten dang nhap: {user.ToLower()}");
+--- EX 8.10 | code | t8b | Kiểm tra mật khẩu mạnh | 2 | x
+TASK:
+Viết đoạn kiểm tra: mật khẩu mạnh khi dài ít nhất 8 ký tự, có chữ hoa, chữ thường và chữ số. Kiểm tra 3 mật khẩu cho sẵn.
+STARTER:
+string[] passwords = { "abc", "hello2026", "Hello2026" };
+EXPECT:
+abc: Yeu
+hello2026: Yeu
+Hello2026: Manh
+HINT:
+Duyệt từng ký tự, bật các cờ `bool coHoa, coThuong, coSo` bằng `char.IsUpper`, `char.IsLower`, `char.IsDigit`.
+SOL:
+string[] passwords = { "abc", "hello2026", "Hello2026" };
+foreach (string p in passwords)
+{
+    bool coHoa = false, coThuong = false, coSo = false;
+    foreach (char c in p)
+    {
+        if (char.IsUpper(c)) coHoa = true;
+        else if (char.IsLower(c)) coThuong = true;
+        else if (char.IsDigit(c)) coSo = true;
+    }
+    bool manh = p.Length >= 8 && coHoa && coThuong && coSo;
+    Console.WriteLine($"{p}: {(manh ? "Manh" : "Yeu")}");
+}
+--- EX 8.11 | code | t8a | Đảo thứ tự các từ | 1 | x
+TASK:
+Đảo ngược thứ tự các từ trong câu (không đảo chữ cái bên trong từ).
+EXPECT:
+Hoc C# moi ngay
+ngay moi C# Hoc
+HINT:
+`Split(' ')`, đảo mảng bằng `Array.Reverse`, ghép lại bằng `string.Join(" ", ...)`.
+SOL:
+string s = "Hoc C# moi ngay";
+string[] words = s.Split(' ');
+Array.Reverse(words);
+Console.WriteLine(s);
+Console.WriteLine(string.Join(" ", words));
+--- EX 8.12 | code | t8b | Nén chuỗi | 3 | x
+TASK:
+Nén chuỗi bằng cách ghi ký tự kèm số lần lặp liên tiếp. Ví dụ `aaabccdddd` → `a3b1c2d4`. Dùng `StringBuilder`.
+EXPECT:
+aaabccdddd -> a3b1c2d4
+HINT:
+Duyệt chuỗi, đếm số ký tự giống ký tự đang xét; khi gặp ký tự khác (hoặc hết chuỗi) thì ghi ra và đếm lại.
+SOL:
+using System.Text;
+
+string s = "aaabccdddd";
+var sb = new StringBuilder();
+int count = 1;
+for (int i = 1; i <= s.Length; i++)
+{
+    if (i < s.Length && s[i] == s[i - 1]) count++;
+    else
+    {
+        sb.Append(s[i - 1]).Append(count);
+        count = 1;
+    }
+}
+Console.WriteLine($"{s} -> {sb}");
+--- EX 8.13 | read | t8a | Đọc code: Substring | 2 | x
+Q:
+In ra gì?
+CODE:
+string s = "technologymag";
+Console.WriteLine(s.Substring(4, 6));
+OPT: nology
+OPT: hnolog
+OPT: nologymag
+OPT: techno
+ANS: 1
+WHY:
+Chỉ số bắt đầu từ 0: t(0) e(1) c(2) h(3) n(4). `Substring(4, 6)` lấy 6 ký tự bắt đầu từ vị trí 4: "nology".
+
+=== LEVEL 9 | Phương thức (method) |
+--- EX 9.9 | code | t9a | Tổ hợp chập k | 2 | x
+TASK:
+Viết hàm `Factorial(int n)` (trả `long`) và hàm `Combination(int n, int k)` = n! / (k! × (n−k)!). In C(5, 2) và C(10, 3).
+EXPECT:
+C(5, 2) = 10
+C(10, 3) = 120
+HINT:
+`Combination` gọi lại `Factorial` 3 lần.
+SOL:
+Console.WriteLine($"C(5, 2) = {Combination(5, 2)}");
+Console.WriteLine($"C(10, 3) = {Combination(10, 3)}");
+
+static long Factorial(int n)
+{
+    long p = 1;
+    for (int i = 2; i <= n; i++) p *= i;
+    return p;
+}
+
+static long Combination(int n, int k) => Factorial(n) / (Factorial(k) * Factorial(n - k));
+--- EX 9.10 | code | t9a | Hàm có tham số mặc định | 2 | x
+TASK:
+Viết hàm `PriceAfterDiscount(decimal price, decimal percent = 10)` trả giá sau giảm. Gọi với giá 200.000 theo 3 cách: không truyền phần trăm, truyền 25, và truyền bằng tên tham số `percent: 0`.
+EXPECT:
+180000
+150000
+200000
+HINT:
+Giá sau giảm = price − price × percent / 100.
+SOL:
+Console.WriteLine(PriceAfterDiscount(200000));
+Console.WriteLine(PriceAfterDiscount(200000, 25));
+Console.WriteLine(PriceAfterDiscount(200000, percent: 0));
+
+static decimal PriceAfterDiscount(decimal price, decimal percent = 10) => price - price * percent / 100;
+--- EX 9.11 | code | t9b | Lũy thừa bằng đệ quy | 2 | x
+TASK:
+Viết hàm đệ quy `Power(int a, int n)` tính a^n (n ≥ 0), không dùng `Math.Pow`.
+EXPECT:
+2^10 = 1024
+3^4 = 81
+5^0 = 1
+HINT:
+Điều kiện dừng: `n == 0` trả về 1. Còn lại: `a * Power(a, n - 1)`.
+SOL:
+Console.WriteLine($"2^10 = {Power(2, 10)}");
+Console.WriteLine($"3^4 = {Power(3, 4)}");
+Console.WriteLine($"5^0 = {Power(5, 0)}");
+
+static int Power(int a, int n) => n == 0 ? 1 : a * Power(a, n - 1);
+--- EX 9.12 | code | t9b | Ước chung lớn nhất | 2 | x
+TASK:
+Viết hàm đệ quy `Gcd(a, b)` theo thuật toán Euclid (Gcd(a, 0) = a; Gcd(a, b) = Gcd(b, a % b)) và hàm `Lcm(a, b) = a / Gcd(a, b) * b`.
+EXPECT:
+UCLN(48, 18) = 6
+BCNN(48, 18) = 144
+HINT:
+`static int Gcd(int a, int b) => b == 0 ? a : Gcd(b, a % b);`
+SOL:
+Console.WriteLine($"UCLN(48, 18) = {Gcd(48, 18)}");
+Console.WriteLine($"BCNN(48, 18) = {Lcm(48, 18)}");
+
+static int Gcd(int a, int b) => b == 0 ? a : Gcd(b, a % b);
+static int Lcm(int a, int b) => a / Gcd(a, b) * b;
+--- EX 9.13 | code | t9b | Một hàm, ba kết quả | 2 | x
+TASK:
+Viết hàm `double Stats(int[] a, out int min, out int max)` trả về trung bình và đưa min, max qua `out`.
+STARTER:
+int[] scores = { 7, 9, 4, 10, 6 };
+double avg = Stats(scores, out int min, out int max);
+Console.WriteLine($"Min {min}, max {max}, trung binh {avg:F1}");
+EXPECT:
+Min 4, max 10, trung binh 7.2
+HINT:
+Gán `min = max = a[0];` trước khi duyệt.
+SOL:
+int[] scores = { 7, 9, 4, 10, 6 };
+double avg = Stats(scores, out int min, out int max);
+Console.WriteLine($"Min {min}, max {max}, trung binh {avg:F1}");
+
+static double Stats(int[] a, out int min, out int max)
+{
+    min = max = a[0];
+    int sum = 0;
+    foreach (int x in a)
+    {
+        if (x < min) min = x;
+        if (x > max) max = x;
+        sum += x;
+    }
+    return (double)sum / a.Length;
+}
+
+=== LEVEL 10 | Collections |
+--- EX 10.9 | code | t10a | Danh sách mua sắm | 1 | x
+TASK:
+Tạo `List<string>` gồm `Trung`, `Sua`, `Banh mi`. Thêm `Ca phe`, xóa `Sua`, sắp xếp A→Z rồi in số món và từng món.
+EXPECT:
+Co 3 mon:
+- Banh mi
+- Ca phe
+- Trung
+HINT:
+`Add`, `Remove`, `Sort`, `Count`.
+SOL:
+var list = new List<string> { "Trung", "Sua", "Banh mi" };
+list.Add("Ca phe");
+list.Remove("Sua");
+list.Sort();
+Console.WriteLine($"Co {list.Count} mon:");
+foreach (var item in list) Console.WriteLine($"- {item}");
+--- EX 10.10 | code | t10b | Đếm từ khác nhau | 1 | x
+TASK:
+Đếm câu có bao nhiêu từ khác nhau (không phân biệt hoa thường) bằng `HashSet<string>`.
+EXPECT:
+Tong so tu: 7
+So tu khac nhau: 4
+HINT:
+Thêm `w.ToLower()` vào HashSet; HashSet tự bỏ phần tử trùng.
+SOL:
+string text = "Hoc code hoc code va hoc tiep";
+string[] words = text.Split(' ');
+var set = new HashSet<string>();
+foreach (var w in words) set.Add(w.ToLower());
+Console.WriteLine($"Tong so tu: {words.Length}");
+Console.WriteLine($"So tu khac nhau: {set.Count}");
+--- EX 10.11 | code | t10b | Hàng đợi khách hàng | 2 | x
+TASK:
+Dùng `Queue<string>`: 3 khách `An`, `Binh`, `Chi` lần lượt vào hàng. Phục vụ 2 người (in tên), sau đó `Dung` vào hàng. In số người còn chờ và người đứng đầu hàng.
+EXPECT:
+Phuc vu: An
+Phuc vu: Binh
+Con cho: 2
+Dau hang: Chi
+HINT:
+`Enqueue` vào hàng, `Dequeue` phục vụ, `Peek` xem người đầu hàng.
+SOL:
+var q = new Queue<string>();
+q.Enqueue("An");
+q.Enqueue("Binh");
+q.Enqueue("Chi");
+Console.WriteLine($"Phuc vu: {q.Dequeue()}");
+Console.WriteLine($"Phuc vu: {q.Dequeue()}");
+q.Enqueue("Dung");
+Console.WriteLine($"Con cho: {q.Count}");
+Console.WriteLine($"Dau hang: {q.Peek()}");
+--- EX 10.12 | code | t10b | Đảo chuỗi bằng Stack | 1 | x
+TASK:
+Đẩy từng ký tự của chuỗi vào `Stack<char>`, sau đó lấy ra lần lượt để tạo chuỗi đảo ngược.
+EXPECT:
+CSharp -> prahSC
+HINT:
+Stack lấy ra theo thứ tự ngược lại thứ tự đưa vào.
+SOL:
+string s = "CSharp";
+var st = new Stack<char>();
+foreach (char c in s) st.Push(c);
+string rev = "";
+while (st.Count > 0) rev += st.Pop();
+Console.WriteLine($"{s} -> {rev}");
+--- EX 10.13 | code | t10b | Điểm trung bình theo môn | 3 | x
+TASK:
+Dùng `Dictionary<string, List<double>>` lưu điểm từng môn. Thêm điểm theo danh sách cho sẵn, rồi in điểm trung bình mỗi môn (1 chữ số lẻ) theo thứ tự xuất hiện.
+STARTER:
+string[] mon = { "Toan", "Van", "Toan", "Anh", "Van", "Toan" };
+double[] diem = { 8, 7, 9, 6.5, 8, 10 };
+EXPECT:
+Toan: 9.0
+Van: 7.5
+Anh: 6.5
+HINT:
+Chưa có khóa thì tạo danh sách mới: `if (!d.ContainsKey(m)) d[m] = new List<double>();`
+SOL:
+string[] mon = { "Toan", "Van", "Toan", "Anh", "Van", "Toan" };
+double[] diem = { 8, 7, 9, 6.5, 8, 10 };
+var d = new Dictionary<string, List<double>>();
+for (int i = 0; i < mon.Length; i++)
+{
+    if (!d.ContainsKey(mon[i])) d[mon[i]] = new List<double>();
+    d[mon[i]].Add(diem[i]);
+}
+foreach (var kv in d)
+{
+    double sum = 0;
+    foreach (var x in kv.Value) sum += x;
+    Console.WriteLine($"{kv.Key}: {sum / kv.Value.Count:F1}");
+}
+
+=== LEVEL 11 | OOP cơ bản |
+--- EX 11.7 | code | t11a | Lớp hình tròn | 1 | x
+TASK:
+Tạo class `Circle` có property `Radius`, constructor và hai method `Area()`, `Perimeter()` (dùng `Math.PI`). In kết quả với 2 chữ số lẻ.
+STARTER:
+var c = new Circle(3);
+Console.WriteLine($"Ban kinh: {c.Radius}");
+Console.WriteLine($"Dien tich: {c.Area():F2}");
+Console.WriteLine($"Chu vi: {c.Perimeter():F2}");
+EXPECT:
+Ban kinh: 3
+Dien tich: 28.27
+Chu vi: 18.85
+HINT:
+Diện tích πr², chu vi 2πr.
+SOL:
+var c = new Circle(3);
+Console.WriteLine($"Ban kinh: {c.Radius}");
+Console.WriteLine($"Dien tich: {c.Area():F2}");
+Console.WriteLine($"Chu vi: {c.Perimeter():F2}");
+
+class Circle
+{
+    public double Radius { get; }
+    public Circle(double radius) { Radius = radius; }
+    public double Area() => Math.PI * Radius * Radius;
+    public double Perimeter() => 2 * Math.PI * Radius;
+}
+--- EX 11.8 | code | t11b | Giỏ hàng | 2 | x
+TASK:
+Tạo class `CartItem` (Name, Price, Quantity, property tính `Total`) và class `Cart` chứa `List<CartItem>`, method `Add(...)` và property `Total`. In từng dòng và tổng tiền.
+STARTER:
+var cart = new Cart();
+cart.Add("But bi", 5000, 4);
+cart.Add("So tay", 25000, 2);
+cart.Print();
+EXPECT:
+But bi x4 = 20000
+So tay x2 = 50000
+Tong: 70000
+HINT:
+`public decimal Total => Price * Quantity;`
+HINT:
+Tổng giỏ: duyệt danh sách cộng `item.Total`.
+SOL:
+var cart = new Cart();
+cart.Add("But bi", 5000, 4);
+cart.Add("So tay", 25000, 2);
+cart.Print();
+
+class CartItem
+{
+    public string Name { get; }
+    public decimal Price { get; }
+    public int Quantity { get; }
+    public CartItem(string name, decimal price, int quantity) { Name = name; Price = price; Quantity = quantity; }
+    public decimal Total => Price * Quantity;
+}
+
+class Cart
+{
+    private readonly List<CartItem> items = new List<CartItem>();
+    public void Add(string name, decimal price, int quantity) => items.Add(new CartItem(name, price, quantity));
+    public decimal Total
+    {
+        get
+        {
+            decimal t = 0;
+            foreach (var i in items) t += i.Total;
+            return t;
+        }
+    }
+    public void Print()
+    {
+        foreach (var i in items) Console.WriteLine($"{i.Name} x{i.Quantity} = {i.Total}");
+        Console.WriteLine($"Tong: {Total}");
+    }
+}
+--- EX 11.9 | code | t11b | Lớp thời gian | 2 | x
+TASK:
+Tạo class `Clock` có `Hours`, `Minutes`, `Seconds`. Constructor nhận tổng số giây trong ngày và tự tách thành giờ/phút/giây. Override `ToString()` để in dạng `hh:mm:ss` (luôn 2 chữ số).
+STARTER:
+Console.WriteLine(new Clock(29109));
+Console.WriteLine(new Clock(45));
+EXPECT:
+08:05:09
+00:00:45
+HINT:
+In 2 chữ số: `{Hours:D2}`.
+SOL:
+Console.WriteLine(new Clock(29109));
+Console.WriteLine(new Clock(45));
+
+class Clock
+{
+    public int Hours { get; }
+    public int Minutes { get; }
+    public int Seconds { get; }
+    public Clock(int totalSeconds)
+    {
+        Hours = totalSeconds / 3600;
+        Minutes = totalSeconds % 3600 / 60;
+        Seconds = totalSeconds % 60;
+    }
+    public override string ToString() => $"{Hours:D2}:{Minutes:D2}:{Seconds:D2}";
+}
+--- EX 11.10 | code | t11a | Xếp hạng sinh viên | 3 | x
+TASK:
+Tạo class `Student` (Name, Score). Từ danh sách cho sẵn, tìm sinh viên điểm cao nhất bằng vòng lặp và in số sinh viên đạt (điểm ≥ 5).
+STARTER:
+var list = new List<Student>
+{
+    new Student("An", 7.5),
+    new Student("Binh", 4.0),
+    new Student("Chi", 9.0),
+    new Student("Dung", 5.0)
+};
+EXPECT:
+Cao nhat: Chi (9)
+So dat: 3/4
+HINT:
+Giả sử `best = list[0]`, so sánh `Score` với từng sinh viên.
+SOL:
+var list = new List<Student>
+{
+    new Student("An", 7.5),
+    new Student("Binh", 4.0),
+    new Student("Chi", 9.0),
+    new Student("Dung", 5.0)
+};
+Student best = list[0];
+int pass = 0;
+foreach (var s in list)
+{
+    if (s.Score > best.Score) best = s;
+    if (s.Score >= 5) pass++;
+}
+Console.WriteLine($"Cao nhat: {best.Name} ({best.Score})");
+Console.WriteLine($"So dat: {pass}/{list.Count}");
+
+class Student
+{
+    public string Name { get; }
+    public double Score { get; }
+    public Student(string name, double score) { Name = name; Score = score; }
+}
+
+=== LEVEL 12 | OOP nâng cao |
+--- EX 12.7 | code | t12a | Phí cầu đường | 2 | x
+TASK:
+Class cha `Vehicle` có `virtual decimal Toll()` trả 30000. `Motorbike` override trả 0, `Truck` (có số trục `Axles`) override trả 30000 + 10000 × số trục. In phí cho từng xe trong mảng.
+STARTER:
+Vehicle[] list = { new Vehicle(), new Motorbike(), new Truck(3) };
+foreach (var v in list)
+    Console.WriteLine($"{v.GetType().Name}: {v.Toll()}");
+EXPECT:
+Vehicle: 30000
+Motorbike: 0
+Truck: 60000
+HINT:
+`class Truck : Vehicle { public int Axles { get; } ... public override decimal Toll() => 30000 + 10000 * Axles; }`
+SOL:
+Vehicle[] list = { new Vehicle(), new Motorbike(), new Truck(3) };
+foreach (var v in list)
+    Console.WriteLine($"{v.GetType().Name}: {v.Toll()}");
+
+class Vehicle
+{
+    public virtual decimal Toll() => 30000;
+}
+
+class Motorbike : Vehicle
+{
+    public override decimal Toll() => 0;
+}
+
+class Truck : Vehicle
+{
+    public int Axles { get; }
+    public Truck(int axles) { Axles = axles; }
+    public override decimal Toll() => 30000 + 10000 * Axles;
+}
+--- EX 12.8 | code | t12b | Chính sách giảm giá | 2 | x
+TASK:
+Tạo interface `IDiscount` với `decimal Apply(decimal amount)`. Cài đặt `NoDiscount` (giữ nguyên), `PercentDiscount` (giảm theo %), `FixedDiscount` (trừ thẳng số tiền, không âm). Áp dụng cho đơn 500.000.
+STARTER:
+IDiscount[] rules = { new NoDiscount(), new PercentDiscount(20), new FixedDiscount(600000) };
+foreach (var r in rules)
+    Console.WriteLine($"{r.GetType().Name}: {r.Apply(500000)}");
+EXPECT:
+NoDiscount: 500000
+PercentDiscount: 400000
+FixedDiscount: 0
+HINT:
+Không âm: `Math.Max(0, amount - value)`.
+SOL:
+IDiscount[] rules = { new NoDiscount(), new PercentDiscount(20), new FixedDiscount(600000) };
+foreach (var r in rules)
+    Console.WriteLine($"{r.GetType().Name}: {r.Apply(500000)}");
+
+interface IDiscount
+{
+    decimal Apply(decimal amount);
+}
+
+class NoDiscount : IDiscount
+{
+    public decimal Apply(decimal amount) => amount;
+}
+
+class PercentDiscount : IDiscount
+{
+    private readonly decimal percent;
+    public PercentDiscount(decimal percent) { this.percent = percent; }
+    public decimal Apply(decimal amount) => amount - amount * percent / 100;
+}
+
+class FixedDiscount : IDiscount
+{
+    private readonly decimal value;
+    public FixedDiscount(decimal value) { this.value = value; }
+    public decimal Apply(decimal amount) => Math.Max(0, amount - value);
+}
+--- EX 12.9 | code | t12b | Lương toàn thời gian và bán thời gian | 3 | x
+TASK:
+Abstract class `Staff` (Name, `abstract decimal Salary()`). `FullTime` lương tháng cố định; `PartTime` lương = số giờ × đơn giá giờ. In lương từng người và tổng quỹ lương.
+STARTER:
+var staff = new List<Staff>
+{
+    new FullTime("An", 12000000),
+    new PartTime("Binh", 80, 50000),
+    new PartTime("Chi", 60, 45000)
+};
+EXPECT:
+An: 12,000,000
+Binh: 4,000,000
+Chi: 2,700,000
+Tong quy luong: 18,700,000
+HINT:
+Mỗi class con có constructor riêng gọi `: base(name)`.
+SOL:
+var staff = new List<Staff>
+{
+    new FullTime("An", 12000000),
+    new PartTime("Binh", 80, 50000),
+    new PartTime("Chi", 60, 45000)
+};
+decimal total = 0;
+foreach (var s in staff)
+{
+    Console.WriteLine($"{s.Name}: {s.Salary():N0}");
+    total += s.Salary();
+}
+Console.WriteLine($"Tong quy luong: {total:N0}");
+
+abstract class Staff
+{
+    public string Name { get; }
+    protected Staff(string name) { Name = name; }
+    public abstract decimal Salary();
+}
+
+class FullTime : Staff
+{
+    private readonly decimal monthly;
+    public FullTime(string name, decimal monthly) : base(name) { this.monthly = monthly; }
+    public override decimal Salary() => monthly;
+}
+
+class PartTime : Staff
+{
+    private readonly int hours;
+    private readonly decimal rate;
+    public PartTime(string name, int hours, decimal rate) : base(name) { this.hours = hours; this.rate = rate; }
+    public override decimal Salary() => hours * rate;
+}
+--- EX 12.10 | read | t12a | Đọc code: thứ tự constructor | 2 | x
+Q:
+`new B()` in ra gì?
+CODE:
+new B();
+
+class A
+{
+    public A() { Console.Write("A"); }
+}
+class B : A
+{
+    public B() { Console.Write("B"); }
+}
+OPT: AB
+OPT: BA
+OPT: B
+OPT: A
+ANS: 1
+WHY:
+Tạo đối tượng class con thì constructor của class cha luôn chạy trước, rồi mới đến constructor của class con.

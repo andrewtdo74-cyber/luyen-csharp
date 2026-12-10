@@ -88,6 +88,12 @@ a.item:hover{border-color:var(--ink)}
 .item .t{font-weight:600}.item .s{font-size:13.5px;color:var(--muted)}
 .tag{font:600 11.5px var(--mono);padding:4px 7px;border-radius:6px;background:var(--plane);min-width:48px;text-align:center}
 .item.done .t{color:var(--muted);text-decoration:line-through}
+.rowx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.rowx .solbtn{height:auto;min-height:44px;white-space:nowrap}
+details.xtra{margin-top:10px;border:1px dashed var(--line);border-radius:var(--r);padding:0 10px}
+details.xtra>summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center;color:var(--muted)}
+details.xtra>.list{padding-bottom:10px}
+@media(max-width:520px){.rowx{grid-template-columns:minmax(0,1fr)}.rowx .solbtn{justify-self:end}}
 .bar{height:8px;border-radius:99px;background:var(--plane2);overflow:hidden}.bar>i{display:block;height:100%;background:var(--ink)}
 </style>
 <main class="wrap">

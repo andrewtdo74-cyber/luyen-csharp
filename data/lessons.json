@@ -18,6 +18,13 @@
     "0.3",
     "0.4",
     "0.5"
+   ],
+   "links": [
+    {
+     "title": "Microsoft Learn: Viết dòng code C# đầu tiên",
+     "url": "https://learn.microsoft.com/training/modules/csharp-write-first",
+     "note": "Bài nhập môn chính thức, có trình soạn code chạy ngay trên web"
+    }
    ]
   },
   {
@@ -30,6 +37,10 @@
     "t1c"
    ],
    "exercises": [
+    "1.12",
+    "1.13",
+    "1.14",
+    "1.15",
     "1.1",
     "1.2",
     "1.3",
@@ -41,6 +52,18 @@
     "1.9",
     "1.10",
     "1.11"
+   ],
+   "links": [
+    {
+     "title": "W3Schools: C# Exercises (Syntax, Output, Comments)",
+     "url": "https://www.w3schools.com/cs/cs_exercises.php",
+     "note": "Câu điền từ ngắn, kiểm tra cú pháp"
+    },
+    {
+     "title": "Microsoft Learn: Tạo lời chào cá nhân",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/01a-create-a-greeting.html",
+     "note": "In chữ và string interpolation"
+    }
    ]
   },
   {
@@ -52,6 +75,11 @@
     "t2b"
    ],
    "exercises": [
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
     "2.1",
     "2.2",
     "2.3",
@@ -61,6 +89,23 @@
     "2.7",
     "2.8",
     "2.9"
+   ],
+   "links": [
+    {
+     "title": "W3Schools: Variables, Data Types, Constants",
+     "url": "https://www.w3schools.com/cs/cs_exercises.php",
+     "note": "Phần Variables / Data Types / Constant Variables"
+    },
+    {
+     "title": "Microsoft Learn: Literal và biến",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/02-work-with-literals-and-variables.html",
+     "note": "Khai báo biến, var, giá trị literal"
+    },
+    {
+     "title": "w3resource: Data Types",
+     "url": "https://www.w3resource.com/csharp-exercises/data-types/index.php",
+     "note": "11 bài về kiểu dữ liệu"
+    }
    ]
   },
   {
@@ -72,12 +117,35 @@
     "t3b"
    ],
    "exercises": [
+    "3.7",
+    "3.8",
+    "3.9",
+    "3.10",
+    "3.11",
+    "3.12",
     "3.1",
     "3.2",
     "3.3",
     "3.4",
     "3.5",
     "3.6"
+   ],
+   "links": [
+    {
+     "title": "w3resource: Basic Exercises",
+     "url": "https://www.w3resource.com/csharp-exercises/basic/index.php",
+     "note": "Hơn 100 bài cơ bản về biểu thức, phép tính"
+    },
+    {
+     "title": "w3resource: Math",
+     "url": "https://www.w3resource.com/csharp-exercises/math/index.php",
+     "note": "Bài tập dùng thư viện Math"
+    },
+    {
+     "title": "Microsoft Learn: Đổi độ F sang độ C",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/03b-convert-temperatures.html",
+     "note": "Phép tính số thực, định dạng kết quả"
+    }
    ]
   },
   {
@@ -89,12 +157,34 @@
     "t4b"
    ],
    "exercises": [
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11",
     "4.1",
     "4.2",
     "4.3",
     "4.4",
     "4.5",
     "4.6"
+   ],
+   "links": [
+    {
+     "title": "Microsoft Learn: Máy tính tiền tip",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/03a-create-a-tip-calculator.html",
+     "note": "Nhập liệu và chuyển kiểu"
+    },
+    {
+     "title": "Microsoft Learn: Tương tác với người dùng",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/01b-build-user-interaction.html",
+     "note": "Nhập nhiều thông tin, ghép thành câu"
+    },
+    {
+     "title": "W3Schools: User Input, Type Casting",
+     "url": "https://www.w3schools.com/cs/cs_exercises.php",
+     "note": "Phần User Input / Type Casting"
+    }
    ]
   },
   {
@@ -106,6 +196,12 @@
     "t5b"
    ],
    "exercises": [
+    "5.9",
+    "5.10",
+    "5.11",
+    "5.12",
+    "5.13",
+    "5.14",
     "5.1",
     "5.2",
     "5.3",
@@ -114,6 +210,23 @@
     "5.6",
     "5.7",
     "5.8"
+   ],
+   "links": [
+    {
+     "title": "w3resource: Conditional Statement",
+     "url": "https://www.w3resource.com/csharp-exercises/conditional-statement/index.php",
+     "note": "25 bài if/else, switch"
+    },
+    {
+     "title": "Microsoft Learn: Trò chơi xúc xắc",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/04a-create-dice-game.html",
+     "note": "if / else if / else và toán tử logic"
+    },
+    {
+     "title": "Microsoft Learn: Thông báo gia hạn",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/04b-subscription-renewal.html",
+     "note": "Rẽ nhánh theo nhiều điều kiện"
+    }
    ]
   },
   {
@@ -125,6 +238,13 @@
     "t6b"
    ],
    "exercises": [
+    "6.12",
+    "6.13",
+    "6.14",
+    "6.15",
+    "6.16",
+    "6.17",
+    "6.18",
     "6.1",
     "6.2",
     "6.3",
@@ -136,6 +256,23 @@
     "6.7",
     "6.8",
     "6.9"
+   ],
+   "links": [
+    {
+     "title": "w3resource: For Loop",
+     "url": "https://www.w3resource.com/csharp-exercises/for-loop/index.php",
+     "note": "83 bài vòng lặp, rất nhiều bài vẽ hình"
+    },
+    {
+     "title": "Microsoft Learn: Đoán số",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/06-create-guess-the-number-game.html",
+     "note": "while, điều kiện và break"
+    },
+    {
+     "title": "Microsoft Learn: Challenge vòng lặp và rẽ nhánh",
+     "url": "https://learn.microsoft.com/training/modules/challenge-project-develop-branching-looping-structures-c-sharp",
+     "note": "Dự án nhỏ tổng hợp"
+    }
    ]
   },
   {
@@ -147,6 +284,12 @@
     "t7b"
    ],
    "exercises": [
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11",
+    "7.12",
+    "7.13",
     "7.1",
     "7.2",
     "7.3",
@@ -154,6 +297,23 @@
     "7.5",
     "7.6",
     "7.7"
+   ],
+   "links": [
+    {
+     "title": "w3resource: Array",
+     "url": "https://www.w3resource.com/csharp-exercises/array/index.php",
+     "note": "41 bài về mảng"
+    },
+    {
+     "title": "w3resource: Searching and Sorting",
+     "url": "https://www.w3resource.com/csharp-exercises/searching-and-sorting-algorithm/index.php",
+     "note": "Thuật toán tìm kiếm, sắp xếp"
+    },
+    {
+     "title": "Microsoft Learn: Challenge mảng + foreach + if",
+     "url": "https://learn.microsoft.com/training/modules/challenge-project-arrays-iteration-selection",
+     "note": "Báo cáo điểm cho giáo viên"
+    }
    ]
   },
   {
@@ -165,6 +325,12 @@
     "t8b"
    ],
    "exercises": [
+    "8.8",
+    "8.9",
+    "8.10",
+    "8.11",
+    "8.12",
+    "8.13",
     "8.1",
     "8.2",
     "8.3",
@@ -172,6 +338,18 @@
     "8.5",
     "8.6",
     "8.7"
+   ],
+   "links": [
+    {
+     "title": "w3resource: String",
+     "url": "https://www.w3resource.com/csharp-exercises/string/index.php",
+     "note": "68 bài xử lý chuỗi"
+    },
+    {
+     "title": "w3resource: Basic Algorithm",
+     "url": "https://www.w3resource.com/csharp-exercises/basic-algo/index.php",
+     "note": "150 bài thuật toán ngắn, phần lớn về chuỗi"
+    }
    ]
   },
   {
@@ -183,6 +361,11 @@
     "t9b"
    ],
    "exercises": [
+    "9.9",
+    "9.10",
+    "9.11",
+    "9.12",
+    "9.13",
     "9.1",
     "9.2",
     "9.3",
@@ -191,6 +374,23 @@
     "9.6",
     "9.7",
     "9.8"
+   ],
+   "links": [
+    {
+     "title": "w3resource: Function",
+     "url": "https://www.w3resource.com/csharp-exercises/function/index.php",
+     "note": "Bài tập viết hàm"
+    },
+    {
+     "title": "w3resource: Recursion",
+     "url": "https://www.w3resource.com/csharp-exercises/recursion/index.php",
+     "note": "15 bài đệ quy"
+    },
+    {
+     "title": "Microsoft Learn: Máy tính hóa đơn",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/08-create-a-billing-calculator.html",
+     "note": "Tham số mặc định, đặt tên tham số"
+    }
    ]
   },
   {
@@ -202,6 +402,11 @@
     "t10b"
    ],
    "exercises": [
+    "10.9",
+    "10.10",
+    "10.11",
+    "10.12",
+    "10.13",
     "10.1",
     "10.2",
     "10.8",
@@ -210,6 +415,18 @@
     "10.5",
     "10.6",
     "10.7"
+   ],
+   "links": [
+    {
+     "title": "w3resource: Stack",
+     "url": "https://www.w3resource.com/csharp-exercises/stack/index.php",
+     "note": "27 bài về Stack"
+    },
+    {
+     "title": "Microsoft Learn: Bảng xếp hạng Top 5",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/07-create-a-leaderboard.html",
+     "note": "List và mảng"
+    }
    ]
   },
   {
@@ -221,12 +438,28 @@
     "t11b"
    ],
    "exercises": [
+    "11.7",
+    "11.8",
+    "11.9",
+    "11.10",
     "11.1",
     "11.2",
     "11.3",
     "11.4",
     "11.5",
     "11.6"
+   ],
+   "links": [
+    {
+     "title": "W3Schools: Classes, Constructors, Properties",
+     "url": "https://www.w3schools.com/cs/cs_exercises.php",
+     "note": "Phần OOP / Classes / Constructors / Properties"
+    },
+    {
+     "title": "Exercism C# track",
+     "url": "https://exercism.org/tracks/csharp",
+     "note": "Bài có test tự động và người hướng dẫn, miễn phí"
+    }
    ]
   },
   {
@@ -238,12 +471,28 @@
     "t12b"
    ],
    "exercises": [
+    "12.7",
+    "12.8",
+    "12.9",
+    "12.10",
     "12.1",
     "12.2",
     "12.3",
     "12.4",
     "12.5",
     "12.6"
+   ],
+   "links": [
+    {
+     "title": "W3Schools: Inheritance, Polymorphism, Interface",
+     "url": "https://www.w3schools.com/cs/cs_exercises.php",
+     "note": "Phần Inheritance / Polymorphism / Abstraction / Interface"
+    },
+    {
+     "title": "Exercism C# track",
+     "url": "https://exercism.org/tracks/csharp",
+     "note": "Bài về class, kế thừa, interface"
+    }
    ]
   },
   {
@@ -257,6 +506,9 @@
     "t13d"
    ],
    "exercises": [
+    "13.10",
+    "13.11",
+    "13.12",
     "13.1",
     "13.2",
     "13.3",
@@ -266,6 +518,28 @@
     "13.7",
     "13.8",
     "13.9"
+   ],
+   "links": [
+    {
+     "title": "w3resource: Exception Handling",
+     "url": "https://www.w3resource.com/csharp-exercises/exception-handling/index.php",
+     "note": "Bài tập try/catch"
+    },
+    {
+     "title": "w3resource: File Handling",
+     "url": "https://www.w3resource.com/csharp-exercises/file-handling/index.php",
+     "note": "15 bài đọc ghi file"
+    },
+    {
+     "title": "Microsoft Learn: Xem file log",
+     "url": "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/09-create-a-log-file-viewer.html",
+     "note": "Ghi thêm và đọc lại file"
+    },
+    {
+     "title": "Microsoft Learn: Challenge gỡ lỗi ứng dụng",
+     "url": "https://learn.microsoft.com/training/modules/challenge-project-debug-c-sharp-console-application",
+     "note": "Debug và try/catch"
+    }
    ]
   },
   {
@@ -278,6 +552,10 @@
     "t14c"
    ],
    "exercises": [
+    "14.11",
+    "14.12",
+    "14.13",
+    "14.14",
     "14.1",
     "14.2",
     "14.3",
@@ -288,6 +566,18 @@
     "14.8",
     "14.9",
     "14.10"
+   ],
+   "links": [
+    {
+     "title": "w3resource: LINQ",
+     "url": "https://www.w3resource.com/csharp-exercises/linq/index.php",
+     "note": "30 bài LINQ"
+    },
+    {
+     "title": "Exercism C# track",
+     "url": "https://exercism.org/tracks/csharp",
+     "note": "Nhiều bài giải gọn bằng LINQ"
+    }
    ]
   },
   {
@@ -300,6 +590,9 @@
     "t15c"
    ],
    "exercises": [
+    "15.8",
+    "15.9",
+    "15.10",
     "15.1",
     "15.2",
     "15.3",
@@ -307,6 +600,18 @@
     "15.5",
     "15.6",
     "15.7"
+   ],
+   "links": [
+    {
+     "title": "w3resource: Structure",
+     "url": "https://www.w3resource.com/csharp-exercises/structure/index.php",
+     "note": "Bài tập về struct"
+    },
+    {
+     "title": "W3Schools: Enums",
+     "url": "https://www.w3schools.com/cs/cs_exercises.php",
+     "note": "Phần Enums"
+    }
    ]
   },
   {
@@ -319,6 +624,8 @@
     "t16c"
    ],
    "exercises": [
+    "16.8",
+    "16.9",
     "16.1",
     "16.2",
     "16.3",
@@ -326,6 +633,18 @@
     "16.5",
     "16.6",
     "16.7"
+   ],
+   "links": [
+    {
+     "title": "Microsoft Learn: Challenge tạo mini-game",
+     "url": "https://learn.microsoft.com/training/modules/challenge-project-create-mini-game",
+     "note": "Dự án console tổng hợp"
+    },
+    {
+     "title": "Exercism C# track",
+     "url": "https://exercism.org/tracks/csharp",
+     "note": "167 bài, có người hướng dẫn chấm"
+    }
    ]
   }
  ],
@@ -689,6 +1008,84 @@
    "pasteCheck": false
   },
   {
+   "id": "1.12",
+   "type": "code",
+   "lesson": "t1a",
+   "title": "Thực đơn quán cà phê",
+   "difficulty": 1,
+   "hints": [
+    "Đường kẻ cũng chỉ là chuỗi chữ: `\"==========\"`."
+   ],
+   "part": "homework",
+   "level": 1,
+   "task": "In thực đơn 5 dòng như mẫu, mỗi dòng một lệnh `WriteLine`. Dòng đầu và dòng cuối là đường kẻ.",
+   "solution": "Console.WriteLine(\"==========\");\nConsole.WriteLine(\"THUC DON\");\nConsole.WriteLine(\"Ca phe sua\");\nConsole.WriteLine(\"Tra dao\");\nConsole.WriteLine(\"==========\");",
+   "expect": "==========\nTHUC DON\nCa phe sua\nTra dao\n==========",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "1.13",
+   "type": "code",
+   "lesson": "t1c",
+   "title": "Mũi tên bằng ký tự",
+   "difficulty": 2,
+   "hints": [
+    "Ghép 5 dòng bằng `\\n`, giữ đúng số khoảng trắng ở đầu mỗi dòng."
+   ],
+   "part": "homework",
+   "level": 1,
+   "task": "Dùng **một lệnh** `Console.WriteLine` duy nhất để vẽ mũi tên:\n```text\n  *\n ***\n*****\n  *\n  *\n```",
+   "solution": "Console.WriteLine(\"  *\\n ***\\n*****\\n  *\\n  *\");",
+   "expect": "  *\n ***\n*****\n  *\n  *",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "1.14",
+   "type": "fix",
+   "lesson": "t1c",
+   "title": "Sửa lỗi: đường dẫn Windows",
+   "difficulty": 1,
+   "hints": [
+    "Trong chuỗi, `\\` báo hiệu ký tự đặc biệt. `\\T` không phải ký tự đặc biệt hợp lệ."
+   ],
+   "part": "homework",
+   "level": 1,
+   "task": "Rider báo lỗi ở chuỗi đường dẫn. Sửa để in đúng đường dẫn.",
+   "starter": "Console.WriteLine(\"Duong dan: C:\\Temp\\new\");",
+   "solution": "Console.WriteLine(\"Duong dan: C:\\\\Temp\\\\new\");",
+   "expect": "Duong dan: C:\\Temp\\new",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "1.15",
+   "type": "read",
+   "lesson": "t1a",
+   "title": "Đọc code: chú thích",
+   "difficulty": 1,
+   "hints": [],
+   "options": [
+    "1 dòng",
+    "2 dòng",
+    "3 dòng",
+    "5 dòng"
+   ],
+   "answer": 1,
+   "part": "homework",
+   "level": 1,
+   "question": "Chương trình in ra bao nhiêu dòng?",
+   "code": "// Console.WriteLine(\"Mot\");\nConsole.WriteLine(\"Hai\");\n/* Console.WriteLine(\"Ba\");\nConsole.WriteLine(\"Bon\"); */\nConsole.WriteLine(\"Nam\");",
+   "why": "Dòng bắt đầu bằng `//` và mọi thứ nằm giữa `/*` và `*/` là chú thích, máy bỏ qua. Chỉ còn \"Hai\" và \"Nam\".",
+   "key": false,
+   "extra": true,
+   "pasteCheck": false
+  },
+  {
    "id": "1.1",
    "type": "code",
    "lesson": "t1a",
@@ -896,6 +1293,102 @@
    "pasteCheck": false
   },
   {
+   "id": "2.10",
+   "type": "code",
+   "lesson": "t2a",
+   "title": "Thông tin sản phẩm",
+   "difficulty": 1,
+   "hints": [
+    "Giá kiểu `decimal` cần hậu tố `m`: `decimal gia = 450000m;`"
+   ],
+   "part": "homework",
+   "level": 2,
+   "task": "Tạo 4 biến cho một sản phẩm: tên (`string`), giá (`decimal`), số lượng (`int`), còn hàng (`bool`). In mỗi thông tin kèm nhãn.",
+   "solution": "string ten = \"Ban phim co\";\ndecimal gia = 450000m;\nint soLuong = 12;\nbool conHang = true;\nConsole.WriteLine($\"Ten: {ten}\");\nConsole.WriteLine($\"Gia: {gia}\");\nConsole.WriteLine($\"So luong: {soLuong}\");\nConsole.WriteLine($\"Con hang: {conHang}\");",
+   "expect": "Ten: Ban phim co\nGia: 450000\nSo luong: 12\nCon hang: True",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "2.11",
+   "type": "code",
+   "lesson": "t2b",
+   "title": "Năm sau và 10 năm nữa",
+   "difficulty": 1,
+   "hints": [
+    "`$\"Nam sau {ten} {tuoi + 1} tuoi\"`"
+   ],
+   "part": "homework",
+   "level": 2,
+   "task": "Với biến `ten = \"Lan\"` và `tuoi = 22`, in 2 câu theo mẫu, phép cộng viết ngay trong `{ }`.",
+   "solution": "string ten = \"Lan\";\nint tuoi = 22;\nConsole.WriteLine($\"Nam sau {ten} {tuoi + 1} tuoi\");\nConsole.WriteLine($\"10 nam nua {ten} {tuoi + 10} tuoi\");",
+   "expect": "Nam sau Lan 23 tuoi\n10 nam nua Lan 32 tuoi",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "2.12",
+   "type": "read",
+   "lesson": "t2a",
+   "title": "Đọc code: hai biến đổi chỗ",
+   "difficulty": 2,
+   "hints": [],
+   "options": [
+    "a = 9, b = 3",
+    "a = 9, b = 6",
+    "a = 3, b = 6",
+    "a = 6, b = 3"
+   ],
+   "answer": 0,
+   "part": "homework",
+   "level": 2,
+   "question": "Kẻ bảng theo dõi. Cuối cùng `a` và `b` bằng bao nhiêu?",
+   "code": "int a = 3;\nint b = a * 2;\na = a + b;\nb = a - b;",
+   "why": "Sau dòng 2: a = 3, b = 6. Dòng 3: a = 3 + 6 = 9. Dòng 4: b = 9 − 6 = 3.",
+   "key": false,
+   "extra": true,
+   "pasteCheck": false
+  },
+  {
+   "id": "2.13",
+   "type": "fix",
+   "lesson": "t2b",
+   "title": "Sửa lỗi: biến không hiện ra",
+   "difficulty": 1,
+   "hints": [
+    "Muốn máy thay `{ten}` bằng giá trị, chuỗi phải bắt đầu bằng ký hiệu gì?"
+   ],
+   "part": "homework",
+   "level": 2,
+   "task": "Chương trình chạy được nhưng in ra `Xin chao {ten}` thay vì tên thật. Sửa lại.",
+   "starter": "string ten = \"Lan\";\nConsole.WriteLine(\"Xin chao {ten}\");",
+   "solution": "string ten = \"Lan\";\nConsole.WriteLine($\"Xin chao {ten}\");",
+   "expect": "Xin chao Lan",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "2.14",
+   "type": "code",
+   "lesson": "t2b",
+   "title": "Đổi tiền USD sang VND",
+   "difficulty": 2,
+   "hints": [
+    "Hằng số: `const decimal TyGia = 25000m;`"
+   ],
+   "part": "homework",
+   "level": 2,
+   "task": "Tạo hằng `TyGia = 25000m` (1 USD = 25.000 VND) và biến `usd = 12`. In kết quả quy đổi.",
+   "solution": "const decimal TyGia = 25000m;\ndecimal usd = 12;\nConsole.WriteLine($\"{usd} USD = {usd * TyGia} VND\");",
+   "expect": "12 USD = 300000 VND",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
    "id": "2.1",
    "type": "code",
    "lesson": "t2a",
@@ -1068,6 +1561,119 @@
    "pasteCheck": true
   },
   {
+   "id": "3.7",
+   "type": "code",
+   "lesson": "t3a",
+   "title": "Độ C sang độ F",
+   "difficulty": 1,
+   "hints": [
+    "Dùng `double` để không bị cắt phần lẻ, in bằng `{f:F1}`."
+   ],
+   "part": "homework",
+   "level": 3,
+   "task": "Cho `c = 37` (độ C). Đổi sang độ F theo công thức F = C × 9 / 5 + 32 và in với 1 chữ số lẻ.",
+   "solution": "double c = 37;\ndouble f = c * 9 / 5 + 32;\nConsole.WriteLine($\"{c} do C = {f:F1} do F\");",
+   "expect": "37 do C = 98.6 do F",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "3.8",
+   "type": "code",
+   "lesson": "t3a",
+   "title": "Chia kẹo",
+   "difficulty": 1,
+   "hints": [
+    "Phép chia số nguyên `/` và phép chia lấy dư `%`."
+   ],
+   "part": "homework",
+   "level": 3,
+   "task": "Có 23 viên kẹo chia đều cho 5 bạn. In mỗi bạn được mấy viên và còn dư mấy viên.",
+   "solution": "int keo = 23, ban = 5;\nConsole.WriteLine($\"Moi ban duoc {keo / ban} vien, con du {keo % ban} vien\");",
+   "expect": "Moi ban duoc 4 vien, con du 3 vien",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "3.9",
+   "type": "code",
+   "lesson": "t3b",
+   "title": "Tiền gửi tiết kiệm",
+   "difficulty": 2,
+   "hints": [
+    "`Math.Pow(1 + lai, nam)` cho phần lũy thừa."
+   ],
+   "part": "homework",
+   "level": 3,
+   "task": "Gửi 10.000.000 đồng, lãi 6%/năm, lãi nhập gốc sau mỗi năm. Tính số tiền sau 3 năm theo công thức gốc × (1 + lãi)^năm, in có phân cách hàng nghìn, không lẻ.",
+   "solution": "double goc = 10000000;\ndouble lai = 0.06;\nint nam = 3;\ndouble tien = goc * Math.Pow(1 + lai, nam);\nConsole.WriteLine($\"Sau {nam} nam: {tien:N0} dong\");",
+   "expect": "Sau 3 nam: 11,910,160 dong",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "3.10",
+   "type": "code",
+   "lesson": "t3b",
+   "title": "Diện tích tam giác (Heron)",
+   "difficulty": 2,
+   "hints": [
+    "Khai báo các cạnh là `double` để chia 2 không mất phần lẻ."
+   ],
+   "part": "homework",
+   "level": 3,
+   "task": "Cho 3 cạnh `a = 3`, `b = 4`, `c = 5`. Tính nửa chu vi s = (a + b + c) / 2 rồi diện tích = √(s(s−a)(s−b)(s−c)).",
+   "solution": "double a = 3, b = 4, c = 5;\ndouble s = (a + b + c) / 2;\ndouble area = Math.Sqrt(s * (s - a) * (s - b) * (s - c));\nConsole.WriteLine($\"Nua chu vi: {s}\");\nConsole.WriteLine($\"Dien tich: {area}\");",
+   "expect": "Nua chu vi: 6\nDien tich: 6",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "3.11",
+   "type": "read",
+   "lesson": "t3a",
+   "title": "Đọc code: thứ tự ưu tiên",
+   "difficulty": 2,
+   "hints": [],
+   "options": [
+    "4",
+    "0",
+    "14",
+    "1"
+   ],
+   "answer": 0,
+   "part": "homework",
+   "level": 3,
+   "question": "Biểu thức sau có giá trị bao nhiêu?",
+   "code": "int x = 2 + 3 * 4 % 5;",
+   "why": "`*` và `%` cùng mức ưu tiên, làm từ trái sang phải: 3 × 4 = 12, 12 % 5 = 2. Sau đó mới cộng: 2 + 2 = 4.",
+   "key": false,
+   "extra": true,
+   "pasteCheck": false
+  },
+  {
+   "id": "3.12",
+   "type": "code",
+   "lesson": "t3a",
+   "title": "Tách 4 chữ số",
+   "difficulty": 2,
+   "hints": [
+    "Hàng trăm: `n / 100 % 10`."
+   ],
+   "part": "homework",
+   "level": 3,
+   "task": "Cho `n = 5739`. Không dùng vòng lặp, in từng chữ số hàng nghìn, trăm, chục, đơn vị.",
+   "solution": "int n = 5739;\nConsole.WriteLine($\"Hang nghin: {n / 1000}\");\nConsole.WriteLine($\"Hang tram: {n / 100 % 10}\");\nConsole.WriteLine($\"Hang chuc: {n / 10 % 10}\");\nConsole.WriteLine($\"Hang don vi: {n % 10}\");",
+   "expect": "Hang nghin: 5\nHang tram: 7\nHang chuc: 3\nHang don vi: 9",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
    "id": "3.1",
    "type": "code",
    "lesson": "t3a",
@@ -1185,6 +1791,98 @@
    "pasteCheck": false
   },
   {
+   "id": "4.7",
+   "type": "code",
+   "lesson": "t4a",
+   "title": "Chu vi và diện tích hình chữ nhật",
+   "difficulty": 1,
+   "hints": [
+    "Chu vi = 2 × (dài + rộng)."
+   ],
+   "part": "homework",
+   "level": 4,
+   "task": "Nhập chiều dài và chiều rộng (số nguyên). In chu vi và diện tích.",
+   "solution": "Console.Write(\"Chieu dai: \");\nint dai = int.Parse(Console.ReadLine());\nConsole.Write(\"Chieu rong: \");\nint rong = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Chu vi: {2 * (dai + rong)}\");\nConsole.WriteLine($\"Dien tich: {dai * rong}\");",
+   "expect": "Chieu dai: [[8]]\nChieu rong: [[5]]\nChu vi: 26\nDien tich: 40",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "4.8",
+   "type": "code",
+   "lesson": "t4b",
+   "title": "Hóa đơn tiền điện",
+   "difficulty": 2,
+   "hints": [
+    "Thuế = tiền điện × 10 / 100. Dùng `decimal` cho tiền."
+   ],
+   "part": "homework",
+   "level": 4,
+   "task": "Nhập số kWh đã dùng. Đơn giá 2.500 đồng/kWh, thuế VAT 10%. In tiền điện, tiền thuế và tổng cộng, có phân cách hàng nghìn.",
+   "solution": "Console.Write(\"So kWh: \");\nint kwh = int.Parse(Console.ReadLine());\ndecimal tien = kwh * 2500m;\ndecimal vat = tien * 10 / 100;\nConsole.WriteLine($\"Tien dien: {tien:N0}\");\nConsole.WriteLine($\"VAT 10%: {vat:N0}\");\nConsole.WriteLine($\"Tong cong: {tien + vat:N0}\");",
+   "expect": "So kWh: [[120]]\nTien dien: 300,000\nVAT 10%: 30,000\nTong cong: 330,000",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "4.9",
+   "type": "code",
+   "lesson": "t4a",
+   "title": "Đổi phút ra giờ",
+   "difficulty": 1,
+   "hints": [
+    "Giờ = phút / 60, phút còn lại = phút % 60."
+   ],
+   "part": "homework",
+   "level": 4,
+   "task": "Nhập tổng số phút, in ra số giờ và số phút còn lại.",
+   "solution": "Console.Write(\"Tong so phut: \");\nint phut = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"{phut} phut = {phut / 60} gio {phut % 60} phut\");",
+   "expect": "Tong so phut: [[135]]\n135 phut = 2 gio 15 phut",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "4.10",
+   "type": "fix",
+   "lesson": "t4a",
+   "title": "Sửa lỗi: chuỗi không thành số",
+   "difficulty": 1,
+   "hints": [
+    "`Console.ReadLine()` luôn trả về kiểu gì? Biến `tuoi` cần kiểu gì?"
+   ],
+   "part": "homework",
+   "level": 4,
+   "task": "Rider gạch đỏ dòng 2. Sửa để chương trình chạy đúng.",
+   "starter": "Console.Write(\"Nhap tuoi: \");\nint tuoi = Console.ReadLine();\nConsole.WriteLine($\"Nam sau ban {tuoi + 1} tuoi\");",
+   "solution": "Console.Write(\"Nhap tuoi: \");\nint tuoi = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Nam sau ban {tuoi + 1} tuoi\");",
+   "expect": "Nhap tuoi: [[20]]\nNam sau ban 21 tuoi",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "4.11",
+   "type": "code",
+   "lesson": "t4b",
+   "title": "Hóa đơn căn lề",
+   "difficulty": 2,
+   "hints": [
+    "`{mon1,-12}{gia1,10:N0}`"
+   ],
+   "part": "homework",
+   "level": 4,
+   "task": "In hóa đơn 3 dòng: tên món căn trái rộng 12 ký tự, số tiền căn phải rộng 10 ký tự có phân cách hàng nghìn.",
+   "starter": "string mon1 = \"Ca phe\", mon2 = \"Banh mi\";\nint gia1 = 35000, gia2 = 20000;",
+   "solution": "string mon1 = \"Ca phe\", mon2 = \"Banh mi\";\nint gia1 = 35000, gia2 = 20000;\nConsole.WriteLine($\"{mon1,-12}{gia1,10:N0}\");\nConsole.WriteLine($\"{mon2,-12}{gia2,10:N0}\");\nConsole.WriteLine($\"{\"Tong\",-12}{gia1 + gia2,10:N0}\");",
+   "expect": "Ca phe          35,000\nBanh mi         20,000\nTong            55,000",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
    "id": "4.1",
    "type": "code",
    "lesson": "t4a",
@@ -1291,6 +1989,120 @@
    "solution": "string n1 = \"An\", n2 = \"Binh\";\ndouble d1 = 8.5, d2 = 10;\nConsole.WriteLine($\"{\"Ten\",-10}{\"Diem\",6}\");\nConsole.WriteLine($\"{n1,-10}{d1,6:F1}\");\nConsole.WriteLine($\"{n2,-10}{d2,6:F1}\");",
    "expect": "Ten         Diem\nAn           8.5\nBinh        10.0",
    "key": false,
+   "pasteCheck": true
+  },
+  {
+   "id": "5.9",
+   "type": "code",
+   "lesson": "t5a",
+   "title": "Phân loại tam giác",
+   "difficulty": 2,
+   "hints": [
+    "Tam giác vuông: bình phương một cạnh bằng tổng bình phương hai cạnh kia — phải kiểm tra cả 3 trường hợp."
+   ],
+   "part": "homework",
+   "level": 5,
+   "task": "Nhập 3 cạnh (số nguyên dương). In một trong các kết quả, xét theo thứ tự: `Khong phai tam giac` (tổng 2 cạnh bất kỳ không lớn hơn cạnh còn lại), `Tam giac deu`, `Tam giac can`, `Tam giac vuong`, `Tam giac thuong`.",
+   "solution": "Console.Write(\"a = \"); int a = int.Parse(Console.ReadLine());\nConsole.Write(\"b = \"); int b = int.Parse(Console.ReadLine());\nConsole.Write(\"c = \"); int c = int.Parse(Console.ReadLine());\nif (a + b <= c || a + c <= b || b + c <= a) Console.WriteLine(\"Khong phai tam giac\");\nelse if (a == b && b == c) Console.WriteLine(\"Tam giac deu\");\nelse if (a == b || b == c || a == c) Console.WriteLine(\"Tam giac can\");\nelse if (a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a) Console.WriteLine(\"Tam giac vuong\");\nelse Console.WriteLine(\"Tam giac thuong\");",
+   "expect": "a = [[3]]\nb = [[4]]\nc = [[5]]\nTam giac vuong",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "5.10",
+   "type": "code",
+   "lesson": "t5a",
+   "title": "Chỉ số BMI",
+   "difficulty": 2,
+   "hints": [
+    "Đổi cm ra mét: `double m = cm / 100.0;` (chia cho `100.0` để có phần lẻ)."
+   ],
+   "part": "homework",
+   "level": 5,
+   "task": "Nhập cân nặng (kg) và chiều cao (cm), đều là số nguyên. BMI = cân nặng / (chiều cao tính bằng mét)². In BMI 2 chữ số lẻ và phân loại: dưới 18.5 `Gay`, dưới 25 `Binh thuong`, dưới 30 `Thua can`, còn lại `Beo phi`.",
+   "solution": "Console.Write(\"Can nang (kg): \");\nint kg = int.Parse(Console.ReadLine());\nConsole.Write(\"Chieu cao (cm): \");\nint cm = int.Parse(Console.ReadLine());\ndouble m = cm / 100.0;\ndouble bmi = kg / (m * m);\nstring loai;\nif (bmi < 18.5) loai = \"Gay\";\nelse if (bmi < 25) loai = \"Binh thuong\";\nelse if (bmi < 30) loai = \"Thua can\";\nelse loai = \"Beo phi\";\nConsole.WriteLine($\"BMI: {bmi:F2} - {loai}\");",
+   "expect": "Can nang (kg): [[60]]\nChieu cao (cm): [[170]]\nBMI: 20.76 - Binh thuong",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "5.11",
+   "type": "code",
+   "lesson": "t5b",
+   "title": "Phân loại ký tự",
+   "difficulty": 1,
+   "hints": [
+    "Lấy ký tự đầu của chuỗi nhập: `char ch = Console.ReadLine()[0];` rồi dùng `char.IsLetter`, `char.IsDigit`."
+   ],
+   "part": "homework",
+   "level": 5,
+   "task": "Nhập một ký tự. In `Chu cai`, `Chu so` hoặc `Ky tu khac`. Dùng toán tử ba ngôi lồng nhau hoặc if.",
+   "solution": "Console.Write(\"Nhap 1 ky tu: \");\nchar ch = Console.ReadLine()[0];\nstring kq = char.IsLetter(ch) ? \"Chu cai\" : char.IsDigit(ch) ? \"Chu so\" : \"Ky tu khac\";\nConsole.WriteLine(kq);",
+   "expect": "Nhap 1 ky tu: [[7]]\nChu so",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "5.12",
+   "type": "code",
+   "lesson": "t5b",
+   "title": "Ngày trong tuần",
+   "difficulty": 1,
+   "hints": [
+    "`6 => \"Thu bay - cuoi tuan\",` và `_ => \"Khong hop le\"`."
+   ],
+   "part": "homework",
+   "level": 5,
+   "task": "Nhập số 1–7 (1 là thứ Hai, 7 là Chủ nhật). Dùng switch expression in tên ngày; thứ Bảy và Chủ nhật thêm ` - cuoi tuan`. Số khác in `Khong hop le`.",
+   "solution": "Console.Write(\"Nhap so: \");\nint d = int.Parse(Console.ReadLine());\nstring ten = d switch\n{\n    1 => \"Thu hai\",\n    2 => \"Thu ba\",\n    3 => \"Thu tu\",\n    4 => \"Thu nam\",\n    5 => \"Thu sau\",\n    6 => \"Thu bay - cuoi tuan\",\n    7 => \"Chu nhat - cuoi tuan\",\n    _ => \"Khong hop le\"\n};\nConsole.WriteLine(ten);",
+   "expect": "Nhap so: [[7]]\nChu nhat - cuoi tuan",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "5.13",
+   "type": "read",
+   "lesson": "t5a",
+   "title": "Đọc code: AND và OR",
+   "difficulty": 2,
+   "hints": [],
+   "options": [
+    "True",
+    "False",
+    "Báo lỗi",
+    "5"
+   ],
+   "answer": 0,
+   "part": "homework",
+   "level": 5,
+   "question": "In ra gì?",
+   "code": "int x = 5;\nbool r = x > 3 && x < 5 || x == 5;\nConsole.WriteLine(r);",
+   "why": "`&&` được tính trước `||`. `x > 3 && x < 5` là True && False = False. Sau đó False `||` (x == 5 là True) = True.",
+   "key": false,
+   "extra": true,
+   "pasteCheck": false
+  },
+  {
+   "id": "5.14",
+   "type": "fix",
+   "lesson": "t5a",
+   "title": "Sửa lỗi: = và ==",
+   "difficulty": 1,
+   "hints": [
+    "`=` là gán giá trị, còn so sánh bằng thì viết thế nào?"
+   ],
+   "part": "homework",
+   "level": 5,
+   "task": "Rider báo lỗi ở dòng `if`. Sửa để chương trình chạy đúng.",
+   "starter": "Console.Write(\"Nhap diem: \");\nint diem = int.Parse(Console.ReadLine());\nif (diem = 10)\n    Console.WriteLine(\"Diem tuyet doi!\");\nelse\n    Console.WriteLine(\"Co gang them nhe\");",
+   "solution": "Console.Write(\"Nhap diem: \");\nint diem = int.Parse(Console.ReadLine());\nif (diem == 10)\n    Console.WriteLine(\"Diem tuyet doi!\");\nelse\n    Console.WriteLine(\"Co gang them nhe\");",
+   "expect": "Nhap diem: [[10]]\nDiem tuyet doi!",
+   "key": false,
+   "extra": true,
    "pasteCheck": true
   },
   {
@@ -1437,6 +2249,137 @@
    "expect": "Nhap so nguyen: [[abc]]\nDu lieu khong hop le",
    "key": false,
    "pasteCheck": true
+  },
+  {
+   "id": "6.12",
+   "type": "code",
+   "lesson": "t6a",
+   "title": "Tổng các số chẵn",
+   "difficulty": 1,
+   "hints": [
+    "Cho `i` bắt đầu từ 2 và tăng mỗi lần 2: `i += 2`."
+   ],
+   "part": "homework",
+   "level": 6,
+   "task": "Nhập n, tính tổng các số chẵn từ 1 đến n.",
+   "solution": "Console.Write(\"Nhap n: \");\nint n = int.Parse(Console.ReadLine());\nint sum = 0;\nfor (int i = 2; i <= n; i += 2) sum += i;\nConsole.WriteLine($\"Tong so chan = {sum}\");",
+   "expect": "Nhap n: [[10]]\nTong so chan = 30",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "6.13",
+   "type": "code",
+   "lesson": "t6a",
+   "title": "Giai thừa",
+   "difficulty": 1,
+   "hints": [
+    "Biến tích bắt đầu bằng 1 (không phải 0)."
+   ],
+   "part": "homework",
+   "level": 6,
+   "task": "Nhập n, tính n! = 1 × 2 × ... × n. Dùng kiểu `long` vì kết quả lớn rất nhanh.",
+   "solution": "Console.Write(\"Nhap n: \");\nint n = int.Parse(Console.ReadLine());\nlong p = 1;\nfor (int i = 2; i <= n; i++) p *= i;\nConsole.WriteLine($\"{n}! = {p}\");",
+   "expect": "Nhap n: [[6]]\n6! = 720",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "6.14",
+   "type": "code",
+   "lesson": "t6a",
+   "title": "Đếm và cộng chữ số",
+   "difficulty": 2,
+   "hints": [
+    "Mỗi vòng: lấy `n % 10` cộng vào tổng, rồi `n /= 10`, tăng biến đếm."
+   ],
+   "part": "homework",
+   "level": 6,
+   "task": "Nhập số nguyên dương, dùng `while` đếm số chữ số và tính tổng các chữ số.",
+   "solution": "Console.Write(\"Nhap so: \");\nint n = int.Parse(Console.ReadLine());\nint count = 0, sum = 0;\nwhile (n > 0)\n{\n    sum += n % 10;\n    n /= 10;\n    count++;\n}\nConsole.WriteLine($\"So chu so: {count}\");\nConsole.WriteLine($\"Tong chu so: {sum}\");",
+   "expect": "Nhap so: [[90210]]\nSo chu so: 5\nTong chu so: 12",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "6.15",
+   "type": "code",
+   "lesson": "t6b",
+   "title": "Hình vuông rỗng",
+   "difficulty": 2,
+   "hints": [
+    "Ô (hàng, cột) là `*` khi nằm ở hàng đầu, hàng cuối, cột đầu hoặc cột cuối."
+   ],
+   "part": "homework",
+   "level": 6,
+   "task": "Nhập n, in hình vuông rỗng cạnh n bằng dấu `*`. Với n = 4:\n```text\n****\n*  *\n*  *\n****\n```",
+   "solution": "Console.Write(\"Nhap n: \");\nint n = int.Parse(Console.ReadLine());\nfor (int r = 0; r < n; r++)\n{\n    for (int c = 0; c < n; c++)\n        Console.Write(r == 0 || r == n - 1 || c == 0 || c == n - 1 ? \"*\" : \" \");\n    Console.WriteLine();\n}",
+   "expect": "Nhap n: [[4]]\n****\n*  *\n*  *\n****",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "6.16",
+   "type": "code",
+   "lesson": "t6a",
+   "title": "Liệt kê ước số",
+   "difficulty": 1,
+   "hints": [
+    "`i` là ước của n khi `n % i == 0`."
+   ],
+   "part": "homework",
+   "level": 6,
+   "task": "Nhập n, in tất cả ước số dương của n trên một dòng, sau đó in số lượng ước.",
+   "solution": "Console.Write(\"Nhap n: \");\nint n = int.Parse(Console.ReadLine());\nint count = 0;\nfor (int i = 1; i <= n; i++)\n{\n    if (n % i == 0)\n    {\n        Console.Write(i + \" \");\n        count++;\n    }\n}\nConsole.WriteLine();\nConsole.WriteLine($\"So uoc: {count}\");",
+   "expect": "Nhap n: [[18]]\n1 2 3 6 9 18\nSo uoc: 6",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "6.17",
+   "type": "code",
+   "lesson": "t6a",
+   "title": "Đăng nhập tối đa 3 lần",
+   "difficulty": 2,
+   "hints": [
+    "Vòng `for (int lan = 1; lan <= 3; lan++)` và `break` khi đúng. Sau vòng lặp cần biết đã đăng nhập được chưa."
+   ],
+   "part": "homework",
+   "level": 6,
+   "task": "Mật khẩu đúng là `csharp`. Cho nhập tối đa 3 lần. Sai thì báo số lần còn lại; đúng thì in `Dang nhap thanh cong` và dừng; hết 3 lần thì in `Tai khoan bi khoa`.",
+   "solution": "bool ok = false;\nfor (int lan = 1; lan <= 3; lan++)\n{\n    Console.Write(\"Mat khau: \");\n    string mk = Console.ReadLine();\n    if (mk == \"csharp\")\n    {\n        ok = true;\n        break;\n    }\n    if (lan < 3) Console.WriteLine($\"Sai mat khau (con {3 - lan} lan)\");\n}\nConsole.WriteLine(ok ? \"Dang nhap thanh cong\" : \"Tai khoan bi khoa\");",
+   "expect": "Mat khau: [[abc]]\nSai mat khau (con 2 lan)\nMat khau: [[123]]\nSai mat khau (con 1 lan)\nMat khau: [[csharp]]\nDang nhap thanh cong",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "6.18",
+   "type": "read",
+   "lesson": "t6b",
+   "title": "Đọc code: continue và break",
+   "difficulty": 2,
+   "hints": [],
+   "options": [
+    "1 3 5 7",
+    "1 3 5 7 9",
+    "2 4 6",
+    "1 2 3 4 5 6 7"
+   ],
+   "answer": 0,
+   "part": "homework",
+   "level": 6,
+   "question": "In ra gì?",
+   "code": "for (int i = 1; i <= 10; i++)\n{\n    if (i % 2 == 0) continue;\n    if (i > 7) break;\n    Console.Write(i + \" \");\n}",
+   "why": "Số chẵn bị `continue` bỏ qua. Số lẻ đầu tiên lớn hơn 7 là 9, gặp `break` nên dừng trước khi in.",
+   "key": false,
+   "extra": true,
+   "pasteCheck": false
   },
   {
    "id": "6.1",
@@ -1639,6 +2582,120 @@
    "pasteCheck": false
   },
   {
+   "id": "7.8",
+   "type": "code",
+   "lesson": "t7a",
+   "title": "Đếm số dương, âm, số 0",
+   "difficulty": 1,
+   "hints": [
+    "Ba biến đếm, một vòng `foreach`, một chuỗi `if / else if / else`."
+   ],
+   "part": "homework",
+   "level": 7,
+   "task": "Với mảng cho sẵn, đếm có bao nhiêu số dương, số âm và số 0.",
+   "starter": "int[] a = { 4, -2, 0, 7, -5, 0, 3 };",
+   "solution": "int[] a = { 4, -2, 0, 7, -5, 0, 3 };\nint duong = 0, am = 0, khong = 0;\nforeach (int x in a)\n{\n    if (x > 0) duong++;\n    else if (x < 0) am++;\n    else khong++;\n}\nConsole.WriteLine($\"Duong: {duong}\");\nConsole.WriteLine($\"Am: {am}\");\nConsole.WriteLine($\"Bang 0: {khong}\");",
+   "expect": "Duong: 3\nAm: 2\nBang 0: 2",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "7.9",
+   "type": "code",
+   "lesson": "t7a",
+   "title": "Tìm kiếm tuyến tính",
+   "difficulty": 1,
+   "hints": [
+    "Gán `int pos = -1;` trước vòng lặp; tìm thấy thì gán vị trí và `break`."
+   ],
+   "part": "homework",
+   "level": 7,
+   "task": "Nhập một số, tìm trong mảng. Có thì in vị trí đầu tiên, không có thì báo không tìm thấy. Không dùng `Array.IndexOf`.",
+   "starter": "int[] a = { 15, 8, 23, 42, 4, 42 };",
+   "solution": "int[] a = { 15, 8, 23, 42, 4, 42 };\nConsole.Write(\"Can tim: \");\nint x = int.Parse(Console.ReadLine());\nint pos = -1;\nfor (int i = 0; i < a.Length; i++)\n{\n    if (a[i] == x) { pos = i; break; }\n}\nConsole.WriteLine(pos >= 0 ? $\"Tim thay {x} tai vi tri {pos}\" : $\"Khong tim thay {x}\");",
+   "expect": "Can tim: [[42]]\nTim thay 42 tai vi tri 3",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "7.10",
+   "type": "code",
+   "lesson": "t7a",
+   "title": "Gộp hai mảng",
+   "difficulty": 2,
+   "hints": [
+    "Mảng mới dài `a.Length + b.Length`. Phần tử `b[i]` đặt vào vị trí `a.Length + i`."
+   ],
+   "part": "homework",
+   "level": 7,
+   "task": "Tạo mảng mới chứa các phần tử của `a` rồi đến các phần tử của `b`. In mảng mới và độ dài của nó.",
+   "starter": "int[] a = { 1, 3, 5 };\nint[] b = { 2, 4, 6, 8 };",
+   "solution": "int[] a = { 1, 3, 5 };\nint[] b = { 2, 4, 6, 8 };\nint[] c = new int[a.Length + b.Length];\nfor (int i = 0; i < a.Length; i++) c[i] = a[i];\nfor (int i = 0; i < b.Length; i++) c[a.Length + i] = b[i];\nConsole.WriteLine(string.Join(\" \", c));\nConsole.WriteLine($\"Do dai: {c.Length}\");",
+   "expect": "1 3 5 2 4 6 8\nDo dai: 7",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "7.11",
+   "type": "code",
+   "lesson": "t7b",
+   "title": "Ma trận chuyển vị",
+   "difficulty": 2,
+   "hints": [
+    "Ma trận mới `t[c, r] = m[r, c]`, kích thước `new int[m.GetLength(1), m.GetLength(0)]`."
+   ],
+   "part": "homework",
+   "level": 7,
+   "task": "Cho ma trận 2 hàng 3 cột. Tạo ma trận chuyển vị (3 hàng 2 cột: hàng thành cột) và in ra.",
+   "starter": "int[,] m = {\n    { 1, 2, 3 },\n    { 4, 5, 6 }\n};",
+   "solution": "int[,] m = {\n    { 1, 2, 3 },\n    { 4, 5, 6 }\n};\nint rows = m.GetLength(0), cols = m.GetLength(1);\nint[,] t = new int[cols, rows];\nfor (int r = 0; r < rows; r++)\n    for (int c = 0; c < cols; c++)\n        t[c, r] = m[r, c];\nfor (int r = 0; r < cols; r++)\n{\n    for (int c = 0; c < rows; c++)\n        Console.Write(t[r, c] + (c < rows - 1 ? \" \" : \"\"));\n    Console.WriteLine();\n}",
+   "expect": "1 4\n2 5\n3 6",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "7.12",
+   "type": "code",
+   "lesson": "t7a",
+   "title": "Xoay mảng sang trái",
+   "difficulty": 2,
+   "hints": [
+    "Giữ `a[0]` trong biến tạm, dời `a[i] = a[i + 1]`, cuối cùng đặt biến tạm vào ô cuối."
+   ],
+   "part": "homework",
+   "level": 7,
+   "task": "Dịch mọi phần tử sang trái một vị trí, phần tử đầu tiên chuyển xuống cuối. Làm trực tiếp trên mảng.",
+   "starter": "int[] a = { 1, 2, 3, 4, 5 };",
+   "solution": "int[] a = { 1, 2, 3, 4, 5 };\nint first = a[0];\nfor (int i = 0; i < a.Length - 1; i++) a[i] = a[i + 1];\na[a.Length - 1] = first;\nConsole.WriteLine(string.Join(\" \", a));",
+   "expect": "2 3 4 5 1",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "7.13",
+   "type": "fix",
+   "lesson": "t7a",
+   "title": "Sửa lỗi: vượt chỉ số mảng",
+   "difficulty": 1,
+   "hints": [
+    "Mảng 4 phần tử có chỉ số lớn nhất là bao nhiêu? Vòng lặp đang chạy đến đâu?"
+   ],
+   "part": "homework",
+   "level": 7,
+   "task": "Chương trình sập với `IndexOutOfRangeException`. Sửa để in đúng tổng.",
+   "starter": "int[] a = { 2, 4, 6, 8 };\nint sum = 0;\nfor (int i = 0; i <= a.Length; i++)\n    sum += a[i];\nConsole.WriteLine($\"Tong = {sum}\");",
+   "solution": "int[] a = { 2, 4, 6, 8 };\nint sum = 0;\nfor (int i = 0; i < a.Length; i++)\n    sum += a[i];\nConsole.WriteLine($\"Tong = {sum}\");",
+   "expect": "Tong = 20",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
    "id": "7.1",
    "type": "code",
    "lesson": "t7a",
@@ -1770,6 +2827,121 @@
    "pasteCheck": true
   },
   {
+   "id": "8.8",
+   "type": "code",
+   "lesson": "t8a",
+   "title": "Đếm một ký tự",
+   "difficulty": 1,
+   "hints": [
+    "`IndexOf('a')` và `LastIndexOf('a')`."
+   ],
+   "part": "homework",
+   "level": 8,
+   "task": "Đếm ký tự `a` xuất hiện bao nhiêu lần trong chuỗi `banana`, và in vị trí lần xuất hiện đầu tiên, cuối cùng.",
+   "solution": "string s = \"banana\";\nint count = 0;\nforeach (char c in s) if (c == 'a') count++;\nConsole.WriteLine($\"So lan: {count}\");\nConsole.WriteLine($\"Dau tien: {s.IndexOf('a')}\");\nConsole.WriteLine($\"Cuoi cung: {s.LastIndexOf('a')}\");",
+   "expect": "So lan: 3\nDau tien: 1\nCuoi cung: 5",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "8.9",
+   "type": "code",
+   "lesson": "t8a",
+   "title": "Tạo tên đăng nhập",
+   "difficulty": 2,
+   "hints": [
+    "Tách bằng `Split(' ')`: tên chính là phần cuối cùng `parts[parts.Length - 1]`.",
+    "Lấy chữ đầu của từng phần trước đó: `parts[i][0]`, cuối cùng `.ToLower()`."
+   ],
+   "part": "homework",
+   "level": 8,
+   "task": "Từ họ tên `Nguyen Van An`, tạo tên đăng nhập: tên chính viết thường + chữ cái đầu của các phần còn lại.",
+   "solution": "string hoTen = \"Nguyen Van An\";\nstring[] parts = hoTen.Split(' ');\nstring user = parts[parts.Length - 1];\nfor (int i = 0; i < parts.Length - 1; i++) user += parts[i][0];\nConsole.WriteLine($\"Ho ten: {hoTen}\");\nConsole.WriteLine($\"Ten dang nhap: {user.ToLower()}\");",
+   "expect": "Ho ten: Nguyen Van An\nTen dang nhap: annv",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "8.10",
+   "type": "code",
+   "lesson": "t8b",
+   "title": "Kiểm tra mật khẩu mạnh",
+   "difficulty": 2,
+   "hints": [
+    "Duyệt từng ký tự, bật các cờ `bool coHoa, coThuong, coSo` bằng `char.IsUpper`, `char.IsLower`, `char.IsDigit`."
+   ],
+   "part": "homework",
+   "level": 8,
+   "task": "Viết đoạn kiểm tra: mật khẩu mạnh khi dài ít nhất 8 ký tự, có chữ hoa, chữ thường và chữ số. Kiểm tra 3 mật khẩu cho sẵn.",
+   "starter": "string[] passwords = { \"abc\", \"hello2026\", \"Hello2026\" };",
+   "solution": "string[] passwords = { \"abc\", \"hello2026\", \"Hello2026\" };\nforeach (string p in passwords)\n{\n    bool coHoa = false, coThuong = false, coSo = false;\n    foreach (char c in p)\n    {\n        if (char.IsUpper(c)) coHoa = true;\n        else if (char.IsLower(c)) coThuong = true;\n        else if (char.IsDigit(c)) coSo = true;\n    }\n    bool manh = p.Length >= 8 && coHoa && coThuong && coSo;\n    Console.WriteLine($\"{p}: {(manh ? \"Manh\" : \"Yeu\")}\");\n}",
+   "expect": "abc: Yeu\nhello2026: Yeu\nHello2026: Manh",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "8.11",
+   "type": "code",
+   "lesson": "t8a",
+   "title": "Đảo thứ tự các từ",
+   "difficulty": 1,
+   "hints": [
+    "`Split(' ')`, đảo mảng bằng `Array.Reverse`, ghép lại bằng `string.Join(\" \", ...)`."
+   ],
+   "part": "homework",
+   "level": 8,
+   "task": "Đảo ngược thứ tự các từ trong câu (không đảo chữ cái bên trong từ).",
+   "solution": "string s = \"Hoc C# moi ngay\";\nstring[] words = s.Split(' ');\nArray.Reverse(words);\nConsole.WriteLine(s);\nConsole.WriteLine(string.Join(\" \", words));",
+   "expect": "Hoc C# moi ngay\nngay moi C# Hoc",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "8.12",
+   "type": "code",
+   "lesson": "t8b",
+   "title": "Nén chuỗi",
+   "difficulty": 3,
+   "hints": [
+    "Duyệt chuỗi, đếm số ký tự giống ký tự đang xét; khi gặp ký tự khác (hoặc hết chuỗi) thì ghi ra và đếm lại."
+   ],
+   "part": "homework",
+   "level": 8,
+   "task": "Nén chuỗi bằng cách ghi ký tự kèm số lần lặp liên tiếp. Ví dụ `aaabccdddd` → `a3b1c2d4`. Dùng `StringBuilder`.",
+   "solution": "using System.Text;\n\nstring s = \"aaabccdddd\";\nvar sb = new StringBuilder();\nint count = 1;\nfor (int i = 1; i <= s.Length; i++)\n{\n    if (i < s.Length && s[i] == s[i - 1]) count++;\n    else\n    {\n        sb.Append(s[i - 1]).Append(count);\n        count = 1;\n    }\n}\nConsole.WriteLine($\"{s} -> {sb}\");",
+   "expect": "aaabccdddd -> a3b1c2d4",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "8.13",
+   "type": "read",
+   "lesson": "t8a",
+   "title": "Đọc code: Substring",
+   "difficulty": 2,
+   "hints": [],
+   "options": [
+    "nology",
+    "hnolog",
+    "nologymag",
+    "techno"
+   ],
+   "answer": 0,
+   "part": "homework",
+   "level": 8,
+   "question": "In ra gì?",
+   "code": "string s = \"technologymag\";\nConsole.WriteLine(s.Substring(4, 6));",
+   "why": "Chỉ số bắt đầu từ 0: t(0) e(1) c(2) h(3) n(4). `Substring(4, 6)` lấy 6 ký tự bắt đầu từ vị trí 4: \"nology\".",
+   "key": false,
+   "extra": true,
+   "pasteCheck": false
+  },
+  {
    "id": "8.1",
    "type": "code",
    "lesson": "t8a",
@@ -1896,6 +3068,97 @@
    "why": "`ToUpper()` trả về chuỗi **mới**, không sửa `s`. Muốn đổi phải gán lại: `s = s.ToUpper();`.",
    "key": false,
    "pasteCheck": false
+  },
+  {
+   "id": "9.9",
+   "type": "code",
+   "lesson": "t9a",
+   "title": "Tổ hợp chập k",
+   "difficulty": 2,
+   "hints": [
+    "`Combination` gọi lại `Factorial` 3 lần."
+   ],
+   "part": "homework",
+   "level": 9,
+   "task": "Viết hàm `Factorial(int n)` (trả `long`) và hàm `Combination(int n, int k)` = n! / (k! × (n−k)!). In C(5, 2) và C(10, 3).",
+   "solution": "Console.WriteLine($\"C(5, 2) = {Combination(5, 2)}\");\nConsole.WriteLine($\"C(10, 3) = {Combination(10, 3)}\");\n\nstatic long Factorial(int n)\n{\n    long p = 1;\n    for (int i = 2; i <= n; i++) p *= i;\n    return p;\n}\n\nstatic long Combination(int n, int k) => Factorial(n) / (Factorial(k) * Factorial(n - k));",
+   "expect": "C(5, 2) = 10\nC(10, 3) = 120",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "9.10",
+   "type": "code",
+   "lesson": "t9a",
+   "title": "Hàm có tham số mặc định",
+   "difficulty": 2,
+   "hints": [
+    "Giá sau giảm = price − price × percent / 100."
+   ],
+   "part": "homework",
+   "level": 9,
+   "task": "Viết hàm `PriceAfterDiscount(decimal price, decimal percent = 10)` trả giá sau giảm. Gọi với giá 200.000 theo 3 cách: không truyền phần trăm, truyền 25, và truyền bằng tên tham số `percent: 0`.",
+   "solution": "Console.WriteLine(PriceAfterDiscount(200000));\nConsole.WriteLine(PriceAfterDiscount(200000, 25));\nConsole.WriteLine(PriceAfterDiscount(200000, percent: 0));\n\nstatic decimal PriceAfterDiscount(decimal price, decimal percent = 10) => price - price * percent / 100;",
+   "expect": "180000\n150000\n200000",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "9.11",
+   "type": "code",
+   "lesson": "t9b",
+   "title": "Lũy thừa bằng đệ quy",
+   "difficulty": 2,
+   "hints": [
+    "Điều kiện dừng: `n == 0` trả về 1. Còn lại: `a * Power(a, n - 1)`."
+   ],
+   "part": "homework",
+   "level": 9,
+   "task": "Viết hàm đệ quy `Power(int a, int n)` tính a^n (n ≥ 0), không dùng `Math.Pow`.",
+   "solution": "Console.WriteLine($\"2^10 = {Power(2, 10)}\");\nConsole.WriteLine($\"3^4 = {Power(3, 4)}\");\nConsole.WriteLine($\"5^0 = {Power(5, 0)}\");\n\nstatic int Power(int a, int n) => n == 0 ? 1 : a * Power(a, n - 1);",
+   "expect": "2^10 = 1024\n3^4 = 81\n5^0 = 1",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "9.12",
+   "type": "code",
+   "lesson": "t9b",
+   "title": "Ước chung lớn nhất",
+   "difficulty": 2,
+   "hints": [
+    "`static int Gcd(int a, int b) => b == 0 ? a : Gcd(b, a % b);`"
+   ],
+   "part": "homework",
+   "level": 9,
+   "task": "Viết hàm đệ quy `Gcd(a, b)` theo thuật toán Euclid (Gcd(a, 0) = a; Gcd(a, b) = Gcd(b, a % b)) và hàm `Lcm(a, b) = a / Gcd(a, b) * b`.",
+   "solution": "Console.WriteLine($\"UCLN(48, 18) = {Gcd(48, 18)}\");\nConsole.WriteLine($\"BCNN(48, 18) = {Lcm(48, 18)}\");\n\nstatic int Gcd(int a, int b) => b == 0 ? a : Gcd(b, a % b);\nstatic int Lcm(int a, int b) => a / Gcd(a, b) * b;",
+   "expect": "UCLN(48, 18) = 6\nBCNN(48, 18) = 144",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "9.13",
+   "type": "code",
+   "lesson": "t9b",
+   "title": "Một hàm, ba kết quả",
+   "difficulty": 2,
+   "hints": [
+    "Gán `min = max = a[0];` trước khi duyệt."
+   ],
+   "part": "homework",
+   "level": 9,
+   "task": "Viết hàm `double Stats(int[] a, out int min, out int max)` trả về trung bình và đưa min, max qua `out`.",
+   "starter": "int[] scores = { 7, 9, 4, 10, 6 };\ndouble avg = Stats(scores, out int min, out int max);\nConsole.WriteLine($\"Min {min}, max {max}, trung binh {avg:F1}\");",
+   "solution": "int[] scores = { 7, 9, 4, 10, 6 };\ndouble avg = Stats(scores, out int min, out int max);\nConsole.WriteLine($\"Min {min}, max {max}, trung binh {avg:F1}\");\n\nstatic double Stats(int[] a, out int min, out int max)\n{\n    min = max = a[0];\n    int sum = 0;\n    foreach (int x in a)\n    {\n        if (x < min) min = x;\n        if (x > max) max = x;\n        sum += x;\n    }\n    return (double)sum / a.Length;\n}",
+   "expect": "Min 4, max 10, trung binh 7.2",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
   },
   {
    "id": "9.1",
@@ -2046,6 +3309,97 @@
    "pasteCheck": false
   },
   {
+   "id": "10.9",
+   "type": "code",
+   "lesson": "t10a",
+   "title": "Danh sách mua sắm",
+   "difficulty": 1,
+   "hints": [
+    "`Add`, `Remove`, `Sort`, `Count`."
+   ],
+   "part": "homework",
+   "level": 10,
+   "task": "Tạo `List<string>` gồm `Trung`, `Sua`, `Banh mi`. Thêm `Ca phe`, xóa `Sua`, sắp xếp A→Z rồi in số món và từng món.",
+   "solution": "var list = new List<string> { \"Trung\", \"Sua\", \"Banh mi\" };\nlist.Add(\"Ca phe\");\nlist.Remove(\"Sua\");\nlist.Sort();\nConsole.WriteLine($\"Co {list.Count} mon:\");\nforeach (var item in list) Console.WriteLine($\"- {item}\");",
+   "expect": "Co 3 mon:\n- Banh mi\n- Ca phe\n- Trung",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "10.10",
+   "type": "code",
+   "lesson": "t10b",
+   "title": "Đếm từ khác nhau",
+   "difficulty": 1,
+   "hints": [
+    "Thêm `w.ToLower()` vào HashSet; HashSet tự bỏ phần tử trùng."
+   ],
+   "part": "homework",
+   "level": 10,
+   "task": "Đếm câu có bao nhiêu từ khác nhau (không phân biệt hoa thường) bằng `HashSet<string>`.",
+   "solution": "string text = \"Hoc code hoc code va hoc tiep\";\nstring[] words = text.Split(' ');\nvar set = new HashSet<string>();\nforeach (var w in words) set.Add(w.ToLower());\nConsole.WriteLine($\"Tong so tu: {words.Length}\");\nConsole.WriteLine($\"So tu khac nhau: {set.Count}\");",
+   "expect": "Tong so tu: 7\nSo tu khac nhau: 4",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "10.11",
+   "type": "code",
+   "lesson": "t10b",
+   "title": "Hàng đợi khách hàng",
+   "difficulty": 2,
+   "hints": [
+    "`Enqueue` vào hàng, `Dequeue` phục vụ, `Peek` xem người đầu hàng."
+   ],
+   "part": "homework",
+   "level": 10,
+   "task": "Dùng `Queue<string>`: 3 khách `An`, `Binh`, `Chi` lần lượt vào hàng. Phục vụ 2 người (in tên), sau đó `Dung` vào hàng. In số người còn chờ và người đứng đầu hàng.",
+   "solution": "var q = new Queue<string>();\nq.Enqueue(\"An\");\nq.Enqueue(\"Binh\");\nq.Enqueue(\"Chi\");\nConsole.WriteLine($\"Phuc vu: {q.Dequeue()}\");\nConsole.WriteLine($\"Phuc vu: {q.Dequeue()}\");\nq.Enqueue(\"Dung\");\nConsole.WriteLine($\"Con cho: {q.Count}\");\nConsole.WriteLine($\"Dau hang: {q.Peek()}\");",
+   "expect": "Phuc vu: An\nPhuc vu: Binh\nCon cho: 2\nDau hang: Chi",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "10.12",
+   "type": "code",
+   "lesson": "t10b",
+   "title": "Đảo chuỗi bằng Stack",
+   "difficulty": 1,
+   "hints": [
+    "Stack lấy ra theo thứ tự ngược lại thứ tự đưa vào."
+   ],
+   "part": "homework",
+   "level": 10,
+   "task": "Đẩy từng ký tự của chuỗi vào `Stack<char>`, sau đó lấy ra lần lượt để tạo chuỗi đảo ngược.",
+   "solution": "string s = \"CSharp\";\nvar st = new Stack<char>();\nforeach (char c in s) st.Push(c);\nstring rev = \"\";\nwhile (st.Count > 0) rev += st.Pop();\nConsole.WriteLine($\"{s} -> {rev}\");",
+   "expect": "CSharp -> prahSC",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "10.13",
+   "type": "code",
+   "lesson": "t10b",
+   "title": "Điểm trung bình theo môn",
+   "difficulty": 3,
+   "hints": [
+    "Chưa có khóa thì tạo danh sách mới: `if (!d.ContainsKey(m)) d[m] = new List<double>();`"
+   ],
+   "part": "homework",
+   "level": 10,
+   "task": "Dùng `Dictionary<string, List<double>>` lưu điểm từng môn. Thêm điểm theo danh sách cho sẵn, rồi in điểm trung bình mỗi môn (1 chữ số lẻ) theo thứ tự xuất hiện.",
+   "starter": "string[] mon = { \"Toan\", \"Van\", \"Toan\", \"Anh\", \"Van\", \"Toan\" };\ndouble[] diem = { 8, 7, 9, 6.5, 8, 10 };",
+   "solution": "string[] mon = { \"Toan\", \"Van\", \"Toan\", \"Anh\", \"Van\", \"Toan\" };\ndouble[] diem = { 8, 7, 9, 6.5, 8, 10 };\nvar d = new Dictionary<string, List<double>>();\nfor (int i = 0; i < mon.Length; i++)\n{\n    if (!d.ContainsKey(mon[i])) d[mon[i]] = new List<double>();\n    d[mon[i]].Add(diem[i]);\n}\nforeach (var kv in d)\n{\n    double sum = 0;\n    foreach (var x in kv.Value) sum += x;\n    Console.WriteLine($\"{kv.Key}: {sum / kv.Value.Count:F1}\");\n}",
+   "expect": "Toan: 9.0\nVan: 7.5\nAnh: 6.5",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
    "id": "10.1",
    "type": "code",
    "lesson": "t10a",
@@ -2194,6 +3548,83 @@
    "pasteCheck": false
   },
   {
+   "id": "11.7",
+   "type": "code",
+   "lesson": "t11a",
+   "title": "Lớp hình tròn",
+   "difficulty": 1,
+   "hints": [
+    "Diện tích πr², chu vi 2πr."
+   ],
+   "part": "homework",
+   "level": 11,
+   "task": "Tạo class `Circle` có property `Radius`, constructor và hai method `Area()`, `Perimeter()` (dùng `Math.PI`). In kết quả với 2 chữ số lẻ.",
+   "starter": "var c = new Circle(3);\nConsole.WriteLine($\"Ban kinh: {c.Radius}\");\nConsole.WriteLine($\"Dien tich: {c.Area():F2}\");\nConsole.WriteLine($\"Chu vi: {c.Perimeter():F2}\");",
+   "solution": "var c = new Circle(3);\nConsole.WriteLine($\"Ban kinh: {c.Radius}\");\nConsole.WriteLine($\"Dien tich: {c.Area():F2}\");\nConsole.WriteLine($\"Chu vi: {c.Perimeter():F2}\");\n\nclass Circle\n{\n    public double Radius { get; }\n    public Circle(double radius) { Radius = radius; }\n    public double Area() => Math.PI * Radius * Radius;\n    public double Perimeter() => 2 * Math.PI * Radius;\n}",
+   "expect": "Ban kinh: 3\nDien tich: 28.27\nChu vi: 18.85",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "11.8",
+   "type": "code",
+   "lesson": "t11b",
+   "title": "Giỏ hàng",
+   "difficulty": 2,
+   "hints": [
+    "`public decimal Total => Price * Quantity;`",
+    "Tổng giỏ: duyệt danh sách cộng `item.Total`."
+   ],
+   "part": "homework",
+   "level": 11,
+   "task": "Tạo class `CartItem` (Name, Price, Quantity, property tính `Total`) và class `Cart` chứa `List<CartItem>`, method `Add(...)` và property `Total`. In từng dòng và tổng tiền.",
+   "starter": "var cart = new Cart();\ncart.Add(\"But bi\", 5000, 4);\ncart.Add(\"So tay\", 25000, 2);\ncart.Print();",
+   "solution": "var cart = new Cart();\ncart.Add(\"But bi\", 5000, 4);\ncart.Add(\"So tay\", 25000, 2);\ncart.Print();\n\nclass CartItem\n{\n    public string Name { get; }\n    public decimal Price { get; }\n    public int Quantity { get; }\n    public CartItem(string name, decimal price, int quantity) { Name = name; Price = price; Quantity = quantity; }\n    public decimal Total => Price * Quantity;\n}\n\nclass Cart\n{\n    private readonly List<CartItem> items = new List<CartItem>();\n    public void Add(string name, decimal price, int quantity) => items.Add(new CartItem(name, price, quantity));\n    public decimal Total\n    {\n        get\n        {\n            decimal t = 0;\n            foreach (var i in items) t += i.Total;\n            return t;\n        }\n    }\n    public void Print()\n    {\n        foreach (var i in items) Console.WriteLine($\"{i.Name} x{i.Quantity} = {i.Total}\");\n        Console.WriteLine($\"Tong: {Total}\");\n    }\n}",
+   "expect": "But bi x4 = 20000\nSo tay x2 = 50000\nTong: 70000",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "11.9",
+   "type": "code",
+   "lesson": "t11b",
+   "title": "Lớp thời gian",
+   "difficulty": 2,
+   "hints": [
+    "In 2 chữ số: `{Hours:D2}`."
+   ],
+   "part": "homework",
+   "level": 11,
+   "task": "Tạo class `Clock` có `Hours`, `Minutes`, `Seconds`. Constructor nhận tổng số giây trong ngày và tự tách thành giờ/phút/giây. Override `ToString()` để in dạng `hh:mm:ss` (luôn 2 chữ số).",
+   "starter": "Console.WriteLine(new Clock(29109));\nConsole.WriteLine(new Clock(45));",
+   "solution": "Console.WriteLine(new Clock(29109));\nConsole.WriteLine(new Clock(45));\n\nclass Clock\n{\n    public int Hours { get; }\n    public int Minutes { get; }\n    public int Seconds { get; }\n    public Clock(int totalSeconds)\n    {\n        Hours = totalSeconds / 3600;\n        Minutes = totalSeconds % 3600 / 60;\n        Seconds = totalSeconds % 60;\n    }\n    public override string ToString() => $\"{Hours:D2}:{Minutes:D2}:{Seconds:D2}\";\n}",
+   "expect": "08:05:09\n00:00:45",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "11.10",
+   "type": "code",
+   "lesson": "t11a",
+   "title": "Xếp hạng sinh viên",
+   "difficulty": 3,
+   "hints": [
+    "Giả sử `best = list[0]`, so sánh `Score` với từng sinh viên."
+   ],
+   "part": "homework",
+   "level": 11,
+   "task": "Tạo class `Student` (Name, Score). Từ danh sách cho sẵn, tìm sinh viên điểm cao nhất bằng vòng lặp và in số sinh viên đạt (điểm ≥ 5).",
+   "starter": "var list = new List<Student>\n{\n    new Student(\"An\", 7.5),\n    new Student(\"Binh\", 4.0),\n    new Student(\"Chi\", 9.0),\n    new Student(\"Dung\", 5.0)\n};",
+   "solution": "var list = new List<Student>\n{\n    new Student(\"An\", 7.5),\n    new Student(\"Binh\", 4.0),\n    new Student(\"Chi\", 9.0),\n    new Student(\"Dung\", 5.0)\n};\nStudent best = list[0];\nint pass = 0;\nforeach (var s in list)\n{\n    if (s.Score > best.Score) best = s;\n    if (s.Score >= 5) pass++;\n}\nConsole.WriteLine($\"Cao nhat: {best.Name} ({best.Score})\");\nConsole.WriteLine($\"So dat: {pass}/{list.Count}\");\n\nclass Student\n{\n    public string Name { get; }\n    public double Score { get; }\n    public Student(string name, double score) { Name = name; Score = score; }\n}",
+   "expect": "Cao nhat: Chi (9)\nSo dat: 3/4",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
    "id": "11.1",
    "type": "code",
    "lesson": "t11a",
@@ -2305,6 +3736,86 @@
    "code": "var a = new Box(); var b = new Box();\na.Size = 5; Box.Made = 10;\nConsole.WriteLine($\"{b.Size} {Box.Made}\");\n\nclass Box\n{\n    public int Size;\n    public static int Made;\n}",
    "why": "`Size` thuộc từng đối tượng — `b.Size` vẫn là giá trị mặc định 0. `Made` là `static`, dùng chung cho cả class nên là 10.",
    "key": false,
+   "pasteCheck": false
+  },
+  {
+   "id": "12.7",
+   "type": "code",
+   "lesson": "t12a",
+   "title": "Phí cầu đường",
+   "difficulty": 2,
+   "hints": [
+    "`class Truck : Vehicle { public int Axles { get; } ... public override decimal Toll() => 30000 + 10000 * Axles; }`"
+   ],
+   "part": "homework",
+   "level": 12,
+   "task": "Class cha `Vehicle` có `virtual decimal Toll()` trả 30000. `Motorbike` override trả 0, `Truck` (có số trục `Axles`) override trả 30000 + 10000 × số trục. In phí cho từng xe trong mảng.",
+   "starter": "Vehicle[] list = { new Vehicle(), new Motorbike(), new Truck(3) };\nforeach (var v in list)\n    Console.WriteLine($\"{v.GetType().Name}: {v.Toll()}\");",
+   "solution": "Vehicle[] list = { new Vehicle(), new Motorbike(), new Truck(3) };\nforeach (var v in list)\n    Console.WriteLine($\"{v.GetType().Name}: {v.Toll()}\");\n\nclass Vehicle\n{\n    public virtual decimal Toll() => 30000;\n}\n\nclass Motorbike : Vehicle\n{\n    public override decimal Toll() => 0;\n}\n\nclass Truck : Vehicle\n{\n    public int Axles { get; }\n    public Truck(int axles) { Axles = axles; }\n    public override decimal Toll() => 30000 + 10000 * Axles;\n}",
+   "expect": "Vehicle: 30000\nMotorbike: 0\nTruck: 60000",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "12.8",
+   "type": "code",
+   "lesson": "t12b",
+   "title": "Chính sách giảm giá",
+   "difficulty": 2,
+   "hints": [
+    "Không âm: `Math.Max(0, amount - value)`."
+   ],
+   "part": "homework",
+   "level": 12,
+   "task": "Tạo interface `IDiscount` với `decimal Apply(decimal amount)`. Cài đặt `NoDiscount` (giữ nguyên), `PercentDiscount` (giảm theo %), `FixedDiscount` (trừ thẳng số tiền, không âm). Áp dụng cho đơn 500.000.",
+   "starter": "IDiscount[] rules = { new NoDiscount(), new PercentDiscount(20), new FixedDiscount(600000) };\nforeach (var r in rules)\n    Console.WriteLine($\"{r.GetType().Name}: {r.Apply(500000)}\");",
+   "solution": "IDiscount[] rules = { new NoDiscount(), new PercentDiscount(20), new FixedDiscount(600000) };\nforeach (var r in rules)\n    Console.WriteLine($\"{r.GetType().Name}: {r.Apply(500000)}\");\n\ninterface IDiscount\n{\n    decimal Apply(decimal amount);\n}\n\nclass NoDiscount : IDiscount\n{\n    public decimal Apply(decimal amount) => amount;\n}\n\nclass PercentDiscount : IDiscount\n{\n    private readonly decimal percent;\n    public PercentDiscount(decimal percent) { this.percent = percent; }\n    public decimal Apply(decimal amount) => amount - amount * percent / 100;\n}\n\nclass FixedDiscount : IDiscount\n{\n    private readonly decimal value;\n    public FixedDiscount(decimal value) { this.value = value; }\n    public decimal Apply(decimal amount) => Math.Max(0, amount - value);\n}",
+   "expect": "NoDiscount: 500000\nPercentDiscount: 400000\nFixedDiscount: 0",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "12.9",
+   "type": "code",
+   "lesson": "t12b",
+   "title": "Lương toàn thời gian và bán thời gian",
+   "difficulty": 3,
+   "hints": [
+    "Mỗi class con có constructor riêng gọi `: base(name)`."
+   ],
+   "part": "homework",
+   "level": 12,
+   "task": "Abstract class `Staff` (Name, `abstract decimal Salary()`). `FullTime` lương tháng cố định; `PartTime` lương = số giờ × đơn giá giờ. In lương từng người và tổng quỹ lương.",
+   "starter": "var staff = new List<Staff>\n{\n    new FullTime(\"An\", 12000000),\n    new PartTime(\"Binh\", 80, 50000),\n    new PartTime(\"Chi\", 60, 45000)\n};",
+   "solution": "var staff = new List<Staff>\n{\n    new FullTime(\"An\", 12000000),\n    new PartTime(\"Binh\", 80, 50000),\n    new PartTime(\"Chi\", 60, 45000)\n};\ndecimal total = 0;\nforeach (var s in staff)\n{\n    Console.WriteLine($\"{s.Name}: {s.Salary():N0}\");\n    total += s.Salary();\n}\nConsole.WriteLine($\"Tong quy luong: {total:N0}\");\n\nabstract class Staff\n{\n    public string Name { get; }\n    protected Staff(string name) { Name = name; }\n    public abstract decimal Salary();\n}\n\nclass FullTime : Staff\n{\n    private readonly decimal monthly;\n    public FullTime(string name, decimal monthly) : base(name) { this.monthly = monthly; }\n    public override decimal Salary() => monthly;\n}\n\nclass PartTime : Staff\n{\n    private readonly int hours;\n    private readonly decimal rate;\n    public PartTime(string name, int hours, decimal rate) : base(name) { this.hours = hours; this.rate = rate; }\n    public override decimal Salary() => hours * rate;\n}",
+   "expect": "An: 12,000,000\nBinh: 4,000,000\nChi: 2,700,000\nTong quy luong: 18,700,000",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "12.10",
+   "type": "read",
+   "lesson": "t12a",
+   "title": "Đọc code: thứ tự constructor",
+   "difficulty": 2,
+   "hints": [],
+   "options": [
+    "AB",
+    "BA",
+    "B",
+    "A"
+   ],
+   "answer": 0,
+   "part": "homework",
+   "level": 12,
+   "question": "`new B()` in ra gì?",
+   "code": "new B();\n\nclass A\n{\n    public A() { Console.Write(\"A\"); }\n}\nclass B : A\n{\n    public B() { Console.Write(\"B\"); }\n}",
+   "why": "Tạo đối tượng class con thì constructor của class cha luôn chạy trước, rồi mới đến constructor của class con.",
+   "key": false,
+   "extra": true,
    "pasteCheck": false
   },
   {
@@ -2422,6 +3933,62 @@
    "why": "C# chỉ cho kế thừa **một** class nhưng implement **nhiều** interface: `class X : Base, IA, IB`. Interface không khởi tạo được và không chứa field thể hiện.",
    "key": false,
    "pasteCheck": false
+  },
+  {
+   "id": "13.10",
+   "type": "code",
+   "lesson": "t13a",
+   "title": "Nhập lại đến khi đúng",
+   "difficulty": 2,
+   "hints": [
+    "Vòng `while (true)`: bên trong `try { ...; break; } catch (FormatException) { ... }`."
+   ],
+   "part": "homework",
+   "level": 13,
+   "task": "Hỏi một số nguyên. Nếu nhập sai (bắt `FormatException`), in thông báo và hỏi lại cho đến khi đúng.",
+   "solution": "int n;\nwhile (true)\n{\n    Console.Write(\"Nhap so nguyen: \");\n    try\n    {\n        n = int.Parse(Console.ReadLine());\n        break;\n    }\n    catch (FormatException)\n    {\n        Console.WriteLine(\"Khong hop le, nhap lai.\");\n    }\n}\nConsole.WriteLine($\"Ban da nhap {n}\");",
+   "expect": "Nhap so nguyen: [[abc]]\nKhong hop le, nhap lai.\nNhap so nguyen: [[4.5]]\nKhong hop le, nhap lai.\nNhap so nguyen: [[12]]\nBan da nhap 12",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "13.11",
+   "type": "code",
+   "lesson": "t13c",
+   "title": "Thống kê file văn bản",
+   "difficulty": 2,
+   "hints": [
+    "Đọc bằng `File.ReadAllLines`. Đếm từ của mỗi dòng bằng `Split(' ', StringSplitOptions.RemoveEmptyEntries).Length`."
+   ],
+   "part": "homework",
+   "level": 13,
+   "task": "Code khởi đầu tạo sẵn file `bai-viet.txt`. Đọc file và in số dòng, số từ, số ký tự (không tính ký tự xuống dòng).",
+   "starter": "File.WriteAllLines(\"bai-viet.txt\", new[] { \"C# la ngon ngu hien dai\", \"\", \"Hoc moi ngay de tien bo\" });",
+   "solution": "File.WriteAllLines(\"bai-viet.txt\", new[] { \"C# la ngon ngu hien dai\", \"\", \"Hoc moi ngay de tien bo\" });\nstring[] lines = File.ReadAllLines(\"bai-viet.txt\");\nint words = 0, chars = 0;\nforeach (string line in lines)\n{\n    words += line.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;\n    chars += line.Length;\n}\nConsole.WriteLine($\"So dong: {lines.Length}\");\nConsole.WriteLine($\"So tu: {words}\");\nConsole.WriteLine($\"So ky tu: {chars}\");",
+   "expect": "So dong: 3\nSo tu: 12\nSo ky tu: 46",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "13.12",
+   "type": "code",
+   "lesson": "t13b",
+   "title": "Kiểm tra email",
+   "difficulty": 2,
+   "hints": [
+    "`if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException(\"Email trong\");`"
+   ],
+   "part": "homework",
+   "level": 13,
+   "task": "Viết hàm `ValidateEmail(string email)` ném `ArgumentException` với thông báo phù hợp khi: rỗng → `Email trong`; không có `@` → `Thieu @`. Kiểm tra 3 email và in kết quả.",
+   "starter": "string[] emails = { \"an@gmail.com\", \"\", \"binh.gmail.com\" };\nforeach (var e in emails)\n{\n    try\n    {\n        ValidateEmail(e);\n        Console.WriteLine($\"'{e}': hop le\");\n    }\n    catch (ArgumentException ex)\n    {\n        Console.WriteLine($\"'{e}': {ex.Message}\");\n    }\n}",
+   "solution": "string[] emails = { \"an@gmail.com\", \"\", \"binh.gmail.com\" };\nforeach (var e in emails)\n{\n    try\n    {\n        ValidateEmail(e);\n        Console.WriteLine($\"'{e}': hop le\");\n    }\n    catch (ArgumentException ex)\n    {\n        Console.WriteLine($\"'{e}': {ex.Message}\");\n    }\n}\n\nstatic void ValidateEmail(string email)\n{\n    if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException(\"Email trong\");\n    if (!email.Contains('@')) throw new ArgumentException(\"Thieu @\");\n}",
+   "expect": "'an@gmail.com': hop le\n'': Email trong\n'binh.gmail.com': Thieu @",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
   },
   {
    "id": "13.1",
@@ -2589,6 +4156,80 @@
    "solution": "using System.Text.Json;\n\nvar contacts = new List<Contact>\n{\n    new Contact { Name = \"An\", Phone = \"0901\" },\n    new Contact { Name = \"Binh\", Phone = \"0912\" }\n};\nFile.WriteAllText(\"contacts.json\", JsonSerializer.Serialize(contacts));\nConsole.WriteLine($\"Da luu {contacts.Count} lien he\");\nvar loaded = JsonSerializer.Deserialize<List<Contact>>(File.ReadAllText(\"contacts.json\")) ?? new List<Contact>();\nforeach (var c in loaded)\n    Console.WriteLine($\"{c.Name} - {c.Phone}\");\n\nclass Contact\n{\n    public string Name { get; set; } = \"\";\n    public string Phone { get; set; } = \"\";\n}",
    "expect": "Da luu 2 lien he\nAn - 0901\nBinh - 0912",
    "key": false,
+   "pasteCheck": true
+  },
+  {
+   "id": "14.11",
+   "type": "code",
+   "lesson": "t14b",
+   "title": "Top 3 điểm cao",
+   "difficulty": 1,
+   "hints": [
+    "`scores.OrderByDescending(s => s).Take(3).ToList()`"
+   ],
+   "part": "homework",
+   "level": 14,
+   "task": "Dùng LINQ lấy 3 điểm cao nhất (giảm dần) và in điểm thấp nhất trong 3 điểm đó.",
+   "starter": "var scores = new List<int> { 72, 95, 60, 88, 91, 79 };",
+   "solution": "var scores = new List<int> { 72, 95, 60, 88, 91, 79 };\nvar top = scores.OrderByDescending(s => s).Take(3).ToList();\nConsole.WriteLine($\"Top 3: {string.Join(\", \", top)}\");\nConsole.WriteLine($\"Diem chuan top 3: {top.Min()}\");",
+   "expect": "Top 3: 95, 91, 88\nDiem chuan top 3: 88",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "14.12",
+   "type": "code",
+   "lesson": "t14b",
+   "title": "Từ dài nhất",
+   "difficulty": 1,
+   "hints": [
+    "`OrderByDescending(w => w.Length).First()` giữ thứ tự gốc khi bằng nhau."
+   ],
+   "part": "homework",
+   "level": 14,
+   "task": "Tìm từ dài nhất trong câu bằng LINQ; nếu nhiều từ cùng độ dài, lấy từ xuất hiện trước. In thêm số từ dài hơn 4 ký tự.",
+   "solution": "string s = \"dotnet la mot framework rat manh cho lap trinh\";\nstring[] words = s.Split(' ');\nstring longest = words.OrderByDescending(w => w.Length).First();\nConsole.WriteLine($\"Tu dai nhat: {longest} ({longest.Length} ky tu)\");\nConsole.WriteLine($\"So tu dai hon 4 ky tu: {words.Count(w => w.Length > 4)}\");",
+   "expect": "Tu dai nhat: framework (9 ky tu)\nSo tu dai hon 4 ky tu: 3",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "14.13",
+   "type": "code",
+   "lesson": "t14c",
+   "title": "Tần suất chữ cái",
+   "difficulty": 2,
+   "hints": [
+    "`.GroupBy(c => c).OrderByDescending(g => g.Count()).ThenBy(g => g.Key)`"
+   ],
+   "part": "homework",
+   "level": 14,
+   "task": "Đếm mỗi chữ cái xuất hiện bao nhiêu lần trong `mississippi` bằng `GroupBy`, sắp xếp theo số lần giảm dần rồi theo chữ cái.",
+   "solution": "string s = \"mississippi\";\nforeach (var g in s.GroupBy(c => c).OrderByDescending(g => g.Count()).ThenBy(g => g.Key))\n    Console.WriteLine($\"{g.Key}: {g.Count()}\");",
+   "expect": "i: 4\ns: 4\np: 2\nm: 1",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "14.14",
+   "type": "code",
+   "lesson": "t14a",
+   "title": "Hàm lọc tự viết",
+   "difficulty": 2,
+   "hints": [
+    "Bên trong: `if (keep(x)) result.Add(x);`"
+   ],
+   "part": "homework",
+   "level": 14,
+   "task": "Viết hàm `List<int> Filter(List<int> list, Func<int, bool> keep)` giữ lại các phần tử thỏa điều kiện (không dùng `Where`). Gọi với 3 điều kiện khác nhau.",
+   "starter": "var nums = new List<int> { 3, 8, 15, 22, 7, 30 };\nConsole.WriteLine(string.Join(\" \", Filter(nums, x => x % 2 == 0)));\nConsole.WriteLine(string.Join(\" \", Filter(nums, x => x > 10)));\nConsole.WriteLine(string.Join(\" \", Filter(nums, x => x % 3 == 0)));",
+   "solution": "var nums = new List<int> { 3, 8, 15, 22, 7, 30 };\nConsole.WriteLine(string.Join(\" \", Filter(nums, x => x % 2 == 0)));\nConsole.WriteLine(string.Join(\" \", Filter(nums, x => x > 10)));\nConsole.WriteLine(string.Join(\" \", Filter(nums, x => x % 3 == 0)));\n\nstatic List<int> Filter(List<int> list, Func<int, bool> keep)\n{\n    var result = new List<int>();\n    foreach (int x in list)\n        if (keep(x)) result.Add(x);\n    return result;\n}",
+   "expect": "8 22 30\n15 22 30\n3 15 30",
+   "key": false,
+   "extra": true,
    "pasteCheck": true
   },
   {
@@ -2784,6 +4425,62 @@
    "pasteCheck": true
   },
   {
+   "id": "15.8",
+   "type": "code",
+   "lesson": "t15c",
+   "title": "Nhận diện kiểu dữ liệu",
+   "difficulty": 2,
+   "hints": [
+    "`int n when n > 0 => $\"So nguyen duong: {n}\",` — `when` thêm điều kiện cho một nhánh."
+   ],
+   "part": "homework",
+   "level": 15,
+   "task": "Duyệt mảng `object[]` và dùng switch expression với type pattern để mô tả từng phần tử.",
+   "starter": "object?[] items = { 42, \"abc\", 3.5, null, true, -7 };\nforeach (var x in items)\n    Console.WriteLine(Describe(x));",
+   "solution": "object?[] items = { 42, \"abc\", 3.5, null, true, -7 };\nforeach (var x in items)\n    Console.WriteLine(Describe(x));\n\nstatic string Describe(object? x) => x switch\n{\n    null => \"Gia tri null\",\n    int n when n > 0 => $\"So nguyen duong: {n}\",\n    int n => $\"So nguyen am: {n}\",\n    string s => $\"Chuoi dai {s.Length}\",\n    double d => $\"So thuc: {d}\",\n    bool b => $\"Logic: {b}\",\n    _ => \"Khong ro\"\n};",
+   "expect": "So nguyen duong: 42\nChuoi dai 3\nSo thuc: 3.5\nGia tri null\nLogic: True\nSo nguyen am: -7",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "15.9",
+   "type": "code",
+   "lesson": "t15b",
+   "title": "Cặp giá trị tổng quát",
+   "difficulty": 2,
+   "hints": [
+    "`public Pair<TSecond, TFirst> Swap() => new Pair<TSecond, TFirst>(Second, First);`"
+   ],
+   "part": "homework",
+   "level": 15,
+   "task": "Viết class generic `Pair<TFirst, TSecond>` có `First`, `Second`, method `Swap()` trả về `Pair<TSecond, TFirst>` mới đã đổi chỗ, và `ToString()` dạng `(First, Second)`.",
+   "starter": "var p = new Pair<string, int>(\"Tuoi\", 25);\nConsole.WriteLine(p);\nConsole.WriteLine(p.Swap());",
+   "solution": "var p = new Pair<string, int>(\"Tuoi\", 25);\nConsole.WriteLine(p);\nConsole.WriteLine(p.Swap());\n\nclass Pair<TFirst, TSecond>\n{\n    public TFirst First { get; }\n    public TSecond Second { get; }\n    public Pair(TFirst first, TSecond second) { First = first; Second = second; }\n    public Pair<TSecond, TFirst> Swap() => new Pair<TSecond, TFirst>(Second, First);\n    public override string ToString() => $\"({First}, {Second})\";\n}",
+   "expect": "(Tuoi, 25)\n(25, Tuoi)",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "15.10",
+   "type": "code",
+   "lesson": "t15a",
+   "title": "Mùa trong năm",
+   "difficulty": 1,
+   "hints": [
+    "`1 or 2 or 3 => Season.Xuan,` — tháng ngoài 1–12 thì `throw new ArgumentException(...)`."
+   ],
+   "part": "homework",
+   "level": 15,
+   "task": "Tạo `enum Season { Xuan, Ha, Thu, Dong }` và hàm `GetSeason(int month)` dùng switch expression với `or` (tháng 1–3 Xuân, 4–6 Hạ, 7–9 Thu, 10–12 Đông). In mùa của các tháng 2, 7, 12.",
+   "solution": "foreach (int m in new[] { 2, 7, 12 })\n    Console.WriteLine($\"Thang {m}: {GetSeason(m)}\");\n\nstatic Season GetSeason(int month) => month switch\n{\n    1 or 2 or 3 => Season.Xuan,\n    4 or 5 or 6 => Season.Ha,\n    7 or 8 or 9 => Season.Thu,\n    10 or 11 or 12 => Season.Dong,\n    _ => throw new ArgumentException(\"Thang khong hop le\")\n};\n\nenum Season { Xuan, Ha, Thu, Dong }",
+   "expect": "Thang 2: Xuan\nThang 7: Thu\nThang 12: Dong",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
    "id": "15.1",
    "type": "code",
    "lesson": "t15a",
@@ -2909,6 +4606,42 @@
    "solution": "string? note = null;\nConsole.WriteLine($\"Do dai ghi chu: {note?.Length ?? 0}\");",
    "expect": "Do dai ghi chu: 0",
    "key": false,
+   "pasteCheck": true
+  },
+  {
+   "id": "16.8",
+   "type": "code",
+   "lesson": "t16a",
+   "title": "Tổng hợp kết quả song song",
+   "difficulty": 2,
+   "hints": [
+    "`int[] views = await Task.WhenAll(CountViewsAsync(\"A\", 120), ...);` rồi `views.Sum()`."
+   ],
+   "part": "homework",
+   "level": 16,
+   "task": "Giả lập đếm lượt xem của 3 bài viết bằng hàm async `CountViewsAsync(string title, int views)` (chờ 100 ms rồi trả số lượt xem). Chạy cả 3 cùng lúc bằng `Task.WhenAll`, in từng kết quả và tổng.",
+   "solution": "string[] titles = { \"A\", \"B\", \"C\" };\nint[] views = await Task.WhenAll(CountViewsAsync(\"A\", 120), CountViewsAsync(\"B\", 340), CountViewsAsync(\"C\", 75));\nfor (int i = 0; i < titles.Length; i++)\n    Console.WriteLine($\"Bai {titles[i]}: {views[i]} luot xem\");\nConsole.WriteLine($\"Tong: {views.Sum()}\");\n\nstatic async Task<int> CountViewsAsync(string title, int views)\n{\n    await Task.Delay(100);\n    return views;\n}",
+   "expect": "Bai A: 120 luot xem\nBai B: 340 luot xem\nBai C: 75 luot xem\nTong: 535",
+   "key": false,
+   "extra": true,
+   "pasteCheck": true
+  },
+  {
+   "id": "16.9",
+   "type": "code",
+   "lesson": "t16b",
+   "title": "Thông báo đơn hàng",
+   "difficulty": 2,
+   "hints": [
+    "Muốn hủy đăng ký được, lưu hàm SMS vào biến: `Action<string> sms = id => ...;` rồi `service.OrderPlaced -= sms;`"
+   ],
+   "part": "homework",
+   "level": 16,
+   "task": "Class `OrderService` có event `OrderPlaced` (kiểu `Action<string>`). Hai nơi đăng ký: gửi email và gửi SMS. Đặt 2 đơn và xem cả hai được thông báo. Sau đó hủy đăng ký SMS (`-=`) và đặt đơn thứ 3.",
+   "solution": "var service = new OrderService();\nAction<string> email = id => Console.WriteLine($\"Email: da gui xac nhan {id}\");\nAction<string> sms = id => Console.WriteLine($\"SMS: da gui xac nhan {id}\");\nservice.OrderPlaced += email;\nservice.OrderPlaced += sms;\nservice.Place(\"DH01\");\nservice.Place(\"DH02\");\nservice.OrderPlaced -= sms;\nservice.Place(\"DH03\");\n\nclass OrderService\n{\n    public event Action<string>? OrderPlaced;\n    public void Place(string id)\n    {\n        Console.WriteLine($\"Dat don {id}\");\n        OrderPlaced?.Invoke(id);\n    }\n}",
+   "expect": "Dat don DH01\nEmail: da gui xac nhan DH01\nSMS: da gui xac nhan DH01\nDat don DH02\nEmail: da gui xac nhan DH02\nSMS: da gui xac nhan DH02\nDat don DH03\nEmail: da gui xac nhan DH03",
+   "key": false,
+   "extra": true,
    "pasteCheck": true
   },
   {

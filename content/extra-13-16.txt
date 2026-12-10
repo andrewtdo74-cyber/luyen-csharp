@@ -1,0 +1,306 @@
+=== LEVEL 13 | Exception & file |
+--- EX 13.10 | code | t13a | Nhập lại đến khi đúng | 2 | h,x
+TASK:
+Hỏi một số nguyên. Nếu nhập sai (bắt `FormatException`), in thông báo và hỏi lại cho đến khi đúng.
+EXPECT:
+Nhap so nguyen: [[abc]]
+Khong hop le, nhap lai.
+Nhap so nguyen: [[4.5]]
+Khong hop le, nhap lai.
+Nhap so nguyen: [[12]]
+Ban da nhap 12
+HINT:
+Vòng `while (true)`: bên trong `try { ...; break; } catch (FormatException) { ... }`.
+SOL:
+int n;
+while (true)
+{
+    Console.Write("Nhap so nguyen: ");
+    try
+    {
+        n = int.Parse(Console.ReadLine());
+        break;
+    }
+    catch (FormatException)
+    {
+        Console.WriteLine("Khong hop le, nhap lai.");
+    }
+}
+Console.WriteLine($"Ban da nhap {n}");
+--- EX 13.11 | code | t13c | Thống kê file văn bản | 2 | h,x
+TASK:
+Code khởi đầu tạo sẵn file `bai-viet.txt`. Đọc file và in số dòng, số từ, số ký tự (không tính ký tự xuống dòng).
+STARTER:
+File.WriteAllLines("bai-viet.txt", new[] { "C# la ngon ngu hien dai", "", "Hoc moi ngay de tien bo" });
+EXPECT:
+So dong: 3
+So tu: 12
+So ky tu: 46
+HINT:
+Đọc bằng `File.ReadAllLines`. Đếm từ của mỗi dòng bằng `Split(' ', StringSplitOptions.RemoveEmptyEntries).Length`.
+SOL:
+File.WriteAllLines("bai-viet.txt", new[] { "C# la ngon ngu hien dai", "", "Hoc moi ngay de tien bo" });
+string[] lines = File.ReadAllLines("bai-viet.txt");
+int words = 0, chars = 0;
+foreach (string line in lines)
+{
+    words += line.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+    chars += line.Length;
+}
+Console.WriteLine($"So dong: {lines.Length}");
+Console.WriteLine($"So tu: {words}");
+Console.WriteLine($"So ky tu: {chars}");
+--- EX 13.12 | code | t13b | Kiểm tra email | 2 | h,x
+TASK:
+Viết hàm `ValidateEmail(string email)` ném `ArgumentException` với thông báo phù hợp khi: rỗng → `Email trong`; không có `@` → `Thieu @`. Kiểm tra 3 email và in kết quả.
+STARTER:
+string[] emails = { "an@gmail.com", "", "binh.gmail.com" };
+foreach (var e in emails)
+{
+    try
+    {
+        ValidateEmail(e);
+        Console.WriteLine($"'{e}': hop le");
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"'{e}': {ex.Message}");
+    }
+}
+EXPECT:
+'an@gmail.com': hop le
+'': Email trong
+'binh.gmail.com': Thieu @
+HINT:
+`if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException("Email trong");`
+SOL:
+string[] emails = { "an@gmail.com", "", "binh.gmail.com" };
+foreach (var e in emails)
+{
+    try
+    {
+        ValidateEmail(e);
+        Console.WriteLine($"'{e}': hop le");
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"'{e}': {ex.Message}");
+    }
+}
+
+static void ValidateEmail(string email)
+{
+    if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException("Email trong");
+    if (!email.Contains('@')) throw new ArgumentException("Thieu @");
+}
+
+=== LEVEL 14 | Delegate, lambda, LINQ |
+--- EX 14.11 | code | t14b | Top 3 điểm cao | 1 | h,x
+TASK:
+Dùng LINQ lấy 3 điểm cao nhất (giảm dần) và in điểm thấp nhất trong 3 điểm đó.
+STARTER:
+var scores = new List<int> { 72, 95, 60, 88, 91, 79 };
+EXPECT:
+Top 3: 95, 91, 88
+Diem chuan top 3: 88
+HINT:
+`scores.OrderByDescending(s => s).Take(3).ToList()`
+SOL:
+var scores = new List<int> { 72, 95, 60, 88, 91, 79 };
+var top = scores.OrderByDescending(s => s).Take(3).ToList();
+Console.WriteLine($"Top 3: {string.Join(", ", top)}");
+Console.WriteLine($"Diem chuan top 3: {top.Min()}");
+--- EX 14.12 | code | t14b | Từ dài nhất | 1 | h,x
+TASK:
+Tìm từ dài nhất trong câu bằng LINQ; nếu nhiều từ cùng độ dài, lấy từ xuất hiện trước. In thêm số từ dài hơn 4 ký tự.
+EXPECT:
+Tu dai nhat: framework (9 ky tu)
+So tu dai hon 4 ky tu: 3
+HINT:
+`OrderByDescending(w => w.Length).First()` giữ thứ tự gốc khi bằng nhau.
+SOL:
+string s = "dotnet la mot framework rat manh cho lap trinh";
+string[] words = s.Split(' ');
+string longest = words.OrderByDescending(w => w.Length).First();
+Console.WriteLine($"Tu dai nhat: {longest} ({longest.Length} ky tu)");
+Console.WriteLine($"So tu dai hon 4 ky tu: {words.Count(w => w.Length > 4)}");
+--- EX 14.13 | code | t14c | Tần suất chữ cái | 2 | h,x
+TASK:
+Đếm mỗi chữ cái xuất hiện bao nhiêu lần trong `mississippi` bằng `GroupBy`, sắp xếp theo số lần giảm dần rồi theo chữ cái.
+EXPECT:
+i: 4
+s: 4
+p: 2
+m: 1
+HINT:
+`.GroupBy(c => c).OrderByDescending(g => g.Count()).ThenBy(g => g.Key)`
+SOL:
+string s = "mississippi";
+foreach (var g in s.GroupBy(c => c).OrderByDescending(g => g.Count()).ThenBy(g => g.Key))
+    Console.WriteLine($"{g.Key}: {g.Count()}");
+--- EX 14.14 | code | t14a | Hàm lọc tự viết | 2 | h,x
+TASK:
+Viết hàm `List<int> Filter(List<int> list, Func<int, bool> keep)` giữ lại các phần tử thỏa điều kiện (không dùng `Where`). Gọi với 3 điều kiện khác nhau.
+STARTER:
+var nums = new List<int> { 3, 8, 15, 22, 7, 30 };
+Console.WriteLine(string.Join(" ", Filter(nums, x => x % 2 == 0)));
+Console.WriteLine(string.Join(" ", Filter(nums, x => x > 10)));
+Console.WriteLine(string.Join(" ", Filter(nums, x => x % 3 == 0)));
+EXPECT:
+8 22 30
+15 22 30
+3 15 30
+HINT:
+Bên trong: `if (keep(x)) result.Add(x);`
+SOL:
+var nums = new List<int> { 3, 8, 15, 22, 7, 30 };
+Console.WriteLine(string.Join(" ", Filter(nums, x => x % 2 == 0)));
+Console.WriteLine(string.Join(" ", Filter(nums, x => x > 10)));
+Console.WriteLine(string.Join(" ", Filter(nums, x => x % 3 == 0)));
+
+static List<int> Filter(List<int> list, Func<int, bool> keep)
+{
+    var result = new List<int>();
+    foreach (int x in list)
+        if (keep(x)) result.Add(x);
+    return result;
+}
+
+=== LEVEL 15 | Kiểu dữ liệu nâng cao |
+--- EX 15.8 | code | t15c | Nhận diện kiểu dữ liệu | 2 | h,x
+TASK:
+Duyệt mảng `object[]` và dùng switch expression với type pattern để mô tả từng phần tử.
+STARTER:
+object?[] items = { 42, "abc", 3.5, null, true, -7 };
+foreach (var x in items)
+    Console.WriteLine(Describe(x));
+EXPECT:
+So nguyen duong: 42
+Chuoi dai 3
+So thuc: 3.5
+Gia tri null
+Logic: True
+So nguyen am: -7
+HINT:
+`int n when n > 0 => $"So nguyen duong: {n}",` — `when` thêm điều kiện cho một nhánh.
+SOL:
+object?[] items = { 42, "abc", 3.5, null, true, -7 };
+foreach (var x in items)
+    Console.WriteLine(Describe(x));
+
+static string Describe(object? x) => x switch
+{
+    null => "Gia tri null",
+    int n when n > 0 => $"So nguyen duong: {n}",
+    int n => $"So nguyen am: {n}",
+    string s => $"Chuoi dai {s.Length}",
+    double d => $"So thuc: {d}",
+    bool b => $"Logic: {b}",
+    _ => "Khong ro"
+};
+--- EX 15.9 | code | t15b | Cặp giá trị tổng quát | 2 | h,x
+TASK:
+Viết class generic `Pair<TFirst, TSecond>` có `First`, `Second`, method `Swap()` trả về `Pair<TSecond, TFirst>` mới đã đổi chỗ, và `ToString()` dạng `(First, Second)`.
+STARTER:
+var p = new Pair<string, int>("Tuoi", 25);
+Console.WriteLine(p);
+Console.WriteLine(p.Swap());
+EXPECT:
+(Tuoi, 25)
+(25, Tuoi)
+HINT:
+`public Pair<TSecond, TFirst> Swap() => new Pair<TSecond, TFirst>(Second, First);`
+SOL:
+var p = new Pair<string, int>("Tuoi", 25);
+Console.WriteLine(p);
+Console.WriteLine(p.Swap());
+
+class Pair<TFirst, TSecond>
+{
+    public TFirst First { get; }
+    public TSecond Second { get; }
+    public Pair(TFirst first, TSecond second) { First = first; Second = second; }
+    public Pair<TSecond, TFirst> Swap() => new Pair<TSecond, TFirst>(Second, First);
+    public override string ToString() => $"({First}, {Second})";
+}
+--- EX 15.10 | code | t15a | Mùa trong năm | 1 | h,x
+TASK:
+Tạo `enum Season { Xuan, Ha, Thu, Dong }` và hàm `GetSeason(int month)` dùng switch expression với `or` (tháng 1–3 Xuân, 4–6 Hạ, 7–9 Thu, 10–12 Đông). In mùa của các tháng 2, 7, 12.
+EXPECT:
+Thang 2: Xuan
+Thang 7: Thu
+Thang 12: Dong
+HINT:
+`1 or 2 or 3 => Season.Xuan,` — tháng ngoài 1–12 thì `throw new ArgumentException(...)`.
+SOL:
+foreach (int m in new[] { 2, 7, 12 })
+    Console.WriteLine($"Thang {m}: {GetSeason(m)}");
+
+static Season GetSeason(int month) => month switch
+{
+    1 or 2 or 3 => Season.Xuan,
+    4 or 5 or 6 => Season.Ha,
+    7 or 8 or 9 => Season.Thu,
+    10 or 11 or 12 => Season.Dong,
+    _ => throw new ArgumentException("Thang khong hop le")
+};
+
+enum Season { Xuan, Ha, Thu, Dong }
+
+=== LEVEL 16 | Async & dự án tổng hợp |
+--- EX 16.8 | code | t16a | Tổng hợp kết quả song song | 2 | h,x
+TASK:
+Giả lập đếm lượt xem của 3 bài viết bằng hàm async `CountViewsAsync(string title, int views)` (chờ 100 ms rồi trả số lượt xem). Chạy cả 3 cùng lúc bằng `Task.WhenAll`, in từng kết quả và tổng.
+EXPECT:
+Bai A: 120 luot xem
+Bai B: 340 luot xem
+Bai C: 75 luot xem
+Tong: 535
+HINT:
+`int[] views = await Task.WhenAll(CountViewsAsync("A", 120), ...);` rồi `views.Sum()`.
+SOL:
+string[] titles = { "A", "B", "C" };
+int[] views = await Task.WhenAll(CountViewsAsync("A", 120), CountViewsAsync("B", 340), CountViewsAsync("C", 75));
+for (int i = 0; i < titles.Length; i++)
+    Console.WriteLine($"Bai {titles[i]}: {views[i]} luot xem");
+Console.WriteLine($"Tong: {views.Sum()}");
+
+static async Task<int> CountViewsAsync(string title, int views)
+{
+    await Task.Delay(100);
+    return views;
+}
+--- EX 16.9 | code | t16b | Thông báo đơn hàng | 2 | h,x
+TASK:
+Class `OrderService` có event `OrderPlaced` (kiểu `Action<string>`). Hai nơi đăng ký: gửi email và gửi SMS. Đặt 2 đơn và xem cả hai được thông báo. Sau đó hủy đăng ký SMS (`-=`) và đặt đơn thứ 3.
+EXPECT:
+Dat don DH01
+Email: da gui xac nhan DH01
+SMS: da gui xac nhan DH01
+Dat don DH02
+Email: da gui xac nhan DH02
+SMS: da gui xac nhan DH02
+Dat don DH03
+Email: da gui xac nhan DH03
+HINT:
+Muốn hủy đăng ký được, lưu hàm SMS vào biến: `Action<string> sms = id => ...;` rồi `service.OrderPlaced -= sms;`
+SOL:
+var service = new OrderService();
+Action<string> email = id => Console.WriteLine($"Email: da gui xac nhan {id}");
+Action<string> sms = id => Console.WriteLine($"SMS: da gui xac nhan {id}");
+service.OrderPlaced += email;
+service.OrderPlaced += sms;
+service.Place("DH01");
+service.Place("DH02");
+service.OrderPlaced -= sms;
+service.Place("DH03");
+
+class OrderService
+{
+    public event Action<string>? OrderPlaced;
+    public void Place(string id)
+    {
+        Console.WriteLine($"Dat don {id}");
+        OrderPlaced?.Invoke(id);
+    }
+}

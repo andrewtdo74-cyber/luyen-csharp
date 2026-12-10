@@ -17,6 +17,53 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOCK = {"TASK", "STARTER", "EXPECT", "HINT", "SOL", "Q", "CODE", "WHY", "STEPS"}
 TYPES = {"code", "quiz", "read", "fix", "task", "project"}
 
+
+W3R = "https://www.w3resource.com/csharp-exercises/"
+LINKS = {
+    0: [("Microsoft Learn: Viết dòng code C# đầu tiên", "https://learn.microsoft.com/training/modules/csharp-write-first", "Bài nhập môn chính thức, có trình soạn code chạy ngay trên web")],
+    1: [("W3Schools: C# Exercises (Syntax, Output, Comments)", "https://www.w3schools.com/cs/cs_exercises.php", "Câu điền từ ngắn, kiểm tra cú pháp"),
+        ("Microsoft Learn: Tạo lời chào cá nhân", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/01a-create-a-greeting.html", "In chữ và string interpolation")],
+    2: [("W3Schools: Variables, Data Types, Constants", "https://www.w3schools.com/cs/cs_exercises.php", "Phần Variables / Data Types / Constant Variables"),
+        ("Microsoft Learn: Literal và biến", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/02-work-with-literals-and-variables.html", "Khai báo biến, var, giá trị literal"),
+        ("w3resource: Data Types", W3R + "data-types/index.php", "11 bài về kiểu dữ liệu")],
+    3: [("w3resource: Basic Exercises", W3R + "basic/index.php", "Hơn 100 bài cơ bản về biểu thức, phép tính"),
+        ("w3resource: Math", W3R + "math/index.php", "Bài tập dùng thư viện Math"),
+        ("Microsoft Learn: Đổi độ F sang độ C", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/03b-convert-temperatures.html", "Phép tính số thực, định dạng kết quả")],
+    4: [("Microsoft Learn: Máy tính tiền tip", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/03a-create-a-tip-calculator.html", "Nhập liệu và chuyển kiểu"),
+        ("Microsoft Learn: Tương tác với người dùng", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/01b-build-user-interaction.html", "Nhập nhiều thông tin, ghép thành câu"),
+        ("W3Schools: User Input, Type Casting", "https://www.w3schools.com/cs/cs_exercises.php", "Phần User Input / Type Casting")],
+    5: [("w3resource: Conditional Statement", W3R + "conditional-statement/index.php", "25 bài if/else, switch"),
+        ("Microsoft Learn: Trò chơi xúc xắc", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/04a-create-dice-game.html", "if / else if / else và toán tử logic"),
+        ("Microsoft Learn: Thông báo gia hạn", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/04b-subscription-renewal.html", "Rẽ nhánh theo nhiều điều kiện")],
+    6: [("w3resource: For Loop", W3R + "for-loop/index.php", "83 bài vòng lặp, rất nhiều bài vẽ hình"),
+        ("Microsoft Learn: Đoán số", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/06-create-guess-the-number-game.html", "while, điều kiện và break"),
+        ("Microsoft Learn: Challenge vòng lặp và rẽ nhánh", "https://learn.microsoft.com/training/modules/challenge-project-develop-branching-looping-structures-c-sharp", "Dự án nhỏ tổng hợp")],
+    7: [("w3resource: Array", W3R + "array/index.php", "41 bài về mảng"),
+        ("w3resource: Searching and Sorting", W3R + "searching-and-sorting-algorithm/index.php", "Thuật toán tìm kiếm, sắp xếp"),
+        ("Microsoft Learn: Challenge mảng + foreach + if", "https://learn.microsoft.com/training/modules/challenge-project-arrays-iteration-selection", "Báo cáo điểm cho giáo viên")],
+    8: [("w3resource: String", W3R + "string/index.php", "68 bài xử lý chuỗi"),
+        ("w3resource: Basic Algorithm", W3R + "basic-algo/index.php", "150 bài thuật toán ngắn, phần lớn về chuỗi")],
+    9: [("w3resource: Function", W3R + "function/index.php", "Bài tập viết hàm"),
+        ("w3resource: Recursion", W3R + "recursion/index.php", "15 bài đệ quy"),
+        ("Microsoft Learn: Máy tính hóa đơn", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/08-create-a-billing-calculator.html", "Tham số mặc định, đặt tên tham số")],
+    10: [("w3resource: Stack", W3R + "stack/index.php", "27 bài về Stack"),
+         ("Microsoft Learn: Bảng xếp hạng Top 5", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/07-create-a-leaderboard.html", "List và mảng")],
+    11: [("W3Schools: Classes, Constructors, Properties", "https://www.w3schools.com/cs/cs_exercises.php", "Phần OOP / Classes / Constructors / Properties"),
+         ("Exercism C# track", "https://exercism.org/tracks/csharp", "Bài có test tự động và người hướng dẫn, miễn phí")],
+    12: [("W3Schools: Inheritance, Polymorphism, Interface", "https://www.w3schools.com/cs/cs_exercises.php", "Phần Inheritance / Polymorphism / Abstraction / Interface"),
+         ("Exercism C# track", "https://exercism.org/tracks/csharp", "Bài về class, kế thừa, interface")],
+    13: [("w3resource: Exception Handling", W3R + "exception-handling/index.php", "Bài tập try/catch"),
+         ("w3resource: File Handling", W3R + "file-handling/index.php", "15 bài đọc ghi file"),
+         ("Microsoft Learn: Xem file log", "https://microsoftlearning.github.io/mslearn-csharp-programming/Instructions/Exercises/09-create-a-log-file-viewer.html", "Ghi thêm và đọc lại file"),
+         ("Microsoft Learn: Challenge gỡ lỗi ứng dụng", "https://learn.microsoft.com/training/modules/challenge-project-debug-c-sharp-console-application", "Debug và try/catch")],
+    14: [("w3resource: LINQ", W3R + "linq/index.php", "30 bài LINQ"),
+         ("Exercism C# track", "https://exercism.org/tracks/csharp", "Nhiều bài giải gọn bằng LINQ")],
+    15: [("w3resource: Structure", W3R + "structure/index.php", "Bài tập về struct"),
+         ("W3Schools: Enums", "https://www.w3schools.com/cs/cs_exercises.php", "Phần Enums")],
+    16: [("Microsoft Learn: Challenge tạo mini-game", "https://learn.microsoft.com/training/modules/challenge-project-create-mini-game", "Dự án console tổng hợp"),
+         ("Exercism C# track", "https://exercism.org/tracks/csharp", "167 bài, có người hướng dẫn chấm")],
+}
+
 def parse(text, src):
     levels, cur_lv, cur, sect, errors = [], None, None, None, []
     lines = text.split("\n")
@@ -97,12 +144,16 @@ def finalize(levels):
             l.pop("kind", None)
             lessons_all.append(l)
         for lid, exs in by_lesson.items():
-            explicit = any(("g" in e["flags"] or "h" in e["flags"]) for e in exs)
-            for i, e in enumerate(exs):
-                if explicit:
+            core = [e for e in exs if "x" not in e["flags"]]
+            explicit = any(("g" in e["flags"] or "h" in e["flags"]) for e in core)
+            for e in exs:
+                if "x" in e["flags"]:
+                    e["part"] = "homework"
+                elif explicit:
                     e["part"] = "guided" if "g" in e["flags"] else "homework"
                 else:
-                    e["part"] = "guided" if ((i == 0 or (i == 1 and len(exs) >= 4)) and "key" not in e["flags"]) else "homework"
+                    i = core.index(e)
+                    e["part"] = "guided" if ((i == 0 or (i == 1 and len(core) >= 4)) and "key" not in e["flags"]) else "homework"
         # nhiem vu bat buoc
         if not any("key" in e["flags"] for e in lv["exercises"]) and lv["n"] > 0:
             cand = [e for e in lv["exercises"] if e["part"] == "homework" and e["type"] in ("code", "project", "fix")]
@@ -124,6 +175,7 @@ def finalize(levels):
             exp = mark_inputs(exp, e["solution"])
             e["expect"] = exp
             e["key"] = "key" in e["flags"]
+            if "x" in e["flags"]: e["extra"] = True
             sol = e["solution"]
             e["pasteCheck"] = bool(exp) and not any(l.strip() == "..." for l in exp.split("\n")) and "Random" not in sol and "nopaste" not in e["flags"]
             e.pop("flags"); e.pop("kind")
@@ -156,12 +208,22 @@ def main():
     for f in files:
         lv, er = parse(open(f, encoding="utf-8").read(), os.path.basename(f))
         all_lv += lv; errs += er
-    all_lv.sort(key=lambda l: l["n"])
+    merged = {}
+    for lv in all_lv:
+        if lv["n"] in merged:
+            m = merged[lv["n"]]
+            m["lessons"] += lv["lessons"]; m["exercises"] += lv["exercises"]
+            if not m["goal"]: m["goal"] = lv["goal"]
+        else:
+            merged[lv["n"]] = lv
+    all_lv = sorted(merged.values(), key=lambda l: l["n"])
     levels, lessons, exs = finalize(all_lv)
     errs += validate(levels, lessons, exs)
     if errs:
         print("\n".join(errs)); sys.exit(1)
     upcoming = []
+    for lv in levels:
+        lv["links"] = [{"title": t, "url": u, "note": n} for t, u, n in LINKS.get(lv["n"], [])]
     data = {"version": "2026-12-10", "levels": levels + upcoming, "lessons": lessons, "exercises": exs}
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     out = os.path.join(ROOT, "data", "lessons.json")
