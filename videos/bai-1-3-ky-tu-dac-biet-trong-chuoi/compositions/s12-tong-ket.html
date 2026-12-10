@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s12-template">
+      <style>
+        #s12 { position: absolute; inset: 0; }
+        #s12-head { position: absolute; left: 150px; right: 110px; top: 160px; }
+        #s12-card { position: absolute; left: 150px; width: 1240px; top: 240px; padding: 14px 44px; box-shadow: 14px 14px 0 var(--ink); }
+        .s12-row { display: flex; align-items: center; gap: 36px; padding: 14px 0; }
+        .s12-row + .s12-row { border-top: 3px solid var(--plane2); }
+        .s12-cmd { flex: none; width: 200px; font: 700 52px var(--mono); }
+        .s12-cmd span { display: inline-block; border-radius: 6px; padding: 0 6px; }
+        .s12-row p { font: 600 38px/1.25 var(--sans); }
+        #s12-badge { position: absolute; left: 1470px; top: 280px; width: 300px; height: 300px; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 6px var(--ink), 10px 10px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        #s12-badge b { font: 700 64px/1 var(--sans); }
+        #s12-badge span { font: 700 22px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 12px; }
+        #s12-hw { position: absolute; left: 150px; right: 110px; top: 810px; display: flex; flex-direction: column; gap: 14px; }
+        .s12-line { display: flex; align-items: baseline; gap: 20px; }
+        .s12-line .kicker { flex: none; width: 210px; }
+        .s12-line p { font: 600 32px var(--sans); }
+        #s12-note p { font: 500 26px var(--sans); color: var(--muted); }
+      </style>
+      <div data-hf-id="hf-2v00" id="s12" class="scene" data-composition-id="s12" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-266w" id="s12-head"><div data-hf-id="hf-4wcx" class="kicker" id="s12-k">Tóm lại · Level 1</div></div>
+        <div data-hf-id="hf-nh09" id="s12-card" class="card">
+          <div data-hf-id="hf-ubvn" class="s12-row" id="s12-r1"><div data-hf-id="hf-dail" class="s12-cmd"><span data-hf-id="hf-wirv">\n</span></div><p data-hf-id="hf-1snl">xuống dòng</p></div>
+          <div data-hf-id="hf-lnzs" class="s12-row" id="s12-r2"><div data-hf-id="hf-vtsh" class="s12-cmd"><span data-hf-id="hf-sjpl">\t</span></div><p data-hf-id="hf-zssd">chèn một khoảng tab</p></div>
+          <div data-hf-id="hf-mfnl" class="s12-row" id="s12-r3"><div data-hf-id="hf-x0pk" class="s12-cmd"><span data-hf-id="hf-8oe7">\"</span></div><p data-hf-id="hf-mo5a">in dấu nháy kép</p></div>
+          <div data-hf-id="hf-bk5y" class="s12-row" id="s12-r4"><div data-hf-id="hf-wmej" class="s12-cmd"><span data-hf-id="hf-2329">\\</span></div><p data-hf-id="hf-1zgc">in một dấu \</p></div>
+          <div data-hf-id="hf-hpvr" class="s12-row" id="s12-r5"><div data-hf-id="hf-umve" class="s12-cmd"><span data-hf-id="hf-1yp3">@"…"</span></div><p data-hf-id="hf-98je">dấu \ được in nguyên, tiện cho đường dẫn</p></div>
+        </div>
+        <div data-hf-id="hf-wywn" id="s12-badge"><b data-hf-id="hf-ntmq">Level 1</b><span data-hf-id="hf-vzck">hoàn thành</span></div>
+        <div data-hf-id="hf-5871" id="s12-hw">
+          <div data-hf-id="hf-kxlx" class="s12-line" id="s12-l1"><span data-hf-id="hf-1mni" class="kicker">Bài về nhà</span><p data-hf-id="hf-497c" data-var-text="homework">1.10 Đường dẫn và trích dẫn (nhiệm vụ bắt buộc) · 1.11 Đọc code: có mấy dòng?</p></div>
+          <div data-hf-id="hf-7m38" class="s12-line" id="s12-note"><span data-hf-id="hf-t4sy" class="kicker">Lưu ý</span><p data-hf-id="hf-dw6d">Làm được 1.10 là mở khóa Level 2; xem Bài giải ở phần này thì bài đó tính 0 điểm</p></div>
+          <div data-hf-id="hf-ovpy" class="s12-line" id="s12-l2"><span data-hf-id="hf-2o14" class="kicker">Bài sau</span><p data-hf-id="hf-dc5m" data-var-text="next_lesson">Level 2 · Biến và kiểu dữ liệu</p></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 43.1; // voice 38.1 s + 5 s
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "power3.out" }, t);
+          fade("#s12-k", 0.1, { y: 12 });
+          fade("#s12-card", 0.3, { y: 30 });
+          tl.fromTo(["#s12-r1", "#s12-r2", "#s12-r3", "#s12-r4", "#s12-r5"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          [["#s12-r1", 1.0], ["#s12-r2", 3.2], ["#s12-r3", 5.2], ["#s12-r4", 7.7], ["#s12-r5", 10.3]].forEach(([r, t]) => {
+            fade(r, t, { x: -30 });
+            tl.fromTo(r + " .s12-cmd span", { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,1)", duration: 0.3 }, t + 0.3);
+          });
+          // 14.7 homework; 22.6 "nhiệm vụ bắt buộc … mở khóa Level 2"
+          fade("#s12-l1", 14.7, { y: 14 });
+          fade("#s12-badge", 25.0, { scale: 0.3, rotation: -25 });
+          tl.to("#s12-badge", { rotation: -8, duration: 0.4, ease: "back.out(3)" }, 25.5);
+          fade("#s12-note", 27.8, { y: 14 });
+          // 33.6 "Hẹn gặp bạn ở Level 2"
+          fade("#s12-l2", 33.6, { y: 14 });
+          // closing: everything fades with the chrome
+          tl.to("#s12 > *", { opacity: 0, duration: 1.2, ease: "power2.inOut" }, D - 1.5);
+          window.__timelines["s12"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

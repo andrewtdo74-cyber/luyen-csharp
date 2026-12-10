@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s11-template">
+      <style>
+        #s11 { position: absolute; inset: 0; }
+        #s11-left { position: absolute; left: 150px; top: 170px; width: 900px; }
+        #s11-h { margin-top: 14px; }
+        .s11-req { position: relative; display: flex; gap: 26px; align-items: center; padding: 28px 0; }
+        .s11-req:first-of-type { margin-top: 36px; }
+        .s11-req .rule { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); transform-origin: left center; }
+        .s11-req p { font: 600 36px/1.35 var(--sans); }
+        #s11-endrule { height: 3px; background: var(--ink); transform-origin: left center; }
+        #s11-right { position: absolute; left: 1140px; right: 110px; top: 230px; }
+        #s11-right .label { margin-bottom: 18px; }
+        #s11-right .row { height: 110px; }
+        #s11-right .tx { font-size: 72px; padding-left: 50px; }
+        #s11-band { position: absolute; left: 150px; right: 110px; top: 780px; display: flex; align-items: center; gap: 40px; }
+        #s11-band .h2 { flex: none; }
+        #s11-sol { font: 600 30px/1.3 var(--sans); color: var(--muted); }
+        #s11-sol b { color: var(--ink); }
+      </style>
+      <div data-hf-id="hf-fldc" id="s11" class="scene" data-composition-id="s11" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-h0g0" id="s11-left">
+          <div data-hf-id="hf-9zza" class="kicker" id="s11-k">Bài tập</div>
+          <div data-hf-id="hf-wizk" class="h1" id="s11-h" data-var-text="exercise">Bài 1.4 · Vẽ khung bằng ký tự</div>
+          <div data-hf-id="hf-91t1" class="s11-req" id="s11-r1"><i data-hf-id="hf-05s6" class="rule"></i><span data-hf-id="hf-5tlp" class="num y">1</span><p data-hf-id="hf-9cac">Dùng <span data-hf-id="hf-0zn0" class="hl" id="s11-hl">một lệnh</span> <span data-hf-id="hf-0q2m" class="mono">Console.WriteLine</span> duy nhất</p></div>
+          <div data-hf-id="hf-czx2" class="s11-req" id="s11-r2"><i data-hf-id="hf-mc0a" class="rule"></i><span data-hf-id="hf-70is" class="num y">2</span><p data-hf-id="hf-jkqv">In ra đúng hình cái khung ba dòng bên phải</p></div>
+          <div data-hf-id="hf-5y6c" id="s11-endrule"></div>
+        </div>
+        <div data-hf-id="hf-uvvz" id="s11-right">
+          <div data-hf-id="hf-hdc7" class="label" id="s11-lbl">Kết quả cần đạt</div>
+          <div data-hf-id="hf-yvmx" class="console" id="s11-con">
+            <div data-hf-id="hf-sewz" class="console-rows">
+              <div data-hf-id="hf-3zb4" class="row" id="s11-o1"><span data-hf-id="hf-gut5" class="tx">*****</span></div>
+              <div data-hf-id="hf-eusr" class="row" id="s11-o2"><span data-hf-id="hf-dkvv" class="tx">*   *</span></div>
+              <div data-hf-id="hf-awoq" class="row" id="s11-o3"><span data-hf-id="hf-v4y5" class="tx">*****</span></div>
+            </div>
+          </div>
+        </div>
+        <div data-hf-id="hf-b7m2" id="s11-band">
+          <div data-hf-id="hf-yp5i" class="h2" id="s11-stop"><span data-hf-id="hf-oyyy" class="hl" id="s11-shl">Tạm dừng và tự làm</span></div>
+          <p data-hf-id="hf-y38y" id="s11-sol">Lời giải: nút <b data-hf-id="hf-fqgq">Bài giải</b> của bài tập 1.4 trên dashboard</p>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 31.1; // voice 28.1 s + 3 s
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          fade("#s11-k", 0.1, { y: 12 });
+          fade("#s11-h", 0.5, { y: 30 });
+          // 3.0 "Bạn dùng một lệnh … duy nhất"
+          [["#s11-r1", 3.0], ["#s11-r2", 5.6]].forEach(([r, t]) => {
+            tl.fromTo(r + " .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, t);
+            tl.fromTo(r + " .num", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, t + 0.1);
+            tl.fromTo(r + " p", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t + 0.18);
+          });
+          tl.fromTo("#s11-hl", { "--hl": 0 }, { "--hl": 1, duration: 0.5 }, 3.6);
+          tl.fromTo("#s11-endrule", { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 6.2);
+          // 7.3 "như trên màn hình"; rows at 8.3, 9.9, 13.7
+          fade("#s11-lbl", 7.0, { y: 10 });
+          fade("#s11-con", 7.2, { x: 30 });
+          tl.fromTo(["#s11-o1", "#s11-o2", "#s11-o3"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          fade("#s11-o1", 8.3, { x: -20 });
+          fade("#s11-o2", 9.9, { x: -20 });
+          fade("#s11-o3", 13.7, { x: -20 });
+          // 19.4 "Bạn tạm dừng và tự làm nhé", 24.1 "bấm nút Bài giải"
+          fade("#s11-stop", 19.4, { y: 20 });
+          tl.fromTo("#s11-shl", { "--hl": 0 }, { "--hl": 1, duration: 0.6 }, 20.0);
+          fade("#s11-sol", 23.6, { x: 20 });
+          tl.to("#s11 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s11"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

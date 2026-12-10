@@ -1,0 +1,122 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"course_name","type":"string","label":"Tên khóa học","default":"Luyện C#"},
+    {"id":"lesson_label","type":"string","label":"Nhãn bài","default":"Level 1 · Bài 3"},
+    {"id":"lesson_title","type":"string","label":"Tiêu đề bài","default":"Ký tự đặc biệt trong chuỗi"},
+    {"id":"accent","type":"color","label":"Màu nhấn","default":"#ffe600"},
+    {"id":"exercise","type":"string","label":"Bài tập","default":"Bài 1.4 · Vẽ khung bằng ký tự"},
+    {"id":"homework","type":"string","label":"Bài về nhà","default":"1.10 Đường dẫn và trích dẫn (nhiệm vụ bắt buộc) · 1.11 Đọc code: có mấy dòng?"},
+    {"id":"next_lesson","type":"string","label":"Bài sau","default":"Level 2 · Biến và kiểu dữ liệu"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/theme.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+      #root > div[data-composition-src] { position: absolute; inset: 0; }
+
+      /* notebook page: ruled lines + one yellow margin rule */
+      #page { position: absolute; inset: 0; }
+      #page-rules { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 70px, var(--plane) 70px 72px); background-position: 0 2px; }
+      #page-margin { position: absolute; top: 0; bottom: 0; left: 96px; width: 4px; background: var(--accent); opacity: 0.75; }
+
+      /* chrome */
+      #chrome { position: absolute; inset: 0; pointer-events: none; }
+      #brand { position: absolute; left: 150px; top: 44px; display: flex; align-items: center; gap: 16px; font: 700 34px/1 var(--sans); color: var(--ink); background: var(--paper); padding: 6px 14px 6px 6px; border-radius: 12px; }
+      #brand-mark { width: 52px; height: 52px; border-radius: 11px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 700 22px var(--mono); }
+      #lesson { position: absolute; right: 110px; top: 58px; font: 700 22px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--paper); padding: 8px 12px; border-radius: 8px; }
+      #topline { position: absolute; left: 150px; right: 110px; top: 118px; height: 3px; background: var(--ink); }
+      #rail { position: absolute; left: 150px; right: 110px; bottom: 34px; height: 40px; display: flex; align-items: center; gap: 28px; }
+      #rail-label { flex: none; width: 330px; height: 40px; position: relative; font: 700 22px/40px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: var(--paper); }
+      #rail-label span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+      #rail-segs { flex: 1; display: flex; gap: 10px; align-items: center; }
+      #rail-segs i { flex: 1; display: block; height: 8px; border-radius: 4px; background: var(--plane2); }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-35un" id="root" data-composition-id="main" data-start="0" data-duration="447.8" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-mjvs" id="page" class="clip" data-start="0" data-duration="447.8" data-track-index="0">
+        <div data-hf-id="hf-dh72" id="page-rules"></div>
+        <div data-hf-id="hf-90db" id="page-margin"></div>
+      </div>
+
+      <!-- 12 scenes, one sub-composition each -->
+      <div data-hf-id="hf-ka4f" id="el-s01" data-composition-id="s01" data-composition-src="compositions/s01-mo-dau.html" data-start="0" data-duration="21.6" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-eyoo" id="el-s02" data-composition-id="s02" data-composition-src="compositions/s02-nhac-lai.html" data-start="21.6" data-duration="17.2" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-b5xm" id="el-s03" data-composition-id="s03" data-composition-src="compositions/s03-van-de.html" data-start="38.8" data-duration="33.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-r4gd" id="el-s04" data-composition-id="s04" data-composition-src="compositions/s04-escape.html" data-start="71.9" data-duration="49.6" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-70f7" id="el-s05" data-composition-id="s05" data-composition-src="compositions/s05-doan.html" data-start="121.5" data-duration="18.4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-ze4y" id="el-s06" data-composition-id="s06" data-composition-src="compositions/s06-giai-thich.html" data-start="139.9" data-duration="57.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-he01" id="el-s07" data-composition-id="s07" data-composition-src="compositions/s07-dau-a-cong.html" data-start="197.0" data-duration="27.8" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-n9x4" id="el-s08" data-composition-id="s08" data-composition-src="compositions/s08-thu-sua.html" data-start="224.8" data-duration="42.7" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-ay7z" id="el-s09" data-composition-id="s09" data-composition-src="compositions/s09-loi.html" data-start="267.5" data-duration="28.8" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-dcze" id="el-s10" data-composition-id="s10" data-composition-src="compositions/s10-rider.html" data-start="296.3" data-duration="77.3" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-m2uu" id="el-s11" data-composition-id="s11" data-composition-src="compositions/s11-bai-tap.html" data-start="373.6" data-duration="31.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div data-hf-id="hf-j2l9" id="el-s12" data-composition-id="s12" data-composition-src="compositions/s12-tong-ket.html" data-start="404.7" data-duration="43.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <!-- narration: one file per scene -->
+      <audio data-hf-id="hf-2i7o" id="vo-01" src="assets/voice/canh-01.mp3" data-start="0" data-duration="20.616" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-a3l9" id="vo-02" src="assets/voice/canh-02.mp3" data-start="21.6" data-duration="16.2" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-cjf7" id="vo-03" src="assets/voice/canh-03.mp3" data-start="38.8" data-duration="32.112" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-nzqu" id="vo-04" src="assets/voice/canh-04.mp3" data-start="71.9" data-duration="48.552" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-kr4c" id="vo-05" src="assets/voice/canh-05.mp3" data-start="121.5" data-duration="17.352" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-5lwu" id="vo-06" src="assets/voice/canh-06.mp3" data-start="139.9" data-duration="56.136" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-1ozl" id="vo-07" src="assets/voice/canh-07.mp3" data-start="197.0" data-duration="26.784" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-ub0g" id="vo-08" src="assets/voice/canh-08.mp3" data-start="224.8" data-duration="41.664" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-ls2m" id="vo-09" src="assets/voice/canh-09.mp3" data-start="267.5" data-duration="27.84" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-xhrr" id="vo-10" src="assets/voice/canh-10.mp3" data-start="296.3" data-duration="76.272" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-n4th" id="vo-11" src="assets/voice/canh-11.mp3" data-start="373.6" data-duration="28.056" data-track-index="10" data-volume="1"></audio>
+      <audio data-hf-id="hf-ynhp" id="vo-12" src="assets/voice/canh-12.mp3" data-start="404.7" data-duration="38.088" data-track-index="10" data-volume="1"></audio>
+
+      <!-- persistent chrome: brand, lesson label, progress rail -->
+      <div data-hf-id="hf-597l" id="chrome" class="clip" data-start="0" data-duration="447.8" data-track-index="2">
+        <div data-hf-id="hf-oj3d" id="chrome-in">
+          <div data-hf-id="hf-nv54" id="brand"><div data-hf-id="hf-tums" id="brand-mark">C#</div><span data-hf-id="hf-etin" data-var-text="course_name">Luyện C#</span></div>
+          <div data-hf-id="hf-nrt7" id="lesson" data-var-text="lesson_label">Level 1 · Bài 3</div>
+          <div data-hf-id="hf-1d3g" id="topline"></div>
+          <div data-hf-id="hf-gvf1" id="rail">
+            <div data-hf-id="hf-amxw" id="rail-label">
+              <span data-hf-id="hf-zzbm">01 / 12 · Mở đầu</span><span data-hf-id="hf-27oy">02 / 12 · Nhắc lại</span><span data-hf-id="hf-s6ca">03 / 12 · Vấn đề</span>
+              <span data-hf-id="hf-5kup">04 / 12 · Escape</span><span data-hf-id="hf-wkm7">05 / 12 · Đoán</span><span data-hf-id="hf-mzh4">06 / 12 · Giải thích</span>
+              <span data-hf-id="hf-xia7">07 / 12 · Dấu @</span><span data-hf-id="hf-iqxu">08 / 12 · Thử sửa</span><span data-hf-id="hf-mbvz">09 / 12 · Lỗi hay gặp</span>
+              <span data-hf-id="hf-i4wh">10 / 12 · Làm mẫu</span><span data-hf-id="hf-hgjk">11 / 12 · Bài tập</span><span data-hf-id="hf-m8mf">12 / 12 · Tổng kết</span>
+            </div>
+            <div data-hf-id="hf-qtmo" id="rail-segs"><i data-hf-id="hf-wt6k"></i><i data-hf-id="hf-zeb8"></i><i data-hf-id="hf-y7e5"></i><i data-hf-id="hf-ylp6"></i><i data-hf-id="hf-0l8b"></i><i data-hf-id="hf-0zjc"></i><i data-hf-id="hf-zsm9"></i><i data-hf-id="hf-06xa"></i><i data-hf-id="hf-26gf"></i><i data-hf-id="hf-2krg"></i><i data-hf-id="hf-oz7w"></i><i data-hf-id="hf-okwv"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Scene starts (seconds) — keep in step with the slots above.
+      const STARTS = [0, 21.6, 38.8, 71.9, 121.5, 139.9, 197.0, 224.8, 267.5, 296.3, 373.6, 404.7];
+      const tl = gsap.timeline({ paused: true });
+      const labels = gsap.utils.toArray("#rail-label span");
+      const segs = gsap.utils.toArray("#rail-segs i");
+      tl.set(segs, { backgroundColor: "#d8d8d4", scaleY: 1 }, 0);
+      STARTS.forEach((t, i) => {
+        if (i > 0) tl.to(labels[i - 1], { opacity: 0, y: -12, duration: 0.3, ease: "power2.in" }, t - 0.05);
+        tl.fromTo(labels[i], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t + 0.2);
+        if (i > 0) tl.to(segs[i - 1], { backgroundColor: "#8a8a84", scaleY: 1, duration: 0.3 }, t);
+        tl.to(segs[i], { backgroundColor: "#141413", scaleY: 1.6, duration: 0.3 }, t);
+      });
+      // the brand arrives when scene 1's big logo has flown to the corner
+      tl.fromTo("#brand", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.6);
+      // closing: the whole chrome fades with the logo at the very end
+      tl.to("#chrome-in", { opacity: 0, duration: 1.2, ease: "power2.inOut" }, 446.3);
+      // scene 1 carries its own lesson label; the chrome one arrives with scene 2
+      tl.fromTo("#lesson", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 21.6);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

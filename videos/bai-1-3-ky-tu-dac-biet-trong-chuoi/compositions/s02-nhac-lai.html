@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s02-template">
+      <style>
+        #s02 { position: absolute; inset: 0; }
+        #s02-k { position: absolute; left: 150px; top: 160px; }
+        #s02-win { position: absolute; left: 150px; top: 230px; width: 860px; }
+        #s02-con { position: absolute; left: 1060px; right: 110px; top: 230px; }
+        #s02-con .row { height: 110px; }
+        .s02-w { display: inline-block; overflow: hidden; line-height: 1.3; white-space: pre; vertical-align: bottom; }
+        #s02-pen { position: absolute; width: 0.58em; height: 1.08em; font: 700 56px var(--mono); }
+        #s02-pen i { display: block; width: 100%; height: 100%; background: var(--accent); box-shadow: 0 0 0 3px var(--ink); border-radius: 3px; }
+        #s02-rule { position: absolute; left: 150px; top: 620px; display: flex; gap: 28px; align-items: center; }
+        #s02-rule .chip { font-size: 30px; }
+        #s02-today { position: absolute; left: 150px; top: 760px; }
+        #s02-today .h2 { font-size: 56px; }
+      </style>
+      <div data-hf-id="hf-tbfs" id="s02" class="scene" data-composition-id="s02" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-zfc1" class="kicker" id="s02-k">Nhắc lại bài trước</div>
+        <div data-hf-id="hf-shv0" class="win" id="s02-win">
+          <div data-hf-id="hf-i063" class="win-tabs"><div data-hf-id="hf-dyqk" class="win-tab"><span data-hf-id="hf-mh5e" class="ico">C#</span>Program.cs</div></div>
+          <div data-hf-id="hf-qevj" class="code">
+            <div data-hf-id="hf-dfui" class="ln" id="s02-l1"><span data-hf-id="hf-flu0" class="bar"></span><span data-hf-id="hf-kh2n" class="no">1</span>Console.<span data-hf-id="hf-in9c" class="c-fn">Write</span>(<span data-hf-id="hf-dtnd" class="c-str">"Xin "</span>);</div>
+            <div data-hf-id="hf-y4ez" class="ln" id="s02-l2"><span data-hf-id="hf-78ow" class="bar"></span><span data-hf-id="hf-k2rm" class="no">2</span>Console.<span data-hf-id="hf-nj16" class="c-fn">WriteLine</span>(<span data-hf-id="hf-k04f" class="c-str">"chao"</span>);</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-sok9" class="console" id="s02-con">
+          <div data-hf-id="hf-pvoj" class="console-bar"><span data-hf-id="hf-b5ti" class="label">Kết quả</span></div>
+          <div data-hf-id="hf-uosq" class="console-rows" style="position: relative">
+            <div data-hf-id="hf-thy4" class="row"><span data-hf-id="hf-kdjd" class="dn">Dòng 1</span><span data-hf-id="hf-4rqh" class="tx"><span data-hf-id="hf-l5zj" class="s02-w" id="s02-o1" style="width: 0">Xin </span><span data-hf-id="hf-2jke" class="s02-w" id="s02-o2" style="width: 0">chao</span></span></div>
+            <div data-hf-id="hf-lt04" class="row"><span data-hf-id="hf-lkgg" class="dn">Dòng 2</span><span data-hf-id="hf-0qxp" class="tx"></span></div>
+            <div data-hf-id="hf-834o" id="s02-pen"><i data-hf-id="hf-wt6k"></i></div>
+          </div>
+        </div>
+        <div data-hf-id="hf-7jbl" id="s02-rule">
+          <div data-hf-id="hf-9snw" class="chip" id="s02-c1"><span data-hf-id="hf-olrz" class="mono">Write</span> · ở lại cùng dòng</div>
+          <div data-hf-id="hf-5cdq" class="chip light" id="s02-c2"><span data-hf-id="hf-i7wd" class="mono">WriteLine</span> · xuống dòng một lần, ở cuối</div>
+        </div>
+        <div data-hf-id="hf-582q" id="s02-today"><div data-hf-id="hf-c8o2" class="kicker">Hôm nay</div><div data-hf-id="hf-z3pd" class="h2" style="margin-top: 14px">Xuống dòng <span data-hf-id="hf-hh34" class="hl" id="s02-hl">ngay giữa một chuỗi</span></div></div>
+      </div>
+      <script>
+        (function () {
+          const D = 17.2; // voice 16.2 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          const CH = 33.6; // one mono char at 56px
+          const bar = (sel, on, t) => tl.to(sel + " .bar", { opacity: on ? 1 : 0, duration: 0.3 }, t);
+          tl.fromTo("#s02-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
+          tl.fromTo("#s02-win", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+          tl.fromTo("#s02-con", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.35);
+          // pen starts at row 1, column 0 (left 150 + row padding)
+          tl.set("#s02-pen", { left: 152, top: 31 }, 0);
+          tl.fromTo("#s02-pen", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8);
+          // 1.8 Write: "Xin " typed, pen stays on the line
+          bar("#s02-l1", true, 1.7);
+          tl.to("#s02-o1", { width: 4 * CH, duration: 0.6, ease: "steps(4)" }, 2.0);
+          tl.to("#s02-pen", { x: 4 * CH, duration: 0.6, ease: "steps(4)" }, 2.0);
+          tl.fromTo("#s02-c1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 2.7);
+          // 4.3 WriteLine: "chao" then the pen drops to row 2
+          bar("#s02-l1", false, 4.2); bar("#s02-l2", true, 4.2);
+          tl.to("#s02-o2", { width: 4 * CH, duration: 0.6, ease: "steps(4)" }, 4.5);
+          tl.to("#s02-pen", { x: 8 * CH, duration: 0.6, ease: "steps(4)" }, 4.5);
+          tl.to("#s02-pen", { x: 0, y: 110, duration: 0.5, ease: "power3.inOut" }, 5.5);
+          tl.fromTo("#s02-c2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 7.0);
+          bar("#s02-l2", false, 9.8);
+          // 10.9 "Hôm nay … ngay ở giữa một chuỗi chữ"
+          tl.fromTo("#s02-today", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 11.0);
+          tl.fromTo("#s02-hl", { "--hl": 0 }, { "--hl": 1, duration: 0.6, ease: "power2.inOut" }, 13.6);
+          tl.to("#s02 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s02"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

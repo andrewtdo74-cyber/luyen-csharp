@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "luyen-csharp",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8123", "--directory", "E:/Hoc CSharp/luyen-csharp"],
+      "port": 8123
+    }
+  ]
+}

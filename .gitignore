@@ -1,0 +1,10 @@
+luyen-csharp/
+node_modules/
+renders/
+*.mp4
+.snaps/
+.hyperframes/
+.render.log
+boards/stills/
+__pycache__/
+.tools/

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s01-template">
+      <style>
+        #s01 { position: absolute; inset: 0; }
+        #s01-left { position: absolute; left: 150px; top: 220px; width: 860px; }
+#s01-title { font-size: 116px; margin-top: 30px; }
+#s01-right { position: absolute; left: 1040px; right: 110px; top: 300px; }
+.s01-goal { position: relative; display: flex; gap: 28px; align-items: center; padding: 26px 0; }
+.s01-goal .rule { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); transform-origin: left center; }
+.s01-goal p { font-weight: 600; font-size: 36px; line-height: 1.25; }
+#s01-endrule { height: 3px; background: var(--ink); transform-origin: left center; }
+#s01-logo { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; }
+#s01-logo-row { display: flex; align-items: center; gap: 34px; font: 700 120px/1 var(--sans); }
+#s01-logo-mark { width: 170px; height: 170px; border-radius: 34px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 700 72px var(--mono); }
+#s01-extra { margin-top: 26px; }
+      </style>
+      <div id="s01" class="scene" data-composition-id="s01" data-width="1920" data-height="1080">
+        <div id="s01-logo"><div id="s01-logo-row"><div id="s01-logo-mark">C#</div><span data-var-text="course_name">Luyện C#</span></div></div>
+<div id="s01-left"><div id="s01-kicker" class="kicker" data-var-text="lesson_label">Level 0 · Bài 1</div><div id="s01-title" class="h-display" data-var-text="lesson_title">Chương trình là gì?</div></div>
+<div id="s01-right"><div class="label" id="s01-lbl" style="font-size: 30px; margin-bottom: 20px">Sau bài này, bạn sẽ</div><div class="s01-goal" id="s01-g0"><i class="rule"></i><div class="num y" style="padding:0">1</div><p>Chương trình là gì</p></div><div class="s01-goal" id="s01-g1"><i class="rule"></i><div class="num y" style="padding:0">2</div><p>“Chạy chương trình” nghĩa là gì</p></div><div class="s01-goal" id="s01-g2"><i class="rule"></i><div class="num y" style="padding:0">3</div><p>Đọc hiểu một dòng code đầu tiên</p></div><div id="s01-endrule"></div></div>
+      </div>
+      <script>
+        (function () {
+          const D = 29.4;
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from, d) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, rotationX: 0, duration: d || 0.45, ease: "power3.out" }, t);
+          const hide = (sel) => tl.fromTo(sel, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          const out = (sel, t, d) => tl.to(sel, { opacity: 0, duration: d || 0.3 }, t);
+          const hl = (sel, t) => tl.fromTo(sel, { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, t);
+          const ring = "0 0 0 6px #ffe600, 0 0 0 9px #141413";
+          const noRing = "0 0 0 0px #ffe600, 0 0 0 0px #141413";
+          const lit = (sel, t) => tl.fromTo(sel, { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,1)", color: "#141413", duration: 0.3 }, t);
+          const typeW = (sel, n, cw, t, d) => tl.fromTo(sel, { maxWidth: 0 }, { maxWidth: n * cw + 2, duration: d, ease: "steps(" + Math.max(1, n) + ")" }, t);
+          const zoom = (cam, s, ox, oy, t, d) => tl.to(cam, { scale: s, transformOrigin: ox + "px " + oy + "px", duration: d || 0.8, ease: "power3.inOut" }, t);
+          const press = (sel, t) => tl.fromTo(sel + " .key", { y: 0 }, { y: 6, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t);
+          tl.fromTo("#s01-logo-row", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 0.15);
+          tl.fromTo("#s01-logo-mark", { rotation: -12 }, { rotation: 0, duration: 1.1, ease: "back.out(2)" }, 0.15);
+          tl.to("#s01-logo-row", { x: -695, y: -339, scale: 0.3, duration: 0.7, ease: "power3.inOut" }, 3.9);
+          tl.to("#s01-logo-row", { opacity: 0, duration: 0.12 }, 4.55);
+          fade("#s01-kicker", 4.80, { y: 16 }, 0.45);
+          fade("#s01-title", 5.10, { y: 60 }, 0.7);
+          fade("#s01-lbl", 17.78, {}, 0.45);
+          tl.fromTo("#s01-g0 .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 18.18);
+          fade("#s01-g0 .num", 18.28, { scale: 0.4 }, 0.45);
+          fade("#s01-g0 p", 18.36, { x: 30 }, 0.45);
+          tl.fromTo("#s01-g1 .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 19.30);
+          fade("#s01-g1 .num", 19.40, { scale: 0.4 }, 0.45);
+          fade("#s01-g1 p", 19.48, { x: 30 }, 0.45);
+          tl.fromTo("#s01-g2 .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 21.19);
+          fade("#s01-g2 .num", 21.29, { scale: 0.4 }, 0.45);
+          fade("#s01-g2 p", 21.37, { x: 30 }, 0.45);
+          tl.fromTo("#s01-endrule", { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 21.79);
+          tl.to("#s01 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

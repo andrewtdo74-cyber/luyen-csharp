@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s09-template">
+      <style>
+        #s09 { position: absolute; inset: 0; }
+        #s09-head { position: absolute; left: 150px; right: 110px; top: 160px; }
+        #s09-head .h2 { margin-top: 14px; }
+        #s09-cards { position: absolute; left: 150px; right: 110px; top: 330px; bottom: 140px; display: flex; gap: 44px; }
+        .s09-card { flex: 1; padding: 34px 32px; display: flex; flex-direction: column; gap: 26px; }
+        .s09-card .top { display: flex; align-items: center; gap: 20px; }
+        .s09-card h3 { font: 700 36px/1.2 var(--sans); }
+        .s09-ill { height: 170px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; padding: 0 26px; }
+        .s09-ill span { display: inline; }
+        .s09-ill.paper { background: var(--console); border: 3px solid var(--ink); font: 700 48px/1.3 var(--mono); }
+        .s09-ill.dark { background: var(--ide-bg); color: var(--ide-text); font: 400 27px/1.3 var(--mono); white-space: nowrap; }
+        .s09-check { margin-top: auto; }
+        .s09-check .kicker { margin-bottom: 10px; }
+        .s09-check p { font: 600 30px/1.35 var(--sans); }
+        .s09-squig { text-decoration: underline wavy #f75464 3px; text-underline-offset: 8px; }
+        .s09-slash { display: inline-flex; align-items: center; gap: 34px; font: 700 80px var(--mono); }
+        .s09-slash .bad { color: var(--bad); text-decoration: line-through 6px; }
+        .s09-slash .good { background: var(--accent); border-radius: 8px; padding: 0 10px; }
+        #s09-tick { color: var(--ok); font: 700 56px var(--sans); }
+      </style>
+      <div data-hf-id="hf-r528" id="s09" class="scene" data-composition-id="s09" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-t14g" id="s09-head">
+          <div data-hf-id="hf-g7bz" class="kicker" id="s09-k">Trước khi làm bài</div>
+          <div data-hf-id="hf-n0s7" class="h2" id="s09-h">Ba lỗi hay gặp nhất</div>
+        </div>
+        <div data-hf-id="hf-z2gn" id="s09-cards">
+          <div data-hf-id="hf-34fo" class="s09-card card" id="s09-c1">
+            <div data-hf-id="hf-sijt" class="top"><span data-hf-id="hf-kud6" class="num">1</span><h3 data-hf-id="hf-k2ew">Gạch đỏ sau dấu nháy kép giữa câu</h3></div>
+            <div data-hf-id="hf-txgc" class="s09-ill dark"><span data-hf-id="hf-l6zr">(<span data-hf-id="hf-j5lk" class="c-str">"noi "</span><span data-hf-id="hf-49d6" class="s09-squig" id="s09-sq">Hello""</span>);</span></div>
+            <div data-hf-id="hf-9kks" class="s09-check" id="s09-k1"><div data-hf-id="hf-k4x2" class="kicker">Kiểm tra</div><p data-hf-id="hf-p5a9">Nháy kép bên trong chuỗi phải viết <span data-hf-id="hf-kwt6" class="mono hl" id="s09-h1">\"</span></p></div>
+          </div>
+          <div data-hf-id="hf-bsbj" class="s09-card card" id="s09-c2">
+            <div data-hf-id="hf-8kpp" class="top"><span data-hf-id="hf-l8o7" class="num">2</span><h3 data-hf-id="hf-fcnn">Đường dẫn lỗi hoặc in ra lạ</h3></div>
+            <div data-hf-id="hf-6fmc" class="s09-ill dark"><span data-hf-id="hf-uckh"><span data-hf-id="hf-9x20" class="c-str">"C:<span data-hf-id="hf-oq57" class="s09-squig" id="s09-sq2">\U</span>sers"</span></span></div>
+            <div data-hf-id="hf-i8gn" class="s09-check" id="s09-k2"><div data-hf-id="hf-reqy" class="kicker">Kiểm tra</div><p data-hf-id="hf-i58c">Dấu <span data-hf-id="hf-2vc4" class="mono">\</span> phải viết <span data-hf-id="hf-9vgw" class="mono hl" id="s09-h2a">\\</span>, hoặc dùng <span data-hf-id="hf-e76h" class="mono hl" id="s09-h2b">@</span> trước chuỗi</p></div>
+          </div>
+          <div data-hf-id="hf-7u7i" class="s09-card card" id="s09-c3">
+            <div data-hf-id="hf-9rms" class="top"><span data-hf-id="hf-lmz8" class="num">3</span><h3 data-hf-id="hf-nj6d">Gõ /n thay vì \n</h3></div>
+            <div data-hf-id="hf-a0ni" class="s09-ill paper"><span data-hf-id="hf-872h" class="s09-slash"><span data-hf-id="hf-w9tp" class="bad" id="s09-bad">/</span><span data-hf-id="hf-ybdc" class="good" id="s09-good">\</span><span data-hf-id="hf-78mz" id="s09-tick">✓</span></span></div>
+            <div data-hf-id="hf-eacm" class="s09-check" id="s09-k3"><div data-hf-id="hf-rt1z" class="kicker">Kiểm tra</div><p data-hf-id="hf-txwt">Xuống dòng là <span data-hf-id="hf-p914" class="hl" id="s09-h3">gạch chéo ngược</span>. <span data-hf-id="hf-rp4p" class="mono">/n</span> in nguyên ra hai ký tự.</p></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 28.8; // voice 27.8 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, rotationX: 0, duration: 0.45, ease: "power3.out" }, t);
+          const ring = "0 0 0 6px #ffe600, 0 0 0 9px #141413";
+          const noRing = "0 0 0 0px #ffe600, 0 0 0 0px #141413";
+          const hl = (sel, t) => tl.fromTo(sel, { "--hl": 0 }, { "--hl": 1, duration: 0.45, ease: "power2.inOut" }, t);
+          fade("#s09-k", 0.1, { y: 12 });
+          fade("#s09-h", 0.3, { y: 20 });
+          const cards = [["#s09-c1", 2.2], ["#s09-c2", 10.1], ["#s09-c3", 17.7]];
+          cards.forEach(([c, t], i) => {
+            fade(c, t, { y: 60, rotationX: -30 });
+            tl.fromTo(c, { boxShadow: noRing }, { boxShadow: ring, duration: 0.3, immediateRender: i === 0 }, t + 0.3);
+            if (i > 0) tl.to(cards[i - 1][0], { boxShadow: noRing, duration: 0.3 }, t + 0.3);
+          });
+          tl.fromTo(["#s09-k1", "#s09-k2", "#s09-k3", "#s09-tick", "#s09-good"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          // 1 — 3.3 "Rider gạch đỏ", 6.1 the check
+          tl.fromTo("#s09-sq", { x: 0 }, { x: 6, duration: 0.06, yoyo: true, repeat: 7 }, 3.4);
+          tl.to("#s09-k1", { opacity: 1, duration: 0.4 }, 6.1);
+          hl("#s09-h1", 7.9);
+          // 2 — 10.9 "đường dẫn bị lỗi", 13.3 the check
+          tl.fromTo("#s09-sq2", { x: 0 }, { x: 6, duration: 0.06, yoyo: true, repeat: 7 }, 11.6);
+          tl.to("#s09-k2", { opacity: 1, duration: 0.4 }, 13.3);
+          hl("#s09-h2a", 14.4);
+          hl("#s09-h2b", 15.7);
+          // 3 — 19.0 "gạch chéo xuôi", 20.5 "gạch chéo ngược"
+          tl.fromTo("#s09-bad", { scale: 1 }, { scale: 1.3, duration: 0.2, yoyo: true, repeat: 1, immediateRender: false }, 19.1);
+          tl.to("#s09-good", { opacity: 1, duration: 0.3 }, 20.5);
+          tl.to("#s09-tick", { opacity: 1, duration: 0.3 }, 21.0);
+          tl.to("#s09-k3", { opacity: 1, duration: 0.4 }, 21.7);
+          hl("#s09-h3", 22.0);
+          tl.to("#s09-c3", { boxShadow: noRing, duration: 0.3 }, 27.0);
+          tl.to("#s09 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s09"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

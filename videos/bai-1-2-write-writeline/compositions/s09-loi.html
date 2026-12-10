@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s09-template">
+      <style>
+        #s09 { position: absolute; inset: 0; }
+        #s09-head { position: absolute; left: 150px; right: 110px; top: 160px; }
+        #s09-head .h2 { margin-top: 14px; }
+        #s09-cards { position: absolute; left: 150px; right: 110px; top: 330px; bottom: 140px; display: flex; gap: 44px; }
+        .s09-card { flex: 1; padding: 34px 32px; display: flex; flex-direction: column; gap: 26px; }
+        .s09-card .top { display: flex; align-items: center; gap: 20px; }
+        .s09-card h3 { font: 700 38px/1.2 var(--sans); }
+        .s09-ill { height: 170px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; padding: 0 26px; }
+        .s09-ill span { display: block; }
+        .s09-ill.paper { background: var(--console); border: 3px solid var(--ink); font: 700 48px/1.3 var(--mono); }
+        .s09-ill.dark { background: var(--ide-bg); color: var(--ide-text); font: 400 30px/1.3 var(--mono); }
+        .s09-check { margin-top: auto; }
+        .s09-check .kicker { margin-bottom: 10px; }
+        .s09-check p { font: 600 30px/1.35 var(--sans); }
+        .s09-glued { text-decoration: underline wavy var(--bad) 4px; text-underline-offset: 10px; }
+        .s09-drop { color: var(--bad); }
+        .s09-squig { display: inline !important; text-decoration: underline wavy #f75464 3px; text-underline-offset: 8px; }
+      </style>
+      <div id="s09" class="scene" data-composition-id="s09" data-width="1920" data-height="1080">
+        <div id="s09-head">
+          <div class="kicker" id="s09-k">Trước khi làm bài</div>
+          <div class="h2" id="s09-h">Ba lỗi hay gặp nhất</div>
+        </div>
+        <div id="s09-cards">
+          <div class="s09-card card" id="s09-c1">
+            <div class="top"><span class="num">1</span><h3>Hai từ dính nhau</h3></div>
+            <div class="s09-ill paper"><span class="s09-glued" id="s09-glued">Xinchao</span></div>
+            <div class="s09-check" id="s09-k1"><div class="kicker">Kiểm tra</div><p>Khoảng trắng <span class="hl" id="s09-h1">bên trong</span> dấu nháy kép</p></div>
+          </div>
+          <div class="s09-card card" id="s09-c2">
+            <div class="top"><span class="num">2</span><h3>Một chữ rơi xuống dòng sau</h3></div>
+            <div class="s09-ill paper"><span>Xin</span><span class="s09-drop" id="s09-drop">↳ chao</span></div>
+            <div class="s09-check" id="s09-k2"><div class="kicker">Kiểm tra</div><p>Lệnh ngay trước nó là <span class="mono hl" id="s09-h2a">Write</span> hay <span class="mono hl" id="s09-h2b">WriteLine</span></p></div>
+          </div>
+          <div class="s09-card card" id="s09-c3">
+            <div class="top"><span class="num">3</span><h3>Rider gạch đỏ, không chạy</h3></div>
+            <div class="s09-ill dark"><span>console.<span class="c-fn" style="display: inline">Write</span>(<span class="c-str" style="display: inline">"Xin</span><span class="s09-squig" id="s09-sq">)</span></span></div>
+            <div class="s09-check" id="s09-k3"><div class="kicker">Kiểm tra</div><p>Cặp <span class="hl" id="s09-h3a">nháy kép</span>, cặp <span class="hl" id="s09-h3b">ngoặc</span>, dấu <span class="hl" id="s09-h3c">chấm phẩy</span>, chữ <span class="mono hl" id="s09-h3d">C</span> hoa</p></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 29.3; // voice 28.3 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, rotationX: 0, duration: 0.45, ease: "power3.out" }, t);
+          const ring = "0 0 0 6px #ffe600, 0 0 0 9px #141413";
+          const noRing = "0 0 0 0px #ffe600, 0 0 0 0px #141413";
+          const hl = (sel, t) => tl.fromTo(sel, { "--hl": 0 }, { "--hl": 1, duration: 0.45, ease: "power2.inOut" }, t);
+          fade("#s09-k", 0.2, { y: 12 });
+          fade("#s09-h", 1.4, { y: 20 });
+          // three cards, each lit while the voice speaks about it
+          const cards = [["#s09-c1", 4.4], ["#s09-c2", 10.1], ["#s09-c3", 17.5]];
+          cards.forEach(([c, t], i) => {
+            fade(c, t, { y: 60, rotationX: -30 });
+            tl.fromTo(c, { boxShadow: noRing }, { boxShadow: ring, duration: 0.3, immediateRender: i === 0 }, t + 0.3);
+            if (i > 0) tl.to(cards[i - 1][0], { boxShadow: noRing, duration: 0.3 }, t + 0.3);
+          });
+          tl.fromTo(["#s09-k1", "#s09-k2", "#s09-k3"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          // 1 — 5.6 "hai từ dính vào nhau", 6.7 "kiểm tra khoảng trắng bên trong"
+          tl.fromTo("#s09-glued", { x: 0 }, { x: 8, duration: 0.06, yoyo: true, repeat: 7 }, 5.6);
+          tl.to("#s09-k1", { opacity: 1, duration: 0.4 }, 6.7);
+          hl("#s09-h1", 7.8);
+          // 2 — 11.6 "một chữ bị rơi xuống dòng dưới"
+          tl.fromTo("#s09-drop", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "bounce.out" }, 11.5);
+          tl.to("#s09-k2", { opacity: 1, duration: 0.4 }, 12.9);
+          hl("#s09-h2a", 15.3);
+          hl("#s09-h2b", 15.8);
+          // 3 — 18.3 "Rider gạch đỏ", 21.0 the four things to check
+          tl.fromTo("#s09-sq", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.6);
+          tl.to("#s09-k3", { opacity: 1, duration: 0.4 }, 20.6);
+          hl("#s09-h3a", 21.6);
+          hl("#s09-h3b", 22.7);
+          hl("#s09-h3c", 23.6);
+          hl("#s09-h3d", 25.8);
+          tl.to("#s09-c3", { boxShadow: noRing, duration: 0.3 }, 27.4);
+          tl.to("#s09 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s09"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

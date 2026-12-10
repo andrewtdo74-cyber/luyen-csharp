@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s01-template">
+      <style>
+        #s01 { position: absolute; inset: 0; }
+        #s01-left { position: absolute; left: 150px; top: 220px; right: 110px; }
+        #s01-kicker { margin-bottom: 34px; }
+        #s01-title { font-size: 128px; white-space: nowrap; }
+        #s01-cmds { margin-top: 110px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+        #s01-cmds .pill { font: 400 34px var(--mono); background: var(--ide-bg); color: var(--ide-text); padding: 16px 28px; border-radius: 12px; box-shadow: 0 0 0 2px var(--ink); }
+        #s01-right { position: absolute; left: 960px; right: 110px; top: 500px; }
+        #s01-right .label { margin-bottom: 22px; font-size: 30px; }
+        .s01-goal { position: relative; display: flex; gap: 28px; align-items: center; padding: 30px 0; }
+        .s01-goal .rule { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); transform-origin: left center; }
+        .s01-goal p { font-weight: 600; font-size: 40px; line-height: 1.25; }
+        #s01-endrule { height: 3px; background: var(--ink); transform-origin: left center; }
+        #s01-extra { margin-top: 30px; }
+        #s01-logo { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; }
+        #s01-logo-row { display: flex; align-items: center; gap: 34px; font: 700 120px/1 var(--sans); }
+        #s01-logo-mark { width: 170px; height: 170px; border-radius: 34px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 700 72px var(--mono); }
+      </style>
+      <div data-hf-id="hf-p6yo" id="s01" class="scene" data-composition-id="s01" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-witv" id="s01-logo">
+          <div data-hf-id="hf-w8vs" id="s01-logo-row"><div data-hf-id="hf-y7ot" id="s01-logo-mark">C#</div><span data-hf-id="hf-etin" data-var-text="course_name">Luyện C#</span></div>
+        </div>
+        <div data-hf-id="hf-5q9t" id="s01-left">
+          <div data-hf-id="hf-e2cs" id="s01-kicker" class="kicker" data-var-text="lesson_label">Level 1 · Bài 2</div>
+          <div data-hf-id="hf-ot76" id="s01-title" class="h-display"><span data-hf-id="hf-uvf6" id="s01-hl" class="hl" data-var-text="lesson_title">Write và WriteLine</span></div>
+          <div data-hf-id="hf-bdnx" id="s01-cmds">
+            <div data-hf-id="hf-4wf8" class="pill" id="s01-p1">Console.<span data-hf-id="hf-in9c" class="c-fn">Write</span>(<span data-hf-id="hf-kxaw" class="c-str">"..."</span>);</div>
+            <div data-hf-id="hf-bca9" class="pill" id="s01-p2">Console.<span data-hf-id="hf-nj16" class="c-fn">WriteLine</span>(<span data-hf-id="hf-eh2o" class="c-str">"..."</span>);</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-b5t8" id="s01-right">
+          <div data-hf-id="hf-ylb1" class="label" id="s01-lbl">Sau bài này, bạn sẽ</div>
+          <div data-hf-id="hf-enn3" class="s01-goal" id="s01-g1"><i data-hf-id="hf-05s6" class="rule"></i><div data-hf-id="hf-ti8g" class="num y">1</div><p data-hf-id="hf-6gbz">In hai đoạn chữ trên cùng một dòng</p></div>
+          <div data-hf-id="hf-3s5g" class="s01-goal" id="s01-g2"><i data-hf-id="hf-mc0a" class="rule"></i><div data-hf-id="hf-sbbd" class="num y">2</div><p data-hf-id="hf-vruy">Chủ động cho chữ xuống dòng khi cần</p></div>
+          <div data-hf-id="hf-lxm7" id="s01-endrule"></div>
+          <div data-hf-id="hf-kwv3" id="s01-extra" class="chip light">Cuối bài: một bài tập nhỏ để tự làm</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 27.3; // scene length (voice 26.3 s + 1 s)
+          const tl = gsap.timeline({ paused: true });
+          // 0.0 – logo comes in at the centre ("…Luyện C#" at 2.3 s)
+          tl.fromTo("#s01-logo-row", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 0.15);
+          tl.fromTo("#s01-logo-mark", { rotation: -12 }, { rotation: 0, duration: 1.1, ease: "back.out(2)" }, 0.15);
+          // 3.9 – logo flies to the corner, where the chrome brand takes over at 4.6 s
+          tl.to("#s01-logo-row", { x: -695, y: -339, scale: 0.3, duration: 0.7, ease: "power3.inOut" }, 3.9);
+          tl.to("#s01-logo-row", { opacity: 0, duration: 0.12 }, 4.55);
+          // 5.4 – "bài thứ hai của Level 1"
+          tl.fromTo("#s01-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 5.0);
+          tl.fromTo("#s01-title", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 5.35);
+          tl.fromTo("#s01-hl", { "--hl": 0 }, { "--hl": 1, duration: 0.7, ease: "power2.inOut" }, 6.1);
+          // 12.0 – "Hôm nay mình sẽ học cách kiểm soát…": the two commands
+          tl.fromTo("#s01-p1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 12.0);
+          tl.fromTo("#s01-p2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 12.35);
+          // 15.7 – goals, each when the voice reaches it
+          tl.fromTo("#s01-lbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 15.2);
+          [["#s01-g1", 15.9], ["#s01-g2", 18.7]].forEach(([g, t]) => {
+            tl.fromTo(g + " .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, t);
+            tl.fromTo(g + " .num", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, t + 0.1);
+            tl.fromTo(g + " p", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t + 0.18);
+          });
+          tl.fromTo("#s01-endrule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 19.3);
+          // 21.5 – "Cuối bài, bạn sẽ tự làm một bài tập nhỏ"
+          tl.fromTo("#s01-extra", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 22.4);
+          // exit
+          tl.to(["#s01-left", "#s01-right"], { opacity: 0, y: -14, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

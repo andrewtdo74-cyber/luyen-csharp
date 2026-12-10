@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s05-template">
+      <style>
+        #s05 { position: absolute; inset: 0; }
+        #s05-head { position: absolute; left: 150px; top: 160px; width: 1300px; }
+        #s05-head .h2 { margin-top: 14px; font-size: 50px; }
+        .s05-w { display: inline-block; }
+        #s05-win { position: absolute; left: 150px; top: 390px; width: 900px; }
+        #s05-con { position: absolute; left: 1130px; right: 110px; top: 390px; }
+        #s05-q { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; display: flex; align-items: center; justify-content: center; font: 700 260px/1 var(--sans); color: var(--plane2); }
+        #s05-q span { display: block; }
+        #s05-timer { position: absolute; right: 110px; top: 150px; width: 170px; height: 170px; }
+        #s05-timer svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+        #s05-timer b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 78px var(--mono); }
+        #s05-pause { position: absolute; left: 150px; top: 830px; display: flex; align-items: center; gap: 24px; }
+        #s05-pause .ico { width: 72px; height: 72px; border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; gap: 10px; }
+        #s05-pause .ico i { display: block; width: 10px; height: 30px; background: var(--accent); border-radius: 2px; }
+        #s05-pause p { font: 600 34px var(--sans); }
+      </style>
+      <div id="s05" class="scene" data-composition-id="s05" data-width="1920" data-height="1080">
+        <div id="s05-head">
+          <div class="kicker" id="s05-k">Đến lượt bạn · đoán trước</div>
+          <div class="h2" id="s05-h">Ba từ <span class="mono s05-w" id="s05-w1">Xin</span>, <span class="mono s05-w" id="s05-w2">chao</span>, <span class="mono s05-w" id="s05-w3">An</span> nằm trên mấy dòng? Từ nào đi cùng từ nào?</div>
+        </div>
+        <div id="s05-timer">
+          <svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" stroke="#ecece8" stroke-width="14" fill="none" /><circle id="s05-ring" cx="85" cy="85" r="74" stroke="#141413" stroke-width="14" fill="none" stroke-dasharray="465" stroke-dashoffset="0" stroke-linecap="round" /></svg>
+          <b id="s05-n5">5</b><b id="s05-n4">4</b><b id="s05-n3">3</b><b id="s05-n2">2</b><b id="s05-n1">1</b>
+        </div>
+        <div id="s05-win" class="win">
+          <div class="win-tabs"><div class="win-tab"><span class="ico">C#</span>Program.cs</div></div>
+          <div class="code">
+            <div class="ln" id="s05-l1"><span class="no">1</span>Console.<span class="c-fn">Write</span>(<span class="c-str">"Xin "</span>);</div>
+            <div class="ln" id="s05-l2"><span class="no">2</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"chao"</span>);</div>
+            <div class="ln" id="s05-l3"><span class="no">3</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"An"</span>);</div>
+          </div>
+        </div>
+        <div id="s05-con" class="console">
+          <div class="console-bar"><span class="kicker">Kết quả</span></div>
+          <div class="console-rows">
+            <div class="row"><span class="dn">dòng 1</span><span class="tx"><span class="pen" id="s05-pen"></span></span></div>
+            <div class="row"><span class="dn">dòng 2</span><span class="tx"></span></div>
+            <div class="row"><span class="dn">dòng 3</span><span class="tx"></span></div>
+          </div>
+          <div id="s05-q"><span id="s05-qm">?</span></div>
+        </div>
+        <div id="s05-pause"><div class="ico"><i></i><i></i></div><p>Tạm dừng video, viết câu trả lời ra giấy, rồi xem tiếp</p></div>
+      </div>
+      <script>
+        (function () {
+          const D = 23.8; // voice 22.8 s (ends with ~6 s of silence) + 1 s
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          fade("#s05-k", 0.2, { y: 12 });
+          // 2.3 "Nhìn ba dòng code này"
+          fade("#s05-win", 2.2, { x: -50 });
+          tl.fromTo(["#s05-l1", "#s05-l2", "#s05-l3"], { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.22 }, 2.5);
+          // 3.6 "đoán xem ba từ Xin, chào, An"
+          fade("#s05-h", 3.6, { y: 20 });
+          [["#s05-w1", 5.2], ["#s05-w2", 6.0], ["#s05-w3", 6.9]].forEach(([w, t]) => {
+            tl.fromTo(w, { scale: 1 }, { scale: 1.2, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, t);
+          });
+          // 7.6 "nằm trên mấy dòng": empty console with a big question mark
+          fade("#s05-con", 7.4, { x: 50 });
+          tl.fromTo("#s05-qm", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, 8.0);
+          tl.fromTo("#s05-qm", { y: 0 }, { y: -14, duration: 1.2, yoyo: true, repeat: 11, ease: "sine.inOut", immediateRender: false }, 8.6);
+          // 12.1 "Bạn hãy tạm dừng video"
+          fade("#s05-pause", 12.1, { y: 20 });
+          // 17.3 – 22.3: five-second countdown during the silence
+          fade("#s05-timer", 16.6, { scale: 0.5 });
+          tl.fromTo("#s05-ring", { strokeDashoffset: 0 }, { strokeDashoffset: 465, duration: 5, ease: "none" }, 17.3);
+          ["#s05-n4", "#s05-n3", "#s05-n2", "#s05-n1"].forEach((n, i) => {
+            tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 18.3 + i);
+          });
+          ["#s05-n5", "#s05-n4", "#s05-n3", "#s05-n2"].forEach((n, i) => {
+            tl.to(n, { opacity: 0, duration: 0.01 }, 18.3 + i);
+          });
+          tl.to("#s05 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

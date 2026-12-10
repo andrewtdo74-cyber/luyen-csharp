@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s06-template">
+      <style>
+        #s06 { position: absolute; inset: 0; }
+        #s06-head { position: absolute; left: 150px; right: 110px; top: 160px; }
+        #s06-head .h2 { margin-top: 14px; font-size: 46px; }
+        #s06-win { position: absolute; left: 150px; top: 390px; width: 900px; }
+        #s06-con { position: absolute; left: 1130px; right: 110px; top: 390px; }
+        #s06-pos { position: absolute; left: 1130px; top: 860px; }
+        #s06-pos .st { position: relative; display: inline-block; width: 110px; height: 36px; }
+        #s06-pos b { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ink); padding: 2px 12px; border-radius: 8px; white-space: nowrap; }
+        #s06-sp { position: absolute; left: 150px; top: 860px; display: flex; align-items: center; gap: 18px; font: 600 28px var(--sans); }
+        #s06-end { position: absolute; left: 150px; top: 850px; display: flex; align-items: center; gap: 20px; font: 700 44px var(--sans); }
+        .s06-t { display: inline-block; }
+        .s06-row3 { position: relative; }
+        #s06-empty { position: absolute; left: 150px; right: 18px; top: 14px; bottom: 14px; border: 3px dashed var(--muted); border-radius: 10px; display: flex; align-items: center; padding-left: 90px; font: 600 24px var(--sans); color: var(--muted); }
+        #s06-badge { position: absolute; right: 22px; top: 12px; }
+      </style>
+      <div id="s06" class="scene" data-composition-id="s06" data-width="1920" data-height="1080">
+        <div id="s06-head">
+          <div class="kicker" id="s06-k">Chạy từng dòng</div>
+          <div class="h2" id="s06-h">Sau mỗi dòng: cây bút đang ở đâu?</div>
+        </div>
+        <div id="s06-win" class="win">
+          <div class="win-tabs"><div class="win-tab"><span class="ico">C#</span>Program.cs</div></div>
+          <div class="code">
+            <div class="ln" id="s06-l1"><i class="bar"></i><span class="no">1</span>Console.<span class="c-fn">Write</span>(<span class="c-str">"Xin<span class="sp" id="s06-csp"></span>"</span>);</div>
+            <div class="ln" id="s06-l2"><i class="bar"></i><span class="no">2</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"chao"</span>);</div>
+            <div class="ln" id="s06-l3"><i class="bar"></i><span class="no">3</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"An"</span>);</div>
+          </div>
+        </div>
+        <div id="s06-con" class="console">
+          <div class="console-bar"><span class="kicker">Kết quả</span><span class="chip" id="s06-badge" style="position: static; font-size: 22px; padding: 6px 16px">2 dòng có chữ</span></div>
+          <div class="console-rows">
+            <div class="row" id="s06-r1"><span class="dn">dòng 1</span><span class="tx"><span class="s06-t" id="s06-xin">Xin<span class="sp-box" id="s06-ssp"></span></span><span class="s06-t" id="s06-chao">chao</span><span class="pen" id="s06-p1"></span></span></div>
+            <div class="row" id="s06-r2"><span class="dn">dòng 2</span><span class="tx"><span class="s06-t" id="s06-an">An</span><span class="pen" id="s06-p2"></span></span></div>
+            <div class="row s06-row3" id="s06-r3"><span class="dn">dòng 3</span><span class="tx"><span class="pen" id="s06-p3"></span></span><div id="s06-empty">dòng trống, không thấy gì</div></div>
+          </div>
+        </div>
+        <div id="s06-sp"><span class="sp-box" style="font-size: 44px"></span>= dấu cách nằm trong nháy kép, nên được in ra</div>
+        <div id="s06-pos" class="chip light">Bút đang ở: <span class="st"><b id="s06-d1">dòng 1</b><b id="s06-d2">dòng 2</b><b id="s06-d3">dòng 3</b></span></div>
+        <div id="s06-end"><span class="num y">?</span><span>Viết xong, <span class="hl" id="s06-endhl">cây bút đi đâu</span>?</span></div>
+      </div>
+      <script>
+        (function () {
+          const D = 61.7; // voice 60.7 s + 1 s
+          const CH = 33.6; // mono advance at 56px (the space box is the same width)
+          const ROW = 100;
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          const hide = (sel) => tl.fromTo(sel, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          const lines = ["#s06-l1", "#s06-l2", "#s06-l3"];
+          const focus = (i, t) => {
+            lines.forEach((l, j) => {
+              tl.to(l + " .bar", { opacity: j === i ? 1 : 0, duration: 0.3 }, t);
+              tl.to(l, { opacity: j === i ? 1 : 0.35, duration: 0.3 }, t);
+            });
+          };
+          const type = (sel, n, t) => tl.to(sel, { clipPath: "inset(0 0% 0 0)", duration: 0.18 * n, ease: "steps(" + n + ")" }, t);
+
+          fade("#s06-k", 0.2, { y: 12 });
+          fade("#s06-h", 0.5, { y: 20 });
+          fade("#s06-win", 0.6, { x: -50 });
+          fade("#s06-con", 0.9, { x: 50 });
+          tl.fromTo(["#s06-xin", "#s06-chao", "#s06-an"], { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.01 }, 0);
+          hide(["#s06-p2", "#s06-p3", "#s06-empty", "#s06-badge", "#s06-d2", "#s06-d3", "#s06-sp", "#s06-pos", "#s06-end"]);
+          // 3.9 "cây bút đang ở đâu": pen at the start of line 1
+          tl.fromTo("#s06-p1", { x: -8 * CH, opacity: 0, scale: 0.3 }, { x: -8 * CH, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 3.9);
+
+          // Line 1 (6.8): Write "Xin "
+          focus(0, 6.8);
+          type("#s06-xin", 4, 8.9);
+          tl.to("#s06-p1", { x: -4 * CH, duration: 0.72, ease: "steps(4)" }, 8.9);
+          // 9.9 "kèm một khoảng trắng"
+          tl.to("#s06-sp", { opacity: 1, duration: 0.4 }, 9.9);
+          tl.fromTo(["#s06-csp", "#s06-ssp"], { scale: 1 }, { scale: 1.35, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 9.9);
+          // 12.4 "cây bút dừng ngay sau khoảng trắng … vẫn trên dòng thứ nhất"
+          tl.to("#s06-p1", { scale: 1.25, duration: 0.18, yoyo: true, repeat: 1 }, 12.6);
+          tl.to("#s06-pos", { opacity: 1, duration: 0.4 }, 14.6);
+
+          // Line 2 (17.4): WriteLine "chao"
+          focus(1, 17.4);
+          type("#s06-chao", 4, 21.7);
+          tl.to("#s06-p1", { x: 0, duration: 0.72, ease: "steps(4)" }, 21.7);
+          // 26.5 "thành Xin chào"
+          tl.fromTo("#s06-r1 .tx", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, transformOrigin: "left center" }, 26.6);
+          // 30.9 "cây bút xuống đầu dòng thứ hai"
+          tl.to("#s06-p1", { x: -8 * CH, y: ROW, duration: 0.6, ease: "power3.inOut" }, 30.8);
+          tl.to("#s06-p1", { opacity: 0, duration: 0.05 }, 31.4);
+          tl.fromTo("#s06-p2", { x: -2 * CH, opacity: 0 }, { x: -2 * CH, opacity: 1, duration: 0.05 }, 31.4);
+          tl.to("#s06-d1", { opacity: 0, y: -10, duration: 0.25 }, 31.5);
+          tl.fromTo("#s06-d2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, 31.6);
+
+          // Line 3 (33.9): WriteLine "An"
+          focus(2, 33.9);
+          type("#s06-an", 2, 36.2);
+          tl.to("#s06-p2", { x: 0, duration: 0.36, ease: "steps(2)" }, 36.2);
+          // 38.4 "cây bút lại xuống đầu dòng thứ ba"
+          tl.to("#s06-p2", { x: -2 * CH, y: ROW, duration: 0.6, ease: "power3.inOut" }, 38.8);
+          tl.to("#s06-p2", { opacity: 0, duration: 0.05 }, 39.4);
+          tl.to("#s06-p3", { opacity: 1, duration: 0.05 }, 39.4);
+          tl.to("#s06-d2", { opacity: 0, y: -10, duration: 0.25 }, 39.5);
+          tl.fromTo("#s06-d3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, 39.6);
+          // 42.3 "dòng thứ ba này trống"
+          tl.to("#s06-empty", { opacity: 1, duration: 0.4 }, 42.3);
+
+          // 46.5 "Vậy kết quả là hai dòng: Xin chào, rồi An"
+          lines.forEach((l) => { tl.to(l + " .bar", { opacity: 0, duration: 0.3 }, 46.4); tl.to(l, { opacity: 1, duration: 0.3 }, 46.4); });
+          tl.fromTo("#s06-badge", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 47.3);
+          tl.fromTo("#s06-r1", { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,0.35)", duration: 0.25, yoyo: true, repeat: 1 }, 48.6);
+          tl.fromTo("#s06-r2", { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,0.35)", duration: 0.25, yoyo: true, repeat: 1 }, 50.0);
+
+          // 57.4 "câu hỏi then chốt: viết xong, cây bút đi đâu"
+          tl.to("#s06-sp", { opacity: 0, duration: 0.3 }, 56.6);
+          tl.to("#s06-pos", { opacity: 0, duration: 0.3 }, 56.6);
+          tl.to("#s06-end", { opacity: 1, duration: 0.45 }, 57.2);
+          tl.fromTo("#s06-endhl", { "--hl": 0 }, { "--hl": 1, duration: 0.6, ease: "power2.inOut" }, 58.6);
+
+          tl.to("#s06 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

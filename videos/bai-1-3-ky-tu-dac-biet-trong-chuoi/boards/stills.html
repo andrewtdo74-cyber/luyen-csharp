@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/theme.css" />
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+#page-rules { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 70px, var(--plane) 70px 72px); background-position: 0 2px; }
+#page-margin { position: absolute; top: 0; bottom: 0; left: 96px; width: 4px; background: var(--accent); opacity: .75; }
+#brand { position: absolute; left: 150px; top: 44px; display: flex; align-items: center; gap: 16px; font: 700 34px/1 var(--sans); background: var(--paper); padding: 6px 14px 6px 6px; border-radius: 12px; }
+#brand-mark { width: 52px; height: 52px; border-radius: 11px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 700 22px var(--mono); }
+#lesson { position: absolute; right: 110px; top: 58px; font: 700 22px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--paper); padding: 8px 12px; border-radius: 8px; }
+#topline { position: absolute; left: 150px; right: 110px; top: 118px; height: 3px; background: var(--ink); }
+#rail { position: absolute; left: 150px; right: 110px; bottom: 34px; height: 40px; display: flex; align-items: center; gap: 28px; }
+#rail-label { flex: none; width: 330px; font: 700 22px/40px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--paper); }
+#rail-segs { flex: 1; display: flex; gap: 10px; }
+#rail-segs i { flex: 1; height: 8px; border-radius: 4px; background: var(--plane2); }
+#rail-segs i.done { background: #8a8a84; } #rail-segs i.now { background: var(--ink); transform: scaleY(1.6); }
+.f { display: none; } .f.show { display: block; }
+.esc { background: var(--accent); color: var(--ink); border-radius: 5px; padding: 0 2px; }
+.tag { position: absolute; font: 600 26px/1.2 var(--sans); background: var(--paper); border: 3px solid var(--ink); border-radius: 10px; padding: 8px 14px; }
+.ring { outline: 4px solid var(--bad); outline-offset: 2px; border-radius: 6px; }
+.weird { color: #f75464; text-decoration: underline wavy #f75464 3px; text-underline-offset: 8px; }
+table.t { border-collapse: separate; border-spacing: 0 14px; }
+table.t td { font: 600 40px var(--sans); padding: 10px 34px; background: var(--paper); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+table.t td:first-child { border-left: 3px solid var(--ink); border-radius: 12px 0 0 12px; font: 700 52px var(--mono); }
+table.t td:last-child { border-right: 3px solid var(--ink); border-radius: 0 12px 12px 0; }
+table.t th { font: 700 22px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 34px; }
+</style></head><body>
+<div id="root">
+  <div id="page-rules"></div><div id="page-margin"></div>
+  <div id="chrome">
+    <div id="brand"><div id="brand-mark">C#</div><span>Luyện C#</span></div>
+    <div id="lesson">Level 1 · Bài 3</div><div id="topline"></div>
+    <div id="rail"><div id="rail-label"></div><div id="rail-segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+
+  <!-- 1 Mở đầu -->
+  <div class="f scene" id="f1"><div class="stage">
+    <div class="kicker" style="margin-top:40px">Level 1 · Bài 3</div>
+    <div class="h-display" style="width:900px;margin-top:24px">Ký tự <span class="hl">đặc biệt</span> trong chuỗi</div>
+    <div style="position:absolute;left:1000px;top:80px;width:640px;display:flex;flex-direction:column;gap:34px">
+      <div style="display:flex;gap:24px;align-items:center"><span class="num">1</span><span class="body">Xuống dòng ngay giữa một chuỗi</span></div>
+      <div style="display:flex;gap:24px;align-items:center"><span class="num">2</span><span class="body">In dấu nháy kép <span class="mono esc">"</span> và dấu <span class="mono esc">\</span></span></div>
+      <div style="display:flex;gap:24px;align-items:center"><span class="num">3</span><span class="body">Viết đường dẫn thư mục Windows</span></div>
+    </div>
+  </div></div>
+
+  <!-- 2 Nhắc lại -->
+  <div class="f scene" id="f2"><div class="stage">
+    <div class="kicker">Nhắc lại bài trước</div>
+    <div class="win" style="position:absolute;left:0;top:80px;width:900px"><div class="win-tabs"><div class="win-tab"><span class="ico">C#</span>Program.cs</div></div>
+      <div class="code sm"><div class="ln"><span class="no">1</span>Console.<span class="c-fn">Write</span>(<span class="c-str">"Xin "</span>);</div><div class="ln on"><span class="no">2</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"chao"</span>);</div></div></div>
+    <div class="console" style="position:absolute;left:960px;top:80px;width:690px"><div class="console-bar"><span class="label">Kết quả</span></div>
+      <div class="console-rows"><div class="row"><span class="dn">Dòng 1</span><span class="tx">Xin chao</span></div><div class="row"><span class="dn">Dòng 2</span><span class="tx"><span class="pen"></span></span></div></div></div>
+    <div class="body" style="position:absolute;left:0;top:560px">Hôm nay: xuống dòng <span class="hl">ngay giữa một chuỗi</span></div>
+  </div></div>
+
+  <!-- 3 Vấn đề -->
+  <div class="f scene" id="f3"><div class="stage">
+    <div class="kicker">Cần in ra</div>
+    <div class="console" style="position:absolute;left:0;top:60px;width:820px"><div class="console-rows">
+      <div class="row"><span class="dn">Dòng 1</span><span class="tx" style="font-size:46px">Anh ay noi "Hello"</span></div>
+      <div class="row"><span class="dn">Dòng 2</span><span class="tx" style="font-size:46px">C:\Users\Andrew</span></div></div></div>
+    <div class="kicker" style="position:absolute;left:0;top:360px">Thử viết thẳng</div>
+    <div class="win" style="position:absolute;left:0;top:410px;width:1300px"><div class="code sm"><div class="ln"><span class="no">1</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"Anh ay noi <span class="ring">"</span></span><span class="weird">Hello""</span>);</div></div></div>
+    <div class="tag" style="left:640px;top:590px">máy tưởng chuỗi kết thúc ở đây</div>
+    <div class="x-mark" style="position:absolute;left:1340px;top:410px">✕</div>
+  </div></div>
+
+  <!-- 4 Escape -->
+  <div class="f scene" id="f4"><div class="stage">
+    <div class="kicker">Escape sequence</div>
+    <div class="h2" style="margin-top:14px">Dấu <span class="mono hl">\</span> báo: ký tự sau là đặc biệt</div>
+    <table class="t" style="margin-top:30px"><tr><th>Viết trong chuỗi</th><th>In ra</th><th></th></tr>
+      <tr><td><span class="esc">\</span>n</td><td>xuống dòng</td><td style="font:700 44px var(--mono)">↵</td></tr>
+      <tr><td><span class="esc">\</span>t</td><td>một khoảng tab</td><td style="font:700 44px var(--mono)">⇥</td></tr>
+      <tr><td><span class="esc">\</span>"</td><td>dấu nháy kép</td><td style="font:700 44px var(--mono)">"</td></tr>
+      <tr><td><span class="esc">\</span>\</td><td>một dấu \</td><td style="font:700 44px var(--mono)">\</td></tr></table>
+  </div></div>
+
+  <!-- 5 Đoán -->
+  <div class="f scene" id="f5"><div class="stage">
+    <div class="kicker">Đoán trước</div>
+    <div class="win" style="position:absolute;left:0;top:60px;width:1000px"><div class="code sm">
+      <div class="ln"><span class="no">1</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"Dong 1<span class="c-hl">\n</span>Dong 2"</span>);</div>
+      <div class="ln"><span class="no">2</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"Ten:<span class="c-hl">\t</span>Andrew"</span>);</div>
+      <div class="ln"><span class="no">3</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"Anh ay noi <span class="c-hl">\"</span>Hello<span class="c-hl">\"</span>"</span>);</div>
+      <div class="ln"><span class="no">4</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"C:<span class="c-hl">\\</span>Users<span class="c-hl">\\</span>Andrew"</span>);</div></div></div>
+    <div class="console" style="position:absolute;left:1060px;top:60px;width:590px;height:560px"><div class="console-bar"><span class="label">Kết quả</span></div>
+      <div style="font:700 180px var(--sans);text-align:center;color:var(--plane2);margin-top:60px">?</div></div>
+    <div class="key" style="position:absolute;left:0;top:620px;font-size:44px">5</div><div class="body" style="position:absolute;left:130px;top:630px">Mấy dòng? Tạm dừng và viết ra giấy</div>
+  </div></div>
+
+  <!-- 6 Giải thích -->
+  <div class="f scene" id="f6"><div class="stage">
+    <div class="kicker">Giải thích từng dòng</div>
+    <div class="win" style="position:absolute;left:0;top:60px;width:960px"><div class="code sm" style="font-size:28px">
+      <div class="ln dim"><span class="no">1</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"Dong 1\nDong 2"</span>);</div>
+      <div class="ln dim"><span class="no">2</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"Ten:\tAndrew"</span>);</div>
+      <div class="ln on"><span class="no">3</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"Anh ay noi <span class="c-hl">\"</span>Hello<span class="c-hl">\"</span>"</span>);</div>
+      <div class="ln dim"><span class="no">4</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"C:\\Users\\Andrew"</span>);</div></div></div>
+    <div class="console" style="position:absolute;left:1010px;top:60px;width:640px"><div class="console-rows">
+      <div class="row" style="height:84px"><span class="dn">Dòng 1</span><span class="tx" style="font-size:40px">Dong 1</span></div>
+      <div class="row" style="height:84px"><span class="dn">Dòng 2</span><span class="tx" style="font-size:40px">Dong 2</span></div>
+      <div class="row" style="height:84px"><span class="dn">Dòng 3</span><span class="tx" style="font-size:40px">Ten:    Andrew</span></div>
+      <div class="row" style="height:84px"><span class="dn">Dòng 4</span><span class="tx" style="font-size:40px">Anh ay noi <span class="esc">"</span>Hello<span class="esc">"</span></span></div>
+      <div class="row" style="height:84px;opacity:.25"><span class="dn">Dòng 5</span><span class="tx" style="font-size:40px"></span></div></div></div>
+    <div class="chip" style="position:absolute;left:0;top:420px"><span class="mono">\"</span> → <span class="mono">"</span></div>
+    <div class="body" style="position:absolute;left:0;top:560px">4 lệnh → <span class="hl">5 dòng</span></div>
+  </div></div>
+
+  <!-- 7 @ -->
+  <div class="f scene" id="f7"><div class="stage">
+    <div class="kicker">Cách khác cho đường dẫn</div>
+    <div class="win" style="position:absolute;left:0;top:60px;width:1100px"><div class="code">
+      <div class="ln"><span class="no">1</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"C:\\Users\\Andrew"</span>);</div>
+      <div class="ln on"><span class="no">2</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-hl">@</span><span class="c-str">"C:\Users\Andrew"</span>);</div></div></div>
+    <div class="console" style="position:absolute;left:0;top:380px;width:1100px"><div class="console-rows">
+      <div class="row"><span class="dn">Dòng 1</span><span class="tx">C:\Users\Andrew</span></div>
+      <div class="row"><span class="dn">Dòng 2</span><span class="tx">C:\Users\Andrew</span></div></div></div>
+    <div class="h1" style="position:absolute;left:1160px;top:440px">=</div>
+    <div class="body" style="position:absolute;left:1240px;top:120px;width:420px">Có <span class="mono hl">@</span> trước chuỗi: dấu <span class="mono">\</span> được in nguyên</div>
+  </div></div>
+
+  <!-- 8 Thử sửa -->
+  <div class="f scene" id="f8"><div class="stage">
+    <div class="kicker">Thử thay đổi 1 · bỏ một dấu \</div>
+    <div class="win" style="position:absolute;left:0;top:60px;width:1100px"><div class="code">
+      <div class="ln"><span class="no">1</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"C:<span class="weird ring">\U</span>sers\Andrew"</span>);</div></div></div>
+    <div class="x-mark" style="position:absolute;left:1150px;top:70px">✕</div>
+    <div class="kicker" style="position:absolute;left:0;top:300px">Thử thay đổi 2 · một lệnh, ba dòng</div>
+    <div class="win" style="position:absolute;left:0;top:350px;width:820px"><div class="code"><div class="ln"><span class="no">1</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"A<span class="c-hl">\n</span>B<span class="c-hl">\n</span>C"</span>);</div></div></div>
+    <div class="console" style="position:absolute;left:880px;top:350px;width:400px"><div class="console-rows"><div class="row" style="height:80px"><span class="tx" style="padding-left:30px">A</span></div><div class="row" style="height:80px"><span class="tx" style="padding-left:30px">B</span></div><div class="row" style="height:80px"><span class="tx" style="padding-left:30px">C</span></div></div></div>
+  </div></div>
+
+  <!-- 9 Lỗi -->
+  <div class="f scene" id="f9"><div class="stage">
+    <div class="kicker">Trước khi làm bài</div><div class="h2" style="margin-top:12px">Ba lỗi hay gặp nhất</div>
+    <div style="display:flex;gap:40px;margin-top:40px">
+      <div class="card" style="flex:1;padding:30px;height:470px"><div style="display:flex;gap:18px;align-items:center"><span class="num">1</span><b style="font-size:34px">Gạch đỏ sau nháy kép giữa câu</b></div><p class="body" style="margin-top:110px;font-size:30px">Nháy kép bên trong chuỗi phải viết <span class="mono hl">\"</span></p></div>
+      <div class="card active" style="flex:1;padding:30px;height:470px"><div style="display:flex;gap:18px;align-items:center"><span class="num">2</span><b style="font-size:34px">Đường dẫn lỗi hoặc in ra lạ</b></div><p class="body" style="margin-top:110px;font-size:30px">Dấu <span class="mono">\</span> phải viết <span class="mono hl">\\</span>, hoặc dùng <span class="mono hl">@</span> trước chuỗi</p></div>
+      <div class="card" style="flex:1;padding:30px;height:470px"><div style="display:flex;gap:18px;align-items:center"><span class="num">3</span><b style="font-size:34px">Gõ /n thay vì \n</b></div><p style="font:700 80px var(--mono);margin-top:30px"><span style="color:var(--bad)">/</span> &nbsp; <span class="esc">\</span><span style="color:var(--ok);font-size:50px"> ✓</span></p><p class="body" style="font-size:30px">Xuống dòng là gạch chéo ngược</p></div>
+    </div>
+  </div></div>
+
+  <!-- 10 Rider -->
+  <div class="f scene" id="f10"><div class="stage">
+    <div class="chip" style="position:absolute;left:0;top:-10px">Bước 2/6</div>
+    <div class="win" style="position:absolute;left:0;top:60px;width:1640px;height:620px;display:flex;flex-direction:column">
+      <div class="win-tabs"><div class="win-tab"><span class="ico">C#</span>Program.cs</div></div>
+      <div style="display:flex;flex:1"><div style="width:300px;background:var(--ide-chrome);padding:24px;font-size:22px;color:var(--ide-text)">▾ HelloWorld<br>&nbsp;&nbsp;Program.cs</div>
+      <div class="code"><div class="ln on"><span class="no">1</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"Dong 1</span><span class="c-kw" style="outline:4px solid var(--accent);border-radius:6px">\n</span><span class="c-str">Dong 2"</span>);</div></div></div></div>
+    <div class="tag" style="left:860px;top:400px">Rider tô <span class="mono">\n</span> màu khác: ký tự đặc biệt</div>
+  </div></div>
+
+  <!-- 11 Bài tập -->
+  <div class="f scene" id="f11"><div class="stage">
+    <div class="kicker">Bài tập 1.4</div><div class="h1" style="margin-top:14px">Vẽ khung bằng ký tự</div>
+    <p class="body" style="margin-top:20px">Dùng <span class="hl">một lệnh</span> <span class="mono">Console.WriteLine</span> duy nhất để in:</p>
+    <div class="console" style="position:absolute;left:0;top:300px;width:520px"><div class="console-rows"><div class="row" style="height:90px"><span class="tx" style="padding-left:40px">*****</span></div><div class="row" style="height:90px"><span class="tx" style="padding-left:40px">*   *</span></div><div class="row" style="height:90px"><span class="tx" style="padding-left:40px">*****</span></div></div></div>
+    <div style="position:absolute;left:700px;top:340px"><div class="h2"><span class="hl">Tạm dừng và tự làm</span></div><p class="label" style="margin-top:24px">Lời giải: nút Bài giải của bài tập 1.4 trên dashboard</p></div>
+  </div></div>
+
+  <!-- 12 Tổng kết -->
+  <div class="f scene" id="f12"><div class="stage">
+    <div class="kicker">Tổng kết Level 1</div>
+    <div class="card" style="margin-top:24px;padding:40px 50px;width:1200px">
+      <p style="font:700 44px/1.6 var(--sans)"><span class="mono esc">\n</span> xuống dòng · <span class="mono esc">\t</span> tab · <span class="mono esc">\"</span> nháy kép · <span class="mono esc">\\</span> dấu \</p>
+      <p style="font:700 44px/1.6 var(--sans)"><span class="mono esc">@</span> trước chuỗi: \ được in nguyên</p></div>
+    <div style="position:absolute;left:1300px;top:60px;width:300px;height:300px;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 6px var(--ink);display:flex;align-items:center;justify-content:center;font:700 56px var(--sans);transform:rotate(-8deg)">Level 1 ✓</div>
+    <p class="label" style="position:absolute;left:0;top:440px;width:1500px;font-size:30px">Bài về nhà: <b style="color:var(--ink)">1.10 Đường dẫn và trích dẫn</b> (nhiệm vụ bắt buộc) · <b style="color:var(--ink)">1.11 Đọc code: có mấy dòng?</b></p>
+    <p class="body" style="position:absolute;left:0;top:560px">Bài sau: <span class="hl">Level 2 · Biến và kiểu dữ liệu</span></p>
+  </div></div>
+</div>
+<script>
+const names=["Mở đầu","Nhắc lại","Vấn đề","Escape","Đoán","Giải thích","Dấu @","Thử sửa","Lỗi hay gặp","Làm mẫu","Bài tập","Tổng kết"];
+const n=+(location.hash.slice(1)||1);
+document.getElementById("f"+n).classList.add("show");
+document.getElementById("rail-label").textContent=String(n).padStart(2,"0")+" / 12 · "+names[n-1];
+document.querySelectorAll("#rail-segs i").forEach((e,i)=>e.className=i<n-1?"done":i==n-1?"now":"");
+if(n===1){document.getElementById("lesson").style.display="none";}
+</script>
+</body></html>

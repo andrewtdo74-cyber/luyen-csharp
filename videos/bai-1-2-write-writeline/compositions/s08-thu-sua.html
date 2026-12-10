@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s08-template">
+      <style>
+        #s08 { position: absolute; inset: 0; }
+        #s08-head { position: absolute; left: 150px; right: 110px; top: 160px; }
+        #s08-head .h2 { margin-top: 14px; font-size: 48px; }
+        #s08-win { position: absolute; left: 150px; top: 330px; width: 920px; }
+        #s08-con { position: absolute; left: 1130px; right: 110px; top: 330px; }
+        #s08-con .row { height: 88px; }
+        #s08-q { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; display: flex; align-items: center; justify-content: center; font: 700 220px/1 var(--sans); color: var(--plane2); }
+        #s08-q span { display: block; }
+        .s08-l1 { position: relative; }
+        #s08-l1new { position: absolute; left: 0; right: 0; top: 0; }
+        #s08-old { position: absolute; left: 150px; top: 660px; display: flex; align-items: center; gap: 26px; }
+        #s08-old .mini { padding: 12px 22px; border: 3px dashed var(--muted); border-radius: 12px; font: 700 34px/1.35 var(--mono); color: var(--muted); white-space: pre; }
+        #s08-old .arrow { font: 700 48px var(--sans); }
+        #s08-old .chip { font-size: 28px; }
+        #s08-habit { position: absolute; left: 150px; right: 110px; top: 860px; display: flex; align-items: center; gap: 18px; }
+        .s08-step { display: flex; align-items: center; gap: 14px; font: 600 30px var(--sans); }
+        .s08-step .num { width: 52px; height: 52px; font-size: 26px; }
+        .s08-sep { flex: none; width: 60px; height: 3px; background: var(--ink); transform-origin: left center; }
+        .s08-t { display: inline-block; }
+        #s08-guess { position: absolute; left: 150px; top: 660px; }
+        #s08-guess i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); margin-left: 6px; }
+      </style>
+      <div id="s08" class="scene" data-composition-id="s08" data-width="1920" data-height="1080">
+        <div id="s08-head">
+          <div class="kicker" id="s08-k">Thử thay đổi một chỗ</div>
+          <div class="h2" id="s08-h">Đổi lệnh đầu từ <span class="mono">Write</span> thành <span class="mono">WriteLine</span></div>
+        </div>
+        <div id="s08-win" class="win">
+          <div class="win-tabs"><div class="win-tab"><span class="ico">C#</span>Program.cs</div></div>
+          <div class="code">
+            <div class="s08-l1">
+              <div class="ln" id="s08-l1old"><i class="bar"></i><span class="no">1</span>Console.<span class="c-fn">Write</span>(<span class="c-str">"Xin "</span>);</div>
+              <div class="ln" id="s08-l1new"><i class="bar"></i><span class="no">1</span>Console.<span class="c-fn">Write<span class="c-hl s08-t" id="s08-line">Line</span></span>(<span class="c-str">"Xin "</span>);</div>
+            </div>
+            <div class="ln" id="s08-l2"><span class="no">2</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str" id="s08-chao">"chao"</span>);</div>
+            <div class="ln"><span class="no">3</span>Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"An"</span>);</div>
+          </div>
+        </div>
+        <div id="s08-con" class="console">
+          <div class="console-bar"><span class="kicker">Kết quả mới</span></div>
+          <div class="console-rows">
+            <div class="row"><span class="dn">dòng 1</span><span class="tx"><span class="s08-t" id="s08-t1">Xin </span><span class="pen" id="s08-p1"></span></span></div>
+            <div class="row"><span class="dn">dòng 2</span><span class="tx"><span class="s08-t" id="s08-t2">chao</span><span class="pen" id="s08-p2"></span></span></div>
+            <div class="row"><span class="dn">dòng 3</span><span class="tx"><span class="s08-t" id="s08-t3">An</span><span class="pen" id="s08-p3"></span></span></div>
+            <div class="row"><span class="dn">dòng 4</span><span class="tx"><span class="pen" id="s08-p4"></span></span></div>
+          </div>
+          <div id="s08-q"><span id="s08-qm">?</span></div>
+        </div>
+        <div id="s08-guess" class="chip">Đoán đi<i></i><i></i><i></i></div>
+        <div id="s08-old">
+          <span class="label">Trước</span>
+          <div class="mini">Xin chao
+An</div>
+          <span class="arrow">→</span>
+          <span class="chip" id="s08-chip">Đổi 4 ký tự: 2 dòng thành 3 dòng</span>
+        </div>
+        <div id="s08-habit">
+          <div class="s08-step" id="s08-s1"><span class="num y">1</span>Sửa một chỗ</div><div class="s08-sep" id="s08-sep1"></div>
+          <div class="s08-step" id="s08-s2"><span class="num y">2</span>Đoán trước kết quả</div><div class="s08-sep" id="s08-sep2"></div>
+          <div class="s08-step" id="s08-s3"><span class="num y">3</span>Chạy để kiểm tra</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 37.8; // voice 36.8 s + 1 s
+          const CH = 33.6;
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          const hide = (sel) => tl.fromTo(sel, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+
+          fade("#s08-k", 0.2, { y: 12 });
+          fade("#s08-win", 0.5, { x: -50 });
+          // 2.7 "đổi lệnh đầu tiên từ Write thành WriteLine"
+          fade("#s08-h", 2.6, { y: 20 });
+          hide(["#s08-l1new", "#s08-p2", "#s08-p3", "#s08-p4", "#s08-guess", "#s08-old", "#s08-s1", "#s08-s2", "#s08-s3"]);
+          tl.to("#s08-l1old .bar", { opacity: 1, duration: 0.3 }, 3.0);
+          tl.to("#s08-l1old", { opacity: 0, duration: 0.05 }, 4.3);
+          tl.to("#s08-l1new", { opacity: 1, duration: 0.05 }, 4.3);
+          tl.fromTo("#s08-l1new .bar", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 4.3);
+          tl.fromTo("#s08-line", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "steps(4)", immediateRender: false }, 4.35);
+          // 6.0 "Trước khi xem kết quả … đoán chữ chào sẽ nằm ở đâu"
+          fade("#s08-con", 6.0, { x: 50 });
+          tl.fromTo(["#s08-t1", "#s08-t2", "#s08-t3"], { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.01 }, 0);
+          hide("#s08-p1");
+          tl.fromTo("#s08-qm", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 6.6);
+          tl.fromTo("#s08-chao", { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,0.35)", duration: 0.3, yoyo: true, repeat: 1 }, 8.8);
+          // 10.0 – 14.4: pause to guess
+          tl.to("#s08-guess", { opacity: 1, duration: 0.3 }, 10.4);
+          tl.fromTo("#s08-guess i", { opacity: 0.25 }, { opacity: 1, duration: 0.35, stagger: { each: 0.35, repeat: 3, yoyo: true }, immediateRender: false }, 10.6);
+          tl.to("#s08-guess", { opacity: 0, duration: 0.3 }, 14.2);
+          // 14.4 "Vì lệnh đầu giờ là WriteLine"
+          tl.to("#s08-qm", { opacity: 0, scale: 0.6, duration: 0.3 }, 14.4);
+          tl.fromTo("#s08-p1", { opacity: 0, x: -4 * CH }, { opacity: 1, x: -4 * CH, duration: 0.2 }, 14.8);
+          const rows = [["#s08-t1", "#s08-p1", 4, 17.0, 18.4], ["#s08-t2", "#s08-p2", 4, 20.2, 21.1], ["#s08-t3", "#s08-p3", 2, 22.5, 23.1]];
+          const nextPen = { "#s08-p1": ["#s08-p2", 4], "#s08-p2": ["#s08-p3", 2], "#s08-p3": ["#s08-p4", 0] };
+          rows.forEach(([t, p, n, typeAt, dropAt]) => {
+            tl.to(t, { clipPath: "inset(0 0% 0 0)", duration: 0.15 * n, ease: "steps(" + n + ")" }, typeAt);
+            tl.to(p, { x: 0, duration: 0.15 * n, ease: "steps(" + n + ")" }, typeAt);
+            const [np, nn] = nextPen[p];
+            tl.to(p, { opacity: 0, duration: 0.05 }, dropAt);
+            tl.fromTo(np, { opacity: 0, x: -nn * CH, y: -30 }, { opacity: 1, x: -nn * CH, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, dropAt);
+          });
+          // 24.9 "Chỉ đổi bốn ký tự, kết quả từ hai dòng thành ba dòng"
+          tl.to("#s08-old", { opacity: 1, duration: 0.45 }, 25.0);
+          tl.fromTo("#s08-chip", { scale: 0.7 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, 26.3);
+          // 29.5 the habit
+          [["#s08-s1", 32.2], ["#s08-s2", 33.4], ["#s08-s3", 34.7]].forEach(([s, t]) => {
+            tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, t);
+          });
+          tl.fromTo("#s08-sep1", { scaleX: 0 }, { scaleX: 1, duration: 0.4 }, 33.0);
+          tl.fromTo("#s08-sep2", { scaleX: 0 }, { scaleX: 1, duration: 0.4 }, 34.3);
+          tl.to("#s08 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s08"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

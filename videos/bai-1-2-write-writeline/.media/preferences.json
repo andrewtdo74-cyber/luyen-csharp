@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "preferences": {
+    "destination": {
+      "value": "youtube",
+      "confirmed_in": [
+        "bai-1-2-write-writeline"
+      ],
+      "updated_at": "2026-12-10T13:06:44.041Z"
+    },
+    "aspect": {
+      "value": "1920x1080",
+      "confirmed_in": [
+        "bai-1-2-write-writeline"
+      ],
+      "updated_at": "2026-12-10T13:06:44.123Z"
+    },
+    "language": {
+      "value": "vi",
+      "confirmed_in": [
+        "bai-1-2-write-writeline"
+      ],
+      "updated_at": "2026-12-10T13:06:44.238Z"
+    },
+    "flow": {
+      "value": "automation",
+      "confirmed_in": [
+        "bai-1-2-write-writeline"
+      ],
+      "updated_at": "2026-12-10T13:06:44.340Z"
+    },
+    "storyboard": {
+      "value": "yes",
+      "confirmed_in": [
+        "bai-1-2-write-writeline"
+      ],
+      "updated_at": "2026-12-10T13:06:44.455Z"
+    },
+    "voice": {
+      "value": "vi-VN-HoaiMyNeural",
+      "confirmed_in": [
+        "bai-1-2-write-writeline"
+      ],
+      "updated_at": "2026-12-10T13:06:44.552Z"
+    }
+  },
+  "sightings": {}
+}

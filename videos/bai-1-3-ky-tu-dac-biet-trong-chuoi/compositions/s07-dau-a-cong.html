@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s07-template">
+      <style>
+        #s07 { position: absolute; inset: 0; }
+        #s07-k { position: absolute; left: 150px; top: 160px; }
+        #s07-win { position: absolute; left: 150px; top: 220px; width: 1120px; }
+        #s07-win .code { font-size: 40px; }
+        .s07-d { display: inline-block; overflow: hidden; vertical-align: bottom; border-radius: 5px; }
+        #s07-at { display: inline-block; background: var(--accent); color: var(--ink); border-radius: 5px; padding: 0 2px; }
+        #s07-out { position: absolute; left: 150px; top: 560px; width: 1120px; }
+        #s07-out .tx { font-size: 50px; }
+        #s07-eq { position: absolute; left: 1300px; top: 640px; width: 120px; height: 120px; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 4px var(--ink); display: flex; align-items: center; justify-content: center; font: 700 80px var(--sans); }
+        #s07-side { position: absolute; left: 1330px; right: 110px; top: 230px; }
+        #s07-side p { font: 600 36px/1.35 var(--sans); }
+        #s07-tip { position: absolute; left: 1470px; right: 110px; top: 630px; font: 600 30px/1.3 var(--sans); }
+      </style>
+      <div data-hf-id="hf-q7c0" id="s07" class="scene" data-composition-id="s07" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-634x" class="kicker" id="s07-k">Cách khác cho đường dẫn</div>
+        <div data-hf-id="hf-e00h" class="win" id="s07-win">
+          <div data-hf-id="hf-qevj" class="code">
+            <div data-hf-id="hf-egtb" class="ln" id="s07-l1"><span data-hf-id="hf-flu0" class="bar"></span><span data-hf-id="hf-kh2n" class="no">1</span>Console.<span data-hf-id="hf-nj16" class="c-fn">WriteLine</span>(<span data-hf-id="hf-wk5g" class="c-str">"C:<span data-hf-id="hf-hlyg" class="s07-d">\\</span>Users<span data-hf-id="hf-r3og" class="s07-d">\\</span>Andrew"</span>);</div>
+            <div data-hf-id="hf-ud1a" class="ln" id="s07-l2"><span data-hf-id="hf-78ow" class="bar"></span><span data-hf-id="hf-k2rm" class="no">2</span>Console.<span data-hf-id="hf-httq" class="c-fn">WriteLine</span>(<span data-hf-id="hf-0eo0" id="s07-at">@</span><span data-hf-id="hf-zvp8" class="c-str">"C:<span data-hf-id="hf-mg15" class="s07-s">\</span>Users<span data-hf-id="hf-l1nh" class="s07-s">\</span>Andrew"</span>);</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-6vvx" id="s07-side"><div data-hf-id="hf-sbtj" class="kicker">Có @ trước chuỗi</div><p data-hf-id="hf-kznb" style="margin-top: 14px">Dấu <span data-hf-id="hf-2vc4" class="mono">\</span> được <span data-hf-id="hf-s9ey" class="hl" id="s07-hl">in nguyên</span>, không còn là ký tự đặc biệt.</p></div>
+        <div data-hf-id="hf-y85s" class="console" id="s07-out">
+          <div data-hf-id="hf-pvoj" class="console-bar"><span data-hf-id="hf-b5ti" class="label">Kết quả</span></div>
+          <div data-hf-id="hf-sewz" class="console-rows">
+            <div data-hf-id="hf-a0dv" class="row" id="s07-o1"><span data-hf-id="hf-kdjd" class="dn">Dòng 1</span><span data-hf-id="hf-8cr9" class="tx">C:\Users\Andrew</span></div>
+            <div data-hf-id="hf-1ci0" class="row" id="s07-o2"><span data-hf-id="hf-lkgg" class="dn">Dòng 2</span><span data-hf-id="hf-b5jd" class="tx">C:\Users\Andrew</span></div>
+          </div>
+        </div>
+        <div data-hf-id="hf-pks5" id="s07-eq">=</div>
+        <div data-hf-id="hf-xpn5" id="s07-tip">Với đường dẫn, cách <span data-hf-id="hf-9hd9" class="mono hl" id="s07-hl2">@</span> dễ đọc hơn.</div>
+      </div>
+      <script>
+        (function () {
+          const D = 27.8; // voice 26.8 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          const bar = (sel, on, t) => tl.to(sel + " .bar", { opacity: on ? 1 : 0, duration: 0.3 }, t);
+          fade("#s07-k", 0.1, { y: 12 });
+          fade("#s07-win", 0.2, { y: 30 });
+          tl.fromTo("#s07-l2", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          // 2.6 "viết đôi từng dấu khá mệt và dễ sót"
+          bar("#s07-l1", true, 1.3);
+          tl.to("#s07 .s07-d", { backgroundColor: "rgba(255,230,0,1)", color: "#141413", duration: 0.3, stagger: 0.3 }, 2.7);
+          // 5.9 "C Sharp có một cách khác", 8.2 "a còng"
+          bar("#s07-l1", false, 5.8);
+          tl.to("#s07 .s07-d", { backgroundColor: "rgba(255,230,0,0)", color: "#6aab73", duration: 0.3 }, 5.8);
+          fade("#s07-l2", 6.2, { y: 20 });
+          bar("#s07-l2", true, 6.2);
+          tl.fromTo("#s07-at", { scale: 0.3 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, 8.2);
+          // 11.3 "Khi có a còng, dấu gạch chéo ngược … in nguyên" — each \\ of line 1 merges into one \
+          fade("#s07-side", 11.3, { x: 30 });
+          tl.fromTo("#s07 .s07-s", { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,0.6)", duration: 0.3, stagger: 0.3 }, 12.8);
+          tl.fromTo("#s07-hl", { "--hl": 0 }, { "--hl": 1, duration: 0.5 }, 14.3);
+          // 17.9 "Hai dòng code trên cho ra cùng một kết quả"
+          bar("#s07-l2", false, 17.6);
+          fade("#s07-out", 17.9, { y: 30 });
+          tl.fromTo(["#s07-o1", "#s07-o2"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          fade("#s07-o1", 18.3, { x: -20 });
+          fade("#s07-o2", 18.8, { x: -20 });
+          fade("#s07-eq", 19.8, { scale: 0.3 });
+          // 23.2 "với đường dẫn thì cách a còng dễ đọc hơn"
+          fade("#s07-tip", 23.2, { y: 16 });
+          tl.fromTo("#s07-hl2", { "--hl": 0 }, { "--hl": 1, duration: 0.4 }, 24.4);
+          bar("#s07-l2", true, 24.4);
+          tl.to("#s07 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s07"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

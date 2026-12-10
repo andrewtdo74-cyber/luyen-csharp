@@ -1,0 +1,357 @@
+[
+{
+"text": "Máy",
+"start": 0.133,
+"end": 0.342
+},
+{
+"text": "tính",
+"start": 0.342,
+"end": 0.606
+},
+{
+"text": "rất",
+"start": 0.606,
+"end": 0.814
+},
+{
+"text": "nhanh",
+"start": 0.814,
+"end": 1.189
+},
+{
+"text": "nhưng",
+"start": 1.453,
+"end": 1.717
+},
+{
+"text": "nó",
+"start": 1.717,
+"end": 1.967
+},
+{
+"text": "không",
+"start": 1.967,
+"end": 2.231
+},
+{
+"text": "tự",
+"start": 2.231,
+"end": 2.467
+},
+{
+"text": "biết",
+"start": 2.467,
+"end": 2.717
+},
+{
+"text": "phải",
+"start": 2.717,
+"end": 2.953
+},
+{
+"text": "làm",
+"start": 2.953,
+"end": 3.231
+},
+{
+"text": "gì",
+"start": 3.231,
+"end": 3.564
+},
+{
+"text": "Nó",
+"start": 4.542,
+"end": 4.764
+},
+{
+"text": "không",
+"start": 4.764,
+"end": 5.014
+},
+{
+"text": "hiểu",
+"start": 5.014,
+"end": 5.264
+},
+{
+"text": "khi",
+"start": 5.264,
+"end": 5.472
+},
+{
+"text": "bạn",
+"start": 5.472,
+"end": 5.722
+},
+{
+"text": "nói",
+"start": 5.722,
+"end": 6.0
+},
+{
+"text": "in",
+"start": 6.153,
+"end": 6.431
+},
+{
+"text": "giúp",
+"start": 6.431,
+"end": 6.611
+},
+{
+"text": "mình",
+"start": 6.611,
+"end": 6.847
+},
+{
+"text": "một",
+"start": 6.847,
+"end": 7.069
+},
+{
+"text": "lời",
+"start": 7.069,
+"end": 7.292
+},
+{
+"text": "chào",
+"start": 7.292,
+"end": 7.694
+},
+{
+"text": "Muốn",
+"start": 8.889,
+"end": 9.097
+},
+{
+"text": "máy",
+"start": 9.097,
+"end": 9.361
+},
+{
+"text": "làm",
+"start": 9.361,
+"end": 9.583
+},
+{
+"text": "một",
+"start": 9.583,
+"end": 9.75
+},
+{
+"text": "việc",
+"start": 9.75,
+"end": 10.069
+},
+{
+"text": "mình",
+"start": 10.361,
+"end": 10.583
+},
+{
+"text": "phải",
+"start": 10.583,
+"end": 10.764
+},
+{
+"text": "đưa",
+"start": 10.764,
+"end": 10.986
+},
+{
+"text": "cho",
+"start": 10.986,
+"end": 11.153
+},
+{
+"text": "nó",
+"start": 11.153,
+"end": 11.417
+},
+{
+"text": "một",
+"start": 11.417,
+"end": 11.639
+},
+{
+"text": "danh",
+"start": 11.639,
+"end": 11.819
+},
+{
+"text": "sách",
+"start": 11.819,
+"end": 12.069
+},
+{
+"text": "chỉ",
+"start": 12.069,
+"end": 12.25
+},
+{
+"text": "dẫn",
+"start": 12.25,
+"end": 12.472
+},
+{
+"text": "thật",
+"start": 12.472,
+"end": 12.708
+},
+{
+"text": "rõ",
+"start": 12.708,
+"end": 12.931
+},
+{
+"text": "ràng",
+"start": 12.931,
+"end": 13.319
+},
+{
+"text": "viết",
+"start": 13.583,
+"end": 13.792
+},
+{
+"text": "bằng",
+"start": 13.792,
+"end": 13.986
+},
+{
+"text": "một",
+"start": 13.986,
+"end": 14.181
+},
+{
+"text": "thứ",
+"start": 14.181,
+"end": 14.333
+},
+{
+"text": "ngôn",
+"start": 14.333,
+"end": 14.597
+},
+{
+"text": "ngữ",
+"start": 14.597,
+"end": 14.861
+},
+{
+"text": "mà",
+"start": 14.861,
+"end": 15.139
+},
+{
+"text": "nó",
+"start": 15.139,
+"end": 15.361
+},
+{
+"text": "hiểu",
+"start": 15.361,
+"end": 15.764
+},
+{
+"text": "Danh",
+"start": 16.722,
+"end": 16.889
+},
+{
+"text": "sách",
+"start": 16.889,
+"end": 17.153
+},
+{
+"text": "chỉ",
+"start": 17.153,
+"end": 17.333
+},
+{
+"text": "dẫn",
+"start": 17.333,
+"end": 17.569
+},
+{
+"text": "đó",
+"start": 17.569,
+"end": 17.833
+},
+{
+"text": "chính",
+"start": 17.833,
+"end": 18.042
+},
+{
+"text": "là",
+"start": 18.042,
+"end": 18.306
+},
+{
+"text": "chương",
+"start": 18.306,
+"end": 18.542
+},
+{
+"text": "trình",
+"start": 18.542,
+"end": 18.917
+},
+{
+"text": "và",
+"start": 19.181,
+"end": 19.347
+},
+{
+"text": "ngôn",
+"start": 19.347,
+"end": 19.583
+},
+{
+"text": "ngữ",
+"start": 19.583,
+"end": 19.792
+},
+{
+"text": "mình",
+"start": 19.792,
+"end": 20.028
+},
+{
+"text": "học",
+"start": 20.028,
+"end": 20.25
+},
+{
+"text": "trong",
+"start": 20.25,
+"end": 20.458
+},
+{
+"text": "khóa",
+"start": 20.458,
+"end": 20.667
+},
+{
+"text": "này",
+"start": 20.667,
+"end": 20.944
+},
+{
+"text": "là",
+"start": 20.944,
+"end": 21.194
+},
+{
+"text": "C",
+"start": 21.194,
+"end": 21.431
+},
+{
+"text": "Sharp",
+"start": 21.431,
+"end": 21.778
+}
+]

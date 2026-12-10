@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s04-template">
+      <style>
+        #s04 { position: absolute; inset: 0; }
+        #s04-big { position: absolute; left: 150px; top: 180px; display: flex; align-items: center; gap: 40px; }
+        #s04-bs { width: 150px; height: 150px; border-radius: 24px; background: var(--accent); box-shadow: inset 0 0 0 4px var(--ink); display: flex; align-items: center; justify-content: center; font: 700 110px var(--mono); }
+        #s04-says { font: 600 40px/1.3 var(--sans); max-width: 1100px; }
+        #s04-name { position: absolute; left: 150px; top: 370px; display: flex; gap: 18px; align-items: center; }
+        #s04-name .chip { font-size: 28px; }
+        #s04-tbl { position: absolute; left: 150px; right: 110px; top: 450px; }
+        .s04-hd { display: flex; padding: 0 30px 10px; }
+        .s04-hd div { font: 700 22px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+        .s04-row { display: flex; align-items: center; height: 104px; margin-bottom: 14px; padding: 0 30px; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; }
+        .s04-c1 { width: 340px; font: 700 56px var(--mono); }
+        .s04-c1 .e { display: inline-block; background: var(--accent); border-radius: 6px; padding: 0 4px; }
+        .s04-c2 { flex: 1; font: 600 40px var(--sans); }
+        .s04-c3 { width: 360px; height: 72px; background: var(--console); border: 2px solid var(--line); border-radius: 10px; display: flex; align-items: center; padding: 0 20px; font: 700 40px var(--mono); white-space: pre; }
+        #s04-note { position: absolute; left: 150px; top: 960px; display: none; }
+        #s04-rem { position: absolute; right: 110px; top: 330px; max-width: 640px; padding: 20px 26px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); font: 600 32px/1.3 var(--sans); }
+      </style>
+      <div data-hf-id="hf-le6g" id="s04" class="scene" data-composition-id="s04" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-3tit" id="s04-big"><div data-hf-id="hf-opdk" id="s04-bs">\</div><div data-hf-id="hf-5yo2" id="s04-says"><span data-hf-id="hf-fhp8" class="label" style="display: block; margin-bottom: 8px">Trong chuỗi, dấu gạch chéo ngược báo:</span>“Ký tự ngay sau tôi là <span data-hf-id="hf-qpeb" class="hl" id="s04-hl">ký tự đặc biệt</span>”</div></div>
+        <div data-hf-id="hf-ww9o" id="s04-name"><span data-hf-id="hf-4f6q" class="label">Cặp hai ký tự này gọi là</span><span data-hf-id="hf-an5h" class="chip">escape sequence</span></div>
+        <div data-hf-id="hf-e2v9" id="s04-tbl">
+          <div data-hf-id="hf-bc4q" class="s04-hd" id="s04-hd"><div data-hf-id="hf-w5f0" style="width: 340px">Viết trong chuỗi</div><div data-hf-id="hf-ptp1" style="flex: 1">In ra</div><div data-hf-id="hf-roj5" style="width: 360px">Trên màn hình</div></div>
+          <div data-hf-id="hf-jvsp" class="s04-row" id="s04-r1"><div data-hf-id="hf-9dci" class="s04-c1"><span data-hf-id="hf-vid6" class="e">\</span><span>n</span></div><div data-hf-id="hf-s6hh" class="s04-c2">xuống dòng <span data-hf-id="hf-jlaa" class="label">(new line)</span></div><div data-hf-id="hf-hw4c" class="s04-c3" id="s04-v1">A <span data-hf-id="hf-lhwd" style="font-size: 36px">↵</span> B</div></div>
+          <div data-hf-id="hf-q1ii" class="s04-row" id="s04-r2"><div data-hf-id="hf-wkms" class="s04-c1"><span data-hf-id="hf-jjoe" class="e">\</span><span>t</span></div><div data-hf-id="hf-las4" class="s04-c2">một khoảng tab</div><div data-hf-id="hf-wuch" class="s04-c3">A<span data-hf-id="hf-pgon" style="display: inline-block; width: 150px; height: 6px; background: var(--accent); margin: 0 8px; vertical-align: middle; transform-origin: left center" id="s04-tab"></span>B</div></div>
+          <div data-hf-id="hf-tzmj" class="s04-row" id="s04-r3"><div data-hf-id="hf-eaji" class="s04-c1"><span data-hf-id="hf-jxzf" class="e">\</span><span>"</span></div><div data-hf-id="hf-v2a4" class="s04-c2">dấu nháy kép, không kết thúc chuỗi</div><div data-hf-id="hf-tm00" class="s04-c3">"</div></div>
+          <div data-hf-id="hf-6i50" class="s04-row" id="s04-r4"><div data-hf-id="hf-giv0" class="s04-c1"><span data-hf-id="hf-kcag" class="e">\</span><span>\</span></div><div data-hf-id="hf-zsa8" class="s04-c2">một dấu gạch chéo ngược</div><div data-hf-id="hf-nw6y" class="s04-c3">\</div></div>
+        </div>
+        <div data-hf-id="hf-akp6" id="s04-rem">Hãy nhớ: mỗi cặp chỉ hiện thành <b data-hf-id="hf-srj6">một ký tự</b>, hoặc <b data-hf-id="hf-5z8u">một lần xuống dòng</b>.</div>
+      </div>
+      <script>
+        (function () {
+          const D = 49.6; // voice 48.6 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          // 1.4 "dùng dấu gạch chéo ngược"
+          tl.fromTo("#s04-bs", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, 1.4);
+          // 3.4 "Trong chuỗi … báo cho máy biết", 8.2 "ký tự đặc biệt"
+          fade("#s04-says", 3.6, { x: 30 });
+          tl.fromTo("#s04-hl", { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, 8.1);
+          // 11.5 "Cặp hai ký tự này … escape sequence" (13.9)
+          fade("#s04-name", 11.6, { y: 14 });
+          fade("#s04-hd", 15.6, { y: 10 });
+          // rows, each when the voice reaches it
+          const rows = [["#s04-r1", 16.5], ["#s04-r2", 23.7], ["#s04-r3", 30.3], ["#s04-r4", 36.5]];
+          const ring = "0 0 0 6px #ffe600, 0 0 0 9px #141413";
+          const noRing = "0 0 0 0px #ffe600, 0 0 0 0px #141413";
+          rows.forEach(([r, t], i) => {
+            fade(r, t, { y: 40 });
+            tl.fromTo(r + " .e", { scale: 1 }, { scale: 1.35, duration: 0.2, yoyo: true, repeat: 1, immediateRender: false }, t + 0.5);
+            tl.fromTo(r, { boxShadow: noRing }, { boxShadow: ring, duration: 0.3, immediateRender: i === 0 }, t + 0.2);
+            if (i > 0) tl.to(rows[i - 1][0], { boxShadow: noRing, duration: 0.3 }, t + 0.2);
+            tl.fromTo(r + " .s04-c3", { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + 1.8);
+          });
+          tl.fromTo("#s04-tab", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 25.9);
+          tl.to("#s04-r4", { boxShadow: noRing, duration: 0.3 }, 41.5);
+          // 42.2 "Hãy nhớ …"
+          tl.to(["#s04-hd", "#s04-name"], { opacity: 0, duration: 0.3 }, 41.9);
+          fade("#s04-rem", 42.2, { y: 20 });
+          tl.to("#s04 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

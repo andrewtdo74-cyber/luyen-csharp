@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s01-template">
+      <style>
+        #s01 { position: absolute; inset: 0; }
+        #s01-left { position: absolute; left: 150px; top: 220px; width: 860px; }
+        #s01-kicker { margin-bottom: 34px; }
+        #s01-title { font-size: 116px; }
+        #s01-right { position: absolute; left: 1040px; right: 110px; top: 300px; }
+        #s01-right .label { margin-bottom: 22px; font-size: 30px; }
+        .s01-goal { position: relative; display: flex; gap: 28px; align-items: center; padding: 30px 0; }
+        .s01-goal .rule { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); transform-origin: left center; }
+        .s01-goal p { font-weight: 600; font-size: 40px; line-height: 1.25; }
+        .s01-ch { display: inline-block; font: 700 1em var(--mono); padding: 0 8px; border-radius: 6px; }
+        #s01-endrule { height: 3px; background: var(--ink); transform-origin: left center; }
+        #s01-logo { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; }
+        #s01-logo-row { display: flex; align-items: center; gap: 34px; font: 700 120px/1 var(--sans); }
+        #s01-logo-mark { width: 170px; height: 170px; border-radius: 34px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 700 72px var(--mono); }
+      </style>
+      <div data-hf-id="hf-p6yo" id="s01" class="scene" data-composition-id="s01" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-witv" id="s01-logo">
+          <div data-hf-id="hf-w8vs" id="s01-logo-row"><div data-hf-id="hf-y7ot" id="s01-logo-mark">C#</div><span data-hf-id="hf-etin" data-var-text="course_name">Luyện C#</span></div>
+        </div>
+        <div data-hf-id="hf-5q9t" id="s01-left">
+          <div data-hf-id="hf-do1r" id="s01-kicker" class="kicker" data-var-text="lesson_label">Level 1 · Bài 3</div>
+          <div data-hf-id="hf-wbtk" id="s01-title" class="h-display" data-var-text="lesson_title">Ký tự đặc biệt trong chuỗi</div>
+        </div>
+        <div data-hf-id="hf-b5t8" id="s01-right">
+          <div data-hf-id="hf-ylb1" class="label" id="s01-lbl">Sau bài này, bạn sẽ</div>
+          <div data-hf-id="hf-enn3" class="s01-goal" id="s01-g1"><i data-hf-id="hf-05s6" class="rule"></i><div data-hf-id="hf-ti8g" class="num y">1</div><p data-hf-id="hf-n3ge">Xuống dòng ngay giữa một chuỗi</p></div>
+          <div data-hf-id="hf-3s5g" class="s01-goal" id="s01-g2"><i data-hf-id="hf-mc0a" class="rule"></i><div data-hf-id="hf-sbbd" class="num y">2</div><p data-hf-id="hf-x9xu">In dấu nháy kép <span data-hf-id="hf-apez" class="s01-ch" id="s01-q">"</span> và dấu <span data-hf-id="hf-yrms" class="s01-ch" id="s01-b">\</span></p></div>
+          <div data-hf-id="hf-4jt9" class="s01-goal" id="s01-g3"><i data-hf-id="hf-mqbb" class="rule"></i><div data-hf-id="hf-spme" class="num y">3</div><p data-hf-id="hf-hzj9">Viết đường dẫn thư mục Windows</p></div>
+          <div data-hf-id="hf-lxm7" id="s01-endrule"></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 21.6; // voice 20.6 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#s01-logo-row", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 0.15);
+          tl.fromTo("#s01-logo-mark", { rotation: -12 }, { rotation: 0, duration: 1.1, ease: "back.out(2)" }, 0.15);
+          // logo flies to the corner; the chrome brand takes over at 4.6 s
+          tl.to("#s01-logo-row", { x: -695, y: -339, scale: 0.3, duration: 0.7, ease: "power3.inOut" }, 3.9);
+          tl.to("#s01-logo-row", { opacity: 0, duration: 0.12 }, 4.55);
+          tl.fromTo("#s01-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 4.8);
+          tl.fromTo("#s01-title", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 5.1);
+          // 8.0 "Nhưng có vài ký tự…": the goals
+          tl.fromTo("#s01-lbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.6);
+          [["#s01-g1", 8.0], ["#s01-g2", 11.0], ["#s01-g3", 14.6]].forEach(([g, t]) => {
+            tl.fromTo(g + " .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, t);
+            tl.fromTo(g + " .num", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.4)" }, t + 0.1);
+            tl.fromTo(g + " p", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t + 0.18);
+          });
+          tl.fromTo("#s01-endrule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 15.2);
+          // 12.4 "chính dấu nháy kép", 13.9 "dấu gạch chéo ngược": the two characters lit yellow
+          tl.fromTo("#s01-q", { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,1)", duration: 0.35 }, 12.5);
+          tl.fromTo("#s01-b", { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,1)", duration: 0.35 }, 13.9);
+          tl.fromTo(["#s01-q", "#s01-b"], { scale: 1 }, { scale: 1.25, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 18.8);
+          tl.to(["#s01-left", "#s01-right"], { opacity: 0, y: -14, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

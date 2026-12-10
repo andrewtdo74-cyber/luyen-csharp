@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s03-template">
+      <style>
+        #s03 { position: absolute; inset: 0; }
+        #s03-left { position: absolute; left: 150px; top: 180px; width: 760px; }
+        #s03-tagwrap { display: inline-block; }
+        #s03-tag { position: relative; display: inline-flex; align-items: center; padding: 50px 70px 50px 120px; background: var(--paper); border: 4px solid var(--ink); border-radius: 22px; box-shadow: 14px 14px 0 var(--ink); }
+        #s03-hole { position: absolute; left: 44px; top: 50%; width: 38px; height: 38px; margin-top: -19px; border-radius: 50%; border: 4px solid var(--ink); background: var(--plane); }
+        .s03-part { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .s03-part b { position: relative; display: block; font: 700 112px/1 var(--mono); padding: 6px 10px; border-radius: 10px; }
+        .s03-part > span { font: 600 24px var(--sans); color: var(--muted); white-space: nowrap; }
+        #s03-ma b { background: var(--plane); }
+        #s03-code b { background: var(--accent); }
+        #s03-code .alt { position: absolute; inset: 6px 10px; }
+        #s03-gap { width: 70px; display: flex; flex-direction: column; align-items: center; gap: 14px; align-self: flex-start; padding-top: 30px; }
+        #s03-gap i { display: block; width: 48px; height: 76px; border-radius: 6px; background: var(--accent); box-shadow: inset 0 0 0 4px var(--ink); }
+        #s03-gap span { font: 600 20px var(--sans); color: var(--muted); white-space: nowrap; }
+        #s03-q { margin-top: 90px; }
+        #s03-q .body { font-size: 40px; font-weight: 600; }
+        #s03-right { position: absolute; left: 1010px; right: 110px; top: 180px; }
+        #s03-right .kicker { margin-bottom: 20px; }
+        #s03-con { margin-top: 34px; position: relative; }
+        #s03-x { position: absolute; right: 40px; top: 90px; display: flex; align-items: center; gap: 14px; }
+        #s03-x svg { width: 90px; height: 90px; }
+        #s03-x span { font: 700 26px var(--sans); color: var(--bad); }
+        .s03-out { display: inline-block; }
+        #s03-need { position: absolute; left: 1010px; top: 860px; }
+      </style>
+      <div data-hf-id="hf-0tvk" id="s03" class="scene" data-composition-id="s03" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-m8tv" id="s03-left">
+          <div data-hf-id="hf-33np" class="kicker" id="s03-k" style="margin-bottom: 60px">Nhãn dán ở quầy hàng</div>
+          <div data-hf-id="hf-njj8" id="s03-tagwrap">
+            <div data-hf-id="hf-hibs" id="s03-tag">
+              <div data-hf-id="hf-n4qu" id="s03-hole"></div>
+              <div data-hf-id="hf-3s9v" class="s03-part" id="s03-ma"><b data-hf-id="hf-gqxn">Ma</b><span data-hf-id="hf-gtdq">nhãn</span></div>
+              <div data-hf-id="hf-7tdg" id="s03-gap"><i data-hf-id="hf-wt6k"></i><span data-hf-id="hf-gxx4">dấu cách</span></div>
+              <div data-hf-id="hf-hczy" class="s03-part" id="s03-code"><b data-hf-id="hf-xujp"><span data-hf-id="hf-sy1a" class="main">A01</span><span data-hf-id="hf-i3wx" class="alt">B07</span></b><span data-hf-id="hf-yq2x">mã số (hay thay đổi)</span></div>
+            </div>
+          </div>
+          <div data-hf-id="hf-9fxd" id="s03-q"><p data-hf-id="hf-rrt4" class="body">Phần <span data-hf-id="hf-obg2" class="mono">Ma</span> và phần <span data-hf-id="hf-hluw" class="mono">A01</span> đến từ hai nơi khác nhau. Làm sao ghép lại trên <span data-hf-id="hf-fe1j" class="hl" id="s03-qhl">cùng một dòng</span>?</p></div>
+        </div>
+
+        <div data-hf-id="hf-p5y6" id="s03-right">
+          <div data-hf-id="hf-8oiq" class="kicker" id="s03-rk">Thử bằng hai lệnh WriteLine</div>
+          <div data-hf-id="hf-ymw5" class="win" id="s03-win">
+            <div data-hf-id="hf-i063" class="win-tabs"><div data-hf-id="hf-dyqk" class="win-tab"><span data-hf-id="hf-mh5e" class="ico">C#</span>Program.cs</div></div>
+            <div data-hf-id="hf-21fd" class="code sm">
+              <div data-hf-id="hf-uuwr" class="ln" id="s03-l1"><i data-hf-id="hf-31m3" class="bar"></i><span data-hf-id="hf-kh2n" class="no">1</span>Console.<span data-hf-id="hf-nj16" class="c-fn">WriteLine</span>(<span data-hf-id="hf-4ilg" class="c-str">"Ma"</span>);</div>
+              <div data-hf-id="hf-4snu" class="ln" id="s03-l2"><i data-hf-id="hf-54nf" class="bar"></i><span data-hf-id="hf-k2rm" class="no">2</span>Console.<span data-hf-id="hf-httq" class="c-fn">WriteLine</span>(<span data-hf-id="hf-7pcy" class="c-str">"A01"</span>);</div>
+            </div>
+          </div>
+          <div data-hf-id="hf-v118" id="s03-con" class="console">
+            <div data-hf-id="hf-pvoj" class="console-bar"><span data-hf-id="hf-nndf" class="kicker">Kết quả</span></div>
+            <div data-hf-id="hf-sewz" class="console-rows">
+              <div data-hf-id="hf-thy4" class="row"><span data-hf-id="hf-mnjd" class="dn">dòng 1</span><span data-hf-id="hf-4rqh" class="tx"><span data-hf-id="hf-7lpx" class="s03-out" id="s03-o1">Ma</span></span></div>
+              <div data-hf-id="hf-lt04" class="row"><span data-hf-id="hf-nugg" class="dn">dòng 2</span><span data-hf-id="hf-0qxp" class="tx"><span data-hf-id="hf-9bbo" class="s03-out" id="s03-o2">A01</span></span></div>
+            </div>
+            <div data-hf-id="hf-lan4" id="s03-x">
+              <span data-hf-id="hf-jwxr">Bị tách thành hai dòng</span>
+              <svg data-hf-id="hf-54cz" viewBox="0 0 90 90"><path data-hf-id="hf-vqoa" id="s03-x1" d="M18 18 L72 72" stroke="#b42318" stroke-width="10" stroke-linecap="round" /><path data-hf-id="hf-oh69" id="s03-x2" d="M72 18 L18 72" stroke="#b42318" stroke-width="10" stroke-linecap="round" /></svg>
+            </div>
+          </div>
+        </div>
+        <div data-hf-id="hf-z3i2" id="s03-need" class="chip">Cần một lệnh in mà <u data-hf-id="hf-fbaq">không</u> xuống dòng</div>
+      </div>
+      <script>
+        (function () {
+          const D = 28.0; // voice 27.0 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#s03-k", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+          // 1.8 "in một nhãn như thế này": the label tag drops in
+          tl.fromTo("#s03-tagwrap", { opacity: 0, y: -120, rotation: -14 }, { opacity: 1, y: 0, rotation: -3, duration: 0.9, ease: "back.out(1.6)" }, 1.6);
+          ["#s03-ma > span", "#s03-code > span"].forEach((e) => tl.fromTo(e, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0));
+          // 3.4 "chữ Mã", 4.3 "một khoảng trắng", 5.4 "rồi mã số A01"
+          tl.fromTo("#s03-ma b", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 3.3);
+          tl.fromTo("#s03-gap", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 4.3);
+          tl.fromTo("#s03-code b", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 6.0);
+          // 9.0 "phần nhãn và phần mã số … hai lệnh riêng"
+          tl.to("#s03-ma > span", { opacity: 1, duration: 0.4 }, 9.1);
+          tl.to("#s03-code > span", { opacity: 1, duration: 0.4 }, 9.8);
+          // 13.5 "mã số có thể thay đổi": A01 flips to B07 and back
+          tl.to("#s03-code .main", { opacity: 0, y: -20, duration: 0.2 }, 13.4);
+          tl.fromTo("#s03-code .alt", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 13.45);
+          tl.to("#s03-code .alt", { opacity: 0, y: -20, duration: 0.2 }, 14.4);
+          tl.to("#s03-code .main", { opacity: 1, y: 0, duration: 0.2 }, 14.45);
+          // question
+          tl.fromTo("#s03-q", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 10.9);
+          tl.fromTo("#s03-qhl", { "--hl": 0 }, { "--hl": 1, duration: 0.6, ease: "power2.inOut" }, 12.0);
+          // 15.1 "Nếu dùng hai lệnh WriteLine như bài trước"
+          tl.fromTo("#s03-rk", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 15.0);
+          tl.fromTo("#s03-win", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 15.1);
+          tl.fromTo(["#s03-l1", "#s03-l2"], { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.35, ease: "power2.out" }, 15.6);
+          // 17.6 "điều gì sẽ xảy ra?"
+          tl.fromTo("#s03-con", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 17.6);
+          tl.fromTo(["#s03-o1", "#s03-o2"], { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.01 }, 0);
+          tl.fromTo("#s03-x", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          // 20.7 "chúng sẽ bị tách thành hai dòng"
+          tl.to("#s03-l1 .bar", { opacity: 1, duration: 0.2 }, 20.4);
+          tl.to("#s03-o1", { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "steps(2)" }, 20.6);
+          tl.to("#s03-l1 .bar", { opacity: 0, duration: 0.2 }, 21.1);
+          tl.to("#s03-l2 .bar", { opacity: 1, duration: 0.2 }, 21.1);
+          tl.to("#s03-o2", { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "steps(3)" }, 21.3);
+          tl.to("#s03-l2 .bar", { opacity: 0, duration: 0.2 }, 22.6);
+          tl.to("#s03-x", { opacity: 1, duration: 0.2 }, 22.1);
+          ["#s03-x1", "#s03-x2"].forEach((p, i) => {
+            tl.fromTo(p, { strokeDasharray: 77, strokeDashoffset: 77 }, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, 22.15 + i * 0.18);
+          });
+          tl.fromTo("#s03-x span", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.3 }, 22.4);
+          // 23.5 "Vậy mình cần một lệnh in mà không xuống dòng"
+          tl.fromTo("#s03-need", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 24.2);
+          tl.to("#s03 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s03"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,387 @@
+[
+{
+"text": "Có",
+"start": 0.147,
+"end": 0.258
+},
+{
+"text": "thể",
+"start": 0.258,
+"end": 0.508
+},
+{
+"text": "bạn",
+"start": 0.508,
+"end": 0.786
+},
+{
+"text": "thắc",
+"start": 0.786,
+"end": 1.008
+},
+{
+"text": "mắc",
+"start": 1.008,
+"end": 1.231
+},
+{
+"text": "tại",
+"start": 1.508,
+"end": 1.703
+},
+{
+"text": "sao",
+"start": 1.703,
+"end": 1.981
+},
+{
+"text": "lại",
+"start": 1.981,
+"end": 2.203
+},
+{
+"text": "viết",
+"start": 2.203,
+"end": 2.481
+},
+{
+"text": "Xin",
+"start": 2.647,
+"end": 2.897
+},
+{
+"text": "chao",
+"start": 2.897,
+"end": 3.244
+},
+{
+"text": "mà",
+"start": 3.383,
+"end": 3.633
+},
+{
+"text": "không",
+"start": 3.633,
+"end": 3.869
+},
+{
+"text": "có",
+"start": 3.869,
+"end": 4.022
+},
+{
+"text": "dấu",
+"start": 4.022,
+"end": 4.397
+},
+{
+"text": "C",
+"start": 5.361,
+"end": 5.514
+},
+{
+"text": "Sharp",
+"start": 5.514,
+"end": 5.806
+},
+{
+"text": "in",
+"start": 5.806,
+"end": 6.014
+},
+{
+"text": "được",
+"start": 6.014,
+"end": 6.208
+},
+{
+"text": "tiếng",
+"start": 6.208,
+"end": 6.417
+},
+{
+"text": "Việt",
+"start": 6.417,
+"end": 6.639
+},
+{
+"text": "có",
+"start": 6.639,
+"end": 6.792
+},
+{
+"text": "dấu",
+"start": 6.792,
+"end": 7.222
+},
+{
+"text": "nhưng",
+"start": 7.444,
+"end": 7.708
+},
+{
+"text": "cửa",
+"start": 7.708,
+"end": 7.875
+},
+{
+"text": "sổ",
+"start": 7.875,
+"end": 8.097
+},
+{
+"text": "chữ",
+"start": 8.097,
+"end": 8.361
+},
+{
+"text": "trên",
+"start": 8.361,
+"end": 8.625
+},
+{
+"text": "Windows",
+"start": 8.625,
+"end": 9.125
+},
+{
+"text": "đôi",
+"start": 9.125,
+"end": 9.319
+},
+{
+"text": "khi",
+"start": 9.319,
+"end": 9.528
+},
+{
+"text": "hiện",
+"start": 9.528,
+"end": 9.736
+},
+{
+"text": "sai",
+"start": 9.736,
+"end": 10.014
+},
+{
+"text": "các",
+"start": 10.014,
+"end": 10.208
+},
+{
+"text": "ký",
+"start": 10.208,
+"end": 10.389
+},
+{
+"text": "tự",
+"start": 10.389,
+"end": 10.667
+},
+{
+"text": "có",
+"start": 10.667,
+"end": 10.861
+},
+{
+"text": "dấu",
+"start": 10.861,
+"end": 11.278
+},
+{
+"text": "ra",
+"start": 11.472,
+"end": 11.708
+},
+{
+"text": "những",
+"start": 11.708,
+"end": 11.931
+},
+{
+"text": "ký",
+"start": 11.931,
+"end": 12.181
+},
+{
+"text": "hiệu",
+"start": 12.181,
+"end": 12.417
+},
+{
+"text": "lạ",
+"start": 12.417,
+"end": 12.778
+},
+{
+"text": "Để",
+"start": 13.736,
+"end": 13.903
+},
+{
+"text": "bạn",
+"start": 13.903,
+"end": 14.194
+},
+{
+"text": "không",
+"start": 14.194,
+"end": 14.417
+},
+{
+"text": "bị",
+"start": 14.417,
+"end": 14.639
+},
+{
+"text": "rối",
+"start": 14.639,
+"end": 14.917
+},
+{
+"text": "khi",
+"start": 14.917,
+"end": 15.125
+},
+{
+"text": "mới",
+"start": 15.125,
+"end": 15.375
+},
+{
+"text": "học",
+"start": 15.375,
+"end": 15.639
+},
+{
+"text": "mọi",
+"start": 15.903,
+"end": 16.139
+},
+{
+"text": "chữ",
+"start": 16.139,
+"end": 16.417
+},
+{
+"text": "trong",
+"start": 16.417,
+"end": 16.639
+},
+{
+"text": "code",
+"start": 16.639,
+"end": 16.875
+},
+{
+"text": "của",
+"start": 16.875,
+"end": 17.056
+},
+{
+"text": "khóa",
+"start": 17.056,
+"end": 17.278
+},
+{
+"text": "này",
+"start": 17.278,
+"end": 17.569
+},
+{
+"text": "đều",
+"start": 17.569,
+"end": 17.806
+},
+{
+"text": "viết",
+"start": 17.806,
+"end": 18.056
+},
+{
+"text": "không",
+"start": 18.056,
+"end": 18.264
+},
+{
+"text": "dấu",
+"start": 18.264,
+"end": 18.639
+},
+{
+"text": "Còn",
+"start": 19.611,
+"end": 19.806
+},
+{
+"text": "lời",
+"start": 19.806,
+"end": 20.028
+},
+{
+"text": "giảng",
+"start": 20.028,
+"end": 20.361
+},
+{
+"text": "và",
+"start": 20.361,
+"end": 20.611
+},
+{
+"text": "hướng",
+"start": 20.611,
+"end": 20.819
+},
+{
+"text": "dẫn",
+"start": 20.819,
+"end": 21.139
+},
+{
+"text": "thì",
+"start": 21.139,
+"end": 21.361
+},
+{
+"text": "vẫn",
+"start": 21.361,
+"end": 21.583
+},
+{
+"text": "có",
+"start": 21.583,
+"end": 21.792
+},
+{
+"text": "dấu",
+"start": 21.792,
+"end": 22.056
+},
+{
+"text": "đầy",
+"start": 22.056,
+"end": 22.264
+},
+{
+"text": "đủ",
+"start": 22.264,
+"end": 22.542
+},
+{
+"text": "như",
+"start": 22.542,
+"end": 22.806
+},
+{
+"text": "bình",
+"start": 22.806,
+"end": 23.069
+},
+{
+"text": "thường",
+"start": 23.069,
+"end": 23.444
+}
+]

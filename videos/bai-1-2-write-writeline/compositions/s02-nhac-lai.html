@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s02-template">
+      <style>
+        #s02 { position: absolute; inset: 0; }
+        #s02-anat { position: absolute; left: 150px; top: 170px; }
+        #s02-anat .kicker { margin-bottom: 26px; }
+        #s02-tokens { display: flex; align-items: flex-start; gap: 14px; }
+        .s02-tok { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+        .s02-tok b { position: relative; display: block; font: 700 64px/1 var(--mono); padding: 18px 22px; border-radius: 12px; background: var(--ide-bg); color: var(--ide-text); box-shadow: 0 0 0 2px var(--ink); white-space: pre; }
+        .s02-tok b .ring { position: absolute; inset: -9px; border-radius: 18px; border: 6px solid var(--accent); box-shadow: 0 0 0 3px var(--ink); opacity: 0; }
+        .s02-tok > span { font: 600 26px/1.2 var(--sans); color: var(--ink); text-align: center; white-space: nowrap; }
+        #s02-win { position: absolute; left: 150px; top: 500px; width: 860px; }
+        #s02-con { position: absolute; left: 1110px; right: 110px; top: 500px; }
+        #s02-arrows { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+        #s02-rule { position: absolute; left: 150px; top: 820px; display: flex; align-items: center; gap: 22px; }
+        #s02-rule .body { font-weight: 600; }
+        .s02-out { display: inline-block; }
+      </style>
+      <div data-hf-id="hf-tbfs" id="s02" class="scene" data-composition-id="s02" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-g3nd" id="s02-anat">
+          <div data-hf-id="hf-lms1" class="kicker" id="s02-k">Một lệnh in gồm 5 phần</div>
+          <div data-hf-id="hf-hsnt" id="s02-tokens">
+            <div data-hf-id="hf-1nhx" class="s02-tok" id="s02-t1"><b data-hf-id="hf-l4q2"><i data-hf-id="hf-39si" class="ring"></i>Console</b><span data-hf-id="hf-cx9c">cửa sổ chữ</span></div>
+            <div data-hf-id="hf-5lly" class="s02-tok" id="s02-t2"><b data-hf-id="hf-wpe9"><i data-hf-id="hf-yh7a" class="ring"></i>.</b><span data-hf-id="hf-x62e">của</span></div>
+            <div data-hf-id="hf-brbr" class="s02-tok" id="s02-t3"><b data-hf-id="hf-xujp"><i data-hf-id="hf-yvib" class="ring"></i><span data-hf-id="hf-nj16" class="c-fn">WriteLine</span></b><span data-hf-id="hf-iq67">viết ra một dòng</span></div>
+            <div data-hf-id="hf-fpfs" class="s02-tok" id="s02-t4"><b data-hf-id="hf-qiey"><i data-hf-id="hf-z9tc" class="ring"></i>(<span data-hf-id="hf-k6oe" class="c-str">"Mot"</span>)</b><span data-hf-id="hf-42hr">thứ cần in</span></div>
+            <div data-hf-id="hf-gh3l" class="s02-tok" id="s02-t5"><b data-hf-id="hf-p5kq"><i data-hf-id="hf-who5" class="ring"></i>;</b><span data-hf-id="hf-382n">hết lệnh</span></div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-shv0" id="s02-win" class="win">
+          <div data-hf-id="hf-i063" class="win-tabs"><div data-hf-id="hf-dyqk" class="win-tab"><span data-hf-id="hf-mh5e" class="ico">C#</span>Program.cs</div></div>
+          <div data-hf-id="hf-qevj" class="code">
+            <div data-hf-id="hf-dfui" class="ln" id="s02-l1"><i data-hf-id="hf-31m3" class="bar"></i><span data-hf-id="hf-kh2n" class="no">1</span>Console.<span data-hf-id="hf-httq" class="c-fn">WriteLine</span>(<span data-hf-id="hf-2x1u" class="c-str">"Mot"</span>);</div>
+            <div data-hf-id="hf-y4ez" class="ln" id="s02-l2"><i data-hf-id="hf-54nf" class="bar"></i><span data-hf-id="hf-k2rm" class="no">2</span>Console.<span data-hf-id="hf-i84r" class="c-fn">WriteLine</span>(<span data-hf-id="hf-447k" class="c-str">"Hai"</span>);</div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-sok9" id="s02-con" class="console">
+          <div data-hf-id="hf-pvoj" class="console-bar"><span data-hf-id="hf-nndf" class="kicker">Kết quả</span></div>
+          <div data-hf-id="hf-sewz" class="console-rows">
+            <div data-hf-id="hf-thy4" class="row"><span data-hf-id="hf-mnjd" class="dn">dòng 1</span><span data-hf-id="hf-4rqh" class="tx"><span data-hf-id="hf-xkqr" class="s02-out" id="s02-o1">Mot</span></span></div>
+            <div data-hf-id="hf-lt04" class="row"><span data-hf-id="hf-nugg" class="dn">dòng 2</span><span data-hf-id="hf-0qxp" class="tx"><span data-hf-id="hf-4094" class="s02-out" id="s02-o2">Hai</span></span></div>
+          </div>
+        </div>
+
+        <svg data-hf-id="hf-8su8" id="s02-arrows" viewBox="0 0 1920 1080">
+          <defs data-hf-id="hf-mh0t"><marker data-hf-id="hf-ta9k" id="s02-head" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path data-hf-id="hf-jv30" d="M0,0 L10,6 L0,12 z" fill="#141413" /></marker></defs>
+          <path data-hf-id="hf-n77b" id="s02-a1" d="M1022 618 C1060 618, 1060 614, 1100 614" stroke="#141413" stroke-width="4" fill="none" marker-end="url(#s02-head)" />
+          <path data-hf-id="hf-cbg0" id="s02-a2" d="M1022 686 C1060 686, 1060 714, 1100 714" stroke="#141413" stroke-width="4" fill="none" marker-end="url(#s02-head)" />
+        </svg>
+
+        <div data-hf-id="hf-7jbl" id="s02-rule"><span data-hf-id="hf-ala1" class="num y">=</span><span data-hf-id="hf-s0h9" class="body">Bao nhiêu lệnh <span data-hf-id="hf-q7gj" class="mono hl" id="s02-rhl">WriteLine</span> thì bấy nhiêu dòng</span></div>
+      </div>
+      <script>
+        (function () {
+          const D = 59.2; // voice 58.2 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          // Phase A: the command, large and centred, split into its 5 parts.
+          // layout constants (fonts may not be ready at setup, so no DOM measuring):
+          // token widths at 64px mono with the 30px "opened" gap ≈ 1323px
+          const w = 1323, s = 1.18;
+          const cx = (1660 - w * s) / 2; // centre within the 150…1810 stage
+          tl.fromTo("#s02-anat", { x: cx, y: 190, scale: s, transformOrigin: "0 0" }, { x: cx, y: 190, scale: s, duration: 0.01 }, 0);
+          tl.fromTo("#s02-k", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+          // 3.6 "Trên màn hình là hai lệnh Console.WriteLine": the command assembles
+          tl.fromTo(".s02-tok b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: "power3.out" }, 3.6);
+          tl.fromTo(".s02-tok > span", { opacity: 0, y: 10 }, { opacity: 0, y: 10, duration: 0.01 }, 0);
+          // 7.4 "Mình đọc kỹ từng phần": parts open up
+          tl.fromTo("#s02-tokens", { gap: 0 }, { gap: 30, duration: 0.7, ease: "power2.inOut" }, 7.4);
+          // each part lights up when the voice names it, then keeps its label
+          const cues = [["#s02-t1", 11.3, 15.4], ["#s02-t2", 15.6, 20.4], ["#s02-t3", 20.6, 25.0], ["#s02-t4", 25.2, 31.5], ["#s02-t5", 31.7, 35.9]];
+          cues.forEach(([id, on, off]) => {
+            tl.to(id + " .ring", { opacity: 1, duration: 0.25 }, on);
+            tl.fromTo(id + " b", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, on);
+            tl.to(id + " > span", { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, on + 0.15);
+            tl.to(id + " .ring", { opacity: 0, duration: 0.25 }, off);
+          });
+          // Phase B, 36.9 "Máy chạy từ trên xuống dưới": strip moves up, code + console arrive
+          tl.to("#s02-anat", { x: 0, y: 0, scale: 1, duration: 0.8, ease: "power3.inOut" }, 36.2);
+          tl.to("#s02-tokens", { gap: 14, duration: 0.8, ease: "power3.inOut" }, 36.2);
+          tl.fromTo("#s02-win", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 36.8);
+          tl.fromTo("#s02-con", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 37.1);
+          // arrows are drawn when their line runs
+          ["#s02-a1", "#s02-a2"].forEach((a) => {
+            const len = document.querySelector(a).getTotalLength();
+            tl.fromTo(a, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 }, { strokeDasharray: len, strokeDashoffset: len, opacity: 0, duration: 0.01 }, 0);
+          });
+          tl.fromTo(["#s02-o1", "#s02-o2"], { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.01 }, 0);
+          // 40.8 "Lệnh thứ nhất in chữ Một rồi xuống dòng"
+          tl.to("#s02-l1 .bar", { opacity: 1, duration: 0.3 }, 40.8);
+          tl.to("#s02-o1", { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "steps(3)" }, 42.0);
+          tl.to("#s02-a1", { opacity: 1, strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 42.2);
+          // 43.8 "lệnh thứ hai in chữ Hai"
+          tl.to("#s02-l1 .bar", { opacity: 0, duration: 0.3 }, 43.7);
+          tl.to("#s02-l2 .bar", { opacity: 1, duration: 0.3 }, 43.8);
+          tl.to("#s02-o2", { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "steps(3)" }, 45.1);
+          tl.to("#s02-a2", { opacity: 1, strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 45.3);
+          tl.to("#s02-l2 .bar", { opacity: 0, duration: 0.3 }, 52.4);
+          // 54.6 "có bao nhiêu lệnh WriteLine thì có bấy nhiêu dòng"
+          tl.fromTo("#s02-rule", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 54.4);
+          tl.fromTo("#s02-rhl", { "--hl": 0 }, { "--hl": 1, duration: 0.6, ease: "power2.inOut" }, 55.4);
+          // exit
+          tl.to("#s02 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s02"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

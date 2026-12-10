@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s12-template">
+      <style>
+        #s12 { position: absolute; inset: 0; }
+        #s12-head { position: absolute; left: 150px; right: 110px; top: 160px; }
+        #s12-head .h2 { margin-top: 14px; display: flex; align-items: baseline; gap: 30px; }
+        #s12-sub { font: 600 32px var(--sans); color: var(--muted); }
+        #s12-card { position: absolute; left: 150px; right: 110px; top: 290px; padding: 10px 44px; box-shadow: 14px 14px 0 var(--ink); }
+        .s12-row { display: flex; align-items: center; gap: 44px; padding: 26px 0; }
+        .s12-row + .s12-row { border-top: 3px solid var(--plane2); }
+        .s12-cmd { flex: none; width: 360px; font: 700 54px var(--mono); }
+        .s12-row p { flex: 1; font: 600 44px/1.25 var(--sans); }
+        .s12-mini { flex: none; width: 300px; background: var(--console); border: 3px solid var(--ink); border-radius: 12px; padding: 10px 20px; font: 700 40px/1.45 var(--mono); }
+        .s12-mini div { height: 58px; display: flex; align-items: center; border-bottom: 2px solid var(--plane2); }
+        .s12-mini div:last-child { border-bottom: none; }
+        #s12-hw { position: absolute; left: 150px; right: 110px; top: 812px; display: flex; flex-direction: column; gap: 16px; }
+        .s12-line { display: flex; align-items: baseline; gap: 20px; }
+        .s12-line .kicker { flex: none; width: 210px; }
+        .s12-line p { font: 600 34px var(--sans); }
+        #s12-note p { font: 500 28px var(--sans); color: var(--muted); }
+      </style>
+      <div id="s12" class="scene" data-composition-id="s12" data-width="1920" data-height="1080">
+        <div id="s12-head">
+          <div class="kicker" id="s12-k">Tóm lại</div>
+          <div class="h2" id="s12-h"><span>Viết xong, cây bút <span class="hl" id="s12-hhl">đi đâu</span>?</span><span id="s12-sub">và khoảng trắng nằm ở đâu?</span></div>
+        </div>
+        <div id="s12-card" class="card">
+          <div class="s12-row" id="s12-r1">
+            <div class="s12-cmd">Write</div>
+            <p>In, cây bút <span class="hl" id="s12-hl1">ở lại cùng dòng</span></p>
+            <div class="s12-mini"><div>Xin<span class="pen" id="s12-p1"></span></div><div></div></div>
+          </div>
+          <div class="s12-row" id="s12-r2">
+            <div class="s12-cmd">WriteLine</div>
+            <p>In, cây bút <span class="hl" id="s12-hl2">xuống dòng mới</span></p>
+            <div class="s12-mini"><div>Xin</div><div><span class="pen" id="s12-p2" style="margin-left: 0"></span></div></div>
+          </div>
+        </div>
+        <div id="s12-hw">
+          <div class="s12-line" id="s12-l1"><span class="kicker">Bài về nhà</span><p data-var-text="homework">1.7 Đọc code · 1.8 Danh thiếp · 1.9 Sửa lỗi chữ bị dính</p></div>
+          <div class="s12-line" id="s12-note"><span class="kicker">Lưu ý</span><p>Tự làm trước; bấm nút Bài giải ở phần này thì bài đó tính 0 điểm</p></div>
+          <div class="s12-line" id="s12-l2"><span class="kicker">Bài sau</span><p data-var-text="next_lesson">Ký tự đặc biệt trong chuỗi</p></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 43.1; // voice 38.1 s + 5 s hold
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          const hl = (sel, t) => tl.fromTo(sel, { "--hl": 0 }, { "--hl": 1, duration: 0.55, ease: "power2.inOut" }, t);
+          fade("#s12-k", 0.2, { y: 12 });
+          // 1.2 "bài hôm nay chỉ có một ý"
+          fade("#s12-card", 1.2, { y: 50 });
+          tl.fromTo(["#s12-r1", "#s12-r2"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          // 2.5 Write … ở lại cùng dòng
+          tl.to("#s12-r1", { opacity: 1, duration: 0.4 }, 2.4);
+          hl("#s12-hl1", 3.4);
+          tl.fromTo("#s12-p1", { scale: 0.3 }, { scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 3.6);
+          // 4.7 WriteLine … xuống dòng
+          tl.to("#s12-r2", { opacity: 1, duration: 0.4 }, 4.6);
+          hl("#s12-hl2", 5.6);
+          tl.fromTo("#s12-p2", { y: -58, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "bounce.out" }, 5.9);
+          // 9.0 "hãy tự hỏi: viết xong cây bút đi đâu, và khoảng trắng nằm ở đâu"
+          fade("#s12-h", 9.8, { y: 20 });
+          tl.fromTo("#s12-sub", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          hl("#s12-hhl", 11.0);
+          tl.to("#s12-sub", { opacity: 1, duration: 0.4 }, 12.3);
+          // 17.2 homework, 23.3 note, 33.8 next lesson
+          fade("#s12-l1", 17.2, { x: 30 });
+          tl.fromTo("#s12-l1 p", { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,0.5)", duration: 0.3, yoyo: true, repeat: 1 }, 19.3);
+          fade("#s12-note", 23.3, { x: 30 });
+          fade("#s12-l2", 33.8, { x: 30 });
+          // hold, then everything fades with the chrome
+          tl.to("#s12 > *", { opacity: 0, duration: 1.2, ease: "power2.inOut" }, D - 1.5);
+          window.__timelines["s12"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

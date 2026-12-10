@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s07-template">
+      <style>
+        #s07 { position: absolute; inset: 0; }
+        #s07-head { position: absolute; left: 150px; right: 110px; top: 160px; }
+        #s07-head .h2 { margin-top: 14px; font-size: 48px; }
+        #s07-cards { position: absolute; left: 150px; right: 110px; top: 320px; display: flex; gap: 44px; }
+        .s07-card { flex: 1; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+        .s07-card .top { display: flex; align-items: center; justify-content: space-between; }
+        .s07-card .tag { font: 700 30px var(--sans); }
+        .s07-card .win { border-radius: 12px; }
+        .s07-card .code { font-size: 27px; padding: 18px 22px; }
+        .s07-res { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: var(--console); border: 3px solid var(--ink); border-radius: 12px; }
+        .s07-res b { font: 700 54px/1.2 var(--mono); white-space: pre; display: flex; align-items: center; }
+        .s07-res .ok, .s07-res .bad { font: 700 26px var(--sans); }
+        .s07-res .ok { color: var(--ok); } .s07-res .bad { color: var(--bad); }
+        #s07-B .s07-res { border-color: var(--bad); }
+        #s07-B .s07-res b { text-decoration: underline wavy var(--bad) 4px; text-underline-offset: 10px; }
+        #s07-out { position: absolute; left: 150px; right: 110px; top: 800px; display: flex; align-items: center; gap: 40px; }
+        #s07-out .win { padding: 16px 30px; font-size: 40px; white-space: pre; border-radius: 12px; }
+        .s07-ghost { display: inline-block; width: 0.6em; height: 1em; vertical-align: -0.15em; border-radius: 4px; background: repeating-linear-gradient(135deg, #8b8f96 0 4px, transparent 4px 9px); }
+        #s07-out p { font: 600 30px/1.3 var(--sans); }
+        .s07-sp { display: inline-block; }
+      </style>
+      <div id="s07" class="scene" data-composition-id="s07" data-width="1920" data-height="1080">
+        <div id="s07-head">
+          <div class="kicker" id="s07-k">Khoảng trắng</div>
+          <div class="h2" id="s07-h">Máy in y nguyên những gì nằm trong dấu nháy kép</div>
+        </div>
+        <div id="s07-cards">
+          <div class="s07-card card" id="s07-A">
+            <div class="top"><span class="tag">Bản A</span><span class="label">dấu cách cuối chuỗi trước</span></div>
+            <div class="win"><div class="code raw">Console.<span class="c-fn">Write</span>(<span class="c-str">"Xin<span class="sp" id="s07-spA"></span>"</span>);
+Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"chao"</span>);</div></div>
+            <div class="s07-res" id="s07-rA"><b>Xin chao</b><span class="ok">✓ tách nhau</span></div>
+          </div>
+          <div class="s07-card card" id="s07-B">
+            <div class="top"><span class="tag">Bản B</span><span class="label">không có dấu cách</span></div>
+            <div class="win"><div class="code raw">Console.<span class="c-fn">Write</span>(<span class="c-str">"Xin"</span>);
+Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"chao"</span>);</div></div>
+            <div class="s07-res" id="s07-rB"><b id="s07-rBt">Xinchao</b><span class="bad">✗ dính liền</span></div>
+          </div>
+          <div class="s07-card card" id="s07-C">
+            <div class="top"><span class="tag">Bản C</span><span class="label">dấu cách đầu chuỗi sau</span></div>
+            <div class="win"><div class="code raw">Console.<span class="c-fn">Write</span>(<span class="c-str">"Xin"</span>);
+Console.<span class="c-fn">WriteLine</span>(<span class="c-str">"<span class="sp" id="s07-spC"></span>chao"</span>);</div></div>
+            <div class="s07-res" id="s07-rC"><b>Xin chao</b><span class="ok">✓ tách nhau</span></div>
+          </div>
+        </div>
+        <div id="s07-out">
+          <div class="win" id="s07-outwin">Console.<span class="c-fn">Write</span>(<span class="s07-ghost" id="s07-g1"></span><span class="c-str">"Xin"</span><span class="s07-ghost" id="s07-g2"></span>);</div>
+          <p id="s07-outp">Khoảng trắng <span class="hl" id="s07-outhl">ngoài</span> nháy kép: máy bỏ qua, <b>không in</b></p>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 44.2; // voice 43.2 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          const pulse = (sel, t, n) => tl.fromTo(sel, { scale: 1 }, { scale: 1.4, duration: 0.2, yoyo: true, repeat: (n || 2) * 2 - 1, ease: "sine.inOut", immediateRender: false }, t);
+          fade("#s07-k", 0.2, { y: 12 });
+          // 3.0 "khoảng trắng" / 4.6 "Máy in y nguyên những gì nằm trong dấu nháy kép"
+          fade("#s07-h", 4.6, { y: 20 });
+          // 11.0 Bản A
+          fade("#s07-A", 11.0, { y: 60 });
+          tl.fromTo("#s07-rA", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          pulse("#s07-spA", 13.4);
+          tl.fromTo("#s07-rA", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, 15.3);
+          // 17.7 Bản B
+          fade("#s07-B", 17.7, { y: 60 });
+          tl.fromTo("#s07-rB", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          tl.fromTo("#s07-rB", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, 20.0);
+          tl.fromTo("#s07-rBt", { x: 0 }, { x: 8, duration: 0.06, yoyo: true, repeat: 7, ease: "sine.inOut" }, 20.9);
+          // 22.7 Bản C
+          fade("#s07-C", 22.7, { y: 60 });
+          tl.fromTo("#s07-rC", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          tl.fromTo("#s07-rC", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, 24.2);
+          pulse("#s07-spC", 25.6);
+          // 28.5 "cuối chuỗi trước hay đầu chuỗi sau đều được"
+          pulse("#s07-spA", 29.8, 1);
+          pulse("#s07-spC", 30.8, 1);
+          tl.to(["#s07-A", "#s07-C"], { boxShadow: "0 0 0 6px #ffe600, 0 0 0 9px #141413", duration: 0.3 }, 32.4);
+          // 35.9 "khoảng trắng nằm ngoài nháy kép"
+          tl.to(["#s07-A", "#s07-C"], { boxShadow: "0 0 0 0px #ffe600, 0 0 0 0px #141413", duration: 0.3 }, 35.4);
+          fade("#s07-outwin", 35.9, { y: 30 });
+          pulse(["#s07-g1", "#s07-g2"], 38.4);
+          fade("#s07-outp", 40.4, { x: 30 });
+          tl.fromTo("#s07-outhl", { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, 40.9);
+          tl.to("#s07 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s07"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

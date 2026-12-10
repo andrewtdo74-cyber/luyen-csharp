@@ -1,0 +1,337 @@
+[
+{
+"text": "Máy",
+"start": 0.147,
+"end": 0.328
+},
+{
+"text": "tính",
+"start": 0.328,
+"end": 0.619
+},
+{
+"text": "của",
+"start": 0.619,
+"end": 0.786
+},
+{
+"text": "bạn",
+"start": 0.786,
+"end": 1.05
+},
+{
+"text": "hiện",
+"start": 1.05,
+"end": 1.342
+},
+{
+"text": "chưa",
+"start": 1.342,
+"end": 1.578
+},
+{
+"text": "hiểu",
+"start": 1.578,
+"end": 1.828
+},
+{
+"text": "C",
+"start": 1.828,
+"end": 2.078
+},
+{
+"text": "Sharp",
+"start": 2.078,
+"end": 2.425
+},
+{
+"text": "Nếu",
+"start": 3.389,
+"end": 3.625
+},
+{
+"text": "bạn",
+"start": 3.625,
+"end": 3.875
+},
+{
+"text": "gõ",
+"start": 3.875,
+"end": 4.153
+},
+{
+"text": "code",
+"start": 4.153,
+"end": 4.361
+},
+{
+"text": "vào",
+"start": 4.361,
+"end": 4.542
+},
+{
+"text": "một",
+"start": 4.542,
+"end": 4.764
+},
+{
+"text": "file",
+"start": 4.764,
+"end": 4.986
+},
+{
+"text": "văn",
+"start": 4.986,
+"end": 5.208
+},
+{
+"text": "bản",
+"start": 5.208,
+"end": 5.444
+},
+{
+"text": "bình",
+"start": 5.444,
+"end": 5.667
+},
+{
+"text": "thường",
+"start": 5.667,
+"end": 6.069
+},
+{
+"text": "máy",
+"start": 6.333,
+"end": 6.569
+},
+{
+"text": "chỉ",
+"start": 6.569,
+"end": 6.806
+},
+{
+"text": "coi",
+"start": 6.806,
+"end": 7.028
+},
+{
+"text": "đó",
+"start": 7.028,
+"end": 7.278
+},
+{
+"text": "là",
+"start": 7.278,
+"end": 7.5
+},
+{
+"text": "chữ",
+"start": 7.5,
+"end": 7.972
+},
+{
+"text": "không",
+"start": 8.194,
+"end": 8.431
+},
+{
+"text": "biết",
+"start": 8.431,
+"end": 8.639
+},
+{
+"text": "phải",
+"start": 8.639,
+"end": 8.875
+},
+{
+"text": "chạy",
+"start": 8.875,
+"end": 9.111
+},
+{
+"text": "nó",
+"start": 9.111,
+"end": 9.5
+},
+{
+"text": "Mình",
+"start": 10.458,
+"end": 10.778
+},
+{
+"text": "cần",
+"start": 10.778,
+"end": 11.069
+},
+{
+"text": "hai",
+"start": 11.069,
+"end": 11.333
+},
+{
+"text": "thứ",
+"start": 11.333,
+"end": 11.694
+},
+{
+"text": "Một",
+"start": 12.653,
+"end": 12.847
+},
+{
+"text": "là",
+"start": 12.847,
+"end": 13.028
+},
+{
+"text": "bộ",
+"start": 13.028,
+"end": 13.278
+},
+{
+"text": "công",
+"start": 13.278,
+"end": 13.542
+},
+{
+"text": "cụ",
+"start": 13.542,
+"end": 13.764
+},
+{
+"text": "biến",
+"start": 13.764,
+"end": 14.056
+},
+{
+"text": "code",
+"start": 14.056,
+"end": 14.264
+},
+{
+"text": "C",
+"start": 14.264,
+"end": 14.486
+},
+{
+"text": "Sharp",
+"start": 14.486,
+"end": 14.806
+},
+{
+"text": "thành",
+"start": 14.806,
+"end": 15.056
+},
+{
+"text": "thứ",
+"start": 15.056,
+"end": 15.222
+},
+{
+"text": "máy",
+"start": 15.222,
+"end": 15.528
+},
+{
+"text": "chạy",
+"start": 15.528,
+"end": 15.764
+},
+{
+"text": "được",
+"start": 15.764,
+"end": 16.014
+},
+{
+"text": "Hai",
+"start": 16.972,
+"end": 17.125
+},
+{
+"text": "là",
+"start": 17.125,
+"end": 17.292
+},
+{
+"text": "một",
+"start": 17.292,
+"end": 17.528
+},
+{
+"text": "phần",
+"start": 17.528,
+"end": 17.722
+},
+{
+"text": "mềm",
+"start": 17.722,
+"end": 18.0
+},
+{
+"text": "để",
+"start": 18.0,
+"end": 18.181
+},
+{
+"text": "viết",
+"start": 18.181,
+"end": 18.444
+},
+{
+"text": "code",
+"start": 18.444,
+"end": 18.681
+},
+{
+"text": "cho",
+"start": 18.681,
+"end": 18.875
+},
+{
+"text": "thuận",
+"start": 18.875,
+"end": 19.125
+},
+{
+"text": "tiện",
+"start": 19.125,
+"end": 19.486
+},
+{
+"text": "và",
+"start": 19.486,
+"end": 19.736
+},
+{
+"text": "bấm",
+"start": 19.736,
+"end": 19.972
+},
+{
+"text": "chạy",
+"start": 19.972,
+"end": 20.25
+},
+{
+"text": "chỉ",
+"start": 20.25,
+"end": 20.444
+},
+{
+"text": "bằng",
+"start": 20.444,
+"end": 20.694
+},
+{
+"text": "một",
+"start": 20.694,
+"end": 20.903
+},
+{
+"text": "nút",
+"start": 20.903,
+"end": 21.167
+}
+]

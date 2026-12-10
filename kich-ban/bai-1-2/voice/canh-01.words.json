@@ -1,0 +1,407 @@
+[
+{
+"text": "Chào",
+"start": 0.147,
+"end": 0.356
+},
+{
+"text": "bạn",
+"start": 0.356,
+"end": 0.772
+},
+{
+"text": "mừng",
+"start": 1.022,
+"end": 1.272
+},
+{
+"text": "bạn",
+"start": 1.272,
+"end": 1.536
+},
+{
+"text": "quay",
+"start": 1.536,
+"end": 1.744
+},
+{
+"text": "lại",
+"start": 1.744,
+"end": 2.064
+},
+{
+"text": "với",
+"start": 2.064,
+"end": 2.342
+},
+{
+"text": "Luyện",
+"start": 2.342,
+"end": 2.647
+},
+{
+"text": "Xi",
+"start": 2.647,
+"end": 2.883
+},
+{
+"text": "sáp",
+"start": 2.883,
+"end": 3.231
+},
+{
+"text": "Đây",
+"start": 4.208,
+"end": 4.361
+},
+{
+"text": "là",
+"start": 4.361,
+"end": 4.597
+},
+{
+"text": "bài",
+"start": 4.597,
+"end": 4.847
+},
+{
+"text": "thứ",
+"start": 4.847,
+"end": 5.069
+},
+{
+"text": "hai",
+"start": 5.069,
+"end": 5.403
+},
+{
+"text": "của",
+"start": 5.403,
+"end": 5.681
+},
+{
+"text": "Level",
+"start": 5.681,
+"end": 6.181
+},
+{
+"text": "1",
+"start": 6.181,
+"end": 6.458
+},
+{
+"text": "Ở",
+"start": 7.417,
+"end": 7.583
+},
+{
+"text": "bài",
+"start": 7.583,
+"end": 7.833
+},
+{
+"text": "trước",
+"start": 7.833,
+"end": 8.194
+},
+{
+"text": "bạn",
+"start": 8.458,
+"end": 8.708
+},
+{
+"text": "đã",
+"start": 8.708,
+"end": 8.875
+},
+{
+"text": "biết",
+"start": 8.875,
+"end": 9.111
+},
+{
+"text": "cách",
+"start": 9.111,
+"end": 9.361
+},
+{
+"text": "in",
+"start": 9.361,
+"end": 9.542
+},
+{
+"text": "một",
+"start": 9.542,
+"end": 9.736
+},
+{
+"text": "dòng",
+"start": 9.736,
+"end": 10.0
+},
+{
+"text": "chữ",
+"start": 10.0,
+"end": 10.25
+},
+{
+"text": "ra",
+"start": 10.25,
+"end": 10.5
+},
+{
+"text": "màn",
+"start": 10.5,
+"end": 10.764
+},
+{
+"text": "hình",
+"start": 10.764,
+"end": 11.083
+},
+{
+"text": "Hôm",
+"start": 12.042,
+"end": 12.208
+},
+{
+"text": "nay",
+"start": 12.208,
+"end": 12.458
+},
+{
+"text": "mình",
+"start": 12.458,
+"end": 12.667
+},
+{
+"text": "sẽ",
+"start": 12.667,
+"end": 12.833
+},
+{
+"text": "học",
+"start": 12.833,
+"end": 13.028
+},
+{
+"text": "cách",
+"start": 13.028,
+"end": 13.222
+},
+{
+"text": "kiểm",
+"start": 13.222,
+"end": 13.431
+},
+{
+"text": "soát",
+"start": 13.431,
+"end": 13.694
+},
+{
+"text": "chính",
+"start": 13.694,
+"end": 13.875
+},
+{
+"text": "xác",
+"start": 13.875,
+"end": 14.167
+},
+{
+"text": "chữ",
+"start": 14.167,
+"end": 14.333
+},
+{
+"text": "nằm",
+"start": 14.333,
+"end": 14.625
+},
+{
+"text": "ở",
+"start": 14.625,
+"end": 14.75
+},
+{
+"text": "dòng",
+"start": 14.75,
+"end": 14.986
+},
+{
+"text": "nào",
+"start": 14.986,
+"end": 15.361
+},
+{
+"text": "khi",
+"start": 15.653,
+"end": 15.819
+},
+{
+"text": "nào",
+"start": 15.819,
+"end": 16.083
+},
+{
+"text": "hai",
+"start": 16.083,
+"end": 16.278
+},
+{
+"text": "đoạn",
+"start": 16.278,
+"end": 16.528
+},
+{
+"text": "chữ",
+"start": 16.528,
+"end": 16.736
+},
+{
+"text": "đứng",
+"start": 16.736,
+"end": 16.944
+},
+{
+"text": "cạnh",
+"start": 16.944,
+"end": 17.167
+},
+{
+"text": "nhau",
+"start": 17.167,
+"end": 17.444
+},
+{
+"text": "trên",
+"start": 17.444,
+"end": 17.653
+},
+{
+"text": "cùng",
+"start": 17.653,
+"end": 17.861
+},
+{
+"text": "một",
+"start": 17.861,
+"end": 18.042
+},
+{
+"text": "dòng",
+"start": 18.042,
+"end": 18.431
+},
+{
+"text": "và",
+"start": 18.681,
+"end": 18.875
+},
+{
+"text": "khi",
+"start": 18.875,
+"end": 19.069
+},
+{
+"text": "nào",
+"start": 19.069,
+"end": 19.333
+},
+{
+"text": "chúng",
+"start": 19.333,
+"end": 19.542
+},
+{
+"text": "tách",
+"start": 19.542,
+"end": 19.75
+},
+{
+"text": "ra",
+"start": 19.75,
+"end": 20.028
+},
+{
+"text": "hai",
+"start": 20.028,
+"end": 20.236
+},
+{
+"text": "dòng",
+"start": 20.236,
+"end": 20.569
+},
+{
+"text": "Cuối",
+"start": 21.542,
+"end": 21.694
+},
+{
+"text": "bài",
+"start": 21.694,
+"end": 22.111
+},
+{
+"text": "bạn",
+"start": 22.361,
+"end": 22.583
+},
+{
+"text": "sẽ",
+"start": 22.583,
+"end": 22.778
+},
+{
+"text": "tự",
+"start": 22.778,
+"end": 23.014
+},
+{
+"text": "làm",
+"start": 23.014,
+"end": 23.25
+},
+{
+"text": "một",
+"start": 23.25,
+"end": 23.431
+},
+{
+"text": "bài",
+"start": 23.431,
+"end": 23.667
+},
+{
+"text": "tập",
+"start": 23.667,
+"end": 23.903
+},
+{
+"text": "nhỏ",
+"start": 23.903,
+"end": 24.25
+},
+{
+"text": "với",
+"start": 24.25,
+"end": 24.556
+},
+{
+"text": "kiến",
+"start": 24.556,
+"end": 24.806
+},
+{
+"text": "thức",
+"start": 24.806,
+"end": 25.0
+},
+{
+"text": "này",
+"start": 25.0,
+"end": 25.333
+}
+]

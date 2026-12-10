@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s05-template">
+      <style>
+        #s05 { position: absolute; inset: 0; }
+        #s05-k { position: absolute; left: 150px; top: 160px; }
+        #s05-win { position: absolute; left: 150px; top: 220px; width: 1060px; }
+        #s05-win .code { font-size: 34px; }
+        .s05-e { display: inline-block; border-radius: 5px; }
+        #s05-con { position: absolute; left: 1260px; right: 110px; top: 220px; height: 420px; }
+        #s05-q { position: absolute; left: 0; right: 0; top: 110px; text-align: center; font: 700 200px/1 var(--sans); color: var(--plane2); }
+        #s05-ask { position: absolute; left: 150px; top: 640px; width: 1060px; }
+        #s05-ask p { font: 600 40px/1.35 var(--sans); }
+        #s05-cd { position: absolute; left: 1260px; right: 110px; top: 700px; display: flex; align-items: center; gap: 30px; }
+        #s05-num { position: relative; width: 150px; height: 150px; }
+        #s05-num span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 96px var(--mono); }
+        #s05-ringsvg { position: absolute; inset: 0; transform: rotate(-90deg); }
+      </style>
+      <div data-hf-id="hf-o6g0" id="s05" class="scene" data-composition-id="s05" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-1y23" class="kicker" id="s05-k">Đoán trước</div>
+        <div data-hf-id="hf-bqbv" class="win" id="s05-win">
+          <div data-hf-id="hf-i063" class="win-tabs"><div data-hf-id="hf-dyqk" class="win-tab"><span data-hf-id="hf-mh5e" class="ico">C#</span>Program.cs</div></div>
+          <div data-hf-id="hf-qevj" class="code">
+            <div data-hf-id="hf-wf4d" class="ln"><span data-hf-id="hf-kh2n" class="no">1</span>Console.<span data-hf-id="hf-nj16" class="c-fn">WriteLine</span>(<span data-hf-id="hf-7kd5" class="c-str">"Dong 1<span data-hf-id="hf-0u2l" class="s05-e">\n</span>Dong 2"</span>);</div>
+            <div data-hf-id="hf-2uv5" class="ln"><span data-hf-id="hf-k2rm" class="no">2</span>Console.<span data-hf-id="hf-httq" class="c-fn">WriteLine</span>(<span data-hf-id="hf-gvpg" class="c-str">"Ten:<span data-hf-id="hf-yg8f" class="s05-e">\t</span>Andrew"</span>);</div>
+            <div data-hf-id="hf-41s8" class="ln"><span data-hf-id="hf-jogl" class="no">3</span>Console.<span data-hf-id="hf-i84r" class="c-fn">WriteLine</span>(<span data-hf-id="hf-6bxv" class="c-str">"Anh ay noi <span data-hf-id="hf-v1cp" class="s05-e">\"</span>Hello<span data-hf-id="hf-i99p" class="s05-e">\"</span>"</span>);</div>
+            <div data-hf-id="hf-3nh7" class="ln"><span data-hf-id="hf-mgls" class="no">4</span>Console.<span data-hf-id="hf-imfs" class="c-fn">WriteLine</span>(<span data-hf-id="hf-wk5g" class="c-str">"C:<span data-hf-id="hf-7zl3" class="s05-e">\\</span>Users<span data-hf-id="hf-5p53" class="s05-e">\\</span>Andrew"</span>);</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-ax9u" class="console" id="s05-con"><div data-hf-id="hf-pvoj" class="console-bar"><span data-hf-id="hf-b5ti" class="label">Kết quả</span></div><div data-hf-id="hf-d97g" id="s05-q">?</div></div>
+        <div data-hf-id="hf-d27p" id="s05-ask"><p data-hf-id="hf-uyai">Màn hình hiện ra <span data-hf-id="hf-ty83" class="hl" id="s05-hl1">mấy dòng</span>, và từng dòng trông thế nào?</p><p data-hf-id="hf-io46" class="label" style="margin-top: 14px">Tạm dừng và viết ra giấy nhé.</p></div>
+        <div data-hf-id="hf-27nr" id="s05-cd">
+          <div data-hf-id="hf-ay6u" id="s05-num">
+            <svg data-hf-id="hf-nc52" id="s05-ringsvg" viewBox="0 0 150 150"><circle data-hf-id="hf-kdvh" cx="75" cy="75" r="66" stroke="#d8d8d4" stroke-width="10" fill="none" /><circle data-hf-id="hf-pwb2" id="s05-arc" cx="75" cy="75" r="66" stroke="#141413" stroke-width="10" fill="none" stroke-dasharray="414.7" stroke-dashoffset="0" /></svg>
+            <span data-hf-id="hf-1811" id="s05-n5">5</span><span data-hf-id="hf-y1sl" id="s05-n4">4</span><span data-hf-id="hf-cw0t" id="s05-n3">3</span><span data-hf-id="hf-ol3p" id="s05-n2">2</span><span data-hf-id="hf-0a2t" id="s05-n1">1</span>
+          </div>
+          <div data-hf-id="hf-24vg" class="label" style="font-size: 30px">giây để đoán</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 18.4; // voice 17.4 s + 1 s (5 s silence inside the voice from 11.6)
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          fade("#s05-k", 0.1, { y: 12 });
+          fade("#s05-win", 0.2, { x: -40 });
+          fade("#s05-con", 0.4, { x: 40 });
+          // 1.1 "dùng đủ bốn ký tự đặc biệt": light each pair once
+          gsap.utils.toArray("#s05 .s05-e").forEach((e, i) => {
+            tl.fromTo(e, { backgroundColor: "rgba(255,230,0,0)", color: "#6aab73" }, { backgroundColor: "rgba(255,230,0,1)", color: "#141413", duration: 0.25 }, 1.2 + i * 0.25);
+          });
+          // 3.9 "Bạn thử đoán … mấy dòng"
+          fade("#s05-ask", 3.9, { y: 20 });
+          tl.fromTo("#s05-hl1", { "--hl": 0 }, { "--hl": 1, duration: 0.5 }, 6.0);
+          fade("#s05-q", 4.4, { scale: 0.6 });
+          // countdown in the 5 s silence
+          const T0 = 11.6;
+          fade("#s05-cd", T0 - 0.4, { y: 20 });
+          tl.fromTo("#s05-arc", { strokeDashoffset: 0 }, { strokeDashoffset: 414.7, duration: 5, ease: "none" }, T0);
+          ["#s05-n5", "#s05-n4", "#s05-n3", "#s05-n2", "#s05-n1"].forEach((n, i) => {
+            tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.01 }, i === 0 ? 0 : T0 + i);
+            tl.to(n, { opacity: 0, duration: 0.01 }, T0 + i + 1);
+          });
+          // the pairs blink while the clock runs
+          tl.to("#s05 .s05-e", { backgroundColor: "rgba(255,230,0,0.25)", duration: 0.5, yoyo: true, repeat: 9, ease: "sine.inOut" }, T0);
+          tl.to("#s05 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

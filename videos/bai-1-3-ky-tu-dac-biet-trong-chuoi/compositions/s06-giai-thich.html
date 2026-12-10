@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s06-template">
+      <style>
+        #s06 { position: absolute; inset: 0; }
+        #s06-k { position: absolute; left: 150px; top: 160px; }
+        #s06-win { position: absolute; left: 150px; top: 220px; width: 1000px; }
+        #s06-win .code { font-size: 29px; }
+        .s06-e { display: inline-block; border-radius: 5px; }
+        #s06-con { position: absolute; left: 1200px; right: 110px; top: 220px; }
+        #s06-con .row { height: 92px; }
+        #s06-con .tx { font-size: 42px; }
+        #s06-con .dn { width: 130px; }
+        .s06-o { display: inline-block; overflow: hidden; line-height: 1.3; white-space: pre; vertical-align: bottom; }
+        .s06-q { display: inline-block; background: var(--accent); border-radius: 5px; }
+        #s06-morph { position: absolute; left: 150px; top: 560px; height: 140px; width: 1000px; }
+        .s06-m { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 30px; }
+        .s06-m .from, .s06-m .to { min-width: 120px; height: 110px; padding: 0 24px; border: 3px solid var(--ink); border-radius: 16px; display: flex; align-items: center; justify-content: center; font: 700 64px var(--mono); background: var(--paper); }
+        .s06-m .from { background: var(--accent); }
+        .s06-m .arr { font: 700 56px var(--sans); }
+        .s06-m p { font: 600 34px/1.3 var(--sans); max-width: 520px; }
+        #s06-sum { position: absolute; left: 150px; top: 790px; display: flex; gap: 26px; align-items: center; }
+        #s06-sum .h2 { font-size: 60px; }
+      </style>
+      <div data-hf-id="hf-njns" id="s06" class="scene" data-composition-id="s06" data-width="1920" data-height="1080">
+        <div data-hf-id="hf-t0el" class="kicker" id="s06-k">Giải thích từng dòng</div>
+        <div data-hf-id="hf-pmrc" class="win" id="s06-win">
+          <div data-hf-id="hf-qevj" class="code">
+            <div data-hf-id="hf-7o7y" class="ln" id="s06-l1"><span data-hf-id="hf-flu0" class="bar"></span><span data-hf-id="hf-kh2n" class="no">1</span>Console.<span data-hf-id="hf-nj16" class="c-fn">WriteLine</span>(<span data-hf-id="hf-7kd5" class="c-str">"Dong 1<span data-hf-id="hf-c1ys" class="s06-e" id="s06-e1">\n</span>Dong 2"</span>);</div>
+            <div data-hf-id="hf-guwv" class="ln" id="s06-l2"><span data-hf-id="hf-78ow" class="bar"></span><span data-hf-id="hf-k2rm" class="no">2</span>Console.<span data-hf-id="hf-httq" class="c-fn">WriteLine</span>(<span data-hf-id="hf-gvpg" class="c-str">"Ten:<span data-hf-id="hf-rbz5" class="s06-e" id="s06-e2">\t</span>Andrew"</span>);</div>
+            <div data-hf-id="hf-tb78" class="ln" id="s06-l3"><span data-hf-id="hf-61rt" class="bar"></span><span data-hf-id="hf-jogl" class="no">3</span>Console.<span data-hf-id="hf-i84r" class="c-fn">WriteLine</span>(<span data-hf-id="hf-105f" class="c-str">"Anh ay noi <span data-hf-id="hf-ab7m" class="s06-e" id="s06-e3">\"</span>Hello<span data-hf-id="hf-jsr5" class="s06-e" id="s06-e4">\"</span><span data-hf-id="hf-273m" id="s06-endq">"</span></span>);</div>
+            <div data-hf-id="hf-d4ed" class="ln" id="s06-l4"><span data-hf-id="hf-6g2u" class="bar"></span><span data-hf-id="hf-mgls" class="no">4</span>Console.<span data-hf-id="hf-imfs" class="c-fn">WriteLine</span>(<span data-hf-id="hf-wk5g" class="c-str">"C:<span data-hf-id="hf-1232" class="s06-e" id="s06-e5">\\</span>Users<span data-hf-id="hf-0dv1" class="s06-e" id="s06-e6">\\</span>Andrew"</span>);</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-r2v1" class="console" id="s06-con">
+          <div data-hf-id="hf-pvoj" class="console-bar"><span data-hf-id="hf-b5ti" class="label">Kết quả</span></div>
+          <div data-hf-id="hf-sewz" class="console-rows">
+            <div data-hf-id="hf-thy4" class="row"><span data-hf-id="hf-kdjd" class="dn">Dòng 1</span><span data-hf-id="hf-4rqh" class="tx"><span data-hf-id="hf-ggx7" class="s06-o" id="s06-o1">Dong 1</span></span></div>
+            <div data-hf-id="hf-lt04" class="row"><span data-hf-id="hf-lkgg" class="dn">Dòng 2</span><span data-hf-id="hf-0qxp" class="tx"><span data-hf-id="hf-wa7d" class="s06-o" id="s06-o2">Dong 2</span></span></div>
+            <div data-hf-id="hf-km31" class="row"><span data-hf-id="hf-l65f" class="dn">Dòng 3</span><span data-hf-id="hf-1xus" class="tx"><span data-hf-id="hf-r2oa" class="s06-o" id="s06-o3a">Ten:</span><span data-hf-id="hf-tpv2" class="s06-o" id="s06-o3t" style="background: rgba(255,230,0,0.55); border-radius: 4px">    </span><span data-hf-id="hf-myj7" class="s06-o" id="s06-o3b">Andrew</span></span></div>
+            <div data-hf-id="hf-l0e2" class="row"><span data-hf-id="hf-j6ma" class="dn">Dòng 4</span><span data-hf-id="hf-1jjr" class="tx"><span data-hf-id="hf-njlk" class="s06-o" id="s06-o4">Anh ay noi <span data-hf-id="hf-bfhy" class="s06-q">"</span>Hello<span data-hf-id="hf-7u6y" class="s06-q">"</span></span></span></div>
+            <div data-hf-id="hf-mzx7" class="row"><span data-hf-id="hf-isb9" class="dn">Dòng 5</span><span data-hf-id="hf-2qgu" class="tx"><span data-hf-id="hf-jr0g" class="s06-o" id="s06-o5">C:<span data-hf-id="hf-13j8" class="s06-q">\</span>Users<span data-hf-id="hf-yllo" class="s06-q">\</span>Andrew</span></span></div>
+          </div>
+        </div>
+        <div data-hf-id="hf-4pw3" id="s06-morph">
+          <div data-hf-id="hf-9qy5" class="s06-m" id="s06-m1"><div data-hf-id="hf-8d9i" class="from">\n</div><div data-hf-id="hf-i5o9" class="arr">→</div><div data-hf-id="hf-gd1m" class="to">↵</div><p data-hf-id="hf-65uk">Xuống dòng ngay giữa chuỗi</p></div>
+          <div data-hf-id="hf-dp26" class="s06-m" id="s06-m2"><div data-hf-id="hf-zmiw" class="from">\t</div><div data-hf-id="hf-zi19" class="arr">→</div><div data-hf-id="hf-p6wp" class="to" style="min-width: 220px">⇥</div><p data-hf-id="hf-2uot">Chèn một khoảng tab</p></div>
+          <div data-hf-id="hf-hn67" class="s06-m" id="s06-m3"><div data-hf-id="hf-e5ze" class="from">\"</div><div data-hf-id="hf-0oyc" class="arr">→</div><div data-hf-id="hf-pm8r" class="to">"</div><p data-hf-id="hf-m1r2">Chuỗi chỉ kết thúc ở dấu <span data-hf-id="hf-d7au" class="mono">"</span> cuối, không có <span data-hf-id="hf-2vc4" class="mono">\</span> đứng trước</p></div>
+          <div data-hf-id="hf-lla8" class="s06-m" id="s06-m4"><div data-hf-id="hf-q368" class="from">\\</div><div data-hf-id="hf-0anb" class="arr">→</div><div data-hf-id="hf-umcl" class="to">\</div><p data-hf-id="hf-x8k0">Mỗi cặp in ra một dấu \</p></div>
+        </div>
+        <div data-hf-id="hf-9ahg" id="s06-sum"><div data-hf-id="hf-l0k5" class="h2">4 lệnh</div><div data-hf-id="hf-k8v4" class="h2">→</div><div data-hf-id="hf-x836" class="h2"><span data-hf-id="hf-6eih" class="hl" id="s06-hl">5 dòng</span></div></div>
+      </div>
+      <script>
+        (function () {
+          const D = 57.1; // voice 56.1 s + 1 s
+          const tl = gsap.timeline({ paused: true });
+          const CH = 25.2; // mono char at 42px
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+          const type = (sel, n, t, dur) => tl.fromTo(sel, { width: 0 }, { width: n * CH, duration: dur || n * 0.06, ease: "steps(" + n + ")" }, t);
+          const lines = ["#s06-l1", "#s06-l2", "#s06-l3", "#s06-l4"];
+          const focus = (i, t) => lines.forEach((l, j) => {
+            tl.to(l, { opacity: j === i ? 1 : 0.35, duration: 0.3 }, t);
+            tl.to(l + " .bar", { opacity: j === i ? 1 : 0, duration: 0.3 }, t);
+          });
+          const lit = (sel, t) => tl.fromTo(sel, { backgroundColor: "rgba(255,230,0,0)", color: "#6aab73" }, { backgroundColor: "rgba(255,230,0,1)", color: "#141413", duration: 0.3 }, t);
+          const morph = (m, t, prev) => {
+            if (prev) tl.to(prev, { opacity: 0, y: -16, duration: 0.3 }, t - 0.3);
+            fade(m + " .from", t, { scale: 0.6 });
+            fade(m + " .arr", t + 0.5, { x: -16 });
+            fade(m + " .to", t + 0.8, { scale: 0.6 });
+            fade(m + " p", t + 1.0, { x: 20 });
+          };
+          // the output spans start empty
+          tl.set(["#s06-o1", "#s06-o2", "#s06-o3a", "#s06-o3t", "#s06-o3b", "#s06-o4", "#s06-o5"], { width: 0 }, 0);
+          tl.set(["#s06-m1", "#s06-m2", "#s06-m3", "#s06-m4"], { opacity: 1 }, 0);
+          tl.fromTo(".s06-m > *", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          fade("#s06-k", 0.1, { y: 12 });
+          fade("#s06-win", 0.2, { x: -40 });
+          fade("#s06-con", 0.4, { x: 40 });
+          // line 1 — 2.3 "Lệnh một in Dòng 1", 4.1 \n, 8.1 "Dòng 2"
+          focus(0, 2.2);
+          type("#s06-o1", 6, 3.0);
+          lit("#s06-e1", 4.1);
+          morph("#s06-m1", 4.4);
+          type("#s06-o2", 6, 8.0);
+          // line 2 — 14.1, \t at 17.0, Andrew 19.9
+          focus(1, 14.0);
+          type("#s06-o3a", 4, 14.9);
+          lit("#s06-e2", 17.0);
+          morph("#s06-m2", 17.2, "#s06-m1");
+          type("#s06-o3t", 4, 18.2, 0.4);
+          type("#s06-o3b", 6, 19.7);
+          // line 3 — 22.6, pairs 25.3, Hello 28.8, final quote 31.8
+          focus(2, 22.5);
+          type("#s06-o4", 18, 23.4, 5.8);
+          lit("#s06-e3", 25.3);
+          lit("#s06-e4", 25.7);
+          morph("#s06-m3", 26.0, "#s06-m2");
+          tl.fromTo("#s06-endq", { backgroundColor: "rgba(255,255,255,0)" }, { backgroundColor: "rgba(255,255,255,0.25)", duration: 0.3, yoyo: true, repeat: 3 }, 31.8);
+          // line 4 — 36.7, pairs 37.9, result 42.3
+          focus(3, 36.6);
+          lit("#s06-e5", 37.9);
+          lit("#s06-e6", 38.2);
+          morph("#s06-m4", 39.2, "#s06-m3");
+          type("#s06-o5", 15, 42.4, 5.8);
+          // 50.4 "Tổng cộng bốn lệnh cho ra năm dòng"
+          lines.forEach((l) => { tl.to(l, { opacity: 1, duration: 0.3 }, 50.2); tl.to(l + " .bar", { opacity: 0, duration: 0.3 }, 50.2); });
+          fade("#s06-sum", 50.4, { y: 20 });
+          tl.fromTo("#s06-hl", { "--hl": 0 }, { "--hl": 1, duration: 0.5 }, 51.8);
+          tl.fromTo("#s06-e1", { scale: 1 }, { scale: 1.4, duration: 0.25, yoyo: true, repeat: 1, immediateRender: false }, 53.8);
+          tl.to("#s06 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

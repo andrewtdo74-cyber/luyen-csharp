@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s04-template">
+      <style>
+        #s04 { position: absolute; inset: 0; }
+        #s04-head { position: absolute; left: 150px; right: 110px; top: 160px; }
+        #s04-head .h2 { margin-top: 14px; }
+        .s04-col { position: absolute; top: 330px; width: 790px; }
+        #s04-colA { left: 150px; }
+        #s04-colB { left: 1020px; }
+        .s04-cmd { font: 700 50px/1 var(--mono); margin-bottom: 26px; white-space: pre; height: 50px; }
+        .s04-cmd small { font-weight: 400; color: var(--muted); }
+        .s04-paper .row { height: 92px; }
+        .s04-cap { margin-top: 24px; display: flex; align-items: center; gap: 26px; min-height: 92px; }
+        .s04-cap p { font: 600 32px/1.3 var(--sans); flex: 1; }
+        .s04-key { position: relative; }
+        .s04-key .strike { position: absolute; left: -8px; right: -8px; top: 50%; height: 6px; margin-top: -3px; background: var(--bad); border-radius: 3px; transform-origin: left center; }
+        #s04-divider { position: absolute; left: 975px; top: 330px; width: 3px; height: 560px; background: var(--plane2); transform-origin: top center; }
+        .s04-txt { display: inline-block; }
+        .s04-ghost { font: 600 24px/1.2 var(--sans); color: var(--muted); margin-left: 14px; padding: 6px 10px; border: 2px dashed var(--muted); border-radius: 8px; white-space: nowrap; }
+      </style>
+      <div id="s04" class="scene" data-composition-id="s04" data-width="1920" data-height="1080">
+        <div id="s04-head">
+          <div class="kicker" id="s04-k">Console là trang giấy · máy cầm cây bút</div>
+          <div class="h2" id="s04-h">Viết xong, cây bút <span class="hl" id="s04-hhl">đi đâu</span>?</div>
+        </div>
+
+        <div id="s04-colA" class="s04-col">
+          <div class="s04-cmd" id="s04-cmdA"><small>Console.</small>Write<small>("Xin ")</small></div>
+          <div class="console s04-paper" id="s04-paperA">
+            <div class="console-rows">
+              <div class="row"><span class="dn">dòng 1</span><span class="tx"><span class="s04-txt" id="s04-tA">Xin </span><span class="pen" id="s04-penA"></span><span class="s04-ghost" id="s04-gA">← lệnh sau viết tiếp ở đây</span></span></div>
+              <div class="row"><span class="dn">dòng 2</span><span class="tx"></span></div>
+              <div class="row"><span class="dn">dòng 3</span><span class="tx"></span></div>
+            </div>
+          </div>
+          <div class="s04-cap"><p id="s04-cA">Bút dừng ngay sau chữ vừa in, <span class="hl" id="s04-cAhl">vẫn cùng dòng</span></p><div class="s04-key" id="s04-kA"><span class="key">Enter</span><i class="strike" id="s04-kAx"></i></div></div>
+        </div>
+
+        <div id="s04-divider"></div>
+
+        <div id="s04-colB" class="s04-col">
+          <div class="s04-cmd" id="s04-cmdB"><small>Console.</small>Write<span class="hl" id="s04-line">Line</span><small>("Xin")</small></div>
+          <div class="console s04-paper" id="s04-paperB">
+            <div class="console-rows">
+              <div class="row"><span class="dn">dòng 1</span><span class="tx"><span class="s04-txt" id="s04-tB">Xin</span><span class="pen" id="s04-penB1"></span></span></div>
+              <div class="row"><span class="dn">dòng 2</span><span class="tx"><span class="pen" id="s04-penB2"></span><span class="s04-ghost" id="s04-gB">← lệnh sau bắt đầu ở đây</span></span></div>
+              <div class="row"><span class="dn">dòng 3</span><span class="tx"></span></div>
+            </div>
+          </div>
+          <div class="s04-cap"><p id="s04-cB">Bút xuống <span class="hl" id="s04-cBhl">đầu dòng kế tiếp</span></p><div class="s04-key" id="s04-kB"><span class="key">Enter ↵</span></div></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const D = 56.1; // voice 55.1 s + 1 s
+          const CH = 33.6; // JetBrains Mono advance at 56px
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+
+          fade("#s04-k", 0.2, { y: 12 });
+          // 3.2 "một trang giấy": two empty sheets
+          fade("#s04-paperA", 3.2, { y: 40 });
+          fade("#s04-paperB", 3.4, { y: 40 });
+          tl.fromTo("#s04-divider", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power2.out" }, 3.6);
+          // hidden text / pens / ghosts at start
+          tl.fromTo(["#s04-tA", "#s04-tB"], { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.01 }, 0);
+          tl.fromTo(["#s04-gA", "#s04-gB", "#s04-penB2"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          // 5.1 "cầm một cây bút": pens appear at the start of line 1
+          tl.fromTo("#s04-penA", { x: -4 * CH, opacity: 0, scale: 0.3 }, { x: -4 * CH, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 5.1);
+          tl.fromTo("#s04-penB1", { x: -3 * CH, opacity: 0, scale: 0.3 }, { x: -3 * CH, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 5.25);
+          // 8.5 "đúng chỗ cây bút đang đứng": pens pulse
+          tl.to(["#s04-penA", "#s04-penB1"], { scale: 1.25, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 8.6);
+          // 10.7 "Write và WriteLine viết chữ giống hệt nhau"
+          fade("#s04-cmdA", 10.7, { y: 16 });
+          fade("#s04-cmdB", 11.2, { y: 16 });
+          tl.fromTo("#s04-line", { "--hl": 0 }, { "--hl": 0, duration: 0.01 }, 0);
+          // 15.8 "Điểm khác duy nhất … viết xong thì cây bút đi đâu"
+          fade("#s04-h", 16.0, { y: 20 });
+          tl.fromTo("#s04-hhl", { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, 18.4);
+
+          // --- Write: 22.5 "viết xong", pen stops after the last letter, same line
+          tl.to("#s04-colB", { opacity: 0.35, duration: 0.4 }, 20.6);
+          tl.to("#s04-tA", { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "steps(4)" }, 21.8);
+          tl.to("#s04-penA", { x: 0, duration: 0.8, ease: "steps(4)" }, 21.8);
+          tl.to("#s04-penA", { scale: 1.25, duration: 0.18, yoyo: true, repeat: 1 }, 23.6);
+          fade("#s04-cA", 25.8, { y: 14 });
+          tl.fromTo("#s04-cAhl", { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, 26.2);
+          // 29.2 "viết nối vào cùng dòng"
+          tl.fromTo("#s04-gA", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, 29.3);
+
+          // --- WriteLine: 32.2
+          tl.to("#s04-colB", { opacity: 1, duration: 0.4 }, 32.0);
+          tl.to("#s04-colA", { opacity: 0.35, duration: 0.4 }, 32.0);
+          tl.to("#s04-line", { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, 34.0);
+          tl.to("#s04-tB", { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "steps(3)" }, 37.0);
+          tl.to("#s04-penB1", { x: 0, duration: 0.6, ease: "steps(3)" }, 37.0);
+          // 37.9 "cây bút xuống đầu dòng mới"
+          tl.to("#s04-penB1", { x: -3 * CH, y: 92, duration: 0.55, ease: "power3.inOut" }, 38.0);
+          tl.to("#s04-penB1", { opacity: 0, duration: 0.05 }, 38.55);
+          tl.to("#s04-penB2", { opacity: 1, duration: 0.05 }, 38.55);
+          fade("#s04-cB", 38.6, { y: 14 });
+          tl.fromTo("#s04-cBhl", { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, 39.0);
+          tl.fromTo("#s04-gB", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, 41.6);
+
+          // --- Enter analogy, 44.8
+          tl.to("#s04-colA", { opacity: 1, duration: 0.4 }, 44.6);
+          fade("#s04-kA", 48.3, { scale: 0.6 });
+          tl.fromTo("#s04-kAx", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 49.7);
+          fade("#s04-kB", 51.2, { scale: 0.6 });
+          tl.to("#s04-kB .key", { y: 6, borderBottomWidth: 3, duration: 0.1, yoyo: true, repeat: 1 }, 53.0);
+
+          tl.to("#s04 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

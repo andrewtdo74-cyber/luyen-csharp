@@ -1,0 +1,12 @@
+{
+  "note": "Written by motion-studio/scripts/sync-text.mjs: each variable as of the last sync. Not for editing.",
+  "values": {
+    "course_name": "Luyện C#",
+    "lesson_label": "Level 1 · Bài 3",
+    "lesson_title": "Ký tự đặc biệt trong chuỗi",
+    "accent": "#ffe600",
+    "exercise": "Bài 1.4 · Vẽ khung bằng ký tự",
+    "homework": "1.10 Đường dẫn và trích dẫn (nhiệm vụ bắt buộc) · 1.11 Đọc code: có mấy dòng?",
+    "next_lesson": "Level 2 · Biến và kiểu dữ liệu"
+  }
+}
