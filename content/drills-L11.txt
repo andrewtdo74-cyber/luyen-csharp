@@ -1,0 +1,615 @@
+# Level 11 - OOP co ban: t11a (class, object, constructor), t11b (property, dong goi, static)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r11a.1 | code | t11a | Class đầu tiên: {{what}} | 1
+TASK:
+Viết `class {{C}}` có 2 field `private`: `string {{sf}}` và `int {{nf}}`, một constructor nhận 2 tham số, và phương thức `public void GioiThieu()` in `{{sl}}: <{{sf}}> - <{{nf}}> {{u}}`.
+Tạo 2 đối tượng (`{{s1}}`/`{{n1}}`, `{{s2}}`/`{{n2}}`) và gọi `GioiThieu()`.
+EXPECT:
+{{sl}}: {{s1}} - {{n1}} {{u}}
+{{sl}}: {{s2}} - {{n2}} {{u}}
+HINT:
+Trong constructor: `this.{{sf}} = {{sf}};` — `this` là đối tượng đang được tạo.
+HINT:
+Class viết **bên dưới** phần code chính trong `Program.cs`.
+SOL:
+var a = new {{C}}("{{s1}}", {{n1}});
+var b = new {{C}}("{{s2}}", {{n2}});
+a.GioiThieu();
+b.GioiThieu();
+
+class {{C}}
+{
+    private string {{sf}};
+    private int {{nf}};
+
+    public {{C}}(string {{sf}}, int {{nf}})
+    {
+        this.{{sf}} = {{sf}};
+        this.{{nf}} = {{nf}};
+    }
+
+    public void GioiThieu()
+    {
+        Console.WriteLine($"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}");
+    }
+}
+VARS: what ;; C ;; sf ;; nf ;; sl ;; u ;; s1 ;; n1 ;; s2 ;; n2
+VAL: sách ;; Sach ;; tenSach ;; soTrang ;; Sach ;; trang ;; Sapiens ;; 512 ;; Deep Work ;; 296
+VAL: học viên ;; HocVien ;; hoTen ;; diem ;; Hoc vien ;; diem ;; Mai ;; 85 ;; Tuan ;; 72
+VAL: sản phẩm ;; SanPham ;; ten ;; tonKho ;; San pham ;; cai ;; Ban phim ;; 12 ;; Chuot ;; 30
+VAL: phòng khách sạn ;; Phong ;; maPhong ;; soGiuong ;; Phong ;; giuong ;; P101 ;; 1 ;; P205 ;; 2
+VAL: nhân viên ;; NhanVien ;; ten ;; soNgayPhep ;; Nhan vien ;; ngay ;; Hung ;; 12 ;; Thao ;; 8
+VAL: xe ;; Xe ;; bienSo ;; soKm ;; Xe ;; km ;; 59X1-23456 ;; 15200 ;; 51G-88888 ;; 4300
+VAL: thú cưng ;; ThuCung ;; ten ;; tuoi ;; Thu cung ;; tuoi ;; Mochi ;; 2 ;; Lu ;; 5
+VAL: bài hát ;; BaiHat ;; tenBai ;; luotNghe ;; Bai ;; luot ;; Bai A ;; 1200 ;; Bai B ;; 560
+--- DRILL r11a.2 | code | t11a | Phương thức tính toán: {{what}} | 1
+TASK:
+`class {{C}}` có field `string ten`, `int soLuong`, `int donGia` (constructor nhận đủ 3). Thêm `public int ThanhTien()` trả về `soLuong * donGia`. Tạo 3 đối tượng {{what}} rồi in thành tiền từng cái.
+EXPECT:
+{{a}}: {{ta}}
+{{b}}: {{tb}}
+{{c}}: {{tc}}
+HINT:
+Phương thức dùng trực tiếp field của chính đối tượng: `return soLuong * donGia;`
+SOL:
+var x1 = new {{C}}("{{a}}", {{qa}}, {{pa}});
+var x2 = new {{C}}("{{b}}", {{qb}}, {{pb}});
+var x3 = new {{C}}("{{c}}", {{qc}}, {{pc}});
+Console.WriteLine($"{{a}}: {x1.ThanhTien()}");
+Console.WriteLine($"{{b}}: {x2.ThanhTien()}");
+Console.WriteLine($"{{c}}: {x3.ThanhTien()}");
+
+class {{C}}
+{
+    private string ten;
+    private int soLuong;
+    private int donGia;
+
+    public {{C}}(string ten, int soLuong, int donGia)
+    {
+        this.ten = ten;
+        this.soLuong = soLuong;
+        this.donGia = donGia;
+    }
+
+    public int ThanhTien()
+    {
+        return soLuong * donGia;
+    }
+}
+VARS: what ;; C ;; a ;; ta ;; b ;; tb ;; c ;; tc ;; qa ;; pa ;; qb ;; pb ;; qc ;; pc
+VAL: món trong hóa đơn ;; MonAn ;; Pho ;; 110000 ;; Tra da ;; 15000 ;; Nem ;; 45000 ;; 2 ;; 55000 ;; 3 ;; 5000 ;; 1 ;; 45000
+VAL: dòng đơn hàng ;; DongDon ;; Ao ;; 447000 ;; Quan ;; 299000 ;; Mu ;; 178000 ;; 3 ;; 149000 ;; 1 ;; 299000 ;; 2 ;; 89000
+VAL: vé ;; LoaiVe ;; Thuong ;; 380000 ;; VIP ;; 300000 ;; Doi ;; 180000 ;; 4 ;; 95000 ;; 2 ;; 150000 ;; 1 ;; 180000
+VAL: vật tư ;; VatTu ;; Xi mang ;; 1840000 ;; Gach ;; 750000 ;; Cat ;; 1050000 ;; 20 ;; 92000 ;; 500 ;; 1500 ;; 3 ;; 350000
+VAL: khóa học ;; KhoaHoc ;; C# ;; 3000000 ;; SQL ;; 990000 ;; Git ;; 900000 ;; 2 ;; 1500000 ;; 1 ;; 990000 ;; 3 ;; 300000
+VAL: phòng đặt ;; DatPhong ;; Phong don ;; 1000000 ;; Phong doi ;; 2250000 ;; Suite ;; 2000000 ;; 2 ;; 500000 ;; 3 ;; 750000 ;; 1 ;; 2000000
+VAL: linh kiện ;; LinhKien ;; RAM ;; 1700000 ;; SSD ;; 1290000 ;; Quat ;; 480000 ;; 2 ;; 850000 ;; 1 ;; 1290000 ;; 4 ;; 120000
+--- DRILL r11a.4 | fix | t11a | Sửa lỗi quên this: {{what}} | 2
+TASK:
+Chương trình tạo {{what}} chạy được nhưng in ra **giá trị rỗng / 0**: constructor đang gán tham số cho chính nó. Sửa constructor.
+STARTER:
+var x = new {{C}}("{{s1}}", {{n1}});
+x.GioiThieu();
+
+class {{C}}
+{
+    private string {{sf}};
+    private int {{nf}};
+
+    public {{C}}(string {{sf}}, int {{nf}})
+    {
+        {{sf}} = {{sf}};
+        {{nf}} = {{nf}};
+    }
+
+    public void GioiThieu()
+    {
+        Console.WriteLine($"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}");
+    }
+}
+EXPECT:
+{{sl}}: {{s1}} - {{n1}} {{u}}
+HINT:
+Tham số trùng tên field: `{{sf}} = {{sf}};` gán tham số cho chính tham số. Dùng `this.{{sf}}` để chỉ field.
+SOL:
+var x = new {{C}}("{{s1}}", {{n1}});
+x.GioiThieu();
+
+class {{C}}
+{
+    private string {{sf}};
+    private int {{nf}};
+
+    public {{C}}(string {{sf}}, int {{nf}})
+    {
+        this.{{sf}} = {{sf}};
+        this.{{nf}} = {{nf}};
+    }
+
+    public void GioiThieu()
+    {
+        Console.WriteLine($"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}");
+    }
+}
+VARS: what ;; sl ;; s1 ;; n1 ;; u ;; C ;; sf ;; nf
+VAL: sách ;; Sach ;; Sapiens ;; 512 ;; trang ;; Sach ;; tenSach ;; soTrang
+VAL: học viên ;; Hoc vien ;; Mai ;; 85 ;; diem ;; HocVien ;; hoTen ;; diem
+VAL: sản phẩm ;; San pham ;; Ban phim ;; 12 ;; cai ;; SanPham ;; ten ;; tonKho
+VAL: phòng khách sạn ;; Phong ;; P101 ;; 1 ;; giuong ;; Phong ;; maPhong ;; soGiuong
+VAL: nhân viên ;; Nhan vien ;; Hung ;; 12 ;; ngay ;; NhanVien ;; ten ;; soNgayPhep
+VAL: xe ;; Xe ;; 59X1-23456 ;; 15200 ;; km ;; Xe ;; bienSo ;; soKm
+VAL: thú cưng ;; Thu cung ;; Mochi ;; 2 ;; tuoi ;; ThuCung ;; ten ;; tuoi
+--- DRILL r11a.5 | code | t11a | Mảng đối tượng: {{what}} | 2
+TASK:
+Dùng `class {{C}}` (field `{{sf}}`, `{{nf}}`, constructor, và phương thức `public int Lay{{N}}() => {{nf}};`). Tạo **mảng** 3 đối tượng {{what}}, duyệt `foreach` để in từng cái và tính tổng {{nl}}.
+EXPECT:
+{{s1}}: {{n1}}
+{{s2}}: {{n2}}
+{{s3}}: {{n3}}
+Tong {{nl}}: {{tot}}
+HINT:
+`{{C}}[] ds = { new {{C}}("{{s1}}", {{n1}}), ... };`
+HINT:
+Thêm phương thức `public void In() => Console.WriteLine($"{{{sf}}}: {{{nf}}}");`
+SOL:
+{{C}}[] ds = { new {{C}}("{{s1}}", {{n1}}), new {{C}}("{{s2}}", {{n2}}), new {{C}}("{{s3}}", {{n3}}) };
+int tong = 0;
+foreach ({{C}} x in ds)
+{
+    x.In();
+    tong += x.Lay{{N}}();
+}
+Console.WriteLine($"Tong {{nl}}: {tong}");
+
+class {{C}}
+{
+    private string {{sf}};
+    private int {{nf}};
+
+    public {{C}}(string {{sf}}, int {{nf}})
+    {
+        this.{{sf}} = {{sf}};
+        this.{{nf}} = {{nf}};
+    }
+
+    public int Lay{{N}}() => {{nf}};
+
+    public void In() => Console.WriteLine($"{{{sf}}}: {{{nf}}}");
+}
+VARS: what ;; C ;; sf ;; nf ;; N ;; nl ;; s1 ;; n1 ;; s2 ;; n2 ;; s3 ;; n3 ;; tot
+VAL: sách ;; Sach ;; tenSach ;; soTrang ;; SoTrang ;; so trang ;; Sapiens ;; 512 ;; Deep Work ;; 296 ;; Nha Gia Kim ;; 228 ;; 1036
+VAL: học viên ;; HocVien ;; hoTen ;; diem ;; Diem ;; diem ;; Mai ;; 85 ;; Tuan ;; 72 ;; Lan ;; 91 ;; 248
+VAL: sản phẩm ;; SanPham ;; ten ;; tonKho ;; TonKho ;; ton kho ;; Ban phim ;; 12 ;; Chuot ;; 30 ;; Tai nghe ;; 7 ;; 49
+VAL: phòng khách sạn ;; Phong ;; maPhong ;; soGiuong ;; SoGiuong ;; so giuong ;; P101 ;; 1 ;; P205 ;; 2 ;; P310 ;; 3 ;; 6
+VAL: nhân viên ;; NhanVien ;; ten ;; soNgayPhep ;; SoNgayPhep ;; ngay phep ;; Hung ;; 12 ;; Thao ;; 8 ;; Son ;; 15 ;; 35
+VAL: xe ;; Xe ;; bienSo ;; soKm ;; SoKm ;; so km ;; 59X1-23456 ;; 15200 ;; 51G-88888 ;; 4300 ;; 30A-12345 ;; 98000 ;; 117500
+VAL: thú cưng ;; ThuCung ;; ten ;; tuoi ;; Tuoi ;; tuoi ;; Mochi ;; 2 ;; Lu ;; 5 ;; Mun ;; 1 ;; 8
+--- DRILL r11a.6 | code | t11a | Hai constructor: {{what}} | 2
+TASK:
+`class {{C}}` có field `string ten`, `int {{nf}}`. Viết **hai constructor**: một nhận cả 2 tham số, một chỉ nhận `ten` và gán `{{nf}} = {{d}}` (mặc định). Thêm `In()` in `<ten> ({{nl}}: <{{nf}}>)`. Tạo một đối tượng bằng mỗi constructor.
+EXPECT:
+{{s1}} ({{nl}}: {{n1}})
+{{s2}} ({{nl}}: {{d}})
+HINT:
+Constructor ngắn có thể gọi constructor đầy đủ: `public {{C}}(string ten) : this(ten, {{d}}) { }`
+SOL:
+var a = new {{C}}("{{s1}}", {{n1}});
+var b = new {{C}}("{{s2}}");
+a.In();
+b.In();
+
+class {{C}}
+{
+    private string ten;
+    private int {{nf}};
+
+    public {{C}}(string ten, int {{nf}})
+    {
+        this.ten = ten;
+        this.{{nf}} = {{nf}};
+    }
+
+    public {{C}}(string ten) : this(ten, {{d}}) { }
+
+    public void In() => Console.WriteLine($"{ten} ({{nl}}: {{{nf}}})");
+}
+VARS: what ;; C ;; nf ;; d ;; nl ;; s1 ;; n1 ;; s2
+VAL: phòng ;; Phong ;; soNguoi ;; 2 ;; so nguoi ;; Phong 101 ;; 4 ;; Phong 102
+VAL: đơn hàng ;; Don ;; soLuong ;; 1 ;; so luong ;; Ao ;; 3 ;; Mu
+VAL: tài khoản ;; TaiKhoan ;; soDu ;; 0 ;; so du ;; Lan ;; 500000 ;; Minh
+VAL: nhân vật game ;; NhanVat ;; mau ;; 100 ;; mau ;; Hiep si ;; 250 ;; Phap su
+VAL: vé ;; Ve ;; soGhe ;; 1 ;; so ghe ;; Ve doi ;; 2 ;; Ve le
+VAL: món ăn ;; Mon ;; doCay ;; 0 ;; do cay ;; Lau Thai ;; 3 ;; Pho
+VAL: bài tập ;; BaiTap ;; doKho ;; 1 ;; do kho ;; Vong lap long ;; 3 ;; In chu
+--- DRILL r11a.7 | fix | t11a | Sửa lỗi truy cập private: {{what}} | 1
+TASK:
+Chương trình {{what}} không biên dịch được vì code bên ngoài đọc thẳng field `private`. **Giữ nguyên `private`**, sửa phần code chính để dùng phương thức có sẵn trong class.
+STARTER:
+var x = new {{C}}("{{s1}}", {{n1}});
+Console.WriteLine($"{{sl}}: {x.{{sf}}} - {x.{{nf}}} {{u}}");
+
+class {{C}}
+{
+    private string {{sf}};
+    private int {{nf}};
+
+    public {{C}}(string {{sf}}, int {{nf}})
+    {
+        this.{{sf}} = {{sf}};
+        this.{{nf}} = {{nf}};
+    }
+
+    public void GioiThieu()
+    {
+        Console.WriteLine($"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}");
+    }
+}
+EXPECT:
+{{sl}}: {{s1}} - {{n1}} {{u}}
+HINT:
+Field `private` chỉ dùng được bên trong class. Class đã có sẵn phương thức in thông tin.
+SOL:
+var x = new {{C}}("{{s1}}", {{n1}});
+x.GioiThieu();
+
+class {{C}}
+{
+    private string {{sf}};
+    private int {{nf}};
+
+    public {{C}}(string {{sf}}, int {{nf}})
+    {
+        this.{{sf}} = {{sf}};
+        this.{{nf}} = {{nf}};
+    }
+
+    public void GioiThieu()
+    {
+        Console.WriteLine($"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}");
+    }
+}
+VARS: what ;; sl ;; s1 ;; n1 ;; u ;; C ;; sf ;; nf
+VAL: học viên ;; Hoc vien ;; Mai ;; 85 ;; diem ;; HocVien ;; hoTen ;; diem
+VAL: sản phẩm ;; San pham ;; Ban phim ;; 12 ;; cai ;; SanPham ;; ten ;; tonKho
+VAL: phòng khách sạn ;; Phong ;; P101 ;; 1 ;; giuong ;; Phong ;; maPhong ;; soGiuong
+VAL: nhân viên ;; Nhan vien ;; Hung ;; 12 ;; ngay ;; NhanVien ;; ten ;; soNgayPhep
+VAL: xe ;; Xe ;; 59X1-23456 ;; 15200 ;; km ;; Xe ;; bienSo ;; soKm
+VAL: thú cưng ;; Thu cung ;; Mochi ;; 2 ;; tuoi ;; ThuCung ;; ten ;; tuoi
+VAL: bài hát ;; Bai ;; Bai A ;; 1200 ;; luot ;; BaiHat ;; tenBai ;; luotNghe
+--- DRILL r11b.1 | code | t11b | Auto-property và khởi tạo nhanh: {{what}} | 1
+TASK:
+`class {{C}}` có 2 auto-property `public string {{P1}} { get; set; }` và `public int {{P2}} { get; set; }`. Tạo 2 đối tượng bằng **object initializer** (`new {{C}} { {{P1}} = ..., {{P2}} = ... }`), sau đó đổi `{{P2}}` của đối tượng thứ hai thành `{{nn}}` và in cả hai.
+EXPECT:
+{{s1}} - {{n1}}
+{{s2}} - {{nn}}
+HINT:
+Đọc/ghi property như biến: `b.{{P2}} = {{nn}};`
+SOL:
+var a = new {{C}} { {{P1}} = "{{s1}}", {{P2}} = {{n1}} };
+var b = new {{C}} { {{P1}} = "{{s2}}", {{P2}} = {{n2}} };
+b.{{P2}} = {{nn}};
+Console.WriteLine($"{a.{{P1}}} - {a.{{P2}}}");
+Console.WriteLine($"{b.{{P1}}} - {b.{{P2}}}");
+
+class {{C}}
+{
+    public string {{P1}} { get; set; }
+    public int {{P2}} { get; set; }
+}
+VARS: what ;; C ;; P1 ;; P2 ;; nn ;; s1 ;; n1 ;; s2 ;; n2
+VAL: sách ;; Sach ;; TenSach ;; SoTrang ;; 297 ;; Sapiens ;; 512 ;; Deep Work ;; 296
+VAL: học viên ;; HocVien ;; HoTen ;; Diem ;; 73 ;; Mai ;; 85 ;; Tuan ;; 72
+VAL: sản phẩm ;; SanPham ;; Ten ;; TonKho ;; 31 ;; Ban phim ;; 12 ;; Chuot ;; 30
+VAL: phòng khách sạn ;; Phong ;; MaPhong ;; SoGiuong ;; 3 ;; P101 ;; 1 ;; P205 ;; 2
+VAL: nhân viên ;; NhanVien ;; Ten ;; SoNgayPhep ;; 9 ;; Hung ;; 12 ;; Thao ;; 8
+VAL: xe ;; Xe ;; BienSo ;; SoKm ;; 4301 ;; 59X1-23456 ;; 15200 ;; 51G-88888 ;; 4300
+VAL: thú cưng ;; ThuCung ;; Ten ;; Tuoi ;; 6 ;; Mochi ;; 2 ;; Lu ;; 5
+VAL: bài hát ;; BaiHat ;; TenBai ;; LuotNghe ;; 561 ;; Bai A ;; 1200 ;; Bai B ;; 560
+--- DRILL r11b.2 | code | t11b | Property có kiểm tra: {{what}} | 2
+TASK:
+`class {{C}}` có property `{{P}}` dùng field riêng `{{f}}`: trong `set`, nếu giá trị **nhỏ hơn {{lo}}** thì gán `{{lo}}`, **lớn hơn {{hi}}** thì gán `{{hi}}`, còn lại gán bình thường. Gán lần lượt `{{a}}`, `{{b}}`, `{{c}}` và in giá trị thực sự được lưu sau mỗi lần.
+EXPECT:
+{{P}} = {{ra}}
+{{P}} = {{rb}}
+{{P}} = {{rc}}
+HINT:
+`set { if (value < {{lo}}) {{f}} = {{lo}}; else if (value > {{hi}}) {{f}} = {{hi}}; else {{f}} = value; }` — `value` là giá trị được gán.
+SOL:
+var o = new {{C}}();
+o.{{P}} = {{a}};
+Console.WriteLine($"{{P}} = {o.{{P}}}");
+o.{{P}} = {{b}};
+Console.WriteLine($"{{P}} = {o.{{P}}}");
+o.{{P}} = {{c}};
+Console.WriteLine($"{{P}} = {o.{{P}}}");
+
+class {{C}}
+{
+    private int {{f}};
+    public int {{P}}
+    {
+        get => {{f}};
+        set
+        {
+            if (value < {{lo}}) {{f}} = {{lo}};
+            else if (value > {{hi}}) {{f}} = {{hi}};
+            else {{f}} = value;
+        }
+    }
+}
+VARS: what ;; C ;; P ;; f ;; lo ;; hi ;; a ;; b ;; c ;; ra ;; rb ;; rc
+VAL: âm lượng loa ;; Loa ;; AmLuong ;; amLuong ;; 0 ;; 100 ;; 50 ;; 120 ;; -5 ;; 50 ;; 100 ;; 0
+VAL: điểm thi ;; BaiThi ;; Diem ;; diem ;; 0 ;; 10 ;; 11 ;; 7 ;; -2 ;; 10 ;; 7 ;; 0
+VAL: pin điện thoại ;; DienThoai ;; Pin ;; pin ;; 0 ;; 100 ;; 85 ;; -10 ;; 150 ;; 85 ;; 0 ;; 100
+VAL: nhiệt độ máy lạnh ;; MayLanh ;; NhietDo ;; nhietDo ;; 16 ;; 30 ;; 10 ;; 24 ;; 35 ;; 16 ;; 24 ;; 30
+VAL: tốc độ quạt ;; Quat ;; TocDo ;; tocDo ;; 1 ;; 5 ;; 3 ;; 9 ;; 0 ;; 3 ;; 5 ;; 1
+VAL: độ sáng màn hình ;; ManHinh ;; DoSang ;; doSang ;; 10 ;; 100 ;; 5 ;; 60 ;; 200 ;; 10 ;; 60 ;; 100
+VAL: số sao đánh giá ;; DanhGia ;; SoSao ;; soSao ;; 1 ;; 5 ;; 6 ;; 0 ;; 4 ;; 5 ;; 1 ;; 4
+--- DRILL r11b.3 | code | t11b | Property tính toán: {{what}} | 1
+TASK:
+`class {{C}}` có auto-property `{{A}}` và `{{B}}` (int) và property chỉ đọc tính toán `public int {{R}} => {{expr}};`. Tạo đối tượng {{what}} với `{{A}} = {{a}}`, `{{B}} = {{b}}` rồi in `{{R}}`; đổi `{{B}}` thành `{{b2}}` và in lại.
+EXPECT:
+{{R}}: {{r1}}
+{{R}}: {{r2}}
+HINT:
+Property `=>` tính lại mỗi lần được đọc, nên đổi `{{B}}` thì `{{R}}` đổi theo.
+SOL:
+var o = new {{C}} { {{A}} = {{a}}, {{B}} = {{b}} };
+Console.WriteLine($"{{R}}: {o.{{R}}}");
+o.{{B}} = {{b2}};
+Console.WriteLine($"{{R}}: {o.{{R}}}");
+
+class {{C}}
+{
+    public int {{A}} { get; set; }
+    public int {{B}} { get; set; }
+    public int {{R}} => {{expr}};
+}
+VARS: what ;; C ;; A ;; B ;; R ;; expr ;; a ;; b ;; b2 ;; r1 ;; r2
+VAL: hình chữ nhật ;; HinhChuNhat ;; Dai ;; Rong ;; DienTich ;; Dai * Rong ;; 8 ;; 5 ;; 7 ;; 40 ;; 56
+VAL: dòng hóa đơn ;; DongHoaDon ;; DonGia ;; SoLuong ;; ThanhTien ;; DonGia * SoLuong ;; 45000 ;; 2 ;; 5 ;; 90000 ;; 225000
+VAL: tài khoản game ;; NguoiChoi ;; Thang ;; Thua ;; TongTran ;; Thang + Thua ;; 12 ;; 4 ;; 9 ;; 16 ;; 21
+VAL: thời gian ;; ThoiGian ;; Gio ;; Phut ;; TongPhut ;; Gio * 60 + Phut ;; 2 ;; 15 ;; 45 ;; 135 ;; 165
+VAL: kho ;; Kho ;; Nhap ;; Xuat ;; Ton ;; Nhap - Xuat ;; 500 ;; 120 ;; 380 ;; 380 ;; 120
+VAL: trận đấu ;; TranDau ;; BanThang ;; BanThua ;; HieuSo ;; BanThang - BanThua ;; 3 ;; 1 ;; 4 ;; 2 ;; -1
+VAL: lương ;; BangLuong ;; LuongCoBan ;; Thuong ;; TongLuong ;; LuongCoBan + Thuong ;; 10000000 ;; 1500000 ;; 3000000 ;; 11500000 ;; 13000000
+--- DRILL r11b.4 | code | t11b | Mã tự tăng bằng static: {{what}} | 2
+TASK:
+`class {{C}}` có `private static int dem = {{start}};`, property chỉ đọc `public int Ma { get; }` và `public string Ten { get; }`. Constructor nhận `ten`, tăng `dem` rồi gán `Ma = dem`. Tạo 3 {{what}} và in `<Ma> - <Ten>`.
+EXPECT:
+{{m1}} - {{a}}
+{{m2}} - {{b}}
+{{m3}} - {{c}}
+HINT:
+`dem` là `static` nên dùng chung cho mọi đối tượng: `dem++; Ma = dem;`
+SOL:
+var x1 = new {{C}}("{{a}}");
+var x2 = new {{C}}("{{b}}");
+var x3 = new {{C}}("{{c}}");
+Console.WriteLine($"{x1.Ma} - {x1.Ten}");
+Console.WriteLine($"{x2.Ma} - {x2.Ten}");
+Console.WriteLine($"{x3.Ma} - {x3.Ten}");
+
+class {{C}}
+{
+    private static int dem = {{start}};
+    public int Ma { get; }
+    public string Ten { get; }
+
+    public {{C}}(string ten)
+    {
+        dem++;
+        Ma = dem;
+        Ten = ten;
+    }
+}
+VARS: what ;; C ;; start ;; m1 ;; a ;; m2 ;; b ;; m3 ;; c
+VAL: đơn hàng ;; DonHang ;; 1000 ;; 1001 ;; Ao thun ;; 1002 ;; Giay ;; 1003 ;; Balo
+VAL: vé xe ;; Ve ;; 0 ;; 1 ;; Lan ;; 2 ;; Minh ;; 3 ;; Hoa
+VAL: thành viên ;; ThanhVien ;; 2025000 ;; 2025001 ;; An ;; 2025002 ;; Binh ;; 2025003 ;; Chi
+VAL: hồ sơ ;; HoSo ;; 500 ;; 501 ;; Ho so A ;; 502 ;; Ho so B ;; 503 ;; Ho so C
+VAL: phiếu khám ;; PhieuKham ;; 20 ;; 21 ;; Ba Nam ;; 22 ;; Co Thu ;; 23 ;; Anh Duc
+VAL: ticket hỗ trợ ;; Ticket ;; 9000 ;; 9001 ;; Loi dang nhap ;; 9002 ;; Quen mat khau ;; 9003 ;; Doi email
+VAL: bài viết ;; BaiViet ;; 41 ;; 42 ;; Gioi thieu C# ;; 43 ;; Vong lap ;; 44 ;; Mang
+--- DRILL r11b.5 | code | t11b | Đếm đối tượng bằng static: {{what}} | 1
+TASK:
+`class {{C}}` có `public static int TongSo = 0;` và constructor tăng `TongSo` lên 1. Tạo {{n}} {{what}} bằng vòng `for`, rồi in `{{C}}.TongSo`.
+EXPECT:
+Da tao {{n}} {{u}}
+TongSo = {{n}}
+HINT:
+Truy cập thành phần `static` qua tên class: `{{C}}.TongSo`.
+SOL:
+for (int i = 0; i < {{n}}; i++)
+{
+    new {{C}}();
+}
+Console.WriteLine($"Da tao {{{C}}.TongSo} {{u}}");
+Console.WriteLine($"TongSo = {{{C}}.TongSo}");
+
+class {{C}}
+{
+    public static int TongSo = 0;
+    public {{C}}() { TongSo++; }
+}
+VARS: what ;; C ;; n ;; u
+VAL: khách truy cập ;; KhachTruyCap ;; 7 ;; khach
+VAL: viên đạn trong game ;; VienDan ;; 12 ;; vien dan
+VAL: tin nhắn ;; TinNhan ;; 5 ;; tin nhan
+VAL: ô cửa sổ ;; CuaSo ;; 3 ;; cua so
+VAL: con zombie ;; Zombie ;; 20 ;; zombie
+VAL: kết nối ;; KetNoi ;; 4 ;; ket noi
+VAL: hóa đơn ;; HoaDon ;; 9 ;; hoa don
+--- DRILL r11b.6 | code | t11b | Phương thức static tiện ích: {{what}} | 1
+TASK:
+Tạo `static class {{C}}` có `public const int {{K}} = {{kv}};` và phương thức `public static int {{fn}}(int x) => {{expr}};`. Gọi `{{C}}.{{fn}}` cho `{{a}}` và `{{b}}`.
+EXPECT:
+{{fn}}({{a}}) = {{ra}}
+{{fn}}({{b}}) = {{rb}}
+HINT:
+Không cần `new`: gọi trực tiếp `{{C}}.{{fn}}({{a}})`.
+SOL:
+Console.WriteLine($"{{fn}}({{a}}) = {{{C}}.{{fn}}({{a}})}");
+Console.WriteLine($"{{fn}}({{b}}) = {{{C}}.{{fn}}({{b}})}");
+
+static class {{C}}
+{
+    public const int {{K}} = {{kv}};
+    public static int {{fn}}(int x) => {{expr}};
+}
+VARS: what ;; C ;; K ;; kv ;; fn ;; expr ;; a ;; b ;; ra ;; rb
+VAL: đổi giờ ;; ThoiGian ;; PhutMoiGio ;; 60 ;; RaPhut ;; x * PhutMoiGio ;; 3 ;; 8 ;; 180 ;; 480
+VAL: tính thuế ;; Thue ;; PhanTram ;; 10 ;; TienThue ;; x * PhanTram / 100 ;; 250000 ;; 1990000 ;; 25000 ;; 199000
+VAL: đổi tiền ;; TyGia ;; VndMoiUsd ;; 25400 ;; RaVnd ;; x * VndMoiUsd ;; 20 ;; 150 ;; 508000 ;; 3810000
+VAL: tính điểm thưởng ;; DiemThuong ;; DiemMoiNghin ;; 2 ;; TinhDiem ;; x / 1000 * DiemMoiNghin ;; 356000 ;; 89000 ;; 712 ;; 178
+VAL: đổi tuần ;; Lich ;; NgayMoiTuan ;; 7 ;; RaNgay ;; x * NgayMoiTuan ;; 4 ;; 52 ;; 28 ;; 364
+VAL: phí ship ;; VanChuyen ;; PhiMoiKm ;; 5000 ;; TinhPhi ;; x * PhiMoiKm + 15000 ;; 3 ;; 12 ;; 30000 ;; 75000
+VAL: đổi ra giây ;; DongHo ;; GiayMoiPhut ;; 60 ;; RaGiay ;; x * GiayMoiPhut ;; 15 ;; 90 ;; 900 ;; 5400
+--- DRILL r11b.7 | fix | t11b | Sửa lỗi gán property chỉ đọc: {{what}} | 2
+TASK:
+`{{C}}` có property chỉ đọc `{{P}}` (`{ get; }`), nhưng code chính lại gán `{{P}}` bằng object initializer nên không biên dịch. **Giữ property chỉ đọc**, thêm constructor nhận giá trị và sửa code tạo đối tượng.
+STARTER:
+var x = new {{C}} { {{P}} = "{{v}}" };
+Console.WriteLine($"{{label}}: {x.{{P}}}");
+
+class {{C}}
+{
+    public string {{P}} { get; }
+}
+EXPECT:
+{{label}}: {{v}}
+HINT:
+Property `{ get; }` chỉ gán được trong constructor.
+SOL:
+var x = new {{C}}("{{v}}");
+Console.WriteLine($"{{label}}: {x.{{P}}}");
+
+class {{C}}
+{
+    public string {{P}} { get; }
+
+    public {{C}}(string {{p}})
+    {
+        {{P}} = {{p}};
+    }
+}
+VARS: what ;; C ;; P ;; label ;; v ;; p
+VAL: mã CCCD ;; CongDan ;; SoCccd ;; CCCD ;; 079090001234 ;; soCccd
+VAL: số hiệu chuyến bay ;; ChuyenBay ;; SoHieu ;; Chuyen bay ;; VN123 ;; soHieu
+VAL: mã sinh viên ;; SinhVien ;; Mssv ;; MSSV ;; 22110345 ;; mssv
+VAL: số serial ;; ThietBi ;; Serial ;; Serial ;; SN-88421 ;; serial
+VAL: mã đơn ;; DonHang ;; MaDon ;; Ma don ;; DH2026-001 ;; maDon
+VAL: biển số ;; Xe ;; BienSo ;; Bien so ;; 59X1-23456 ;; bienSo
+VAL: ISBN ;; Sach ;; Isbn ;; ISBN ;; 978-0062316097 ;; isbn
+--- DRILL r11a.3 | code | t11a | Đối tượng có trạng thái: {{what}} | 2
+TASK:
+`class {{C}}` có field `private int {{f}}` (khởi tạo qua constructor), phương thức `{{inc}}(int x)` cộng thêm, và `{{dec}}(int x)` trừ đi — nhưng nếu không đủ thì in `{{fail}}` và không trừ. Phương thức `In()` in `{{label}}: <giá trị>`.
+Chạy: tạo với `{{s}}`, `{{inc}}({{a}})`, `{{dec}}({{b}})`, `{{dec}}({{c}})`, rồi `In()`.
+EXPECT:
+{{fail}}
+{{label}}: {{final}}
+HINT:
+`if (x > {{f}}) Console.WriteLine("{{fail}}"); else {{f}} -= x;`
+SOL:
+var o = new {{C}}({{s}});
+o.{{inc}}({{a}});
+o.{{dec}}({{b}});
+o.{{dec}}({{c}});
+o.In();
+
+class {{C}}
+{
+    private int {{f}};
+
+    public {{C}}(int {{f}})
+    {
+        this.{{f}} = {{f}};
+    }
+
+    public void {{inc}}(int x)
+    {
+        {{f}} += x;
+    }
+
+    public void {{dec}}(int x)
+    {
+        if (x > {{f}})
+            Console.WriteLine("{{fail}}");
+        else
+            {{f}} -= x;
+    }
+
+    public void In()
+    {
+        Console.WriteLine($"{{label}}: {{{f}}}");
+    }
+}
+VARS: what ;; C ;; f ;; inc ;; dec ;; fail ;; label ;; s ;; a ;; b ;; c ;; final
+VAL: tài khoản ngân hàng ;; TaiKhoan ;; soDu ;; Gui ;; Rut ;; Khong du so du ;; So du ;; 500 ;; 300 ;; 600 ;; 400 ;; 200
+VAL: bình nước ;; BinhNuoc ;; luong ;; Do ;; Uong ;; Khong du nuoc ;; Con lai (ml) ;; 200 ;; 300 ;; 450 ;; 100 ;; 50
+VAL: kho hàng ;; Kho ;; ton ;; Nhap ;; Xuat ;; Khong du hang ;; Ton kho ;; 40 ;; 60 ;; 70 ;; 50 ;; 30
+VAL: ví điểm thưởng ;; ViDiem ;; diem ;; Cong ;; Doi ;; Khong du diem ;; Diem ;; 1200 ;; 300 ;; 1000 ;; 800 ;; 500
+VAL: pin xe điện ;; PinXe ;; pin ;; Sac ;; ChayXe ;; Khong du pin ;; Pin (%) ;; 30 ;; 50 ;; 60 ;; 40 ;; 20
+VAL: thẻ xe buýt ;; TheXe ;; soLuot ;; NapLuot ;; QuetThe ;; Het luot ;; So luot ;; 5 ;; 10 ;; 12 ;; 5 ;; 3
+VAL: ngân sách dự án ;; NganSach ;; con ;; BoSung ;; Chi ;; Vuot ngan sach ;; Con lai ;; 100 ;; 50 ;; 130 ;; 30 ;; 20
+--- DRILL r11x.1 | code | t10a+t11a+t11b | Tổng hợp L11 · Giỏ hàng {{shop}} | 3
+TASK:
+Giỏ hàng {{shop}}:
+- `class MatHang` có `Ten`, `DonGia`, `SoLuong` (auto-property) và property tính `ThanhTien => DonGia * SoLuong`.
+- `class GioHang` có `List<MatHang>` riêng, phương thức `Them(MatHang m)`, property `Tong` (cộng ThanhTien) và `static int SoGioDaTao` tăng trong constructor.
+Thêm 3 món: {{items_t}}. In từng dòng `<Ten> x<SoLuong> = <ThanhTien>` (`:N0`), dòng tổng và số giỏ đã tạo (tạo thêm một giỏ trống để thấy con số 2).
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+Tong: {{tot}}
+So gio da tao: 2
+HINT:
+`foreach (var m in gio.DanhSach)` — cho `GioHang` một property `public List<MatHang> DanhSach { get; } = new();`
+SOL:
+var gio = new GioHang();
+{{adds}}
+foreach (var m in gio.DanhSach)
+{
+    Console.WriteLine($"{m.Ten} x{m.SoLuong} = {m.ThanhTien:N0}");
+}
+Console.WriteLine($"Tong: {gio.Tong:N0}");
+var gioTrong = new GioHang();
+Console.WriteLine($"So gio da tao: {GioHang.SoGioDaTao}");
+
+class MatHang
+{
+    public string Ten { get; set; }
+    public int DonGia { get; set; }
+    public int SoLuong { get; set; }
+    public int ThanhTien => DonGia * SoLuong;
+}
+
+class GioHang
+{
+    public static int SoGioDaTao = 0;
+    public List<MatHang> DanhSach { get; } = new List<MatHang>();
+
+    public GioHang() { SoGioDaTao++; }
+
+    public void Them(MatHang m) => DanhSach.Add(m);
+
+    public int Tong
+    {
+        get
+        {
+            int s = 0;
+            foreach (var m in DanhSach) s += m.ThanhTien;
+            return s;
+        }
+    }
+}
+VARS: shop ;; items_t ;; l1 ;; l2 ;; l3 ;; tot ;; adds
+VAL: nhà sách ;; Sach C# (150000 x 1), So tay (35000 x 3), But (10000 x 5) ;; Sach C# x1 = 150,000 ;; So tay x3 = 105,000 ;; But x5 = 50,000 ;; 305,000 ;; gio.Them(new MatHang { Ten = "Sach C#", DonGia = 150000, SoLuong = 1 }); gio.Them(new MatHang { Ten = "So tay", DonGia = 35000, SoLuong = 3 }); gio.Them(new MatHang { Ten = "But", DonGia = 10000, SoLuong = 5 });
+VAL: tạp hóa ;; Gao (80000 x 2), Trung (35000 x 1), Sua (32000 x 4) ;; Gao x2 = 160,000 ;; Trung x1 = 35,000 ;; Sua x4 = 128,000 ;; 323,000 ;; gio.Them(new MatHang { Ten = "Gao", DonGia = 80000, SoLuong = 2 }); gio.Them(new MatHang { Ten = "Trung", DonGia = 35000, SoLuong = 1 }); gio.Them(new MatHang { Ten = "Sua", DonGia = 32000, SoLuong = 4 });
+VAL: điện máy ;; Quat (450000 x 2), Den (89000 x 3), O cam (145000 x 1) ;; Quat x2 = 900,000 ;; Den x3 = 267,000 ;; O cam x1 = 145,000 ;; 1,312,000 ;; gio.Them(new MatHang { Ten = "Quat", DonGia = 450000, SoLuong = 2 }); gio.Them(new MatHang { Ten = "Den", DonGia = 89000, SoLuong = 3 }); gio.Them(new MatHang { Ten = "O cam", DonGia = 145000, SoLuong = 1 });
+VAL: quán cà phê ;; Bac xiu (29000 x 3), Tra dao (35000 x 2), Banh (25000 x 2) ;; Bac xiu x3 = 87,000 ;; Tra dao x2 = 70,000 ;; Banh x2 = 50,000 ;; 207,000 ;; gio.Them(new MatHang { Ten = "Bac xiu", DonGia = 29000, SoLuong = 3 }); gio.Them(new MatHang { Ten = "Tra dao", DonGia = 35000, SoLuong = 2 }); gio.Them(new MatHang { Ten = "Banh", DonGia = 25000, SoLuong = 2 });
+VAL: thời trang ;; Ao (149000 x 2), Quan (299000 x 1), Mu (89000 x 1) ;; Ao x2 = 298,000 ;; Quan x1 = 299,000 ;; Mu x1 = 89,000 ;; 686,000 ;; gio.Them(new MatHang { Ten = "Ao", DonGia = 149000, SoLuong = 2 }); gio.Them(new MatHang { Ten = "Quan", DonGia = 299000, SoLuong = 1 }); gio.Them(new MatHang { Ten = "Mu", DonGia = 89000, SoLuong = 1 });
+VAL: văn phòng ;; Giay A4 (75000 x 4), Ghim (12000 x 2), Kep (25000 x 3) ;; Giay A4 x4 = 300,000 ;; Ghim x2 = 24,000 ;; Kep x3 = 75,000 ;; 399,000 ;; gio.Them(new MatHang { Ten = "Giay A4", DonGia = 75000, SoLuong = 4 }); gio.Them(new MatHang { Ten = "Ghim", DonGia = 12000, SoLuong = 2 }); gio.Them(new MatHang { Ten = "Kep", DonGia = 25000, SoLuong = 3 });
+VAL: trái cây ;; Xoai (45000 x 2), Nho (120000 x 1), Cam (32000 x 3) ;; Xoai x2 = 90,000 ;; Nho x1 = 120,000 ;; Cam x3 = 96,000 ;; 306,000 ;; gio.Them(new MatHang { Ten = "Xoai", DonGia = 45000, SoLuong = 2 }); gio.Them(new MatHang { Ten = "Nho", DonGia = 120000, SoLuong = 1 }); gio.Them(new MatHang { Ten = "Cam", DonGia = 32000, SoLuong = 3 });

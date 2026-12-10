@@ -20466,6 +20466,3509 @@
    "solution": "string[] quet = { {{seqC}} };\nvar dem = new Dictionary<string, int>();\nforeach (string t in quet)\n{\n    if (dem.ContainsKey(t)) dem[t]++;\n    else dem[t] = 1;\n}\nvar nhieuLan = new List<string>();\nforeach (var kv in dem)\n{\n    if (kv.Value >= 2) nhieuLan.Add(kv.Key);\n}\nConsole.WriteLine($\"So nguoi: {dem.Count}\");\nConsole.WriteLine(\"Quet nhieu lan: \" + string.Join(\", \", nhieuLan));\nConsole.WriteLine($\"Nhieu nhat: {NguoiNhieuNhat(dem)}\");\n\nstatic string NguoiNhieuNhat(Dictionary<string, int> d)\n{\n    string ten = \"\";\n    int max = 0;\n    foreach (var kv in d)\n    {\n        if (kv.Value > max)\n        {\n            max = kv.Value;\n            ten = kv.Key;\n        }\n    }\n    return ten;\n}",
    "expect": "So nguoi: {{n}}\nQuet nhieu lan: {{multi}}\nNhieu nhat: {{top}}",
    "pasteCheck": true
+  },
+  {
+   "id": "r11a.1",
+   "type": "code",
+   "needs": [
+    "t11a"
+   ],
+   "lesson": "t11a",
+   "mix": false,
+   "title": "Class đầu tiên: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Trong constructor: `this.{{sf}} = {{sf}};` — `this` là đối tượng đang được tạo.",
+    "Class viết **bên dưới** phần code chính trong `Program.cs`."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "sf",
+    "nf",
+    "sl",
+    "u",
+    "s1",
+    "n1",
+    "s2",
+    "n2"
+   ],
+   "vals": [
+    [
+     "sách",
+     "Sach",
+     "tenSach",
+     "soTrang",
+     "Sach",
+     "trang",
+     "Sapiens",
+     "512",
+     "Deep Work",
+     "296"
+    ],
+    [
+     "học viên",
+     "HocVien",
+     "hoTen",
+     "diem",
+     "Hoc vien",
+     "diem",
+     "Mai",
+     "85",
+     "Tuan",
+     "72"
+    ],
+    [
+     "sản phẩm",
+     "SanPham",
+     "ten",
+     "tonKho",
+     "San pham",
+     "cai",
+     "Ban phim",
+     "12",
+     "Chuot",
+     "30"
+    ],
+    [
+     "phòng khách sạn",
+     "Phong",
+     "maPhong",
+     "soGiuong",
+     "Phong",
+     "giuong",
+     "P101",
+     "1",
+     "P205",
+     "2"
+    ],
+    [
+     "nhân viên",
+     "NhanVien",
+     "ten",
+     "soNgayPhep",
+     "Nhan vien",
+     "ngay",
+     "Hung",
+     "12",
+     "Thao",
+     "8"
+    ],
+    [
+     "xe",
+     "Xe",
+     "bienSo",
+     "soKm",
+     "Xe",
+     "km",
+     "59X1-23456",
+     "15200",
+     "51G-88888",
+     "4300"
+    ],
+    [
+     "thú cưng",
+     "ThuCung",
+     "ten",
+     "tuoi",
+     "Thu cung",
+     "tuoi",
+     "Mochi",
+     "2",
+     "Lu",
+     "5"
+    ],
+    [
+     "bài hát",
+     "BaiHat",
+     "tenBai",
+     "luotNghe",
+     "Bai",
+     "luot",
+     "Bai A",
+     "1200",
+     "Bai B",
+     "560"
+    ]
+   ],
+   "task": "Viết `class {{C}}` có 2 field `private`: `string {{sf}}` và `int {{nf}}`, một constructor nhận 2 tham số, và phương thức `public void GioiThieu()` in `{{sl}}: <{{sf}}> - <{{nf}}> {{u}}`.\nTạo 2 đối tượng (`{{s1}}`/`{{n1}}`, `{{s2}}`/`{{n2}}`) và gọi `GioiThieu()`.",
+   "solution": "var a = new {{C}}(\"{{s1}}\", {{n1}});\nvar b = new {{C}}(\"{{s2}}\", {{n2}});\na.GioiThieu();\nb.GioiThieu();\n\nclass {{C}}\n{\n    private string {{sf}};\n    private int {{nf}};\n\n    public {{C}}(string {{sf}}, int {{nf}})\n    {\n        this.{{sf}} = {{sf}};\n        this.{{nf}} = {{nf}};\n    }\n\n    public void GioiThieu()\n    {\n        Console.WriteLine($\"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}\");\n    }\n}",
+   "expect": "{{sl}}: {{s1}} - {{n1}} {{u}}\n{{sl}}: {{s2}} - {{n2}} {{u}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11a.2",
+   "type": "code",
+   "needs": [
+    "t11a"
+   ],
+   "lesson": "t11a",
+   "mix": false,
+   "title": "Phương thức tính toán: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Phương thức dùng trực tiếp field của chính đối tượng: `return soLuong * donGia;`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "a",
+    "ta",
+    "b",
+    "tb",
+    "c",
+    "tc",
+    "qa",
+    "pa",
+    "qb",
+    "pb",
+    "qc",
+    "pc"
+   ],
+   "vals": [
+    [
+     "món trong hóa đơn",
+     "MonAn",
+     "Pho",
+     "110000",
+     "Tra da",
+     "15000",
+     "Nem",
+     "45000",
+     "2",
+     "55000",
+     "3",
+     "5000",
+     "1",
+     "45000"
+    ],
+    [
+     "dòng đơn hàng",
+     "DongDon",
+     "Ao",
+     "447000",
+     "Quan",
+     "299000",
+     "Mu",
+     "178000",
+     "3",
+     "149000",
+     "1",
+     "299000",
+     "2",
+     "89000"
+    ],
+    [
+     "vé",
+     "LoaiVe",
+     "Thuong",
+     "380000",
+     "VIP",
+     "300000",
+     "Doi",
+     "180000",
+     "4",
+     "95000",
+     "2",
+     "150000",
+     "1",
+     "180000"
+    ],
+    [
+     "vật tư",
+     "VatTu",
+     "Xi mang",
+     "1840000",
+     "Gach",
+     "750000",
+     "Cat",
+     "1050000",
+     "20",
+     "92000",
+     "500",
+     "1500",
+     "3",
+     "350000"
+    ],
+    [
+     "khóa học",
+     "KhoaHoc",
+     "C#",
+     "3000000",
+     "SQL",
+     "990000",
+     "Git",
+     "900000",
+     "2",
+     "1500000",
+     "1",
+     "990000",
+     "3",
+     "300000"
+    ],
+    [
+     "phòng đặt",
+     "DatPhong",
+     "Phong don",
+     "1000000",
+     "Phong doi",
+     "2250000",
+     "Suite",
+     "2000000",
+     "2",
+     "500000",
+     "3",
+     "750000",
+     "1",
+     "2000000"
+    ],
+    [
+     "linh kiện",
+     "LinhKien",
+     "RAM",
+     "1700000",
+     "SSD",
+     "1290000",
+     "Quat",
+     "480000",
+     "2",
+     "850000",
+     "1",
+     "1290000",
+     "4",
+     "120000"
+    ]
+   ],
+   "task": "`class {{C}}` có field `string ten`, `int soLuong`, `int donGia` (constructor nhận đủ 3). Thêm `public int ThanhTien()` trả về `soLuong * donGia`. Tạo 3 đối tượng {{what}} rồi in thành tiền từng cái.",
+   "solution": "var x1 = new {{C}}(\"{{a}}\", {{qa}}, {{pa}});\nvar x2 = new {{C}}(\"{{b}}\", {{qb}}, {{pb}});\nvar x3 = new {{C}}(\"{{c}}\", {{qc}}, {{pc}});\nConsole.WriteLine($\"{{a}}: {x1.ThanhTien()}\");\nConsole.WriteLine($\"{{b}}: {x2.ThanhTien()}\");\nConsole.WriteLine($\"{{c}}: {x3.ThanhTien()}\");\n\nclass {{C}}\n{\n    private string ten;\n    private int soLuong;\n    private int donGia;\n\n    public {{C}}(string ten, int soLuong, int donGia)\n    {\n        this.ten = ten;\n        this.soLuong = soLuong;\n        this.donGia = donGia;\n    }\n\n    public int ThanhTien()\n    {\n        return soLuong * donGia;\n    }\n}",
+   "expect": "{{a}}: {{ta}}\n{{b}}: {{tb}}\n{{c}}: {{tc}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11a.4",
+   "type": "fix",
+   "needs": [
+    "t11a"
+   ],
+   "lesson": "t11a",
+   "mix": false,
+   "title": "Sửa lỗi quên this: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Tham số trùng tên field: `{{sf}} = {{sf}};` gán tham số cho chính tham số. Dùng `this.{{sf}}` để chỉ field."
+   ],
+   "vars": [
+    "what",
+    "sl",
+    "s1",
+    "n1",
+    "u",
+    "C",
+    "sf",
+    "nf"
+   ],
+   "vals": [
+    [
+     "sách",
+     "Sach",
+     "Sapiens",
+     "512",
+     "trang",
+     "Sach",
+     "tenSach",
+     "soTrang"
+    ],
+    [
+     "học viên",
+     "Hoc vien",
+     "Mai",
+     "85",
+     "diem",
+     "HocVien",
+     "hoTen",
+     "diem"
+    ],
+    [
+     "sản phẩm",
+     "San pham",
+     "Ban phim",
+     "12",
+     "cai",
+     "SanPham",
+     "ten",
+     "tonKho"
+    ],
+    [
+     "phòng khách sạn",
+     "Phong",
+     "P101",
+     "1",
+     "giuong",
+     "Phong",
+     "maPhong",
+     "soGiuong"
+    ],
+    [
+     "nhân viên",
+     "Nhan vien",
+     "Hung",
+     "12",
+     "ngay",
+     "NhanVien",
+     "ten",
+     "soNgayPhep"
+    ],
+    [
+     "xe",
+     "Xe",
+     "59X1-23456",
+     "15200",
+     "km",
+     "Xe",
+     "bienSo",
+     "soKm"
+    ],
+    [
+     "thú cưng",
+     "Thu cung",
+     "Mochi",
+     "2",
+     "tuoi",
+     "ThuCung",
+     "ten",
+     "tuoi"
+    ]
+   ],
+   "task": "Chương trình tạo {{what}} chạy được nhưng in ra **giá trị rỗng / 0**: constructor đang gán tham số cho chính nó. Sửa constructor.",
+   "starter": "var x = new {{C}}(\"{{s1}}\", {{n1}});\nx.GioiThieu();\n\nclass {{C}}\n{\n    private string {{sf}};\n    private int {{nf}};\n\n    public {{C}}(string {{sf}}, int {{nf}})\n    {\n        {{sf}} = {{sf}};\n        {{nf}} = {{nf}};\n    }\n\n    public void GioiThieu()\n    {\n        Console.WriteLine($\"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}\");\n    }\n}",
+   "solution": "var x = new {{C}}(\"{{s1}}\", {{n1}});\nx.GioiThieu();\n\nclass {{C}}\n{\n    private string {{sf}};\n    private int {{nf}};\n\n    public {{C}}(string {{sf}}, int {{nf}})\n    {\n        this.{{sf}} = {{sf}};\n        this.{{nf}} = {{nf}};\n    }\n\n    public void GioiThieu()\n    {\n        Console.WriteLine($\"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}\");\n    }\n}",
+   "expect": "{{sl}}: {{s1}} - {{n1}} {{u}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11a.5",
+   "type": "code",
+   "needs": [
+    "t11a"
+   ],
+   "lesson": "t11a",
+   "mix": false,
+   "title": "Mảng đối tượng: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`{{C}}[] ds = { new {{C}}(\"{{s1}}\", {{n1}}), ... };`",
+    "Thêm phương thức `public void In() => Console.WriteLine($\"{{{sf}}}: {{{nf}}}\");`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "sf",
+    "nf",
+    "N",
+    "nl",
+    "s1",
+    "n1",
+    "s2",
+    "n2",
+    "s3",
+    "n3",
+    "tot"
+   ],
+   "vals": [
+    [
+     "sách",
+     "Sach",
+     "tenSach",
+     "soTrang",
+     "SoTrang",
+     "so trang",
+     "Sapiens",
+     "512",
+     "Deep Work",
+     "296",
+     "Nha Gia Kim",
+     "228",
+     "1036"
+    ],
+    [
+     "học viên",
+     "HocVien",
+     "hoTen",
+     "diem",
+     "Diem",
+     "diem",
+     "Mai",
+     "85",
+     "Tuan",
+     "72",
+     "Lan",
+     "91",
+     "248"
+    ],
+    [
+     "sản phẩm",
+     "SanPham",
+     "ten",
+     "tonKho",
+     "TonKho",
+     "ton kho",
+     "Ban phim",
+     "12",
+     "Chuot",
+     "30",
+     "Tai nghe",
+     "7",
+     "49"
+    ],
+    [
+     "phòng khách sạn",
+     "Phong",
+     "maPhong",
+     "soGiuong",
+     "SoGiuong",
+     "so giuong",
+     "P101",
+     "1",
+     "P205",
+     "2",
+     "P310",
+     "3",
+     "6"
+    ],
+    [
+     "nhân viên",
+     "NhanVien",
+     "ten",
+     "soNgayPhep",
+     "SoNgayPhep",
+     "ngay phep",
+     "Hung",
+     "12",
+     "Thao",
+     "8",
+     "Son",
+     "15",
+     "35"
+    ],
+    [
+     "xe",
+     "Xe",
+     "bienSo",
+     "soKm",
+     "SoKm",
+     "so km",
+     "59X1-23456",
+     "15200",
+     "51G-88888",
+     "4300",
+     "30A-12345",
+     "98000",
+     "117500"
+    ],
+    [
+     "thú cưng",
+     "ThuCung",
+     "ten",
+     "tuoi",
+     "Tuoi",
+     "tuoi",
+     "Mochi",
+     "2",
+     "Lu",
+     "5",
+     "Mun",
+     "1",
+     "8"
+    ]
+   ],
+   "task": "Dùng `class {{C}}` (field `{{sf}}`, `{{nf}}`, constructor, và phương thức `public int Lay{{N}}() => {{nf}};`). Tạo **mảng** 3 đối tượng {{what}}, duyệt `foreach` để in từng cái và tính tổng {{nl}}.",
+   "solution": "{{C}}[] ds = { new {{C}}(\"{{s1}}\", {{n1}}), new {{C}}(\"{{s2}}\", {{n2}}), new {{C}}(\"{{s3}}\", {{n3}}) };\nint tong = 0;\nforeach ({{C}} x in ds)\n{\n    x.In();\n    tong += x.Lay{{N}}();\n}\nConsole.WriteLine($\"Tong {{nl}}: {tong}\");\n\nclass {{C}}\n{\n    private string {{sf}};\n    private int {{nf}};\n\n    public {{C}}(string {{sf}}, int {{nf}})\n    {\n        this.{{sf}} = {{sf}};\n        this.{{nf}} = {{nf}};\n    }\n\n    public int Lay{{N}}() => {{nf}};\n\n    public void In() => Console.WriteLine($\"{{{sf}}}: {{{nf}}}\");\n}",
+   "expect": "{{s1}}: {{n1}}\n{{s2}}: {{n2}}\n{{s3}}: {{n3}}\nTong {{nl}}: {{tot}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11a.6",
+   "type": "code",
+   "needs": [
+    "t11a"
+   ],
+   "lesson": "t11a",
+   "mix": false,
+   "title": "Hai constructor: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Constructor ngắn có thể gọi constructor đầy đủ: `public {{C}}(string ten) : this(ten, {{d}}) { }`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "nf",
+    "d",
+    "nl",
+    "s1",
+    "n1",
+    "s2"
+   ],
+   "vals": [
+    [
+     "phòng",
+     "Phong",
+     "soNguoi",
+     "2",
+     "so nguoi",
+     "Phong 101",
+     "4",
+     "Phong 102"
+    ],
+    [
+     "đơn hàng",
+     "Don",
+     "soLuong",
+     "1",
+     "so luong",
+     "Ao",
+     "3",
+     "Mu"
+    ],
+    [
+     "tài khoản",
+     "TaiKhoan",
+     "soDu",
+     "0",
+     "so du",
+     "Lan",
+     "500000",
+     "Minh"
+    ],
+    [
+     "nhân vật game",
+     "NhanVat",
+     "mau",
+     "100",
+     "mau",
+     "Hiep si",
+     "250",
+     "Phap su"
+    ],
+    [
+     "vé",
+     "Ve",
+     "soGhe",
+     "1",
+     "so ghe",
+     "Ve doi",
+     "2",
+     "Ve le"
+    ],
+    [
+     "món ăn",
+     "Mon",
+     "doCay",
+     "0",
+     "do cay",
+     "Lau Thai",
+     "3",
+     "Pho"
+    ],
+    [
+     "bài tập",
+     "BaiTap",
+     "doKho",
+     "1",
+     "do kho",
+     "Vong lap long",
+     "3",
+     "In chu"
+    ]
+   ],
+   "task": "`class {{C}}` có field `string ten`, `int {{nf}}`. Viết **hai constructor**: một nhận cả 2 tham số, một chỉ nhận `ten` và gán `{{nf}} = {{d}}` (mặc định). Thêm `In()` in `<ten> ({{nl}}: <{{nf}}>)`. Tạo một đối tượng bằng mỗi constructor.",
+   "solution": "var a = new {{C}}(\"{{s1}}\", {{n1}});\nvar b = new {{C}}(\"{{s2}}\");\na.In();\nb.In();\n\nclass {{C}}\n{\n    private string ten;\n    private int {{nf}};\n\n    public {{C}}(string ten, int {{nf}})\n    {\n        this.ten = ten;\n        this.{{nf}} = {{nf}};\n    }\n\n    public {{C}}(string ten) : this(ten, {{d}}) { }\n\n    public void In() => Console.WriteLine($\"{ten} ({{nl}}: {{{nf}}})\");\n}",
+   "expect": "{{s1}} ({{nl}}: {{n1}})\n{{s2}} ({{nl}}: {{d}})",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11a.7",
+   "type": "fix",
+   "needs": [
+    "t11a"
+   ],
+   "lesson": "t11a",
+   "mix": false,
+   "title": "Sửa lỗi truy cập private: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Field `private` chỉ dùng được bên trong class. Class đã có sẵn phương thức in thông tin."
+   ],
+   "vars": [
+    "what",
+    "sl",
+    "s1",
+    "n1",
+    "u",
+    "C",
+    "sf",
+    "nf"
+   ],
+   "vals": [
+    [
+     "học viên",
+     "Hoc vien",
+     "Mai",
+     "85",
+     "diem",
+     "HocVien",
+     "hoTen",
+     "diem"
+    ],
+    [
+     "sản phẩm",
+     "San pham",
+     "Ban phim",
+     "12",
+     "cai",
+     "SanPham",
+     "ten",
+     "tonKho"
+    ],
+    [
+     "phòng khách sạn",
+     "Phong",
+     "P101",
+     "1",
+     "giuong",
+     "Phong",
+     "maPhong",
+     "soGiuong"
+    ],
+    [
+     "nhân viên",
+     "Nhan vien",
+     "Hung",
+     "12",
+     "ngay",
+     "NhanVien",
+     "ten",
+     "soNgayPhep"
+    ],
+    [
+     "xe",
+     "Xe",
+     "59X1-23456",
+     "15200",
+     "km",
+     "Xe",
+     "bienSo",
+     "soKm"
+    ],
+    [
+     "thú cưng",
+     "Thu cung",
+     "Mochi",
+     "2",
+     "tuoi",
+     "ThuCung",
+     "ten",
+     "tuoi"
+    ],
+    [
+     "bài hát",
+     "Bai",
+     "Bai A",
+     "1200",
+     "luot",
+     "BaiHat",
+     "tenBai",
+     "luotNghe"
+    ]
+   ],
+   "task": "Chương trình {{what}} không biên dịch được vì code bên ngoài đọc thẳng field `private`. **Giữ nguyên `private`**, sửa phần code chính để dùng phương thức có sẵn trong class.",
+   "starter": "var x = new {{C}}(\"{{s1}}\", {{n1}});\nConsole.WriteLine($\"{{sl}}: {x.{{sf}}} - {x.{{nf}}} {{u}}\");\n\nclass {{C}}\n{\n    private string {{sf}};\n    private int {{nf}};\n\n    public {{C}}(string {{sf}}, int {{nf}})\n    {\n        this.{{sf}} = {{sf}};\n        this.{{nf}} = {{nf}};\n    }\n\n    public void GioiThieu()\n    {\n        Console.WriteLine($\"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}\");\n    }\n}",
+   "solution": "var x = new {{C}}(\"{{s1}}\", {{n1}});\nx.GioiThieu();\n\nclass {{C}}\n{\n    private string {{sf}};\n    private int {{nf}};\n\n    public {{C}}(string {{sf}}, int {{nf}})\n    {\n        this.{{sf}} = {{sf}};\n        this.{{nf}} = {{nf}};\n    }\n\n    public void GioiThieu()\n    {\n        Console.WriteLine($\"{{sl}}: {{{sf}}} - {{{nf}}} {{u}}\");\n    }\n}",
+   "expect": "{{sl}}: {{s1}} - {{n1}} {{u}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11b.1",
+   "type": "code",
+   "needs": [
+    "t11b"
+   ],
+   "lesson": "t11b",
+   "mix": false,
+   "title": "Auto-property và khởi tạo nhanh: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Đọc/ghi property như biến: `b.{{P2}} = {{nn}};`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "P1",
+    "P2",
+    "nn",
+    "s1",
+    "n1",
+    "s2",
+    "n2"
+   ],
+   "vals": [
+    [
+     "sách",
+     "Sach",
+     "TenSach",
+     "SoTrang",
+     "297",
+     "Sapiens",
+     "512",
+     "Deep Work",
+     "296"
+    ],
+    [
+     "học viên",
+     "HocVien",
+     "HoTen",
+     "Diem",
+     "73",
+     "Mai",
+     "85",
+     "Tuan",
+     "72"
+    ],
+    [
+     "sản phẩm",
+     "SanPham",
+     "Ten",
+     "TonKho",
+     "31",
+     "Ban phim",
+     "12",
+     "Chuot",
+     "30"
+    ],
+    [
+     "phòng khách sạn",
+     "Phong",
+     "MaPhong",
+     "SoGiuong",
+     "3",
+     "P101",
+     "1",
+     "P205",
+     "2"
+    ],
+    [
+     "nhân viên",
+     "NhanVien",
+     "Ten",
+     "SoNgayPhep",
+     "9",
+     "Hung",
+     "12",
+     "Thao",
+     "8"
+    ],
+    [
+     "xe",
+     "Xe",
+     "BienSo",
+     "SoKm",
+     "4301",
+     "59X1-23456",
+     "15200",
+     "51G-88888",
+     "4300"
+    ],
+    [
+     "thú cưng",
+     "ThuCung",
+     "Ten",
+     "Tuoi",
+     "6",
+     "Mochi",
+     "2",
+     "Lu",
+     "5"
+    ],
+    [
+     "bài hát",
+     "BaiHat",
+     "TenBai",
+     "LuotNghe",
+     "561",
+     "Bai A",
+     "1200",
+     "Bai B",
+     "560"
+    ]
+   ],
+   "task": "`class {{C}}` có 2 auto-property `public string {{P1}} { get; set; }` và `public int {{P2}} { get; set; }`. Tạo 2 đối tượng bằng **object initializer** (`new {{C}} { {{P1}} = ..., {{P2}} = ... }`), sau đó đổi `{{P2}}` của đối tượng thứ hai thành `{{nn}}` và in cả hai.",
+   "solution": "var a = new {{C}} { {{P1}} = \"{{s1}}\", {{P2}} = {{n1}} };\nvar b = new {{C}} { {{P1}} = \"{{s2}}\", {{P2}} = {{n2}} };\nb.{{P2}} = {{nn}};\nConsole.WriteLine($\"{a.{{P1}}} - {a.{{P2}}}\");\nConsole.WriteLine($\"{b.{{P1}}} - {b.{{P2}}}\");\n\nclass {{C}}\n{\n    public string {{P1}} { get; set; }\n    public int {{P2}} { get; set; }\n}",
+   "expect": "{{s1}} - {{n1}}\n{{s2}} - {{nn}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11b.2",
+   "type": "code",
+   "needs": [
+    "t11b"
+   ],
+   "lesson": "t11b",
+   "mix": false,
+   "title": "Property có kiểm tra: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`set { if (value < {{lo}}) {{f}} = {{lo}}; else if (value > {{hi}}) {{f}} = {{hi}}; else {{f}} = value; }` — `value` là giá trị được gán."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "P",
+    "f",
+    "lo",
+    "hi",
+    "a",
+    "b",
+    "c",
+    "ra",
+    "rb",
+    "rc"
+   ],
+   "vals": [
+    [
+     "âm lượng loa",
+     "Loa",
+     "AmLuong",
+     "amLuong",
+     "0",
+     "100",
+     "50",
+     "120",
+     "-5",
+     "50",
+     "100",
+     "0"
+    ],
+    [
+     "điểm thi",
+     "BaiThi",
+     "Diem",
+     "diem",
+     "0",
+     "10",
+     "11",
+     "7",
+     "-2",
+     "10",
+     "7",
+     "0"
+    ],
+    [
+     "pin điện thoại",
+     "DienThoai",
+     "Pin",
+     "pin",
+     "0",
+     "100",
+     "85",
+     "-10",
+     "150",
+     "85",
+     "0",
+     "100"
+    ],
+    [
+     "nhiệt độ máy lạnh",
+     "MayLanh",
+     "NhietDo",
+     "nhietDo",
+     "16",
+     "30",
+     "10",
+     "24",
+     "35",
+     "16",
+     "24",
+     "30"
+    ],
+    [
+     "tốc độ quạt",
+     "Quat",
+     "TocDo",
+     "tocDo",
+     "1",
+     "5",
+     "3",
+     "9",
+     "0",
+     "3",
+     "5",
+     "1"
+    ],
+    [
+     "độ sáng màn hình",
+     "ManHinh",
+     "DoSang",
+     "doSang",
+     "10",
+     "100",
+     "5",
+     "60",
+     "200",
+     "10",
+     "60",
+     "100"
+    ],
+    [
+     "số sao đánh giá",
+     "DanhGia",
+     "SoSao",
+     "soSao",
+     "1",
+     "5",
+     "6",
+     "0",
+     "4",
+     "5",
+     "1",
+     "4"
+    ]
+   ],
+   "task": "`class {{C}}` có property `{{P}}` dùng field riêng `{{f}}`: trong `set`, nếu giá trị **nhỏ hơn {{lo}}** thì gán `{{lo}}`, **lớn hơn {{hi}}** thì gán `{{hi}}`, còn lại gán bình thường. Gán lần lượt `{{a}}`, `{{b}}`, `{{c}}` và in giá trị thực sự được lưu sau mỗi lần.",
+   "solution": "var o = new {{C}}();\no.{{P}} = {{a}};\nConsole.WriteLine($\"{{P}} = {o.{{P}}}\");\no.{{P}} = {{b}};\nConsole.WriteLine($\"{{P}} = {o.{{P}}}\");\no.{{P}} = {{c}};\nConsole.WriteLine($\"{{P}} = {o.{{P}}}\");\n\nclass {{C}}\n{\n    private int {{f}};\n    public int {{P}}\n    {\n        get => {{f}};\n        set\n        {\n            if (value < {{lo}}) {{f}} = {{lo}};\n            else if (value > {{hi}}) {{f}} = {{hi}};\n            else {{f}} = value;\n        }\n    }\n}",
+   "expect": "{{P}} = {{ra}}\n{{P}} = {{rb}}\n{{P}} = {{rc}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11b.3",
+   "type": "code",
+   "needs": [
+    "t11b"
+   ],
+   "lesson": "t11b",
+   "mix": false,
+   "title": "Property tính toán: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Property `=>` tính lại mỗi lần được đọc, nên đổi `{{B}}` thì `{{R}}` đổi theo."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "A",
+    "B",
+    "R",
+    "expr",
+    "a",
+    "b",
+    "b2",
+    "r1",
+    "r2"
+   ],
+   "vals": [
+    [
+     "hình chữ nhật",
+     "HinhChuNhat",
+     "Dai",
+     "Rong",
+     "DienTich",
+     "Dai * Rong",
+     "8",
+     "5",
+     "7",
+     "40",
+     "56"
+    ],
+    [
+     "dòng hóa đơn",
+     "DongHoaDon",
+     "DonGia",
+     "SoLuong",
+     "ThanhTien",
+     "DonGia * SoLuong",
+     "45000",
+     "2",
+     "5",
+     "90000",
+     "225000"
+    ],
+    [
+     "tài khoản game",
+     "NguoiChoi",
+     "Thang",
+     "Thua",
+     "TongTran",
+     "Thang + Thua",
+     "12",
+     "4",
+     "9",
+     "16",
+     "21"
+    ],
+    [
+     "thời gian",
+     "ThoiGian",
+     "Gio",
+     "Phut",
+     "TongPhut",
+     "Gio * 60 + Phut",
+     "2",
+     "15",
+     "45",
+     "135",
+     "165"
+    ],
+    [
+     "kho",
+     "Kho",
+     "Nhap",
+     "Xuat",
+     "Ton",
+     "Nhap - Xuat",
+     "500",
+     "120",
+     "380",
+     "380",
+     "120"
+    ],
+    [
+     "trận đấu",
+     "TranDau",
+     "BanThang",
+     "BanThua",
+     "HieuSo",
+     "BanThang - BanThua",
+     "3",
+     "1",
+     "4",
+     "2",
+     "-1"
+    ],
+    [
+     "lương",
+     "BangLuong",
+     "LuongCoBan",
+     "Thuong",
+     "TongLuong",
+     "LuongCoBan + Thuong",
+     "10000000",
+     "1500000",
+     "3000000",
+     "11500000",
+     "13000000"
+    ]
+   ],
+   "task": "`class {{C}}` có auto-property `{{A}}` và `{{B}}` (int) và property chỉ đọc tính toán `public int {{R}} => {{expr}};`. Tạo đối tượng {{what}} với `{{A}} = {{a}}`, `{{B}} = {{b}}` rồi in `{{R}}`; đổi `{{B}}` thành `{{b2}}` và in lại.",
+   "solution": "var o = new {{C}} { {{A}} = {{a}}, {{B}} = {{b}} };\nConsole.WriteLine($\"{{R}}: {o.{{R}}}\");\no.{{B}} = {{b2}};\nConsole.WriteLine($\"{{R}}: {o.{{R}}}\");\n\nclass {{C}}\n{\n    public int {{A}} { get; set; }\n    public int {{B}} { get; set; }\n    public int {{R}} => {{expr}};\n}",
+   "expect": "{{R}}: {{r1}}\n{{R}}: {{r2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11b.4",
+   "type": "code",
+   "needs": [
+    "t11b"
+   ],
+   "lesson": "t11b",
+   "mix": false,
+   "title": "Mã tự tăng bằng static: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`dem` là `static` nên dùng chung cho mọi đối tượng: `dem++; Ma = dem;`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "start",
+    "m1",
+    "a",
+    "m2",
+    "b",
+    "m3",
+    "c"
+   ],
+   "vals": [
+    [
+     "đơn hàng",
+     "DonHang",
+     "1000",
+     "1001",
+     "Ao thun",
+     "1002",
+     "Giay",
+     "1003",
+     "Balo"
+    ],
+    [
+     "vé xe",
+     "Ve",
+     "0",
+     "1",
+     "Lan",
+     "2",
+     "Minh",
+     "3",
+     "Hoa"
+    ],
+    [
+     "thành viên",
+     "ThanhVien",
+     "2025000",
+     "2025001",
+     "An",
+     "2025002",
+     "Binh",
+     "2025003",
+     "Chi"
+    ],
+    [
+     "hồ sơ",
+     "HoSo",
+     "500",
+     "501",
+     "Ho so A",
+     "502",
+     "Ho so B",
+     "503",
+     "Ho so C"
+    ],
+    [
+     "phiếu khám",
+     "PhieuKham",
+     "20",
+     "21",
+     "Ba Nam",
+     "22",
+     "Co Thu",
+     "23",
+     "Anh Duc"
+    ],
+    [
+     "ticket hỗ trợ",
+     "Ticket",
+     "9000",
+     "9001",
+     "Loi dang nhap",
+     "9002",
+     "Quen mat khau",
+     "9003",
+     "Doi email"
+    ],
+    [
+     "bài viết",
+     "BaiViet",
+     "41",
+     "42",
+     "Gioi thieu C#",
+     "43",
+     "Vong lap",
+     "44",
+     "Mang"
+    ]
+   ],
+   "task": "`class {{C}}` có `private static int dem = {{start}};`, property chỉ đọc `public int Ma { get; }` và `public string Ten { get; }`. Constructor nhận `ten`, tăng `dem` rồi gán `Ma = dem`. Tạo 3 {{what}} và in `<Ma> - <Ten>`.",
+   "solution": "var x1 = new {{C}}(\"{{a}}\");\nvar x2 = new {{C}}(\"{{b}}\");\nvar x3 = new {{C}}(\"{{c}}\");\nConsole.WriteLine($\"{x1.Ma} - {x1.Ten}\");\nConsole.WriteLine($\"{x2.Ma} - {x2.Ten}\");\nConsole.WriteLine($\"{x3.Ma} - {x3.Ten}\");\n\nclass {{C}}\n{\n    private static int dem = {{start}};\n    public int Ma { get; }\n    public string Ten { get; }\n\n    public {{C}}(string ten)\n    {\n        dem++;\n        Ma = dem;\n        Ten = ten;\n    }\n}",
+   "expect": "{{m1}} - {{a}}\n{{m2}} - {{b}}\n{{m3}} - {{c}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11b.5",
+   "type": "code",
+   "needs": [
+    "t11b"
+   ],
+   "lesson": "t11b",
+   "mix": false,
+   "title": "Đếm đối tượng bằng static: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Truy cập thành phần `static` qua tên class: `{{C}}.TongSo`."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "n",
+    "u"
+   ],
+   "vals": [
+    [
+     "khách truy cập",
+     "KhachTruyCap",
+     "7",
+     "khach"
+    ],
+    [
+     "viên đạn trong game",
+     "VienDan",
+     "12",
+     "vien dan"
+    ],
+    [
+     "tin nhắn",
+     "TinNhan",
+     "5",
+     "tin nhan"
+    ],
+    [
+     "ô cửa sổ",
+     "CuaSo",
+     "3",
+     "cua so"
+    ],
+    [
+     "con zombie",
+     "Zombie",
+     "20",
+     "zombie"
+    ],
+    [
+     "kết nối",
+     "KetNoi",
+     "4",
+     "ket noi"
+    ],
+    [
+     "hóa đơn",
+     "HoaDon",
+     "9",
+     "hoa don"
+    ]
+   ],
+   "task": "`class {{C}}` có `public static int TongSo = 0;` và constructor tăng `TongSo` lên 1. Tạo {{n}} {{what}} bằng vòng `for`, rồi in `{{C}}.TongSo`.",
+   "solution": "for (int i = 0; i < {{n}}; i++)\n{\n    new {{C}}();\n}\nConsole.WriteLine($\"Da tao {{{C}}.TongSo} {{u}}\");\nConsole.WriteLine($\"TongSo = {{{C}}.TongSo}\");\n\nclass {{C}}\n{\n    public static int TongSo = 0;\n    public {{C}}() { TongSo++; }\n}",
+   "expect": "Da tao {{n}} {{u}}\nTongSo = {{n}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11b.6",
+   "type": "code",
+   "needs": [
+    "t11b"
+   ],
+   "lesson": "t11b",
+   "mix": false,
+   "title": "Phương thức static tiện ích: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Không cần `new`: gọi trực tiếp `{{C}}.{{fn}}({{a}})`."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "K",
+    "kv",
+    "fn",
+    "expr",
+    "a",
+    "b",
+    "ra",
+    "rb"
+   ],
+   "vals": [
+    [
+     "đổi giờ",
+     "ThoiGian",
+     "PhutMoiGio",
+     "60",
+     "RaPhut",
+     "x * PhutMoiGio",
+     "3",
+     "8",
+     "180",
+     "480"
+    ],
+    [
+     "tính thuế",
+     "Thue",
+     "PhanTram",
+     "10",
+     "TienThue",
+     "x * PhanTram / 100",
+     "250000",
+     "1990000",
+     "25000",
+     "199000"
+    ],
+    [
+     "đổi tiền",
+     "TyGia",
+     "VndMoiUsd",
+     "25400",
+     "RaVnd",
+     "x * VndMoiUsd",
+     "20",
+     "150",
+     "508000",
+     "3810000"
+    ],
+    [
+     "tính điểm thưởng",
+     "DiemThuong",
+     "DiemMoiNghin",
+     "2",
+     "TinhDiem",
+     "x / 1000 * DiemMoiNghin",
+     "356000",
+     "89000",
+     "712",
+     "178"
+    ],
+    [
+     "đổi tuần",
+     "Lich",
+     "NgayMoiTuan",
+     "7",
+     "RaNgay",
+     "x * NgayMoiTuan",
+     "4",
+     "52",
+     "28",
+     "364"
+    ],
+    [
+     "phí ship",
+     "VanChuyen",
+     "PhiMoiKm",
+     "5000",
+     "TinhPhi",
+     "x * PhiMoiKm + 15000",
+     "3",
+     "12",
+     "30000",
+     "75000"
+    ],
+    [
+     "đổi ra giây",
+     "DongHo",
+     "GiayMoiPhut",
+     "60",
+     "RaGiay",
+     "x * GiayMoiPhut",
+     "15",
+     "90",
+     "900",
+     "5400"
+    ]
+   ],
+   "task": "Tạo `static class {{C}}` có `public const int {{K}} = {{kv}};` và phương thức `public static int {{fn}}(int x) => {{expr}};`. Gọi `{{C}}.{{fn}}` cho `{{a}}` và `{{b}}`.",
+   "solution": "Console.WriteLine($\"{{fn}}({{a}}) = {{{C}}.{{fn}}({{a}})}\");\nConsole.WriteLine($\"{{fn}}({{b}}) = {{{C}}.{{fn}}({{b}})}\");\n\nstatic class {{C}}\n{\n    public const int {{K}} = {{kv}};\n    public static int {{fn}}(int x) => {{expr}};\n}",
+   "expect": "{{fn}}({{a}}) = {{ra}}\n{{fn}}({{b}}) = {{rb}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11b.7",
+   "type": "fix",
+   "needs": [
+    "t11b"
+   ],
+   "lesson": "t11b",
+   "mix": false,
+   "title": "Sửa lỗi gán property chỉ đọc: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Property `{ get; }` chỉ gán được trong constructor."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "P",
+    "label",
+    "v",
+    "p"
+   ],
+   "vals": [
+    [
+     "mã CCCD",
+     "CongDan",
+     "SoCccd",
+     "CCCD",
+     "079090001234",
+     "soCccd"
+    ],
+    [
+     "số hiệu chuyến bay",
+     "ChuyenBay",
+     "SoHieu",
+     "Chuyen bay",
+     "VN123",
+     "soHieu"
+    ],
+    [
+     "mã sinh viên",
+     "SinhVien",
+     "Mssv",
+     "MSSV",
+     "22110345",
+     "mssv"
+    ],
+    [
+     "số serial",
+     "ThietBi",
+     "Serial",
+     "Serial",
+     "SN-88421",
+     "serial"
+    ],
+    [
+     "mã đơn",
+     "DonHang",
+     "MaDon",
+     "Ma don",
+     "DH2026-001",
+     "maDon"
+    ],
+    [
+     "biển số",
+     "Xe",
+     "BienSo",
+     "Bien so",
+     "59X1-23456",
+     "bienSo"
+    ],
+    [
+     "ISBN",
+     "Sach",
+     "Isbn",
+     "ISBN",
+     "978-0062316097",
+     "isbn"
+    ]
+   ],
+   "task": "`{{C}}` có property chỉ đọc `{{P}}` (`{ get; }`), nhưng code chính lại gán `{{P}}` bằng object initializer nên không biên dịch. **Giữ property chỉ đọc**, thêm constructor nhận giá trị và sửa code tạo đối tượng.",
+   "starter": "var x = new {{C}} { {{P}} = \"{{v}}\" };\nConsole.WriteLine($\"{{label}}: {x.{{P}}}\");\n\nclass {{C}}\n{\n    public string {{P}} { get; }\n}",
+   "solution": "var x = new {{C}}(\"{{v}}\");\nConsole.WriteLine($\"{{label}}: {x.{{P}}}\");\n\nclass {{C}}\n{\n    public string {{P}} { get; }\n\n    public {{C}}(string {{p}})\n    {\n        {{P}} = {{p}};\n    }\n}",
+   "expect": "{{label}}: {{v}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11a.3",
+   "type": "code",
+   "needs": [
+    "t11a"
+   ],
+   "lesson": "t11a",
+   "mix": false,
+   "title": "Đối tượng có trạng thái: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`if (x > {{f}}) Console.WriteLine(\"{{fail}}\"); else {{f}} -= x;`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "f",
+    "inc",
+    "dec",
+    "fail",
+    "label",
+    "s",
+    "a",
+    "b",
+    "c",
+    "final"
+   ],
+   "vals": [
+    [
+     "tài khoản ngân hàng",
+     "TaiKhoan",
+     "soDu",
+     "Gui",
+     "Rut",
+     "Khong du so du",
+     "So du",
+     "500",
+     "300",
+     "600",
+     "400",
+     "200"
+    ],
+    [
+     "bình nước",
+     "BinhNuoc",
+     "luong",
+     "Do",
+     "Uong",
+     "Khong du nuoc",
+     "Con lai (ml)",
+     "200",
+     "300",
+     "450",
+     "100",
+     "50"
+    ],
+    [
+     "kho hàng",
+     "Kho",
+     "ton",
+     "Nhap",
+     "Xuat",
+     "Khong du hang",
+     "Ton kho",
+     "40",
+     "60",
+     "70",
+     "50",
+     "30"
+    ],
+    [
+     "ví điểm thưởng",
+     "ViDiem",
+     "diem",
+     "Cong",
+     "Doi",
+     "Khong du diem",
+     "Diem",
+     "1200",
+     "300",
+     "1000",
+     "800",
+     "500"
+    ],
+    [
+     "pin xe điện",
+     "PinXe",
+     "pin",
+     "Sac",
+     "ChayXe",
+     "Khong du pin",
+     "Pin (%)",
+     "30",
+     "50",
+     "60",
+     "40",
+     "20"
+    ],
+    [
+     "thẻ xe buýt",
+     "TheXe",
+     "soLuot",
+     "NapLuot",
+     "QuetThe",
+     "Het luot",
+     "So luot",
+     "5",
+     "10",
+     "12",
+     "5",
+     "3"
+    ],
+    [
+     "ngân sách dự án",
+     "NganSach",
+     "con",
+     "BoSung",
+     "Chi",
+     "Vuot ngan sach",
+     "Con lai",
+     "100",
+     "50",
+     "130",
+     "30",
+     "20"
+    ]
+   ],
+   "task": "`class {{C}}` có field `private int {{f}}` (khởi tạo qua constructor), phương thức `{{inc}}(int x)` cộng thêm, và `{{dec}}(int x)` trừ đi — nhưng nếu không đủ thì in `{{fail}}` và không trừ. Phương thức `In()` in `{{label}}: <giá trị>`.\nChạy: tạo với `{{s}}`, `{{inc}}({{a}})`, `{{dec}}({{b}})`, `{{dec}}({{c}})`, rồi `In()`.",
+   "solution": "var o = new {{C}}({{s}});\no.{{inc}}({{a}});\no.{{dec}}({{b}});\no.{{dec}}({{c}});\no.In();\n\nclass {{C}}\n{\n    private int {{f}};\n\n    public {{C}}(int {{f}})\n    {\n        this.{{f}} = {{f}};\n    }\n\n    public void {{inc}}(int x)\n    {\n        {{f}} += x;\n    }\n\n    public void {{dec}}(int x)\n    {\n        if (x > {{f}})\n            Console.WriteLine(\"{{fail}}\");\n        else\n            {{f}} -= x;\n    }\n\n    public void In()\n    {\n        Console.WriteLine($\"{{label}}: {{{f}}}\");\n    }\n}",
+   "expect": "{{fail}}\n{{label}}: {{final}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r11x.1",
+   "type": "code",
+   "needs": [
+    "t10a",
+    "t11a",
+    "t11b"
+   ],
+   "lesson": "t11b",
+   "mix": true,
+   "title": "Tổng hợp L11 · Giỏ hàng {{shop}}",
+   "difficulty": 3,
+   "hints": [
+    "`foreach (var m in gio.DanhSach)` — cho `GioHang` một property `public List<MatHang> DanhSach { get; } = new();`"
+   ],
+   "vars": [
+    "shop",
+    "items_t",
+    "l1",
+    "l2",
+    "l3",
+    "tot",
+    "adds"
+   ],
+   "vals": [
+    [
+     "nhà sách",
+     "Sach C# (150000 x 1), So tay (35000 x 3), But (10000 x 5)",
+     "Sach C# x1 = 150,000",
+     "So tay x3 = 105,000",
+     "But x5 = 50,000",
+     "305,000",
+     "gio.Them(new MatHang { Ten = \"Sach C#\", DonGia = 150000, SoLuong = 1 }); gio.Them(new MatHang { Ten = \"So tay\", DonGia = 35000, SoLuong = 3 }); gio.Them(new MatHang { Ten = \"But\", DonGia = 10000, SoLuong = 5 });"
+    ],
+    [
+     "tạp hóa",
+     "Gao (80000 x 2), Trung (35000 x 1), Sua (32000 x 4)",
+     "Gao x2 = 160,000",
+     "Trung x1 = 35,000",
+     "Sua x4 = 128,000",
+     "323,000",
+     "gio.Them(new MatHang { Ten = \"Gao\", DonGia = 80000, SoLuong = 2 }); gio.Them(new MatHang { Ten = \"Trung\", DonGia = 35000, SoLuong = 1 }); gio.Them(new MatHang { Ten = \"Sua\", DonGia = 32000, SoLuong = 4 });"
+    ],
+    [
+     "điện máy",
+     "Quat (450000 x 2), Den (89000 x 3), O cam (145000 x 1)",
+     "Quat x2 = 900,000",
+     "Den x3 = 267,000",
+     "O cam x1 = 145,000",
+     "1,312,000",
+     "gio.Them(new MatHang { Ten = \"Quat\", DonGia = 450000, SoLuong = 2 }); gio.Them(new MatHang { Ten = \"Den\", DonGia = 89000, SoLuong = 3 }); gio.Them(new MatHang { Ten = \"O cam\", DonGia = 145000, SoLuong = 1 });"
+    ],
+    [
+     "quán cà phê",
+     "Bac xiu (29000 x 3), Tra dao (35000 x 2), Banh (25000 x 2)",
+     "Bac xiu x3 = 87,000",
+     "Tra dao x2 = 70,000",
+     "Banh x2 = 50,000",
+     "207,000",
+     "gio.Them(new MatHang { Ten = \"Bac xiu\", DonGia = 29000, SoLuong = 3 }); gio.Them(new MatHang { Ten = \"Tra dao\", DonGia = 35000, SoLuong = 2 }); gio.Them(new MatHang { Ten = \"Banh\", DonGia = 25000, SoLuong = 2 });"
+    ],
+    [
+     "thời trang",
+     "Ao (149000 x 2), Quan (299000 x 1), Mu (89000 x 1)",
+     "Ao x2 = 298,000",
+     "Quan x1 = 299,000",
+     "Mu x1 = 89,000",
+     "686,000",
+     "gio.Them(new MatHang { Ten = \"Ao\", DonGia = 149000, SoLuong = 2 }); gio.Them(new MatHang { Ten = \"Quan\", DonGia = 299000, SoLuong = 1 }); gio.Them(new MatHang { Ten = \"Mu\", DonGia = 89000, SoLuong = 1 });"
+    ],
+    [
+     "văn phòng",
+     "Giay A4 (75000 x 4), Ghim (12000 x 2), Kep (25000 x 3)",
+     "Giay A4 x4 = 300,000",
+     "Ghim x2 = 24,000",
+     "Kep x3 = 75,000",
+     "399,000",
+     "gio.Them(new MatHang { Ten = \"Giay A4\", DonGia = 75000, SoLuong = 4 }); gio.Them(new MatHang { Ten = \"Ghim\", DonGia = 12000, SoLuong = 2 }); gio.Them(new MatHang { Ten = \"Kep\", DonGia = 25000, SoLuong = 3 });"
+    ],
+    [
+     "trái cây",
+     "Xoai (45000 x 2), Nho (120000 x 1), Cam (32000 x 3)",
+     "Xoai x2 = 90,000",
+     "Nho x1 = 120,000",
+     "Cam x3 = 96,000",
+     "306,000",
+     "gio.Them(new MatHang { Ten = \"Xoai\", DonGia = 45000, SoLuong = 2 }); gio.Them(new MatHang { Ten = \"Nho\", DonGia = 120000, SoLuong = 1 }); gio.Them(new MatHang { Ten = \"Cam\", DonGia = 32000, SoLuong = 3 });"
+    ]
+   ],
+   "task": "Giỏ hàng {{shop}}:\n- `class MatHang` có `Ten`, `DonGia`, `SoLuong` (auto-property) và property tính `ThanhTien => DonGia * SoLuong`.\n- `class GioHang` có `List<MatHang>` riêng, phương thức `Them(MatHang m)`, property `Tong` (cộng ThanhTien) và `static int SoGioDaTao` tăng trong constructor.\nThêm 3 món: {{items_t}}. In từng dòng `<Ten> x<SoLuong> = <ThanhTien>` (`:N0`), dòng tổng và số giỏ đã tạo (tạo thêm một giỏ trống để thấy con số 2).",
+   "solution": "var gio = new GioHang();\n{{adds}}\nforeach (var m in gio.DanhSach)\n{\n    Console.WriteLine($\"{m.Ten} x{m.SoLuong} = {m.ThanhTien:N0}\");\n}\nConsole.WriteLine($\"Tong: {gio.Tong:N0}\");\nvar gioTrong = new GioHang();\nConsole.WriteLine($\"So gio da tao: {GioHang.SoGioDaTao}\");\n\nclass MatHang\n{\n    public string Ten { get; set; }\n    public int DonGia { get; set; }\n    public int SoLuong { get; set; }\n    public int ThanhTien => DonGia * SoLuong;\n}\n\nclass GioHang\n{\n    public static int SoGioDaTao = 0;\n    public List<MatHang> DanhSach { get; } = new List<MatHang>();\n\n    public GioHang() { SoGioDaTao++; }\n\n    public void Them(MatHang m) => DanhSach.Add(m);\n\n    public int Tong\n    {\n        get\n        {\n            int s = 0;\n            foreach (var m in DanhSach) s += m.ThanhTien;\n            return s;\n        }\n    }\n}",
+   "expect": "{{l1}}\n{{l2}}\n{{l3}}\nTong: {{tot}}\nSo gio da tao: 2",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12a.1",
+   "type": "code",
+   "needs": [
+    "t12a"
+   ],
+   "lesson": "t12a",
+   "mix": false,
+   "title": "Kế thừa và đa hình: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Constructor con: `public {{D1}}(string ten) : base(ten) { }`",
+    "Cùng lời gọi `x.{{v}}()` nhưng mỗi đối tượng chạy phiên bản của class thật của nó."
+   ],
+   "vars": [
+    "what",
+    "B",
+    "v",
+    "bm",
+    "D1",
+    "D2",
+    "m1",
+    "m2",
+    "n1",
+    "n2"
+   ],
+   "vals": [
+    [
+     "động vật",
+     "DongVat",
+     "Keu",
+     "...",
+     "Cho",
+     "Meo",
+     "Gau gau!",
+     "Meo meo!",
+     "Lu",
+     "Mun"
+    ],
+    [
+     "phương tiện",
+     "PhuongTien",
+     "DiChuyen",
+     "Di chuyen",
+     "XeDap",
+     "OTo",
+     "Dap pedal",
+     "Chay bang xang",
+     "Xe cua Lan",
+     "Xe cua Minh"
+    ],
+    [
+     "nhân viên",
+     "NhanVien",
+     "LamViec",
+     "Lam viec",
+     "LapTrinhVien",
+     "ThietKe",
+     "Viet code",
+     "Ve giao dien",
+     "Tuan",
+     "Vy"
+    ],
+    [
+     "nhạc cụ",
+     "NhacCu",
+     "Choi",
+     "Phat am",
+     "Guitar",
+     "Trong",
+     "Tung tung",
+     "Bum bum",
+     "Guitar go",
+     "Trong jazz"
+    ],
+    [
+     "thông báo",
+     "ThongBao",
+     "Gui",
+     "Gui thong bao",
+     "Email",
+     "Sms",
+     "Gui qua email",
+     "Gui tin nhan",
+     "TB1",
+     "TB2"
+    ],
+    [
+     "nhân vật game",
+     "NhanVat",
+     "TanCong",
+     "Tan cong",
+     "HiepSi",
+     "PhapSu",
+     "Chem kiem",
+     "Phong cau lua",
+     "Arthur",
+     "Merlin"
+    ],
+    [
+     "thiết bị",
+     "ThietBi",
+     "Bat",
+     "Bat",
+     "Den",
+     "Quat",
+     "Sang len",
+     "Quay canh",
+     "Den ban",
+     "Quat tran"
+    ],
+    [
+     "món ăn",
+     "MonAn",
+     "CheBien",
+     "Nau",
+     "Pho",
+     "BanhMi",
+     "Ham xuong 8 tieng",
+     "Nuong vo gion",
+     "Pho bo",
+     "Banh mi thit"
+    ]
+   ],
+   "task": "Viết `class {{B}}` có property `Ten` (gán qua constructor) và `public virtual void {{v}}()` in `<Ten>: {{bm}}`. Hai class con `{{D1}}`, `{{D2}}` gọi `base(ten)` và `override` để in `{{m1}}` / `{{m2}}`. Tạo mảng `{{B}}[]` gồm `{{D1}}(\"{{n1}}\")`, `{{D2}}(\"{{n2}}\")`, `{{B}}(\"Khac\")` rồi gọi `{{v}}()` cho từng phần tử.",
+   "solution": "{{B}}[] ds = { new {{D1}}(\"{{n1}}\"), new {{D2}}(\"{{n2}}\"), new {{B}}(\"Khac\") };\nforeach ({{B}} x in ds) x.{{v}}();\n\nclass {{B}}\n{\n    public string Ten { get; }\n    public {{B}}(string ten) { Ten = ten; }\n    public virtual void {{v}}() => Console.WriteLine($\"{Ten}: {{bm}}\");\n}\n\nclass {{D1}} : {{B}}\n{\n    public {{D1}}(string ten) : base(ten) { }\n    public override void {{v}}() => Console.WriteLine($\"{Ten}: {{m1}}\");\n}\n\nclass {{D2}} : {{B}}\n{\n    public {{D2}}(string ten) : base(ten) { }\n    public override void {{v}}() => Console.WriteLine($\"{Ten}: {{m2}}\");\n}",
+   "expect": "{{n1}}: {{m1}}\n{{n2}}: {{m2}}\nKhac: {{bm}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12a.2",
+   "type": "code",
+   "needs": [
+    "t12a"
+   ],
+   "lesson": "t12a",
+   "mix": false,
+   "title": "Gọi lại phương thức cha bằng base: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`public override string MoTa() => base.MoTa() + $\" - {{pl}}: {{{P}}}\";`"
+   ],
+   "vars": [
+    "what",
+    "B",
+    "D1",
+    "P",
+    "pl",
+    "n2",
+    "n1",
+    "pv",
+    "p"
+   ],
+   "vals": [
+    [
+     "động vật",
+     "DongVat",
+     "Cho",
+     "SoChan",
+     "so chan",
+     "Mun",
+     "Lu",
+     "4",
+     "soChan"
+    ],
+    [
+     "phương tiện",
+     "PhuongTien",
+     "XeDap",
+     "SoBanh",
+     "so banh",
+     "Xe cua Minh",
+     "Xe cua Lan",
+     "2",
+     "soBanh"
+    ],
+    [
+     "nhân viên",
+     "NhanVien",
+     "LapTrinhVien",
+     "NamKinhNghiem",
+     "kinh nghiem",
+     "Vy",
+     "Tuan",
+     "5",
+     "namKinhNghiem"
+    ],
+    [
+     "nhạc cụ",
+     "NhacCu",
+     "Guitar",
+     "SoDay",
+     "so day",
+     "Trong jazz",
+     "Guitar go",
+     "6",
+     "soDay"
+    ],
+    [
+     "thông báo",
+     "ThongBao",
+     "Email",
+     "DoUuTien",
+     "uu tien",
+     "TB2",
+     "TB1",
+     "1",
+     "doUuTien"
+    ],
+    [
+     "nhân vật game",
+     "NhanVat",
+     "HiepSi",
+     "CapDo",
+     "cap do",
+     "Merlin",
+     "Arthur",
+     "30",
+     "capDo"
+    ],
+    [
+     "thiết bị",
+     "ThietBi",
+     "Den",
+     "CongSuat",
+     "cong suat",
+     "Quat tran",
+     "Den ban",
+     "60",
+     "congSuat"
+    ]
+   ],
+   "task": "`class {{B}}` có `Ten` và `public virtual string MoTa() => $\"{{B}} {Ten}\";`. Class con `{{D1}}` có thêm property `{{P}}` (int, gán qua constructor) và `override MoTa()` trả về **mô tả của cha** cộng thêm ` - {{pl}}: <{{P}}>` (dùng `base.MoTa()`). In mô tả của một `{{B}}(\"{{n2}}\")` và một `{{D1}}(\"{{n1}}\", {{pv}})`.",
+   "solution": "Console.WriteLine(new {{B}}(\"{{n2}}\").MoTa());\nConsole.WriteLine(new {{D1}}(\"{{n1}}\", {{pv}}).MoTa());\n\nclass {{B}}\n{\n    public string Ten { get; }\n    public {{B}}(string ten) { Ten = ten; }\n    public virtual string MoTa() => $\"{{B}} {Ten}\";\n}\n\nclass {{D1}} : {{B}}\n{\n    public int {{P}} { get; }\n    public {{D1}}(string ten, int {{p}}) : base(ten) { {{P}} = {{p}}; }\n    public override string MoTa() => base.MoTa() + $\" - {{pl}}: {{{P}}}\";\n}",
+   "expect": "{{B}} {{n2}}\n{{B}} {{n1}} - {{pl}}: {{pv}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12a.3",
+   "type": "code",
+   "needs": [
+    "t12a"
+   ],
+   "lesson": "t12a",
+   "mix": false,
+   "title": "Tính lương đa hình: {{what}}",
+   "difficulty": 3,
+   "hints": [
+    "`foreach (NhanVien nv in ds) { int l = nv.TinhLuong(); ... }`"
+   ],
+   "vars": [
+    "what",
+    "base",
+    "D1",
+    "bonus",
+    "D2",
+    "hours",
+    "rate",
+    "n0",
+    "n1",
+    "n2",
+    "s1",
+    "s2",
+    "s3",
+    "tot"
+   ],
+   "vals": [
+    [
+     "công ty phần mềm",
+     "15000000",
+     "QuanLy",
+     "5000000",
+     "ThucTapSinh",
+     "120",
+     "40000",
+     "Hung",
+     "Thao",
+     "Khoa",
+     "15000000",
+     "20000000",
+     "4800000",
+     "39800000"
+    ],
+    [
+     "nhà hàng",
+     "9000000",
+     "BepTruong",
+     "4000000",
+     "PhucVuTheoGio",
+     "160",
+     "25000",
+     "Lan",
+     "Son",
+     "Vy",
+     "9000000",
+     "13000000",
+     "4000000",
+     "26000000"
+    ],
+    [
+     "cửa hàng",
+     "8000000",
+     "TruongCa",
+     "2000000",
+     "BanThoiGian",
+     "90",
+     "30000",
+     "Minh",
+     "Hoa",
+     "Tuan",
+     "8000000",
+     "10000000",
+     "2700000",
+     "20700000"
+    ],
+    [
+     "trường học",
+     "12000000",
+     "ToTruong",
+     "3000000",
+     "GiaoVienThinhGiang",
+     "48",
+     "200000",
+     "Co Thu",
+     "Thay Nam",
+     "Co Mai",
+     "12000000",
+     "15000000",
+     "9600000",
+     "36600000"
+    ],
+    [
+     "xưởng may",
+     "7500000",
+     "ToTruong",
+     "1500000",
+     "CongNhanTheoGio",
+     "200",
+     "28000",
+     "Chi Ba",
+     "Anh Bay",
+     "Em Tam",
+     "7500000",
+     "9000000",
+     "5600000",
+     "22100000"
+    ],
+    [
+     "bệnh viện",
+     "20000000",
+     "TruongKhoa",
+     "10000000",
+     "BacSiTrucTheoGio",
+     "60",
+     "300000",
+     "BS An",
+     "BS Binh",
+     "BS Chi",
+     "20000000",
+     "30000000",
+     "18000000",
+     "68000000"
+    ],
+    [
+     "studio",
+     "18000000",
+     "GiamDocSangTao",
+     "6000000",
+     "Freelancer",
+     "75",
+     "150000",
+     "Duc",
+     "Linh",
+     "Phat",
+     "18000000",
+     "24000000",
+     "11250000",
+     "53250000"
+    ]
+   ],
+   "task": "`class NhanVien` có `Ten`, `virtual int TinhLuong()` trả `{{base}}`. `class {{D1}}` override: lương cơ bản (`base.TinhLuong()`) + thưởng `{{bonus}}`. `class {{D2}}` override: `{{hours}}` giờ × `{{rate}}`. Tạo `List<NhanVien>` gồm một người mỗi loại ({{n0}}, {{n1}}, {{n2}}), in lương từng người và tổng.",
+   "solution": "var ds = new List<NhanVien> { new NhanVien(\"{{n0}}\"), new {{D1}}(\"{{n1}}\"), new {{D2}}(\"{{n2}}\") };\nint tong = 0;\nforeach (NhanVien nv in ds)\n{\n    int l = nv.TinhLuong();\n    Console.WriteLine($\"{nv.Ten}: {l}\");\n    tong += l;\n}\nConsole.WriteLine($\"Tong: {tong}\");\n\nclass NhanVien\n{\n    public string Ten { get; }\n    public NhanVien(string ten) { Ten = ten; }\n    public virtual int TinhLuong() => {{base}};\n}\n\nclass {{D1}} : NhanVien\n{\n    public {{D1}}(string ten) : base(ten) { }\n    public override int TinhLuong() => base.TinhLuong() + {{bonus}};\n}\n\nclass {{D2}} : NhanVien\n{\n    public {{D2}}(string ten) : base(ten) { }\n    public override int TinhLuong() => {{hours}} * {{rate}};\n}",
+   "expect": "{{n0}}: {{s1}}\n{{n1}}: {{s2}}\n{{n2}}: {{s3}}\nTong: {{tot}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12a.4",
+   "type": "fix",
+   "needs": [
+    "t12a"
+   ],
+   "lesson": "t12a",
+   "mix": false,
+   "title": "Sửa lỗi quên override: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`new` chỉ **che** phương thức cha; gọi qua biến kiểu `{{B}}` vẫn chạy bản của cha. Cần từ khóa nào để ghi đè?"
+   ],
+   "vars": [
+    "what",
+    "n1",
+    "m1",
+    "n2",
+    "m2",
+    "B",
+    "D1",
+    "D2",
+    "v",
+    "bm"
+   ],
+   "vals": [
+    [
+     "động vật",
+     "Lu",
+     "Gau gau!",
+     "Mun",
+     "Meo meo!",
+     "DongVat",
+     "Cho",
+     "Meo",
+     "Keu",
+     "..."
+    ],
+    [
+     "phương tiện",
+     "Xe cua Lan",
+     "Dap pedal",
+     "Xe cua Minh",
+     "Chay bang xang",
+     "PhuongTien",
+     "XeDap",
+     "OTo",
+     "DiChuyen",
+     "Di chuyen"
+    ],
+    [
+     "nhân viên",
+     "Tuan",
+     "Viet code",
+     "Vy",
+     "Ve giao dien",
+     "NhanVien",
+     "LapTrinhVien",
+     "ThietKe",
+     "LamViec",
+     "Lam viec"
+    ],
+    [
+     "nhạc cụ",
+     "Guitar go",
+     "Tung tung",
+     "Trong jazz",
+     "Bum bum",
+     "NhacCu",
+     "Guitar",
+     "Trong",
+     "Choi",
+     "Phat am"
+    ],
+    [
+     "thông báo",
+     "TB1",
+     "Gui qua email",
+     "TB2",
+     "Gui tin nhan",
+     "ThongBao",
+     "Email",
+     "Sms",
+     "Gui",
+     "Gui thong bao"
+    ],
+    [
+     "nhân vật game",
+     "Arthur",
+     "Chem kiem",
+     "Merlin",
+     "Phong cau lua",
+     "NhanVat",
+     "HiepSi",
+     "PhapSu",
+     "TanCong",
+     "Tan cong"
+    ],
+    [
+     "thiết bị",
+     "Den ban",
+     "Sang len",
+     "Quat tran",
+     "Quay canh",
+     "ThietBi",
+     "Den",
+     "Quat",
+     "Bat",
+     "Bat"
+    ]
+   ],
+   "task": "Chương trình {{what}} chạy được nhưng mọi đối tượng đều in câu của **lớp cha**, vì class con viết phương thức mới mà không ghi đè. Sửa để in đúng (đa hình).",
+   "starter": "{{B}}[] ds = { new {{D1}}(\"{{n1}}\"), new {{D2}}(\"{{n2}}\") };\nforeach ({{B}} x in ds) x.{{v}}();\n\nclass {{B}}\n{\n    public string Ten { get; }\n    public {{B}}(string ten) { Ten = ten; }\n    public virtual void {{v}}() => Console.WriteLine($\"{Ten}: {{bm}}\");\n}\n\nclass {{D1}} : {{B}}\n{\n    public {{D1}}(string ten) : base(ten) { }\n    public new void {{v}}() => Console.WriteLine($\"{Ten}: {{m1}}\");\n}\n\nclass {{D2}} : {{B}}\n{\n    public {{D2}}(string ten) : base(ten) { }\n    public new void {{v}}() => Console.WriteLine($\"{Ten}: {{m2}}\");\n}",
+   "solution": "{{B}}[] ds = { new {{D1}}(\"{{n1}}\"), new {{D2}}(\"{{n2}}\") };\nforeach ({{B}} x in ds) x.{{v}}();\n\nclass {{B}}\n{\n    public string Ten { get; }\n    public {{B}}(string ten) { Ten = ten; }\n    public virtual void {{v}}() => Console.WriteLine($\"{Ten}: {{bm}}\");\n}\n\nclass {{D1}} : {{B}}\n{\n    public {{D1}}(string ten) : base(ten) { }\n    public override void {{v}}() => Console.WriteLine($\"{Ten}: {{m1}}\");\n}\n\nclass {{D2}} : {{B}}\n{\n    public {{D2}}(string ten) : base(ten) { }\n    public override void {{v}}() => Console.WriteLine($\"{Ten}: {{m2}}\");\n}",
+   "expect": "{{n1}}: {{m1}}\n{{n2}}: {{m2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12a.5",
+   "type": "code",
+   "needs": [
+    "t12a"
+   ],
+   "lesson": "t12a",
+   "mix": false,
+   "title": "Kế thừa nhiều tầng: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Class `{{Cc}}` gọi `base.MoTa()` sẽ chạy bản của `{{Bc}}`, và bản đó lại gọi bản của `{{A}}`."
+   ],
+   "vars": [
+    "what",
+    "A",
+    "Bc",
+    "Cc",
+    "a",
+    "b",
+    "c"
+   ],
+   "vals": [
+    [
+     "phương tiện",
+     "PhuongTien",
+     "OTo",
+     "OToDien",
+     "Phuong tien",
+     "O to",
+     "O to dien"
+    ],
+    [
+     "động vật",
+     "DongVat",
+     "ThuCung",
+     "Meo",
+     "Dong vat",
+     "Thu cung",
+     "Meo"
+    ],
+    [
+     "tài khoản",
+     "TaiKhoan",
+     "TaiKhoanTietKiem",
+     "TietKiemCoKyHan",
+     "Tai khoan",
+     "Tiet kiem",
+     "Co ky han"
+    ],
+    [
+     "thiết bị",
+     "ThietBi",
+     "DienThoai",
+     "DienThoaiGap",
+     "Thiet bi",
+     "Dien thoai",
+     "Man hinh gap"
+    ],
+    [
+     "tài liệu",
+     "TaiLieu",
+     "BaoCao",
+     "BaoCaoTaiChinh",
+     "Tai lieu",
+     "Bao cao",
+     "Tai chinh"
+    ],
+    [
+     "nhân sự",
+     "Nguoi",
+     "NhanVien",
+     "TruongPhong",
+     "Nguoi",
+     "Nhan vien",
+     "Truong phong"
+    ],
+    [
+     "đồ uống",
+     "DoUong",
+     "CaPhe",
+     "CaPheSua",
+     "Do uong",
+     "Ca phe",
+     "Ca phe sua"
+    ]
+   ],
+   "task": "Ba tầng kế thừa {{what}}: `{{A}}` → `{{Bc}}` → `{{Cc}}`. Mỗi class có `virtual`/`override string MoTa()`: `{{A}}` trả `\"{{a}}\"`, `{{Bc}}` trả `base.MoTa() + \" > {{b}}\"`, `{{Cc}}` trả `base.MoTa() + \" > {{c}}\"`. In `MoTa()` của một đối tượng mỗi loại.",
+   "solution": "Console.WriteLine(new {{A}}().MoTa());\nConsole.WriteLine(new {{Bc}}().MoTa());\nConsole.WriteLine(new {{Cc}}().MoTa());\n\nclass {{A}}\n{\n    public virtual string MoTa() => \"{{a}}\";\n}\n\nclass {{Bc}} : {{A}}\n{\n    public override string MoTa() => base.MoTa() + \" > {{b}}\";\n}\n\nclass {{Cc}} : {{Bc}}\n{\n    public override string MoTa() => base.MoTa() + \" > {{c}}\";\n}",
+   "expect": "{{a}}\n{{a}} > {{b}}\n{{a}} > {{b}} > {{c}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12a.6",
+   "type": "code",
+   "needs": [
+    "t12a"
+   ],
+   "lesson": "t12a",
+   "mix": false,
+   "title": "Field protected: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`protected` cho phép class con dùng field của cha, nhưng code bên ngoài thì không."
+   ],
+   "vars": [
+    "what",
+    "B",
+    "f",
+    "s",
+    "label",
+    "D1",
+    "m",
+    "desc",
+    "e",
+    "body"
+   ],
+   "vals": [
+    [
+     "nhân vật game",
+     "NhanVat",
+     "mau",
+     "100",
+     "Mau",
+     "ChienBinh",
+     "UongThuoc",
+     "cộng 25",
+     "150",
+     "mau += 25;"
+    ],
+    [
+     "tài khoản",
+     "TaiKhoan",
+     "diem",
+     "500",
+     "Diem",
+     "TaiKhoanVip",
+     "NhanThuong",
+     "nhân đôi",
+     "2000",
+     "diem *= 2;"
+    ],
+    [
+     "xe",
+     "Xe",
+     "taiTrong",
+     "1000",
+     "Tai trong (kg)",
+     "XeTai",
+     "ChatHang",
+     "cộng 750",
+     "2500",
+     "taiTrong += 750;"
+    ],
+    [
+     "pin",
+     "Pin",
+     "phanTram",
+     "20",
+     "Pin (%)",
+     "PinNhanh",
+     "SacNhanh",
+     "cộng 35",
+     "90",
+     "phanTram += 35;"
+    ],
+    [
+     "cửa hàng",
+     "CuaHang",
+     "gia",
+     "200000",
+     "Gia",
+     "CuaHangKhuyenMai",
+     "GiamGia",
+     "giảm 10% (chia nguyên)",
+     "162000",
+     "gia = gia * 90 / 100;"
+    ],
+    [
+     "cây trồng",
+     "Cay",
+     "chieuCao",
+     "30",
+     "Chieu cao (cm)",
+     "CayCam",
+     "Bon",
+     "cộng 12",
+     "54",
+     "chieuCao += 12;"
+    ],
+    [
+     "lớp học",
+     "LopHoc",
+     "siSo",
+     "25",
+     "Si so",
+     "LopOnline",
+     "MoThem",
+     "cộng 15",
+     "55",
+     "siSo += 15;"
+    ]
+   ],
+   "task": "`class {{B}}` có field `protected int {{f}} = {{s}};` và phương thức `public void In() => Console.WriteLine($\"{{label}}: {{{f}}}\");`. Class con `{{D1}}` có phương thức `{{m}}()` sửa trực tiếp `{{f}}` ({{desc}}). Tạo `{{D1}}`, gọi `In()`, gọi `{{m}}()` hai lần, gọi `In()`.",
+   "solution": "var o = new {{D1}}();\no.In();\no.{{m}}();\no.{{m}}();\no.In();\n\nclass {{B}}\n{\n    protected int {{f}} = {{s}};\n    public void In() => Console.WriteLine($\"{{label}}: {{{f}}}\");\n}\n\nclass {{D1}} : {{B}}\n{\n    public void {{m}}() { {{body}} }\n}",
+   "expect": "{{label}}: {{s}}\n{{label}}: {{e}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12a.7",
+   "type": "code",
+   "needs": [
+    "t12a"
+   ],
+   "lesson": "t12a",
+   "mix": false,
+   "title": "Ghi đè ToString: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`public override string ToString() => $\"...\";` — `Console.WriteLine(x)` tự gọi `x.ToString()`."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "P1",
+    "P2",
+    "fmt",
+    "l1",
+    "l2",
+    "s1",
+    "n1",
+    "s2",
+    "n2",
+    "tpl"
+   ],
+   "vals": [
+    [
+     "sách",
+     "Sach",
+     "Ten",
+     "SoTrang",
+     "[Sach] <Ten> (<SoTrang> trang)",
+     "[Sach] Sapiens (512 trang)",
+     "[Sach] Dune (412 trang)",
+     "Sapiens",
+     "512",
+     "Dune",
+     "412",
+     "[Sach] {Ten} ({SoTrang} trang)"
+    ],
+    [
+     "phòng",
+     "Phong",
+     "Ma",
+     "Tang",
+     "Phong <Ma> - tang <Tang>",
+     "Phong A12 - tang 3",
+     "Phong B07 - tang 5",
+     "A12",
+     "3",
+     "B07",
+     "5",
+     "Phong {Ma} - tang {Tang}"
+    ],
+    [
+     "cầu thủ",
+     "CauThu",
+     "Ten",
+     "SoAo",
+     "#<SoAo> <Ten>",
+     "#19 Quang Hai",
+     "#22 Tien Linh",
+     "Quang Hai",
+     "19",
+     "Tien Linh",
+     "22",
+     "#{SoAo} {Ten}"
+    ],
+    [
+     "sản phẩm",
+     "SanPham",
+     "Ten",
+     "Gia",
+     "<Ten>: <Gia>d",
+     "Tai nghe: 1290000d",
+     "Chuot: 350000d",
+     "Tai nghe",
+     "1290000",
+     "Chuot",
+     "350000",
+     "{Ten}: {Gia}d"
+    ],
+    [
+     "chuyến bay",
+     "ChuyenBay",
+     "SoHieu",
+     "SoGhe",
+     "Chuyen <SoHieu> (<SoGhe> ghe)",
+     "Chuyen VN123 (180 ghe)",
+     "Chuyen VJ456 (230 ghe)",
+     "VN123",
+     "180",
+     "VJ456",
+     "230",
+     "Chuyen {SoHieu} ({SoGhe} ghe)"
+    ],
+    [
+     "học viên",
+     "HocVien",
+     "Ten",
+     "Diem",
+     "<Ten> - <Diem> diem",
+     "Mai - 85 diem",
+     "Tuan - 72 diem",
+     "Mai",
+     "85",
+     "Tuan",
+     "72",
+     "{Ten} - {Diem} diem"
+    ],
+    [
+     "bài hát",
+     "BaiHat",
+     "Ten",
+     "Giay",
+     "<Ten> [<Giay>s]",
+     "Bai A [215s]",
+     "Bai B [188s]",
+     "Bai A",
+     "215",
+     "Bai B",
+     "188",
+     "{Ten} [{Giay}s]"
+    ]
+   ],
+   "task": "`class {{C}}` có 2 auto-property `{{P1}}` (string) và `{{P2}}` (int). **Override `ToString()`** trả về `{{fmt}}`. Tạo 2 đối tượng và in trực tiếp `Console.WriteLine(doiTuong)`.",
+   "solution": "var a = new {{C}} { {{P1}} = \"{{s1}}\", {{P2}} = {{n1}} };\nvar b = new {{C}} { {{P1}} = \"{{s2}}\", {{P2}} = {{n2}} };\nConsole.WriteLine(a);\nConsole.WriteLine(b);\n\nclass {{C}}\n{\n    public string {{P1}} { get; set; }\n    public int {{P2}} { get; set; }\n    public override string ToString() => $\"{{tpl}}\";\n}",
+   "expect": "{{l1}}\n{{l2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12b.1",
+   "type": "code",
+   "needs": [
+    "t12b"
+   ],
+   "lesson": "t12b",
+   "mix": false,
+   "title": "Lớp trừu tượng: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Class con bắt buộc `public override double {{fn}}() => ...;`",
+    "`GetType().Name` trả về tên class thật của đối tượng."
+   ],
+   "vars": [
+    "what",
+    "A",
+    "fn",
+    "C1",
+    "d1",
+    "C2",
+    "d2",
+    "r1",
+    "r2",
+    "e1",
+    "e2"
+   ],
+   "vals": [
+    [
+     "hình học",
+     "Hinh",
+     "DienTich",
+     "HinhTron",
+     "bán kính 3: π·r²",
+     "HinhChuNhat",
+     "4 × 2.5",
+     "28.27",
+     "10.00",
+     "Math.PI * 3 * 3",
+     "4 * 2.5"
+    ],
+    [
+     "phí vận chuyển",
+     "VanChuyen",
+     "TinhPhi",
+     "GiaoNhanh",
+     "12 km × 8.5",
+     "GiaoTietKiem",
+     "12 km × 4.25 + 10",
+     "102.00",
+     "61.00",
+     "12 * 8.5",
+     "12 * 4.25 + 10"
+    ],
+    [
+     "lương",
+     "NhanVien",
+     "Luong",
+     "FullTime",
+     "15.5 triệu",
+     "PartTime",
+     "80 giờ × 0.07 triệu",
+     "15.50",
+     "5.60",
+     "15.5",
+     "80 * 0.07"
+    ],
+    [
+     "thể tích",
+     "Khoi",
+     "TheTich",
+     "KhoiCau",
+     "bán kính 2: 4/3·π·r³",
+     "KhoiHop",
+     "2 × 3 × 4.5",
+     "33.51",
+     "27.00",
+     "4.0 / 3 * Math.PI * 2 * 2 * 2",
+     "2 * 3 * 4.5"
+    ],
+    [
+     "vé",
+     "Ve",
+     "GiaVe",
+     "VeNguoiLon",
+     "120",
+     "VeTreEm",
+     "120 × 0.6",
+     "120.00",
+     "72.00",
+     "120",
+     "120 * 0.6"
+    ],
+    [
+     "lãi suất",
+     "SoTietKiem",
+     "Lai",
+     "KyHan6Thang",
+     "100 × 0.055 / 2",
+     "KyHan12Thang",
+     "100 × 0.065",
+     "2.75",
+     "6.50",
+     "100 * 0.055 / 2",
+     "100 * 0.065"
+    ],
+    [
+     "chu vi",
+     "Hinh",
+     "ChuVi",
+     "HinhVuong",
+     "cạnh 7.5: 4·a",
+     "HinhTron",
+     "bán kính 5: 2·π·r",
+     "30.00",
+     "31.42",
+     "4 * 7.5",
+     "2 * Math.PI * 5"
+    ],
+    [
+     "điểm",
+     "BaiThi",
+     "Diem",
+     "TracNghiem",
+     "34 câu đúng × 0.25",
+     "TuLuan",
+     "7.75",
+     "8.50",
+     "7.75",
+     "34 * 0.25",
+     "7.75"
+    ]
+   ],
+   "task": "`abstract class {{A}}` có `public abstract double {{fn}}();` và phương thức thường `public void In() => Console.WriteLine($\"{GetType().Name}: {{{fn}}():F2}\");`. Hai class con: `{{C1}}` ({{d1}}) và `{{C2}}` ({{d2}}). Tạo mỗi loại một đối tượng và gọi `In()`.",
+   "solution": "{{A}}[] ds = { new {{C1}}(), new {{C2}}() };\nforeach (var x in ds) x.In();\n\nabstract class {{A}}\n{\n    public abstract double {{fn}}();\n    public void In() => Console.WriteLine($\"{GetType().Name}: {{{fn}}():F2}\");\n}\n\nclass {{C1}} : {{A}}\n{\n    public override double {{fn}}() => {{e1}};\n}\n\nclass {{C2}} : {{A}}\n{\n    public override double {{fn}}() => {{e2}};\n}",
+   "expect": "{{C1}}: {{r1}}\n{{C2}}: {{r2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12b.2",
+   "type": "code",
+   "needs": [
+    "t12b"
+   ],
+   "lesson": "t12b",
+   "mix": false,
+   "title": "Interface và danh sách: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`class {{C1}} : {{I}} { public int {{fn}}() => ...; }`"
+   ],
+   "vars": [
+    "what",
+    "I",
+    "fn",
+    "C1",
+    "d1",
+    "C2",
+    "d2",
+    "r1",
+    "r2",
+    "tot",
+    "e1",
+    "e2"
+   ],
+   "vals": [
+    [
+     "thanh toán",
+     "IThanhToan",
+     "SoTien",
+     "VeXe",
+     "7000",
+     "VeThang",
+     "200000",
+     "7000",
+     "200000",
+     "214000",
+     "7000",
+     "200000"
+    ],
+    [
+     "tính calo",
+     "ICalo",
+     "Calo",
+     "Trung",
+     "70 calo",
+     "BanhMi",
+     "250 calo",
+     "70",
+     "250",
+     "390",
+     "70",
+     "250"
+    ],
+    [
+     "điểm thưởng",
+     "IDiemThuong",
+     "Diem",
+     "DonNho",
+     "đơn 150k → 150000 / 10000",
+     "DonLon",
+     "đơn 2 triệu → 2000000 / 10000 * 2",
+     "15",
+     "400",
+     "430",
+     "150000 / 10000",
+     "2000000 / 10000 * 2"
+    ],
+    [
+     "thời lượng",
+     "IThoiLuong",
+     "Phut",
+     "VideoNgan",
+     "3 phút",
+     "KhoaHoc",
+     "12 bài × 15 phút",
+     "3",
+     "180",
+     "186",
+     "3",
+     "12 * 15"
+    ],
+    [
+     "cân nặng",
+     "ICanNang",
+     "Gam",
+     "QuaTao",
+     "180 g",
+     "BaoGao",
+     "5 kg",
+     "180",
+     "5000",
+     "5360",
+     "180",
+     "5 * 1000"
+    ],
+    [
+     "phí",
+     "IPhi",
+     "Phi",
+     "PhiGuiXe",
+     "5000",
+     "PhiQuanLy",
+     "65 m2 × 7000",
+     "5000",
+     "455000",
+     "465000",
+     "5000",
+     "65 * 7000"
+    ],
+    [
+     "dung lượng",
+     "IDungLuong",
+     "MB",
+     "AnhChup",
+     "4 MB",
+     "Video",
+     "2 GB = 2 × 1024",
+     "4",
+     "2048",
+     "2056",
+     "4",
+     "2 * 1024"
+    ]
+   ],
+   "task": "Interface `{{I}}` có `int {{fn}}();`. Hai class `{{C1}}` ({{d1}}) và `{{C2}}` ({{d2}}) cài đặt interface. Tạo `List<{{I}}>` gồm 2 `{{C1}}` và 1 `{{C2}}`, in từng giá trị và tổng.",
+   "solution": "var ds = new List<{{I}}> { new {{C1}}(), new {{C1}}(), new {{C2}}() };\nint tong = 0;\nforeach ({{I}} x in ds)\n{\n    Console.WriteLine(x.{{fn}}());\n    tong += x.{{fn}}();\n}\nConsole.WriteLine($\"Tong: {tong}\");\n\ninterface {{I}}\n{\n    int {{fn}}();\n}\n\nclass {{C1}} : {{I}}\n{\n    public int {{fn}}() => {{e1}};\n}\n\nclass {{C2}} : {{I}}\n{\n    public int {{fn}}() => {{e2}};\n}",
+   "expect": "{{r1}}\n{{r1}}\n{{r2}}\nTong: {{tot}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12b.3",
+   "type": "code",
+   "needs": [
+    "t12b"
+   ],
+   "lesson": "t12b",
+   "mix": false,
+   "title": "Một class nhiều interface: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`class {{C}} : {{I1}}, {{I2}} { ... }`"
+   ],
+   "vars": [
+    "what",
+    "I1",
+    "t1",
+    "f1",
+    "I2",
+    "f2",
+    "C",
+    "r1",
+    "msg",
+    "v1"
+   ],
+   "vals": [
+    [
+     "hóa đơn",
+     "IThanhToan",
+     "decimal",
+     "SoTien",
+     "IIn",
+     "In",
+     "HoaDon",
+     "1250000",
+     "In hoa don so 42",
+     "1250000m"
+    ],
+    [
+     "điện thoại",
+     "IGoiDien",
+     "string",
+     "SoMay",
+     "IChupAnh",
+     "Chup",
+     "DienThoai",
+     "0903456789",
+     "Tach! Da chup anh",
+     "\"0903456789\""
+    ],
+    [
+     "máy in đa năng",
+     "IMayIn",
+     "int",
+     "SoTrangDaIn",
+     "IMayScan",
+     "Scan",
+     "MayDaNang",
+     "1532",
+     "Dang scan tai lieu",
+     "1532"
+    ],
+    [
+     "xe lội nước",
+     "IChayDuongBo",
+     "int",
+     "TocDoBo",
+     "IChayDuoiNuoc",
+     "BoiQuaSong",
+     "XeLoiNuoc",
+     "90",
+     "Dang qua song",
+     "90"
+    ],
+    [
+     "đồng hồ thông minh",
+     "IDoBuocChan",
+     "int",
+     "SoBuoc",
+     "IThongBao",
+     "Rung",
+     "DongHo",
+     "8450",
+     "Rung: co tin nhan moi",
+     "8450"
+    ],
+    [
+     "nhân viên kiêm nhiệm",
+     "IKeToan",
+     "decimal",
+     "TongChi",
+     "IBaoCao",
+     "GuiBaoCao",
+     "NhanVienKiemNhiem",
+     "35500000",
+     "Da gui bao cao thang",
+     "35500000m"
+    ],
+    [
+     "loa",
+     "IPhatNhac",
+     "string",
+     "BaiDangPhat",
+     "IBluetooth",
+     "KetNoi",
+     "LoaThongMinh",
+     "Lofi Chill",
+     "Da ket noi Bluetooth",
+     "\"Lofi Chill\""
+    ]
+   ],
+   "task": "Hai interface: `{{I1}}` có `{{t1}} {{f1}}();` và `{{I2}}` có `void {{f2}}();`. Class `{{C}}` cài đặt **cả hai**. Tạo một `{{C}}`, gán vào biến kiểu `{{I1}}` để gọi `{{f1}}()`, và vào biến kiểu `{{I2}}` để gọi `{{f2}}()`.",
+   "solution": "var o = new {{C}}();\n{{I1}} a = o;\n{{I2}} b = o;\nConsole.WriteLine($\"{{f1}}: {a.{{f1}}()}\");\nb.{{f2}}();\n\ninterface {{I1}}\n{\n    {{t1}} {{f1}}();\n}\n\ninterface {{I2}}\n{\n    void {{f2}}();\n}\n\nclass {{C}} : {{I1}}, {{I2}}\n{\n    public {{t1}} {{f1}}() => {{v1}};\n    public void {{f2}}() => Console.WriteLine(\"{{msg}}\");\n}",
+   "expect": "{{f1}}: {{r1}}\n{{msg}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12b.4",
+   "type": "code",
+   "needs": [
+    "t12b"
+   ],
+   "lesson": "t12b",
+   "mix": false,
+   "title": "Phương thức mẫu trong lớp trừu tượng: {{what}}",
+   "difficulty": 3,
+   "hints": [
+    "Phần chung nằm ở lớp cha, phần khác nhau giao cho class con — `ThucHien()` gọi `{{step}}()` của class thật."
+   ],
+   "vars": [
+    "what",
+    "A",
+    "step",
+    "pre",
+    "post",
+    "C1",
+    "C2",
+    "s1",
+    "s2"
+   ],
+   "vals": [
+    [
+     "pha đồ uống",
+     "DoUong",
+     "PhaChinh",
+     "Dun nuoc",
+     "Rot ra ly",
+     "CaPhe",
+     "Tra",
+     "Cho ca phe vao phin",
+     "Ngam tui tra 3 phut"
+    ],
+    [
+     "thanh toán",
+     "ThanhToan",
+     "XacThuc",
+     "Kiem tra gio hang",
+     "In bien lai",
+     "TheNganHang",
+     "ViDienTu",
+     "Nhap ma PIN",
+     "Quet ma QR"
+    ],
+    [
+     "gửi báo cáo",
+     "BaoCao",
+     "TaoNoiDung",
+     "Mo mau bao cao",
+     "Gui cho sep",
+     "BaoCaoNgay",
+     "BaoCaoThang",
+     "Tong hop viec trong ngay",
+     "Tong hop so lieu thang"
+    ],
+    [
+     "nấu mì",
+     "MonMi",
+     "NauChinh",
+     "Dun soi nuoc",
+     "Bay ra to",
+     "MiXao",
+     "MiNuoc",
+     "Xao voi rau cai",
+     "Cho goi gia vi"
+    ],
+    [
+     "đăng nhập",
+     "DangNhap",
+     "KiemTra",
+     "Mo man hinh dang nhap",
+     "Vao trang chu",
+     "MatKhau",
+     "VanTay",
+     "So khop mat khau",
+     "Quet van tay"
+    ],
+    [
+     "giao hàng",
+     "GiaoHang",
+     "VanChuyen",
+     "Dong goi",
+     "Giao den khach",
+     "XeMay",
+     "Drone",
+     "Shipper cho bang xe may",
+     "Drone bay den"
+    ],
+    [
+     "tập luyện",
+     "BuoiTap",
+     "BaiChinh",
+     "Khoi dong 10 phut",
+     "Gian co",
+     "Gym",
+     "Yoga",
+     "Nang ta 45 phut",
+     "Tap cac tu the 40 phut"
+    ]
+   ],
+   "task": "`abstract class {{A}}` có `protected abstract string {{step}}();` và `public void ThucHien()` in 3 dòng: `{{pre}}`, kết quả `{{step}}()`, `{{post}}`. Hai class con `{{C1}}` và `{{C2}}` chỉ cài đặt `{{step}}` (trả `\"{{s1}}\"` / `\"{{s2}}\"`). Gọi `ThucHien()` cho mỗi loại.",
+   "solution": "{{A}}[] ds = { new {{C1}}(), new {{C2}}() };\nforeach (var x in ds) x.ThucHien();\n\nabstract class {{A}}\n{\n    protected abstract string {{step}}();\n    public void ThucHien()\n    {\n        Console.WriteLine(\"{{pre}}\");\n        Console.WriteLine({{step}}());\n        Console.WriteLine(\"{{post}}\");\n    }\n}\n\nclass {{C1}} : {{A}}\n{\n    protected override string {{step}}() => \"{{s1}}\";\n}\n\nclass {{C2}} : {{A}}\n{\n    protected override string {{step}}() => \"{{s2}}\";\n}",
+   "expect": "{{pre}}\n{{s1}}\n{{post}}\n{{pre}}\n{{s2}}\n{{post}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12b.5",
+   "type": "code",
+   "needs": [
+    "t12b"
+   ],
+   "lesson": "t12b",
+   "mix": false,
+   "title": "Interface có property: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Cài đặt property chỉ đọc: `public string Ten => \"{{n1}}\";`"
+   ],
+   "vars": [
+    "what",
+    "I",
+    "P",
+    "C1",
+    "C2",
+    "u",
+    "n1",
+    "v1",
+    "n2",
+    "v2"
+   ],
+   "vals": [
+    [
+     "gói cước",
+     "IGoiCuoc",
+     "SoGB",
+     "GoiNgay",
+     "GoiThang",
+     "GB",
+     "Goi ngay",
+     "2",
+     "Goi thang",
+     "60"
+    ],
+    [
+     "phòng",
+     "IPhong",
+     "SucChua",
+     "PhongHop",
+     "HoiTruong",
+     "nguoi",
+     "Phong hop",
+     "12",
+     "Hoi truong",
+     "300"
+    ],
+    [
+     "xe",
+     "IXe",
+     "SoCho",
+     "XeMay",
+     "XeKhach",
+     "cho",
+     "Xe may",
+     "2",
+     "Xe khach",
+     "45"
+    ],
+    [
+     "khóa học",
+     "IKhoaHoc",
+     "SoBai",
+     "CoBan",
+     "NangCao",
+     "bai",
+     "C# co ban",
+     "24",
+     "C# nang cao",
+     "40"
+    ],
+    [
+     "món ăn",
+     "IMonAn",
+     "Calo",
+     "Salad",
+     "Burger",
+     "kcal",
+     "Salad ga",
+     "320",
+     "Burger bo",
+     "780"
+    ],
+    [
+     "thiết bị",
+     "IThietBi",
+     "CongSuat",
+     "DenLed",
+     "MayLanh",
+     "W",
+     "Den LED",
+     "9",
+     "May lanh",
+     "1200"
+    ],
+    [
+     "đường chạy",
+     "IDuongChay",
+     "DoDai",
+     "ChayNgan",
+     "Marathon",
+     "km",
+     "Chay vui",
+     "5",
+     "Marathon",
+     "42"
+    ]
+   ],
+   "task": "Interface `{{I}}` có property `string Ten { get; }` và `int {{P}} { get; }`. Hai class `{{C1}}`, `{{C2}}` cài đặt (giá trị cố định). Viết hàm `static void In({{I}} x)` in `<Ten>: <{{P}}> {{u}}` và gọi cho cả hai.",
+   "solution": "In(new {{C1}}());\nIn(new {{C2}}());\n\nstatic void In({{I}} x) => Console.WriteLine($\"{x.Ten}: {x.{{P}}} {{u}}\");\n\ninterface {{I}}\n{\n    string Ten { get; }\n    int {{P}} { get; }\n}\n\nclass {{C1}} : {{I}}\n{\n    public string Ten => \"{{n1}}\";\n    public int {{P}} => {{v1}};\n}\n\nclass {{C2}} : {{I}}\n{\n    public string Ten => \"{{n2}}\";\n    public int {{P}} => {{v2}};\n}",
+   "expect": "{{n1}}: {{v1}} {{u}}\n{{n2}}: {{v2}} {{u}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12b.6",
+   "type": "fix",
+   "needs": [
+    "t12b"
+   ],
+   "lesson": "t12b",
+   "mix": false,
+   "title": "Sửa lỗi thiếu cài đặt interface: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Đọc lỗi Rider: nó ghi rõ thành phần nào của `{{I}}` chưa được cài đặt."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "I",
+    "m1",
+    "m2",
+    "f1",
+    "f2"
+   ],
+   "vals": [
+    [
+     "máy phát nhạc",
+     "MayMp3",
+     "IPhatNhac",
+     "Dang phat",
+     "Da dung",
+     "Phat",
+     "Dung"
+    ],
+    [
+     "cửa tự động",
+     "CuaKinh",
+     "ICua",
+     "Cua mo",
+     "Cua dong",
+     "Mo",
+     "Dong"
+    ],
+    [
+     "đèn",
+     "DenNgu",
+     "IDen",
+     "Den sang",
+     "Den tat",
+     "Bat",
+     "Tat"
+    ],
+    [
+     "kết nối",
+     "KetNoiWifi",
+     "IKetNoi",
+     "Da ket noi",
+     "Da ngat ket noi",
+     "Mo",
+     "Ngat"
+    ],
+    [
+     "tài khoản",
+     "TaiKhoanEmail",
+     "ITaiKhoan",
+     "Dang nhap thanh cong",
+     "Da dang xuat",
+     "DangNhap",
+     "DangXuat"
+    ],
+    [
+     "máy giặt",
+     "MayGiatCuaTruoc",
+     "IMayGiat",
+     "Dang giat",
+     "Dang vat",
+     "Giat",
+     "Vat"
+    ],
+    [
+     "trò chơi",
+     "CoVua",
+     "ITroChoi",
+     "Van moi bat dau",
+     "Van dau ket thuc",
+     "BatDau",
+     "KetThuc"
+    ]
+   ],
+   "task": "Class `{{C}}` khai báo cài đặt `{{I}}` nhưng **thiếu một phương thức** của interface nên không biên dịch. Thêm phương thức còn thiếu để in đúng.",
+   "starter": "{{I}} x = new {{C}}();\nx.{{f1}}();\nx.{{f2}}();\n\ninterface {{I}}\n{\n    void {{f1}}();\n    void {{f2}}();\n}\n\nclass {{C}} : {{I}}\n{\n    public void {{f1}}() => Console.WriteLine(\"{{m1}}\");\n}",
+   "solution": "{{I}} x = new {{C}}();\nx.{{f1}}();\nx.{{f2}}();\n\ninterface {{I}}\n{\n    void {{f1}}();\n    void {{f2}}();\n}\n\nclass {{C}} : {{I}}\n{\n    public void {{f1}}() => Console.WriteLine(\"{{m1}}\");\n    public void {{f2}}() => Console.WriteLine(\"{{m2}}\");\n}",
+   "expect": "{{m1}}\n{{m2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12b.7",
+   "type": "fix",
+   "needs": [
+    "t12b"
+   ],
+   "lesson": "t12b",
+   "mix": false,
+   "title": "Sửa lỗi tạo lớp trừu tượng: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Lớp trừu tượng không `new` được; nhưng biến kiểu `{{A}}` vẫn chứa được đối tượng của class con."
+   ],
+   "vars": [
+    "what",
+    "A",
+    "C",
+    "fn",
+    "v",
+    "label"
+   ],
+   "vals": [
+    [
+     "phương tiện",
+     "PhuongTien",
+     "XeBuyt",
+     "SoCho",
+     "40",
+     "So cho"
+    ],
+    [
+     "hình",
+     "Hinh",
+     "TamGiac",
+     "SoCanh",
+     "3",
+     "So canh"
+    ],
+    [
+     "sản phẩm",
+     "SanPham",
+     "Laptop",
+     "BaoHanhThang",
+     "24",
+     "Bao hanh (thang)"
+    ],
+    [
+     "tài khoản",
+     "TaiKhoan",
+     "TaiKhoanThuong",
+     "HanMuc",
+     "5000000",
+     "Han muc"
+    ],
+    [
+     "nhân viên",
+     "NhanVien",
+     "ThucTap",
+     "SoNgayPhep",
+     "6",
+     "Ngay phep"
+    ],
+    [
+     "máy",
+     "May",
+     "MayIn",
+     "TocDo",
+     "30",
+     "Trang/phut"
+    ],
+    [
+     "lớp học",
+     "LopHoc",
+     "LopToi",
+     "SiSo",
+     "25",
+     "Si so"
+    ]
+   ],
+   "task": "Code chính cố `new {{A}}()` nhưng `{{A}}` là `abstract` nên không biên dịch. Viết thêm class con `{{C}}` cài đặt `{{fn}}()` trả `{{v}}`, và tạo đối tượng từ class con đó.",
+   "starter": "{{A}} x = new {{A}}();\nConsole.WriteLine($\"{{label}}: {x.{{fn}}()}\");\n\nabstract class {{A}}\n{\n    public abstract int {{fn}}();\n}",
+   "solution": "{{A}} x = new {{C}}();\nConsole.WriteLine($\"{{label}}: {x.{{fn}}()}\");\n\nabstract class {{A}}\n{\n    public abstract int {{fn}}();\n}\n\nclass {{C}} : {{A}}\n{\n    public override int {{fn}}() => {{v}};\n}",
+   "expect": "{{label}}: {{v}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r12x.1",
+   "type": "code",
+   "needs": [
+    "t10a",
+    "t11b",
+    "t12a",
+    "t12b"
+   ],
+   "lesson": "t12b",
+   "mix": true,
+   "title": "Tổng hợp L12 · Quản lý {{what}}",
+   "difficulty": 3,
+   "hints": [
+    "Mục đắt nhất: duyệt và giữ biến `{{A}} max`, so `x.Gia() > max.Gia()`."
+   ],
+   "vars": [
+    "what",
+    "A",
+    "C1",
+    "e1t",
+    "C2",
+    "e2t",
+    "data_t",
+    "l1",
+    "l2",
+    "l3",
+    "tot",
+    "top",
+    "news",
+    "p1",
+    "e1",
+    "p2",
+    "e2"
+   ],
+   "vals": [
+    [
+     "vé sự kiện",
+     "Ve",
+     "VeThuong",
+     "số người × 150000",
+     "VeVip",
+     "số người × 400000 + 100000",
+     "VeThuong \"Ve gia dinh\" (SoNguoi = 4) / VeVip \"Ve VIP cap\" (SoNguoi = 2) / VeThuong \"Ve le\" (SoNguoi = 1)",
+     "Ve gia dinh - 600000",
+     "Ve VIP cap - 900000",
+     "Ve le - 150000",
+     "1650000",
+     "Ve VIP cap",
+     "new VeThuong(\"Ve gia dinh\", 4), new VeVip(\"Ve VIP cap\", 2), new VeThuong(\"Ve le\", 1)",
+     "SoNguoi",
+     "SoNguoi * 150000",
+     "SoNguoi",
+     "SoNguoi * 400000 + 100000"
+    ],
+    [
+     "thuê xe",
+     "ThueXe",
+     "XeMay",
+     "số ngày × 150000",
+     "OTo",
+     "số ngày × 900000",
+     "XeMay \"Vision\" (SoNgay = 3) / OTo \"Vios\" (SoNgay = 2) / XeMay \"Wave\" (SoNgay = 7)",
+     "Vision - 450000",
+     "Vios - 1800000",
+     "Wave - 1050000",
+     "3300000",
+     "Vios",
+     "new XeMay(\"Vision\", 3), new OTo(\"Vios\", 2), new XeMay(\"Wave\", 7)",
+     "SoNgay",
+     "SoNgay * 150000",
+     "SoNgay",
+     "SoNgay * 900000"
+    ],
+    [
+     "khóa học",
+     "KhoaHoc",
+     "Online",
+     "số bài × 30000",
+     "Offline",
+     "số buổi × 200000",
+     "Online \"C# online\" (SoBai = 40) / Offline \"C# tai lop\" (SoBuoi = 8) / Online \"SQL online\" (SoBai = 25)",
+     "C# online - 1200000",
+     "C# tai lop - 1600000",
+     "SQL online - 750000",
+     "3550000",
+     "C# tai lop",
+     "new Online(\"C# online\", 40), new Offline(\"C# tai lop\", 8), new Online(\"SQL online\", 25)",
+     "SoBai",
+     "SoBai * 30000",
+     "SoBuoi",
+     "SoBuoi * 200000"
+    ],
+    [
+     "gửi hàng",
+     "GoiHang",
+     "GoiThuong",
+     "số kg × 18000",
+     "GoiHoaToc",
+     "số kg × 35000 + 20000",
+     "GoiThuong \"Sach\" (SoKg = 5) / GoiHoaToc \"Thuoc\" (SoKg = 1) / GoiThuong \"Quan ao\" (SoKg = 3)",
+     "Sach - 90000",
+     "Thuoc - 55000",
+     "Quan ao - 54000",
+     "199000",
+     "Sach",
+     "new GoiThuong(\"Sach\", 5), new GoiHoaToc(\"Thuoc\", 1), new GoiThuong(\"Quan ao\", 3)",
+     "SoKg",
+     "SoKg * 18000",
+     "SoKg",
+     "SoKg * 35000 + 20000"
+    ],
+    [
+     "phòng nghỉ",
+     "Phong",
+     "PhongDon",
+     "số đêm × 500000",
+     "PhongSuite",
+     "số đêm × 1800000",
+     "PhongDon \"P101\" (SoDem = 3) / PhongSuite \"S01\" (SoDem = 1) / PhongDon \"P102\" (SoDem = 4)",
+     "P101 - 1500000",
+     "S01 - 1800000",
+     "P102 - 2000000",
+     "5300000",
+     "P102",
+     "new PhongDon(\"P101\", 3), new PhongSuite(\"S01\", 1), new PhongDon(\"P102\", 4)",
+     "SoDem",
+     "SoDem * 500000",
+     "SoDem",
+     "SoDem * 1800000"
+    ],
+    [
+     "quảng cáo",
+     "QuangCao",
+     "Banner",
+     "số ngày × 200000",
+     "Video",
+     "số giây × 15000",
+     "Banner \"Banner Tet\" (SoNgay = 10) / Video \"Clip 30s\" (SoGiay = 30) / Banner \"Banner he\" (SoNgay = 5)",
+     "Banner Tet - 2000000",
+     "Clip 30s - 450000",
+     "Banner he - 1000000",
+     "3450000",
+     "Banner Tet",
+     "new Banner(\"Banner Tet\", 10), new Video(\"Clip 30s\", 30), new Banner(\"Banner he\", 5)",
+     "SoNgay",
+     "SoNgay * 200000",
+     "SoGiay",
+     "SoGiay * 15000"
+    ],
+    [
+     "thuê sân",
+     "ThueSan",
+     "SanCau",
+     "số giờ × 80000",
+     "SanBong",
+     "số giờ × 350000",
+     "SanCau \"San cau 1\" (SoGio = 3) / SanBong \"San 5 nguoi\" (SoGio = 2) / SanCau \"San cau 2\" (SoGio = 6)",
+     "San cau 1 - 240000",
+     "San 5 nguoi - 700000",
+     "San cau 2 - 480000",
+     "1420000",
+     "San 5 nguoi",
+     "new SanCau(\"San cau 1\", 3), new SanBong(\"San 5 nguoi\", 2), new SanCau(\"San cau 2\", 6)",
+     "SoGio",
+     "SoGio * 80000",
+     "SoGio",
+     "SoGio * 350000"
+    ]
+   ],
+   "task": "Hệ thống {{what}}:\n- `interface ICoGia { int Gia(); }`\n- `abstract class {{A}} : ICoGia` có `Ten` (gán qua constructor), `abstract int Gia()`, và `override ToString()` trả `<Ten> - <Gia()>`\n- `{{C1}}` giá = `{{e1t}}`; `{{C2}}` giá = `{{e2t}}` (mỗi class có thêm property số riêng nhận qua constructor)\nTạo `List<{{A}}>` theo dữ liệu dưới, in từng mục (dùng `ToString`), tổng giá và mục đắt nhất.\n```text\n{{data_t}}\n```",
+   "solution": "var ds = new List<{{A}}> { {{news}} };\nint tong = 0;\n{{A}} max = ds[0];\nforeach (var x in ds)\n{\n    Console.WriteLine(x);\n    tong += x.Gia();\n    if (x.Gia() > max.Gia()) max = x;\n}\nConsole.WriteLine($\"Tong: {tong}\");\nConsole.WriteLine($\"Dat nhat: {max.Ten}\");\n\ninterface ICoGia\n{\n    int Gia();\n}\n\nabstract class {{A}} : ICoGia\n{\n    public string Ten { get; }\n    protected {{A}}(string ten) { Ten = ten; }\n    public abstract int Gia();\n    public override string ToString() => $\"{Ten} - {Gia()}\";\n}\n\nclass {{C1}} : {{A}}\n{\n    public int {{p1}} { get; }\n    public {{C1}}(string ten, int x) : base(ten) { {{p1}} = x; }\n    public override int Gia() => {{e1}};\n}\n\nclass {{C2}} : {{A}}\n{\n    public int {{p2}} { get; }\n    public {{C2}}(string ten, int x) : base(ten) { {{p2}} = x; }\n    public override int Gia() => {{e2}};\n}",
+   "expect": "{{l1}}\n{{l2}}\n{{l3}}\nTong: {{tot}}\nDat nhat: {{top}}",
+   "pasteCheck": true
   }
  ]
 }
