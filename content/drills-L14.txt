@@ -1,0 +1,648 @@
+# Level 14 - Delegate, lambda, LINQ: t14a (Func/Action/lambda), t14b (LINQ co ban), t14c (GroupBy, thuc thi tre)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r14a.1 | code | t14a | Lưu hàm vào biến: {{what}} | 1
+TASK:
+Tạo 3 biến `Func<int, int>` bằng lambda: `{{n1}}` ({{d1}}), `{{n2}}` ({{d2}}), `{{n3}}` ({{d3}}). Gọi cả ba với giá trị `{{x}}`.
+EXPECT:
+{{n1}}({{x}}) = {{r1}}
+{{n2}}({{x}}) = {{r2}}
+{{n3}}({{x}}) = {{r3}}
+HINT:
+`Func<int, int> {{n1}} = x => {{e1}};`
+SOL:
+Func<int, int> {{n1}} = x => {{e1}};
+Func<int, int> {{n2}} = x => {{e2}};
+Func<int, int> {{n3}} = x => {{e3}};
+Console.WriteLine($"{{n1}}({{x}}) = {{{n1}}({{x}})}");
+Console.WriteLine($"{{n2}}({{x}}) = {{{n2}}({{x}})}");
+Console.WriteLine($"{{n3}}({{x}}) = {{{n3}}({{x}})}");
+VARS: what ;; n1 ;; d1 ;; n2 ;; d2 ;; n3 ;; d3 ;; x ;; r1 ;; r2 ;; r3 ;; e1 ;; e2 ;; e3
+VAL: tính giá ;; congVat ;; cộng 10% ;; giam ;; giảm 50000 ;; nhanDoi ;; nhân 2 ;; 200000 ;; 220000 ;; 150000 ;; 400000 ;; x + x / 10 ;; x - 50000 ;; x * 2
+VAL: đổi thời gian ;; raGio ;; phút ra giờ ;; phutLe ;; phút lẻ ;; raGiay ;; phút ra giây ;; 150 ;; 2 ;; 30 ;; 9000 ;; x / 60 ;; x % 60 ;; x * 60
+VAL: tính điểm ;; nhanHeSo ;; nhân hệ số 3 ;; congThuong ;; cộng 2 ;; binhPhuong ;; bình phương ;; 7 ;; 21 ;; 9 ;; 49 ;; x * 3 ;; x + 2 ;; x * x
+VAL: chữ số ;; soCuoi ;; chữ số cuối ;; boSoCuoi ;; bỏ chữ số cuối ;; soDau ;; chữ số đầu ;; 4827 ;; 7 ;; 482 ;; 4 ;; x % 10 ;; x / 10 ;; x / 1000
+VAL: đổi tiền ;; raVnd ;; USD ra nghìn VND ;; phiDoi ;; phí 1 USD ;; raXu ;; USD ra cent ;; 35 ;; 875 ;; 34 ;; 3500 ;; x * 25 ;; x - 1 ;; x * 100
+VAL: nhiệt độ ;; raF ;; C ra F ;; tang5 ;; tăng 5 độ ;; giam10 ;; giảm 10 độ ;; 30 ;; 86 ;; 35 ;; 20 ;; x * 9 / 5 + 32 ;; x + 5 ;; x - 10
+VAL: chia nhóm ;; soNhom ;; số nhóm 5 người ;; conDu ;; người dư ;; soCap ;; số cặp ;; 47 ;; 9 ;; 2 ;; 23 ;; x / 5 ;; x % 5 ;; x / 2
+VAL: tiết kiệm ;; tienNam ;; tháng ra năm (×12 triệu) ;; tienQuy ;; 1 quý ;; tienTuan ;; 1 tuần (÷4) ;; 12 ;; 144 ;; 36 ;; 3 ;; x * 12 ;; x * 3 ;; x / 4
+--- DRILL r14a.2 | code | t14a | Action in lời chào: {{what}} | 1
+TASK:
+Tạo `Action<string> {{n}} = ten => ...` in `{{tpl_t}}`. Gọi `{{n}}` cho 3 tên trong mảng `{ {{namesC}} }` bằng `foreach`.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+`Action` là hàm không trả về: thân lambda là một lệnh `Console.WriteLine(...)`.
+SOL:
+Action<string> {{n}} = ten => Console.WriteLine($"{{tpl}}");
+string[] ds = { {{namesC}} };
+foreach (string t in ds) {{n}}(t);
+VARS: what ;; n ;; tpl_t ;; namesC ;; l1 ;; l2 ;; l3 ;; tpl
+VAL: chào khách ;; chao ;; Xin chao <ten>! ;; "Lan", "Minh", "Hoa" ;; Xin chao Lan! ;; Xin chao Minh! ;; Xin chao Hoa! ;; Xin chao {ten}!
+VAL: gọi tên vào phòng ;; goiTen ;; Moi <ten> vao phong kham ;; "Ba Nam", "Co Thu", "Anh Duc" ;; Moi Ba Nam vao phong kham ;; Moi Co Thu vao phong kham ;; Moi Anh Duc vao phong kham ;; Moi {ten} vao phong kham
+VAL: chúc mừng ;; chucMung ;; Chuc mung <ten> da hoan thanh! ;; "Tuan", "Vy", "Khoa" ;; Chuc mung Tuan da hoan thanh! ;; Chuc mung Vy da hoan thanh! ;; Chuc mung Khoa da hoan thanh! ;; Chuc mung {ten} da hoan thanh!
+VAL: nhắc nộp bài ;; nhac ;; <ten> oi, nho nop bai nhe ;; "An", "Binh", "Chi" ;; An oi, nho nop bai nhe ;; Binh oi, nho nop bai nhe ;; Chi oi, nho nop bai nhe ;; {ten} oi, nho nop bai nhe
+VAL: thông báo trúng thưởng ;; trungThuong ;; *** <ten> trung thuong *** ;; "Hung", "Ngoc", "Son" ;; *** Hung trung thuong *** ;; *** Ngoc trung thuong *** ;; *** Son trung thuong *** ;; *** {ten} trung thuong ***
+VAL: điểm danh ;; diemDanh ;; <ten>: co mat ;; "Mai", "Phuc", "Quan" ;; Mai: co mat ;; Phuc: co mat ;; Quan: co mat ;; {ten}: co mat
+VAL: tạm biệt ;; tamBiet ;; Tam biet <ten>, hen gap lai ;; "Oanh", "Phat", "Quy" ;; Tam biet Oanh, hen gap lai ;; Tam biet Phat, hen gap lai ;; Tam biet Quy, hen gap lai ;; Tam biet {ten}, hen gap lai
+--- DRILL r14a.3 | code | t14a | Truyền hàm vào hàm: {{what}} | 2
+TASK:
+Viết `static int TinhToan(Func<int, int, int> f, int a, int b) => f(a, b);`. Gọi với 3 lambda khác nhau cho cặp `{{a}}`, `{{b}}`: {{d1}}, {{d2}}, {{d3}}.
+EXPECT:
+{{k1}}: {{r1}}
+{{k2}}: {{r2}}
+{{k3}}: {{r3}}
+HINT:
+Lambda 2 tham số: `(x, y) => x + y`.
+SOL:
+Console.WriteLine($"{{k1}}: {TinhToan((x, y) => {{e1}}, {{a}}, {{b}})}");
+Console.WriteLine($"{{k2}}: {TinhToan((x, y) => {{e2}}, {{a}}, {{b}})}");
+Console.WriteLine($"{{k3}}: {TinhToan((x, y) => {{e3}}, {{a}}, {{b}})}");
+
+static int TinhToan(Func<int, int, int> f, int a, int b) => f(a, b);
+VARS: what ;; a ;; b ;; d1 ;; d2 ;; d3 ;; k1 ;; r1 ;; k2 ;; r2 ;; k3 ;; r3 ;; e1 ;; e2 ;; e3
+VAL: hai số ;; 17 ;; 5 ;; tổng ;; tích ;; số dư ;; Tong ;; 22 ;; Tich ;; 85 ;; Du ;; 2 ;; x + y ;; x * y ;; x % y
+VAL: hai giá ;; 350 ;; 420 ;; giá lớn hơn ;; giá nhỏ hơn ;; chênh lệch ;; Lon hon ;; 420 ;; Nho hon ;; 350 ;; Chenh ;; 70 ;; Math.Max(x, y) ;; Math.Min(x, y) ;; Math.Max(x, y) - Math.Min(x, y)
+VAL: số lượng và đơn giá ;; 3 ;; 45000 ;; thành tiền ;; thêm một phần ;; giảm 10% ;; Thanh tien ;; 135000 ;; Them 1 mon ;; 180000 ;; Giam 10% ;; 121500 ;; x * y ;; (x + 1) * y ;; x * y * 90 / 100
+VAL: giờ và phút ;; 2 ;; 35 ;; tổng phút ;; phút còn lại đến 3 giờ ;; giờ tròn ;; Tong phut ;; 155 ;; Con lai den 3 gio ;; 25 ;; Gio tron ;; 2 ;; x * 60 + y ;; 180 - (x * 60 + y) ;; x + y / 60
+VAL: dài và rộng ;; 12 ;; 8 ;; diện tích ;; chu vi ;; cạnh lớn ;; Dien tich ;; 96 ;; Chu vi ;; 40 ;; Canh lon ;; 12 ;; x * y ;; (x + y) * 2 ;; Math.Max(x, y)
+VAL: điểm hai hiệp ;; 45 ;; 52 ;; tổng ;; hiệu ;; trung bình (chia nguyên) ;; Tong diem ;; 97 ;; Hieu so ;; 7 ;; Trung binh ;; 48 ;; x + y ;; y - x ;; (x + y) / 2
+VAL: tiền và mệnh giá ;; 950 ;; 200 ;; số tờ ;; tiền lẻ ;; cần thêm để đủ tờ tiếp ;; So to ;; 4 ;; Tien le ;; 150 ;; Can them ;; 50 ;; x / y ;; x % y ;; y - x % y
+--- DRILL r14a.4 | code | t14a | Hàm nhận điều kiện: {{what}} | 2
+TASK:
+Viết `static int Dem(int[] a, Func<int, bool> dieuKien)` đếm phần tử thỏa điều kiện. Với mảng {{what}} `{ {{arr}} }`, gọi `Dem` 3 lần: {{d1}}; {{d2}}; {{d3}}.
+EXPECT:
+{{k1}}: {{r1}}
+{{k2}}: {{r2}}
+{{k3}}: {{r3}}
+HINT:
+`foreach (int x in a) if (dieuKien(x)) dem++;`
+SOL:
+int[] a = { {{arr}} };
+Console.WriteLine($"{{k1}}: {Dem(a, x => {{c1}})}");
+Console.WriteLine($"{{k2}}: {Dem(a, x => {{c2}})}");
+Console.WriteLine($"{{k3}}: {Dem(a, x => {{c3}})}");
+
+static int Dem(int[] a, Func<int, bool> dieuKien)
+{
+    int dem = 0;
+    foreach (int x in a) if (dieuKien(x)) dem++;
+    return dem;
+}
+VARS: what ;; arr ;; d1 ;; d2 ;; d3 ;; k1 ;; r1 ;; k2 ;; r2 ;; k3 ;; r3 ;; c1 ;; c2 ;; c3
+VAL: điểm ;; 45, 78, 92, 50, 33, 67, 88 ;; ≥ 50 ;; ≥ 85 ;; < 50 ;; Dat ;; 5 ;; Gioi ;; 2 ;; Rot ;; 2 ;; x >= 50 ;; x >= 85 ;; x < 50
+VAL: nhiệt độ ;; 28, 35, 31, 37, 30, 36, 24 ;; > 34 ;; từ 25 đến 32 ;; < 25 ;; Nong ;; 3 ;; De chiu ;; 3 ;; Mat ;; 1 ;; x > 34 ;; x >= 25 && x <= 32 ;; x < 25
+VAL: tuổi ;; 12, 18, 25, 16, 40, 17, 65 ;; < 16 ;; 16 đến 60 ;; > 60 ;; Tre em ;; 1 ;; Lao dong ;; 5 ;; Cao tuoi ;; 1 ;; x < 16 ;; x >= 16 && x <= 60 ;; x > 60
+VAL: số đơn ;; 15, 42, 8, 33, 50, 27, 0 ;; chẵn ;; ≥ 30 ;; = 0 ;; Chan ;; 4 ;; Nhieu ;; 3 ;; Khong co don ;; 1 ;; x % 2 == 0 ;; x >= 30 ;; x == 0
+VAL: tốc độ ;; 55, 62, 48, 71, 60, 66, 80 ;; > 60 ;; > 75 ;; ≤ 60 ;; Vi pham ;; 4 ;; Nghiem trong ;; 1 ;; Dung luat ;; 3 ;; x > 60 ;; x > 75 ;; x <= 60
+VAL: số bước ;; 9500, 12000, 7800, 10000, 15300, 4000 ;; ≥ 10000 ;; < 5000 ;; 5000 đến 9999 ;; Dat muc tieu ;; 3 ;; It ;; 1 ;; Trung binh ;; 2 ;; x >= 10000 ;; x < 5000 ;; x >= 5000 && x < 10000
+VAL: giá (nghìn) ;; 120, 350, 99, 480, 250, 610, 45 ;; < 100 ;; 100 đến 400 ;; > 400 ;; Re ;; 2 ;; Vua ;; 3 ;; Dat ;; 2 ;; x < 100 ;; x >= 100 && x <= 400 ;; x > 400
+--- DRILL r14a.5 | code | t14a | Chuỗi xử lý bằng danh sách hàm: {{what}} | 2
+TASK:
+Tạo `List<Func<int, int>>` gồm 3 bước {{what}}: {{d1}} → {{d2}} → {{d3}}. Bắt đầu từ `{{x}}`, dùng `foreach` áp dụng lần lượt từng hàm và in giá trị sau mỗi bước.
+EXPECT:
+Buoc 1: {{r1}}
+Buoc 2: {{r2}}
+Buoc 3: {{r3}}
+HINT:
+`int gt = {{x}}; foreach (var f in cacBuoc) { gt = f(gt); ... }`
+SOL:
+var cacBuoc = new List<Func<int, int>> { x => {{e1}}, x => {{e2}}, x => {{e3}} };
+int gt = {{x}};
+int buoc = 1;
+foreach (var f in cacBuoc)
+{
+    gt = f(gt);
+    Console.WriteLine($"Buoc {buoc}: {gt}");
+    buoc++;
+}
+VARS: what ;; d1 ;; d2 ;; d3 ;; x ;; r1 ;; r2 ;; r3 ;; e1 ;; e2 ;; e3
+VAL: tính giá bán ;; nhân 2 số lượng ;; giảm 10% ;; cộng ship 30000 ;; 100000 ;; 200000 ;; 180000 ;; 210000 ;; x * 2 ;; x * 90 / 100 ;; x + 30000
+VAL: xử lý điểm ;; cộng 2 ;; nhân 10 ;; trừ phạt 5 ;; 6 ;; 8 ;; 80 ;; 75 ;; x + 2 ;; x * 10 ;; x - 5
+VAL: đổi đơn vị ;; giây ra phút ;; trừ 20 phút nghỉ ;; phút ra giờ ;; 7200 ;; 120 ;; 100 ;; 1 ;; x / 60 ;; x - 20 ;; x / 60
+VAL: nấu ăn ;; nhân 3 khẩu phần ;; cộng 2 phần dự phòng ;; chia 2 nồi ;; 4 ;; 12 ;; 14 ;; 7 ;; x * 3 ;; x + 2 ;; x / 2
+VAL: tăng trưởng ;; tăng 50% ;; tăng 20% ;; trừ 300 ;; 1000 ;; 1500 ;; 1800 ;; 1500 ;; x * 150 / 100 ;; x * 120 / 100 ;; x - 300
+VAL: số bí mật ;; bình phương ;; lấy dư 100 ;; cộng 7 ;; 13 ;; 169 ;; 69 ;; 76 ;; x * x ;; x % 100 ;; x + 7
+VAL: ngân sách ;; trừ tiền nhà 20000 ;; để dành 30% ;; chia 4 tuần ;; 50000 ;; 30000 ;; 21000 ;; 5250 ;; x - 20000 ;; x * 70 / 100 ;; x / 4
+--- DRILL r14a.6 | fix | t14a | Sửa sai kiểu Func: {{what}} | 1
+TASK:
+Chương trình {{what}} không biên dịch: lambda trả về `bool` nhưng biến khai báo `Func<int, int>`. Sửa kiểu của biến.
+STARTER:
+Func<int, int> {{n}} = x => {{cond}};
+int[] a = { {{arr}} };
+foreach (int x in a) Console.WriteLine($"{x}: {{{n}}(x)}");
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+{{l4}}
+HINT:
+`Func<vào, ra>`: kiểu cuối cùng là kiểu trả về.
+SOL:
+Func<int, bool> {{n}} = x => {{cond}};
+int[] a = { {{arr}} };
+foreach (int x in a) Console.WriteLine($"{x}: {{{n}}(x)}");
+VARS: what ;; l1 ;; l2 ;; l3 ;; l4 ;; n ;; cond ;; arr
+VAL: kiểm tra đạt ;; 45: False ;; 78: True ;; 50: True ;; 92: True ;; laDat ;; x >= 50 ;; 45, 78, 50, 92
+VAL: kiểm tra chẵn ;; 3: False ;; 8: True ;; 11: False ;; 14: True ;; laChan ;; x % 2 == 0 ;; 3, 8, 11, 14
+VAL: kiểm tra người lớn ;; 12: False ;; 18: True ;; 25: True ;; 16: False ;; laNguoiLon ;; x >= 18 ;; 12, 18, 25, 16
+VAL: kiểm tra quá tốc độ ;; 55: False ;; 62: True ;; 48: False ;; 71: True ;; quaToc ;; x > 60 ;; 55, 62, 48, 71
+VAL: kiểm tra nóng ;; 28: False ;; 35: True ;; 31: False ;; 37: True ;; laNong ;; x > 34 ;; 28, 35, 31, 37
+VAL: kiểm tra số tròn chục ;; 40: True ;; 45: False ;; 70: True ;; 99: False ;; tronChuc ;; x % 10 == 0 ;; 40, 45, 70, 99
+VAL: kiểm tra giờ hành chính ;; 7: False ;; 9: True ;; 17: True ;; 20: False ;; gioHanhChinh ;; x >= 8 && x <= 17 ;; 7, 9, 17, 20
+--- DRILL r14a.7 | code | t14a | Action hai tham số: {{what}} | 1
+TASK:
+Tạo `Action<string, int> inDong = (ten, so) => ...` in `{{tpl_t}}`. Dùng `for` gọi `inDong` cho 3 cặp từ hai mảng song song `{ {{namesC}} }` và `{ {{nums}} }`.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+`for (int i = 0; i < ten.Length; i++) inDong(ten[i], so[i]);`
+SOL:
+Action<string, int> inDong = (ten, so) => Console.WriteLine($"{{tpl}}");
+string[] ten = { {{namesC}} };
+int[] so = { {{nums}} };
+for (int i = 0; i < ten.Length; i++) inDong(ten[i], so[i]);
+VARS: what ;; tpl_t ;; namesC ;; nums ;; l1 ;; l2 ;; l3 ;; tpl
+VAL: bảng điểm ;; <ten>: <so> diem ;; "Lan", "Minh", "Hoa" ;; 9, 7, 10 ;; Lan: 9 diem ;; Minh: 7 diem ;; Hoa: 10 diem ;; {ten}: {so} diem
+VAL: tồn kho ;; [<ten>] con <so> ;; "But", "Vo", "Thuoc" ;; 120, 45, 8 ;; [But] con 120 ;; [Vo] con 45 ;; [Thuoc] con 8 ;; [{ten}] con {so}
+VAL: bảng xếp hạng ;; #<so> <ten> ;; "Viet Nam", "Thai Lan", "Malaysia" ;; 1, 2, 3 ;; #1 Viet Nam ;; #2 Thai Lan ;; #3 Malaysia ;; #{so} {ten}
+VAL: lịch hẹn ;; <so>h - <ten> ;; "Nha si", "Hop nhom", "Gym" ;; 9, 14, 18 ;; 9h - Nha si ;; 14h - Hop nhom ;; 18h - Gym ;; {so}h - {ten}
+VAL: số áo ;; <ten> mac ao so <so> ;; "Hai", "Linh", "Toan" ;; 19, 22, 9 ;; Hai mac ao so 19 ;; Linh mac ao so 22 ;; Toan mac ao so 9 ;; {ten} mac ao so {so}
+VAL: số phòng ;; <ten> o phong <so> ;; "Ong Tam", "Ba Hoa", "Chi Ly" ;; 1208, 305, 702 ;; Ong Tam o phong 1208 ;; Ba Hoa o phong 305 ;; Chi Ly o phong 702 ;; {ten} o phong {so}
+VAL: tuổi ;; <ten> (<so> tuoi) ;; "Bo", "Me", "Em" ;; 56, 53, 21 ;; Bo (56 tuoi) ;; Me (53 tuoi) ;; Em (21 tuoi) ;; {ten} ({so} tuoi)
+--- DRILL r14b.1 | code | t14b | Lọc bằng Where: {{what}} | 1
+TASK:
+Danh sách {{what}}: `new List<int> { {{arr}} }`. Dùng LINQ `Where` lấy các giá trị **{{cond_t}}**, `ToList()`, in danh sách và số lượng (`Count`).
+EXPECT:
+{{lst}}
+So luong: {{n}}
+HINT:
+`var kq = ds.Where(x => {{cond}}).ToList();`
+SOL:
+var ds = new List<int> { {{arr}} };
+var kq = ds.Where(x => {{cond}}).ToList();
+Console.WriteLine(string.Join(", ", kq));
+Console.WriteLine($"So luong: {kq.Count}");
+VARS: what ;; arr ;; cond_t ;; lst ;; n ;; cond
+VAL: điểm ;; 7, 9, 4, 10, 6, 8, 3 ;; ≥ 7 ;; 7, 9, 10, 8 ;; 4 ;; x >= 7
+VAL: giá (nghìn) ;; 120, 350, 99, 480, 250, 45 ;; < 200 ;; 120, 99, 45 ;; 3 ;; x < 200
+VAL: số bước ;; 9500, 12000, 7800, 10000, 15300 ;; ≥ 10000 ;; 12000, 10000, 15300 ;; 3 ;; x >= 10000
+VAL: năm sinh ;; 1990, 2005, 1985, 2010, 1999, 2001 ;; từ 2000 ;; 2005, 2010, 2001 ;; 3 ;; x >= 2000
+VAL: số đơn ;; 15, 42, 8, 33, 50, 27 ;; lẻ ;; 15, 33, 27 ;; 3 ;; x % 2 == 1
+VAL: nhiệt độ ;; 28, 35, 31, 37, 30, 36 ;; từ 30 đến 35 ;; 35, 31, 30 ;; 3 ;; x >= 30 && x <= 35
+VAL: số trang ;; 320, 180, 464, 250, 96, 512 ;; > 300 ;; 320, 464, 512 ;; 3 ;; x > 300
+VAL: tuổi ;; 12, 18, 25, 16, 40, 17 ;; < 18 ;; 12, 16, 17 ;; 3 ;; x < 18
+--- DRILL r14b.2 | code | t14b | Biến đổi bằng Select: {{what}} | 1
+TASK:
+Danh sách {{what}} `new List<int> { {{arr}} }`. Dùng `Select` để {{desc}} (`{{expr}}`), in danh sách mới bằng `string.Join(" | ", ...)`.
+EXPECT:
+{{res}}
+HINT:
+`ds.Select(x => {{expr}})`
+SOL:
+var ds = new List<int> { {{arr}} };
+var moi = ds.Select(x => {{expr}});
+Console.WriteLine(string.Join(" | ", moi));
+VARS: what ;; arr ;; desc ;; expr ;; res
+VAL: giá (nghìn) ;; 100, 250, 80, 1200 ;; cộng VAT 10% ;; x + x / 10 ;; 110 | 275 | 88 | 1320
+VAL: phút ;; 90, 45, 130, 60 ;; đổi ra chuỗi giờ:phút ;; $"{x / 60}h{x % 60}" ;; 1h30 | 0h45 | 2h10 | 1h0
+VAL: điểm ;; 7, 9, 4, 10 ;; đổi ra chữ Dat/Truot (≥ 5) ;; x >= 5 ? "Dat" : "Truot" ;; Dat | Dat | Truot | Dat
+VAL: số ;; 3, 7, 12, 5 ;; bình phương ;; x * x ;; 9 | 49 | 144 | 25
+VAL: km ;; 5, 21, 42, 10 ;; đổi ra mét ;; x * 1000 ;; 5000 | 21000 | 42000 | 10000
+VAL: số tiền (nghìn) ;; 1500, 250, 99, 12000 ;; thêm chữ k ;; $"{x}k" ;; 1500k | 250k | 99k | 12000k
+VAL: nhiệt độ C ;; 0, 25, 37, 100 ;; đổi ra F (chia nguyên) ;; x * 9 / 5 + 32 ;; 32 | 77 | 98 | 212
+--- DRILL r14b.3 | code | t14b | Sắp xếp đối tượng: {{what}} | 2
+TASK:
+Danh sách {{what}} (class `{{C}}` có `Ten`, `{{K}}`, `{{V}}`):
+```text
+{{table}}
+```
+In tên theo thứ tự `{{V}}` **giảm dần**, cùng `{{V}}` thì theo `Ten` tăng dần (`OrderByDescending` + `ThenBy`).
+EXPECT:
+{{res}}
+HINT:
+`ds.OrderByDescending(x => x.{{V}}).ThenBy(x => x.Ten)`
+SOL:
+var ds = new List<{{C}}>
+{
+    {{listC}}
+};
+foreach (var x in ds.OrderByDescending(x => x.{{V}}).ThenBy(x => x.Ten))
+{
+    Console.Write(x.Ten + "; ");
+}
+Console.WriteLine();
+
+class {{C}}
+{
+    public string Ten { get; set; } = "";
+    public string {{K}} { get; set; } = "";
+    public int {{V}} { get; set; }
+}
+VARS: what ;; C ;; K ;; V ;; table ;; res ;; listC
+VAL: sản phẩm ;; SanPham ;; DanhMuc ;; Gia ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; Laptop; Man 4K; Man hinh; Tai nghe; Ban phim; Chuot; ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 }
+VAL: học viên ;; HocVien ;; Lop ;; Diem ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; Lan; Vy; Mai; Khoa; Tuan; Hung; ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 }
+VAL: nhân viên ;; NhanVien ;; PhongBan ;; Luong ;; Hung (KyThuat, 25) / Thao (NhanSu, 18) / Son (KyThuat, 30) / Ngoc (KeToan, 20) / Phuc (KyThuat, 22) / Lan (NhanSu, 19) ;; Son; Hung; Phuc; Ngoc; Lan; Thao; ;; new NhanVien { Ten = "Hung", PhongBan = "KyThuat", Luong = 25 }, new NhanVien { Ten = "Thao", PhongBan = "NhanSu", Luong = 18 }, new NhanVien { Ten = "Son", PhongBan = "KyThuat", Luong = 30 }, new NhanVien { Ten = "Ngoc", PhongBan = "KeToan", Luong = 20 }, new NhanVien { Ten = "Phuc", PhongBan = "KyThuat", Luong = 22 }, new NhanVien { Ten = "Lan", PhongBan = "NhanSu", Luong = 19 }
+VAL: đơn hàng ;; DonHang ;; ThanhPho ;; TongTien ;; DH01 (HaNoi, 450) / DH02 (TPHCM, 1200) / DH03 (DaNang, 300) / DH04 (TPHCM, 780) / DH05 (HaNoi, 150) / DH06 (TPHCM, 990) ;; DH02; DH06; DH04; DH01; DH03; DH05; ;; new DonHang { Ten = "DH01", ThanhPho = "HaNoi", TongTien = 450 }, new DonHang { Ten = "DH02", ThanhPho = "TPHCM", TongTien = 1200 }, new DonHang { Ten = "DH03", ThanhPho = "DaNang", TongTien = 300 }, new DonHang { Ten = "DH04", ThanhPho = "TPHCM", TongTien = 780 }, new DonHang { Ten = "DH05", ThanhPho = "HaNoi", TongTien = 150 }, new DonHang { Ten = "DH06", ThanhPho = "TPHCM", TongTien = 990 }
+VAL: bài hát ;; BaiHat ;; TheLoai ;; LuotNghe ;; Bai A (Pop, 1200) / Bai B (Rock, 560) / Bai C (Pop, 8900) / Bai D (Jazz, 430) / Bai E (Rock, 2100) / Bai F (Pop, 3300) ;; Bai C; Bai F; Bai E; Bai A; Bai B; Bai D; ;; new BaiHat { Ten = "Bai A", TheLoai = "Pop", LuotNghe = 1200 }, new BaiHat { Ten = "Bai B", TheLoai = "Rock", LuotNghe = 560 }, new BaiHat { Ten = "Bai C", TheLoai = "Pop", LuotNghe = 8900 }, new BaiHat { Ten = "Bai D", TheLoai = "Jazz", LuotNghe = 430 }, new BaiHat { Ten = "Bai E", TheLoai = "Rock", LuotNghe = 2100 }, new BaiHat { Ten = "Bai F", TheLoai = "Pop", LuotNghe = 3300 }
+VAL: chuyến bay ;; ChuyenBay ;; HangBay ;; GiaVe ;; VN123 (Vietnam, 1890) / VJ456 (Vietjet, 990) / QH789 (Bamboo, 1450) / VN321 (Vietnam, 2200) / VJ654 (Vietjet, 1150) / QH987 (Bamboo, 1300) ;; VN321; VN123; QH789; QH987; VJ654; VJ456; ;; new ChuyenBay { Ten = "VN123", HangBay = "Vietnam", GiaVe = 1890 }, new ChuyenBay { Ten = "VJ456", HangBay = "Vietjet", GiaVe = 990 }, new ChuyenBay { Ten = "QH789", HangBay = "Bamboo", GiaVe = 1450 }, new ChuyenBay { Ten = "VN321", HangBay = "Vietnam", GiaVe = 2200 }, new ChuyenBay { Ten = "VJ654", HangBay = "Vietjet", GiaVe = 1150 }, new ChuyenBay { Ten = "QH987", HangBay = "Bamboo", GiaVe = 1300 }
+VAL: cầu thủ ;; CauThu ;; Doi ;; BanThang ;; Hai (HaNoi, 7) / Linh (BinhDuong, 11) / Toan (HAGL, 9) / Hung (HaNoi, 4) / Phuong (HAGL, 6) / Duc (BinhDuong, 3) ;; Linh; Toan; Hai; Phuong; Hung; Duc; ;; new CauThu { Ten = "Hai", Doi = "HaNoi", BanThang = 7 }, new CauThu { Ten = "Linh", Doi = "BinhDuong", BanThang = 11 }, new CauThu { Ten = "Toan", Doi = "HAGL", BanThang = 9 }, new CauThu { Ten = "Hung", Doi = "HaNoi", BanThang = 4 }, new CauThu { Ten = "Phuong", Doi = "HAGL", BanThang = 6 }, new CauThu { Ten = "Duc", Doi = "BinhDuong", BanThang = 3 }
+VAL: phòng khách sạn ;; Phong ;; LoaiPhong ;; GiaDem ;; P101 (Don, 500) / P102 (Doi, 750) / P201 (Don, 550) / P202 (Suite, 2000) / P301 (Doi, 800) / P302 (Suite, 2400) ;; P302; P202; P301; P102; P201; P101; ;; new Phong { Ten = "P101", LoaiPhong = "Don", GiaDem = 500 }, new Phong { Ten = "P102", LoaiPhong = "Doi", GiaDem = 750 }, new Phong { Ten = "P201", LoaiPhong = "Don", GiaDem = 550 }, new Phong { Ten = "P202", LoaiPhong = "Suite", GiaDem = 2000 }, new Phong { Ten = "P301", LoaiPhong = "Doi", GiaDem = 800 }, new Phong { Ten = "P302", LoaiPhong = "Suite", GiaDem = 2400 }
+--- DRILL r14b.4 | code | t14b | Thống kê: {{what}} | 1
+TASK:
+Danh sách {{what}}:
+```text
+{{table}}
+```
+Dùng LINQ in `Count`, `Sum`, `Average` (`:F1`), `Max`, `Min` của `{{V}}`.
+EXPECT:
+So luong: {{n}}
+Tong: {{s}}
+Trung binh: {{avg}}
+Lon nhat: {{mx}}
+Nho nhat: {{mn}}
+HINT:
+`ds.Sum(x => x.{{V}})`, `ds.Average(x => x.{{V}})`...
+SOL:
+var ds = new List<{{C}}>
+{
+    {{listC}}
+};
+Console.WriteLine($"So luong: {ds.Count()}");
+Console.WriteLine($"Tong: {ds.Sum(x => x.{{V}})}");
+Console.WriteLine($"Trung binh: {ds.Average(x => x.{{V}}):F1}");
+Console.WriteLine($"Lon nhat: {ds.Max(x => x.{{V}})}");
+Console.WriteLine($"Nho nhat: {ds.Min(x => x.{{V}})}");
+
+class {{C}}
+{
+    public string Ten { get; set; } = "";
+    public string {{K}} { get; set; } = "";
+    public int {{V}} { get; set; }
+}
+VARS: what ;; table ;; V ;; n ;; s ;; avg ;; mx ;; mn ;; C ;; listC ;; K
+VAL: sản phẩm ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; Gia ;; 6 ;; 31600 ;; 5266.7 ;; 15490 ;; 350 ;; SanPham ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 } ;; DanhMuc
+VAL: học viên ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; Diem ;; 6 ;; 479 ;; 79.8 ;; 91 ;; 64 ;; HocVien ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 } ;; Lop
+VAL: nhân viên ;; Hung (KyThuat, 25) / Thao (NhanSu, 18) / Son (KyThuat, 30) / Ngoc (KeToan, 20) / Phuc (KyThuat, 22) / Lan (NhanSu, 19) ;; Luong ;; 6 ;; 134 ;; 22.3 ;; 30 ;; 18 ;; NhanVien ;; new NhanVien { Ten = "Hung", PhongBan = "KyThuat", Luong = 25 }, new NhanVien { Ten = "Thao", PhongBan = "NhanSu", Luong = 18 }, new NhanVien { Ten = "Son", PhongBan = "KyThuat", Luong = 30 }, new NhanVien { Ten = "Ngoc", PhongBan = "KeToan", Luong = 20 }, new NhanVien { Ten = "Phuc", PhongBan = "KyThuat", Luong = 22 }, new NhanVien { Ten = "Lan", PhongBan = "NhanSu", Luong = 19 } ;; PhongBan
+VAL: đơn hàng ;; DH01 (HaNoi, 450) / DH02 (TPHCM, 1200) / DH03 (DaNang, 300) / DH04 (TPHCM, 780) / DH05 (HaNoi, 150) / DH06 (TPHCM, 990) ;; TongTien ;; 6 ;; 3870 ;; 645.0 ;; 1200 ;; 150 ;; DonHang ;; new DonHang { Ten = "DH01", ThanhPho = "HaNoi", TongTien = 450 }, new DonHang { Ten = "DH02", ThanhPho = "TPHCM", TongTien = 1200 }, new DonHang { Ten = "DH03", ThanhPho = "DaNang", TongTien = 300 }, new DonHang { Ten = "DH04", ThanhPho = "TPHCM", TongTien = 780 }, new DonHang { Ten = "DH05", ThanhPho = "HaNoi", TongTien = 150 }, new DonHang { Ten = "DH06", ThanhPho = "TPHCM", TongTien = 990 } ;; ThanhPho
+VAL: bài hát ;; Bai A (Pop, 1200) / Bai B (Rock, 560) / Bai C (Pop, 8900) / Bai D (Jazz, 430) / Bai E (Rock, 2100) / Bai F (Pop, 3300) ;; LuotNghe ;; 6 ;; 16490 ;; 2748.3 ;; 8900 ;; 430 ;; BaiHat ;; new BaiHat { Ten = "Bai A", TheLoai = "Pop", LuotNghe = 1200 }, new BaiHat { Ten = "Bai B", TheLoai = "Rock", LuotNghe = 560 }, new BaiHat { Ten = "Bai C", TheLoai = "Pop", LuotNghe = 8900 }, new BaiHat { Ten = "Bai D", TheLoai = "Jazz", LuotNghe = 430 }, new BaiHat { Ten = "Bai E", TheLoai = "Rock", LuotNghe = 2100 }, new BaiHat { Ten = "Bai F", TheLoai = "Pop", LuotNghe = 3300 } ;; TheLoai
+VAL: chuyến bay ;; VN123 (Vietnam, 1890) / VJ456 (Vietjet, 990) / QH789 (Bamboo, 1450) / VN321 (Vietnam, 2200) / VJ654 (Vietjet, 1150) / QH987 (Bamboo, 1300) ;; GiaVe ;; 6 ;; 8980 ;; 1496.7 ;; 2200 ;; 990 ;; ChuyenBay ;; new ChuyenBay { Ten = "VN123", HangBay = "Vietnam", GiaVe = 1890 }, new ChuyenBay { Ten = "VJ456", HangBay = "Vietjet", GiaVe = 990 }, new ChuyenBay { Ten = "QH789", HangBay = "Bamboo", GiaVe = 1450 }, new ChuyenBay { Ten = "VN321", HangBay = "Vietnam", GiaVe = 2200 }, new ChuyenBay { Ten = "VJ654", HangBay = "Vietjet", GiaVe = 1150 }, new ChuyenBay { Ten = "QH987", HangBay = "Bamboo", GiaVe = 1300 } ;; HangBay
+VAL: cầu thủ ;; Hai (HaNoi, 7) / Linh (BinhDuong, 11) / Toan (HAGL, 9) / Hung (HaNoi, 4) / Phuong (HAGL, 6) / Duc (BinhDuong, 3) ;; BanThang ;; 6 ;; 40 ;; 6.7 ;; 11 ;; 3 ;; CauThu ;; new CauThu { Ten = "Hai", Doi = "HaNoi", BanThang = 7 }, new CauThu { Ten = "Linh", Doi = "BinhDuong", BanThang = 11 }, new CauThu { Ten = "Toan", Doi = "HAGL", BanThang = 9 }, new CauThu { Ten = "Hung", Doi = "HaNoi", BanThang = 4 }, new CauThu { Ten = "Phuong", Doi = "HAGL", BanThang = 6 }, new CauThu { Ten = "Duc", Doi = "BinhDuong", BanThang = 3 } ;; Doi
+--- DRILL r14b.5 | code | t14b | Tìm với First và Any: {{what}} | 2
+TASK:
+Danh sách {{what}}:
+```text
+{{table}}
+```
+In: (1) tên của mục **đầu tiên** có `{{V}} > {{t}}` (`First`), (2) có mục nào `{{K}} == "{{g}}"` không (`Any`), (3) có mục nào `{{V}} > {{big}}` không (`Any`).
+EXPECT:
+Dau tien > {{t}}: {{first}}
+Co {{g}}: {{any1}}
+Co > {{big}}: {{any2}}
+HINT:
+`ds.First(x => x.{{V}} > {{t}}).Ten`
+SOL:
+var ds = new List<{{C}}>
+{
+    {{listC}}
+};
+Console.WriteLine($"Dau tien > {{t}}: {ds.First(x => x.{{V}} > {{t}}).Ten}");
+Console.WriteLine($"Co {{g}}: {ds.Any(x => x.{{K}} == "{{g}}")}");
+Console.WriteLine($"Co > {{big}}: {ds.Any(x => x.{{V}} > {{big}})}");
+
+class {{C}}
+{
+    public string Ten { get; set; } = "";
+    public string {{K}} { get; set; } = "";
+    public int {{V}} { get; set; }
+}
+VARS: what ;; table ;; V ;; t ;; K ;; g ;; big ;; first ;; any1 ;; any2 ;; C ;; listC
+VAL: sản phẩm ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; Gia ;; 1000 ;; DanhMuc ;; ManHinh ;; 20000 ;; Man hinh ;; True ;; False ;; SanPham ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 }
+VAL: học viên ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; Diem ;; 80 ;; Lop ;; CS04 ;; 90 ;; Mai ;; False ;; True ;; HocVien ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 }
+VAL: nhân viên ;; Hung (KyThuat, 25) / Thao (NhanSu, 18) / Son (KyThuat, 30) / Ngoc (KeToan, 20) / Phuc (KyThuat, 22) / Lan (NhanSu, 19) ;; Luong ;; 20 ;; PhongBan ;; KeToan ;; 28 ;; Hung ;; True ;; True ;; NhanVien ;; new NhanVien { Ten = "Hung", PhongBan = "KyThuat", Luong = 25 }, new NhanVien { Ten = "Thao", PhongBan = "NhanSu", Luong = 18 }, new NhanVien { Ten = "Son", PhongBan = "KyThuat", Luong = 30 }, new NhanVien { Ten = "Ngoc", PhongBan = "KeToan", Luong = 20 }, new NhanVien { Ten = "Phuc", PhongBan = "KyThuat", Luong = 22 }, new NhanVien { Ten = "Lan", PhongBan = "NhanSu", Luong = 19 }
+VAL: đơn hàng ;; DH01 (HaNoi, 450) / DH02 (TPHCM, 1200) / DH03 (DaNang, 300) / DH04 (TPHCM, 780) / DH05 (HaNoi, 150) / DH06 (TPHCM, 990) ;; TongTien ;; 500 ;; ThanhPho ;; TPHCM ;; 1000 ;; DH02 ;; True ;; True ;; DonHang ;; new DonHang { Ten = "DH01", ThanhPho = "HaNoi", TongTien = 450 }, new DonHang { Ten = "DH02", ThanhPho = "TPHCM", TongTien = 1200 }, new DonHang { Ten = "DH03", ThanhPho = "DaNang", TongTien = 300 }, new DonHang { Ten = "DH04", ThanhPho = "TPHCM", TongTien = 780 }, new DonHang { Ten = "DH05", ThanhPho = "HaNoi", TongTien = 150 }, new DonHang { Ten = "DH06", ThanhPho = "TPHCM", TongTien = 990 }
+VAL: bài hát ;; Bai A (Pop, 1200) / Bai B (Rock, 560) / Bai C (Pop, 8900) / Bai D (Jazz, 430) / Bai E (Rock, 2100) / Bai F (Pop, 3300) ;; LuotNghe ;; 1000 ;; TheLoai ;; Jazz ;; 10000 ;; Bai A ;; True ;; False ;; BaiHat ;; new BaiHat { Ten = "Bai A", TheLoai = "Pop", LuotNghe = 1200 }, new BaiHat { Ten = "Bai B", TheLoai = "Rock", LuotNghe = 560 }, new BaiHat { Ten = "Bai C", TheLoai = "Pop", LuotNghe = 8900 }, new BaiHat { Ten = "Bai D", TheLoai = "Jazz", LuotNghe = 430 }, new BaiHat { Ten = "Bai E", TheLoai = "Rock", LuotNghe = 2100 }, new BaiHat { Ten = "Bai F", TheLoai = "Pop", LuotNghe = 3300 }
+VAL: chuyến bay ;; VN123 (Vietnam, 1890) / VJ456 (Vietjet, 990) / QH789 (Bamboo, 1450) / VN321 (Vietnam, 2200) / VJ654 (Vietjet, 1150) / QH987 (Bamboo, 1300) ;; GiaVe ;; 1500 ;; HangBay ;; Bamboo ;; 2000 ;; VN123 ;; True ;; True ;; ChuyenBay ;; new ChuyenBay { Ten = "VN123", HangBay = "Vietnam", GiaVe = 1890 }, new ChuyenBay { Ten = "VJ456", HangBay = "Vietjet", GiaVe = 990 }, new ChuyenBay { Ten = "QH789", HangBay = "Bamboo", GiaVe = 1450 }, new ChuyenBay { Ten = "VN321", HangBay = "Vietnam", GiaVe = 2200 }, new ChuyenBay { Ten = "VJ654", HangBay = "Vietjet", GiaVe = 1150 }, new ChuyenBay { Ten = "QH987", HangBay = "Bamboo", GiaVe = 1300 }
+VAL: cầu thủ ;; Hai (HaNoi, 7) / Linh (BinhDuong, 11) / Toan (HAGL, 9) / Hung (HaNoi, 4) / Phuong (HAGL, 6) / Duc (BinhDuong, 3) ;; BanThang ;; 5 ;; Doi ;; SLNA ;; 10 ;; Hai ;; False ;; True ;; CauThu ;; new CauThu { Ten = "Hai", Doi = "HaNoi", BanThang = 7 }, new CauThu { Ten = "Linh", Doi = "BinhDuong", BanThang = 11 }, new CauThu { Ten = "Toan", Doi = "HAGL", BanThang = 9 }, new CauThu { Ten = "Hung", Doi = "HaNoi", BanThang = 4 }, new CauThu { Ten = "Phuong", Doi = "HAGL", BanThang = 6 }, new CauThu { Ten = "Duc", Doi = "BinhDuong", BanThang = 3 }
+--- DRILL r14b.6 | code | t14b | Chuỗi LINQ: {{what}} | 2
+TASK:
+Danh sách {{what}}:
+```text
+{{table}}
+```
+Viết **một chuỗi** LINQ: lọc `{{K}} == "{{g}}"`, sắp `{{V}}` giảm dần, `Select` ra chuỗi `"<Ten> (<{{V}}>)"`, rồi in bằng `string.Join(", ", ...)`.
+EXPECT:
+{{res}}
+HINT:
+`ds.Where(...).OrderByDescending(...).Select(x => $"{x.Ten} ({x.{{V}}})")`
+SOL:
+var ds = new List<{{C}}>
+{
+    {{listC}}
+};
+var kq = ds.Where(x => x.{{K}} == "{{g}}")
+           .OrderByDescending(x => x.{{V}})
+           .Select(x => $"{x.Ten} ({x.{{V}}})");
+Console.WriteLine(string.Join(", ", kq));
+
+class {{C}}
+{
+    public string Ten { get; set; } = "";
+    public string {{K}} { get; set; } = "";
+    public int {{V}} { get; set; }
+}
+VARS: what ;; table ;; K ;; g ;; V ;; res ;; C ;; listC
+VAL: sản phẩm ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; DanhMuc ;; PhuKien ;; Gia ;; Tai nghe (1290), Ban phim (890), Chuot (350) ;; SanPham ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 }
+VAL: học viên ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; Lop ;; CS01 ;; Diem ;; Lan (91), Mai (85), Khoa (79) ;; HocVien ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 }
+VAL: nhân viên ;; Hung (KyThuat, 25) / Thao (NhanSu, 18) / Son (KyThuat, 30) / Ngoc (KeToan, 20) / Phuc (KyThuat, 22) / Lan (NhanSu, 19) ;; PhongBan ;; KyThuat ;; Luong ;; Son (30), Hung (25), Phuc (22) ;; NhanVien ;; new NhanVien { Ten = "Hung", PhongBan = "KyThuat", Luong = 25 }, new NhanVien { Ten = "Thao", PhongBan = "NhanSu", Luong = 18 }, new NhanVien { Ten = "Son", PhongBan = "KyThuat", Luong = 30 }, new NhanVien { Ten = "Ngoc", PhongBan = "KeToan", Luong = 20 }, new NhanVien { Ten = "Phuc", PhongBan = "KyThuat", Luong = 22 }, new NhanVien { Ten = "Lan", PhongBan = "NhanSu", Luong = 19 }
+VAL: đơn hàng ;; DH01 (HaNoi, 450) / DH02 (TPHCM, 1200) / DH03 (DaNang, 300) / DH04 (TPHCM, 780) / DH05 (HaNoi, 150) / DH06 (TPHCM, 990) ;; ThanhPho ;; TPHCM ;; TongTien ;; DH02 (1200), DH06 (990), DH04 (780) ;; DonHang ;; new DonHang { Ten = "DH01", ThanhPho = "HaNoi", TongTien = 450 }, new DonHang { Ten = "DH02", ThanhPho = "TPHCM", TongTien = 1200 }, new DonHang { Ten = "DH03", ThanhPho = "DaNang", TongTien = 300 }, new DonHang { Ten = "DH04", ThanhPho = "TPHCM", TongTien = 780 }, new DonHang { Ten = "DH05", ThanhPho = "HaNoi", TongTien = 150 }, new DonHang { Ten = "DH06", ThanhPho = "TPHCM", TongTien = 990 }
+VAL: bài hát ;; Bai A (Pop, 1200) / Bai B (Rock, 560) / Bai C (Pop, 8900) / Bai D (Jazz, 430) / Bai E (Rock, 2100) / Bai F (Pop, 3300) ;; TheLoai ;; Pop ;; LuotNghe ;; Bai C (8900), Bai F (3300), Bai A (1200) ;; BaiHat ;; new BaiHat { Ten = "Bai A", TheLoai = "Pop", LuotNghe = 1200 }, new BaiHat { Ten = "Bai B", TheLoai = "Rock", LuotNghe = 560 }, new BaiHat { Ten = "Bai C", TheLoai = "Pop", LuotNghe = 8900 }, new BaiHat { Ten = "Bai D", TheLoai = "Jazz", LuotNghe = 430 }, new BaiHat { Ten = "Bai E", TheLoai = "Rock", LuotNghe = 2100 }, new BaiHat { Ten = "Bai F", TheLoai = "Pop", LuotNghe = 3300 }
+VAL: chuyến bay ;; VN123 (Vietnam, 1890) / VJ456 (Vietjet, 990) / QH789 (Bamboo, 1450) / VN321 (Vietnam, 2200) / VJ654 (Vietjet, 1150) / QH987 (Bamboo, 1300) ;; HangBay ;; Vietnam ;; GiaVe ;; VN321 (2200), VN123 (1890) ;; ChuyenBay ;; new ChuyenBay { Ten = "VN123", HangBay = "Vietnam", GiaVe = 1890 }, new ChuyenBay { Ten = "VJ456", HangBay = "Vietjet", GiaVe = 990 }, new ChuyenBay { Ten = "QH789", HangBay = "Bamboo", GiaVe = 1450 }, new ChuyenBay { Ten = "VN321", HangBay = "Vietnam", GiaVe = 2200 }, new ChuyenBay { Ten = "VJ654", HangBay = "Vietjet", GiaVe = 1150 }, new ChuyenBay { Ten = "QH987", HangBay = "Bamboo", GiaVe = 1300 }
+VAL: cầu thủ ;; Hai (HaNoi, 7) / Linh (BinhDuong, 11) / Toan (HAGL, 9) / Hung (HaNoi, 4) / Phuong (HAGL, 6) / Duc (BinhDuong, 3) ;; Doi ;; HAGL ;; BanThang ;; Toan (9), Phuong (6) ;; CauThu ;; new CauThu { Ten = "Hai", Doi = "HaNoi", BanThang = 7 }, new CauThu { Ten = "Linh", Doi = "BinhDuong", BanThang = 11 }, new CauThu { Ten = "Toan", Doi = "HAGL", BanThang = 9 }, new CauThu { Ten = "Hung", Doi = "HaNoi", BanThang = 4 }, new CauThu { Ten = "Phuong", Doi = "HAGL", BanThang = 6 }, new CauThu { Ten = "Duc", Doi = "BinhDuong", BanThang = 3 }
+VAL: phòng khách sạn ;; P101 (Don, 500) / P102 (Doi, 750) / P201 (Don, 550) / P202 (Suite, 2000) / P301 (Doi, 800) / P302 (Suite, 2400) ;; LoaiPhong ;; Suite ;; GiaDem ;; P302 (2400), P202 (2000) ;; Phong ;; new Phong { Ten = "P101", LoaiPhong = "Don", GiaDem = 500 }, new Phong { Ten = "P102", LoaiPhong = "Doi", GiaDem = 750 }, new Phong { Ten = "P201", LoaiPhong = "Don", GiaDem = 550 }, new Phong { Ten = "P202", LoaiPhong = "Suite", GiaDem = 2000 }, new Phong { Ten = "P301", LoaiPhong = "Doi", GiaDem = 800 }, new Phong { Ten = "P302", LoaiPhong = "Suite", GiaDem = 2400 }
+--- DRILL r14b.7 | fix | t14b | Sửa lỗi First không tìm thấy: {{what}} | 2
+TASK:
+Chương trình tìm {{what}} đầu tiên thỏa `{{cond}}` bị crash ("Sequence contains no matching element") vì không có phần tử nào. Đổi sang `FirstOrDefault` (với `int` sẽ trả `0`) và in `Khong co` khi kết quả là 0.
+STARTER:
+var ds = new List<int> { {{arr}} };
+int kq = ds.First(x => {{cond}});
+Console.WriteLine($"Tim thay: {kq}");
+EXPECT:
+{{res}}
+HINT:
+`int kq = ds.FirstOrDefault(x => {{cond}});` rồi `if (kq == 0) ... else ...`
+SOL:
+var ds = new List<int> { {{arr}} };
+int kq = ds.FirstOrDefault(x => {{cond}});
+if (kq == 0)
+    Console.WriteLine("Khong co");
+else
+    Console.WriteLine($"Tim thay: {kq}");
+VARS: what ;; cond ;; res ;; arr
+VAL: điểm tuyệt đối ;; x == 10 ;; Khong co ;; 7, 9, 4, 8, 6
+VAL: giá dưới 50 ;; x < 50 ;; Khong co ;; 120, 350, 99, 480
+VAL: ngày vượt 15000 bước ;; x > 15000 ;; Khong co ;; 9500, 12000, 7800, 10000
+VAL: đơn trên 1 triệu (nghìn) ;; x > 1000 ;; Khong co ;; 450, 780, 990, 150
+VAL: số chia hết 7 ;; x % 7 == 0 ;; Khong co ;; 12, 15, 22, 30
+VAL: nhiệt độ âm ;; x < 0 ;; Khong co ;; 18, 22, 15, 9
+VAL: tuổi trên 100 ;; x > 100 ;; Khong co ;; 56, 53, 21, 88
+--- DRILL r14c.1 | code | t14c | Gom nhóm theo chữ cái đầu: {{what}} | 2
+TASK:
+Danh sách {{what}}: `{ {{wordsC}} }`. `GroupBy(w => w[0])`, sắp theo `Key`, in mỗi nhóm: `<chữ>: <số lượng> - <các từ nối bằng ", ">`.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+`foreach (var g in ds.GroupBy(w => w[0]).OrderBy(g => g.Key)) Console.WriteLine($"{g.Key}: {g.Count()} - {string.Join(", ", g)}");`
+SOL:
+var ds = new List<string> { {{wordsC}} };
+foreach (var g in ds.GroupBy(w => w[0]).OrderBy(g => g.Key))
+{
+    Console.WriteLine($"{g.Key}: {g.Count()} - {string.Join(", ", g)}");
+}
+VARS: what ;; wordsC ;; l1 ;; l2 ;; l3
+VAL: tên học viên ;; "binh", "an", "chi", "bao", "anh", "cuong" ;; a: 2 - an, anh ;; b: 2 - binh, bao ;; c: 2 - chi, cuong
+VAL: món ăn ;; "pho", "bun", "banh mi", "bo kho", "pha lau", "chao" ;; b: 3 - bun, banh mi, bo kho ;; c: 1 - chao ;; p: 2 - pho, pha lau
+VAL: ngôn ngữ ;; "csharp", "java", "cpp", "javascript", "go", "golang" ;; c: 2 - csharp, cpp ;; g: 2 - go, golang ;; j: 2 - java, javascript
+VAL: màu ;; "do", "den", "xanh", "xam", "vang", "do do" ;; d: 3 - do, den, do do ;; v: 1 - vang ;; x: 2 - xanh, xam
+VAL: con vật ;; "meo", "cho", "ca", "chim", "ech" ;; c: 3 - cho, ca, chim ;; e: 1 - ech ;; m: 1 - meo
+VAL: đồ dùng ;; "but", "ban", "sach", "so tay", "but chi", "thuoc" ;; b: 3 - but, ban, but chi ;; s: 2 - sach, so tay ;; t: 1 - thuoc
+--- DRILL r14c.2 | code | t14c | Tổng theo nhóm: {{what}} | 2
+TASK:
+Danh sách {{what}}:
+```text
+{{table}}
+```
+`GroupBy(x => x.{{K}})`, sắp theo `Key`, in mỗi nhóm `<Key>: <tổng {{V}}>` (dùng `g.Sum(...)`).
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+`foreach (var g in ds.GroupBy(x => x.{{K}}).OrderBy(g => g.Key)) Console.WriteLine($"{g.Key}: {g.Sum(x => x.{{V}})}");`
+SOL:
+var ds = new List<{{C}}>
+{
+    {{listC}}
+};
+foreach (var g in ds.GroupBy(x => x.{{K}}).OrderBy(g => g.Key))
+{
+    Console.WriteLine($"{g.Key}: {g.Sum(x => x.{{V}})}");
+}
+
+class {{C}}
+{
+    public string Ten { get; set; } = "";
+    public string {{K}} { get; set; } = "";
+    public int {{V}} { get; set; }
+}
+VARS: what ;; table ;; K ;; V ;; l1 ;; l2 ;; l3 ;; C ;; listC
+VAL: sản phẩm ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; DanhMuc ;; Gia ;; ManHinh: 13580 ;; MayTinh: 15490 ;; PhuKien: 2530 ;; SanPham ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 }
+VAL: học viên ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; Lop ;; Diem ;; CS01: 255 ;; CS02: 136 ;; CS03: 88 ;; HocVien ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 }
+VAL: nhân viên ;; Hung (KyThuat, 25) / Thao (NhanSu, 18) / Son (KyThuat, 30) / Ngoc (KeToan, 20) / Phuc (KyThuat, 22) / Lan (NhanSu, 19) ;; PhongBan ;; Luong ;; KeToan: 20 ;; KyThuat: 77 ;; NhanSu: 37 ;; NhanVien ;; new NhanVien { Ten = "Hung", PhongBan = "KyThuat", Luong = 25 }, new NhanVien { Ten = "Thao", PhongBan = "NhanSu", Luong = 18 }, new NhanVien { Ten = "Son", PhongBan = "KyThuat", Luong = 30 }, new NhanVien { Ten = "Ngoc", PhongBan = "KeToan", Luong = 20 }, new NhanVien { Ten = "Phuc", PhongBan = "KyThuat", Luong = 22 }, new NhanVien { Ten = "Lan", PhongBan = "NhanSu", Luong = 19 }
+VAL: đơn hàng ;; DH01 (HaNoi, 450) / DH02 (TPHCM, 1200) / DH03 (DaNang, 300) / DH04 (TPHCM, 780) / DH05 (HaNoi, 150) / DH06 (TPHCM, 990) ;; ThanhPho ;; TongTien ;; DaNang: 300 ;; HaNoi: 600 ;; TPHCM: 2970 ;; DonHang ;; new DonHang { Ten = "DH01", ThanhPho = "HaNoi", TongTien = 450 }, new DonHang { Ten = "DH02", ThanhPho = "TPHCM", TongTien = 1200 }, new DonHang { Ten = "DH03", ThanhPho = "DaNang", TongTien = 300 }, new DonHang { Ten = "DH04", ThanhPho = "TPHCM", TongTien = 780 }, new DonHang { Ten = "DH05", ThanhPho = "HaNoi", TongTien = 150 }, new DonHang { Ten = "DH06", ThanhPho = "TPHCM", TongTien = 990 }
+VAL: bài hát ;; Bai A (Pop, 1200) / Bai B (Rock, 560) / Bai C (Pop, 8900) / Bai D (Jazz, 430) / Bai E (Rock, 2100) / Bai F (Pop, 3300) ;; TheLoai ;; LuotNghe ;; Jazz: 430 ;; Pop: 13400 ;; Rock: 2660 ;; BaiHat ;; new BaiHat { Ten = "Bai A", TheLoai = "Pop", LuotNghe = 1200 }, new BaiHat { Ten = "Bai B", TheLoai = "Rock", LuotNghe = 560 }, new BaiHat { Ten = "Bai C", TheLoai = "Pop", LuotNghe = 8900 }, new BaiHat { Ten = "Bai D", TheLoai = "Jazz", LuotNghe = 430 }, new BaiHat { Ten = "Bai E", TheLoai = "Rock", LuotNghe = 2100 }, new BaiHat { Ten = "Bai F", TheLoai = "Pop", LuotNghe = 3300 }
+VAL: chuyến bay ;; VN123 (Vietnam, 1890) / VJ456 (Vietjet, 990) / QH789 (Bamboo, 1450) / VN321 (Vietnam, 2200) / VJ654 (Vietjet, 1150) / QH987 (Bamboo, 1300) ;; HangBay ;; GiaVe ;; Bamboo: 2750 ;; Vietjet: 2140 ;; Vietnam: 4090 ;; ChuyenBay ;; new ChuyenBay { Ten = "VN123", HangBay = "Vietnam", GiaVe = 1890 }, new ChuyenBay { Ten = "VJ456", HangBay = "Vietjet", GiaVe = 990 }, new ChuyenBay { Ten = "QH789", HangBay = "Bamboo", GiaVe = 1450 }, new ChuyenBay { Ten = "VN321", HangBay = "Vietnam", GiaVe = 2200 }, new ChuyenBay { Ten = "VJ654", HangBay = "Vietjet", GiaVe = 1150 }, new ChuyenBay { Ten = "QH987", HangBay = "Bamboo", GiaVe = 1300 }
+VAL: cầu thủ ;; Hai (HaNoi, 7) / Linh (BinhDuong, 11) / Toan (HAGL, 9) / Hung (HaNoi, 4) / Phuong (HAGL, 6) / Duc (BinhDuong, 3) ;; Doi ;; BanThang ;; BinhDuong: 14 ;; HAGL: 15 ;; HaNoi: 11 ;; CauThu ;; new CauThu { Ten = "Hai", Doi = "HaNoi", BanThang = 7 }, new CauThu { Ten = "Linh", Doi = "BinhDuong", BanThang = 11 }, new CauThu { Ten = "Toan", Doi = "HAGL", BanThang = 9 }, new CauThu { Ten = "Hung", Doi = "HaNoi", BanThang = 4 }, new CauThu { Ten = "Phuong", Doi = "HAGL", BanThang = 6 }, new CauThu { Ten = "Duc", Doi = "BinhDuong", BanThang = 3 }
+VAL: phòng khách sạn ;; P101 (Don, 500) / P102 (Doi, 750) / P201 (Don, 550) / P202 (Suite, 2000) / P301 (Doi, 800) / P302 (Suite, 2400) ;; LoaiPhong ;; GiaDem ;; Doi: 1550 ;; Don: 1050 ;; Suite: 4400 ;; Phong ;; new Phong { Ten = "P101", LoaiPhong = "Don", GiaDem = 500 }, new Phong { Ten = "P102", LoaiPhong = "Doi", GiaDem = 750 }, new Phong { Ten = "P201", LoaiPhong = "Don", GiaDem = 550 }, new Phong { Ten = "P202", LoaiPhong = "Suite", GiaDem = 2000 }, new Phong { Ten = "P301", LoaiPhong = "Doi", GiaDem = 800 }, new Phong { Ten = "P302", LoaiPhong = "Suite", GiaDem = 2400 }
+--- DRILL r14c.3 | code | t14c | Nhóm đông nhất: {{what}} | 2
+TASK:
+Danh sách {{what}}:
+```text
+{{table}}
+```
+`GroupBy` theo `{{K}}`, sắp nhóm theo `Count()` **giảm dần** rồi theo `Key` tăng dần, in mỗi nhóm `<Key>: <số mục>`, cuối cùng in `Dong nhat: <Key>`.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+Dong nhat: {{top}}
+HINT:
+`var nhom = ds.GroupBy(x => x.{{K}}).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).ToList();`
+SOL:
+var ds = new List<{{C}}>
+{
+    {{listC}}
+};
+var nhom = ds.GroupBy(x => x.{{K}}).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).ToList();
+foreach (var g in nhom) Console.WriteLine($"{g.Key}: {g.Count()}");
+Console.WriteLine($"Dong nhat: {nhom[0].Key}");
+
+class {{C}}
+{
+    public string Ten { get; set; } = "";
+    public string {{K}} { get; set; } = "";
+    public int {{V}} { get; set; }
+}
+VARS: what ;; table ;; K ;; l1 ;; l2 ;; l3 ;; top ;; C ;; listC ;; V
+VAL: sản phẩm ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; DanhMuc ;; PhuKien: 3 ;; ManHinh: 2 ;; MayTinh: 1 ;; PhuKien ;; SanPham ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 } ;; Gia
+VAL: học viên ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; Lop ;; CS01: 3 ;; CS02: 2 ;; CS03: 1 ;; CS01 ;; HocVien ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 } ;; Diem
+VAL: nhân viên ;; Hung (KyThuat, 25) / Thao (NhanSu, 18) / Son (KyThuat, 30) / Ngoc (KeToan, 20) / Phuc (KyThuat, 22) / Lan (NhanSu, 19) ;; PhongBan ;; KyThuat: 3 ;; NhanSu: 2 ;; KeToan: 1 ;; KyThuat ;; NhanVien ;; new NhanVien { Ten = "Hung", PhongBan = "KyThuat", Luong = 25 }, new NhanVien { Ten = "Thao", PhongBan = "NhanSu", Luong = 18 }, new NhanVien { Ten = "Son", PhongBan = "KyThuat", Luong = 30 }, new NhanVien { Ten = "Ngoc", PhongBan = "KeToan", Luong = 20 }, new NhanVien { Ten = "Phuc", PhongBan = "KyThuat", Luong = 22 }, new NhanVien { Ten = "Lan", PhongBan = "NhanSu", Luong = 19 } ;; Luong
+VAL: đơn hàng ;; DH01 (HaNoi, 450) / DH02 (TPHCM, 1200) / DH03 (DaNang, 300) / DH04 (TPHCM, 780) / DH05 (HaNoi, 150) / DH06 (TPHCM, 990) ;; ThanhPho ;; TPHCM: 3 ;; HaNoi: 2 ;; DaNang: 1 ;; TPHCM ;; DonHang ;; new DonHang { Ten = "DH01", ThanhPho = "HaNoi", TongTien = 450 }, new DonHang { Ten = "DH02", ThanhPho = "TPHCM", TongTien = 1200 }, new DonHang { Ten = "DH03", ThanhPho = "DaNang", TongTien = 300 }, new DonHang { Ten = "DH04", ThanhPho = "TPHCM", TongTien = 780 }, new DonHang { Ten = "DH05", ThanhPho = "HaNoi", TongTien = 150 }, new DonHang { Ten = "DH06", ThanhPho = "TPHCM", TongTien = 990 } ;; TongTien
+VAL: bài hát ;; Bai A (Pop, 1200) / Bai B (Rock, 560) / Bai C (Pop, 8900) / Bai D (Jazz, 430) / Bai E (Rock, 2100) / Bai F (Pop, 3300) ;; TheLoai ;; Pop: 3 ;; Rock: 2 ;; Jazz: 1 ;; Pop ;; BaiHat ;; new BaiHat { Ten = "Bai A", TheLoai = "Pop", LuotNghe = 1200 }, new BaiHat { Ten = "Bai B", TheLoai = "Rock", LuotNghe = 560 }, new BaiHat { Ten = "Bai C", TheLoai = "Pop", LuotNghe = 8900 }, new BaiHat { Ten = "Bai D", TheLoai = "Jazz", LuotNghe = 430 }, new BaiHat { Ten = "Bai E", TheLoai = "Rock", LuotNghe = 2100 }, new BaiHat { Ten = "Bai F", TheLoai = "Pop", LuotNghe = 3300 } ;; LuotNghe
+VAL: chuyến bay ;; VN123 (Vietnam, 1890) / VJ456 (Vietjet, 990) / QH789 (Bamboo, 1450) / VN321 (Vietnam, 2200) / VJ654 (Vietjet, 1150) / QH987 (Bamboo, 1300) ;; HangBay ;; Bamboo: 2 ;; Vietjet: 2 ;; Vietnam: 2 ;; Bamboo ;; ChuyenBay ;; new ChuyenBay { Ten = "VN123", HangBay = "Vietnam", GiaVe = 1890 }, new ChuyenBay { Ten = "VJ456", HangBay = "Vietjet", GiaVe = 990 }, new ChuyenBay { Ten = "QH789", HangBay = "Bamboo", GiaVe = 1450 }, new ChuyenBay { Ten = "VN321", HangBay = "Vietnam", GiaVe = 2200 }, new ChuyenBay { Ten = "VJ654", HangBay = "Vietjet", GiaVe = 1150 }, new ChuyenBay { Ten = "QH987", HangBay = "Bamboo", GiaVe = 1300 } ;; GiaVe
+VAL: cầu thủ ;; Hai (HaNoi, 7) / Linh (BinhDuong, 11) / Toan (HAGL, 9) / Hung (HaNoi, 4) / Phuong (HAGL, 6) / Duc (BinhDuong, 3) ;; Doi ;; BinhDuong: 2 ;; HAGL: 2 ;; HaNoi: 2 ;; BinhDuong ;; CauThu ;; new CauThu { Ten = "Hai", Doi = "HaNoi", BanThang = 7 }, new CauThu { Ten = "Linh", Doi = "BinhDuong", BanThang = 11 }, new CauThu { Ten = "Toan", Doi = "HAGL", BanThang = 9 }, new CauThu { Ten = "Hung", Doi = "HaNoi", BanThang = 4 }, new CauThu { Ten = "Phuong", Doi = "HAGL", BanThang = 6 }, new CauThu { Ten = "Duc", Doi = "BinhDuong", BanThang = 3 } ;; BanThang
+VAL: phòng khách sạn ;; P101 (Don, 500) / P102 (Doi, 750) / P201 (Don, 550) / P202 (Suite, 2000) / P301 (Doi, 800) / P302 (Suite, 2400) ;; LoaiPhong ;; Doi: 2 ;; Don: 2 ;; Suite: 2 ;; Doi ;; Phong ;; new Phong { Ten = "P101", LoaiPhong = "Don", GiaDem = 500 }, new Phong { Ten = "P102", LoaiPhong = "Doi", GiaDem = 750 }, new Phong { Ten = "P201", LoaiPhong = "Don", GiaDem = 550 }, new Phong { Ten = "P202", LoaiPhong = "Suite", GiaDem = 2000 }, new Phong { Ten = "P301", LoaiPhong = "Doi", GiaDem = 800 }, new Phong { Ten = "P302", LoaiPhong = "Suite", GiaDem = 2400 } ;; GiaDem
+--- DRILL r14c.4 | code | t14c | Thực thi trễ: {{what}} | 2
+TASK:
+Với danh sách {{what}} `new List<int> { {{arr}} }`:
+1. Tạo `var truyVan = ds.Where(x => {{cond}});` và `var chup = ds.Where(x => {{cond}}).ToList();`
+2. Thêm `{{add}}` vào `ds`.
+3. In `truyVan.Count()` và `chup.Count`.
+
+Đoán trước hai số trước khi chạy.
+EXPECT:
+Truy van: {{n2}}
+Ban chup: {{n1}}
+HINT:
+`Where` chỉ là công thức, chạy lại mỗi lần duyệt; `ToList()` chụp kết quả ngay lúc gọi.
+SOL:
+var ds = new List<int> { {{arr}} };
+var truyVan = ds.Where(x => {{cond}});
+var chup = ds.Where(x => {{cond}}).ToList();
+ds.Add({{add}});
+Console.WriteLine($"Truy van: {truyVan.Count()}");
+Console.WriteLine($"Ban chup: {chup.Count}");
+VARS: what ;; arr ;; cond ;; add ;; n2 ;; n1
+VAL: điểm ;; 7, 9, 4, 10 ;; x >= 7 ;; 8 ;; 4 ;; 3
+VAL: giá ;; 120, 350, 99 ;; x < 200 ;; 50 ;; 3 ;; 2
+VAL: số bước ;; 9500, 12000, 7800 ;; x >= 10000 ;; 15000 ;; 2 ;; 1
+VAL: tuổi ;; 12, 18, 25 ;; x >= 18 ;; 16 ;; 2 ;; 2
+VAL: đơn hàng ;; 450, 1200, 300 ;; x > 400 ;; 990 ;; 3 ;; 2
+VAL: nhiệt độ ;; 28, 35, 31 ;; x > 30 ;; 36 ;; 3 ;; 2
+VAL: số trang ;; 320, 180, 464 ;; x > 300 ;; 512 ;; 3 ;; 2
+--- DRILL r14c.5 | code | t14c | Gom theo khoảng: {{what}} | 2
+TASK:
+Danh sách {{what}} `{ {{arr}} }`. Gom theo khoảng {{w}} đơn vị bằng `GroupBy(x => x / {{w}} * {{w}})`, sắp theo `Key`, in `<Key>-<Key + {{w1}}>: <các số>`.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+Ví dụ với khoảng 10: 37 / 10 * 10 = 30 → nhóm 30-39.
+SOL:
+var ds = new List<int> { {{arr}} };
+foreach (var g in ds.GroupBy(x => x / {{w}} * {{w}}).OrderBy(g => g.Key))
+{
+    Console.WriteLine($"{g.Key}-{g.Key + {{w1}}}: {string.Join(", ", g)}");
+}
+VARS: what ;; arr ;; w ;; w1 ;; l1 ;; l2 ;; l3
+VAL: điểm (thang 100) ;; 72, 85, 78, 91, 88, 70 ;; 10 ;; 9 ;; 70-79: 72, 78, 70 ;; 80-89: 85, 88 ;; 90-99: 91
+VAL: tuổi ;; 23, 35, 28, 41, 30, 47 ;; 10 ;; 9 ;; 20-29: 23, 28 ;; 30-39: 35, 30 ;; 40-49: 41, 47
+VAL: giá (nghìn) ;; 120, 450, 180, 620, 99, 410 ;; 200 ;; 199 ;; 0-199: 120, 180, 99 ;; 400-599: 450, 410 ;; 600-799: 620
+VAL: số phút gọi ;; 5, 12, 18, 7, 25, 14 ;; 10 ;; 9 ;; 0-9: 5, 7 ;; 10-19: 12, 18, 14 ;; 20-29: 25
+VAL: chiều cao (cm) ;; 158, 172, 165, 179, 169, 176 ;; 10 ;; 9 ;; 150-159: 158 ;; 160-169: 165, 169 ;; 170-179: 172, 179, 176
+VAL: cân nặng (kg) ;; 45, 62, 58, 66, 49, 53 ;; 10 ;; 9 ;; 40-49: 45, 49 ;; 50-59: 58, 53 ;; 60-69: 62, 66
+VAL: số trang ;; 120, 260, 310, 180, 240, 330 ;; 100 ;; 99 ;; 100-199: 120, 180 ;; 200-299: 260, 240 ;; 300-399: 310, 330
+--- DRILL r14c.6 | code | t14c | Trung bình theo nhóm: {{what}} | 2
+TASK:
+Danh sách {{what}}:
+```text
+{{table}}
+```
+`GroupBy` theo `{{K}}`, in mỗi nhóm `<Key>: TB <Average({{V}}):F1>, cao nhat <tên có {{V}} lớn nhất>` (nhóm sắp theo `Key`).
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+Tên cao nhất trong nhóm: `g.OrderByDescending(x => x.{{V}}).First().Ten`.
+SOL:
+var ds = new List<{{C}}>
+{
+    {{listC}}
+};
+foreach (var g in ds.GroupBy(x => x.{{K}}).OrderBy(g => g.Key))
+{
+    string top = g.OrderByDescending(x => x.{{V}}).First().Ten;
+    Console.WriteLine($"{g.Key}: TB {g.Average(x => x.{{V}}):F1}, cao nhat {top}");
+}
+
+class {{C}}
+{
+    public string Ten { get; set; } = "";
+    public string {{K}} { get; set; } = "";
+    public int {{V}} { get; set; }
+}
+VARS: what ;; table ;; K ;; V ;; l1 ;; l2 ;; l3 ;; C ;; listC
+VAL: sản phẩm ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; DanhMuc ;; Gia ;; ManHinh: TB 6790.0, cao nhat Man 4K ;; MayTinh: TB 15490.0, cao nhat Laptop ;; PhuKien: TB 843.3, cao nhat Tai nghe ;; SanPham ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 }
+VAL: học viên ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; Lop ;; Diem ;; CS01: TB 85.0, cao nhat Lan ;; CS02: TB 68.0, cao nhat Tuan ;; CS03: TB 88.0, cao nhat Vy ;; HocVien ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 }
+VAL: nhân viên ;; Hung (KyThuat, 25) / Thao (NhanSu, 18) / Son (KyThuat, 30) / Ngoc (KeToan, 20) / Phuc (KyThuat, 22) / Lan (NhanSu, 19) ;; PhongBan ;; Luong ;; KeToan: TB 20.0, cao nhat Ngoc ;; KyThuat: TB 25.7, cao nhat Son ;; NhanSu: TB 18.5, cao nhat Lan ;; NhanVien ;; new NhanVien { Ten = "Hung", PhongBan = "KyThuat", Luong = 25 }, new NhanVien { Ten = "Thao", PhongBan = "NhanSu", Luong = 18 }, new NhanVien { Ten = "Son", PhongBan = "KyThuat", Luong = 30 }, new NhanVien { Ten = "Ngoc", PhongBan = "KeToan", Luong = 20 }, new NhanVien { Ten = "Phuc", PhongBan = "KyThuat", Luong = 22 }, new NhanVien { Ten = "Lan", PhongBan = "NhanSu", Luong = 19 }
+VAL: đơn hàng ;; DH01 (HaNoi, 450) / DH02 (TPHCM, 1200) / DH03 (DaNang, 300) / DH04 (TPHCM, 780) / DH05 (HaNoi, 150) / DH06 (TPHCM, 990) ;; ThanhPho ;; TongTien ;; DaNang: TB 300.0, cao nhat DH03 ;; HaNoi: TB 300.0, cao nhat DH01 ;; TPHCM: TB 990.0, cao nhat DH02 ;; DonHang ;; new DonHang { Ten = "DH01", ThanhPho = "HaNoi", TongTien = 450 }, new DonHang { Ten = "DH02", ThanhPho = "TPHCM", TongTien = 1200 }, new DonHang { Ten = "DH03", ThanhPho = "DaNang", TongTien = 300 }, new DonHang { Ten = "DH04", ThanhPho = "TPHCM", TongTien = 780 }, new DonHang { Ten = "DH05", ThanhPho = "HaNoi", TongTien = 150 }, new DonHang { Ten = "DH06", ThanhPho = "TPHCM", TongTien = 990 }
+VAL: bài hát ;; Bai A (Pop, 1200) / Bai B (Rock, 560) / Bai C (Pop, 8900) / Bai D (Jazz, 430) / Bai E (Rock, 2100) / Bai F (Pop, 3300) ;; TheLoai ;; LuotNghe ;; Jazz: TB 430.0, cao nhat Bai D ;; Pop: TB 4466.7, cao nhat Bai C ;; Rock: TB 1330.0, cao nhat Bai E ;; BaiHat ;; new BaiHat { Ten = "Bai A", TheLoai = "Pop", LuotNghe = 1200 }, new BaiHat { Ten = "Bai B", TheLoai = "Rock", LuotNghe = 560 }, new BaiHat { Ten = "Bai C", TheLoai = "Pop", LuotNghe = 8900 }, new BaiHat { Ten = "Bai D", TheLoai = "Jazz", LuotNghe = 430 }, new BaiHat { Ten = "Bai E", TheLoai = "Rock", LuotNghe = 2100 }, new BaiHat { Ten = "Bai F", TheLoai = "Pop", LuotNghe = 3300 }
+VAL: chuyến bay ;; VN123 (Vietnam, 1890) / VJ456 (Vietjet, 990) / QH789 (Bamboo, 1450) / VN321 (Vietnam, 2200) / VJ654 (Vietjet, 1150) / QH987 (Bamboo, 1300) ;; HangBay ;; GiaVe ;; Bamboo: TB 1375.0, cao nhat QH789 ;; Vietjet: TB 1070.0, cao nhat VJ654 ;; Vietnam: TB 2045.0, cao nhat VN321 ;; ChuyenBay ;; new ChuyenBay { Ten = "VN123", HangBay = "Vietnam", GiaVe = 1890 }, new ChuyenBay { Ten = "VJ456", HangBay = "Vietjet", GiaVe = 990 }, new ChuyenBay { Ten = "QH789", HangBay = "Bamboo", GiaVe = 1450 }, new ChuyenBay { Ten = "VN321", HangBay = "Vietnam", GiaVe = 2200 }, new ChuyenBay { Ten = "VJ654", HangBay = "Vietjet", GiaVe = 1150 }, new ChuyenBay { Ten = "QH987", HangBay = "Bamboo", GiaVe = 1300 }
+VAL: cầu thủ ;; Hai (HaNoi, 7) / Linh (BinhDuong, 11) / Toan (HAGL, 9) / Hung (HaNoi, 4) / Phuong (HAGL, 6) / Duc (BinhDuong, 3) ;; Doi ;; BanThang ;; BinhDuong: TB 7.0, cao nhat Linh ;; HAGL: TB 7.5, cao nhat Toan ;; HaNoi: TB 5.5, cao nhat Hai ;; CauThu ;; new CauThu { Ten = "Hai", Doi = "HaNoi", BanThang = 7 }, new CauThu { Ten = "Linh", Doi = "BinhDuong", BanThang = 11 }, new CauThu { Ten = "Toan", Doi = "HAGL", BanThang = 9 }, new CauThu { Ten = "Hung", Doi = "HaNoi", BanThang = 4 }, new CauThu { Ten = "Phuong", Doi = "HAGL", BanThang = 6 }, new CauThu { Ten = "Duc", Doi = "BinhDuong", BanThang = 3 }
+VAL: phòng khách sạn ;; P101 (Don, 500) / P102 (Doi, 750) / P201 (Don, 550) / P202 (Suite, 2000) / P301 (Doi, 800) / P302 (Suite, 2400) ;; LoaiPhong ;; GiaDem ;; Doi: TB 775.0, cao nhat P301 ;; Don: TB 525.0, cao nhat P201 ;; Suite: TB 2200.0, cao nhat P302 ;; Phong ;; new Phong { Ten = "P101", LoaiPhong = "Don", GiaDem = 500 }, new Phong { Ten = "P102", LoaiPhong = "Doi", GiaDem = 750 }, new Phong { Ten = "P201", LoaiPhong = "Don", GiaDem = 550 }, new Phong { Ten = "P202", LoaiPhong = "Suite", GiaDem = 2000 }, new Phong { Ten = "P301", LoaiPhong = "Doi", GiaDem = 800 }, new Phong { Ten = "P302", LoaiPhong = "Suite", GiaDem = 2400 }
+--- DRILL r14c.7 | fix | t14c | Sửa lỗi cần chụp kết quả: {{what}} | 2
+TASK:
+Chương trình muốn lưu danh sách {{what}} **tại thời điểm hiện tại**, rồi mới thêm dữ liệu mới. Nhưng kết quả in ra lại tính cả dữ liệu mới. Sửa một dòng để chụp kết quả ngay.
+STARTER:
+var ds = new List<int> { {{arr}} };
+var ketQua = ds.Where(x => {{cond}});
+ds.Add({{add}});
+Console.WriteLine($"So muc luc dau: {ketQua.Count()}");
+EXPECT:
+So muc luc dau: {{n1}}
+HINT:
+Thêm `.ToList()` vào cuối truy vấn.
+SOL:
+var ds = new List<int> { {{arr}} };
+var ketQua = ds.Where(x => {{cond}}).ToList();
+ds.Add({{add}});
+Console.WriteLine($"So muc luc dau: {ketQua.Count()}");
+VARS: what ;; n1 ;; arr ;; cond ;; add
+VAL: điểm giỏi ;; 2 ;; 7, 9, 4, 10 ;; x >= 8 ;; 9
+VAL: đơn lớn ;; 2 ;; 450, 1200, 300 ;; x > 400 ;; 800
+VAL: ngày nóng ;; 2 ;; 28, 35, 31 ;; x > 30 ;; 38
+VAL: sản phẩm rẻ ;; 2 ;; 120, 350, 99 ;; x < 200 ;; 60
+VAL: người lớn ;; 2 ;; 12, 18, 25 ;; x >= 18 ;; 40
+VAL: sách dày ;; 2 ;; 320, 180, 464 ;; x > 300 ;; 700
+VAL: ngày đạt bước ;; 1 ;; 9500, 12000, 7800 ;; x >= 10000 ;; 11000
+--- DRILL r14x.1 | code | t13c+t14a+t14b+t14c | Tổng hợp L14 · Báo cáo {{what}} | 3
+TASK:
+Báo cáo {{what}}:
+```text
+{{table}}
+```
+Viết hàm `static void InNhom(IEnumerable<{{C}}> ds, Func<{{C}}, bool> dieuKien, string tieuDe)` in tiêu đề và tên các mục thỏa điều kiện (nối `, `).
+Gọi 2 lần: mục có `{{V}} ≥ {{t}}` (tiêu đề `Cao`) và mục có `{{V}} < {{t}}` (tiêu đề `Thap`). Sau đó in `Nhom lon nhat: <Key>` là nhóm `{{K}}` có tổng `{{V}}` lớn nhất.
+EXPECT:
+Cao: {{hi}}
+Thap: {{lo}}
+Nhom lon nhat: {{topg}}
+HINT:
+Nhóm lớn nhất: `ds.GroupBy(x => x.{{K}}).OrderByDescending(g => g.Sum(x => x.{{V}})).First().Key`
+SOL:
+var ds = new List<{{C}}>
+{
+    {{listC}}
+};
+InNhom(ds, x => x.{{V}} >= {{t}}, "Cao");
+InNhom(ds, x => x.{{V}} < {{t}}, "Thap");
+string top = ds.GroupBy(x => x.{{K}}).OrderByDescending(g => g.Sum(x => x.{{V}})).First().Key;
+Console.WriteLine($"Nhom lon nhat: {top}");
+
+static void InNhom(IEnumerable<{{C}}> ds, Func<{{C}}, bool> dieuKien, string tieuDe)
+{
+    var ten = ds.Where(dieuKien).Select(x => x.Ten);
+    Console.WriteLine($"{tieuDe}: {string.Join(", ", ten)}");
+}
+
+class {{C}}
+{
+    public string Ten { get; set; } = "";
+    public string {{K}} { get; set; } = "";
+    public int {{V}} { get; set; }
+}
+VARS: what ;; table ;; C ;; V ;; t ;; K ;; hi ;; lo ;; topg ;; listC
+VAL: sản phẩm ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; SanPham ;; Gia ;; 1000 ;; DanhMuc ;; Man hinh, Tai nghe, Laptop, Man 4K ;; Ban phim, Chuot ;; MayTinh ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 }
+VAL: học viên ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; HocVien ;; Diem ;; 80 ;; Lop ;; Mai, Lan, Vy ;; Tuan, Hung, Khoa ;; CS01 ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 }
+VAL: nhân viên ;; Hung (KyThuat, 25) / Thao (NhanSu, 18) / Son (KyThuat, 30) / Ngoc (KeToan, 20) / Phuc (KyThuat, 22) / Lan (NhanSu, 19) ;; NhanVien ;; Luong ;; 22 ;; PhongBan ;; Hung, Son, Phuc ;; Thao, Ngoc, Lan ;; KyThuat ;; new NhanVien { Ten = "Hung", PhongBan = "KyThuat", Luong = 25 }, new NhanVien { Ten = "Thao", PhongBan = "NhanSu", Luong = 18 }, new NhanVien { Ten = "Son", PhongBan = "KyThuat", Luong = 30 }, new NhanVien { Ten = "Ngoc", PhongBan = "KeToan", Luong = 20 }, new NhanVien { Ten = "Phuc", PhongBan = "KyThuat", Luong = 22 }, new NhanVien { Ten = "Lan", PhongBan = "NhanSu", Luong = 19 }
+VAL: đơn hàng ;; DH01 (HaNoi, 450) / DH02 (TPHCM, 1200) / DH03 (DaNang, 300) / DH04 (TPHCM, 780) / DH05 (HaNoi, 150) / DH06 (TPHCM, 990) ;; DonHang ;; TongTien ;; 700 ;; ThanhPho ;; DH02, DH04, DH06 ;; DH01, DH03, DH05 ;; TPHCM ;; new DonHang { Ten = "DH01", ThanhPho = "HaNoi", TongTien = 450 }, new DonHang { Ten = "DH02", ThanhPho = "TPHCM", TongTien = 1200 }, new DonHang { Ten = "DH03", ThanhPho = "DaNang", TongTien = 300 }, new DonHang { Ten = "DH04", ThanhPho = "TPHCM", TongTien = 780 }, new DonHang { Ten = "DH05", ThanhPho = "HaNoi", TongTien = 150 }, new DonHang { Ten = "DH06", ThanhPho = "TPHCM", TongTien = 990 }
+VAL: bài hát ;; Bai A (Pop, 1200) / Bai B (Rock, 560) / Bai C (Pop, 8900) / Bai D (Jazz, 430) / Bai E (Rock, 2100) / Bai F (Pop, 3300) ;; BaiHat ;; LuotNghe ;; 2000 ;; TheLoai ;; Bai C, Bai E, Bai F ;; Bai A, Bai B, Bai D ;; Pop ;; new BaiHat { Ten = "Bai A", TheLoai = "Pop", LuotNghe = 1200 }, new BaiHat { Ten = "Bai B", TheLoai = "Rock", LuotNghe = 560 }, new BaiHat { Ten = "Bai C", TheLoai = "Pop", LuotNghe = 8900 }, new BaiHat { Ten = "Bai D", TheLoai = "Jazz", LuotNghe = 430 }, new BaiHat { Ten = "Bai E", TheLoai = "Rock", LuotNghe = 2100 }, new BaiHat { Ten = "Bai F", TheLoai = "Pop", LuotNghe = 3300 }
+VAL: chuyến bay ;; VN123 (Vietnam, 1890) / VJ456 (Vietjet, 990) / QH789 (Bamboo, 1450) / VN321 (Vietnam, 2200) / VJ654 (Vietjet, 1150) / QH987 (Bamboo, 1300) ;; ChuyenBay ;; GiaVe ;; 1400 ;; HangBay ;; VN123, QH789, VN321 ;; VJ456, VJ654, QH987 ;; Vietnam ;; new ChuyenBay { Ten = "VN123", HangBay = "Vietnam", GiaVe = 1890 }, new ChuyenBay { Ten = "VJ456", HangBay = "Vietjet", GiaVe = 990 }, new ChuyenBay { Ten = "QH789", HangBay = "Bamboo", GiaVe = 1450 }, new ChuyenBay { Ten = "VN321", HangBay = "Vietnam", GiaVe = 2200 }, new ChuyenBay { Ten = "VJ654", HangBay = "Vietjet", GiaVe = 1150 }, new ChuyenBay { Ten = "QH987", HangBay = "Bamboo", GiaVe = 1300 }
+VAL: cầu thủ ;; Hai (HaNoi, 7) / Linh (BinhDuong, 11) / Toan (HAGL, 9) / Hung (HaNoi, 4) / Phuong (HAGL, 6) / Duc (BinhDuong, 3) ;; CauThu ;; BanThang ;; 7 ;; Doi ;; Hai, Linh, Toan ;; Hung, Phuong, Duc ;; HAGL ;; new CauThu { Ten = "Hai", Doi = "HaNoi", BanThang = 7 }, new CauThu { Ten = "Linh", Doi = "BinhDuong", BanThang = 11 }, new CauThu { Ten = "Toan", Doi = "HAGL", BanThang = 9 }, new CauThu { Ten = "Hung", Doi = "HaNoi", BanThang = 4 }, new CauThu { Ten = "Phuong", Doi = "HAGL", BanThang = 6 }, new CauThu { Ten = "Duc", Doi = "BinhDuong", BanThang = 3 }
