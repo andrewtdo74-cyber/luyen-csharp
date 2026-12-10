@@ -46,6 +46,7 @@ code lời giải
 - Loại bài: `code`, `fix` (tìm & sửa lỗi), `read` (đọc code), `quiz`, `task` (checklist), `project`.
 - Cờ cuối dòng: `g` = bài có hướng dẫn (trong phần Học), `h` = bài về nhà, `key` = nhiệm vụ bắt buộc của level.
 - Trong `EXPECT`, phần người dùng gõ khi chạy đặt trong `[[...]]` (script cũng tự nhận ra từ các lệnh `Console.Write("...")` ngay trước `ReadLine`).
+- Video bài giảng (không bắt buộc): thêm dòng `VIDEO: <link YouTube>` ngay dưới `--- LESSON ...`. Video hiện ở đầu bài; nhận link YouTube (nên để Unlisted) hoặc file `.mp4`.
 - Bài giảng: `--- LESSON id | Tiêu đề`, hỗ trợ `## tiêu đề`, danh sách, bảng, khối code, và khối gập `:::tip`, `:::stuck`, `:::reveal Tiêu đề ... :::`.
 - Mã bài là khóa lưu tiến độ — đừng đổi mã bài đã có.
 

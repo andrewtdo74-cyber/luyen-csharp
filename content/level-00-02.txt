@@ -215,6 +215,7 @@ Ba
 | `Console.WriteLine();` | In một dòng trống |
 | `// ghi chu` | Chú thích, máy bỏ qua |
 --- LESSON t1b | Write và WriteLine — cùng dòng hay xuống dòng
+VIDEO: https://youtu.be/QU64H9HovLs
 ## Mục tiêu
 Chủ động in hai đoạn chữ trên **cùng một dòng** hoặc trên **hai dòng**.
 

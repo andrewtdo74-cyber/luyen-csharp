@@ -689,6 +689,7 @@
    "id": "t1b",
    "title": "Write và WriteLine — cùng dòng hay xuống dòng",
    "md": "## Mục tiêu\nChủ động in hai đoạn chữ trên **cùng một dòng** hoặc trên **hai dòng**.\n\n## Ví dụ\n```csharp\nConsole.Write(\"Xin \");\nConsole.WriteLine(\"chao\");\nConsole.WriteLine(\"An\");\n```\n**Đoán trước:** ba từ sẽ nằm trên mấy dòng? Viết ra giấy, chạy trong Rider, rồi so với kết quả.\n\n:::reveal Xem kết quả\n```text\nXin chao\nAn\n```\n:::\n\n## Giải thích\n- `Write` in chữ rồi **giữ vị trí viết ngay sau chữ vừa in** — chữ tiếp theo sẽ nối vào cùng dòng.\n- `WriteLine` in chữ rồi **chuyển vị trí viết sang dòng kế tiếp**.\n- Khoảng trắng sau chữ `Xin` (trong `\"Xin \"`) giúp hai từ cách nhau. Thiếu nó sẽ thành `Xinchao`.\n\n## Thử thay đổi\n1. Đổi riêng lệnh đầu từ `Write` thành `WriteLine`. Đoán vị trí của chữ `chao` rồi chạy lại.\n2. Khôi phục lệnh cũ, xóa khoảng trắng sau `Xin`, xem hai từ ghép lại thế nào.\n\n## Nếu kết quả khác mong đợi\n- Hai từ dính nhau → kiểm tra khoảng trắng **bên trong** nháy kép.\n- Một chữ rơi xuống dòng sau → kiểm tra lệnh **ngay trước** nó là `Write` hay `WriteLine`.\n- Rider báo lỗi trước khi chạy → đối chiếu cặp nháy, cặp ngoặc và dấu `;`.",
+   "video": "https://youtu.be/QU64H9HovLs",
    "level": 1
   },
   {

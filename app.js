@@ -314,6 +314,14 @@ function linksHTML(L) {
 }
 
 /* ---------- BAI HOC ---------- */
+// Video bài giảng: link YouTube (watch, youtu.be, shorts, embed) hoặc file .mp4/.webm
+function videoHTML(url) {
+  if (!url) return '';
+  const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+  if (m) return `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Video bài giảng" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+  if (/\.(mp4|webm)(\?.*)?$/i.test(url)) return `<div class="vid"><video src="${esc(url)}" controls preload="metadata"></video></div>`;
+  return `<p><a href="${esc(url)}" target="_blank" rel="noopener">Xem video bài giảng</a></p>`;
+}
 function renderLesson(lid) {
   const l = LS[lid]; const v = $('#v-lesson');
   if (!l) { v.innerHTML = '<p>Không tìm thấy bài học.</p>'; return; }
@@ -326,7 +334,7 @@ function renderLesson(lid) {
   else if (ready) foot = `<button class="btn accent" data-finish-lesson="${lid}">Tôi đã học xong bài này</button>`;
   else foot = `<p class="muted">Làm xong ${g.length} bài có hướng dẫn ở trên để hoàn thành bài học.</p>`;
   v.innerHTML = `<div class="reader"><a class="crumb" href="#learn">← Level ${l.level} · ${esc(L.name)}</a><h1 style="font-size:clamp(28px,3.4vw,40px);margin:4px 0 6px">${esc(l.title)}</h1>
-  <div class="md">${md(l.md)}</div>
+  ${videoHTML(l.video)}<div class="md">${md(l.md)}</div>
   ${g.length ? `<div class="gex"><h2 style="font-size:21px;margin-bottom:4px">Bài tập có hướng dẫn</h2><p class="muted" style="margin:0 0 12px">Ở phần này bạn được mở gợi ý, bài giảng và lời giải thoải mái, không bị trừ điểm.</p><div class="list">${g.map(e => exRow(e, open)).join('')}</div></div>` : ''}
   <div style="margin-top:24px">${foot}</div></div>`;
 }

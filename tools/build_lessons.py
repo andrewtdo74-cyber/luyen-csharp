@@ -4,6 +4,7 @@
 Dinh dang file noi dung:
   === LEVEL n | Ten | Muc tieu
   --- LESSON id | Tieu de        (THEORY cung duoc chap nhan)
+  VIDEO: <link YouTube>         (khong bat buoc, dong ngay duoi tieu de bai: hien video o dau bai)
   <markdown bai giang>
   --- EX id | type | lessonId | Tieu de | do kho(1-3) [| g/h,key,nopaste]
   TASK: / STARTER: / EXPECT: / HINT: / SOL: / Q: / CODE: / WHY: / STEPS:  (khoi nhieu dong)
@@ -91,6 +92,9 @@ def parse(text, src):
         if cur is None:
             continue
         if cur["kind"] == "lesson":
+            m = re.match(r"^VIDEO:\s*(\S+)\s*$", line)
+            if m:
+                cur["video"] = m.group(1); continue
             cur["md"].append(line); continue
         m = re.match(r"^(OPT|ANS):\s?(.*)$", line)
         if m:
@@ -227,7 +231,7 @@ def main():
     data = {"version": "2026-12-10", "levels": levels + upcoming, "lessons": lessons, "exercises": exs}
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     out = os.path.join(ROOT, "data", "lessons.json")
-    json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(data, open(out, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     g = sum(1 for e in exs if e["part"] == "guided")
     print(f"OK: {len(levels)} level, {len(lessons)} bai hoc, {len(exs)} bai ({g} co huong dan, {len(exs)-g} ve nha) -> {out}")
 
