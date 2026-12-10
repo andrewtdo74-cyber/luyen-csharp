@@ -15062,6 +15062,2523 @@
    "solution": "int soDu = {{bal}};\nwhile (true)\n{\n    Console.Write(\"Chon (1 gui, 2 rut, 0 thoat): \");\n    int chon = int.Parse(Console.ReadLine());\n    if (chon == 0)\n    {\n        Console.WriteLine(\"Tam biet\");\n        break;\n    }\n    Console.Write(\"So tien: \");\n    int tien = int.Parse(Console.ReadLine());\n    switch (chon)\n    {\n        case 1:\n            soDu += tien;\n            Console.WriteLine($\"So du: {soDu}\");\n            break;\n        case 2:\n            if (tien > soDu)\n                Console.WriteLine(\"Khong du tien\");\n            else\n            {\n                soDu -= tien;\n                Console.WriteLine($\"So du: {soDu}\");\n            }\n            break;\n    }\n}",
    "expect": "Chon (1 gui, 2 rut, 0 thoat): [[1]]\nSo tien: [[{{d}}]]\nSo du: {{b1}}\nChon (1 gui, 2 rut, 0 thoat): [[2]]\nSo tien: [[{{w1}}]]\n{{m2}}\nChon (1 gui, 2 rut, 0 thoat): [[2]]\nSo tien: [[{{w2}}]]\n{{m3}}\nChon (1 gui, 2 rut, 0 thoat): [[0]]\nTam biet",
    "pasteCheck": true
+  },
+  {
+   "id": "r7a.1",
+   "type": "code",
+   "needs": [
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": false,
+   "title": "Thống kê mảng: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Khởi tạo `max = a[0]`, `min = a[0]` rồi so từng phần tử.",
+    "Trung bình: `(double)tong / a.Length`."
+   ],
+   "vars": [
+    "what",
+    "arr",
+    "s",
+    "avg",
+    "mx",
+    "mn"
+   ],
+   "vals": [
+    [
+     "điểm 6 bài kiểm tra",
+     "7, 9, 6, 8, 10, 8",
+     "48",
+     "8",
+     "10",
+     "6"
+    ],
+    [
+     "số khách 7 ngày",
+     "120, 95, 143, 110, 87, 160, 152",
+     "867",
+     "123.85714285714286",
+     "160",
+     "87"
+    ],
+    [
+     "nhiệt độ 5 ngày",
+     "31, 33, 29, 35, 32",
+     "160",
+     "32",
+     "35",
+     "29"
+    ],
+    [
+     "số bước 8 ngày",
+     "8200, 10500, 6300, 12000, 9100, 7400, 11800, 5600",
+     "70900",
+     "8862.5",
+     "12000",
+     "5600"
+    ],
+    [
+     "doanh số 4 quý",
+     "320, 410, 285, 505",
+     "1520",
+     "380",
+     "505",
+     "285"
+    ],
+    [
+     "lượt xem 6 video",
+     "1500, 3200, 980, 2750, 4100, 1220",
+     "13750",
+     "2291.6666666666665",
+     "4100",
+     "980"
+    ],
+    [
+     "cân nặng 5 kiện hàng",
+     "12, 7, 25, 18, 9",
+     "71",
+     "14.2",
+     "25",
+     "7"
+    ],
+    [
+     "giờ ngủ 7 đêm",
+     "6, 7, 5, 8, 7, 9, 6",
+     "48",
+     "6.857142857142857",
+     "9",
+     "5"
+    ]
+   ],
+   "task": "Cho mảng {{what}}: `int[] a = { {{arr}} };`. Dùng `foreach` tính tổng, tìm lớn nhất và nhỏ nhất; trung bình = tổng / `a.Length` (số thực).",
+   "solution": "int[] a = { {{arr}} };\nint tong = 0, max = a[0], min = a[0];\nforeach (int x in a)\n{\n    tong += x;\n    if (x > max) max = x;\n    if (x < min) min = x;\n}\nConsole.WriteLine($\"Tong: {tong}\");\nConsole.WriteLine($\"Trung binh: {(double)tong / a.Length}\");\nConsole.WriteLine($\"Lon nhat: {max}\");\nConsole.WriteLine($\"Nho nhat: {min}\");",
+   "expect": "Tong: {{s}}\nTrung binh: {{avg}}\nLon nhat: {{mx}}\nNho nhat: {{mn}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7a.2",
+   "type": "code",
+   "needs": [
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": false,
+   "title": "Đếm theo điều kiện: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`if (x >= {{t}}) { dem++; Console.Write(x + \" \"); }` rồi `Console.WriteLine();`"
+   ],
+   "vars": [
+    "what",
+    "arr",
+    "t",
+    "list",
+    "c",
+    "n",
+    "label"
+   ],
+   "vals": [
+    [
+     "điểm thi",
+     "45, 78, 92, 50, 33, 67, 88",
+     "50",
+     "78 92 50 67 88",
+     "5",
+     "7",
+     "bai dat"
+    ],
+    [
+     "số bước",
+     "9500, 12000, 7800, 10000, 15300",
+     "10000",
+     "12000 10000 15300",
+     "3",
+     "5",
+     "ngay dat muc tieu"
+    ],
+    [
+     "tốc độ xe (km/h)",
+     "55, 62, 48, 71, 60, 66",
+     "60",
+     "62 71 60 66",
+     "4",
+     "6",
+     "xe vi pham"
+    ],
+    [
+     "tuổi khách",
+     "15, 22, 17, 30, 18, 12, 45",
+     "18",
+     "22 30 18 45",
+     "4",
+     "7",
+     "nguoi du tuoi"
+    ],
+    [
+     "giá sản phẩm (nghìn)",
+     "120, 350, 99, 480, 250, 610",
+     "300",
+     "350 480 610",
+     "3",
+     "6",
+     "san pham cao cap"
+    ],
+    [
+     "số giờ học",
+     "1, 3, 2, 4, 0, 2, 5",
+     "2",
+     "3 2 4 2 5",
+     "5",
+     "7",
+     "ngay hoc du"
+    ],
+    [
+     "pin còn (%)",
+     "15, 80, 45, 9, 100, 62",
+     "50",
+     "80 100 62",
+     "3",
+     "6",
+     "thiet bi on"
+    ]
+   ],
+   "task": "Cho mảng {{what}}: `int[] a = { {{arr}} };`. Dùng `foreach` đếm có bao nhiêu phần tử **≥ {{t}}** và in các phần tử đó trên một dòng.",
+   "solution": "int[] a = { {{arr}} };\nint dem = 0;\nforeach (int x in a)\n{\n    if (x >= {{t}})\n    {\n        dem++;\n        Console.Write(x + \" \");\n    }\n}\nConsole.WriteLine();\nConsole.WriteLine($\"Co {dem}/{a.Length} {{label}}\");",
+   "expect": "{{list}}\nCo {{c}}/{{n}} {{label}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7a.3",
+   "type": "code",
+   "needs": [
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": false,
+   "title": "Sắp xếp: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`Console.WriteLine(\"Tang: \" + string.Join(\", \", a));`"
+   ],
+   "vars": [
+    "what",
+    "arr",
+    "up",
+    "down"
+   ],
+   "vals": [
+    [
+     "giá vé (nghìn)",
+     "95, 120, 75, 150, 80",
+     "75, 80, 95, 120, 150",
+     "150, 120, 95, 80, 75"
+    ],
+    [
+     "thời gian chạy (giây)",
+     "312, 298, 305, 330, 287, 301",
+     "287, 298, 301, 305, 312, 330",
+     "330, 312, 305, 301, 298, 287"
+    ],
+    [
+     "số trang sách",
+     "320, 180, 464, 250",
+     "180, 250, 320, 464",
+     "464, 320, 250, 180"
+    ],
+    [
+     "điểm vòng loại",
+     "8, 6, 9, 7, 10, 5",
+     "5, 6, 7, 8, 9, 10",
+     "10, 9, 8, 7, 6, 5"
+    ],
+    [
+     "độ cao (m)",
+     "1200, 850, 2100, 3143, 600",
+     "600, 850, 1200, 2100, 3143",
+     "3143, 2100, 1200, 850, 600"
+    ],
+    [
+     "mã phòng",
+     "512, 108, 307, 221, 415",
+     "108, 221, 307, 415, 512",
+     "512, 415, 307, 221, 108"
+    ],
+    [
+     "tuổi thành viên",
+     "34, 28, 41, 19, 25, 37",
+     "19, 25, 28, 34, 37, 41",
+     "41, 37, 34, 28, 25, 19"
+    ]
+   ],
+   "task": "Cho mảng {{what}}: `int[] a = { {{arr}} };`. Dùng `Array.Sort` in thứ tự tăng dần, rồi `Array.Reverse` in giảm dần (mỗi lần trên một dòng, dùng `string.Join(\", \", a)`).",
+   "solution": "int[] a = { {{arr}} };\nArray.Sort(a);\nConsole.WriteLine(\"Tang: \" + string.Join(\", \", a));\nArray.Reverse(a);\nConsole.WriteLine(\"Giam: \" + string.Join(\", \", a));",
+   "expect": "Tang: {{up}}\nGiam: {{down}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7a.4",
+   "type": "code",
+   "needs": [
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": false,
+   "title": "Tìm vị trí: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`Array.IndexOf` trả về chỉ số bắt đầu từ 0, hoặc `-1` nếu không có."
+   ],
+   "vars": [
+    "what",
+    "arr",
+    "q",
+    "res"
+   ],
+   "vals": [
+    [
+     "hàng chờ khám",
+     "\"Lan\", \"Minh\", \"Hoa\", \"Tuan\", \"Vy\"",
+     "Tuan",
+     "Tuan o vi tri 4"
+    ],
+    [
+     "món trong menu",
+     "\"Pho\", \"Bun cha\", \"Com tam\", \"Banh xeo\"",
+     "Com tam",
+     "Com tam o vi tri 3"
+    ],
+    [
+     "thành phố",
+     "\"Ha Noi\", \"Hue\", \"Da Nang\", \"Can Tho\"",
+     "Vung Tau",
+     "Khong tim thay"
+    ],
+    [
+     "đội bóng",
+     "\"Ha Noi\", \"Viettel\", \"Nam Dinh\", \"Thanh Hoa\", \"HAGL\"",
+     "HAGL",
+     "HAGL o vi tri 5"
+    ],
+    [
+     "sách trên kệ",
+     "\"Sapiens\", \"Atomic Habits\", \"Deep Work\"",
+     "Sapiens",
+     "Sapiens o vi tri 1"
+    ],
+    [
+     "nhân viên ca tối",
+     "\"Khoa\", \"Ngan\", \"Phuc\", \"Thao\"",
+     "thao",
+     "Khong tim thay"
+    ],
+    [
+     "ngôn ngữ lập trình",
+     "\"C#\", \"Python\", \"Java\", \"Go\", \"Rust\"",
+     "Go",
+     "Go o vi tri 4"
+    ]
+   ],
+   "task": "Cho mảng {{what}}: `string[] ds = { {{arr}} };`. Hỏi tên cần tìm, dùng `Array.IndexOf` để in vị trí (đếm từ 1) hoặc `Khong tim thay`.",
+   "solution": "string[] ds = { {{arr}} };\nConsole.Write(\"Tim: \");\nstring q = Console.ReadLine();\nint idx = Array.IndexOf(ds, q);\nif (idx >= 0)\n    Console.WriteLine($\"{q} o vi tri {idx + 1}\");\nelse\n    Console.WriteLine(\"Khong tim thay\");",
+   "expect": "Tim: [[{{q}}]]\n{{res}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7a.5",
+   "type": "code",
+   "needs": [
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": false,
+   "title": "Danh sách đánh số: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`Console.WriteLine($\"{i + 1}. {ds[i]}\");` — chỉ số mảng bắt đầu từ 0."
+   ],
+   "vars": [
+    "what",
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "vals": [
+    [
+     "việc cần làm",
+     "Tra loi email",
+     "Hop nhom",
+     "Viet bao cao",
+     "Hoc C#"
+    ],
+    [
+     "món ăn sáng",
+     "Pho",
+     "Banh mi",
+     "Xoi",
+     "Bun bo"
+    ],
+    [
+     "đồ mang đi cắm trại",
+     "Leu",
+     "Den pin",
+     "Tui ngu",
+     "Nuoc"
+    ],
+    [
+     "ứng dụng hay dùng",
+     "Rider",
+     "Chrome",
+     "Zalo",
+     "Spotify"
+    ],
+    [
+     "người trong nhóm",
+     "Andrew",
+     "Mai",
+     "Tuan",
+     "Lan"
+    ],
+    [
+     "quốc gia muốn đến",
+     "Nhat Ban",
+     "Han Quoc",
+     "Uc",
+     "Phap"
+    ],
+    [
+     "bài học tuần này",
+     "Mang",
+     "Chuoi",
+     "Phuong thuc",
+     "List"
+    ],
+    [
+     "phim muốn xem",
+     "Mat Biec",
+     "Bo Gia",
+     "Lat Mat",
+     "Nha Ba Nu"
+    ]
+   ],
+   "task": "Tạo `string[]` gồm 4 {{what}}: {{a}}, {{b}}, {{c}}, {{d}}. Dùng `for` với chỉ số để in có số thứ tự, cuối cùng in tổng số phần tử bằng `.Length`.",
+   "solution": "string[] ds = { \"{{a}}\", \"{{b}}\", \"{{c}}\", \"{{d}}\" };\nfor (int i = 0; i < ds.Length; i++)\n{\n    Console.WriteLine($\"{i + 1}. {ds[i]}\");\n}\nConsole.WriteLine($\"Tong cong: {ds.Length}\");",
+   "expect": "1. {{a}}\n2. {{b}}\n3. {{c}}\n4. {{d}}\nTong cong: 4",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7a.6",
+   "type": "fix",
+   "needs": [
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": false,
+   "title": "Sửa lỗi vượt chỉ số: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Chỉ số hợp lệ từ 0 đến `Length - 1`."
+   ],
+   "vars": [
+    "what",
+    "s",
+    "arr"
+   ],
+   "vals": [
+    [
+     "tiền chi tiêu tuần",
+     "573",
+     "45, 120, 60, 33, 210, 90, 15"
+    ],
+    [
+     "số khách các bàn",
+     "20",
+     "4, 2, 6, 3, 5"
+    ],
+    [
+     "km mỗi chặng",
+     "96",
+     "12, 35, 8, 41"
+    ],
+    [
+     "lượt tải mỗi ngày",
+     "1421",
+     "230, 415, 198, 302, 276"
+    ],
+    [
+     "số câu đúng",
+     "49",
+     "8, 9, 7, 10, 6, 9"
+    ],
+    [
+     "phút học mỗi ngày",
+     "170",
+     "30, 45, 20, 60, 15"
+    ],
+    [
+     "sản phẩm mỗi ca",
+     "190",
+     "87, 64, 39"
+    ]
+   ],
+   "task": "Chương trình cộng {{what}} bị dừng với lỗi `IndexOutOfRangeException`. Sửa điều kiện vòng lặp.",
+   "starter": "int[] a = { {{arr}} };\nint tong = 0;\nfor (int i = 0; i <= a.Length; i++)\n{\n    tong += a[i];\n}\nConsole.WriteLine($\"Tong: {tong}\");",
+   "solution": "int[] a = { {{arr}} };\nint tong = 0;\nfor (int i = 0; i < a.Length; i++)\n{\n    tong += a[i];\n}\nConsole.WriteLine($\"Tong: {tong}\");",
+   "expect": "Tong: {{s}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7a.7",
+   "type": "code",
+   "needs": [
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": false,
+   "title": "In ngược: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`for (int i = a.Length - 1; i >= 0; i--)`; phần tử cuối không có ` <- ` theo sau (kiểm tra `i > 0`)."
+   ],
+   "vars": [
+    "what",
+    "arr",
+    "rev"
+   ],
+   "vals": [
+    [
+     "các trạm xe buýt",
+     "\"Ben Thanh\", \"Nha Tho\", \"Dinh Doc Lap\", \"Cho Lon\"",
+     "Cho Lon <- Dinh Doc Lap <- Nha Tho <- Ben Thanh"
+    ],
+    [
+     "các bước",
+     "\"Mo may\", \"Dang nhap\", \"Mo Rider\", \"Viet code\"",
+     "Viet code <- Mo Rider <- Dang nhap <- Mo may"
+    ],
+    [
+     "lịch sử trình duyệt",
+     "\"Google\", \"YouTube\", \"GitHub\"",
+     "GitHub <- YouTube <- Google"
+    ],
+    [
+     "các ga tàu",
+     "\"Sai Gon\", \"Nha Trang\", \"Da Nang\", \"Hue\", \"Ha Noi\"",
+     "Ha Noi <- Hue <- Da Nang <- Nha Trang <- Sai Gon"
+    ],
+    [
+     "các tầng",
+     "\"Tang 1\", \"Tang 2\", \"Tang 3\"",
+     "Tang 3 <- Tang 2 <- Tang 1"
+    ],
+    [
+     "các phiên bản",
+     "\"v1.0\", \"v1.1\", \"v2.0\", \"v2.1\"",
+     "v2.1 <- v2.0 <- v1.1 <- v1.0"
+    ],
+    [
+     "các món đã gọi",
+     "\"Goi cuon\", \"Lau\", \"Che\"",
+     "Che <- Lau <- Goi cuon"
+    ]
+   ],
+   "task": "Cho {{what}}: `string[] a = { {{arr}} };`. Dùng `for` chạy **từ cuối về đầu** để in thứ tự ngược lại trên một dòng, cách nhau bởi ` <- `.",
+   "solution": "string[] a = { {{arr}} };\nfor (int i = a.Length - 1; i >= 0; i--)\n{\n    Console.Write(a[i]);\n    if (i > 0) Console.Write(\" <- \");\n}\nConsole.WriteLine();",
+   "expect": "{{rev}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7a.8",
+   "type": "code",
+   "needs": [
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": false,
+   "title": "Tăng giá cả mảng: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Sửa phần tử phải dùng `for` có chỉ số; `foreach` chỉ đọc."
+   ],
+   "vars": [
+    "what",
+    "arr",
+    "p",
+    "p100",
+    "old",
+    "new"
+   ],
+   "vals": [
+    [
+     "đồ uống",
+     "29, 35, 45, 52",
+     "10",
+     "110",
+     "29, 35, 45, 52",
+     "31, 38, 49, 57"
+    ],
+    [
+     "vé tàu",
+     "420, 650, 890",
+     "15",
+     "115",
+     "420, 650, 890",
+     "483, 747, 1023"
+    ],
+    [
+     "phòng khách sạn",
+     "500, 750, 1200, 2000",
+     "20",
+     "120",
+     "500, 750, 1200, 2000",
+     "600, 900, 1440, 2400"
+    ],
+    [
+     "sách",
+     "89, 120, 150, 210, 99",
+     "5",
+     "105",
+     "89, 120, 150, 210, 99",
+     "93, 126, 157, 220, 103"
+    ],
+    [
+     "điện thoại",
+     "3990, 5490, 8990",
+     "8",
+     "108",
+     "3990, 5490, 8990",
+     "4309, 5929, 9709"
+    ],
+    [
+     "rau củ",
+     "15, 22, 30, 18",
+     "25",
+     "125",
+     "15, 22, 30, 18",
+     "18, 27, 37, 22"
+    ],
+    [
+     "khóa học",
+     "990, 1500, 2500",
+     "12",
+     "112",
+     "990, 1500, 2500",
+     "1108, 1680, 2800"
+    ]
+   ],
+   "task": "Giá {{what}} (nghìn): `int[] gia = { {{arr}} };`. Dùng `for` tăng **mỗi phần tử** thêm `{{p}}`% (số nguyên: `gia[i] = gia[i] * {{p100}} / 100`), rồi in mảng mới bằng `string.Join`.",
+   "solution": "int[] gia = { {{arr}} };\nConsole.WriteLine(\"Gia cu: \" + string.Join(\", \", gia));\nfor (int i = 0; i < gia.Length; i++)\n{\n    gia[i] = gia[i] * {{p100}} / 100;\n}\nConsole.WriteLine(\"Gia moi: \" + string.Join(\", \", gia));",
+   "expect": "Gia cu: {{old}}\nGia moi: {{new}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7b.1",
+   "type": "code",
+   "needs": [
+    "t7b"
+   ],
+   "lesson": "t7b",
+   "mix": false,
+   "title": "Tổng theo hàng: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`for (int r = 0; r < m.GetLength(0); r++) { int tong = 0; for (int c = 0; c < m.GetLength(1); c++) tong += m[r, c]; ... }`"
+   ],
+   "vars": [
+    "what",
+    "rowname",
+    "show",
+    "s1",
+    "s2",
+    "s3",
+    "code"
+   ],
+   "vals": [
+    [
+     "Doanh số 3 chi nhánh trong 4 quý",
+     "Chi nhanh",
+     "120 135 98 160 / 88 92 110 105 / 140 150 155 170",
+     "513",
+     "395",
+     "615",
+     "{ 120, 135, 98, 160 }, { 88, 92, 110, 105 }, { 140, 150, 155, 170 }"
+    ],
+    [
+     "Điểm 3 học viên qua 4 bài",
+     "Hoc vien",
+     "7 8 9 6 / 10 9 8 9 / 5 6 7 8",
+     "30",
+     "36",
+     "26",
+     "{ 7, 8, 9, 6 }, { 10, 9, 8, 9 }, { 5, 6, 7, 8 }"
+    ],
+    [
+     "Số khách 3 tầng nhà hàng trong 4 khung giờ",
+     "Tang",
+     "12 30 45 20 / 8 25 40 15 / 0 18 35 22",
+     "107",
+     "88",
+     "75",
+     "{ 12, 30, 45, 20 }, { 8, 25, 40, 15 }, { 0, 18, 35, 22 }"
+    ],
+    [
+     "Sản lượng 3 máy trong 4 ca",
+     "May",
+     "200 210 190 205 / 180 175 185 190 / 220 230 215 225",
+     "805",
+     "730",
+     "890",
+     "{ 200, 210, 190, 205 }, { 180, 175, 185, 190 }, { 220, 230, 215, 225 }"
+    ],
+    [
+     "Số bước của 3 người trong 4 ngày",
+     "Nguoi",
+     "8000 9500 7000 12000 / 5000 6000 6500 7000 / 11000 10500 9800 12500",
+     "36500",
+     "24500",
+     "43800",
+     "{ 8000, 9500, 7000, 12000 }, { 5000, 6000, 6500, 7000 }, { 11000, 10500, 9800, 12500 }"
+    ],
+    [
+     "Lượt xem 3 kênh trong 4 tuần",
+     "Kenh",
+     "1200 1500 1350 1800 / 400 520 610 700 / 2500 2300 2700 3100",
+     "5850",
+     "2230",
+     "10600",
+     "{ 1200, 1500, 1350, 1800 }, { 400, 520, 610, 700 }, { 2500, 2300, 2700, 3100 }"
+    ],
+    [
+     "Tiền điện 3 phòng trong 4 tháng",
+     "Phong",
+     "250 310 290 275 / 180 195 210 200 / 420 455 390 410",
+     "1125",
+     "785",
+     "1675",
+     "{ 250, 310, 290, 275 }, { 180, 195, 210, 200 }, { 420, 455, 390, 410 }"
+    ]
+   ],
+   "task": "{{what}}: mảng 2 chiều 3 hàng × 4 cột (mỗi hàng là một {{rowname}}):\n```text\n{{show}}\n```\nDùng hai vòng `for` với `GetLength` in tổng của từng hàng.",
+   "solution": "int[,] m = { {{code}} };\nfor (int r = 0; r < m.GetLength(0); r++)\n{\n    int tong = 0;\n    for (int c = 0; c < m.GetLength(1); c++)\n    {\n        tong += m[r, c];\n    }\n    Console.WriteLine($\"{{rowname}} {r + 1}: {tong}\");\n}",
+   "expect": "{{rowname}} 1: {{s1}}\n{{rowname}} 2: {{s2}}\n{{rowname}} 3: {{s3}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7b.2",
+   "type": "code",
+   "needs": [
+    "t7b"
+   ],
+   "lesson": "t7b",
+   "mix": false,
+   "title": "Tổng theo cột: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Đổi vai hai vòng: `for (int c = 0; c < m.GetLength(1); c++) { ... for (int r = 0; r < m.GetLength(0); r++) ... }`"
+   ],
+   "vars": [
+    "what",
+    "show",
+    "colname",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "code"
+   ],
+   "vals": [
+    [
+     "Vé bán 4 suất chiếu ở 2 rạp",
+     "120 95 140 180 / 80 70 110 150",
+     "Suat",
+     "200",
+     "165",
+     "250",
+     "330",
+     "{ 120, 95, 140, 180 }, { 80, 70, 110, 150 }"
+    ],
+    [
+     "Điểm 4 môn của 2 kỳ",
+     "7 8 6 9 / 8 8 7 10",
+     "Mon",
+     "15",
+     "16",
+     "13",
+     "19",
+     "{ 7, 8, 6, 9 }, { 8, 8, 7, 10 }"
+    ],
+    [
+     "Số đơn 4 ngày của 2 shop",
+     "35 42 28 50 / 20 18 33 41",
+     "Ngay",
+     "55",
+     "60",
+     "61",
+     "91",
+     "{ 35, 42, 28, 50 }, { 20, 18, 33, 41 }"
+    ],
+    [
+     "Giờ làm 4 tuần của 2 ca",
+     "40 38 42 45 / 36 40 39 41",
+     "Tuan",
+     "76",
+     "78",
+     "81",
+     "86",
+     "{ 40, 38, 42, 45 }, { 36, 40, 39, 41 }"
+    ],
+    [
+     "Lít nước 4 khu trong 2 tháng",
+     "1500 2200 1800 900 / 1650 2100 1750 1000",
+     "Khu",
+     "3150",
+     "4300",
+     "3550",
+     "1900",
+     "{ 1500, 2200, 1800, 900 }, { 1650, 2100, 1750, 1000 }"
+    ],
+    [
+     "Khách 4 quầy trong 2 buổi",
+     "60 45 80 30 / 75 50 90 40",
+     "Quay",
+     "135",
+     "95",
+     "170",
+     "70",
+     "{ 60, 45, 80, 30 }, { 75, 50, 90, 40 }"
+    ],
+    [
+     "Bàn thắng 4 cầu thủ trong 2 mùa",
+     "12 8 5 3 / 15 6 9 4",
+     "Cau thu",
+     "27",
+     "14",
+     "14",
+     "7",
+     "{ 12, 8, 5, 3 }, { 15, 6, 9, 4 }"
+    ]
+   ],
+   "task": "{{what}}: mảng 2 hàng × 4 cột:\n```text\n{{show}}\n```\nIn tổng của **từng cột** (vòng ngoài chạy theo cột).",
+   "solution": "int[,] m = { {{code}} };\nfor (int c = 0; c < m.GetLength(1); c++)\n{\n    int tong = 0;\n    for (int r = 0; r < m.GetLength(0); r++)\n    {\n        tong += m[r, c];\n    }\n    Console.WriteLine($\"{{colname}} {c + 1}: {tong}\");\n}",
+   "expect": "{{colname}} 1: {{c1}}\n{{colname}} 2: {{c2}}\n{{colname}} 3: {{c3}}\n{{colname}} 4: {{c4}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7b.3",
+   "type": "code",
+   "needs": [
+    "t7b"
+   ],
+   "lesson": "t7b",
+   "mix": false,
+   "title": "Ô lớn nhất: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Lưu `max`, `hangMax`, `cotMax`; cập nhật khi gặp ô lớn hơn (dùng `>` để giữ ô xuất hiện trước khi bằng nhau)."
+   ],
+   "vars": [
+    "what",
+    "show",
+    "mx",
+    "r",
+    "c",
+    "code"
+   ],
+   "vals": [
+    [
+     "Độ cao các ô trên bản đồ",
+     "120 340 210 / 560 180 90 / 300 410 220",
+     "560",
+     "2",
+     "1",
+     "{ 120, 340, 210 }, { 560, 180, 90 }, { 300, 410, 220 }"
+    ],
+    [
+     "Số cá bắt được ở các ô lưới",
+     "3 7 2 / 5 1 9 / 4 6 8",
+     "9",
+     "2",
+     "3",
+     "{ 3, 7, 2 }, { 5, 1, 9 }, { 4, 6, 8 }"
+    ],
+    [
+     "Nhiệt độ các phòng",
+     "26 28 27 / 31 29 25 / 24 30 26",
+     "31",
+     "2",
+     "1",
+     "{ 26, 28, 27 }, { 31, 29, 25 }, { 24, 30, 26 }"
+    ],
+    [
+     "Lượt click các nút",
+     "15 42 8 / 33 19 27 / 50 12 38",
+     "50",
+     "3",
+     "1",
+     "{ 15, 42, 8 }, { 33, 19, 27 }, { 50, 12, 38 }"
+    ],
+    [
+     "Doanh thu các kệ",
+     "900 450 780 / 620 1100 340 / 560 870 990",
+     "1100",
+     "2",
+     "2",
+     "{ 900, 450, 780 }, { 620, 1100, 340 }, { 560, 870, 990 }"
+    ],
+    [
+     "Điểm các câu hỏi",
+     "4 9 6 / 9 2 7 / 5 8 3",
+     "9",
+     "1",
+     "2",
+     "{ 4, 9, 6 }, { 9, 2, 7 }, { 5, 8, 3 }"
+    ],
+    [
+     "Số người ở các khu",
+     "40 25 33 / 18 47 29 / 52 11 36",
+     "52",
+     "3",
+     "1",
+     "{ 40, 25, 33 }, { 18, 47, 29 }, { 52, 11, 36 }"
+    ],
+    [
+     "Số sao các ô game",
+     "3 1 2 / 2 3 3 / 1 2 1",
+     "3",
+     "1",
+     "1",
+     "{ 3, 1, 2 }, { 2, 3, 3 }, { 1, 2, 1 }"
+    ]
+   ],
+   "task": "{{what}}: mảng 3 × 3:\n```text\n{{show}}\n```\nTìm ô có giá trị lớn nhất và vị trí (hàng, cột đếm từ 1).",
+   "solution": "int[,] m = { {{code}} };\nint max = m[0, 0], hangMax = 0, cotMax = 0;\nfor (int r = 0; r < m.GetLength(0); r++)\n{\n    for (int c = 0; c < m.GetLength(1); c++)\n    {\n        if (m[r, c] > max)\n        {\n            max = m[r, c];\n            hangMax = r;\n            cotMax = c;\n        }\n    }\n}\nConsole.WriteLine($\"Lon nhat: {max} o hang {hangMax + 1}, cot {cotMax + 1}\");",
+   "expect": "Lon nhat: {{mx}} o hang {{r}}, cot {{c}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7b.4",
+   "type": "code",
+   "needs": [
+    "t7b"
+   ],
+   "lesson": "t7b",
+   "mix": false,
+   "title": "Sơ đồ ghế trống: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Khai báo: `char[,] ghe = { { 'X', 'O', ... }, ... };`",
+    "Đếm: `if (ghe[r, c] == 'O') trong++;`"
+   ],
+   "vars": [
+    "what",
+    "show",
+    "l1",
+    "l2",
+    "l3",
+    "free",
+    "code"
+   ],
+   "vals": [
+    [
+     "rạp phim",
+     "XXOOX / OXXXO / OOOXX",
+     "X X O O X",
+     "O X X X O",
+     "O O O X X",
+     "7",
+     "{ 'X', 'X', 'O', 'O', 'X' }, { 'O', 'X', 'X', 'X', 'O' }, { 'O', 'O', 'O', 'X', 'X' }"
+    ],
+    [
+     "xe khách",
+     "XXXXO / XOXOX / OOXXX",
+     "X X X X O",
+     "X O X O X",
+     "O O X X X",
+     "5",
+     "{ 'X', 'X', 'X', 'X', 'O' }, { 'X', 'O', 'X', 'O', 'X' }, { 'O', 'O', 'X', 'X', 'X' }"
+    ],
+    [
+     "lớp học",
+     "OOXXO / XXXXX / OXOXO",
+     "O O X X O",
+     "X X X X X",
+     "O X O X O",
+     "6",
+     "{ 'O', 'O', 'X', 'X', 'O' }, { 'X', 'X', 'X', 'X', 'X' }, { 'O', 'X', 'O', 'X', 'O' }"
+    ],
+    [
+     "máy bay mini",
+     "XOXOX / XXOOO / XXXXX",
+     "X O X O X",
+     "X X O O O",
+     "X X X X X",
+     "5",
+     "{ 'X', 'O', 'X', 'O', 'X' }, { 'X', 'X', 'O', 'O', 'O' }, { 'X', 'X', 'X', 'X', 'X' }"
+    ],
+    [
+     "phòng hội thảo",
+     "OOOOO / XOXOX / XXOOO",
+     "O O O O O",
+     "X O X O X",
+     "X X O O O",
+     "10",
+     "{ 'O', 'O', 'O', 'O', 'O' }, { 'X', 'O', 'X', 'O', 'X' }, { 'X', 'X', 'O', 'O', 'O' }"
+    ],
+    [
+     "nhà hát",
+     "XXXXX / XXXXX / XXXXO",
+     "X X X X X",
+     "X X X X X",
+     "X X X X O",
+     "1",
+     "{ 'X', 'X', 'X', 'X', 'X' }, { 'X', 'X', 'X', 'X', 'X' }, { 'X', 'X', 'X', 'X', 'O' }"
+    ],
+    [
+     "quán cà phê",
+     "OXOXO / OXOXO / OXOXO",
+     "O X O X O",
+     "O X O X O",
+     "O X O X O",
+     "9",
+     "{ 'O', 'X', 'O', 'X', 'O' }, { 'O', 'X', 'O', 'X', 'O' }, { 'O', 'X', 'O', 'X', 'O' }"
+    ]
+   ],
+   "task": "Sơ đồ {{what}} là mảng `char[,]` 3 × 5, `'X'` là đã đặt, `'O'` là trống:\n```text\n{{show}}\n```\nIn lại sơ đồ (mỗi hàng một dòng, các ghế cách nhau dấu cách) rồi đếm số ghế trống.",
+   "solution": "char[,] ghe = { {{code}} };\nint trong = 0;\nfor (int r = 0; r < ghe.GetLength(0); r++)\n{\n    for (int c = 0; c < ghe.GetLength(1); c++)\n    {\n        Console.Write(ghe[r, c] + \" \");\n        if (ghe[r, c] == 'O') trong++;\n    }\n    Console.WriteLine();\n}\nConsole.WriteLine($\"Con trong: {trong} ghe\");",
+   "expect": "{{l1}}\n{{l2}}\n{{l3}}\nCon trong: {{free}} ghe",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7b.5",
+   "type": "code",
+   "needs": [
+    "t7b"
+   ],
+   "lesson": "t7b",
+   "mix": false,
+   "title": "Đường chéo: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`for (int i = 0; i < 3; i++) { chinh += m[i, i]; phu += m[i, 2 - i]; }`"
+   ],
+   "vars": [
+    "what",
+    "show",
+    "d1",
+    "d2",
+    "code"
+   ],
+   "vals": [
+    [
+     "Ô vuông kỳ diệu",
+     "2 7 6 / 9 5 1 / 4 3 8",
+     "15",
+     "15",
+     "{ 2, 7, 6 }, { 9, 5, 1 }, { 4, 3, 8 }"
+    ],
+    [
+     "Bảng điểm cờ caro",
+     "1 0 2 / 0 1 2 / 2 0 1",
+     "3",
+     "5",
+     "{ 1, 0, 2 }, { 0, 1, 2 }, { 2, 0, 1 }"
+    ],
+    [
+     "Lưới số tầng",
+     "10 20 30 / 40 50 60 / 70 80 90",
+     "150",
+     "150",
+     "{ 10, 20, 30 }, { 40, 50, 60 }, { 70, 80, 90 }"
+    ],
+    [
+     "Bảng xu",
+     "5 1 3 / 2 8 4 / 6 7 9",
+     "22",
+     "17",
+     "{ 5, 1, 3 }, { 2, 8, 4 }, { 6, 7, 9 }"
+    ],
+    [
+     "Ma trận ảnh",
+     "255 0 128 / 64 32 16 / 8 4 2",
+     "289",
+     "168",
+     "{ 255, 0, 128 }, { 64, 32, 16 }, { 8, 4, 2 }"
+    ],
+    [
+     "Bảng khoảng cách",
+     "0 12 30 / 12 0 18 / 30 18 0",
+     "0",
+     "60",
+     "{ 0, 12, 30 }, { 12, 0, 18 }, { 30, 18, 0 }"
+    ],
+    [
+     "Bảng sudoku nhỏ",
+     "1 2 3 / 3 1 2 / 2 3 1",
+     "3",
+     "6",
+     "{ 1, 2, 3 }, { 3, 1, 2 }, { 2, 3, 1 }"
+    ]
+   ],
+   "task": "{{what}}: ma trận vuông 3 × 3:\n```text\n{{show}}\n```\nTính tổng đường chéo chính (`m[i, i]`) và đường chéo phụ (`m[i, 2 - i]`) bằng **một** vòng `for`.",
+   "solution": "int[,] m = { {{code}} };\nint chinh = 0, phu = 0;\nfor (int i = 0; i < 3; i++)\n{\n    chinh += m[i, i];\n    phu += m[i, 2 - i];\n}\nConsole.WriteLine($\"Cheo chinh: {chinh}\");\nConsole.WriteLine($\"Cheo phu: {phu}\");",
+   "expect": "Cheo chinh: {{d1}}\nCheo phu: {{d2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7b.6",
+   "type": "fix",
+   "needs": [
+    "t7b"
+   ],
+   "lesson": "t7b",
+   "mix": false,
+   "title": "Sửa nhầm hàng cột: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`GetLength(0)` là số **hàng**, `GetLength(1)` là số **cột**."
+   ],
+   "vars": [
+    "what",
+    "l1",
+    "l2",
+    "code"
+   ],
+   "vals": [
+    [
+     "lịch trực (mã người)",
+     "1 2 3 1",
+     "2 3 1 2",
+     "{ 1, 2, 3, 1 }, { 2, 3, 1, 2 }"
+    ],
+    [
+     "số hàng 2 kệ",
+     "12 8 15 6",
+     "9 11 4 20",
+     "{ 12, 8, 15, 6 }, { 9, 11, 4, 20 }"
+    ],
+    [
+     "điểm 2 đội 4 hiệp",
+     "25 22 18 30",
+     "20 27 24 19",
+     "{ 25, 22, 18, 30 }, { 20, 27, 24, 19 }"
+    ],
+    [
+     "giá 2 shop 4 món",
+     "35 40 29 55",
+     "38 36 31 50",
+     "{ 35, 40, 29, 55 }, { 38, 36, 31, 50 }"
+    ],
+    [
+     "nhiệt độ sáng/chiều 4 ngày",
+     "24 25 23 26",
+     "33 34 31 35",
+     "{ 24, 25, 23, 26 }, { 33, 34, 31, 35 }"
+    ],
+    [
+     "số xe 2 làn 4 giờ",
+     "120 340 410 200",
+     "95 280 390 150",
+     "{ 120, 340, 410, 200 }, { 95, 280, 390, 150 }"
+    ],
+    [
+     "lượt mượn 2 thư viện 4 tháng",
+     "300 280 350 410",
+     "150 175 160 190",
+     "{ 300, 280, 350, 410 }, { 150, 175, 160, 190 }"
+    ]
+   ],
+   "task": "Chương trình in {{what}} (2 hàng × 4 cột) bị lỗi `IndexOutOfRangeException` vì dùng nhầm `GetLength`. Sửa lại.",
+   "starter": "int[,] m = { {{code}} };\nfor (int r = 0; r < m.GetLength(1); r++)\n{\n    for (int c = 0; c < m.GetLength(0); c++)\n    {\n        Console.Write(m[r, c] + \" \");\n    }\n    Console.WriteLine();\n}",
+   "solution": "int[,] m = { {{code}} };\nfor (int r = 0; r < m.GetLength(0); r++)\n{\n    for (int c = 0; c < m.GetLength(1); c++)\n    {\n        Console.Write(m[r, c] + \" \");\n    }\n    Console.WriteLine();\n}",
+   "expect": "{{l1}}\n{{l2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7b.7",
+   "type": "code",
+   "needs": [
+    "t7b"
+   ],
+   "lesson": "t7b",
+   "mix": false,
+   "title": "Truy cập ô cụ thể: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Hàng 2 cột 3 (đếm từ 1) là `m[1, 2]` (đếm từ 0)."
+   ],
+   "vars": [
+    "what",
+    "code",
+    "nv",
+    "v23"
+   ],
+   "vals": [
+    [
+     "Bảng giá vé 2 hạng × 3 tuyến",
+     "{ 450, 620, 900 }, { 800, 1100, 1500 }",
+     "650",
+     "1500"
+    ],
+    [
+     "Kho 2 dãy × 3 kệ",
+     "{ 30, 45, 12 }, { 8, 60, 25 }",
+     "50",
+     "25"
+    ],
+    [
+     "Lịch phòng 2 tầng × 3 phòng",
+     "{ 1, 0, 1 }, { 0, 0, 1 }",
+     "1",
+     "1"
+    ],
+    [
+     "Điểm 2 lớp × 3 môn",
+     "{ 7, 8, 6 }, { 9, 7, 8 }",
+     "9",
+     "8"
+    ],
+    [
+     "Sản lượng 2 nhà máy × 3 tháng",
+     "{ 500, 520, 480 }, { 610, 590, 630 }",
+     "540",
+     "630"
+    ],
+    [
+     "Bảng chấm công 2 người × 3 ngày",
+     "{ 8, 8, 7 }, { 6, 8, 8 }",
+     "9",
+     "8"
+    ],
+    [
+     "Số khách 2 ngày × 3 ca",
+     "{ 40, 85, 60 }, { 55, 90, 70 }",
+     "88",
+     "70"
+    ]
+   ],
+   "task": "{{what}}: `int[,] m = { {{code}} };` (2 hàng × 3 cột). In số hàng, số cột (dùng `GetLength`), giá trị ô hàng 2 cột 3, rồi **sửa** ô hàng 1 cột 2 thành `{{nv}}` và in ô đó.",
+   "solution": "int[,] m = { {{code}} };\nConsole.WriteLine($\"So hang: {m.GetLength(0)}\");\nConsole.WriteLine($\"So cot: {m.GetLength(1)}\");\nConsole.WriteLine($\"O [2,3]: {m[1, 2]}\");\nm[0, 1] = {{nv}};\nConsole.WriteLine($\"O [1,2] moi: {m[0, 1]}\");",
+   "expect": "So hang: 2\nSo cot: 3\nO [2,3]: {{v23}}\nO [1,2] moi: {{nv}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r7x.1",
+   "type": "code",
+   "needs": [
+    "t5a",
+    "t6a",
+    "t7a"
+   ],
+   "lesson": "t7a",
+   "mix": true,
+   "title": "Tổng hợp L7 · Báo cáo {{what}}",
+   "difficulty": 3,
+   "hints": [
+    "Danh sách đạt: dùng mảng `string[] dat = new string[ten.Length];` và biến đếm, rồi `string.Join(\", \", dat, 0, soDat)`.",
+    "Hoặc ghép chuỗi trong vòng lặp với dấu phẩy khi đã có phần tử trước."
+   ],
+   "vars": [
+    "what",
+    "names",
+    "scores",
+    "t",
+    "avg",
+    "best",
+    "passed",
+    "np",
+    "n",
+    "namesC"
+   ],
+   "vals": [
+    [
+     "điểm thi C#",
+     "An, Binh, Chi, Dung, Hoa",
+     "78, 92, 45, 88, 67",
+     "70",
+     "74",
+     "Binh (92)",
+     "An, Binh, Dung",
+     "3",
+     "5",
+     "\"An\", \"Binh\", \"Chi\", \"Dung\", \"Hoa\""
+    ],
+    [
+     "doanh số nhân viên",
+     "Lan, Minh, Tuan, Vy",
+     "120, 85, 140, 140",
+     "100",
+     "121.25",
+     "Tuan (140)",
+     "Lan, Tuan, Vy",
+     "3",
+     "4",
+     "\"Lan\", \"Minh\", \"Tuan\", \"Vy\""
+    ],
+    [
+     "thành tích chạy (điểm)",
+     "Khoa, Linh, Phuc, Quan, Thao, Uyen",
+     "55, 72, 90, 48, 81, 66",
+     "60",
+     "68.67",
+     "Phuc (90)",
+     "Linh, Phuc, Thao, Uyen",
+     "4",
+     "6",
+     "\"Khoa\", \"Linh\", \"Phuc\", \"Quan\", \"Thao\", \"Uyen\""
+    ],
+    [
+     "điểm KPI",
+     "Hung, Ngoc, Son",
+     "88, 91, 79",
+     "85",
+     "86",
+     "Ngoc (91)",
+     "Hung, Ngoc",
+     "2",
+     "3",
+     "\"Hung\", \"Ngoc\", \"Son\""
+    ],
+    [
+     "điểm game",
+     "Bao, Cuong, Dat, Giang, Hai",
+     "1500, 2300, 980, 2300, 1750",
+     "1600",
+     "1766",
+     "Cuong (2300)",
+     "Cuong, Giang, Hai",
+     "3",
+     "5",
+     "\"Bao\", \"Cuong\", \"Dat\", \"Giang\", \"Hai\""
+    ],
+    [
+     "điểm rèn luyện",
+     "Kim, Long, Mai, Nam",
+     "92, 64, 77, 85",
+     "80",
+     "79.5",
+     "Kim (92)",
+     "Kim, Nam",
+     "2",
+     "4",
+     "\"Kim\", \"Long\", \"Mai\", \"Nam\""
+    ],
+    [
+     "số sách đã đọc",
+     "Oanh, Phat, Quy, Rin, Sang",
+     "12, 5, 9, 15, 7",
+     "8",
+     "9.6",
+     "Rin (15)",
+     "Oanh, Quy, Rin",
+     "3",
+     "5",
+     "\"Oanh\", \"Phat\", \"Quy\", \"Rin\", \"Sang\""
+    ]
+   ],
+   "task": "{{what}}: hai mảng song song `string[] ten = { ... }` ({{names}}) và `int[] diem = { {{scores}} }`. In:\n- Trung bình (làm tròn 2 chữ số bằng `Math.Round`)\n- Người cao nhất và điểm (nếu bằng nhau lấy người đứng trước)\n- Danh sách người đạt (≥ {{t}}) nối bằng `string.Join`, và số người đạt / tổng",
+   "solution": "string[] ten = { {{namesC}} };\nint[] diem = { {{scores}} };\nint tong = 0, iMax = 0, soDat = 0;\nstring[] dat = new string[ten.Length];\nfor (int i = 0; i < diem.Length; i++)\n{\n    tong += diem[i];\n    if (diem[i] > diem[iMax]) iMax = i;\n    if (diem[i] >= {{t}})\n    {\n        dat[soDat] = ten[i];\n        soDat++;\n    }\n}\nConsole.WriteLine($\"Trung binh: {Math.Round((double)tong / diem.Length, 2)}\");\nConsole.WriteLine($\"Cao nhat: {ten[iMax]} ({diem[iMax]})\");\nConsole.WriteLine(\"Dat: \" + string.Join(\", \", dat, 0, soDat));\nConsole.WriteLine($\"So nguoi dat: {soDat}/{diem.Length}\");",
+   "expect": "Trung binh: {{avg}}\nCao nhat: {{best}}\nDat: {{passed}}\nSo nguoi dat: {{np}}/{{n}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8a.1",
+   "type": "code",
+   "needs": [
+    "t8a"
+   ],
+   "lesson": "t8a",
+   "mix": false,
+   "title": "Chuẩn hóa tên: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`string s = Console.ReadLine(); string t = s.Trim();` — `s.Length` khác `t.Length`."
+   ],
+   "vars": [
+    "what",
+    "p",
+    "raw",
+    "up",
+    "l1",
+    "l2"
+   ],
+   "vals": [
+    [
+     "họ tên",
+     "Ho ten",
+     "  nguyen van an",
+     "NGUYEN VAN AN",
+     "15",
+     "13"
+    ],
+    [
+     "mã giảm giá",
+     "Ma",
+     " sale50   ",
+     "SALE50",
+     "10",
+     "6"
+    ],
+    [
+     "tên thành phố",
+     "Thanh pho",
+     "   da nang",
+     "DA NANG",
+     "10",
+     "7"
+    ],
+    [
+     "biển số xe",
+     "Bien so",
+     "  59x1-23456",
+     "59X1-23456",
+     "12",
+     "10"
+    ],
+    [
+     "mã sinh viên",
+     "MSSV",
+     " cs2026abc",
+     "CS2026ABC",
+     "10",
+     "9"
+    ],
+    [
+     "tên sản phẩm",
+     "San pham",
+     "  ban phim co",
+     "BAN PHIM CO",
+     "13",
+     "11"
+    ],
+    [
+     "tên đội",
+     "Doi",
+     "    team rocket",
+     "TEAM ROCKET",
+     "15",
+     "11"
+    ]
+   ],
+   "task": "Người dùng gõ {{what}} có thừa khoảng trắng hai đầu. Hỏi chuỗi, dùng `Trim()` và `ToUpper()` để chuẩn hóa, in kèm độ dài trước và sau khi Trim.",
+   "solution": "Console.Write(\"{{p}}: \");\nstring s = Console.ReadLine();\nstring t = s.Trim();\nConsole.WriteLine($\"Chuan hoa: {t.ToUpper()}\");\nConsole.WriteLine($\"Do dai truoc: {s.Length}\");\nConsole.WriteLine($\"Do dai sau: {t.Length}\");",
+   "expect": "{{p}}: [[{{raw}}]]\nChuan hoa: {{up}}\nDo dai truoc: {{l1}}\nDo dai sau: {{l2}}",
+   "pasteCheck": false
+  },
+  {
+   "id": "r8a.2",
+   "type": "code",
+   "needs": [
+    "t8a"
+   ],
+   "lesson": "t8a",
+   "mix": false,
+   "title": "Tách CSV: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`string[] parts = s.Split(',');` rồi `for` với chỉ số."
+   ],
+   "vars": [
+    "what",
+    "csv",
+    "a",
+    "b",
+    "c",
+    "d",
+    "joined"
+   ],
+   "vals": [
+    [
+     "đơn hàng",
+     "DH001,Ban phim,2,890000",
+     "DH001",
+     "Ban phim",
+     "2",
+     "890000",
+     "DH001 | Ban phim | 2 | 890000"
+    ],
+    [
+     "học viên",
+     "Mai,24,CSharp,Ha Noi",
+     "Mai",
+     "24",
+     "CSharp",
+     "Ha Noi",
+     "Mai | 24 | CSharp | Ha Noi"
+    ],
+    [
+     "thời tiết",
+     "Hue,27,Mua,85%",
+     "Hue",
+     "27",
+     "Mua",
+     "85%",
+     "Hue | 27 | Mua | 85%"
+    ],
+    [
+     "chuyến bay",
+     "VN123,SGN,HAN,07:30",
+     "VN123",
+     "SGN",
+     "HAN",
+     "07:30",
+     "VN123 | SGN | HAN | 07:30"
+    ],
+    [
+     "sách",
+     "Sapiens,Harari,512,2011",
+     "Sapiens",
+     "Harari",
+     "512",
+     "2011",
+     "Sapiens | Harari | 512 | 2011"
+    ],
+    [
+     "nhân viên",
+     "NV07,Tuan,Ky thuat,18000000",
+     "NV07",
+     "Tuan",
+     "Ky thuat",
+     "18000000",
+     "NV07 | Tuan | Ky thuat | 18000000"
+    ],
+    [
+     "sản phẩm",
+     "SP99,Tai nghe,Sony,1290000",
+     "SP99",
+     "Tai nghe",
+     "Sony",
+     "1290000",
+     "SP99 | Tai nghe | Sony | 1290000"
+    ],
+    [
+     "địa chỉ",
+     "12,Le Loi,Quan 1,TP HCM",
+     "12",
+     "Le Loi",
+     "Quan 1",
+     "TP HCM",
+     "12 | Le Loi | Quan 1 | TP HCM"
+    ]
+   ],
+   "task": "Chuỗi {{what}}: `\"{{csv}}\"`. Dùng `Split(',')` tách ra, in từng phần có số thứ tự, rồi nối lại bằng `string.Join(\" | \", ...)`.",
+   "solution": "string s = \"{{csv}}\";\nstring[] parts = s.Split(',');\nfor (int i = 0; i < parts.Length; i++)\n{\n    Console.WriteLine($\"{i + 1}. {parts[i]}\");\n}\nConsole.WriteLine(string.Join(\" | \", parts));",
+   "expect": "1. {{a}}\n2. {{b}}\n3. {{c}}\n4. {{d}}\n{{joined}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8a.4",
+   "type": "code",
+   "needs": [
+    "t8a"
+   ],
+   "lesson": "t8a",
+   "mix": false,
+   "title": "Cắt chuỗi theo vị trí: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`int k = s.IndexOf('{{sep}}');` → `s.Substring(0, k)` và `s.Substring(k + 1)`."
+   ],
+   "vars": [
+    "what",
+    "s",
+    "sep",
+    "a",
+    "b"
+   ],
+   "vals": [
+    [
+     "Email",
+     "andrew@technologymag.net",
+     "@",
+     "andrew",
+     "technologymag.net"
+    ],
+    [
+     "Giờ hẹn",
+     "19:45",
+     ":",
+     "19",
+     "45"
+    ],
+    [
+     "Mã sản phẩm",
+     "SP-20261",
+     "-",
+     "SP",
+     "20261"
+    ],
+    [
+     "Tên file",
+     "bao-cao_thang12.xlsx",
+     "_",
+     "bao-cao",
+     "thang12.xlsx"
+    ],
+    [
+     "Tọa độ",
+     "10.77;106.70",
+     ";",
+     "10.77",
+     "106.70"
+    ],
+    [
+     "Cặp tài khoản",
+     "admin=matkhau123",
+     "=",
+     "admin",
+     "matkhau123"
+    ],
+    [
+     "Đường dẫn web",
+     "luyen-csharp.vercel.app/hoc",
+     "/",
+     "luyen-csharp.vercel.app",
+     "hoc"
+    ]
+   ],
+   "task": "{{what}}: `\"{{s}}\"`. Dùng `IndexOf('{{sep}}')` tìm dấu `{{sep}}`, rồi `Substring` lấy **phần trước** và **phần sau** dấu đó.",
+   "solution": "string s = \"{{s}}\";\nint k = s.IndexOf('{{sep}}');\nConsole.WriteLine($\"Truoc: {s.Substring(0, k)}\");\nConsole.WriteLine($\"Sau: {s.Substring(k + 1)}\");",
+   "expect": "Truoc: {{a}}\nSau: {{b}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8a.5",
+   "type": "code",
+   "needs": [
+    "t8a"
+   ],
+   "lesson": "t8a",
+   "mix": false,
+   "title": "Đếm ký tự: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`if (c == '{{ch}}') dem++;`"
+   ],
+   "vars": [
+    "what",
+    "s",
+    "ch",
+    "n",
+    "first"
+   ],
+   "vals": [
+    [
+     "khẩu hiệu",
+     "hoc lap trinh moi ngay",
+     "a",
+     "2",
+     "5"
+    ],
+    [
+     "địa chỉ",
+     "12 Le Loi, Quan 1, TP HCM",
+     ",",
+     "2",
+     "9"
+    ],
+    [
+     "tên miền",
+     "www.technologymag.net",
+     ".",
+     "2",
+     "3"
+    ],
+    [
+     "câu đố",
+     "banana and papaya",
+     "a",
+     "7",
+     "1"
+    ],
+    [
+     "mã vạch",
+     "1010011101",
+     "1",
+     "6",
+     "0"
+    ],
+    [
+     "đoạn chat",
+     "ok ok ok, hen gap!",
+     "o",
+     "3",
+     "0"
+    ],
+    [
+     "ngày tháng",
+     "11/12/2026",
+     "/",
+     "2",
+     "2"
+    ]
+   ],
+   "task": "Câu {{what}}: `\"{{s}}\"`. Duyệt từng ký tự bằng `foreach (char c in s)` để đếm có bao nhiêu ký tự `'{{ch}}'`, rồi in vị trí xuất hiện đầu tiên (`IndexOf`, đếm từ 0).",
+   "solution": "string s = \"{{s}}\";\nint dem = 0;\nforeach (char c in s)\n{\n    if (c == '{{ch}}') dem++;\n}\nConsole.WriteLine($\"So lan '{{ch}}': {dem}\");\nConsole.WriteLine($\"Vi tri dau tien: {s.IndexOf('{{ch}}')}\");",
+   "expect": "So lan '{{ch}}': {{n}}\nVi tri dau tien: {{first}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8a.7",
+   "type": "code",
+   "needs": [
+    "t8a"
+   ],
+   "lesson": "t8a",
+   "mix": false,
+   "title": "So khớp không phân biệt hoa thường: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`string.Equals(nhap.Trim(), \"{{ans}}\", StringComparison.OrdinalIgnoreCase)`"
+   ],
+   "vars": [
+    "what",
+    "ans",
+    "p",
+    "typed",
+    "res",
+    "ok",
+    "no"
+   ],
+   "vals": [
+    [
+     "câu đố thủ đô Nhật Bản",
+     "Tokyo",
+     "Thu do Nhat Ban",
+     "tokyo",
+     "Chinh xac!",
+     "Chinh xac!",
+     "Sai roi"
+    ],
+    [
+     "mã xác nhận",
+     "XN2026",
+     "Ma xac nhan",
+     " xn2026 ",
+     "Xac nhan thanh cong",
+     "Xac nhan thanh cong",
+     "Ma khong dung"
+    ],
+    [
+     "tên ngôn ngữ đang học",
+     "CSharp",
+     "Ngon ngu",
+     "Java",
+     "Chua dung",
+     "Dung roi",
+     "Chua dung"
+    ],
+    [
+     "mật khẩu phòng (không phân biệt hoa)",
+     "Mochi",
+     "Mat khau",
+     "MOCHI",
+     "Mo cua",
+     "Mo cua",
+     "Sai mat khau"
+    ],
+    [
+     "màu cờ Việt Nam",
+     "Do",
+     "Mau nen",
+     "do",
+     "Chuan!",
+     "Chuan!",
+     "Khong phai"
+    ],
+    [
+     "tên hành tinh đỏ",
+     "Sao Hoa",
+     "Hanh tinh do",
+     "sao hoa",
+     "Gioi lam",
+     "Gioi lam",
+     "Thu lai"
+    ],
+    [
+     "đơn vị đo điện trở",
+     "Ohm",
+     "Don vi",
+     "volt",
+     "Sai",
+     "Dung",
+     "Sai"
+    ]
+   ],
+   "task": "Đáp án {{what}} là `\"{{ans}}\"`. Hỏi người dùng, so với đáp án **không phân biệt hoa thường** bằng `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)` (nhớ `Trim()` trước).",
+   "solution": "Console.Write(\"{{p}}: \");\nstring nhap = Console.ReadLine();\nbool dung = string.Equals(nhap.Trim(), \"{{ans}}\", StringComparison.OrdinalIgnoreCase);\nConsole.WriteLine(dung ? \"{{ok}}\" : \"{{no}}\");",
+   "expect": "{{p}}: [[{{typed}}]]\n{{res}}",
+   "pasteCheck": false
+  },
+  {
+   "id": "r8a.3",
+   "type": "code",
+   "needs": [
+    "t8a"
+   ],
+   "lesson": "t8a",
+   "mix": false,
+   "title": "Kiểm duyệt từ: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`Console.WriteLine($\"Co tu cam: {s.Contains(\\\"{{bad}}\\\")}\");` — hoặc lưu `bool co = s.Contains(...)` trước."
+   ],
+   "vars": [
+    "what",
+    "text",
+    "bad",
+    "has",
+    "clean"
+   ],
+   "vals": [
+    [
+     "dưới video",
+     "video nay do qua, do that",
+     "do",
+     "True",
+     "video nay *** qua, *** that"
+    ],
+    [
+     "đánh giá sản phẩm",
+     "hang tot, giao nhanh",
+     "te",
+     "False",
+     "hang tot, giao nhanh"
+    ],
+    [
+     "góp ý quán",
+     "phuc vu cham, do an nguoi",
+     "nguoi",
+     "True",
+     "phuc vu cham, do an ***"
+    ],
+    [
+     "chat game",
+     "noob qua di, noob that",
+     "noob",
+     "True",
+     "*** qua di, *** that"
+    ],
+    [
+     "bình luận bài viết",
+     "bai viet hay, cam on",
+     "spam",
+     "False",
+     "bai viet hay, cam on"
+    ],
+    [
+     "tin nhắn nhóm",
+     "ai lam bai chua? lam bieng qua",
+     "lam bieng",
+     "True",
+     "ai lam bai chua? *** qua"
+    ],
+    [
+     "phản hồi khách",
+     "nhan vien thai do te, rat te",
+     "te",
+     "True",
+     "nhan vien thai do ***, rat ***"
+    ]
+   ],
+   "task": "Bình luận {{what}}: `\"{{text}}\"`. Dùng `Contains` kiểm tra từ `{{bad}}`, in `True/False`; rồi in bình luận sau khi thay `{{bad}}` bằng `***` (`Replace` — không có từ đó thì chuỗi giữ nguyên).",
+   "solution": "string s = \"{{text}}\";\nbool co = s.Contains(\"{{bad}}\");\nConsole.WriteLine($\"Co tu cam: {co}\");\nConsole.WriteLine(s.Replace(\"{{bad}}\", \"***\"));",
+   "expect": "Co tu cam: {{has}}\n{{clean}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8a.6",
+   "type": "code",
+   "needs": [
+    "t8a"
+   ],
+   "lesson": "t8a",
+   "mix": false,
+   "title": "Kiểm tra tên file: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`f.EndsWith(\".{{ext}}\")` trả về `bool`, in ra `True`/`False`."
+   ],
+   "vars": [
+    "what",
+    "f",
+    "ext",
+    "pre",
+    "e",
+    "s",
+    "low"
+   ],
+   "vals": [
+    [
+     "báo cáo",
+     "BaoCao_Thang12.xlsx",
+     "xlsx",
+     "BaoCao",
+     "True",
+     "True",
+     "baocao_thang12.xlsx"
+    ],
+    [
+     "ảnh",
+     "IMG_2026.JPG",
+     "png",
+     "IMG",
+     "False",
+     "True",
+     "img_2026.jpg"
+    ],
+    [
+     "tạm",
+     "~tmp_draft.docx",
+     "docx",
+     "~",
+     "True",
+     "True",
+     "~tmp_draft.docx"
+    ],
+    [
+     "sao lưu",
+     "Backup-DB.zip",
+     "zip",
+     "backup",
+     "True",
+     "False",
+     "backup-db.zip"
+    ],
+    [
+     "code",
+     "Program.cs",
+     "cs",
+     "Prog",
+     "True",
+     "True",
+     "program.cs"
+    ],
+    [
+     "video",
+     "Bai_1_2.MP4",
+     "mp4",
+     "Bai",
+     "False",
+     "True",
+     "bai_1_2.mp4"
+    ],
+    [
+     "tài liệu",
+     "HopDong-ABC.pdf",
+     "pdf",
+     "HopDong",
+     "True",
+     "True",
+     "hopdong-abc.pdf"
+    ]
+   ],
+   "task": "Tên file {{what}}: `\"{{f}}\"`. In 3 dòng `True/False`: có đuôi `.{{ext}}` không (`EndsWith`), có bắt đầu bằng `{{pre}}` không (`StartsWith`), và tên file viết thường (`ToLower()`).",
+   "solution": "string f = \"{{f}}\";\nConsole.WriteLine($\"Duoi .{{ext}}: {f.EndsWith(\".{{ext}}\")}\");\nConsole.WriteLine($\"Bat dau {{pre}}: {f.StartsWith(\"{{pre}}\")}\");\nConsole.WriteLine($\"Viet thuong: {f.ToLower()}\");",
+   "expect": "Duoi .{{ext}}: {{e}}\nBat dau {{pre}}: {{s}}\nViet thuong: {{low}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8b.1",
+   "type": "code",
+   "needs": [
+    "t8b"
+   ],
+   "lesson": "t8b",
+   "mix": false,
+   "title": "Đếm loại ký tự: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Dùng `if / else if / else` trong `foreach (char c in s)`."
+   ],
+   "vars": [
+    "what",
+    "s",
+    "a",
+    "d",
+    "w",
+    "o"
+   ],
+   "vals": [
+    [
+     "mật khẩu",
+     "Andrew@2026 ok!",
+     "8",
+     "4",
+     "1",
+     "2"
+    ],
+    [
+     "địa chỉ",
+     "So 12, Le Loi Q1",
+     "8",
+     "3",
+     "4",
+     "1"
+    ],
+    [
+     "biển số",
+     "59X1-234.56",
+     "1",
+     "8",
+     "0",
+     "2"
+    ],
+    [
+     "tin nhắn",
+     "Hen 7h30 nhe :)",
+     "7",
+     "3",
+     "3",
+     "2"
+    ],
+    [
+     "mã đơn",
+     "DH-0042 / 2026",
+     "2",
+     "8",
+     "2",
+     "2"
+    ],
+    [
+     "email",
+     "lan.anh99@mail.com",
+     "13",
+     "2",
+     "0",
+     "3"
+    ],
+    [
+     "tiêu đề",
+     "Top 10 meo hoc C# 2026!",
+     "10",
+     "6",
+     "5",
+     "2"
+    ]
+   ],
+   "task": "Chuỗi {{what}}: `\"{{s}}\"`. Duyệt từng ký tự, dùng `char.IsLetter`, `char.IsDigit`, `char.IsWhiteSpace` để đếm chữ, số, khoảng trắng; còn lại là ký tự khác.",
+   "solution": "string s = \"{{s}}\";\nint chu = 0, so = 0, trang = 0, khac = 0;\nforeach (char c in s)\n{\n    if (char.IsLetter(c)) chu++;\n    else if (char.IsDigit(c)) so++;\n    else if (char.IsWhiteSpace(c)) trang++;\n    else khac++;\n}\nConsole.WriteLine($\"Chu: {chu}\");\nConsole.WriteLine($\"So: {so}\");\nConsole.WriteLine($\"Khoang trang: {trang}\");\nConsole.WriteLine($\"Khac: {khac}\");",
+   "expect": "Chu: {{a}}\nSo: {{d}}\nKhoang trang: {{w}}\nKhac: {{o}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8b.2",
+   "type": "code",
+   "needs": [
+    "t8b"
+   ],
+   "lesson": "t8b",
+   "mix": false,
+   "title": "Viết hoa chữ đầu mỗi từ: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Duyệt theo chỉ số: `if (i == 0 || s[i - 1] == ' ') sb.Append(char.ToUpper(s[i])); else sb.Append(s[i]);`",
+    "Nhớ `using System.Text;` ở dòng đầu."
+   ],
+   "vars": [
+    "what",
+    "s",
+    "res"
+   ],
+   "vals": [
+    [
+     "họ tên",
+     "nguyen thi minh khai",
+     "Nguyen Thi Minh Khai"
+    ],
+    [
+     "tên sách",
+     "nha gia kim",
+     "Nha Gia Kim"
+    ],
+    [
+     "tên đường",
+     "duong le van sy",
+     "Duong Le Van Sy"
+    ],
+    [
+     "tiêu đề",
+     "hoc csharp moi ngay",
+     "Hoc Csharp Moi Ngay"
+    ],
+    [
+     "tên phim",
+     "lat mat nha co khach",
+     "Lat Mat Nha Co Khach"
+    ],
+    [
+     "tên công ty",
+     "cong ty phuong bac",
+     "Cong Ty Phuong Bac"
+    ],
+    [
+     "tên món",
+     "bun bo hue dac biet",
+     "Bun Bo Hue Dac Biet"
+    ]
+   ],
+   "task": "Chuỗi {{what}} viết thường: `\"{{s}}\"`. Dùng `StringBuilder` và `char.ToUpper` để viết hoa chữ cái đầu mỗi từ (chữ đứng đầu chuỗi hoặc ngay sau dấu cách).",
+   "solution": "using System.Text;\n\nstring s = \"{{s}}\";\nvar sb = new StringBuilder();\nfor (int i = 0; i < s.Length; i++)\n{\n    if (i == 0 || s[i - 1] == ' ')\n        sb.Append(char.ToUpper(s[i]));\n    else\n        sb.Append(s[i]);\n}\nConsole.WriteLine(sb.ToString());",
+   "expect": "{{res}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8b.3",
+   "type": "code",
+   "needs": [
+    "t8b"
+   ],
+   "lesson": "t8b",
+   "mix": false,
+   "title": "Mật mã dịch chữ: {{what}}",
+   "difficulty": 3,
+   "hints": [
+    "Vị trí chữ: `c - 'a'`; chữ mới: `(char)('a' + (c - 'a' + {{k}}) % 26)`."
+   ],
+   "vars": [
+    "what",
+    "s",
+    "k",
+    "enc"
+   ],
+   "vals": [
+    [
+     "lời nhắn",
+     "hen gap luc bay gio",
+     "3",
+     "khq jds oxf edb jlr"
+    ],
+    [
+     "mật khẩu",
+     "zebra xyz",
+     "2",
+     "bgdtc zab"
+    ],
+    [
+     "câu bí mật",
+     "hoc chuyen code",
+     "5",
+     "mth hmzdjs htij"
+    ],
+    [
+     "mật lệnh",
+     "tan cong",
+     "13",
+     "gna pbat"
+    ],
+    [
+     "tên",
+     "andrew",
+     "1",
+     "boesfx"
+    ],
+    [
+     "khẩu hiệu",
+     "khong bo cuoc",
+     "7",
+     "rovun iv jbvj"
+    ],
+    [
+     "thư",
+     "yeu c sharp",
+     "10",
+     "ioe m crkbz"
+    ]
+   ],
+   "task": "Mã hóa {{what}} `\"{{s}}\"` (chỉ chữ thường và dấu cách) bằng cách **dịch mỗi chữ cái lên {{k}} vị trí** trong bảng chữ cái (quay vòng `z` → `a`), dấu cách giữ nguyên. Dùng `StringBuilder`.",
+   "solution": "using System.Text;\n\nstring s = \"{{s}}\";\nvar sb = new StringBuilder();\nforeach (char c in s)\n{\n    if (c == ' ')\n        sb.Append(c);\n    else\n        sb.Append((char)('a' + (c - 'a' + {{k}}) % 26));\n}\nConsole.WriteLine($\"Ma hoa: {sb}\");",
+   "expect": "Ma hoa: {{enc}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8b.4",
+   "type": "code",
+   "needs": [
+    "t8b"
+   ],
+   "lesson": "t8b",
+   "mix": false,
+   "title": "Ghép dãy bằng StringBuilder: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`sb.Append(i).Append(\"{{sep}}\");` trong vòng lặp, sau vòng lặp `sb.Length -= {{L}};`"
+   ],
+   "vars": [
+    "what",
+    "a",
+    "b",
+    "st",
+    "sep",
+    "L",
+    "res"
+   ],
+   "vals": [
+    [
+     "số trang cần in",
+     "1",
+     "15",
+     "2",
+     ",",
+     "1",
+     "1,3,5,7,9,11,13,15"
+    ],
+    [
+     "các mốc km",
+     "0",
+     "42",
+     "7",
+     " - ",
+     "3",
+     "0 - 7 - 14 - 21 - 28 - 35 - 42"
+    ],
+    [
+     "số ghế chẵn",
+     "2",
+     "20",
+     "2",
+     ";",
+     "1",
+     "2;4;6;8;10;12;14;16;18;20"
+    ],
+    [
+     "năm Olympic",
+     "2000",
+     "2032",
+     "4",
+     ", ",
+     "2",
+     "2000, 2004, 2008, 2012, 2016, 2020, 2024, 2028, 2032"
+    ],
+    [
+     "phút nhắc nhở",
+     "5",
+     "60",
+     "5",
+     "|",
+     "1",
+     "5|10|15|20|25|30|35|40|45|50|55|60"
+    ],
+    [
+     "mã phòng",
+     "101",
+     "110",
+     "1",
+     " ",
+     "1",
+     "101 102 103 104 105 106 107 108 109 110"
+    ],
+    [
+     "mốc tiết kiệm (triệu)",
+     "10",
+     "100",
+     "15",
+     " -> ",
+     "4",
+     "10 -> 25 -> 40 -> 55 -> 70 -> 85 -> 100"
+    ]
+   ],
+   "task": "Dùng `for` và `StringBuilder` ghép {{what}}: các số từ `{{a}}` đến `{{b}}` bước `{{st}}`, mỗi số theo sau là `{{sep}}`; cuối cùng **bỏ ký tự phân cách cuối** (`sb.Length -= {{L}}`) rồi in.",
+   "solution": "using System.Text;\n\nvar sb = new StringBuilder();\nfor (int i = {{a}}; i <= {{b}}; i += {{st}})\n{\n    sb.Append(i).Append(\"{{sep}}\");\n}\nsb.Length -= {{L}};\nConsole.WriteLine(sb.ToString());",
+   "expect": "{{res}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8b.5",
+   "type": "code",
+   "needs": [
+    "t8b"
+   ],
+   "lesson": "t8b",
+   "mix": false,
+   "title": "Đảo chuỗi: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`for (int i = s.Length - 1; i >= 0; i--) sb.Append(s[i]);` rồi so `sb.ToString() == s`."
+   ],
+   "vars": [
+    "what",
+    "s",
+    "rev",
+    "pal"
+   ],
+   "vals": [
+    [
+     "mã số",
+     "12321",
+     "12321",
+     "True"
+    ],
+    [
+     "từ",
+     "level",
+     "level",
+     "True"
+    ],
+    [
+     "tên",
+     "andrew",
+     "werdna",
+     "False"
+    ],
+    [
+     "biển số",
+     "51G12345",
+     "54321G15",
+     "False"
+    ],
+    [
+     "câu",
+     "ana",
+     "ana",
+     "True"
+    ],
+    [
+     "mã vé",
+     "AB2026BA",
+     "AB6202BA",
+     "False"
+    ],
+    [
+     "số",
+     "1001",
+     "1001",
+     "True"
+    ],
+    [
+     "tên sông",
+     "racecar",
+     "racecar",
+     "True"
+    ]
+   ],
+   "task": "Đảo ngược {{what}} `\"{{s}}\"` bằng vòng `for` chạy từ cuối về đầu và `StringBuilder`, rồi kiểm tra chuỗi có đối xứng (đọc xuôi ngược như nhau) không.",
+   "solution": "using System.Text;\n\nstring s = \"{{s}}\";\nvar sb = new StringBuilder();\nfor (int i = s.Length - 1; i >= 0; i--)\n{\n    sb.Append(s[i]);\n}\nstring dao = sb.ToString();\nConsole.WriteLine($\"Dao nguoc: {dao}\");\nConsole.WriteLine($\"Doi xung: {dao == s}\");",
+   "expect": "Dao nguoc: {{rev}}\nDoi xung: {{pal}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8b.6",
+   "type": "code",
+   "needs": [
+    "t8b"
+   ],
+   "lesson": "t8b",
+   "mix": false,
+   "title": "Viết tắt từ họ tên: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`foreach (string tu in s.Split(' ')) sb.Append(char.ToUpper(tu[0]));`"
+   ],
+   "vars": [
+    "what",
+    "s",
+    "ab"
+   ],
+   "vals": [
+    [
+     "họ tên",
+     "nguyen van an",
+     "NVA"
+    ],
+    [
+     "tên công ty",
+     "cong ty trach nhiem huu han",
+     "CTTNHH"
+    ],
+    [
+     "tên trường",
+     "dai hoc bach khoa",
+     "DHBK"
+    ],
+    [
+     "tên tổ chức",
+     "world health organization",
+     "WHO"
+    ],
+    [
+     "tên dự án",
+     "luyen c sharp moi ngay",
+     "LCSMN"
+    ],
+    [
+     "tên môn học",
+     "lap trinh huong doi tuong",
+     "LTHDT"
+    ],
+    [
+     "tên thành phố",
+     "thanh pho ho chi minh",
+     "TPHCM"
+    ]
+   ],
+   "task": "Từ {{what}} `\"{{s}}\"`, dùng `Split(' ')` rồi lấy chữ cái đầu mỗi phần (viết hoa bằng `char.ToUpper`) ghép bằng `StringBuilder` thành chữ viết tắt.",
+   "solution": "using System.Text;\n\nstring s = \"{{s}}\";\nvar sb = new StringBuilder();\nforeach (string tu in s.Split(' '))\n{\n    sb.Append(char.ToUpper(tu[0]));\n}\nConsole.WriteLine($\"Viet tat: {sb}\");",
+   "expect": "Viet tat: {{ab}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8b.7",
+   "type": "code",
+   "needs": [
+    "t8b"
+   ],
+   "lesson": "t8b",
+   "mix": false,
+   "title": "Che bớt ký tự: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Ký tự ở vị trí `i` được giữ khi `i >= s.Length - {{k}}`."
+   ],
+   "vars": [
+    "what",
+    "s",
+    "k",
+    "masked"
+   ],
+   "vals": [
+    [
+     "số điện thoại",
+     "0903 456 789",
+     "3",
+     "**** *** 789"
+    ],
+    [
+     "số thẻ",
+     "4111-2222-3333-4444",
+     "4",
+     "****-****-****-4444"
+    ],
+    [
+     "email",
+     "andrew@mail.com",
+     "9",
+     "******@mail.com"
+    ],
+    [
+     "CCCD",
+     "079090001234",
+     "4",
+     "********1234"
+    ],
+    [
+     "mã đơn",
+     "DH-2026-00871",
+     "5",
+     "**-****-00871"
+    ],
+    [
+     "tài khoản",
+     "0071000123456",
+     "3",
+     "**********456"
+    ],
+    [
+     "biển số",
+     "59X1-234.56",
+     "5",
+     "****-*34.56"
+    ]
+   ],
+   "task": "Che {{what}} `\"{{s}}\"`: giữ nguyên **{{k}} ký tự cuối**, các ký tự **chữ hoặc số** phía trước thay bằng `*` (ký tự khác như dấu cách, gạch ngang giữ nguyên). Dùng `StringBuilder` và `char.IsLetterOrDigit`.",
+   "solution": "using System.Text;\n\nstring s = \"{{s}}\";\nvar sb = new StringBuilder();\nfor (int i = 0; i < s.Length; i++)\n{\n    if (i >= s.Length - {{k}} || !char.IsLetterOrDigit(s[i]))\n        sb.Append(s[i]);\n    else\n        sb.Append('*');\n}\nConsole.WriteLine(sb.ToString());",
+   "expect": "{{masked}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r8x.1",
+   "type": "code",
+   "needs": [
+    "t6a",
+    "t7a",
+    "t8a",
+    "t8b"
+   ],
+   "lesson": "t8b",
+   "mix": true,
+   "title": "Tổng hợp L8 · Đọc dữ liệu {{what}}",
+   "difficulty": 3,
+   "hints": [
+    "`foreach (string muc in s.Split(';')) { string[] p = muc.Split(':'); ... }`"
+   ],
+   "vars": [
+    "what",
+    "data",
+    "n",
+    "tot",
+    "best",
+    "bs",
+    "init"
+   ],
+   "vals": [
+    [
+     "điểm thi",
+     "an:78;binh:92;chi:85;dung:60",
+     "4",
+     "315",
+     "BINH",
+     "92",
+     "ABCD"
+    ],
+    [
+     "doanh số",
+     "lan:120;minh:95;tuan:140",
+     "3",
+     "355",
+     "TUAN",
+     "140",
+     "LMT"
+    ],
+    [
+     "số bước",
+     "hoa:8200;khoa:12000;linh:9500;nam:11000;oanh:7600",
+     "5",
+     "48300",
+     "KHOA",
+     "12000",
+     "HKLNO"
+    ],
+    [
+     "lượt xem",
+     "intro:1500;bai1:3200;bai2:2800",
+     "3",
+     "7500",
+     "BAI1",
+     "3200",
+     "IBB"
+    ],
+    [
+     "tồn kho",
+     "but:120;vo:85;thuoc:40;tay:15",
+     "4",
+     "260",
+     "BUT",
+     "120",
+     "BVTT"
+    ],
+    [
+     "bàn thắng",
+     "quang:7;tien:11;van:9;hung:4",
+     "4",
+     "31",
+     "TIEN",
+     "11",
+     "QTVH"
+    ],
+    [
+     "giờ học",
+     "mai:12;phuc:9;quan:15",
+     "3",
+     "36",
+     "QUAN",
+     "15",
+     "MPQ"
+    ]
+   ],
+   "task": "Dữ liệu {{what}} dạng chuỗi: `\"{{data}}\"` (các mục cách nhau `;`, tên và số cách nhau `:`). Dùng `Split` hai lần để tách, `int.Parse` phần số. In:\n- Số mục và tổng\n- Tên có số lớn nhất (viết HOA) và số đó\n- Chuỗi chữ cái đầu của mọi tên (dùng `StringBuilder`, viết hoa)",
+   "solution": "using System.Text;\n\nstring s = \"{{data}}\";\nstring[] muc = s.Split(';');\nint tong = 0, max = -1;\nstring tenMax = \"\";\nvar sb = new StringBuilder();\nforeach (string m in muc)\n{\n    string[] p = m.Split(':');\n    string ten = p[0];\n    int so = int.Parse(p[1]);\n    tong += so;\n    if (so > max)\n    {\n        max = so;\n        tenMax = ten;\n    }\n    sb.Append(char.ToUpper(ten[0]));\n}\nConsole.WriteLine($\"So muc: {muc.Length}\");\nConsole.WriteLine($\"Tong: {tong}\");\nConsole.WriteLine($\"Cao nhat: {tenMax.ToUpper()} ({max})\");\nConsole.WriteLine($\"Chu cai dau: {sb}\");",
+   "expect": "So muc: {{n}}\nTong: {{tot}}\nCao nhat: {{best}} ({{bs}})\nChu cai dau: {{init}}",
+   "pasteCheck": true
   }
  ]
 }

@@ -1,0 +1,488 @@
+# Level 7 - Mang: t7a (mang mot chieu, foreach, Array.Sort/Reverse/IndexOf), t7b (mang hai chieu)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r7a.1 | code | t7a | Thống kê mảng: {{what}} | 1
+TASK:
+Cho mảng {{what}}: `int[] a = { {{arr}} };`. Dùng `foreach` tính tổng, tìm lớn nhất và nhỏ nhất; trung bình = tổng / `a.Length` (số thực).
+EXPECT:
+Tong: {{s}}
+Trung binh: {{avg}}
+Lon nhat: {{mx}}
+Nho nhat: {{mn}}
+HINT:
+Khởi tạo `max = a[0]`, `min = a[0]` rồi so từng phần tử.
+HINT:
+Trung bình: `(double)tong / a.Length`.
+SOL:
+int[] a = { {{arr}} };
+int tong = 0, max = a[0], min = a[0];
+foreach (int x in a)
+{
+    tong += x;
+    if (x > max) max = x;
+    if (x < min) min = x;
+}
+Console.WriteLine($"Tong: {tong}");
+Console.WriteLine($"Trung binh: {(double)tong / a.Length}");
+Console.WriteLine($"Lon nhat: {max}");
+Console.WriteLine($"Nho nhat: {min}");
+VARS: what ;; arr ;; s ;; avg ;; mx ;; mn
+VAL: điểm 6 bài kiểm tra ;; 7, 9, 6, 8, 10, 8 ;; 48 ;; 8 ;; 10 ;; 6
+VAL: số khách 7 ngày ;; 120, 95, 143, 110, 87, 160, 152 ;; 867 ;; 123.85714285714286 ;; 160 ;; 87
+VAL: nhiệt độ 5 ngày ;; 31, 33, 29, 35, 32 ;; 160 ;; 32 ;; 35 ;; 29
+VAL: số bước 8 ngày ;; 8200, 10500, 6300, 12000, 9100, 7400, 11800, 5600 ;; 70900 ;; 8862.5 ;; 12000 ;; 5600
+VAL: doanh số 4 quý ;; 320, 410, 285, 505 ;; 1520 ;; 380 ;; 505 ;; 285
+VAL: lượt xem 6 video ;; 1500, 3200, 980, 2750, 4100, 1220 ;; 13750 ;; 2291.6666666666665 ;; 4100 ;; 980
+VAL: cân nặng 5 kiện hàng ;; 12, 7, 25, 18, 9 ;; 71 ;; 14.2 ;; 25 ;; 7
+VAL: giờ ngủ 7 đêm ;; 6, 7, 5, 8, 7, 9, 6 ;; 48 ;; 6.857142857142857 ;; 9 ;; 5
+--- DRILL r7a.2 | code | t7a | Đếm theo điều kiện: {{what}} | 1
+TASK:
+Cho mảng {{what}}: `int[] a = { {{arr}} };`. Dùng `foreach` đếm có bao nhiêu phần tử **≥ {{t}}** và in các phần tử đó trên một dòng.
+EXPECT:
+{{list}}
+Co {{c}}/{{n}} {{label}}
+HINT:
+`if (x >= {{t}}) { dem++; Console.Write(x + " "); }` rồi `Console.WriteLine();`
+SOL:
+int[] a = { {{arr}} };
+int dem = 0;
+foreach (int x in a)
+{
+    if (x >= {{t}})
+    {
+        dem++;
+        Console.Write(x + " ");
+    }
+}
+Console.WriteLine();
+Console.WriteLine($"Co {dem}/{a.Length} {{label}}");
+VARS: what ;; arr ;; t ;; list ;; c ;; n ;; label
+VAL: điểm thi ;; 45, 78, 92, 50, 33, 67, 88 ;; 50 ;; 78 92 50 67 88 ;; 5 ;; 7 ;; bai dat
+VAL: số bước ;; 9500, 12000, 7800, 10000, 15300 ;; 10000 ;; 12000 10000 15300 ;; 3 ;; 5 ;; ngay dat muc tieu
+VAL: tốc độ xe (km/h) ;; 55, 62, 48, 71, 60, 66 ;; 60 ;; 62 71 60 66 ;; 4 ;; 6 ;; xe vi pham
+VAL: tuổi khách ;; 15, 22, 17, 30, 18, 12, 45 ;; 18 ;; 22 30 18 45 ;; 4 ;; 7 ;; nguoi du tuoi
+VAL: giá sản phẩm (nghìn) ;; 120, 350, 99, 480, 250, 610 ;; 300 ;; 350 480 610 ;; 3 ;; 6 ;; san pham cao cap
+VAL: số giờ học ;; 1, 3, 2, 4, 0, 2, 5 ;; 2 ;; 3 2 4 2 5 ;; 5 ;; 7 ;; ngay hoc du
+VAL: pin còn (%) ;; 15, 80, 45, 9, 100, 62 ;; 50 ;; 80 100 62 ;; 3 ;; 6 ;; thiet bi on
+--- DRILL r7a.3 | code | t7a | Sắp xếp: {{what}} | 1
+TASK:
+Cho mảng {{what}}: `int[] a = { {{arr}} };`. Dùng `Array.Sort` in thứ tự tăng dần, rồi `Array.Reverse` in giảm dần (mỗi lần trên một dòng, dùng `string.Join(", ", a)`).
+EXPECT:
+Tang: {{up}}
+Giam: {{down}}
+HINT:
+`Console.WriteLine("Tang: " + string.Join(", ", a));`
+SOL:
+int[] a = { {{arr}} };
+Array.Sort(a);
+Console.WriteLine("Tang: " + string.Join(", ", a));
+Array.Reverse(a);
+Console.WriteLine("Giam: " + string.Join(", ", a));
+VARS: what ;; arr ;; up ;; down
+VAL: giá vé (nghìn) ;; 95, 120, 75, 150, 80 ;; 75, 80, 95, 120, 150 ;; 150, 120, 95, 80, 75
+VAL: thời gian chạy (giây) ;; 312, 298, 305, 330, 287, 301 ;; 287, 298, 301, 305, 312, 330 ;; 330, 312, 305, 301, 298, 287
+VAL: số trang sách ;; 320, 180, 464, 250 ;; 180, 250, 320, 464 ;; 464, 320, 250, 180
+VAL: điểm vòng loại ;; 8, 6, 9, 7, 10, 5 ;; 5, 6, 7, 8, 9, 10 ;; 10, 9, 8, 7, 6, 5
+VAL: độ cao (m) ;; 1200, 850, 2100, 3143, 600 ;; 600, 850, 1200, 2100, 3143 ;; 3143, 2100, 1200, 850, 600
+VAL: mã phòng ;; 512, 108, 307, 221, 415 ;; 108, 221, 307, 415, 512 ;; 512, 415, 307, 221, 108
+VAL: tuổi thành viên ;; 34, 28, 41, 19, 25, 37 ;; 19, 25, 28, 34, 37, 41 ;; 41, 37, 34, 28, 25, 19
+--- DRILL r7a.4 | code | t7a | Tìm vị trí: {{what}} | 1
+TASK:
+Cho mảng {{what}}: `string[] ds = { {{arr}} };`. Hỏi tên cần tìm, dùng `Array.IndexOf` để in vị trí (đếm từ 1) hoặc `Khong tim thay`.
+EXPECT:
+Tim: [[{{q}}]]
+{{res}}
+HINT:
+`Array.IndexOf` trả về chỉ số bắt đầu từ 0, hoặc `-1` nếu không có.
+SOL:
+string[] ds = { {{arr}} };
+Console.Write("Tim: ");
+string q = Console.ReadLine();
+int idx = Array.IndexOf(ds, q);
+if (idx >= 0)
+    Console.WriteLine($"{q} o vi tri {idx + 1}");
+else
+    Console.WriteLine("Khong tim thay");
+VARS: what ;; arr ;; q ;; res
+VAL: hàng chờ khám ;; "Lan", "Minh", "Hoa", "Tuan", "Vy" ;; Tuan ;; Tuan o vi tri 4
+VAL: món trong menu ;; "Pho", "Bun cha", "Com tam", "Banh xeo" ;; Com tam ;; Com tam o vi tri 3
+VAL: thành phố ;; "Ha Noi", "Hue", "Da Nang", "Can Tho" ;; Vung Tau ;; Khong tim thay
+VAL: đội bóng ;; "Ha Noi", "Viettel", "Nam Dinh", "Thanh Hoa", "HAGL" ;; HAGL ;; HAGL o vi tri 5
+VAL: sách trên kệ ;; "Sapiens", "Atomic Habits", "Deep Work" ;; Sapiens ;; Sapiens o vi tri 1
+VAL: nhân viên ca tối ;; "Khoa", "Ngan", "Phuc", "Thao" ;; thao ;; Khong tim thay
+VAL: ngôn ngữ lập trình ;; "C#", "Python", "Java", "Go", "Rust" ;; Go ;; Go o vi tri 4
+--- DRILL r7a.5 | code | t7a | Danh sách đánh số: {{what}} | 1
+TASK:
+Tạo `string[]` gồm 4 {{what}}: {{a}}, {{b}}, {{c}}, {{d}}. Dùng `for` với chỉ số để in có số thứ tự, cuối cùng in tổng số phần tử bằng `.Length`.
+EXPECT:
+1. {{a}}
+2. {{b}}
+3. {{c}}
+4. {{d}}
+Tong cong: 4
+HINT:
+`Console.WriteLine($"{i + 1}. {ds[i]}");` — chỉ số mảng bắt đầu từ 0.
+SOL:
+string[] ds = { "{{a}}", "{{b}}", "{{c}}", "{{d}}" };
+for (int i = 0; i < ds.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {ds[i]}");
+}
+Console.WriteLine($"Tong cong: {ds.Length}");
+VARS: what ;; a ;; b ;; c ;; d
+VAL: việc cần làm ;; Tra loi email ;; Hop nhom ;; Viet bao cao ;; Hoc C#
+VAL: món ăn sáng ;; Pho ;; Banh mi ;; Xoi ;; Bun bo
+VAL: đồ mang đi cắm trại ;; Leu ;; Den pin ;; Tui ngu ;; Nuoc
+VAL: ứng dụng hay dùng ;; Rider ;; Chrome ;; Zalo ;; Spotify
+VAL: người trong nhóm ;; Andrew ;; Mai ;; Tuan ;; Lan
+VAL: quốc gia muốn đến ;; Nhat Ban ;; Han Quoc ;; Uc ;; Phap
+VAL: bài học tuần này ;; Mang ;; Chuoi ;; Phuong thuc ;; List
+VAL: phim muốn xem ;; Mat Biec ;; Bo Gia ;; Lat Mat ;; Nha Ba Nu
+--- DRILL r7a.6 | fix | t7a | Sửa lỗi vượt chỉ số: {{what}} | 1
+TASK:
+Chương trình cộng {{what}} bị dừng với lỗi `IndexOutOfRangeException`. Sửa điều kiện vòng lặp.
+STARTER:
+int[] a = { {{arr}} };
+int tong = 0;
+for (int i = 0; i <= a.Length; i++)
+{
+    tong += a[i];
+}
+Console.WriteLine($"Tong: {tong}");
+EXPECT:
+Tong: {{s}}
+HINT:
+Chỉ số hợp lệ từ 0 đến `Length - 1`.
+SOL:
+int[] a = { {{arr}} };
+int tong = 0;
+for (int i = 0; i < a.Length; i++)
+{
+    tong += a[i];
+}
+Console.WriteLine($"Tong: {tong}");
+VARS: what ;; s ;; arr
+VAL: tiền chi tiêu tuần ;; 573 ;; 45, 120, 60, 33, 210, 90, 15
+VAL: số khách các bàn ;; 20 ;; 4, 2, 6, 3, 5
+VAL: km mỗi chặng ;; 96 ;; 12, 35, 8, 41
+VAL: lượt tải mỗi ngày ;; 1421 ;; 230, 415, 198, 302, 276
+VAL: số câu đúng ;; 49 ;; 8, 9, 7, 10, 6, 9
+VAL: phút học mỗi ngày ;; 170 ;; 30, 45, 20, 60, 15
+VAL: sản phẩm mỗi ca ;; 190 ;; 87, 64, 39
+--- DRILL r7a.7 | code | t7a | In ngược: {{what}} | 1
+TASK:
+Cho {{what}}: `string[] a = { {{arr}} };`. Dùng `for` chạy **từ cuối về đầu** để in thứ tự ngược lại trên một dòng, cách nhau bởi ` <- `.
+EXPECT:
+{{rev}}
+HINT:
+`for (int i = a.Length - 1; i >= 0; i--)`; phần tử cuối không có ` <- ` theo sau (kiểm tra `i > 0`).
+SOL:
+string[] a = { {{arr}} };
+for (int i = a.Length - 1; i >= 0; i--)
+{
+    Console.Write(a[i]);
+    if (i > 0) Console.Write(" <- ");
+}
+Console.WriteLine();
+VARS: what ;; arr ;; rev
+VAL: các trạm xe buýt ;; "Ben Thanh", "Nha Tho", "Dinh Doc Lap", "Cho Lon" ;; Cho Lon <- Dinh Doc Lap <- Nha Tho <- Ben Thanh
+VAL: các bước ;; "Mo may", "Dang nhap", "Mo Rider", "Viet code" ;; Viet code <- Mo Rider <- Dang nhap <- Mo may
+VAL: lịch sử trình duyệt ;; "Google", "YouTube", "GitHub" ;; GitHub <- YouTube <- Google
+VAL: các ga tàu ;; "Sai Gon", "Nha Trang", "Da Nang", "Hue", "Ha Noi" ;; Ha Noi <- Hue <- Da Nang <- Nha Trang <- Sai Gon
+VAL: các tầng ;; "Tang 1", "Tang 2", "Tang 3" ;; Tang 3 <- Tang 2 <- Tang 1
+VAL: các phiên bản ;; "v1.0", "v1.1", "v2.0", "v2.1" ;; v2.1 <- v2.0 <- v1.1 <- v1.0
+VAL: các món đã gọi ;; "Goi cuon", "Lau", "Che" ;; Che <- Lau <- Goi cuon
+--- DRILL r7a.8 | code | t7a | Tăng giá cả mảng: {{what}} | 2
+TASK:
+Giá {{what}} (nghìn): `int[] gia = { {{arr}} };`. Dùng `for` tăng **mỗi phần tử** thêm `{{p}}`% (số nguyên: `gia[i] = gia[i] * {{p100}} / 100`), rồi in mảng mới bằng `string.Join`.
+EXPECT:
+Gia cu: {{old}}
+Gia moi: {{new}}
+HINT:
+Sửa phần tử phải dùng `for` có chỉ số; `foreach` chỉ đọc.
+SOL:
+int[] gia = { {{arr}} };
+Console.WriteLine("Gia cu: " + string.Join(", ", gia));
+for (int i = 0; i < gia.Length; i++)
+{
+    gia[i] = gia[i] * {{p100}} / 100;
+}
+Console.WriteLine("Gia moi: " + string.Join(", ", gia));
+VARS: what ;; arr ;; p ;; p100 ;; old ;; new
+VAL: đồ uống ;; 29, 35, 45, 52 ;; 10 ;; 110 ;; 29, 35, 45, 52 ;; 31, 38, 49, 57
+VAL: vé tàu ;; 420, 650, 890 ;; 15 ;; 115 ;; 420, 650, 890 ;; 483, 747, 1023
+VAL: phòng khách sạn ;; 500, 750, 1200, 2000 ;; 20 ;; 120 ;; 500, 750, 1200, 2000 ;; 600, 900, 1440, 2400
+VAL: sách ;; 89, 120, 150, 210, 99 ;; 5 ;; 105 ;; 89, 120, 150, 210, 99 ;; 93, 126, 157, 220, 103
+VAL: điện thoại ;; 3990, 5490, 8990 ;; 8 ;; 108 ;; 3990, 5490, 8990 ;; 4309, 5929, 9709
+VAL: rau củ ;; 15, 22, 30, 18 ;; 25 ;; 125 ;; 15, 22, 30, 18 ;; 18, 27, 37, 22
+VAL: khóa học ;; 990, 1500, 2500 ;; 12 ;; 112 ;; 990, 1500, 2500 ;; 1108, 1680, 2800
+--- DRILL r7b.1 | code | t7b | Tổng theo hàng: {{what}} | 2
+TASK:
+{{what}}: mảng 2 chiều 3 hàng × 4 cột (mỗi hàng là một {{rowname}}):
+```text
+{{show}}
+```
+Dùng hai vòng `for` với `GetLength` in tổng của từng hàng.
+EXPECT:
+{{rowname}} 1: {{s1}}
+{{rowname}} 2: {{s2}}
+{{rowname}} 3: {{s3}}
+HINT:
+`for (int r = 0; r < m.GetLength(0); r++) { int tong = 0; for (int c = 0; c < m.GetLength(1); c++) tong += m[r, c]; ... }`
+SOL:
+int[,] m = { {{code}} };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    int tong = 0;
+    for (int c = 0; c < m.GetLength(1); c++)
+    {
+        tong += m[r, c];
+    }
+    Console.WriteLine($"{{rowname}} {r + 1}: {tong}");
+}
+VARS: what ;; rowname ;; show ;; s1 ;; s2 ;; s3 ;; code
+VAL: Doanh số 3 chi nhánh trong 4 quý ;; Chi nhanh ;; 120 135 98 160 / 88 92 110 105 / 140 150 155 170 ;; 513 ;; 395 ;; 615 ;; { 120, 135, 98, 160 }, { 88, 92, 110, 105 }, { 140, 150, 155, 170 }
+VAL: Điểm 3 học viên qua 4 bài ;; Hoc vien ;; 7 8 9 6 / 10 9 8 9 / 5 6 7 8 ;; 30 ;; 36 ;; 26 ;; { 7, 8, 9, 6 }, { 10, 9, 8, 9 }, { 5, 6, 7, 8 }
+VAL: Số khách 3 tầng nhà hàng trong 4 khung giờ ;; Tang ;; 12 30 45 20 / 8 25 40 15 / 0 18 35 22 ;; 107 ;; 88 ;; 75 ;; { 12, 30, 45, 20 }, { 8, 25, 40, 15 }, { 0, 18, 35, 22 }
+VAL: Sản lượng 3 máy trong 4 ca ;; May ;; 200 210 190 205 / 180 175 185 190 / 220 230 215 225 ;; 805 ;; 730 ;; 890 ;; { 200, 210, 190, 205 }, { 180, 175, 185, 190 }, { 220, 230, 215, 225 }
+VAL: Số bước của 3 người trong 4 ngày ;; Nguoi ;; 8000 9500 7000 12000 / 5000 6000 6500 7000 / 11000 10500 9800 12500 ;; 36500 ;; 24500 ;; 43800 ;; { 8000, 9500, 7000, 12000 }, { 5000, 6000, 6500, 7000 }, { 11000, 10500, 9800, 12500 }
+VAL: Lượt xem 3 kênh trong 4 tuần ;; Kenh ;; 1200 1500 1350 1800 / 400 520 610 700 / 2500 2300 2700 3100 ;; 5850 ;; 2230 ;; 10600 ;; { 1200, 1500, 1350, 1800 }, { 400, 520, 610, 700 }, { 2500, 2300, 2700, 3100 }
+VAL: Tiền điện 3 phòng trong 4 tháng ;; Phong ;; 250 310 290 275 / 180 195 210 200 / 420 455 390 410 ;; 1125 ;; 785 ;; 1675 ;; { 250, 310, 290, 275 }, { 180, 195, 210, 200 }, { 420, 455, 390, 410 }
+--- DRILL r7b.2 | code | t7b | Tổng theo cột: {{what}} | 2
+TASK:
+{{what}}: mảng 2 hàng × 4 cột:
+```text
+{{show}}
+```
+In tổng của **từng cột** (vòng ngoài chạy theo cột).
+EXPECT:
+{{colname}} 1: {{c1}}
+{{colname}} 2: {{c2}}
+{{colname}} 3: {{c3}}
+{{colname}} 4: {{c4}}
+HINT:
+Đổi vai hai vòng: `for (int c = 0; c < m.GetLength(1); c++) { ... for (int r = 0; r < m.GetLength(0); r++) ... }`
+SOL:
+int[,] m = { {{code}} };
+for (int c = 0; c < m.GetLength(1); c++)
+{
+    int tong = 0;
+    for (int r = 0; r < m.GetLength(0); r++)
+    {
+        tong += m[r, c];
+    }
+    Console.WriteLine($"{{colname}} {c + 1}: {tong}");
+}
+VARS: what ;; show ;; colname ;; c1 ;; c2 ;; c3 ;; c4 ;; code
+VAL: Vé bán 4 suất chiếu ở 2 rạp ;; 120 95 140 180 / 80 70 110 150 ;; Suat ;; 200 ;; 165 ;; 250 ;; 330 ;; { 120, 95, 140, 180 }, { 80, 70, 110, 150 }
+VAL: Điểm 4 môn của 2 kỳ ;; 7 8 6 9 / 8 8 7 10 ;; Mon ;; 15 ;; 16 ;; 13 ;; 19 ;; { 7, 8, 6, 9 }, { 8, 8, 7, 10 }
+VAL: Số đơn 4 ngày của 2 shop ;; 35 42 28 50 / 20 18 33 41 ;; Ngay ;; 55 ;; 60 ;; 61 ;; 91 ;; { 35, 42, 28, 50 }, { 20, 18, 33, 41 }
+VAL: Giờ làm 4 tuần của 2 ca ;; 40 38 42 45 / 36 40 39 41 ;; Tuan ;; 76 ;; 78 ;; 81 ;; 86 ;; { 40, 38, 42, 45 }, { 36, 40, 39, 41 }
+VAL: Lít nước 4 khu trong 2 tháng ;; 1500 2200 1800 900 / 1650 2100 1750 1000 ;; Khu ;; 3150 ;; 4300 ;; 3550 ;; 1900 ;; { 1500, 2200, 1800, 900 }, { 1650, 2100, 1750, 1000 }
+VAL: Khách 4 quầy trong 2 buổi ;; 60 45 80 30 / 75 50 90 40 ;; Quay ;; 135 ;; 95 ;; 170 ;; 70 ;; { 60, 45, 80, 30 }, { 75, 50, 90, 40 }
+VAL: Bàn thắng 4 cầu thủ trong 2 mùa ;; 12 8 5 3 / 15 6 9 4 ;; Cau thu ;; 27 ;; 14 ;; 14 ;; 7 ;; { 12, 8, 5, 3 }, { 15, 6, 9, 4 }
+--- DRILL r7b.3 | code | t7b | Ô lớn nhất: {{what}} | 2
+TASK:
+{{what}}: mảng 3 × 3:
+```text
+{{show}}
+```
+Tìm ô có giá trị lớn nhất và vị trí (hàng, cột đếm từ 1).
+EXPECT:
+Lon nhat: {{mx}} o hang {{r}}, cot {{c}}
+HINT:
+Lưu `max`, `hangMax`, `cotMax`; cập nhật khi gặp ô lớn hơn (dùng `>` để giữ ô xuất hiện trước khi bằng nhau).
+SOL:
+int[,] m = { {{code}} };
+int max = m[0, 0], hangMax = 0, cotMax = 0;
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+    {
+        if (m[r, c] > max)
+        {
+            max = m[r, c];
+            hangMax = r;
+            cotMax = c;
+        }
+    }
+}
+Console.WriteLine($"Lon nhat: {max} o hang {hangMax + 1}, cot {cotMax + 1}");
+VARS: what ;; show ;; mx ;; r ;; c ;; code
+VAL: Độ cao các ô trên bản đồ ;; 120 340 210 / 560 180 90 / 300 410 220 ;; 560 ;; 2 ;; 1 ;; { 120, 340, 210 }, { 560, 180, 90 }, { 300, 410, 220 }
+VAL: Số cá bắt được ở các ô lưới ;; 3 7 2 / 5 1 9 / 4 6 8 ;; 9 ;; 2 ;; 3 ;; { 3, 7, 2 }, { 5, 1, 9 }, { 4, 6, 8 }
+VAL: Nhiệt độ các phòng ;; 26 28 27 / 31 29 25 / 24 30 26 ;; 31 ;; 2 ;; 1 ;; { 26, 28, 27 }, { 31, 29, 25 }, { 24, 30, 26 }
+VAL: Lượt click các nút ;; 15 42 8 / 33 19 27 / 50 12 38 ;; 50 ;; 3 ;; 1 ;; { 15, 42, 8 }, { 33, 19, 27 }, { 50, 12, 38 }
+VAL: Doanh thu các kệ ;; 900 450 780 / 620 1100 340 / 560 870 990 ;; 1100 ;; 2 ;; 2 ;; { 900, 450, 780 }, { 620, 1100, 340 }, { 560, 870, 990 }
+VAL: Điểm các câu hỏi ;; 4 9 6 / 9 2 7 / 5 8 3 ;; 9 ;; 1 ;; 2 ;; { 4, 9, 6 }, { 9, 2, 7 }, { 5, 8, 3 }
+VAL: Số người ở các khu ;; 40 25 33 / 18 47 29 / 52 11 36 ;; 52 ;; 3 ;; 1 ;; { 40, 25, 33 }, { 18, 47, 29 }, { 52, 11, 36 }
+VAL: Số sao các ô game ;; 3 1 2 / 2 3 3 / 1 2 1 ;; 3 ;; 1 ;; 1 ;; { 3, 1, 2 }, { 2, 3, 3 }, { 1, 2, 1 }
+--- DRILL r7b.4 | code | t7b | Sơ đồ ghế trống: {{what}} | 2
+TASK:
+Sơ đồ {{what}} là mảng `char[,]` 3 × 5, `'X'` là đã đặt, `'O'` là trống:
+```text
+{{show}}
+```
+In lại sơ đồ (mỗi hàng một dòng, các ghế cách nhau dấu cách) rồi đếm số ghế trống.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+Con trong: {{free}} ghe
+HINT:
+Khai báo: `char[,] ghe = { { 'X', 'O', ... }, ... };`
+HINT:
+Đếm: `if (ghe[r, c] == 'O') trong++;`
+SOL:
+char[,] ghe = { {{code}} };
+int trong = 0;
+for (int r = 0; r < ghe.GetLength(0); r++)
+{
+    for (int c = 0; c < ghe.GetLength(1); c++)
+    {
+        Console.Write(ghe[r, c] + " ");
+        if (ghe[r, c] == 'O') trong++;
+    }
+    Console.WriteLine();
+}
+Console.WriteLine($"Con trong: {trong} ghe");
+VARS: what ;; show ;; l1 ;; l2 ;; l3 ;; free ;; code
+VAL: rạp phim ;; XXOOX / OXXXO / OOOXX ;; X X O O X ;; O X X X O ;; O O O X X ;; 7 ;; { 'X', 'X', 'O', 'O', 'X' }, { 'O', 'X', 'X', 'X', 'O' }, { 'O', 'O', 'O', 'X', 'X' }
+VAL: xe khách ;; XXXXO / XOXOX / OOXXX ;; X X X X O ;; X O X O X ;; O O X X X ;; 5 ;; { 'X', 'X', 'X', 'X', 'O' }, { 'X', 'O', 'X', 'O', 'X' }, { 'O', 'O', 'X', 'X', 'X' }
+VAL: lớp học ;; OOXXO / XXXXX / OXOXO ;; O O X X O ;; X X X X X ;; O X O X O ;; 6 ;; { 'O', 'O', 'X', 'X', 'O' }, { 'X', 'X', 'X', 'X', 'X' }, { 'O', 'X', 'O', 'X', 'O' }
+VAL: máy bay mini ;; XOXOX / XXOOO / XXXXX ;; X O X O X ;; X X O O O ;; X X X X X ;; 5 ;; { 'X', 'O', 'X', 'O', 'X' }, { 'X', 'X', 'O', 'O', 'O' }, { 'X', 'X', 'X', 'X', 'X' }
+VAL: phòng hội thảo ;; OOOOO / XOXOX / XXOOO ;; O O O O O ;; X O X O X ;; X X O O O ;; 10 ;; { 'O', 'O', 'O', 'O', 'O' }, { 'X', 'O', 'X', 'O', 'X' }, { 'X', 'X', 'O', 'O', 'O' }
+VAL: nhà hát ;; XXXXX / XXXXX / XXXXO ;; X X X X X ;; X X X X X ;; X X X X O ;; 1 ;; { 'X', 'X', 'X', 'X', 'X' }, { 'X', 'X', 'X', 'X', 'X' }, { 'X', 'X', 'X', 'X', 'O' }
+VAL: quán cà phê ;; OXOXO / OXOXO / OXOXO ;; O X O X O ;; O X O X O ;; O X O X O ;; 9 ;; { 'O', 'X', 'O', 'X', 'O' }, { 'O', 'X', 'O', 'X', 'O' }, { 'O', 'X', 'O', 'X', 'O' }
+--- DRILL r7b.5 | code | t7b | Đường chéo: {{what}} | 2
+TASK:
+{{what}}: ma trận vuông 3 × 3:
+```text
+{{show}}
+```
+Tính tổng đường chéo chính (`m[i, i]`) và đường chéo phụ (`m[i, 2 - i]`) bằng **một** vòng `for`.
+EXPECT:
+Cheo chinh: {{d1}}
+Cheo phu: {{d2}}
+HINT:
+`for (int i = 0; i < 3; i++) { chinh += m[i, i]; phu += m[i, 2 - i]; }`
+SOL:
+int[,] m = { {{code}} };
+int chinh = 0, phu = 0;
+for (int i = 0; i < 3; i++)
+{
+    chinh += m[i, i];
+    phu += m[i, 2 - i];
+}
+Console.WriteLine($"Cheo chinh: {chinh}");
+Console.WriteLine($"Cheo phu: {phu}");
+VARS: what ;; show ;; d1 ;; d2 ;; code
+VAL: Ô vuông kỳ diệu ;; 2 7 6 / 9 5 1 / 4 3 8 ;; 15 ;; 15 ;; { 2, 7, 6 }, { 9, 5, 1 }, { 4, 3, 8 }
+VAL: Bảng điểm cờ caro ;; 1 0 2 / 0 1 2 / 2 0 1 ;; 3 ;; 5 ;; { 1, 0, 2 }, { 0, 1, 2 }, { 2, 0, 1 }
+VAL: Lưới số tầng ;; 10 20 30 / 40 50 60 / 70 80 90 ;; 150 ;; 150 ;; { 10, 20, 30 }, { 40, 50, 60 }, { 70, 80, 90 }
+VAL: Bảng xu ;; 5 1 3 / 2 8 4 / 6 7 9 ;; 22 ;; 17 ;; { 5, 1, 3 }, { 2, 8, 4 }, { 6, 7, 9 }
+VAL: Ma trận ảnh ;; 255 0 128 / 64 32 16 / 8 4 2 ;; 289 ;; 168 ;; { 255, 0, 128 }, { 64, 32, 16 }, { 8, 4, 2 }
+VAL: Bảng khoảng cách ;; 0 12 30 / 12 0 18 / 30 18 0 ;; 0 ;; 60 ;; { 0, 12, 30 }, { 12, 0, 18 }, { 30, 18, 0 }
+VAL: Bảng sudoku nhỏ ;; 1 2 3 / 3 1 2 / 2 3 1 ;; 3 ;; 6 ;; { 1, 2, 3 }, { 3, 1, 2 }, { 2, 3, 1 }
+--- DRILL r7b.6 | fix | t7b | Sửa nhầm hàng cột: {{what}} | 2
+TASK:
+Chương trình in {{what}} (2 hàng × 4 cột) bị lỗi `IndexOutOfRangeException` vì dùng nhầm `GetLength`. Sửa lại.
+STARTER:
+int[,] m = { {{code}} };
+for (int r = 0; r < m.GetLength(1); r++)
+{
+    for (int c = 0; c < m.GetLength(0); c++)
+    {
+        Console.Write(m[r, c] + " ");
+    }
+    Console.WriteLine();
+}
+EXPECT:
+{{l1}}
+{{l2}}
+HINT:
+`GetLength(0)` là số **hàng**, `GetLength(1)` là số **cột**.
+SOL:
+int[,] m = { {{code}} };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+    {
+        Console.Write(m[r, c] + " ");
+    }
+    Console.WriteLine();
+}
+VARS: what ;; l1 ;; l2 ;; code
+VAL: lịch trực (mã người) ;; 1 2 3 1 ;; 2 3 1 2 ;; { 1, 2, 3, 1 }, { 2, 3, 1, 2 }
+VAL: số hàng 2 kệ ;; 12 8 15 6 ;; 9 11 4 20 ;; { 12, 8, 15, 6 }, { 9, 11, 4, 20 }
+VAL: điểm 2 đội 4 hiệp ;; 25 22 18 30 ;; 20 27 24 19 ;; { 25, 22, 18, 30 }, { 20, 27, 24, 19 }
+VAL: giá 2 shop 4 món ;; 35 40 29 55 ;; 38 36 31 50 ;; { 35, 40, 29, 55 }, { 38, 36, 31, 50 }
+VAL: nhiệt độ sáng/chiều 4 ngày ;; 24 25 23 26 ;; 33 34 31 35 ;; { 24, 25, 23, 26 }, { 33, 34, 31, 35 }
+VAL: số xe 2 làn 4 giờ ;; 120 340 410 200 ;; 95 280 390 150 ;; { 120, 340, 410, 200 }, { 95, 280, 390, 150 }
+VAL: lượt mượn 2 thư viện 4 tháng ;; 300 280 350 410 ;; 150 175 160 190 ;; { 300, 280, 350, 410 }, { 150, 175, 160, 190 }
+--- DRILL r7b.7 | code | t7b | Truy cập ô cụ thể: {{what}} | 1
+TASK:
+{{what}}: `int[,] m = { {{code}} };` (2 hàng × 3 cột). In số hàng, số cột (dùng `GetLength`), giá trị ô hàng 2 cột 3, rồi **sửa** ô hàng 1 cột 2 thành `{{nv}}` và in ô đó.
+EXPECT:
+So hang: 2
+So cot: 3
+O [2,3]: {{v23}}
+O [1,2] moi: {{nv}}
+HINT:
+Hàng 2 cột 3 (đếm từ 1) là `m[1, 2]` (đếm từ 0).
+SOL:
+int[,] m = { {{code}} };
+Console.WriteLine($"So hang: {m.GetLength(0)}");
+Console.WriteLine($"So cot: {m.GetLength(1)}");
+Console.WriteLine($"O [2,3]: {m[1, 2]}");
+m[0, 1] = {{nv}};
+Console.WriteLine($"O [1,2] moi: {m[0, 1]}");
+VARS: what ;; code ;; nv ;; v23
+VAL: Bảng giá vé 2 hạng × 3 tuyến ;; { 450, 620, 900 }, { 800, 1100, 1500 } ;; 650 ;; 1500
+VAL: Kho 2 dãy × 3 kệ ;; { 30, 45, 12 }, { 8, 60, 25 } ;; 50 ;; 25
+VAL: Lịch phòng 2 tầng × 3 phòng ;; { 1, 0, 1 }, { 0, 0, 1 } ;; 1 ;; 1
+VAL: Điểm 2 lớp × 3 môn ;; { 7, 8, 6 }, { 9, 7, 8 } ;; 9 ;; 8
+VAL: Sản lượng 2 nhà máy × 3 tháng ;; { 500, 520, 480 }, { 610, 590, 630 } ;; 540 ;; 630
+VAL: Bảng chấm công 2 người × 3 ngày ;; { 8, 8, 7 }, { 6, 8, 8 } ;; 9 ;; 8
+VAL: Số khách 2 ngày × 3 ca ;; { 40, 85, 60 }, { 55, 90, 70 } ;; 88 ;; 70
+--- DRILL r7x.1 | code | t5a+t6a+t7a | Tổng hợp L7 · Báo cáo {{what}} | 3
+TASK:
+{{what}}: hai mảng song song `string[] ten = { ... }` ({{names}}) và `int[] diem = { {{scores}} }`. In:
+- Trung bình (làm tròn 2 chữ số bằng `Math.Round`)
+- Người cao nhất và điểm (nếu bằng nhau lấy người đứng trước)
+- Danh sách người đạt (≥ {{t}}) nối bằng `string.Join`, và số người đạt / tổng
+EXPECT:
+Trung binh: {{avg}}
+Cao nhat: {{best}}
+Dat: {{passed}}
+So nguoi dat: {{np}}/{{n}}
+HINT:
+Danh sách đạt: dùng mảng `string[] dat = new string[ten.Length];` và biến đếm, rồi `string.Join(", ", dat, 0, soDat)`.
+HINT:
+Hoặc ghép chuỗi trong vòng lặp với dấu phẩy khi đã có phần tử trước.
+SOL:
+string[] ten = { {{namesC}} };
+int[] diem = { {{scores}} };
+int tong = 0, iMax = 0, soDat = 0;
+string[] dat = new string[ten.Length];
+for (int i = 0; i < diem.Length; i++)
+{
+    tong += diem[i];
+    if (diem[i] > diem[iMax]) iMax = i;
+    if (diem[i] >= {{t}})
+    {
+        dat[soDat] = ten[i];
+        soDat++;
+    }
+}
+Console.WriteLine($"Trung binh: {Math.Round((double)tong / diem.Length, 2)}");
+Console.WriteLine($"Cao nhat: {ten[iMax]} ({diem[iMax]})");
+Console.WriteLine("Dat: " + string.Join(", ", dat, 0, soDat));
+Console.WriteLine($"So nguoi dat: {soDat}/{diem.Length}");
+VARS: what ;; names ;; scores ;; t ;; avg ;; best ;; passed ;; np ;; n ;; namesC
+VAL: điểm thi C# ;; An, Binh, Chi, Dung, Hoa ;; 78, 92, 45, 88, 67 ;; 70 ;; 74 ;; Binh (92) ;; An, Binh, Dung ;; 3 ;; 5 ;; "An", "Binh", "Chi", "Dung", "Hoa"
+VAL: doanh số nhân viên ;; Lan, Minh, Tuan, Vy ;; 120, 85, 140, 140 ;; 100 ;; 121.25 ;; Tuan (140) ;; Lan, Tuan, Vy ;; 3 ;; 4 ;; "Lan", "Minh", "Tuan", "Vy"
+VAL: thành tích chạy (điểm) ;; Khoa, Linh, Phuc, Quan, Thao, Uyen ;; 55, 72, 90, 48, 81, 66 ;; 60 ;; 68.67 ;; Phuc (90) ;; Linh, Phuc, Thao, Uyen ;; 4 ;; 6 ;; "Khoa", "Linh", "Phuc", "Quan", "Thao", "Uyen"
+VAL: điểm KPI ;; Hung, Ngoc, Son ;; 88, 91, 79 ;; 85 ;; 86 ;; Ngoc (91) ;; Hung, Ngoc ;; 2 ;; 3 ;; "Hung", "Ngoc", "Son"
+VAL: điểm game ;; Bao, Cuong, Dat, Giang, Hai ;; 1500, 2300, 980, 2300, 1750 ;; 1600 ;; 1766 ;; Cuong (2300) ;; Cuong, Giang, Hai ;; 3 ;; 5 ;; "Bao", "Cuong", "Dat", "Giang", "Hai"
+VAL: điểm rèn luyện ;; Kim, Long, Mai, Nam ;; 92, 64, 77, 85 ;; 80 ;; 79.5 ;; Kim (92) ;; Kim, Nam ;; 2 ;; 4 ;; "Kim", "Long", "Mai", "Nam"
+VAL: số sách đã đọc ;; Oanh, Phat, Quy, Rin, Sang ;; 12, 5, 9, 15, 7 ;; 8 ;; 9.6 ;; Rin (15) ;; Oanh, Quy, Rin ;; 3 ;; 5 ;; "Oanh", "Phat", "Quy", "Rin", "Sang"

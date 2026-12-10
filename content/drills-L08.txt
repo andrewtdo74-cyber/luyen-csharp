@@ -1,0 +1,408 @@
+# Level 8 - Chuoi va ky tu: t8a (phuong thuc string), t8b (char, StringBuilder)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r8a.1 | code | t8a | Chuẩn hóa tên: {{what}} | 1 | nopaste
+TASK:
+Người dùng gõ {{what}} có thừa khoảng trắng hai đầu. Hỏi chuỗi, dùng `Trim()` và `ToUpper()` để chuẩn hóa, in kèm độ dài trước và sau khi Trim.
+EXPECT:
+{{p}}: [[{{raw}}]]
+Chuan hoa: {{up}}
+Do dai truoc: {{l1}}
+Do dai sau: {{l2}}
+HINT:
+`string s = Console.ReadLine(); string t = s.Trim();` — `s.Length` khác `t.Length`.
+SOL:
+Console.Write("{{p}}: ");
+string s = Console.ReadLine();
+string t = s.Trim();
+Console.WriteLine($"Chuan hoa: {t.ToUpper()}");
+Console.WriteLine($"Do dai truoc: {s.Length}");
+Console.WriteLine($"Do dai sau: {t.Length}");
+VARS: what ;; p ;; raw ;; up ;; l1 ;; l2
+VAL: họ tên ;; Ho ten ;;   nguyen van an ;; NGUYEN VAN AN ;; 15 ;; 13
+VAL: mã giảm giá ;; Ma ;;  sale50    ;; SALE50 ;; 10 ;; 6
+VAL: tên thành phố ;; Thanh pho ;;    da nang ;; DA NANG ;; 10 ;; 7
+VAL: biển số xe ;; Bien so ;;   59x1-23456 ;; 59X1-23456 ;; 12 ;; 10
+VAL: mã sinh viên ;; MSSV ;;  cs2026abc ;; CS2026ABC ;; 10 ;; 9
+VAL: tên sản phẩm ;; San pham ;;   ban phim co ;; BAN PHIM CO ;; 13 ;; 11
+VAL: tên đội ;; Doi ;;     team rocket ;; TEAM ROCKET ;; 15 ;; 11
+--- DRILL r8a.2 | code | t8a | Tách CSV: {{what}} | 1
+TASK:
+Chuỗi {{what}}: `"{{csv}}"`. Dùng `Split(',')` tách ra, in từng phần có số thứ tự, rồi nối lại bằng `string.Join(" | ", ...)`.
+EXPECT:
+1. {{a}}
+2. {{b}}
+3. {{c}}
+4. {{d}}
+{{joined}}
+HINT:
+`string[] parts = s.Split(',');` rồi `for` với chỉ số.
+SOL:
+string s = "{{csv}}";
+string[] parts = s.Split(',');
+for (int i = 0; i < parts.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {parts[i]}");
+}
+Console.WriteLine(string.Join(" | ", parts));
+VARS: what ;; csv ;; a ;; b ;; c ;; d ;; joined
+VAL: đơn hàng ;; DH001,Ban phim,2,890000 ;; DH001 ;; Ban phim ;; 2 ;; 890000 ;; DH001 | Ban phim | 2 | 890000
+VAL: học viên ;; Mai,24,CSharp,Ha Noi ;; Mai ;; 24 ;; CSharp ;; Ha Noi ;; Mai | 24 | CSharp | Ha Noi
+VAL: thời tiết ;; Hue,27,Mua,85% ;; Hue ;; 27 ;; Mua ;; 85% ;; Hue | 27 | Mua | 85%
+VAL: chuyến bay ;; VN123,SGN,HAN,07:30 ;; VN123 ;; SGN ;; HAN ;; 07:30 ;; VN123 | SGN | HAN | 07:30
+VAL: sách ;; Sapiens,Harari,512,2011 ;; Sapiens ;; Harari ;; 512 ;; 2011 ;; Sapiens | Harari | 512 | 2011
+VAL: nhân viên ;; NV07,Tuan,Ky thuat,18000000 ;; NV07 ;; Tuan ;; Ky thuat ;; 18000000 ;; NV07 | Tuan | Ky thuat | 18000000
+VAL: sản phẩm ;; SP99,Tai nghe,Sony,1290000 ;; SP99 ;; Tai nghe ;; Sony ;; 1290000 ;; SP99 | Tai nghe | Sony | 1290000
+VAL: địa chỉ ;; 12,Le Loi,Quan 1,TP HCM ;; 12 ;; Le Loi ;; Quan 1 ;; TP HCM ;; 12 | Le Loi | Quan 1 | TP HCM
+--- DRILL r8a.4 | code | t8a | Cắt chuỗi theo vị trí: {{what}} | 2
+TASK:
+{{what}}: `"{{s}}"`. Dùng `IndexOf('{{sep}}')` tìm dấu `{{sep}}`, rồi `Substring` lấy **phần trước** và **phần sau** dấu đó.
+EXPECT:
+Truoc: {{a}}
+Sau: {{b}}
+HINT:
+`int k = s.IndexOf('{{sep}}');` → `s.Substring(0, k)` và `s.Substring(k + 1)`.
+SOL:
+string s = "{{s}}";
+int k = s.IndexOf('{{sep}}');
+Console.WriteLine($"Truoc: {s.Substring(0, k)}");
+Console.WriteLine($"Sau: {s.Substring(k + 1)}");
+VARS: what ;; s ;; sep ;; a ;; b
+VAL: Email ;; andrew@technologymag.net ;; @ ;; andrew ;; technologymag.net
+VAL: Giờ hẹn ;; 19:45 ;; : ;; 19 ;; 45
+VAL: Mã sản phẩm ;; SP-20261 ;; - ;; SP ;; 20261
+VAL: Tên file ;; bao-cao_thang12.xlsx ;; _ ;; bao-cao ;; thang12.xlsx
+VAL: Tọa độ ;; 10.77;106.70 ;; ; ;; 10.77 ;; 106.70
+VAL: Cặp tài khoản ;; admin=matkhau123 ;; = ;; admin ;; matkhau123
+VAL: Đường dẫn web ;; luyen-csharp.vercel.app/hoc ;; / ;; luyen-csharp.vercel.app ;; hoc
+--- DRILL r8a.5 | code | t8a | Đếm ký tự: {{what}} | 1
+TASK:
+Câu {{what}}: `"{{s}}"`. Duyệt từng ký tự bằng `foreach (char c in s)` để đếm có bao nhiêu ký tự `'{{ch}}'`, rồi in vị trí xuất hiện đầu tiên (`IndexOf`, đếm từ 0).
+EXPECT:
+So lan '{{ch}}': {{n}}
+Vi tri dau tien: {{first}}
+HINT:
+`if (c == '{{ch}}') dem++;`
+SOL:
+string s = "{{s}}";
+int dem = 0;
+foreach (char c in s)
+{
+    if (c == '{{ch}}') dem++;
+}
+Console.WriteLine($"So lan '{{ch}}': {dem}");
+Console.WriteLine($"Vi tri dau tien: {s.IndexOf('{{ch}}')}");
+VARS: what ;; s ;; ch ;; n ;; first
+VAL: khẩu hiệu ;; hoc lap trinh moi ngay ;; a ;; 2 ;; 5
+VAL: địa chỉ ;; 12 Le Loi, Quan 1, TP HCM ;; , ;; 2 ;; 9
+VAL: tên miền ;; www.technologymag.net ;; . ;; 2 ;; 3
+VAL: câu đố ;; banana and papaya ;; a ;; 7 ;; 1
+VAL: mã vạch ;; 1010011101 ;; 1 ;; 6 ;; 0
+VAL: đoạn chat ;; ok ok ok, hen gap! ;; o ;; 3 ;; 0
+VAL: ngày tháng ;; 11/12/2026 ;; / ;; 2 ;; 2
+--- DRILL r8a.7 | code | t8a | So khớp không phân biệt hoa thường: {{what}} | 2 | nopaste
+TASK:
+Đáp án {{what}} là `"{{ans}}"`. Hỏi người dùng, so với đáp án **không phân biệt hoa thường** bằng `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)` (nhớ `Trim()` trước).
+EXPECT:
+{{p}}: [[{{typed}}]]
+{{res}}
+HINT:
+`string.Equals(nhap.Trim(), "{{ans}}", StringComparison.OrdinalIgnoreCase)`
+SOL:
+Console.Write("{{p}}: ");
+string nhap = Console.ReadLine();
+bool dung = string.Equals(nhap.Trim(), "{{ans}}", StringComparison.OrdinalIgnoreCase);
+Console.WriteLine(dung ? "{{ok}}" : "{{no}}");
+VARS: what ;; ans ;; p ;; typed ;; res ;; ok ;; no
+VAL: câu đố thủ đô Nhật Bản ;; Tokyo ;; Thu do Nhat Ban ;; tokyo ;; Chinh xac! ;; Chinh xac! ;; Sai roi
+VAL: mã xác nhận ;; XN2026 ;; Ma xac nhan ;;  xn2026  ;; Xac nhan thanh cong ;; Xac nhan thanh cong ;; Ma khong dung
+VAL: tên ngôn ngữ đang học ;; CSharp ;; Ngon ngu ;; Java ;; Chua dung ;; Dung roi ;; Chua dung
+VAL: mật khẩu phòng (không phân biệt hoa) ;; Mochi ;; Mat khau ;; MOCHI ;; Mo cua ;; Mo cua ;; Sai mat khau
+VAL: màu cờ Việt Nam ;; Do ;; Mau nen ;; do ;; Chuan! ;; Chuan! ;; Khong phai
+VAL: tên hành tinh đỏ ;; Sao Hoa ;; Hanh tinh do ;; sao hoa ;; Gioi lam ;; Gioi lam ;; Thu lai
+VAL: đơn vị đo điện trở ;; Ohm ;; Don vi ;; volt ;; Sai ;; Dung ;; Sai
+--- DRILL r8a.3 | code | t8a | Kiểm duyệt từ: {{what}} | 1
+TASK:
+Bình luận {{what}}: `"{{text}}"`. Dùng `Contains` kiểm tra từ `{{bad}}`, in `True/False`; rồi in bình luận sau khi thay `{{bad}}` bằng `***` (`Replace` — không có từ đó thì chuỗi giữ nguyên).
+EXPECT:
+Co tu cam: {{has}}
+{{clean}}
+HINT:
+`Console.WriteLine($"Co tu cam: {s.Contains(\"{{bad}}\")}");` — hoặc lưu `bool co = s.Contains(...)` trước.
+SOL:
+string s = "{{text}}";
+bool co = s.Contains("{{bad}}");
+Console.WriteLine($"Co tu cam: {co}");
+Console.WriteLine(s.Replace("{{bad}}", "***"));
+VARS: what ;; text ;; bad ;; has ;; clean
+VAL: dưới video ;; video nay do qua, do that ;; do ;; True ;; video nay *** qua, *** that
+VAL: đánh giá sản phẩm ;; hang tot, giao nhanh ;; te ;; False ;; hang tot, giao nhanh
+VAL: góp ý quán ;; phuc vu cham, do an nguoi ;; nguoi ;; True ;; phuc vu cham, do an ***
+VAL: chat game ;; noob qua di, noob that ;; noob ;; True ;; *** qua di, *** that
+VAL: bình luận bài viết ;; bai viet hay, cam on ;; spam ;; False ;; bai viet hay, cam on
+VAL: tin nhắn nhóm ;; ai lam bai chua? lam bieng qua ;; lam bieng ;; True ;; ai lam bai chua? *** qua
+VAL: phản hồi khách ;; nhan vien thai do te, rat te ;; te ;; True ;; nhan vien thai do ***, rat ***
+--- DRILL r8a.6 | code | t8a | Kiểm tra tên file: {{what}} | 1
+TASK:
+Tên file {{what}}: `"{{f}}"`. In 3 dòng `True/False`: có đuôi `.{{ext}}` không (`EndsWith`), có bắt đầu bằng `{{pre}}` không (`StartsWith`), và tên file viết thường (`ToLower()`).
+EXPECT:
+Duoi .{{ext}}: {{e}}
+Bat dau {{pre}}: {{s}}
+Viet thuong: {{low}}
+HINT:
+`f.EndsWith(".{{ext}}")` trả về `bool`, in ra `True`/`False`.
+SOL:
+string f = "{{f}}";
+Console.WriteLine($"Duoi .{{ext}}: {f.EndsWith(".{{ext}}")}");
+Console.WriteLine($"Bat dau {{pre}}: {f.StartsWith("{{pre}}")}");
+Console.WriteLine($"Viet thuong: {f.ToLower()}");
+VARS: what ;; f ;; ext ;; pre ;; e ;; s ;; low
+VAL: báo cáo ;; BaoCao_Thang12.xlsx ;; xlsx ;; BaoCao ;; True ;; True ;; baocao_thang12.xlsx
+VAL: ảnh ;; IMG_2026.JPG ;; png ;; IMG ;; False ;; True ;; img_2026.jpg
+VAL: tạm ;; ~tmp_draft.docx ;; docx ;; ~ ;; True ;; True ;; ~tmp_draft.docx
+VAL: sao lưu ;; Backup-DB.zip ;; zip ;; backup ;; True ;; False ;; backup-db.zip
+VAL: code ;; Program.cs ;; cs ;; Prog ;; True ;; True ;; program.cs
+VAL: video ;; Bai_1_2.MP4 ;; mp4 ;; Bai ;; False ;; True ;; bai_1_2.mp4
+VAL: tài liệu ;; HopDong-ABC.pdf ;; pdf ;; HopDong ;; True ;; True ;; hopdong-abc.pdf
+--- DRILL r8b.1 | code | t8b | Đếm loại ký tự: {{what}} | 1
+TASK:
+Chuỗi {{what}}: `"{{s}}"`. Duyệt từng ký tự, dùng `char.IsLetter`, `char.IsDigit`, `char.IsWhiteSpace` để đếm chữ, số, khoảng trắng; còn lại là ký tự khác.
+EXPECT:
+Chu: {{a}}
+So: {{d}}
+Khoang trang: {{w}}
+Khac: {{o}}
+HINT:
+Dùng `if / else if / else` trong `foreach (char c in s)`.
+SOL:
+string s = "{{s}}";
+int chu = 0, so = 0, trang = 0, khac = 0;
+foreach (char c in s)
+{
+    if (char.IsLetter(c)) chu++;
+    else if (char.IsDigit(c)) so++;
+    else if (char.IsWhiteSpace(c)) trang++;
+    else khac++;
+}
+Console.WriteLine($"Chu: {chu}");
+Console.WriteLine($"So: {so}");
+Console.WriteLine($"Khoang trang: {trang}");
+Console.WriteLine($"Khac: {khac}");
+VARS: what ;; s ;; a ;; d ;; w ;; o
+VAL: mật khẩu ;; Andrew@2026 ok! ;; 8 ;; 4 ;; 1 ;; 2
+VAL: địa chỉ ;; So 12, Le Loi Q1 ;; 8 ;; 3 ;; 4 ;; 1
+VAL: biển số ;; 59X1-234.56 ;; 1 ;; 8 ;; 0 ;; 2
+VAL: tin nhắn ;; Hen 7h30 nhe :) ;; 7 ;; 3 ;; 3 ;; 2
+VAL: mã đơn ;; DH-0042 / 2026 ;; 2 ;; 8 ;; 2 ;; 2
+VAL: email ;; lan.anh99@mail.com ;; 13 ;; 2 ;; 0 ;; 3
+VAL: tiêu đề ;; Top 10 meo hoc C# 2026! ;; 10 ;; 6 ;; 5 ;; 2
+--- DRILL r8b.2 | code | t8b | Viết hoa chữ đầu mỗi từ: {{what}} | 2
+TASK:
+Chuỗi {{what}} viết thường: `"{{s}}"`. Dùng `StringBuilder` và `char.ToUpper` để viết hoa chữ cái đầu mỗi từ (chữ đứng đầu chuỗi hoặc ngay sau dấu cách).
+EXPECT:
+{{res}}
+HINT:
+Duyệt theo chỉ số: `if (i == 0 || s[i - 1] == ' ') sb.Append(char.ToUpper(s[i])); else sb.Append(s[i]);`
+HINT:
+Nhớ `using System.Text;` ở dòng đầu.
+SOL:
+using System.Text;
+
+string s = "{{s}}";
+var sb = new StringBuilder();
+for (int i = 0; i < s.Length; i++)
+{
+    if (i == 0 || s[i - 1] == ' ')
+        sb.Append(char.ToUpper(s[i]));
+    else
+        sb.Append(s[i]);
+}
+Console.WriteLine(sb.ToString());
+VARS: what ;; s ;; res
+VAL: họ tên ;; nguyen thi minh khai ;; Nguyen Thi Minh Khai
+VAL: tên sách ;; nha gia kim ;; Nha Gia Kim
+VAL: tên đường ;; duong le van sy ;; Duong Le Van Sy
+VAL: tiêu đề ;; hoc csharp moi ngay ;; Hoc Csharp Moi Ngay
+VAL: tên phim ;; lat mat nha co khach ;; Lat Mat Nha Co Khach
+VAL: tên công ty ;; cong ty phuong bac ;; Cong Ty Phuong Bac
+VAL: tên món ;; bun bo hue dac biet ;; Bun Bo Hue Dac Biet
+--- DRILL r8b.3 | code | t8b | Mật mã dịch chữ: {{what}} | 3
+TASK:
+Mã hóa {{what}} `"{{s}}"` (chỉ chữ thường và dấu cách) bằng cách **dịch mỗi chữ cái lên {{k}} vị trí** trong bảng chữ cái (quay vòng `z` → `a`), dấu cách giữ nguyên. Dùng `StringBuilder`.
+EXPECT:
+Ma hoa: {{enc}}
+HINT:
+Vị trí chữ: `c - 'a'`; chữ mới: `(char)('a' + (c - 'a' + {{k}}) % 26)`.
+SOL:
+using System.Text;
+
+string s = "{{s}}";
+var sb = new StringBuilder();
+foreach (char c in s)
+{
+    if (c == ' ')
+        sb.Append(c);
+    else
+        sb.Append((char)('a' + (c - 'a' + {{k}}) % 26));
+}
+Console.WriteLine($"Ma hoa: {sb}");
+VARS: what ;; s ;; k ;; enc
+VAL: lời nhắn ;; hen gap luc bay gio ;; 3 ;; khq jds oxf edb jlr
+VAL: mật khẩu ;; zebra xyz ;; 2 ;; bgdtc zab
+VAL: câu bí mật ;; hoc chuyen code ;; 5 ;; mth hmzdjs htij
+VAL: mật lệnh ;; tan cong ;; 13 ;; gna pbat
+VAL: tên ;; andrew ;; 1 ;; boesfx
+VAL: khẩu hiệu ;; khong bo cuoc ;; 7 ;; rovun iv jbvj
+VAL: thư ;; yeu c sharp ;; 10 ;; ioe m crkbz
+--- DRILL r8b.4 | code | t8b | Ghép dãy bằng StringBuilder: {{what}} | 2
+TASK:
+Dùng `for` và `StringBuilder` ghép {{what}}: các số từ `{{a}}` đến `{{b}}` bước `{{st}}`, mỗi số theo sau là `{{sep}}`; cuối cùng **bỏ ký tự phân cách cuối** (`sb.Length -= {{L}}`) rồi in.
+EXPECT:
+{{res}}
+HINT:
+`sb.Append(i).Append("{{sep}}");` trong vòng lặp, sau vòng lặp `sb.Length -= {{L}};`
+SOL:
+using System.Text;
+
+var sb = new StringBuilder();
+for (int i = {{a}}; i <= {{b}}; i += {{st}})
+{
+    sb.Append(i).Append("{{sep}}");
+}
+sb.Length -= {{L}};
+Console.WriteLine(sb.ToString());
+VARS: what ;; a ;; b ;; st ;; sep ;; L ;; res
+VAL: số trang cần in ;; 1 ;; 15 ;; 2 ;; , ;; 1 ;; 1,3,5,7,9,11,13,15
+VAL: các mốc km ;; 0 ;; 42 ;; 7 ;;  -  ;; 3 ;; 0 - 7 - 14 - 21 - 28 - 35 - 42
+VAL: số ghế chẵn ;; 2 ;; 20 ;; 2 ;; ; ;; 1 ;; 2;4;6;8;10;12;14;16;18;20
+VAL: năm Olympic ;; 2000 ;; 2032 ;; 4 ;; ,  ;; 2 ;; 2000, 2004, 2008, 2012, 2016, 2020, 2024, 2028, 2032
+VAL: phút nhắc nhở ;; 5 ;; 60 ;; 5 ;; | ;; 1 ;; 5|10|15|20|25|30|35|40|45|50|55|60
+VAL: mã phòng ;; 101 ;; 110 ;; 1 ;;   ;; 1 ;; 101 102 103 104 105 106 107 108 109 110
+VAL: mốc tiết kiệm (triệu) ;; 10 ;; 100 ;; 15 ;;  ->  ;; 4 ;; 10 -> 25 -> 40 -> 55 -> 70 -> 85 -> 100
+--- DRILL r8b.5 | code | t8b | Đảo chuỗi: {{what}} | 1
+TASK:
+Đảo ngược {{what}} `"{{s}}"` bằng vòng `for` chạy từ cuối về đầu và `StringBuilder`, rồi kiểm tra chuỗi có đối xứng (đọc xuôi ngược như nhau) không.
+EXPECT:
+Dao nguoc: {{rev}}
+Doi xung: {{pal}}
+HINT:
+`for (int i = s.Length - 1; i >= 0; i--) sb.Append(s[i]);` rồi so `sb.ToString() == s`.
+SOL:
+using System.Text;
+
+string s = "{{s}}";
+var sb = new StringBuilder();
+for (int i = s.Length - 1; i >= 0; i--)
+{
+    sb.Append(s[i]);
+}
+string dao = sb.ToString();
+Console.WriteLine($"Dao nguoc: {dao}");
+Console.WriteLine($"Doi xung: {dao == s}");
+VARS: what ;; s ;; rev ;; pal
+VAL: mã số ;; 12321 ;; 12321 ;; True
+VAL: từ ;; level ;; level ;; True
+VAL: tên ;; andrew ;; werdna ;; False
+VAL: biển số ;; 51G12345 ;; 54321G15 ;; False
+VAL: câu ;; ana ;; ana ;; True
+VAL: mã vé ;; AB2026BA ;; AB6202BA ;; False
+VAL: số ;; 1001 ;; 1001 ;; True
+VAL: tên sông ;; racecar ;; racecar ;; True
+--- DRILL r8b.6 | code | t8b | Viết tắt từ họ tên: {{what}} | 2
+TASK:
+Từ {{what}} `"{{s}}"`, dùng `Split(' ')` rồi lấy chữ cái đầu mỗi phần (viết hoa bằng `char.ToUpper`) ghép bằng `StringBuilder` thành chữ viết tắt.
+EXPECT:
+Viet tat: {{ab}}
+HINT:
+`foreach (string tu in s.Split(' ')) sb.Append(char.ToUpper(tu[0]));`
+SOL:
+using System.Text;
+
+string s = "{{s}}";
+var sb = new StringBuilder();
+foreach (string tu in s.Split(' '))
+{
+    sb.Append(char.ToUpper(tu[0]));
+}
+Console.WriteLine($"Viet tat: {sb}");
+VARS: what ;; s ;; ab
+VAL: họ tên ;; nguyen van an ;; NVA
+VAL: tên công ty ;; cong ty trach nhiem huu han ;; CTTNHH
+VAL: tên trường ;; dai hoc bach khoa ;; DHBK
+VAL: tên tổ chức ;; world health organization ;; WHO
+VAL: tên dự án ;; luyen c sharp moi ngay ;; LCSMN
+VAL: tên môn học ;; lap trinh huong doi tuong ;; LTHDT
+VAL: tên thành phố ;; thanh pho ho chi minh ;; TPHCM
+--- DRILL r8b.7 | code | t8b | Che bớt ký tự: {{what}} | 2
+TASK:
+Che {{what}} `"{{s}}"`: giữ nguyên **{{k}} ký tự cuối**, các ký tự **chữ hoặc số** phía trước thay bằng `*` (ký tự khác như dấu cách, gạch ngang giữ nguyên). Dùng `StringBuilder` và `char.IsLetterOrDigit`.
+EXPECT:
+{{masked}}
+HINT:
+Ký tự ở vị trí `i` được giữ khi `i >= s.Length - {{k}}`.
+SOL:
+using System.Text;
+
+string s = "{{s}}";
+var sb = new StringBuilder();
+for (int i = 0; i < s.Length; i++)
+{
+    if (i >= s.Length - {{k}} || !char.IsLetterOrDigit(s[i]))
+        sb.Append(s[i]);
+    else
+        sb.Append('*');
+}
+Console.WriteLine(sb.ToString());
+VARS: what ;; s ;; k ;; masked
+VAL: số điện thoại ;; 0903 456 789 ;; 3 ;; **** *** 789
+VAL: số thẻ ;; 4111-2222-3333-4444 ;; 4 ;; ****-****-****-4444
+VAL: email ;; andrew@mail.com ;; 9 ;; ******@mail.com
+VAL: CCCD ;; 079090001234 ;; 4 ;; ********1234
+VAL: mã đơn ;; DH-2026-00871 ;; 5 ;; **-****-00871
+VAL: tài khoản ;; 0071000123456 ;; 3 ;; **********456
+VAL: biển số ;; 59X1-234.56 ;; 5 ;; ****-*34.56
+--- DRILL r8x.1 | code | t6a+t7a+t8a+t8b | Tổng hợp L8 · Đọc dữ liệu {{what}} | 3
+TASK:
+Dữ liệu {{what}} dạng chuỗi: `"{{data}}"` (các mục cách nhau `;`, tên và số cách nhau `:`). Dùng `Split` hai lần để tách, `int.Parse` phần số. In:
+- Số mục và tổng
+- Tên có số lớn nhất (viết HOA) và số đó
+- Chuỗi chữ cái đầu của mọi tên (dùng `StringBuilder`, viết hoa)
+EXPECT:
+So muc: {{n}}
+Tong: {{tot}}
+Cao nhat: {{best}} ({{bs}})
+Chu cai dau: {{init}}
+HINT:
+`foreach (string muc in s.Split(';')) { string[] p = muc.Split(':'); ... }`
+SOL:
+using System.Text;
+
+string s = "{{data}}";
+string[] muc = s.Split(';');
+int tong = 0, max = -1;
+string tenMax = "";
+var sb = new StringBuilder();
+foreach (string m in muc)
+{
+    string[] p = m.Split(':');
+    string ten = p[0];
+    int so = int.Parse(p[1]);
+    tong += so;
+    if (so > max)
+    {
+        max = so;
+        tenMax = ten;
+    }
+    sb.Append(char.ToUpper(ten[0]));
+}
+Console.WriteLine($"So muc: {muc.Length}");
+Console.WriteLine($"Tong: {tong}");
+Console.WriteLine($"Cao nhat: {tenMax.ToUpper()} ({max})");
+Console.WriteLine($"Chu cai dau: {sb}");
+VARS: what ;; data ;; n ;; tot ;; best ;; bs ;; init
+VAL: điểm thi ;; an:78;binh:92;chi:85;dung:60 ;; 4 ;; 315 ;; BINH ;; 92 ;; ABCD
+VAL: doanh số ;; lan:120;minh:95;tuan:140 ;; 3 ;; 355 ;; TUAN ;; 140 ;; LMT
+VAL: số bước ;; hoa:8200;khoa:12000;linh:9500;nam:11000;oanh:7600 ;; 5 ;; 48300 ;; KHOA ;; 12000 ;; HKLNO
+VAL: lượt xem ;; intro:1500;bai1:3200;bai2:2800 ;; 3 ;; 7500 ;; BAI1 ;; 3200 ;; IBB
+VAL: tồn kho ;; but:120;vo:85;thuoc:40;tay:15 ;; 4 ;; 260 ;; BUT ;; 120 ;; BVTT
+VAL: bàn thắng ;; quang:7;tien:11;van:9;hung:4 ;; 4 ;; 31 ;; TIEN ;; 11 ;; QTVH
+VAL: giờ học ;; mai:12;phuc:9;quan:15 ;; 3 ;; 36 ;; QUAN ;; 15 ;; MPQ

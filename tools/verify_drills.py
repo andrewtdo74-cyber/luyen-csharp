@@ -42,9 +42,12 @@ subprocess.run(["dotnet", "new", "console", "-o", work, "--force", "--no-restore
 open(os.path.join(work, "nuget.config"), "w").write('<?xml version="1.0" encoding="utf-8"?><configuration><packageSources><clear /></packageSources></configuration>')
 subprocess.run(["dotnet", "restore"], cwd=work, check=True, capture_output=True, env=env)
 
+USING = re.compile(r"^using [\w.]+;\s*$", re.M)
+
 def program(items):
-    parts = ["using System;", "using System.IO;", "using System.Globalization;",
-             "CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo(\"en-US\");",
+    extra = sorted({u.strip() for e in items for u in USING.findall(e["solution"])})
+    parts = ["using System;", "using System.IO;", "using System.Globalization;"] + [u for u in extra if u not in ("using System;", "using System.IO;")] + [
+                 "CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo(\"en-US\");",
              "CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(\"en-US\");",
              "var realOut = Console.Out;"]
     for i, e in enumerate(items):
@@ -53,7 +56,7 @@ def program(items):
         parts.append(f"  try {{ C{i}.Run(); }} catch (Exception ex) {{ Console.WriteLine(\"!!EXC \" + ex.GetType().Name + \": \" + ex.Message); }}")
         parts.append(f"  Console.SetOut(realOut); Console.Write(\"\\u0001{i}\\u0002\" + sw.ToString() + \"\\u0003\"); }}")
     for i, e in enumerate(items):
-        parts.append(f"static class C{i} {{ public static void Run() {{\n#line 1 \"{e['id']}\"\n{e['solution']}\n#line default\n}} }}")
+        parts.append(f"static class C{i} {{ public static void Run() {{\n#line 1 \"{e['id']}\"\n{USING.sub("", e['solution'])}\n#line default\n}} }}")
     return "\n".join(parts) + "\n"
 
 def build(items):
