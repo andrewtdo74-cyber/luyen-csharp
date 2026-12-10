@@ -1,0 +1,278 @@
+=== LEVEL 3 | Toán tử & biểu thức | Tính toán số học, chia lấy dư, tăng giảm, thư viện Math
+--- THEORY t3a | Toán tử số học
+```csharp
+int a = 17, b = 5;
+Console.WriteLine(a + b);   // 22
+Console.WriteLine(a - b);   // 12
+Console.WriteLine(a * b);   // 85
+Console.WriteLine(a / b);   // 3   <- chia 2 so nguyen thi bo phan le!
+Console.WriteLine(a % b);   // 2   <- chia lay du
+Console.WriteLine(17.0 / 5);  // 3.4
+Console.WriteLine((double)a / b); // 3.4  (ep kieu)
+```
+## Bẫy kinh điển
+`int / int` luôn ra `int`. Muốn kết quả thực, ít nhất một vế phải là `double`.
+
+## Thứ tự ưu tiên
+`*` `/` `%` trước, `+` `-` sau. Dùng `( )` để rõ ràng: `(a + b) / 2`.
+
+## % rất hữu ích
+- `n % 2 == 0` → n chẵn
+- `n % 10` → chữ số cuối
+- `n / 10` → bỏ chữ số cuối
+--- THEORY t3b | Gán kết hợp, ++/-- và Math
+```csharp
+int x = 10;
+x += 5;   // x = x + 5  -> 15
+x -= 3;   // 12
+x *= 2;   // 24
+x /= 4;   // 6
+x++;      // 7  (tang 1)
+x--;      // 6  (giam 1)
+```
+**Thư viện Math**:
+```csharp
+Math.Sqrt(16)      // 4   can bac hai
+Math.Pow(2, 10)    // 1024 luy thua
+Math.Abs(-7)       // 7   tri tuyet doi
+Math.Round(3.456, 2) // 3.46
+Math.Max(3, 9)     // 9
+Math.Min(3, 9)     // 3
+```
+--- EX 3.1 | code | t3a | Máy tính mini | 1
+TASK:
+Cho `a = 20`, `b = 6`. In ra tổng, hiệu, tích, thương nguyên và số dư theo đúng mẫu.
+STARTER:
+int a = 20;
+int b = 6;
+EXPECT:
+20 + 6 = 26
+20 - 6 = 14
+20 * 6 = 120
+20 / 6 = 3
+20 % 6 = 2
+HINT:
+Ví dụ dòng đầu: `Console.WriteLine($"{a} + {b} = {a + b}");`
+SOL:
+int a = 20;
+int b = 6;
+Console.WriteLine($"{a} + {b} = {a + b}");
+Console.WriteLine($"{a} - {b} = {a - b}");
+Console.WriteLine($"{a} * {b} = {a * b}");
+Console.WriteLine($"{a} / {b} = {a / b}");
+Console.WriteLine($"{a} % {b} = {a % b}");
+--- EX 3.2 | quiz | t3a | Bẫy chia số nguyên | 1
+Q:
+Giá trị của `avg` là bao nhiêu?
+CODE:
+int total = 7;
+int count = 2;
+double avg = total / count;
+OPT: 3.5
+OPT: 3
+OPT: 4
+OPT: Lỗi biên dịch
+ANS: 2
+WHY:
+`total / count` là phép chia hai `int` → kết quả `3` (bỏ phần lẻ), sau đó mới được gán vào `double` thành `3.0`. Sửa: `(double)total / count`.
+--- EX 3.3 | code | t3a | Đổi giây sang giờ:phút:giây | 2 | key
+TASK:
+Cho `totalSeconds = 3725`. Tính và in ra `1 gio 2 phut 5 giay`.
+STARTER:
+int totalSeconds = 3725;
+EXPECT:
+1 gio 2 phut 5 giay
+HINT:
+Số giờ = totalSeconds / 3600.
+HINT:
+Phần còn lại sau khi bỏ giờ: totalSeconds % 3600. Từ đó chia tiếp cho 60.
+SOL:
+int totalSeconds = 3725;
+int hours = totalSeconds / 3600;
+int minutes = totalSeconds % 3600 / 60;
+int seconds = totalSeconds % 60;
+Console.WriteLine($"{hours} gio {minutes} phut {seconds} giay");
+--- EX 3.4 | code | t3a | Tổng chữ số | 2
+TASK:
+Cho số có 3 chữ số `n = 472`. Không dùng vòng lặp, tính tổng các chữ số và in `Tong chu so cua 472 la 13`.
+STARTER:
+int n = 472;
+EXPECT:
+Tong chu so cua 472 la 13
+HINT:
+Hàng đơn vị: `n % 10`. Hàng chục: `n / 10 % 10`. Hàng trăm: `n / 100`.
+SOL:
+int n = 472;
+int sum = n % 10 + n / 10 % 10 + n / 100;
+Console.WriteLine($"Tong chu so cua {n} la {sum}");
+--- EX 3.5 | code | t3b | Định lý Pytago | 2
+TASK:
+Cho hai cạnh góc vuông `a = 3`, `b = 4`. Công thức cạnh huyền: c = √(a² + b²). Dùng `Math.Sqrt` (căn bậc hai) và `Math.Pow` (lũy thừa) để tính, in `Canh huyen = 5`.
+STARTER:
+double a = 3;
+double b = 4;
+EXPECT:
+Canh huyen = 5
+HINT:
+c = √(a² + b²)
+SOL:
+double a = 3;
+double b = 4;
+double c = Math.Sqrt(Math.Pow(a, 2) + Math.Pow(b, 2));
+Console.WriteLine($"Canh huyen = {c}");
+--- EX 3.6 | quiz | t3b | Theo dấu biến | 2
+Q:
+Sau đoạn code, `x` bằng bao nhiêu?
+CODE:
+int x = 4;
+x += 6;
+x *= 2;
+x--;
+x %= 7;
+OPT: 5
+OPT: 19
+OPT: 6
+OPT: 2
+ANS: 1
+WHY:
+4 → 10 → 20 → 19 → 19 % 7 = 5.
+
+=== LEVEL 4 | Nhập dữ liệu & ép kiểu | Đọc dữ liệu người dùng, chuyển chuỗi thành số, định dạng output
+--- THEORY t4a | Console.ReadLine và Parse
+`Console.ReadLine()` luôn trả về **string**. Muốn tính toán phải chuyển sang số.
+```csharp
+Console.Write("Nhap ten: ");
+string name = Console.ReadLine();
+
+Console.Write("Nhap tuoi: ");
+int age = int.Parse(Console.ReadLine());
+
+Console.Write("Nhap chieu cao: ");
+double h = double.Parse(Console.ReadLine());
+
+Console.WriteLine($"Chao {name}, nam sau ban {age + 1} tuoi");
+```
+## Ép kiểu
+```csharp
+double d = 9.8;
+int i = (int)d;          // 9  (cat bo phan le, ep kieu tuong minh)
+int j = Convert.ToInt32(d); // 10 (lam tron)
+string s = i.ToString(); // "9"
+```
+--- THEORY t4b | TryParse và định dạng số
+`int.Parse("abc")` sẽ làm chương trình **dừng vì lỗi** (crash). `int.TryParse` an toàn hơn: nó **thử** chuyển, trả về `true` nếu được, `false` nếu không, và không bao giờ crash.
+```csharp
+bool ok1 = int.TryParse("12", out int a);
+Console.WriteLine($"{ok1} {a}");   // True 12
+
+bool ok2 = int.TryParse("abc", out int b);
+Console.WriteLine($"{ok2} {b}");   // False 0
+```
+Ở Level 5 (rẽ nhánh) bạn sẽ dùng kết quả `true/false` này để chương trình tự chọn: tính tiếp hay báo lỗi.
+
+## Định dạng khi in
+Cách hiển thị số phụ thuộc cài đặt vùng (Region) của Windows: máy đặt vùng Việt Nam sẽ in `1.234.568` và `3,5` thay cho `1,234,568` và `3.5`. Cả hai đều đúng; khi so kết quả, dashboard bỏ qua khác biệt này.
+
+```csharp
+double p = 1234567.891;
+Console.WriteLine($"{p:F2}");    // 1234567.89  (2 chu so le)
+Console.WriteLine($"{p:N0}");    // 1,234,568   (phan cach hang nghin)
+Console.WriteLine($"{0.256:P1}");// 25.6% (tuy may: 25,6 %)
+Console.WriteLine($"[{42,5}]");  // [   42]  can phai 5 o
+Console.WriteLine($"[{42,-5}]"); // [42   ]  can trai
+```
+--- EX 4.1 | code | t4a | Chào hỏi | 1
+TASK:
+Hỏi tên người dùng rồi in ra `Xin chao, <ten>!`.
+STARTER:
+Console.Write("Ten ban la gi? ");
+EXPECT:
+Ten ban la gi? Andrew
+Xin chao, Andrew!
+HINT:
+`string name = Console.ReadLine();`
+SOL:
+Console.Write("Ten ban la gi? ");
+string name = Console.ReadLine();
+Console.WriteLine($"Xin chao, {name}!");
+--- EX 4.2 | code | t4a | Tính tuổi | 1
+TASK:
+Nhập năm sinh, in ra tuổi tính theo năm, lấy năm 2026 làm mốc (tuổi = 2026 − năm sinh). Ví dụ nhập 1996 → `Ban 30 tuoi`; nhập 2000 → `Ban 26 tuoi`.
+STARTER:
+EXPECT:
+Nhap nam sinh: 1996
+Ban 30 tuoi
+HINT:
+Chuyển chuỗi sang số bằng `int.Parse(...)`.
+SOL:
+Console.Write("Nhap nam sinh: ");
+int year = int.Parse(Console.ReadLine());
+Console.WriteLine($"Ban {2026 - year} tuoi");
+--- EX 4.3 | code | t4b | Hóa đơn cà phê | 2 | key
+TASK:
+Nhập số ly và đơn giá (double). In tổng tiền có dấu phân cách hàng nghìn, không lẻ.
+STARTER:
+EXPECT:
+So ly: 3
+Don gia: 35000
+Tong tien: 105,000 VND
+HINT:
+Dùng định dạng `{total:N0}`.
+SOL:
+Console.Write("So ly: ");
+int qty = int.Parse(Console.ReadLine());
+Console.Write("Don gia: ");
+double price = double.Parse(Console.ReadLine());
+double total = qty * price;
+Console.WriteLine($"Tong tien: {total:N0} VND");
+--- EX 4.4 | code | t4b | Quan sát TryParse | 2
+TASK:
+Nhập một chuỗi bất kỳ. Dùng `int.TryParse` thử chuyển sang số, in kết quả thử và giá trị nhận được theo mẫu. Chạy 2 lần: nhập `12`, rồi nhập `abc`.
+EXPECT:
+Nhap: [[abc]]
+Chuyen duoc? False
+Gia tri: 0
+HINT:
+`bool ok = int.TryParse(input, out int n);`
+SOL:
+Console.Write("Nhap: ");
+string input = Console.ReadLine();
+bool ok = int.TryParse(input, out int n);
+Console.WriteLine($"Chuyen duoc? {ok}");
+Console.WriteLine($"Gia tri: {n}");
+--- EX 4.5 | quiz | t4a | (int) hay Convert? | 2
+Q:
+In ra gì?
+CODE:
+double d = 7.6;
+Console.WriteLine((int)d + " " + Convert.ToInt32(d));
+OPT: 7 7
+OPT: 8 8
+OPT: 7 8
+OPT: 8 7
+ANS: 3
+WHY:
+`(int)` cắt bỏ phần thập phân → 7. `Convert.ToInt32` làm tròn → 8.
+--- EX 4.6 | code | t4b | Bảng điểm căn lề | 2
+TASK:
+In bảng sau, cột tên rộng 10 ký tự căn trái, cột điểm rộng 6 căn phải, 1 chữ số lẻ:
+```text
+Ten         Diem
+An           8.5
+Binh        10.0
+```
+STARTER:
+string n1 = "An", n2 = "Binh";
+double d1 = 8.5, d2 = 10;
+EXPECT:
+Ten         Diem
+An           8.5
+Binh        10.0
+HINT:
+`{n1,-10}` căn trái 10 ô, `{d1,6:F1}` căn phải 6 ô và 1 số lẻ.
+SOL:
+string n1 = "An", n2 = "Binh";
+double d1 = 8.5, d2 = 10;
+Console.WriteLine($"{"Ten",-10}{"Diem",6}");
+Console.WriteLine($"{n1,-10}{d1,6:F1}");
+Console.WriteLine($"{n2,-10}{d2,6:F1}");

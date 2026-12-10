@@ -1,0 +1,907 @@
+=== LEVEL 5 | Rẽ nhánh | Ra quyết định với if/else, toán tử logic, switch
+--- THEORY t5a | if / else và toán tử so sánh
+```csharp
+int score = 75;
+if (score >= 80)
+{
+    Console.WriteLine("Gioi");
+}
+else if (score >= 65)
+{
+    Console.WriteLine("Kha");
+}
+else
+{
+    Console.WriteLine("Trung binh");
+}
+```
+## So sánh: `==  !=  >  <  >=  <=`
+## Logic
+- `&&` VÀ: cả hai đúng
+- `||` HOẶC: một trong hai đúng
+- `!` PHỦ ĐỊNH
+
+```csharp
+if (age >= 18 && hasId) { ... }
+if (day == "Sat" || day == "Sun") { ... }
+```
+Lưu ý: `=` là gán, `==` là so sánh. Các nhánh `else if` được xét **từ trên xuống**, gặp nhánh đúng đầu tiên là dừng.
+--- THEORY t5b | switch và toán tử ba ngôi
+```csharp
+int day = 3;
+switch (day)
+{
+    case 1: Console.WriteLine("Thu Hai"); break;
+    case 2: Console.WriteLine("Thu Ba"); break;
+    case 6:
+    case 7: Console.WriteLine("Cuoi tuan"); break;
+    default: Console.WriteLine("Ngay khac"); break;
+}
+```
+**Switch expression** (C# 8+) — gọn hơn, trả về giá trị:
+```csharp
+string name = day switch
+{
+    1 => "Thu Hai",
+    2 => "Thu Ba",
+    6 or 7 => "Cuoi tuan",
+    _ => "Ngay khac"
+};
+```
+**Toán tử ba ngôi** `dieu_kien ? a : b`:
+```csharp
+string kq = n % 2 == 0 ? "Chan" : "Le";
+```
+--- EX 5.1 | code | t5a | Chẵn hay lẻ | 1
+TASK:
+Nhập một số nguyên, in `<n> la so chan` hoặc `<n> la so le`.
+STARTER:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+EXPECT:
+Nhap n: 7
+7 la so le
+HINT:
+Số chẵn khi `n % 2 == 0`.
+SOL:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+if (n % 2 == 0)
+    Console.WriteLine($"{n} la so chan");
+else
+    Console.WriteLine($"{n} la so le");
+--- EX 5.2 | code | t5a | Xếp loại học lực | 1 | key
+TASK:
+Nhập điểm (double, 0–10). Xếp loại: ≥ 8 `Gioi`, ≥ 6.5 `Kha`, ≥ 5 `Trung binh`, còn lại `Yeu`. Nếu điểm ngoài 0–10 in `Diem khong hop le`.
+STARTER:
+EXPECT:
+Nhap diem: 7.2
+Kha
+HINT:
+Kiểm tra điểm hợp lệ trước: `if (d < 0 || d > 10)`.
+HINT:
+Sau đó dùng chuỗi `else if` từ cao xuống thấp.
+SOL:
+Console.Write("Nhap diem: ");
+double d = double.Parse(Console.ReadLine());
+if (d < 0 || d > 10) Console.WriteLine("Diem khong hop le");
+else if (d >= 8) Console.WriteLine("Gioi");
+else if (d >= 6.5) Console.WriteLine("Kha");
+else if (d >= 5) Console.WriteLine("Trung binh");
+else Console.WriteLine("Yeu");
+--- EX 5.3 | code | t5a | Năm nhuận | 2
+TASK:
+Nhập năm. Năm nhuận nếu chia hết cho 400, HOẶC chia hết cho 4 nhưng KHÔNG chia hết cho 100. In `<nam> la nam nhuan` hoặc `<nam> khong phai nam nhuan`.
+STARTER:
+EXPECT:
+Nhap nam: 1900
+1900 khong phai nam nhuan
+HINT:
+Viết thành một biểu thức: `(y % 400 == 0) || (y % 4 == 0 && y % 100 != 0)`.
+SOL:
+Console.Write("Nhap nam: ");
+int y = int.Parse(Console.ReadLine());
+bool leap = (y % 400 == 0) || (y % 4 == 0 && y % 100 != 0);
+Console.WriteLine(leap ? $"{y} la nam nhuan" : $"{y} khong phai nam nhuan");
+--- EX 5.4 | code | t5a | Số lớn nhất trong 3 số | 2
+TASK:
+Nhập 3 số nguyên a, b, c. In ra số lớn nhất **chỉ dùng if** (không dùng Math.Max).
+STARTER:
+EXPECT:
+a = 4
+b = 11
+c = 7
+Lon nhat: 11
+HINT:
+Giả sử `max = a`, sau đó so sánh với b rồi với c.
+SOL:
+Console.Write("a = "); int a = int.Parse(Console.ReadLine());
+Console.Write("b = "); int b = int.Parse(Console.ReadLine());
+Console.Write("c = "); int c = int.Parse(Console.ReadLine());
+int max = a;
+if (b > max) max = b;
+if (c > max) max = c;
+Console.WriteLine($"Lon nhat: {max}");
+--- EX 5.5 | code | t5b | Tên tháng | 1
+TASK:
+Nhập số tháng 1–12, dùng **switch expression** in ra số ngày của tháng đó (năm không nhuận). Sai thì in `Thang khong hop le`.
+STARTER:
+EXPECT:
+Nhap thang: 2
+Thang 2 co 28 ngay
+HINT:
+Gom nhiều giá trị: `1 or 3 or 5 or 7 or 8 or 10 or 12 => 31`.
+SOL:
+Console.Write("Nhap thang: ");
+int m = int.Parse(Console.ReadLine());
+int days = m switch
+{
+    1 or 3 or 5 or 7 or 8 or 10 or 12 => 31,
+    4 or 6 or 9 or 11 => 30,
+    2 => 28,
+    _ => -1
+};
+Console.WriteLine(days == -1 ? "Thang khong hop le" : $"Thang {m} co {days} ngay");
+--- EX 5.6 | code | t5b | Máy tính bỏ túi | 2
+TASK:
+Nhập 2 số và một phép toán (`+ - * /`). Dùng `switch` tính kết quả. Chia cho 0 in `Khong chia duoc cho 0`, phép toán lạ in `Phep toan khong hop le`.
+STARTER:
+EXPECT:
+So thu nhat: 8
+Phep toan: /
+So thu hai: 2
+Ket qua: 4
+HINT:
+Đọc phép toán bằng `string op = Console.ReadLine();` rồi `switch (op)`.
+HINT:
+Trong `case "/"` kiểm tra `b == 0` trước khi chia.
+SOL:
+Console.Write("So thu nhat: "); double a = double.Parse(Console.ReadLine());
+Console.Write("Phep toan: "); string op = Console.ReadLine();
+Console.Write("So thu hai: "); double b = double.Parse(Console.ReadLine());
+switch (op)
+{
+    case "+": Console.WriteLine($"Ket qua: {a + b}"); break;
+    case "-": Console.WriteLine($"Ket qua: {a - b}"); break;
+    case "*": Console.WriteLine($"Ket qua: {a * b}"); break;
+    case "/":
+        if (b == 0) Console.WriteLine("Khong chia duoc cho 0");
+        else Console.WriteLine($"Ket qua: {a / b}");
+        break;
+    default: Console.WriteLine("Phep toan khong hop le"); break;
+}
+--- EX 5.7 | quiz | t5a | Thứ tự else if | 2
+Q:
+Với `x = 15`, đoạn code in ra gì?
+CODE:
+if (x > 5) Console.WriteLine("A");
+else if (x > 10) Console.WriteLine("B");
+else Console.WriteLine("C");
+OPT: A
+OPT: B
+OPT: A và B
+OPT: C
+ANS: 1
+WHY:
+Điều kiện đầu `x > 5` đã đúng nên chạy nhánh A và bỏ qua toàn bộ phần còn lại. Muốn bắt trường hợp hẹp hơn, đặt `x > 10` lên trước.
+
+--- EX 5.8 | code | t5a | Nhập an toàn | 2
+TASK:
+Nhập một số nguyên. Nếu hợp lệ in `Binh phuong: <n*n>`, nếu không in `Du lieu khong hop le`. Dùng `int.TryParse`.
+STARTER:
+Console.Write("Nhap so nguyen: ");
+EXPECT:
+Nhap so nguyen: abc
+Du lieu khong hop le
+HINT:
+`if (int.TryParse(input, out int n)) { ... } else { ... }`
+SOL:
+Console.Write("Nhap so nguyen: ");
+string input = Console.ReadLine();
+if (int.TryParse(input, out int n))
+    Console.WriteLine($"Binh phuong: {n * n}");
+else
+    Console.WriteLine("Du lieu khong hop le");
+
+=== LEVEL 6 | Vòng lặp | Lặp lại công việc với for, while, do-while, break/continue
+--- THEORY t6a | for và while
+**for** — khi biết trước số lần lặp:
+```csharp
+for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"Lan {i}");
+}
+// khoi tao; dieu kien; buoc nhay
+```
+**while** — lặp khi điều kiện còn đúng:
+```csharp
+int n = 1234, count = 0;
+while (n > 0)
+{
+    n /= 10;
+    count++;
+}
+Console.WriteLine(count); // 4 chu so
+```
+**do-while** — chạy ít nhất 1 lần rồi mới kiểm tra:
+```csharp
+int x;
+do
+{
+    Console.Write("Nhap so duong: ");
+    x = int.Parse(Console.ReadLine());
+} while (x <= 0);
+```
+## Mẫu "cộng dồn"
+```csharp
+int sum = 0;
+for (int i = 1; i <= 100; i++) sum += i;
+```
+--- THEORY t6b | break, continue và vòng lặp lồng
+```csharp
+for (int i = 1; i <= 10; i++)
+{
+    if (i % 3 == 0) continue; // bo qua phan con lai, sang vong ke
+    if (i > 8) break;         // thoat han vong lap
+    Console.Write(i + " ");
+}
+// 1 2 4 5 7 8
+```
+**Vòng lặp lồng** — vòng ngoài chạy 1 lần thì vòng trong chạy hết:
+```csharp
+for (int row = 1; row <= 3; row++)
+{
+    for (int col = 1; col <= row; col++)
+        Console.Write("*");
+    Console.WriteLine();
+}
+// *
+// **
+// ***
+```
+--- EX 6.1 | code | t6a | Đếm từ 1 đến 10 | 1
+TASK:
+Dùng `for` in các số từ 1 đến 10 trên cùng một dòng, cách nhau dấu cách.
+STARTER:
+EXPECT:
+1 2 3 4 5 6 7 8 9 10
+HINT:
+Dùng `Console.Write(i + " ");` bên trong vòng lặp.
+SOL:
+for (int i = 1; i <= 10; i++)
+    Console.Write(i + " ");
+--- EX 6.2 | code | t6a | Tổng 1 đến n | 1
+TASK:
+Nhập n, tính tổng 1 + 2 + ... + n bằng vòng lặp.
+STARTER:
+EXPECT:
+Nhap n: 100
+Tong = 5050
+HINT:
+Khai báo `int sum = 0;` trước vòng lặp, cộng dồn `sum += i;`.
+SOL:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+int sum = 0;
+for (int i = 1; i <= n; i++) sum += i;
+Console.WriteLine($"Tong = {sum}");
+--- EX 6.3 | code | t6a | Bảng cửu chương | 1
+TASK:
+Nhập số k (2–9), in bảng cửu chương k từ 1 đến 10 theo mẫu `7 x 3 = 21`.
+STARTER:
+EXPECT:
+Nhap k: 7
+7 x 1 = 7
+7 x 2 = 14
+...
+7 x 10 = 70
+HINT:
+Vòng lặp `for (int i = 1; i <= 10; i++)` và in `$"{k} x {i} = {k * i}"`.
+SOL:
+Console.Write("Nhap k: ");
+int k = int.Parse(Console.ReadLine());
+for (int i = 1; i <= 10; i++)
+    Console.WriteLine($"{k} x {i} = {k * i}");
+--- EX 6.4 | code | t6a | Đảo ngược số | 2
+TASK:
+Nhập số nguyên dương, dùng `while` in số đảo ngược. Ví dụ 12345 → 54321.
+STARTER:
+EXPECT:
+Nhap so: 12345
+So dao nguoc: 54321
+HINT:
+Lấy chữ số cuối `n % 10`, thêm vào kết quả: `rev = rev * 10 + digit`.
+HINT:
+Sau đó bỏ chữ số cuối: `n /= 10`. Lặp đến khi `n == 0`.
+SOL:
+Console.Write("Nhap so: ");
+int n = int.Parse(Console.ReadLine());
+int rev = 0;
+while (n > 0)
+{
+    rev = rev * 10 + n % 10;
+    n /= 10;
+}
+Console.WriteLine($"So dao nguoc: {rev}");
+--- EX 6.5 | code | t6a | Đoán số | 2
+TASK:
+Máy chọn số bí mật 1–100 (`new Random().Next(1, 101)`). Người dùng đoán liên tục, máy báo `Lon hon` / `Nho hon` cho đến khi đúng thì in `Dung roi! Ban doan <k> lan`.
+STARTER:
+int secret = new Random().Next(1, 101);
+EXPECT:
+Doan: 50
+Nho hon
+Doan: 25
+Lon hon
+Doan: 37
+Dung roi! Ban doan 3 lan
+HINT:
+Dùng `do { ... } while (guess != secret);` và một biến đếm số lần.
+HINT:
+"Nho hon" nghĩa là số bí mật nhỏ hơn số bạn đoán.
+SOL:
+int secret = new Random().Next(1, 101);
+int guess, tries = 0;
+do
+{
+    Console.Write("Doan: ");
+    guess = int.Parse(Console.ReadLine());
+    tries++;
+    if (guess > secret) Console.WriteLine("Nho hon");
+    else if (guess < secret) Console.WriteLine("Lon hon");
+} while (guess != secret);
+Console.WriteLine($"Dung roi! Ban doan {tries} lan");
+--- EX 6.10 | fix | t6a | Sửa lỗi: thiếu lượt cuối | 2 | key
+TASK:
+Chương trình cần tính tổng 1 + 2 + ... + n, nhưng với n = 3 lại in `Tong = 3` thay vì `Tong = 6`. Trước khi sửa, kẻ bảng giá trị `i` và `sum` sau mỗi lượt lặp để tìm ra lượt bị thiếu.
+STARTER:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+int sum = 0;
+for (int i = 1; i < n; i++)
+    sum += i;
+Console.WriteLine($"Tong = {sum}");
+EXPECT:
+Nhap n: [[3]]
+Tong = 6
+HINT:
+Với n = 3, vòng lặp chạy với những giá trị i nào? Có lượt i = 3 không?
+HINT:
+Xem lại điều kiện dừng `i < n`.
+SOL:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+int sum = 0;
+for (int i = 1; i <= n; i++)
+    sum += i;
+Console.WriteLine($"Tong = {sum}");
+--- EX 6.11 | project | t6a | Dự án thư viện · Mốc 2: Menu nhận lệnh | 2
+TASK:
+Nâng phiếu sách ở Mốc 1 thành chương trình có **menu lặp**:
+- `1` in phiếu sách (tên + số bản)
+- `2` đổi số bản: nhập số nguyên không âm; nhập sai thì báo lỗi và quay lại menu
+- `0` thoát; lựa chọn khác báo không hợp lệ
+
+Chạy thử đủ các tình huống như kết quả mẫu: lựa chọn hợp lệ, số bản nhập sai, lựa chọn ngoài menu, thoát.
+EXPECT:
+1. Xem phieu sach  2. Doi so ban  0. Thoat
+Chon: [[1]]
+Clean Code - con 3 ban
+1. Xem phieu sach  2. Doi so ban  0. Thoat
+Chon: [[2]]
+So ban moi: [[abc]]
+So ban phai la so nguyen khong am.
+1. Xem phieu sach  2. Doi so ban  0. Thoat
+Chon: [[2]]
+So ban moi: [[5]]
+Da cap nhat.
+1. Xem phieu sach  2. Doi so ban  0. Thoat
+Chon: [[1]]
+Clean Code - con 5 ban
+1. Xem phieu sach  2. Doi so ban  0. Thoat
+Chon: [[7]]
+Lua chon khong hop le.
+1. Xem phieu sach  2. Doi so ban  0. Thoat
+Chon: [[0]]
+Tam biet!
+HINT:
+Khung: `while (true) { in menu; doc lua chon; if (chon == "0") break; ... }`
+HINT:
+Đổi số bản: `if (int.TryParse(Console.ReadLine(), out int moi) && moi >= 0)`.
+SOL:
+string tenSach = "Clean Code";
+int soBan = 3;
+while (true)
+{
+    Console.WriteLine("1. Xem phieu sach  2. Doi so ban  0. Thoat");
+    Console.Write("Chon: ");
+    string chon = Console.ReadLine();
+    if (chon == "0")
+    {
+        Console.WriteLine("Tam biet!");
+        break;
+    }
+    if (chon == "1")
+        Console.WriteLine($"{tenSach} - con {soBan} ban");
+    else if (chon == "2")
+    {
+        Console.Write("So ban moi: ");
+        if (int.TryParse(Console.ReadLine(), out int moi) && moi >= 0)
+        {
+            soBan = moi;
+            Console.WriteLine("Da cap nhat.");
+        }
+        else
+            Console.WriteLine("So ban phai la so nguyen khong am.");
+    }
+    else
+        Console.WriteLine("Lua chon khong hop le.");
+}
+--- EX 6.6 | code | t6b | Số nguyên tố | 2
+TASK:
+Nhập n, kiểm tra n có phải số nguyên tố. Dùng `break` để dừng sớm khi tìm thấy ước.
+STARTER:
+EXPECT:
+Nhap n: 29
+29 la so nguyen to
+HINT:
+Số nguyên tố > 1 và không chia hết cho số nào từ 2 đến √n.
+HINT:
+Dùng `bool isPrime = n > 1;` rồi lặp `for (int i = 2; i * i <= n; i++)`.
+SOL:
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+bool isPrime = n > 1;
+for (int i = 2; i * i <= n; i++)
+{
+    if (n % i == 0) { isPrime = false; break; }
+}
+Console.WriteLine(isPrime ? $"{n} la so nguyen to" : $"{n} khong phai so nguyen to");
+--- EX 6.7 | code | t6b | Tam giác sao | 2
+TASK:
+Nhập chiều cao h, in tam giác cân bằng dấu `*`. Với h = 4:
+```text
+   *
+  ***
+ *****
+*******
+```
+STARTER:
+EXPECT:
+Nhap h: 4
+   *
+  ***
+ *****
+*******
+HINT:
+Dòng thứ i (bắt đầu từ 1) có `h - i` dấu cách và `2 * i - 1` dấu sao.
+HINT:
+Dùng 2 vòng lặp con trong mỗi dòng, hoặc `new string('*', k)`.
+SOL:
+Console.Write("Nhap h: ");
+int h = int.Parse(Console.ReadLine());
+for (int i = 1; i <= h; i++)
+{
+    for (int s = 0; s < h - i; s++) Console.Write(" ");
+    for (int k = 0; k < 2 * i - 1; k++) Console.Write("*");
+    Console.WriteLine();
+}
+--- EX 6.8 | quiz | t6b | Đếm số lần chạy | 2
+Q:
+Dòng `count++` chạy bao nhiêu lần?
+CODE:
+int count = 0;
+for (int i = 0; i < 4; i++)
+    for (int j = i; j < 4; j++)
+        count++;
+OPT: 16
+OPT: 10
+OPT: 8
+OPT: 6
+ANS: 2
+WHY:
+i=0: 4 lần, i=1: 3 lần, i=2: 2 lần, i=3: 1 lần → 4+3+2+1 = 10.
+--- EX 6.9 | code | t6a | FizzBuzz | 2
+TASK:
+In các số 1–15. Số chia hết cho 3 in `Fizz`, cho 5 in `Buzz`, cho cả 3 và 5 in `FizzBuzz`. Mỗi giá trị một dòng.
+STARTER:
+EXPECT:
+1
+2
+Fizz
+4
+Buzz
+...
+14
+FizzBuzz
+HINT:
+Kiểm tra trường hợp chia hết cho 15 **trước tiên**.
+SOL:
+for (int i = 1; i <= 15; i++)
+{
+    if (i % 15 == 0) Console.WriteLine("FizzBuzz");
+    else if (i % 3 == 0) Console.WriteLine("Fizz");
+    else if (i % 5 == 0) Console.WriteLine("Buzz");
+    else Console.WriteLine(i);
+}
+
+=== LEVEL 7 | Mảng | Lưu nhiều giá trị: mảng 1 chiều, foreach, mảng 2 chiều
+--- THEORY t7a | Mảng một chiều và foreach
+Mảng chứa **nhiều phần tử cùng kiểu**, kích thước cố định, chỉ số bắt đầu từ **0**.
+```csharp
+int[] nums = { 5, 8, 2, 9 };      // khoi tao truc tiep
+string[] names = new string[3];   // 3 phan tu rong
+names[0] = "An";
+
+Console.WriteLine(nums[0]);       // 5
+Console.WriteLine(nums.Length);   // 4
+nums[2] = 7;                      // sua phan tu
+
+for (int i = 0; i < nums.Length; i++)
+    Console.Write(nums[i] + " ");
+
+foreach (int x in nums)           // duyet, chi doc
+    Console.Write(x + " ");
+```
+## Lỗi hay gặp
+`nums[4]` với mảng 4 phần tử → `IndexOutOfRangeException`. Chỉ số hợp lệ là 0 đến `Length - 1`.
+
+## Hàm có sẵn
+```csharp
+Array.Sort(nums);       // sap xep tang
+Array.Reverse(nums);    // dao nguoc
+int idx = Array.IndexOf(nums, 9); // vi tri, -1 neu khong co
+```
+--- THEORY t7b | Mảng hai chiều
+```csharp
+int[,] grid = new int[2, 3];  // 2 hang, 3 cot
+int[,] m = {
+    { 1, 2, 3 },
+    { 4, 5, 6 }
+};
+Console.WriteLine(m[1, 2]);   // 6
+
+int rows = m.GetLength(0);    // 2
+int cols = m.GetLength(1);    // 3
+for (int r = 0; r < rows; r++)
+{
+    for (int c = 0; c < cols; c++)
+        Console.Write(m[r, c] + " ");
+    Console.WriteLine();
+}
+```
+--- EX 7.1 | code | t7a | Tổng và trung bình | 1
+TASK:
+Cho mảng `int[] a = { 4, 8, 15, 16, 23, 42 };`. Tính tổng và trung bình (2 chữ số lẻ).
+STARTER:
+int[] a = { 4, 8, 15, 16, 23, 42 };
+EXPECT:
+Tong = 108
+Trung binh = 18.00
+HINT:
+Duyệt bằng `foreach` để cộng dồn. Trung bình = `(double)sum / a.Length`.
+SOL:
+int[] a = { 4, 8, 15, 16, 23, 42 };
+int sum = 0;
+foreach (int x in a) sum += x;
+double avg = (double)sum / a.Length;
+Console.WriteLine($"Tong = {sum}");
+Console.WriteLine($"Trung binh = {avg:F2}");
+--- EX 7.2 | code | t7a | Tìm min, max | 1
+TASK:
+Với mảng cho sẵn, tìm giá trị nhỏ nhất, lớn nhất và vị trí của số lớn nhất — **không dùng** hàm có sẵn.
+STARTER:
+int[] a = { 7, -3, 12, 5, 12, 0 };
+EXPECT:
+Min = -3
+Max = 12 tai vi tri 2
+HINT:
+Giả sử `min = max = a[0]`, duyệt từ i = 1.
+HINT:
+Chỉ cập nhật vị trí khi gặp số **lớn hơn hẳn** (`>`), nên giữ vị trí đầu tiên.
+SOL:
+int[] a = { 7, -3, 12, 5, 12, 0 };
+int min = a[0], max = a[0], pos = 0;
+for (int i = 1; i < a.Length; i++)
+{
+    if (a[i] < min) min = a[i];
+    if (a[i] > max) { max = a[i]; pos = i; }
+}
+Console.WriteLine($"Min = {min}");
+Console.WriteLine($"Max = {max} tai vi tri {pos}");
+--- EX 7.3 | code | t7a | Nhập mảng và đếm số chẵn | 2 | key
+TASK:
+Nhập n, rồi nhập n số nguyên vào mảng. In ra các số chẵn và số lượng của chúng.
+STARTER:
+EXPECT:
+n = [[5]]
+a[0] = [[3]]
+a[1] = [[8]]
+a[2] = [[10]]
+a[3] = [[7]]
+a[4] = [[2]]
+Cac so chan: 8 10 2
+So luong: 3
+HINT:
+Tạo mảng `int[] a = new int[n];` rồi nhập bằng vòng `for`.
+SOL:
+Console.Write("n = ");
+int n = int.Parse(Console.ReadLine());
+int[] a = new int[n];
+for (int i = 0; i < n; i++)
+{
+    Console.Write($"a[{i}] = ");
+    a[i] = int.Parse(Console.ReadLine());
+}
+int count = 0;
+Console.Write("Cac so chan: ");
+foreach (int x in a)
+{
+    if (x % 2 == 0) { Console.Write(x + " "); count++; }
+}
+Console.WriteLine();
+Console.WriteLine($"So luong: {count}");
+--- EX 7.4 | code | t7a | Đảo mảng tại chỗ | 2
+TASK:
+Đảo ngược mảng **không dùng** `Array.Reverse` và không tạo mảng mới. In kết quả cách nhau dấu cách.
+STARTER:
+int[] a = { 1, 2, 3, 4, 5, 6 };
+EXPECT:
+6 5 4 3 2 1
+HINT:
+Hoán đổi `a[i]` với `a[a.Length - 1 - i]`, chỉ cần chạy đến nửa mảng.
+SOL:
+int[] a = { 1, 2, 3, 4, 5, 6 };
+for (int i = 0; i < a.Length / 2; i++)
+{
+    int j = a.Length - 1 - i;
+    int tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+}
+Console.WriteLine(string.Join(" ", a));
+--- EX 7.5 | code | t7a | Sắp xếp nổi bọt | 3
+TASK:
+Tự cài đặt thuật toán **Bubble Sort** để sắp xếp tăng dần (không dùng Array.Sort).
+STARTER:
+int[] a = { 29, 10, 14, 37, 13 };
+EXPECT:
+10 13 14 29 37
+HINT:
+Lặp nhiều lượt, mỗi lượt so sánh từng cặp kề nhau `a[j]` và `a[j+1]`, đổi chỗ nếu sai thứ tự.
+HINT:
+Sau lượt thứ i, i phần tử lớn nhất đã về cuối: `for (int j = 0; j < n - 1 - i; j++)`.
+SOL:
+int[] a = { 29, 10, 14, 37, 13 };
+int n = a.Length;
+for (int i = 0; i < n - 1; i++)
+    for (int j = 0; j < n - 1 - i; j++)
+        if (a[j] > a[j + 1])
+        {
+            int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+        }
+Console.WriteLine(string.Join(" ", a));
+--- EX 7.6 | quiz | t7a | Chỉ số mảng | 1
+Q:
+Đoạn code này gây ra điều gì?
+CODE:
+int[] a = new int[3];
+a[3] = 10;
+OPT: Gán 10 vào phần tử cuối
+OPT: Lỗi biên dịch
+OPT: Lỗi khi chạy: IndexOutOfRangeException
+OPT: Mảng tự mở rộng thành 4 phần tử
+ANS: 3
+WHY:
+Mảng 3 phần tử có chỉ số 0, 1, 2. Truy cập `a[3]` biên dịch được nhưng crash khi chạy. Mảng trong C# có kích thước cố định.
+--- EX 7.7 | code | t7b | Tổng từng hàng ma trận | 2
+TASK:
+Cho ma trận 3x3. In từng hàng kèm tổng hàng đó, và tổng đường chéo chính.
+STARTER:
+int[,] m = {
+    { 1, 2, 3 },
+    { 4, 5, 6 },
+    { 7, 8, 9 }
+};
+EXPECT:
+1 2 3 | 6
+4 5 6 | 15
+7 8 9 | 24
+Duong cheo chinh: 15
+HINT:
+Đường chéo chính là các phần tử `m[i, i]`.
+SOL:
+int[,] m = {
+    { 1, 2, 3 },
+    { 4, 5, 6 },
+    { 7, 8, 9 }
+};
+int diag = 0;
+for (int r = 0; r < 3; r++)
+{
+    int rowSum = 0;
+    for (int c = 0; c < 3; c++)
+    {
+        Console.Write(m[r, c] + " ");
+        rowSum += m[r, c];
+    }
+    Console.WriteLine($"| {rowSum}");
+    diag += m[r, r];
+}
+Console.WriteLine($"Duong cheo chinh: {diag}");
+
+=== LEVEL 8 | Chuỗi & ký tự | Xử lý văn bản: phương thức string, char, StringBuilder
+--- THEORY t8a | Phương thức của string
+String là **bất biến** (immutable): mọi phương thức đều trả về chuỗi mới, không sửa chuỗi gốc.
+```csharp
+string s = "  Hello CSharp  ";
+s.Length              // 16
+s.Trim()              // "Hello CSharp"
+s.ToUpper()           // "  HELLO CSHARP  "
+s.Contains("CSharp")  // true
+s.Replace("Hello", "Hi")
+s.IndexOf("C")        // 8
+s.Substring(2, 5)     // "Hello"  (tu vi tri 2, lay 5 ky tu)
+s.StartsWith("  He")  // true
+
+string csv = "an,binh,chi";
+string[] parts = csv.Split(',');     // ["an","binh","chi"]
+string joined = string.Join(" - ", parts); // "an - binh - chi"
+
+char c = s[2];        // 'H' - truy cap tung ky tu
+```
+## So sánh
+`a == b` so sánh nội dung. Không phân biệt hoa thường: `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)`.
+--- THEORY t8b | char và StringBuilder
+```csharp
+char ch = 'a';
+char.IsDigit('5')     // true
+char.IsLetter(ch)     // true
+char.IsUpper('A')     // true
+char.ToUpper(ch)      // 'A'
+char.IsWhiteSpace(' ')// true
+int code = (int)'A';  // 65
+char next = (char)('A' + 1); // 'B'
+```
+Nối chuỗi nhiều lần trong vòng lặp bằng `+` rất chậm (tạo chuỗi mới mỗi lần). Dùng **StringBuilder**:
+```csharp
+using System.Text;
+
+var sb = new StringBuilder();
+for (int i = 0; i < 5; i++)
+    sb.Append(i).Append(',');
+sb.Length--;              // bo dau phay cuoi
+string result = sb.ToString(); // "0,1,2,3,4"
+```
+--- EX 8.1 | code | t8a | Chuẩn hóa họ tên | 1
+TASK:
+Nhập họ tên, xóa khoảng trắng hai đầu, in ra dạng IN HOA và số ký tự.
+STARTER:
+EXPECT:
+Ho ten:    nguyen van an
+NGUYEN VAN AN (13 ky tu)
+HINT:
+Gọi nối tiếp: `input.Trim().ToUpper()`.
+SOL:
+Console.Write("Ho ten: ");
+string name = Console.ReadLine().Trim();
+Console.WriteLine($"{name.ToUpper()} ({name.Length} ky tu)");
+--- EX 8.2 | code | t8a | Đếm từ | 1
+TASK:
+Nhập một câu, đếm số từ (các từ cách nhau bởi một hoặc nhiều dấu cách).
+STARTER:
+EXPECT:
+Cau: Toi   dang hoc  C# moi ngay
+So tu: 6
+HINT:
+`Split(' ', StringSplitOptions.RemoveEmptyEntries)` bỏ qua các phần rỗng.
+SOL:
+Console.Write("Cau: ");
+string s = Console.ReadLine();
+string[] words = s.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+Console.WriteLine($"So tu: {words.Length}");
+--- EX 8.3 | code | t8b | Đếm nguyên âm, chữ số | 2
+TASK:
+Nhập chuỗi, đếm số nguyên âm (a e i o u, không phân biệt hoa thường), số chữ số, số khoảng trắng.
+STARTER:
+EXPECT:
+Chuoi: Hoc CSharp 2026
+Nguyen am: 2
+Chu so: 4
+Khoang trang: 2
+HINT:
+Duyệt `foreach (char c in s)`, dùng `"aeiou".Contains(char.ToLower(c))`.
+SOL:
+Console.Write("Chuoi: ");
+string s = Console.ReadLine();
+int vowels = 0, digits = 0, spaces = 0;
+foreach (char c in s)
+{
+    if ("aeiou".Contains(char.ToLower(c))) vowels++;
+    else if (char.IsDigit(c)) digits++;
+    else if (char.IsWhiteSpace(c)) spaces++;
+}
+Console.WriteLine($"Nguyen am: {vowels}");
+Console.WriteLine($"Chu so: {digits}");
+Console.WriteLine($"Khoang trang: {spaces}");
+--- EX 8.4 | code | t8a | Chuỗi đối xứng | 2
+TASK:
+Kiểm tra chuỗi có phải palindrome (đọc xuôi ngược như nhau), bỏ qua hoa thường và dấu cách. Ví dụ `Never odd or even` → đối xứng.
+STARTER:
+EXPECT:
+Nhap: Never odd or even
+La chuoi doi xung
+HINT:
+Chuẩn hóa: `s.Replace(" ", "").ToLower()`.
+HINT:
+So sánh `t[i]` với `t[t.Length - 1 - i]`, hoặc đảo chuỗi bằng `new string(t.Reverse().ToArray())`.
+SOL:
+Console.Write("Nhap: ");
+string t = Console.ReadLine().Replace(" ", "").ToLower();
+bool ok = true;
+for (int i = 0; i < t.Length / 2; i++)
+    if (t[i] != t[t.Length - 1 - i]) { ok = false; break; }
+Console.WriteLine(ok ? "La chuoi doi xung" : "Khong doi xung");
+--- EX 8.5 | code | t8a | Viết hoa chữ cái đầu | 2 | key
+TASK:
+Nhập câu bất kỳ, chuẩn hóa thành: mỗi từ viết hoa chữ đầu, phần còn lại viết thường, các từ cách nhau đúng 1 dấu cách.
+STARTER:
+EXPECT:
+Nhap:   tRAn   thI  biCH
+Tran Thi Bich
+HINT:
+Tách từ với `RemoveEmptyEntries`, xử lý từng từ: `char.ToUpper(w[0]) + w.Substring(1).ToLower()`.
+HINT:
+Ghép lại bằng `string.Join(" ", ...)`.
+SOL:
+Console.Write("Nhap: ");
+string[] words = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+for (int i = 0; i < words.Length; i++)
+{
+    string w = words[i];
+    words[i] = char.ToUpper(w[0]) + w.Substring(1).ToLower();
+}
+Console.WriteLine(string.Join(" ", words));
+--- EX 8.6 | code | t8b | Mã hóa Caesar | 3
+TASK:
+Nhập chuỗi và số k. Dịch mỗi chữ cái đi k vị trí trong bảng chữ cái (vòng lại sau z), giữ nguyên hoa/thường và ký tự khác. Dùng `StringBuilder`.
+STARTER:
+using System.Text;
+EXPECT:
+Chuoi: Hello, World!
+k: 3
+Khoor, Zruog!
+HINT:
+Với chữ thường: `(char)('a' + (c - 'a' + k) % 26)`.
+HINT:
+Kiểm tra `char.IsUpper` để chọn gốc `'A'` hay `'a'`.
+SOL:
+using System.Text;
+
+Console.Write("Chuoi: ");
+string s = Console.ReadLine();
+Console.Write("k: ");
+int k = int.Parse(Console.ReadLine()) % 26;
+var sb = new StringBuilder();
+foreach (char c in s)
+{
+    if (char.IsLetter(c))
+    {
+        char b = char.IsUpper(c) ? 'A' : 'a';
+        sb.Append((char)(b + (c - b + k) % 26));
+    }
+    else sb.Append(c);
+}
+Console.WriteLine(sb.ToString());
+--- EX 8.7 | quiz | t8a | String bất biến | 2
+Q:
+In ra gì?
+CODE:
+string s = "hello";
+s.ToUpper();
+Console.WriteLine(s);
+OPT: HELLO
+OPT: hello
+OPT: Hello
+OPT: Lỗi biên dịch
+ANS: 2
+WHY:
+`ToUpper()` trả về chuỗi **mới**, không sửa `s`. Muốn đổi phải gán lại: `s = s.ToUpper();`.

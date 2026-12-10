@@ -1,0 +1,692 @@
+=== LEVEL 0 | Bắt đầu ở đây | Cài công cụ, tạo và chạy chương trình C# đầu tiên, tự mở lại được
+--- LESSON s0a | Chương trình là gì?
+## Mục tiêu
+Hiểu "chương trình" và "chạy chương trình" nghĩa là gì trước khi gõ dòng code đầu tiên.
+
+## Chương trình = danh sách chỉ dẫn
+Chương trình là các **chỉ dẫn** viết cho máy tính. **Chạy** chương trình là yêu cầu máy thực hiện lần lượt các chỉ dẫn đó, từ trên xuống dưới.
+
+Bên dưới là một chương trình C# gồm 2 chỉ dẫn:
+```csharp
+Console.WriteLine("Xin chao!");
+Console.WriteLine("Toi dang hoc C#");
+```
+Khi chạy, máy in ra màn hình:
+```text
+Xin chao!
+Toi dang hoc C#
+```
+## Đọc từng phần
+- `Console` là cửa sổ chữ, nơi chương trình hiện kết quả.
+- `WriteLine` nghĩa là "viết ra một dòng".
+- Phần nằm giữa hai dấu nháy kép `"..."` là chữ sẽ được in ra, máy in y nguyên.
+- Dấu `;` đánh dấu hết một chỉ dẫn, giống dấu chấm cuối câu.
+
+:::tip Vì sao trong code không có dấu tiếng Việt?
+C# in được tiếng Việt có dấu, nhưng cửa sổ console trên Windows đôi khi hiện sai ký tự. Để tránh rối khi mới học, mọi chữ trong code của khóa này đều viết không dấu.
+:::
+--- LESSON s0b | Cài công cụ trên Windows
+## Mục tiêu
+Cài xong 2 thứ: **.NET SDK** (bộ công cụ để biên dịch và chạy C#) và **JetBrains Rider** (nơi viết và chạy chương trình). Làm một lần duy nhất, mất khoảng 20–30 phút.
+
+## Bước 1. Cài .NET SDK
+1. Mở trình duyệt, vào trang **dotnet.microsoft.com/download**.
+2. Chọn bản **.NET 10 (Long Term Support)**, bấm nút tải **SDK** cho Windows x64.
+3. Mở file vừa tải, bấm **Install**, chờ xong rồi bấm **Close**.
+
+## Bước 2. Kiểm tra .NET đã cài đúng
+1. Bấm phím **Windows**, gõ `terminal` (hoặc `cmd`), mở ứng dụng hiện ra.
+2. Gõ lệnh sau rồi Enter:
+```text
+dotnet --version
+```
+3. Nếu thấy một con số bắt đầu bằng **10.** (ví dụ `10.0.403`) là đã thành công.
+
+:::stuck Gõ lệnh xong báo "dotnet is not recognized"
+Đóng cửa sổ terminal rồi mở lại (máy cần mở lại để nhận lệnh mới). Vẫn lỗi thì khởi động lại máy tính. Vẫn lỗi nữa thì cài lại .NET SDK ở Bước 1 — chú ý tải đúng **SDK**, không phải "Runtime".
+:::
+
+## Bước 3. Cài Rider
+1. Vào trang **jetbrains.com/rider/download**, tải bản cho Windows.
+2. Mở file vừa tải, bấm **Next** liên tục rồi **Install**, giữ nguyên các lựa chọn mặc định.
+3. Mở Rider lần đầu. Ở hộp thoại bản quyền, chọn **Non-Commercial Use** (miễn phí khi dùng để học), đăng nhập hoặc tạo tài khoản JetBrains, đồng ý điều khoản.
+
+:::stuck Rider đòi mua bản quyền / chỉ có dùng thử 30 ngày
+Vào menu **Help → Manage Licenses...**, chọn **Non-Commercial use**, đăng nhập tài khoản JetBrains. Bản miễn phí này dành cho học tập và dự án cá nhân, không dùng cho công việc kiếm tiền.
+:::
+:::stuck Máy công ty không cho cài phần mềm
+Đây là chặn từ phía công ty, không phải lỗi của bạn. Hãy cài trên máy cá nhân. Dashboard vẫn mở được trên mọi máy; tiến độ chuyển qua lại bằng nút Xuất / Nhập ở tab Thống kê.
+:::
+--- LESSON s0c | Tạo project đầu tiên
+## Mục tiêu
+Tạo một **project** — thư mục chứa chương trình của bạn — và tìm được file `Program.cs`, nơi bạn sẽ viết code.
+
+## Các bước trong Rider
+1. Ở màn hình chào của Rider, bấm **New Solution**.
+2. Cột bên trái, chọn mẫu **Console** (đôi khi ghi là *Console Application*). "Console" là chương trình chạy trong cửa sổ chữ — đúng loại chúng ta học.
+3. Ô **Solution name**: gõ `HocCSharp`. Ô **Location**: để mặc định hoặc chọn thư mục dễ nhớ, ví dụ `D:\HocCSharp`.
+4. Ô **Framework**: chọn **net10.0**.
+5. Bấm **Create**. Chờ Rider tạo xong (lần đầu có thể mất 1–2 phút).
+
+## Tìm Program.cs
+Bên trái là khung **Explorer** hiện cây thư mục. Mở `HocCSharp` → bấm đúp vào `Program.cs`. Bạn sẽ thấy khoảng 2 dòng:
+```csharp
+// See https://aka.ms/new-console-template for more information
+Console.WriteLine("Hello, World!");
+```
+- Dòng bắt đầu bằng `//` là **chú thích**: ghi chú cho người đọc, máy bỏ qua. Bạn có thể xóa dòng này.
+- Dòng thứ hai là chỉ dẫn in chữ — **giữ lại**, chúng ta sẽ sửa nó ở bài sau.
+
+:::stuck Không thấy mẫu Console
+Kiểm tra lại đã cài .NET SDK chưa (bài trước, Bước 2). Nếu đã cài, đóng Rider và mở lại. Trong danh sách mẫu, mẫu Console có thể nằm trong nhóm **.NET / .NET Core**.
+:::
+:::stuck Ô Framework trống hoặc không có net10.0
+Rider chưa tìm thấy .NET SDK. Cài .NET SDK (bài trước), sau đó khởi động lại Rider.
+:::
+:::stuck Không thấy khung Explorer / không tìm thấy Program.cs
+Bấm **Alt + 1** để bật khung Explorer. Mở rộng thư mục project bằng cách bấm vào mũi tên bên cạnh tên.
+:::
+--- LESSON s0d | Chạy rồi thay đổi
+## Mục tiêu
+Chạy chương trình, sửa một dòng, chạy lại và thấy kết quả thay đổi theo đúng chỗ bạn sửa.
+
+## Chạy chương trình gốc
+1. Bấm nút **tam giác xanh (Run)** ở góc trên bên phải, hoặc phím tắt **Shift + F10**.
+2. Khung **Run** hiện ở dưới cùng, có dòng `Hello, World!`.
+
+## Sửa và chạy lại
+1. Trong `Program.cs`, đổi phần chữ trong nháy kép thành lời chào của bạn:
+```csharp
+Console.WriteLine("Xin chao, toi la Andrew!");
+```
+2. Bấm Run lần nữa. Khung Run giờ hiện câu mới.
+
+Bạn vừa làm đúng quy trình sẽ lặp lại trong toàn khóa: **sửa code → chạy → so kết quả**.
+
+:::stuck Chạy xong vẫn thấy chữ cũ
+Kiểm tra bạn đang sửa đúng `Program.cs` của project đang chạy (tên project ghi ở góc trên). Rider tự lưu file, nhưng bạn có thể bấm **Ctrl + S** cho chắc rồi Run lại.
+:::
+:::stuck Code bị gạch chân đỏ, không chạy được
+Thường là thiếu một dấu. Đối chiếu từng ký tự: đủ cặp nháy kép `" "`, đủ cặp ngoặc `( )`, có dấu `;` ở cuối, chữ `Console` viết hoa chữ C.
+:::
+--- LESSON s0e | Đóng và tự mở lại project
+## Mục tiêu
+Lần sau mở máy, bạn tự tìm lại được chương trình của mình mà không cần ai chỉ.
+
+## Các bước
+1. Trong Rider, vào menu **File → Close Solution**. Rider quay về màn hình chào.
+2. Ở danh sách bên trái màn hình chào, bấm vào **HocCSharp** để mở lại.
+3. Mở `Program.cs`, đổi lời chào thêm một lần nữa, chạy lại.
+
+## Quy ước cho cả khóa
+- Mọi bài tập đều viết trong `Program.cs` của project `HocCSharp`. Làm bài mới thì **xóa code cũ** (hoặc tạo project mới nếu muốn giữ lại).
+- Chạy đúng trong Rider xong, **dán bản code vừa chạy vào dashboard** để lưu lại. Dashboard chỉ lưu phần bạn dán hoặc gõ trên web, không tự đọc được file trong Rider.
+
+:::stuck Không thấy HocCSharp trong danh sách
+Bấm **Open** ở màn hình chào, tìm tới thư mục bạn đã chọn ở ô Location (ví dụ `D:\HocCSharp`), chọn file `HocCSharp.sln` hoặc chính thư mục đó.
+:::
+--- EX 0.1 | quiz | s0a | Chạy chương trình là gì? | 1 | g
+Q:
+Khi bạn bấm **Run**, máy tính làm gì với chương trình dưới đây?
+CODE:
+Console.WriteLine("A");
+Console.WriteLine("B");
+OPT: In B trước rồi mới in A
+OPT: Thực hiện từ trên xuống: in A, xuống dòng, rồi in B
+OPT: In "Console.WriteLine" ra màn hình
+OPT: Chỉ in dòng cuối cùng
+ANS: 2
+WHY:
+Máy thực hiện các chỉ dẫn lần lượt từ trên xuống. Chỉ phần chữ trong nháy kép mới được in ra, còn `Console.WriteLine` là tên lệnh.
+--- EX 0.2 | task | s0b | Cài xong công cụ | 1 | g
+TASK:
+Đánh dấu từng bước khi bạn đã làm xong trên máy của mình.
+STEPS:
+Đã cài .NET SDK 10
+Gõ dotnet --version thấy số bắt đầu bằng 10.
+Đã cài Rider và chọn bản quyền Non-Commercial Use
+--- EX 0.3 | task | s0c | Tạo project HocCSharp | 1 | g
+TASK:
+Đánh dấu từng bước khi bạn đã làm xong.
+STEPS:
+Đã tạo solution HocCSharp từ mẫu Console
+Đã mở được file Program.cs
+Biết dòng nào là chú thích, dòng nào là chỉ dẫn in chữ
+--- EX 0.4 | quiz | s0d | Dòng nào đã thay đổi? | 1 | g
+Q:
+Bạn sửa chương trình từ bản trên thành bản dưới rồi chạy lại. Phần nào trong code quyết định chữ mới xuất hiện trên màn hình?
+CODE:
+// Truoc khi sua
+Console.WriteLine("Hello, World!");
+// Sau khi sua
+Console.WriteLine("Xin chao, toi la Andrew!");
+OPT: Chữ Console
+OPT: Chữ WriteLine
+OPT: Phần chữ nằm giữa hai dấu nháy kép
+OPT: Dấu chấm phẩy ở cuối
+ANS: 3
+WHY:
+Chỉ phần trong nháy kép là nội dung được in ra. Nếu màn hình vẫn hiện chữ cũ, nghĩa là bạn đang sửa nhầm file hoặc chạy nhầm project.
+--- EX 0.5 | task | s0e | Tự mở lại và sửa lần nữa | 1 | g
+TASK:
+Làm đủ cả 3 bước mà không cần nhìn lại hướng dẫn.
+STEPS:
+Đóng solution, quay về màn hình chào của Rider
+Mở lại HocCSharp và tìm được Program.cs
+Đổi lời chào, chạy lại và thấy câu mới trong khung Run
+
+=== LEVEL 1 | In chữ ra màn hình | Dùng WriteLine, Write và ký tự đặc biệt để in đúng nội dung, đúng dòng
+--- LESSON t1a | Console.WriteLine — in một dòng
+## Mục tiêu
+Tự viết được chương trình in nhiều dòng chữ theo yêu cầu.
+
+## Ví dụ
+```csharp
+Console.WriteLine("Mot");
+Console.WriteLine("Hai");
+Console.WriteLine();
+Console.WriteLine("Ba");
+```
+**Đoán trước:** chương trình in ra mấy dòng? Viết ra giấy rồi mới mở kết quả.
+
+:::reveal Xem kết quả
+```text
+Mot
+Hai
+
+Ba
+```
+`Console.WriteLine();` không có chữ bên trong sẽ in ra **một dòng trống**.
+:::
+
+## Giải thích
+- Mỗi lệnh `Console.WriteLine("...")` in chữ rồi **xuống dòng**.
+- Máy làm lần lượt từ trên xuống, nên thứ tự lệnh = thứ tự dòng.
+- Mỗi lệnh kết thúc bằng `;`. C# **phân biệt hoa thường**: `console.writeline` là sai.
+
+## Thử thay đổi
+1. Đổi chỗ dòng `"Mot"` và `"Hai"`, đoán kết quả, chạy lại.
+2. Xóa dấu `;` ở một dòng rồi chạy: đọc thông báo lỗi Rider hiện ra, sau đó sửa lại.
+
+## Ghi nhớ
+| Viết | Ý nghĩa |
+|---|---|
+| `Console.WriteLine("abc");` | In `abc` rồi xuống dòng |
+| `Console.WriteLine();` | In một dòng trống |
+| `// ghi chu` | Chú thích, máy bỏ qua |
+--- LESSON t1b | Write và WriteLine — cùng dòng hay xuống dòng
+## Mục tiêu
+Chủ động in hai đoạn chữ trên **cùng một dòng** hoặc trên **hai dòng**.
+
+## Ví dụ
+```csharp
+Console.Write("Xin ");
+Console.WriteLine("chao");
+Console.WriteLine("An");
+```
+**Đoán trước:** ba từ sẽ nằm trên mấy dòng? Viết ra giấy, chạy trong Rider, rồi so với kết quả.
+
+:::reveal Xem kết quả
+```text
+Xin chao
+An
+```
+:::
+
+## Giải thích
+- `Write` in chữ rồi **giữ vị trí viết ngay sau chữ vừa in** — chữ tiếp theo sẽ nối vào cùng dòng.
+- `WriteLine` in chữ rồi **chuyển vị trí viết sang dòng kế tiếp**.
+- Khoảng trắng sau chữ `Xin` (trong `"Xin "`) giúp hai từ cách nhau. Thiếu nó sẽ thành `Xinchao`.
+
+## Thử thay đổi
+1. Đổi riêng lệnh đầu từ `Write` thành `WriteLine`. Đoán vị trí của chữ `chao` rồi chạy lại.
+2. Khôi phục lệnh cũ, xóa khoảng trắng sau `Xin`, xem hai từ ghép lại thế nào.
+
+## Nếu kết quả khác mong đợi
+- Hai từ dính nhau → kiểm tra khoảng trắng **bên trong** nháy kép.
+- Một chữ rơi xuống dòng sau → kiểm tra lệnh **ngay trước** nó là `Write` hay `WriteLine`.
+- Rider báo lỗi trước khi chạy → đối chiếu cặp nháy, cặp ngoặc và dấu `;`.
+--- LESSON t1c | Ký tự đặc biệt trong chuỗi
+## Mục tiêu
+In được những ký tự không gõ thẳng vào chuỗi: xuống dòng, tab, dấu nháy kép, dấu `\`.
+
+## Ví dụ
+```csharp
+Console.WriteLine("Dong 1\nDong 2");
+Console.WriteLine("Ten:\tAndrew");
+Console.WriteLine("Anh ay noi \"Hello\"");
+Console.WriteLine("C:\\Users\\Andrew");
+```
+:::reveal Xem kết quả
+```text
+Dong 1
+Dong 2
+Ten:	Andrew
+Anh ay noi "Hello"
+C:\Users\Andrew
+```
+:::
+
+## Giải thích
+Dấu `\` trong chuỗi báo cho máy biết "ký tự ngay sau là ký tự đặc biệt". Cặp này gọi là **escape sequence**.
+
+| Viết trong chuỗi | In ra |
+|---|---|
+| `\n` | xuống dòng |
+| `\t` | một khoảng tab |
+| `\"` | dấu nháy kép `"` |
+| `\\` | một dấu `\` |
+
+Cách khác cho đường dẫn: đặt `@` trước chuỗi thì `\` được in nguyên: `@"C:\Users\Andrew"`.
+
+## Thử thay đổi
+1. Bỏ một dấu `\` trong `"C:\\Users"` rồi chạy — đọc lỗi hoặc kết quả lạ, sau đó sửa lại.
+2. Dùng một lệnh `WriteLine` duy nhất để in 3 dòng `A`, `B`, `C`.
+--- EX 1.1 | code | t1a | Xin chào C# | 1 | g
+TASK:
+In ra màn hình đúng một dòng: `Hello, C#!`
+STARTER:
+// Viet code cua ban o day
+EXPECT:
+Hello, C#!
+HINT:
+Dùng lệnh `Console.WriteLine(...)` và đặt chữ trong dấu nháy kép.
+HINT:
+Đừng quên dấu `;` ở cuối lệnh.
+SOL:
+Console.WriteLine("Hello, C#!");
+--- EX 1.2 | code | t1a | Giới thiệu bản thân | 1 | g
+TASK:
+In ra 3 dòng: tên của bạn, công việc, và câu `Toi dang hoc C#`. Mỗi thông tin một dòng.
+EXPECT:
+Andrew
+Bien tap vien
+Toi dang hoc C#
+HINT:
+Mỗi dòng là một lệnh `Console.WriteLine` riêng.
+SOL:
+Console.WriteLine("Andrew");
+Console.WriteLine("Bien tap vien");
+Console.WriteLine("Toi dang hoc C#");
+--- EX 1.3 | code | t1b | Nhãn gian hàng | 1 | g
+TASK:
+Dùng **hai** câu lệnh riêng để in `Ma` và `A01` trên cùng một dòng, có một khoảng trắng ở giữa. Dùng câu lệnh thứ ba để in `Da nhan` ở dòng kế tiếp.
+EXPECT:
+Ma A01
+Da nhan
+HINT:
+Sau khi in `Ma`, vị trí viết nên ở đâu: cùng dòng hay dòng mới? Lệnh nào giữ vị trí ở cùng dòng?
+HINT:
+Khoảng trắng giữa hai chữ phải nằm bên trong một trong hai chuỗi, ví dụ `"Ma "`.
+SOL:
+Console.Write("Ma ");
+Console.WriteLine("A01");
+Console.WriteLine("Da nhan");
+--- EX 1.4 | code | t1c | Vẽ khung bằng ký tự | 1 | g
+TASK:
+Dùng **một lệnh** `Console.WriteLine` duy nhất để in ra hình sau (dùng `\n`):
+```text
+*****
+*   *
+*****
+```
+EXPECT:
+*****
+*   *
+*****
+HINT:
+`\n` trong chuỗi sẽ tạo xuống dòng.
+SOL:
+Console.WriteLine("*****\n*   *\n*****");
+--- EX 1.5 | quiz | t1a | Bắt lỗi chính tả | 1 | h
+Q:
+Dòng nào sau đây chạy được?
+OPT: console.WriteLine("Hi");
+OPT: Console.WriteLine('Hi');
+OPT: Console.WriteLine("Hi")
+OPT: Console.WriteLine("Hi");
+ANS: 4
+WHY:
+C# phân biệt hoa thường (`Console` viết hoa C), chuỗi dùng nháy kép (nháy đơn chỉ dành cho 1 ký tự), và mỗi lệnh phải kết thúc bằng `;`.
+--- EX 1.6 | fix | t1a | Sửa lỗi: chương trình không chạy | 1 | h
+TASK:
+Chương trình dưới đây có **đúng một lỗi** nên không chạy được. Tìm, sửa, chạy lại để ra kết quả mong đợi.
+STARTER:
+Console.WriteLine("Chao buoi sang");
+console.WriteLine("Hom nay hoc C#");
+EXPECT:
+Chao buoi sang
+Hom nay hoc C#
+HINT:
+So sánh từng chữ của dòng 2 với dòng 1.
+SOL:
+Console.WriteLine("Chao buoi sang");
+Console.WriteLine("Hom nay hoc C#");
+--- EX 1.7 | read | t1b | Đọc code: Write và WriteLine | 1 | h
+Q:
+Không chạy thử, hãy cho biết chương trình in ra gì?
+CODE:
+Console.Write("Hello");
+Console.Write(" ");
+Console.WriteLine("World");
+Console.Write("!");
+OPT: Hello World!  (trên 1 dòng)
+OPT: Hello World  rồi dòng sau là  !
+OPT: Mỗi chữ trên một dòng riêng
+OPT: Báo lỗi
+ANS: 2
+WHY:
+`Write` không xuống dòng, nên "Hello", " ", "World" nằm cùng dòng. `WriteLine("World")` in xong thì xuống dòng, nên "!" nằm ở dòng mới.
+--- EX 1.8 | code | t1b | Danh thiếp | 2 | h
+TASK:
+In danh thiếp 3 dòng như dưới. Yêu cầu: mỗi dòng phải dùng **một lệnh Write** cho phần nhãn (`Ten: `, `SDT: `, `Email: `) và **một lệnh WriteLine** cho phần giá trị.
+EXPECT:
+Ten: Andrew
+SDT: 0909 123 456
+Email: andrew@example.com
+HINT:
+Dòng đầu: `Console.Write("Ten: ");` rồi `Console.WriteLine("Andrew");`
+SOL:
+Console.Write("Ten: ");
+Console.WriteLine("Andrew");
+Console.Write("SDT: ");
+Console.WriteLine("0909 123 456");
+Console.Write("Email: ");
+Console.WriteLine("andrew@example.com");
+--- EX 1.9 | fix | t1b | Sửa lỗi: chữ bị dính | 1 | h
+TASK:
+Chương trình chạy được nhưng in ra `HocC#moi ngay` trên một dòng. Sửa để in đúng kết quả mong đợi (chỉ được sửa, không thêm lệnh).
+STARTER:
+Console.Write("Hoc");
+Console.Write("C#");
+Console.WriteLine("moi ngay");
+EXPECT:
+Hoc C#
+moi ngay
+HINT:
+Giữa `Hoc` và `C#` thiếu gì? Sau `C#` cần xuống dòng — lệnh nào làm việc đó?
+SOL:
+Console.Write("Hoc ");
+Console.WriteLine("C#");
+Console.WriteLine("moi ngay");
+--- EX 1.10 | code | t1c | Đường dẫn và trích dẫn | 2 | h,key
+TASK:
+In ra 2 dòng sau, chính xác từng ký tự:
+```text
+File luu tai: C:\Projects\HocCSharp
+Thay giao noi: "Code moi ngay"
+```
+EXPECT:
+File luu tai: C:\Projects\HocCSharp
+Thay giao noi: "Code moi ngay"
+HINT:
+Dấu `\` phải viết thành `\\`, hoặc đặt `@` trước chuỗi.
+HINT:
+Dấu nháy kép bên trong chuỗi viết thành `\"`.
+SOL:
+Console.WriteLine("File luu tai: C:\\Projects\\HocCSharp");
+Console.WriteLine("Thay giao noi: \"Code moi ngay\"");
+--- EX 1.11 | read | t1c | Đọc code: có mấy dòng? | 2 | h
+Q:
+Chương trình in ra bao nhiêu dòng?
+CODE:
+Console.WriteLine("A\nB");
+Console.Write("C\n");
+Console.WriteLine("D");
+OPT: 2 dòng
+OPT: 3 dòng
+OPT: 4 dòng
+OPT: 5 dòng
+ANS: 3
+WHY:
+Dòng 1 in "A", xuống dòng, "B" rồi xuống dòng. Lệnh `Write("C\n")` in "C" và tự xuống dòng nhờ `\n`. Cuối cùng in "D". Tổng: A, B, C, D = 4 dòng.
+
+=== LEVEL 2 | Biến & kiểu dữ liệu | Lưu dữ liệu vào biến, đổi giá trị, ghép biến vào câu
+--- LESSON t2a | Biến — chiếc hộp có tên
+## Mục tiêu
+Tạo biến để lưu dữ liệu, đổi giá trị của biến và in biến ra màn hình.
+
+## Ví dụ
+```csharp
+int soBan = 3;
+Console.WriteLine(soBan);
+soBan = 5;
+Console.WriteLine(soBan);
+```
+**Đoán trước:** chương trình in ra hai số nào?
+
+:::reveal Xem kết quả
+```text
+3
+5
+```
+Dòng `soBan = 5;` **thay** giá trị cũ bằng giá trị mới.
+:::
+
+## Giải thích
+Biến là một **chiếc hộp có tên** chứa dữ liệu. Cú pháp tạo biến: `kieu ten = gia_tri;`
+
+| Kiểu | Chứa gì | Ví dụ |
+|---|---|---|
+| `int` | số nguyên | `int tuoi = 25;` |
+| `double` | số có phần lẻ | `double gia = 19.5;` |
+| `string` | chữ (chuỗi) | `string ten = "An";` |
+| `bool` | đúng / sai | `bool daXong = true;` |
+| `char` | một ký tự, nháy đơn | `char hang = 'A';` |
+| `decimal` | tiền, cần chính xác | `decimal tien = 9.99m;` |
+
+- In biến: `Console.WriteLine(soBan);` — **không** có nháy kép. Có nháy kép thì máy in chữ "soBan".
+- Đặt tên: viết liền, chữ đầu thường, các từ sau viết hoa chữ đầu (`soBan`, `tenSach`), không dấu, không bắt đầu bằng số.
+
+## Theo dõi giá trị từng dòng
+Khi đọc code có nhiều phép gán, hãy kẻ bảng ghi giá trị **sau mỗi dòng**:
+```csharp
+int a = 2;
+int b = a;
+a = 7;
+```
+| Sau dòng | a | b |
+|---|---|---|
+| 1 | 2 | — |
+| 2 | 2 | 2 |
+| 3 | 7 | 2 |
+
+`b = a` chỉ **chép** giá trị lúc đó; đổi `a` sau này không làm `b` đổi theo.
+
+:::tip Máy in 1,72 thay vì 1.72?
+Windows đặt vùng Việt Nam dùng dấu phẩy cho phần thập phân, nên `double height = 1.72;` có thể in ra `1,72`. Không phải lỗi. Trong code bạn vẫn luôn viết dấu chấm: `1.72`.
+:::
+
+## Thử thay đổi
+1. Thêm dòng `Console.WriteLine("soBan");` và so với `Console.WriteLine(soBan);`.
+2. Thử `int x = 2.5;` — đọc lỗi Rider báo, rồi đổi kiểu thành `double`.
+--- LESSON t2b | Ghép biến vào câu, var và const
+## Mục tiêu
+In câu có chứa giá trị biến, ví dụ `Sach: Clean Code - con 3 ban`.
+
+## Ví dụ
+```csharp
+string tenSach = "Clean Code";
+int soBan = 3;
+Console.WriteLine($"Sach: {tenSach} - con {soBan} ban");
+```
+:::reveal Xem kết quả
+```text
+Sach: Clean Code - con 3 ban
+```
+:::
+
+## Giải thích
+- Đặt `$` ngay trước dấu nháy mở, rồi viết tên biến trong `{ }` — máy thay bằng giá trị của biến. Cách này gọi là **string interpolation**.
+- Trong `{ }` viết được cả phép tính: `{soBan * 2}`.
+- Cách cũ hơn là nối bằng dấu `+`: `"Sach: " + tenSach`. Hãy ưu tiên `$"..."` vì dễ đọc.
+
+**var** — để máy tự đoán kiểu từ giá trị:
+```csharp
+var thanhPho = "Ha Noi";  // string
+var soLuong = 10;         // int
+```
+**const** — hằng số, không được đổi sau khi tạo:
+```csharp
+const double Pi = 3.14;
+// Pi = 3;  -> loi, khong chay duoc
+```
+
+## Thử thay đổi
+1. Xóa dấu `$` rồi chạy: chuyện gì xảy ra với `{tenSach}`?
+2. Đổi `soBan` thành 10 và chạy lại — câu in ra đổi theo mà không phải sửa dòng in.
+--- EX 2.1 | code | t2a | Hộp chứa thông tin | 1 | g
+TASK:
+Tạo 3 biến: `name` (string), `age` (int), `height` (double) với giá trị của bạn. In mỗi biến trên một dòng.
+EXPECT:
+Andrew
+25
+1.72
+HINT:
+Ví dụ: `int age = 25;` rồi `Console.WriteLine(age);` (không có nháy kép quanh tên biến).
+SOL:
+string name = "Andrew";
+int age = 25;
+double height = 1.72;
+Console.WriteLine(name);
+Console.WriteLine(age);
+Console.WriteLine(height);
+--- EX 2.2 | read | t2a | Đọc code: giá trị cuối cùng | 1 | g
+Q:
+Kẻ bảng theo dõi giá trị. Sau khi chạy hết, `x` và `y` bằng bao nhiêu?
+CODE:
+int x = 4;
+int y = x;
+x = 10;
+y = y + 1;
+OPT: x = 10, y = 11
+OPT: x = 10, y = 5
+OPT: x = 4, y = 5
+OPT: x = 10, y = 10
+ANS: 2
+WHY:
+`y = x` chép giá trị 4 vào y. Đổi x thành 10 không ảnh hưởng y. Cuối cùng y = 4 + 1 = 5.
+--- EX 2.3 | code | t2b | Thẻ nhân viên | 1 | g
+TASK:
+Với các biến cho sẵn, dùng `$"..."` in ra đúng dòng:
+`Nhan vien Andrew, 25 tuoi, luong 15000000 VND`
+STARTER:
+string name = "Andrew";
+int age = 25;
+long salary = 15000000;
+// In ra bang $"..."
+EXPECT:
+Nhan vien Andrew, 25 tuoi, luong 15000000 VND
+HINT:
+Viết `$` ngay trước dấu nháy kép, đặt biến trong `{ }`.
+SOL:
+string name = "Andrew";
+int age = 25;
+long salary = 15000000;
+Console.WriteLine($"Nhan vien {name}, {age} tuoi, luong {salary} VND");
+--- EX 2.4 | quiz | t2a | Chọn kiểu dữ liệu | 1 | h
+Q:
+Bạn cần lưu số tiền trong tài khoản ngân hàng (có phần lẻ, cần chính xác tuyệt đối). Kiểu nào phù hợp nhất?
+OPT: int
+OPT: double
+OPT: decimal
+OPT: string
+ANS: 3
+WHY:
+`double` có sai số làm tròn (0.1 + 0.2 không ra đúng 0.3). Với tiền, dùng `decimal` (thêm hậu tố `m`, ví dụ `100.50m`).
+--- EX 2.5 | code | t2a | Hoán đổi hai biến | 2 | h
+TASK:
+Cho `a = 5`, `b = 9`. Hãy hoán đổi giá trị của chúng (dùng thêm một biến tạm) rồi in ra `a = 9, b = 5`.
+
+Trước khi viết, kẻ bảng giá trị a, b, temp sau từng dòng bạn định viết.
+STARTER:
+int a = 5;
+int b = 9;
+// Hoan doi o day
+
+Console.WriteLine($"a = {a}, b = {b}");
+EXPECT:
+a = 9, b = 5
+HINT:
+Tưởng tượng đổi nước giữa 2 cốc — bạn cần cốc thứ 3. Nếu viết `a = b;` ngay, giá trị 5 của a bị mất.
+HINT:
+`int temp = a;` trước, sau đó mới gán `a = b;` rồi `b = temp;`
+SOL:
+int a = 5;
+int b = 9;
+int temp = a;
+a = b;
+b = temp;
+Console.WriteLine($"a = {a}, b = {b}");
+--- EX 2.6 | fix | t2a | Sửa lỗi: sai kiểu dữ liệu | 1 | h
+TASK:
+Chương trình có **một lỗi** khiến Rider gạch đỏ. Đọc thông báo lỗi, sửa và chạy lại.
+STARTER:
+string ten = "Binh";
+int tuoi = "20";
+Console.WriteLine(ten);
+Console.WriteLine(tuoi);
+EXPECT:
+Binh
+20
+HINT:
+Biến kiểu `int` chứa số. `"20"` có nháy kép thì là gì?
+SOL:
+string ten = "Binh";
+int tuoi = 20;
+Console.WriteLine(ten);
+Console.WriteLine(tuoi);
+--- EX 2.7 | quiz | t2b | var và const | 2 | h
+Q:
+Dòng nào khiến chương trình KHÔNG chạy được?
+CODE:
+var x = 10;        // (1)
+const int Max = 5; // (2)
+x = 20;            // (3)
+Max = 6;           // (4)
+OPT: (1)
+OPT: (2)
+OPT: (3)
+OPT: (4)
+ANS: 4
+WHY:
+`const` không thể gán lại. `var x` vẫn là biến bình thường kiểu `int`, nên gán `x = 20` hợp lệ.
+--- EX 2.8 | code | t2b | Hằng số hình tròn | 2 | h
+TASK:
+Tạo hằng `Pi = 3.14` và biến `r = 5`. In diện tích theo mẫu:
+`Dien tich hinh tron ban kinh 5 la 78.5`
+
+Công thức: diện tích = Pi × r × r.
+EXPECT:
+Dien tich hinh tron ban kinh 5 la 78.5
+HINT:
+Phép nhân trong C# là dấu `*`: `Pi * r * r`.
+SOL:
+const double Pi = 3.14;
+int r = 5;
+double area = Pi * r * r;
+Console.WriteLine($"Dien tich hinh tron ban kinh {r} la {area}");
+--- EX 2.9 | project | t2b | Dự án thư viện · Mốc 1: In phiếu sách | 2 | h,key
+TASK:
+Bắt đầu dự án **Quản lý thư viện** sẽ lớn dần qua cả khóa.
+
+Tạo 3 biến: tên sách, tác giả, số bản còn trong kho. In phiếu sách đúng như mẫu. Sau đó **đổi số bản thành 0**, chạy lại, kiểm tra phiếu đổi theo mà không phải sửa các dòng in.
+EXPECT:
+===== PHIEU SACH =====
+Ten sach: Clean Code
+Tac gia: Robert Martin
+So ban con: 3
+======================
+HINT:
+Mỗi dòng giữa là một `$"..."` có một biến bên trong.
+HINT:
+Nếu đổi số bản mà phải sửa cả dòng in, nghĩa là dòng in đang ghi cứng số 3 thay vì dùng biến.
+SOL:
+string tenSach = "Clean Code";
+string tacGia = "Robert Martin";
+int soBan = 3;
+Console.WriteLine("===== PHIEU SACH =====");
+Console.WriteLine($"Ten sach: {tenSach}");
+Console.WriteLine($"Tac gia: {tacGia}");
+Console.WriteLine($"So ban con: {soBan}");
+Console.WriteLine("======================");

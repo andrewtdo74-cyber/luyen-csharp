@@ -1,0 +1,841 @@
+/* Luyen C# - dashboard tu hoc C#. Khong framework, du lieu trong data/lessons.json, tien do trong localStorage. */
+{
+'use strict';
+const KEY = 'luyen-csharp:v1';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => dstr(new Date());
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); };
+const ym = s => s.slice(0, 7);
+const daysBetween = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+function hashStr(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = hashStr(seed); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------- Trang thai ---------- */
+let storageOk = true;
+function blank() {
+  return { schema: 1, settings: { reminder: '20:00', notify: false, name: '', theme: 'auto', startDate: today() },
+    lessons: {}, ex: {}, log: {}, days: {}, unlocked: [], tests: {}, learnLevel: 0, hwFilter: 'all', notified: '' };
+}
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) return Object.assign(blank(), JSON.parse(raw)); }
+  catch (e) { storageOk = false; }
+  return blank();
+}
+let S = load();
+let saveT = 0;
+function save(now) {
+  clearTimeout(saveT);
+  const go = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOk = false; flash(); } };
+  if (now) go(); else saveT = setTimeout(go, 400);
+}
+function flash() {
+  const f = $('#flash');
+  if (!storageOk) { f.hidden = false; f.textContent = 'Trình duyệt này đang chặn bộ nhớ (ví dụ chế độ ẩn danh), nên tiến độ sẽ mất khi đóng trang. Hãy mở bằng cửa sổ thường, hoặc Xuất tiến độ ở tab Thống kê trước khi đóng.'; }
+}
+const exS = id => (S.ex[id] ||= { status: 'new', attempts: 0, hints: 0, lessonOpen: false, solution: false, quizWrong: 0, timeSec: 0 });
+function logDone(entry, date = today()) { const a = (S.log[date] ||= []); if (!a.includes(entry)) a.push(entry); }
+
+/* ---------- Du lieu bai hoc ---------- */
+let D, LV = {}, LS = {}, EX = {};
+const exOf = (lid, part) => D.exercises.filter(e => e.lesson === lid && (!part || e.part === part));
+const levelEx = n => D.exercises.filter(e => e.level === n);
+const keyOf = n => D.exercises.find(e => e.level === n && e.key);
+const lessonDone = lid => !!S.lessons[lid];
+const exDone = id => S.ex[id]?.status === 'done';
+const isHW = e => e.part === 'homework';
+
+function levelUnlocked(n) {
+  const L = LV[n]; if (!L || L.upcoming) return false;
+  if (n === 0 || S.unlocked.includes(n)) return true;
+  if (n === 1) return LV[0].lessons.every(lessonDone);
+  const k = keyOf(n - 1);
+  return !!k && S.ex[k.id]?.status === 'done' && S.ex[k.id].mode === 'independent';
+}
+function levelComplete(n) {
+  const L = LV[n]; if (!L || L.upcoming) return false;
+  if (!L.lessons.every(lessonDone)) return false;
+  const k = keyOf(n); return !k || (exDone(k.id) && S.ex[k.id].mode === 'independent');
+}
+function levelPct(n) {
+  const L = LV[n]; if (!L || L.upcoming) return 0;
+  const hw = levelEx(n).filter(isHW);
+  const total = L.lessons.length + hw.length;
+  const done = L.lessons.filter(lessonDone).length + hw.filter(e => exDone(e.id)).length;
+  return total ? done / total : 0;
+}
+function currentLevel() {
+  for (const L of D.levels) { if (L.upcoming) break; if (levelUnlocked(L.n) && !levelComplete(L.n)) return L.n; }
+  const open = D.levels.filter(l => !l.upcoming && levelUnlocked(l.n)); return open.length ? open[open.length - 1].n : 0;
+}
+function lessonReady(lid) { return exOf(lid, 'guided').every(e => exDone(e.id)); }
+function homeworkOpen(e) { return levelUnlocked(e.level) && lessonDone(e.lesson); }
+
+/* ---------- Diem, cap bac ---------- */
+function base(e) {
+  const d = Math.max(1, Math.min(3, e.difficulty || 1)) - 1;
+  if (e.type === 'task') return 5;
+  if (e.type === 'quiz' || e.type === 'read') return [5, 10, 15][d];
+  return [10, 20, 35][d];
+}
+function penalty(e, st) {
+  if (st.solution) return 1;
+  let p = 0;
+  if (st.hints >= 1) p += .2;
+  if (st.hints >= 2) p += .1 * (st.hints - 1);
+  if (st.lessonOpen) p += .2;
+  return Math.min(1, p);
+}
+function totalXP() {
+  let xp = 0;
+  for (const st of Object.values(S.ex)) xp += (st.points || 0) + (st.reviewPts || 0);
+  xp += Object.values(S.days).filter(d => d.met).length * 15;
+  for (const t of Object.values(S.tests)) if (t.attempts?.some(a => a.passed)) xp += 200;
+  return Math.round(xp);
+}
+const RANKS = [[0, 'Tập sự'], [300, 'Intern'], [900, 'Junior'], [1800, 'Middle'], [3000, 'Senior']];
+const rankOf = xp => RANKS.filter(r => xp >= r[0]).pop()[1];
+
+/* ---------- Ke hoach ngay ---------- */
+function dailyGoal(date) { return 1 + Math.floor(rng('goal' + date)() * 10); }
+function reviewsDue(date) {
+  return D.exercises.filter(e => { const st = S.ex[e.id]; return st?.status === 'done' && st.review && st.review.due <= date; })
+    .sort((a, b) => (S.ex[b.id].mode === 'solution') - (S.ex[a.id].mode === 'solution') || S.ex[a.id].review.due.localeCompare(S.ex[b.id].review.due));
+}
+function nextLessons() {
+  const out = [];
+  for (const L of D.levels) { if (L.upcoming || !levelUnlocked(L.n)) continue; for (const lid of L.lessons) if (!lessonDone(lid)) out.push(lid); }
+  return out;
+}
+function pendingHW() { return D.exercises.filter(e => isHW(e) && homeworkOpen(e) && !exDone(e.id)); }
+function ensureDay(date = today()) {
+  if (S.days[date]?.plan) return S.days[date];
+  const goal = dailyGoal(date), plan = [];
+  reviewsDue(date).slice(0, Math.ceil(goal / 3)).forEach(e => plan.push({ t: 'review', id: e.id }));
+  const nl = nextLessons(), hw = pendingHW();
+  if (plan.length < goal && nl.length) plan.push({ t: 'lesson', id: nl.shift() });
+  while (plan.length < goal && hw.length) plan.push({ t: 'ex', id: hw.shift().id });
+  while (plan.length < goal && nl.length) plan.push({ t: 'lesson', id: nl.shift() });
+  S.days[date] = { goal, plan, met: false };
+  save(); return S.days[date];
+}
+function doneToday(date = today()) { return (S.log[date] || []).filter(x => !x.startsWith('g:')).length; }
+function effGoal(day) { return Math.max(1, Math.min(day.goal, day.plan.length || day.goal)); }
+function itemDone(it, date = today()) {
+  const log = S.log[date] || [];
+  if (it.t === 'lesson') return lessonDone(it.id);
+  if (it.t === 'review') return log.includes('r:' + it.id);
+  return exDone(it.id);
+}
+function refreshMet(date = today()) {
+  const day = ensureDay(date);
+  const met = doneToday(date) >= effGoal(day);
+  if (met !== day.met) { day.met = met; save(); }
+}
+function streakInfo() {
+  // dem lui tu hom nay; moi thang duoc 2 ngay nghi khong mat chuoi
+  let cur = 0, d = today(), frozen = {};
+  const metOn = x => S.days[x]?.met;
+  if (!metOn(d)) d = addDays(d, -1);
+  const start = S.settings.startDate || today();
+  for (let i = 0; i < 400 && d >= start; i++) {
+    if (metOn(d)) cur++;
+    else { const m = ym(d); frozen[m] = (frozen[m] || 0) + 1; if (frozen[m] > 2) break; }
+    d = addDays(d, -1);
+  }
+  let best = 0, run = 0, fz = {};
+  for (let x = start; x <= today(); x = addDays(x, 1)) {
+    if (metOn(x)) { run++; best = Math.max(best, run); }
+    else if (x !== today()) { const m = ym(x); fz[m] = (fz[m] || 0) + 1; if (fz[m] > 2) run = 0; }
+  }
+  return { cur, best: Math.max(best, cur) };
+}
+
+/* ---------- Markdown + to mau C# ---------- */
+const KW = 'abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly record ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile while get set init value async await yield or and not when with'.split(' ');
+const TOK = new RegExp(String.raw`(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|(\$?@?"(?:[^"\\\n]|\\.)*")|('(?:[^'\\\n]|\\.)')|(\b\d+(?:\.\d+)?[mMdDfFL]?\b)|(\b(?:${KW.join('|')})\b)`, 'g');
+function hl(code, lang) {
+  if (!/^(csharp|cs|c#)?$/i.test(lang || 'csharp')) return esc(code);
+  let out = '', last = 0;
+  code.replace(TOK, (m, c1, c2, s, ch, n, k, off) => {
+    out += esc(code.slice(last, off));
+    const cls = c1 || c2 ? 'c' : s || ch ? 's' : n ? 'nu' : 'k';
+    out += `<span class="${cls}">${esc(m)}</span>`; last = off + m.length; return m;
+  });
+  return out + esc(code.slice(last));
+}
+const codeBlock = (code, lang) => `<div class="cb"><pre><code>${hl(code, lang === 'text' ? 'text' : lang)}</code></pre><button type="button" class="cp" data-copy>Sao chép</button></div>`;
+function inline(s) {
+  const codes = [];
+  let t = esc(s).replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return t.replace(/\u0000(\d+)\u0000/g, (m, i) => `<code>${codes[i]}</code>`);
+}
+function cells(row) { return row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|')); }
+function md(src) {
+  const L = (src || '').split('\n'); const out = []; let i = 0;
+  while (i < L.length) {
+    const l = L[i]; let m;
+    if (/^```/.test(l)) { const lang = l.slice(3).trim(); const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push(codeBlock(b.join('\n'), lang)); continue; }
+    if ((m = l.match(/^:::(\w+)\s*(.*)$/))) { const b = []; i++; while (i < L.length && L[i].trim() !== ':::') b.push(L[i++]); i++; out.push(`<details class="${esc(m[1])}"><summary>${inline(m[2])}</summary><div>${md(b.join('\n'))}</div></details>`); continue; }
+    if ((m = l.match(/^(#{2,3})\s+(.*)/))) { const h = m[1].length; out.push(`<h${h}>${inline(m[2])}</h${h}>`); i++; continue; }
+    if (/^\|/.test(l)) {
+      const rows = []; while (i < L.length && /^\|/.test(L[i])) rows.push(L[i++]);
+      const head = cells(rows[0]); const body = rows.slice(2).map(cells);
+      out.push(`<div class="scroll"><table><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
+    }
+    if (/^\s*[-*] /.test(l) || /^\s*\d+\. /.test(l)) {
+      const ol = /^\s*\d+\. /.test(l); const items = [];
+      while (i < L.length && (ol ? /^\s*\d+\. /.test(L[i]) : /^\s*[-*] /.test(L[i]))) items.push(L[i++].replace(/^\s*(?:[-*]|\d+\.)\s+/, ''));
+      out.push(`<${ol ? 'ol' : 'ul'}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${ol ? 'ol' : 'ul'}>`); continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    const p = []; while (i < L.length && L[i].trim() && !/^(```|:::|#{2,3}\s|\||\s*[-*] |\s*\d+\. )/.test(L[i])) p.push(L[i++]);
+    out.push(`<p>${inline(p.join(' '))}</p>`);
+  }
+  return out.join('');
+}
+const expectHTML = s => esc(s).replace(/\[\[(.*?)\]\]/g, '<span class="ty" title="Bạn gõ">$1</span>');
+const stars = d => '★'.repeat(d || 1) + '<span class="off">' + '★'.repeat(3 - (d || 1)) + '</span>';
+const TYPE = { code: 'Viết code', fix: 'Tìm & sửa lỗi', read: 'Đọc code', quiz: 'Trắc nghiệm', task: 'Thực hành', project: 'Dự án' };
+
+/* ---------- Tien ich giao dien ---------- */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function modal(title, html) { $('#modal-title').textContent = title; $('#modal-body').innerHTML = html; $('#modal').hidden = false; $('#modal-close').focus(); }
+function closeModal() { $('#modal').hidden = true; }
+async function copyText(text, label = 'Đã sao chép') {
+  try { await navigator.clipboard.writeText(text); toast(label); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    if (ok) { toast(label); return true; }
+    modal('Sao chép thủ công', `<p class="muted">Trình duyệt không cho tự sao chép. Bấm vào ô dưới, Ctrl+A rồi Ctrl+C.</p><textarea class="in mono" style="min-height:240px" readonly>${esc(text)}</textarea>`);
+    return false;
+  }
+}
+function download(name, text, type = 'application/json') {
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); return true; }
+  catch (e) { return false; }
+}
+const hashFor = id => 'ex-' + id.replace(/\./g, '-');
+const idFromHash = h => h.replace(/^ex-/, '').replace(/-/g, '.');
+
+/* ---------- Thanh tren ---------- */
+function renderMeta() {
+  $('#m-streak').textContent = streakInfo().cur;
+  const xp = totalXP(); $('#m-xp').textContent = xp.toLocaleString('vi-VN'); $('#m-rank').textContent = rankOf(xp);
+}
+
+/* ---------- HOM NAY ---------- */
+function planLabel(it) {
+  if (it.t === 'lesson') { const l = LS[it.id]; return { tag: 'Bài học', title: l.title, sub: `Level ${l.level} · đọc bài giảng và làm bài có hướng dẫn`, href: '#lesson-' + it.id }; }
+  const e = EX[it.id];
+  return { tag: it.t === 'review' ? 'Ôn tập' : 'Về nhà', title: `${e.id} · ${e.title}`, sub: `${TYPE[e.type]} · Level ${e.level}${e.key ? ' · nhiệm vụ bắt buộc' : ''}${it.t === 'review' ? ' · làm lại từ trang trống' : ''}`, href: '#' + hashFor(e.id) };
+}
+function nextAction() {
+  const day = ensureDay();
+  const it = day.plan.find(x => !itemDone(x));
+  if (it) return { ...planLabel(it), it };
+  const extra = nextLessons()[0] ? { t: 'lesson', id: nextLessons()[0] } : pendingHW()[0] ? { t: 'ex', id: pendingHW()[0].id } : null;
+  return extra ? { ...planLabel(extra), it: extra, bonus: true } : null;
+}
+function renderToday() {
+  const day = ensureDay(); refreshMet();
+  const d = new Date();
+  $('#h-today').textContent = d.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+  // banner kiem tra thang
+  const t = testStatus();
+  $('#today-banner').innerHTML = t.available ? `<div class="notice row" style="justify-content:space-between"><span><b>Kiểm tra tháng ${esc(t.label)}</b> — ${esc(t.msg)}</span><a class="btn small" href="#test">${t.attempt ? 'Xem kết quả' : 'Bắt đầu'}</a></div>` : '';
+  const na = nextAction(), sel = $('#next-card');
+  const started = Object.keys(S.ex).length || Object.keys(S.lessons).length;
+  if (!na) sel.innerHTML = `<span class="lbl">Hôm nay</span><h1>Đã làm hết bài hiện có</h1><p>Hãy ôn lại các bài có trợ giúp ở tab Thống kê, hoặc nhắn Claude để thêm bài cho mục bạn thấy còn yếu.</p>`;
+  else sel.innerHTML = `<span class="lbl">${na.bonus ? 'Đã đạt mục tiêu · học thêm nếu còn sức' : started ? 'Việc tiếp theo' : 'Bắt đầu từ đây'}</span><h1>${esc(na.title)}</h1><p>${esc(na.tag)} · ${esc(na.sub)}</p><a class="btn" href="${na.href}">${na.bonus ? 'Học thêm' : started ? 'Tiếp tục' : 'Bắt đầu học'}</a>`;
+  const g = effGoal(day), done = doneToday();
+  const fg = $('#ring-fg'); fg.style.strokeDashoffset = 314.16 * (1 - Math.min(1, done / g));
+  $('#ring-num').innerHTML = `${done}<small>/ ${g} bài</small>`;
+  $('#goal-title').textContent = day.met ? 'Đã đạt mục tiêu hôm nay' : `Hôm nay cần ${g} bài`;
+  $('#goal-sub').textContent = day.goal > g ? `Số ngẫu nhiên hôm nay là ${day.goal}, nhưng hiện chỉ còn ${g} việc mở được.` : `Số bài mỗi ngày được chọn ngẫu nhiên từ 1 đến 10. Nhắc học lúc ${S.settings.reminder}.`;
+  tickCountdown();
+  // tuan
+  const wk = []; const base0 = new Date(); const dow = (base0.getDay() + 6) % 7;
+  for (let i = 0; i < 7; i++) { const x = addDays(today(), i - dow); const met = S.days[x]?.met; wk.push(`<span class="${met ? 'on' : ''}" title="${x}">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][i]}</span>`); }
+  $('#week').innerHTML = wk.join('');
+  const cl = currentLevel(), L = LV[cl];
+  $('#lv-text').textContent = `Đang ở Level ${cl} · ${L.name} — ${Math.round(levelPct(cl) * 100)}%`;
+  $('#lv-bar').style.width = Math.round(levelPct(cl) * 100) + '%';
+  $('#plan').innerHTML = day.plan.length ? day.plan.map(it => { const p = planLabel(it), dn = itemDone(it); return `<a class="item ${dn ? 'done' : ''}" href="${p.href}"><span class="tag">${esc(p.tag)}</span><span><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.sub)}</span></span><span class="chip ${dn ? 'ok' : ''}">${dn ? 'Xong' : 'Chưa làm'}</span></a>`; }).join('')
+    : `<p class="muted">Chưa có việc nào mở được.</p>`;
+}
+function tickCountdown() {
+  const el = $('#countdown'); if (!el || !D) return;
+  const day = S.days[today()]; if (!day) return;
+  const now = new Date(), end = new Date(now); end.setHours(24, 0, 0, 0);
+  const ms = end - now, h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  const left = Math.max(0, effGoal(day) - doneToday());
+  el.textContent = day.met ? 'Hoàn thành. Hẹn gặp lại ngày mai.' : `Còn ${h} giờ ${pad(m)} phút để làm nốt ${left} bài`;
+  el.classList.toggle('late', !day.met && h < 2);
+}
+
+/* ---------- HOC ---------- */
+function renderLearn() {
+  const sel = S.learnLevel ?? currentLevel();
+  $('#ladder').innerHTML = D.levels.map(L => {
+    const pc = L.upcoming ? 'Sắp có' : levelUnlocked(L.n) ? `${Math.round(levelPct(L.n) * 100)}% hoàn thành` : 'Chưa mở';
+    return `<button class="rung ${!L.upcoming && levelUnlocked(L.n) ? '' : 'lock'} ${levelComplete(L.n) ? 'full' : ''}" aria-pressed="${L.n === sel}" data-level="${L.n}"><span class="n">${L.n}</span><span><span class="nm">${esc(L.name)}</span><br><span class="pc">${pc}</span></span></button>`;
+  }).join('');
+  const L = LV[sel];
+  if (L.upcoming) { $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted">${esc(L.goal)}</p></div></div><div class="notice">Level này đang được soạn và sẽ xuất hiện ở bản cập nhật sau.</div>`; return; }
+  const open = levelUnlocked(L.n), k = keyOf(L.n);
+  let lock = '';
+  if (!open) {
+    const why = L.n === 1 ? 'Học xong 5 bài của "Bắt đầu ở đây" để mở.' : `Tự làm (không dùng trợ giúp) nhiệm vụ bắt buộc của Level ${L.n - 1}${keyOf(L.n - 1) ? ` — bài ${keyOf(L.n - 1).id} "${keyOf(L.n - 1).title}"` : ''} để mở.`;
+    lock = `<div class="notice"><b>Chưa mở.</b> ${esc(why)}<div class="row" style="margin-top:10px"><button class="btn small ghost" data-unlock="${L.n}">Tôi đã biết phần này — mở sớm</button></div><div id="unlock-confirm"></div></div>`;
+  }
+  const rows = L.lessons.map((lid, i) => {
+    const l = LS[lid], g = exOf(lid, 'guided'), h = exOf(lid, 'homework');
+    const st = lessonDone(lid) ? ['Đã học', 'ok'] : g.some(e => exDone(e.id)) ? ['Đang học', 'warn'] : ['Chưa học', ''];
+    const hd = h.filter(e => exDone(e.id)).length;
+    return `<a class="item ${lessonDone(lid) ? '' : ''}" href="#lesson-${lid}"><span class="tag">Bài ${i + 1}</span><span><span class="t">${esc(l.title)}</span><br><span class="s">${g.length} bài có hướng dẫn${h.length ? ` · về nhà ${hd}/${h.length}` : ''}</span></span><span class="chip ${st[1]}">${st[0]}</span></a>`;
+  }).join('');
+  const keyLine = k ? `<div class="card" style="margin-top:16px"><span class="chip key">Nhiệm vụ bắt buộc</span> <b>${esc(k.id)} · ${esc(k.title)}</b><p class="muted" style="margin:6px 0 0">Tự làm bài này (không mở trợ giúp) để mở Level ${L.n + 1}. ${exDone(k.id) ? (S.ex[k.id].mode === 'independent' ? 'Đã đạt.' : 'Bạn đã làm nhưng có dùng trợ giúp — làm lại khi đến lượt ôn để đạt.') : ''}</p></div>` : '';
+  $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted" style="margin:6px 0 0">${esc(L.goal)}</p></div><div style="min-width:180px"><div class="bar"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></div><span class="muted" style="font-size:13px">${Math.round(levelPct(L.n) * 100)}% hoàn thành</span></div></div>${lock}<div class="list">${rows}</div>${keyLine}`;
+}
+
+/* ---------- BAI HOC ---------- */
+function renderLesson(lid) {
+  const l = LS[lid]; const v = $('#v-lesson');
+  if (!l) { v.innerHTML = '<p>Không tìm thấy bài học.</p>'; return; }
+  const open = levelUnlocked(l.level), g = exOf(lid, 'guided'), h = exOf(lid, 'homework');
+  const L = LV[l.level], idx = L.lessons.indexOf(lid), nextL = L.lessons[idx + 1];
+  const ready = lessonReady(lid);
+  let foot;
+  if (!open) foot = `<div class="notice">Level ${l.level} chưa mở. Bạn vẫn đọc được bài giảng, nhưng chưa làm bài được.</div>`;
+  else if (lessonDone(lid)) foot = `<div class="donebox"><b>Đã học xong bài này.</b> ${h.length ? `Bài về nhà đã mở: ${h.length} bài.` : ''}<div class="row" style="margin-top:10px">${h.length ? '<a class="btn" href="#homework">Làm bài về nhà</a>' : ''}${nextL ? `<a class="btn" href="#lesson-${nextL}">Bài học tiếp theo</a>` : ''}</div></div>`;
+  else if (ready) foot = `<button class="btn accent" data-finish-lesson="${lid}">Tôi đã học xong bài này</button>`;
+  else foot = `<p class="muted">Làm xong ${g.length} bài có hướng dẫn ở trên để hoàn thành bài học.</p>`;
+  v.innerHTML = `<div class="reader"><a class="crumb" href="#learn">← Level ${l.level} · ${esc(L.name)}</a><h1 style="font-size:clamp(28px,3.4vw,40px);margin:4px 0 6px">${esc(l.title)}</h1>
+  <div class="md">${md(l.md)}</div>
+  ${g.length ? `<div class="gex"><h2 style="font-size:21px;margin-bottom:4px">Bài tập có hướng dẫn</h2><p class="muted" style="margin:0 0 12px">Ở phần này bạn được mở gợi ý, bài giảng và lời giải thoải mái, không bị trừ điểm.</p><div class="list">${g.map(e => exRow(e, open)).join('')}</div></div>` : ''}
+  <div style="margin-top:24px">${foot}</div></div>`;
+}
+function exRow(e, open = true) {
+  const st = S.ex[e.id]; const dn = st?.status === 'done';
+  const chip = !open ? ['Khóa', ''] : dn ? (st.mode === 'independent' || st.mode === 'learned' ? ['Xong', 'ok'] : st.mode === 'solution' ? ['Xem lời giải', 'bad'] : ['Có trợ giúp', 'warn']) : st?.status === 'doing' ? ['Đang làm', 'warn'] : ['Chưa làm', ''];
+  const inner = `<span class="tag">${esc(e.id)}</span><span><span class="t">${esc(e.title)}</span>${e.key ? ' <span class="chip key">Bắt buộc</span>' : ''}<br><span class="s">${TYPE[e.type]} · ${stars(e.difficulty)}</span></span><span class="chip ${chip[1]}">${chip[0]}</span>`;
+  return open ? `<a class="item" href="#${hashFor(e.id)}">${inner}</a>` : `<div class="item" style="opacity:.6">${inner}</div>`;
+}
+
+/* ---------- BAI VE NHA ---------- */
+function renderHomework() {
+  const F = [['all', 'Tất cả'], ['todo', 'Chưa làm'], ['helped', 'Có trợ giúp'], ['indep', 'Đã tự làm']];
+  $('#hw-filter').innerHTML = F.map(([k, n]) => `<button class="btn small ${S.hwFilter === k ? '' : 'ghost'}" data-hwf="${k}">${n}</button>`).join('');
+  const match = e => { const st = S.ex[e.id]; const dn = st?.status === 'done';
+    return S.hwFilter === 'all' || (S.hwFilter === 'todo' && !dn) || (S.hwFilter === 'helped' && dn && st.mode !== 'independent') || (S.hwFilter === 'indep' && dn && st.mode === 'independent'); };
+  const out = [];
+  for (const L of D.levels) {
+    if (L.upcoming || !L.lessons) continue;
+    const blocks = L.lessons.map(lid => {
+      const hw = exOf(lid, 'homework'); if (!hw.length) return '';
+      const l = LS[lid];
+      if (!levelUnlocked(L.n) || !lessonDone(lid)) return S.hwFilter === 'all' ? `<div class="item" style="opacity:.6"><span class="tag">Khóa</span><span><span class="t">${esc(l.title)}</span><br><span class="s">Học xong bài này ở tab Học để mở ${hw.length} bài về nhà</span></span><a class="btn small ghost" href="#lesson-${lid}">Mở bài học</a></div>` : '';
+      const list = hw.filter(match); if (!list.length) return '';
+      return `<h3 style="font-size:15px;margin:16px 0 8px" class="muted">${esc(l.title)}</h3><div class="list">${list.map(e => exRow(e)).join('')}</div>`;
+    }).join('');
+    if (blocks.trim()) out.push(`<div class="sec"><h2>Level ${L.n} · ${esc(L.name)}</h2>${blocks}</div>`);
+  }
+  $('#hw-list').innerHTML = out.join('') || `<div class="notice">Chưa có bài về nhà nào mở. Học xong một bài ở tab Học, bài về nhà của bài đó sẽ xuất hiện ở đây.</div>`;
+}
+
+/* ---------- LAM BAI ---------- */
+let W = null; // phien lam bai hien tai
+function compareOut(actual, expect) {
+  const clean = s => s.replace(/\r/g, '').split('\n').map(x => x.replace(/\s+$/, ''));
+  let act = clean(actual).filter(x => !/^Process finished with exit code/i.test(x));
+  if (act.length && /\.(exe|dll)\b/i.test(act[0])) act.shift();
+  const exp = clean(expect.replace(/\[\[(.*?)\]\]/g, '$1'));
+  const trim = a => { while (a.length && !a[a.length - 1]) a.pop(); while (a.length && !a[0]) a.shift(); return a; };
+  trim(act); trim(exp);
+  const loose = s => s.replace(/(\d)[.,](?=\d)/g, '$1#').replace(/\s+%/g, '%');
+  const diff = f => { for (let i = 0; i < Math.max(act.length, exp.length); i++) if (f(act[i] ?? '') !== f(exp[i] ?? '')) return i; return -1; };
+  const strict = diff(x => x);
+  if (strict < 0) return { ok: true };
+  if (diff(loose) < 0) return { ok: true, loose: true };
+  return { ok: false, line: strict, exp: exp[strict] ?? '(hết, không còn dòng nào)', act: act[strict] ?? '(hết, không còn dòng nào)' };
+}
+function claudePrompt(e, mode) {
+  const st = exS(e.id), code = (W?.review ? st.reviewCode : st.code) || '';
+  const hw = isHW(e) || mode === 'test';
+  return [`Chấm giúp mình bài C# này. ${hw ? 'Đây là bài tự làm: chỉ trả lời ĐẠT hoặc CHƯA ĐẠT, chỉ ra dòng sai và vì sao sai, KHÔNG gợi ý cách sửa và KHÔNG viết lại code.' : 'Đây là bài đang học: nếu sai, chỉ ra lỗi và gợi ý MỘT bước kiểm tra tiếp theo, không viết lại toàn bộ lời giải.'} Trả lời bằng tiếng Việt, ngắn gọn.`,
+    '', `Bài ${e.id} – ${e.title} (${TYPE[e.type]}, Level ${e.level})`, '', 'Đề:', e.task || e.question || '',
+    '', 'Kết quả mong đợi (phần trong [[...]] là người dùng gõ):', e.expect || '', '', 'Code của mình:', '```csharp', code, '```',
+    st.out ? `\nOutput thực tế khi chạy trong Rider:\n${st.out}` : '', '', 'Trả lời theo mẫu:', 'Kết quả: ĐẠT / CHƯA ĐẠT', 'Lỗi: (dòng – mô tả)', hw ? '' : 'Bước kiểm tra tiếp theo: ...'].join('\n');
+}
+function stuckPrompt(e) {
+  const st = exS(e.id);
+  return [`Mình đang học C# và bị kẹt ở bài dưới. Hãy giải thích lỗi bằng tiếng Việt dễ hiểu và gợi ý MỘT bước kiểm tra, KHÔNG đưa lời giải.`, '',
+    `Bài ${e.id} – ${e.title}`, 'Đề:', e.task || e.question || '', '', 'Kết quả mong đợi:', e.expect || '', '', 'Code hiện tại:', '```csharp', (W?.review ? st.reviewCode : st.code) || '', '```',
+    st.out ? `\nOutput/lỗi khi chạy:\n${st.out}` : '', '', 'Mình đã thử: (ghi vào đây)'].join('\n');
+}
+function inReview(e) { const st = S.ex[e.id]; return isHW(e) && st?.status === 'done' && st.review && st.review.due <= today(); }
+function openEx(id) {
+  const e = EX[id]; const v = $('#v-ex');
+  if (!e) { v.innerHTML = '<p>Không tìm thấy bài.</p>'; return; }
+  if (e.part === 'guided' ? !levelUnlocked(e.level) : !homeworkOpen(e)) {
+    v.innerHTML = `<a class="crumb" href="#homework">← Bài về nhà</a><div class="notice">Bài ${esc(e.id)} chưa mở. ${e.part === 'guided' ? `Level ${e.level} chưa mở.` : `Học xong bài "${esc(LS[e.lesson].title)}" để mở.`} <a href="#lesson-${e.lesson}">Mở bài học</a></div>`; return;
+  }
+  const st = exS(e.id);
+  const review = inReview(e);
+  if (review && st.reviewCode == null) st.reviewCode = e.type === 'fix' ? (e.starter || '') : '';
+  if (!review && st.code == null) st.code = e.starter || '';
+  W = { id, review, start: Date.now(), tick: 0, confirm: null, stuckTab: 0, quizOrder: null, reviewHelp: false, rv: { hints: 0, lessonOpen: false, solution: false } };
+  if (review && (e.type === 'quiz' || e.type === 'read')) W.quizOrder = shuffle(e.options.map((_, i) => i), rng(id + today()));
+  renderEx();
+}
+function renderEx() {
+  const e = EX[W.id], st = exS(e.id), v = $('#v-ex'), hw = isHW(e), dn = st.status === 'done' && !W.review;
+  const back = e.part === 'guided' ? `#lesson-${e.lesson}` : '#homework';
+  const badge = W.review ? '<span class="chip warn">Ôn tập</span>' : hw ? '<span class="chip">Về nhà</span>' : '<span class="chip ok">Có hướng dẫn</span>';
+  const L = [];
+  L.push(`<a class="crumb" href="${back}">← ${e.part === 'guided' ? esc(LS[e.lesson].title) : 'Bài về nhà'}</a>`);
+  L.push(`<div class="ws-top"><span class="tag">${esc(e.id)}</span><h1>${esc(e.title)}</h1>${badge}${e.key ? '<span class="chip key">Nhiệm vụ bắt buộc</span>' : ''}<span class="chip">${TYPE[e.type]} · ${stars(e.difficulty)}</span><span class="timer" id="ex-timer" title="Thời gian đã làm bài này">${fmtT(st.timeSec)}</span></div>`);
+  if (dn) L.push(doneBox(e, st));
+  L.push('<div class="ws"><div>');
+  // cot trai: de bai
+  if (e.type === 'quiz' || e.type === 'read') {
+    L.push(`<div class="panel"><h3>Câu hỏi</h3><div class="md">${md(e.question)}</div>${e.code ? codeBlock(e.code, 'csharp') : ''}</div>`);
+  } else {
+    L.push(`<div class="panel"><h3>Đề bài</h3><div class="md">${md(e.task)}</div></div>`);
+    if (e.expect) L.push(`<div class="panel"><h3>Kết quả cần đạt khi chạy</h3><div class="legend"><span>Chữ thường: máy in ra</span><span><span class="ty">tô vàng</span>: bạn gõ khi chạy</span></div><div class="expect">${expectHTML(e.expect)}</div>${!e.pasteCheck && e.type !== 'task' ? '<p class="muted" style="font-size:13.5px;margin:8px 0 0">Bài này có phần ngẫu nhiên hoặc rút gọn ("..."), nên tự đối chiếu bằng mắt thay vì dán output.</p>' : ''}</div>`);
+  }
+  L.push(helpPanel(e, st, hw));
+  if (e.type !== 'task') L.push(`<div class="panel"><h3>Sổ tay lỗi (ghi cho chính mình)</h3><label class="f" for="n1">Tôi thấy gì?</label><textarea class="in" id="n1" data-note="seen">${esc(st.note?.seen || '')}</textarea><label class="f" for="n2">Nguyên nhân là gì?</label><textarea class="in" id="n2" data-note="cause">${esc(st.note?.cause || '')}</textarea><label class="f" for="n3">Tôi đã kiểm tra lại bằng cách nào?</label><textarea class="in" id="n3" data-note="check">${esc(st.note?.check || '')}</textarea></div>`);
+  L.push('</div><div>');
+  L.push(workPanel(e, st, hw));
+  L.push('</div></div>');
+  v.innerHTML = L.join('');
+}
+function fmtT(s) { s = Math.floor(s || 0); return `${Math.floor(s / 60)}:${pad(s % 60)}`; }
+function doneBox(e, st) {
+  const nx = nextAfter(e);
+  const mode = { learned: 'Đã học', independent: 'Tự làm, không dùng trợ giúp', helped: 'Làm có trợ giúp', solution: 'Đã xem lời giải' }[st.mode] || '';
+  const rv = st.review ? ` Lần ôn tới: ${parseD(st.review.due).toLocaleDateString('vi-VN')}.` : '';
+  return `<div class="donebox"><b>Hoàn thành · +${Math.round(st.points || 0)} điểm</b> — ${mode}.${rv}<div class="row" style="margin-top:10px">${nx ? `<a class="btn" href="${nx.href}">${esc(nx.label)}</a>` : ''}<a class="btn" href="#today">Về Hôm nay</a></div></div>`;
+}
+function nextAfter(e) {
+  if (e.part === 'guided') { const g = exOf(e.lesson, 'guided'); const i = g.indexOf(e); return g[i + 1] ? { href: '#' + hashFor(g[i + 1].id), label: 'Bài tiếp theo' } : { href: '#lesson-' + e.lesson, label: 'Quay lại bài học' }; }
+  const n = pendingHW()[0]; return n ? { href: '#' + hashFor(n.id), label: `Bài về nhà tiếp: ${n.id}` } : null;
+}
+function helpPanel(e, st0, hw) {
+  const st = hw && W.review ? W.rv : st0;
+  const nH = (e.hints || []).length; const out = [];
+  const shownHints = hw ? st.hints : (W.freeHints ?? (st.hints || 0));
+  const hintsHTML = (e.hints || []).slice(0, shownHints).map((h, i) => `<div class="hint"><b>Gợi ý ${i + 1}.</b> ${inline(h)}</div>`).join('');
+  const solShown = hw ? st.solution : W.freeSol;
+  const generic = (e.type === 'code' || e.type === 'fix' || e.type === 'project') ? `<div class="tabs" role="tablist">${['Không chạy được', 'Chạy rồi dừng vì lỗi', 'Chạy ra sai'].map((t, i) => `<button role="tab" aria-selected="${W.stuckTab === i}" data-stab="${i}">${t}</button>`).join('')}</div><div class="md" style="font-size:15px">${md(STUCK[W.stuckTab])}</div>` : '';
+  if (hw) {
+    const steps = [];
+    for (let i = 0; i < nH; i++) steps.push({ k: 'hint', i, label: `Gợi ý ${i + 1}`, cost: i === 0 ? '−20% điểm' : '−10% điểm', on: st.hints > i, can: st.hints === i });
+    steps.push({ k: 'lesson', label: 'Xem lại bài giảng', cost: '−20% điểm', on: st.lessonOpen, can: st.hints >= nH && !st.lessonOpen });
+    steps.push({ k: 'sol', label: 'Lời giải', cost: 'còn 0 điểm', on: st.solution, can: st.lessonOpen && !st.solution });
+    out.push(`<div class="panel"><h3>Tôi đang kẹt</h3>${generic ? `<p class="muted" style="margin:0 0 8px;font-size:14px">Mẹo chung, xem miễn phí:</p>${generic}` : ''}
+    <p class="muted" style="margin:14px 0 8px;font-size:14px">Trợ giúp theo bài (mở lần lượt, mỗi bậc trừ điểm bài này):</p><div class="help">${steps.map(s => `<button class="ladderbtn" data-help="${s.k}" ${s.on || !s.can ? 'disabled' : ''}><span>${s.on ? '✓ ' : ''}${s.label}</span><small>${s.cost}</small></button>`).join('')}</div>
+    ${W.confirm ? `<div class="confirm">Mở <b>${esc(W.confirm.label)}</b> sẽ ${esc(W.confirm.cost)} của bài này và bài sẽ được ghi là "làm có trợ giúp". Mở?<div class="row" style="margin-top:8px"><button class="btn small" data-help-yes>Mở</button><button class="btn small ghost" data-help-no>Thôi, tự thử tiếp</button></div></div>` : ''}
+    ${hintsHTML}${st.lessonOpen ? `<button class="btn small ghost" data-theory="${e.lesson}" style="margin-top:8px">Mở lại bài giảng</button>` : ''}${solShown && e.solution ? `<h3 style="margin-top:14px">Lời giải</h3>${codeBlock(e.solution, 'csharp')}` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn small ghost" data-copy-stuck>Sao chép câu hỏi gửi Claude</button></div></div>`);
+  } else {
+    out.push(`<div class="panel"><h3>Trợ giúp (miễn phí ở phần học)</h3>${generic}<div class="row" style="margin-top:10px">${nH ? `<button class="btn small ghost" data-free="hint" ${shownHints >= nH ? 'disabled' : ''}>Gợi ý ${Math.min(shownHints + 1, nH)}/${nH}</button>` : ''}<button class="btn small ghost" data-theory="${e.lesson}">Xem bài giảng</button>${e.solution ? `<button class="btn small ghost" data-free="sol">${solShown ? 'Ẩn lời giải' : 'Xem lời giải'}</button>` : ''}${e.type !== 'quiz' && e.type !== 'read' && e.type !== 'task' ? '<button class="btn small ghost" data-copy-stuck>Sao chép câu hỏi gửi Claude</button>' : ''}</div>${hintsHTML}${solShown && e.solution ? `<h3 style="margin-top:14px">Lời giải</h3>${codeBlock(e.solution, 'csharp')}` : ''}</div>`);
+  }
+  return out.join('');
+}
+const STUCK = [
+  `Rider gạch đỏ hoặc báo lỗi khi bấm Run. Đọc **dòng lỗi đầu tiên** trong khung Problems hoặc Build — nó ghi vị trí, ví dụ \`(3,12)\` là dòng 3, cột 12.\n- Đủ cặp nháy kép \`" "\` và cặp ngoặc \`( )\` \`{ }\` chưa?\n- Cuối mỗi lệnh có dấu \`;\` chưa?\n- Chữ hoa/thường: \`Console\`, \`WriteLine\`, \`ReadLine\`.\n- Tên biến viết giống hệt nhau ở mọi chỗ chưa?`,
+  `Chương trình chạy được một đoạn rồi hiện chữ đỏ (exception) và dừng.\n- **Ghi lại dữ liệu bạn vừa nhập** — lỗi thường chỉ xảy ra với một số giá trị.\n- \`FormatException\`: nhập chữ khi chương trình cần số, hoặc gõ \`7.5\` trên máy dùng dấu phẩy.\n- \`IndexOutOfRangeException\`: dùng vị trí vượt quá mảng (chỉ số hợp lệ từ 0 đến Length − 1).\n- Tìm dòng có \`Program.cs:line N\` trong thông báo để biết dòng gây lỗi.`,
+  `Chương trình chạy xong nhưng kết quả khác mong đợi.\n- Dán output thực tế vào ô **So kết quả** bên cạnh để xem dòng khác đầu tiên.\n- Thêm tạm \`Console.WriteLine(tenBien);\` ở giữa chương trình để xem giá trị có đúng như bạn nghĩ không.\n- Thử lại đúng bộ dữ liệu trong phần "Kết quả cần đạt".`
+];
+function workPanel(e, st, hw) {
+  const out = [];
+  if (e.type === 'quiz' || e.type === 'read') {
+    const order = W.quizOrder || e.options.map((_, i) => i);
+    const answered = W.review ? W.qDone : st.status === 'done';
+    out.push(`<div class="panel"><h3>Chọn đáp án</h3><div class="opts">${order.map(i => {
+      const cls = answered && i === e.answer ? 'right' : (W.wrong || []).includes(i) ? 'wrong' : '';
+      return `<button class="opt ${cls}" data-opt="${i}" ${answered || (W.wrong || []).includes(i) ? 'disabled' : ''}>${esc(e.options[i])}</button>`;
+    }).join('')}</div>${answered || W.showWhy ? `<div class="res ${answered ? 'ok' : 'bad'}">${md(e.why)}</div>` : ''}${W.wrongMsg ? `<div class="res bad">${esc(W.wrongMsg)}</div>` : ''}</div>`);
+    return out.join('');
+  }
+  if (e.type === 'task') {
+    const done = st.steps || [];
+    out.push(`<div class="panel"><h3>Đánh dấu khi đã làm</h3>${e.steps.map((s, i) => `<label class="check"><input type="checkbox" data-step="${i}" ${done[i] ? 'checked' : ''}><span>${inline(s)}</span></label>`).join('')}<button class="btn accent" data-task-done ${e.steps.every((_, i) => done[i]) && st.status !== 'done' ? '' : 'disabled'}>${st.status === 'done' ? 'Đã xong' : 'Hoàn thành'}</button></div>`);
+    return out.join('');
+  }
+  const codeVal = W.review ? st.reviewCode : st.code;
+  const ran = W.review ? W.ran : st.ran;
+  out.push(`<div class="panel"><h3>${W.review ? 'Viết lại từ trang trống' : e.type === 'fix' ? 'Code cần sửa' : 'Code của bạn'}</h3>
+  <p class="muted" style="margin:0 0 8px;font-size:14px">Viết và chạy trong Rider, rồi dán bản vừa chạy vào đây để lưu. Ô này chỉ lưu những gì bạn dán hoặc gõ trên web.</p>
+  <textarea class="code" id="code" spellcheck="false" aria-label="Code C#">${esc(codeVal || '')}</textarea>
+  <div class="row" style="margin-top:8px"><button class="btn small ghost" data-copy-code>Sao chép code sang Rider</button>${e.starter && !W.review ? '<button class="btn small ghost" data-reset-code>Đặt lại code ban đầu</button>' : ''}<span class="muted" style="font-size:13px" id="saved-at">${st.savedAt ? 'Đã lưu ' + esc(st.savedAt) : ''}</span></div></div>`);
+  if (e.pasteCheck) out.push(`<div class="panel"><h3>So kết quả</h3><p class="muted" style="margin:0 0 8px;font-size:14px">Chạy trong Rider, chọn toàn bộ chữ trong khung Run (Ctrl+A, Ctrl+C) rồi dán vào đây.</p><textarea class="code out" id="out" spellcheck="false" aria-label="Output khi chạy">${esc(st.out || '')}</textarea><button class="btn small" data-compare style="margin-top:8px">So với kết quả cần đạt</button><div id="cmp">${W.cmp ? cmpHTML(W.cmp) : ''}</div></div>`);
+  const finishable = ran || W.cmp?.ok;
+  out.push(`<div class="panel"><h3>Nộp bài</h3>
+  <label class="check"><input type="checkbox" id="ran" ${ran ? 'checked' : ''}><span>Tôi đã chạy chương trình trong Rider và kết quả <b>giống</b> phần "Kết quả cần đạt".</span></label>
+  <div class="row"><button class="btn ghost small" data-claude>Gửi Claude chấm</button><label class="check" style="padding:0"><input type="checkbox" id="claude-ok" ${st.claude ? 'checked' : ''}><span style="font-size:14px">Claude đã chấm: ĐẠT</span></label></div>
+  <p class="muted" style="font-size:13.5px;margin:6px 0 12px">"Gửi Claude chấm" sao chép sẵn đề và code của bạn; dán vào chat Claude để nhận nhận xét. Claude chỉ đọc code, không chạy thật — bài chỉ tính xong khi bạn đã tự chạy đúng.</p>
+  <button class="btn accent" data-finish ${finishable && (st.status !== 'done' || W.review) ? '' : 'disabled'}>${W.review ? 'Hoàn thành lượt ôn' : st.status === 'done' ? 'Đã hoàn thành' : 'Hoàn thành bài'}</button></div>`);
+  return out.join('');
+}
+function cmpHTML(c) {
+  if (c.ok) return `<div class="res ok"><b>Khớp với kết quả cần đạt.</b>${c.loose ? ' (Chỉ khác dấu thập phân/phân cách hàng nghìn do cài đặt vùng của máy.)' : ''}</div>`;
+  return `<div class="res bad"><b>Khác ở dòng ${c.line + 1}.</b><pre>Cần:   ${esc(c.exp)}\nĐang có: ${esc(c.act)}</pre><span class="muted" style="font-size:14px">Kiểm tra lệnh in ra dòng này: khoảng trắng, dấu câu, chữ hoa/thường, hoặc phép tính trước đó.</span></div>`;
+}
+function finishEx(e, extra = {}) {
+  const st = exS(e.id); const hw = isHW(e);
+  if (W?.review) {
+    const clean = !W.reviewHelp && !W.reviewWrong;
+    const r = st.review || { stage: 0 };
+    const iv = [1, 3, 7, 14, 30];
+    if (clean) { r.stage = (r.stage || 0) + 1; if (r.stage >= iv.length) { delete st.review; } else { r.due = addDays(today(), iv[r.stage]); st.review = r; } st.reviewPts = (st.reviewPts || 0) + base(e) * .5; if (st.mode !== 'independent' && st.mode !== 'learned') { st.mode = 'independent'; } }
+    else { st.review = { stage: 0, due: addDays(today(), 1) }; }
+    logDone('r:' + e.id); W.review = false; W.reviewDone = clean;
+    refreshMet(); save(true); toast(clean ? 'Ôn tập đạt — giãn lịch ôn.' : 'Đã ghi lượt ôn. Bài sẽ quay lại ngày mai.');
+    renderEx(); renderMeta(); return;
+  }
+  if (st.status === 'done') return;
+  st.status = 'done'; st.attempts = (st.attempts || 0) + 1;
+  if (!hw) { st.mode = 'learned'; st.points = base(e) * .5; logDone('g:' + e.id); }
+  else {
+    const p = extra.forceZero ? 1 : penalty(e, st) + (extra.quizPenalty || 0);
+    st.mode = st.solution || extra.forceZero ? 'solution' : (st.hints || st.lessonOpen || extra.quizPenalty) ? 'helped' : 'independent';
+    st.points = Math.max(0, base(e) * (1 - Math.min(1, p)));
+    st.review = { stage: 0, due: addDays(today(), 1) };
+    logDone(e.id);
+  }
+  st.firstDone ||= today(); st.lastDone = today();
+  // tu dong hoan thanh bai hoc khi xong het bai co huong dan
+  if (!hw && lessonReady(e.lesson) && !lessonDone(e.lesson)) { S.lessons[e.lesson] = today(); logDone('L:' + e.lesson); toast(`Đã học xong "${LS[e.lesson].title}"${exOf(e.lesson, 'homework').length ? ' — bài về nhà đã mở' : ''}`); }
+  refreshMet(); save(true); renderEx(); renderMeta();
+}
+function finishLesson(lid) { if (lessonDone(lid)) return; S.lessons[lid] = today(); logDone('L:' + lid); refreshMet(); save(true); renderLesson(lid); renderMeta(); toast('Đã hoàn thành bài học'); }
+
+/* ---------- KIEM TRA THANG ---------- */
+function eligibleLevels() { return D.levels.filter(L => !L.upcoming && L.n > 0 && levelComplete(L.n)).map(L => L.n); }
+function testStatus() {
+  const m = ym(today()), lv = eligibleLevels(), T = S.tests[m];
+  const label = `${Number(m.slice(5))}/${m.slice(0, 4)}`;
+  if (lv.length < 2 && !T) return { available: false, label, msg: `Mở khi bạn đã hoàn thành ít nhất 2 level (hiện ${lv.length}).` };
+  const att = T?.attempts || [];
+  const last = att[att.length - 1];
+  if (last && !last.submitted) return { available: true, label, msg: 'Bạn đang làm dở bài kiểm tra.', attempt: last, running: true };
+  if (last?.passed) return { available: true, label, msg: `Đã đạt ${last.score} điểm.`, attempt: last, done: true };
+  if (last && att.length >= 2) return { available: true, label, msg: `Đã làm 2 lần, điểm cao nhất ${Math.max(...att.map(a => a.score))}. Hẹn tháng sau.`, attempt: last, done: true };
+  if (last) { const wait = 3 - daysBetween(last.date, today()); return { available: true, label, msg: wait > 0 ? `Chưa đạt (${last.score} điểm). Thi lại được sau ${wait} ngày.` : `Chưa đạt (${last.score} điểm). Đã có thể thi lại với bộ câu khác.`, attempt: last, canRetake: wait <= 0 }; }
+  return { available: true, label, msg: `Mở cả tháng: 60 phút, 10 câu trắc nghiệm + 3 bài code, không có trợ giúp.` };
+}
+function buildTest(attemptNo) {
+  const lv = eligibleLevels(), r = rng('test' + ym(today()) + attemptNo);
+  const recent = lv.slice(-2), older = lv.slice(0, -2);
+  const qPool = l => shuffle(D.exercises.filter(e => l.includes(e.level) && (e.type === 'quiz' || e.type === 'read')), r);
+  let quiz = qPool(recent).slice(0, older.length ? 7 : 10);
+  if (older.length) quiz = quiz.concat(qPool(older).slice(0, 10 - quiz.length));
+  if (quiz.length < 10) quiz = quiz.concat(qPool(lv).filter(e => !quiz.includes(e)).slice(0, 10 - quiz.length));
+  const cAll = D.exercises.filter(e => lv.includes(e.level) && ['code', 'fix', 'project'].includes(e.type) && e.expect);
+  const cPool = shuffle(cAll.filter(isHW), r).concat(shuffle(cAll.filter(e => !isHW(e)), r));
+  const code = [];
+  for (const d of [1, 2, 3]) { const c = cPool.find(e => e.difficulty === d && !code.includes(e)) || cPool.find(e => !code.includes(e)); if (c) code.push(c); }
+  return { quiz: quiz.map(e => e.id), code: code.map(e => e.id) };
+}
+function startTest() {
+  const m = ym(today()); const T = (S.tests[m] ||= { attempts: [] });
+  const set = buildTest(T.attempts.length);
+  T.attempts.push({ date: today(), started: Date.now(), ...set, ans: {}, codeScore: {}, codeText: {}, submitted: false });
+  save(true); renderTest();
+}
+function submitTest(a) {
+  const qn = a.quiz.length || 1;
+  const right = a.quiz.filter(id => a.ans[id] === EX[id].answer).length;
+  const qScore = Math.round(40 * right / qn);
+  const cScore = a.code.length ? Math.round(a.code.reduce((s, id) => s + (Number(a.codeScore[id]) || 0), 0) / (20 * a.code.length) * 60) : 0;
+  a.score = qScore + cScore; a.qScore = qScore; a.cScore = cScore;
+  a.fullCode = a.code.some(id => Number(a.codeScore[id]) === 20);
+  a.passed = a.score >= 70 && a.fullCode; a.submitted = true; a.submittedAt = Date.now();
+  // cau sai -> dua bai ve nha cung bai hoc vao on tap
+  const weak = new Set(a.quiz.filter(id => a.ans[id] !== EX[id].answer).map(id => EX[id].lesson).concat(a.code.filter(id => Number(a.codeScore[id]) < 20).map(id => EX[id].lesson)));
+  for (const e of D.exercises) if (weak.has(e.lesson) && exDone(e.id) && isHW(e)) S.ex[e.id].review = { stage: 0, due: addDays(today(), 1) };
+  a.weak = [...weak];
+  logDone('T:' + ym(today()) + ':' + a.started);
+  refreshMet(); save(true);
+}
+let testTimer = 0;
+function renderTest() {
+  const v = $('#v-test'), t = testStatus();
+  clearInterval(testTimer);
+  if (!t.available) { v.innerHTML = `<a class="crumb" href="#today">← Hôm nay</a><h1 style="font-size:32px">Kiểm tra tháng ${esc(t.label)}</h1><div class="notice">${esc(t.msg)}</div>`; return; }
+  const a = t.attempt;
+  if (!a || (!a.submitted ? false : t.canRetake && !t.done && false)) {
+    v.innerHTML = `<a class="crumb" href="#today">← Hôm nay</a><h1 style="font-size:32px">Kiểm tra tháng ${esc(t.label)}</h1><div class="card" style="margin-top:14px;max-width:680px"><ul><li>10 câu trắc nghiệm (40 điểm) + 3 bài code (60 điểm), lấy từ các level bạn đã hoàn thành.</li><li>60 phút, hết giờ tự nộp. Không có gợi ý, bài giảng hay lời giải.</li><li>Được dùng Rider để chạy code. Bài code tự chấm hoặc gửi Claude chấm rồi nhập điểm.</li><li><b>Đạt:</b> từ 70 điểm <b>và</b> ít nhất 1 bài code đúng hoàn toàn.</li><li>Không đạt: thi lại 1 lần sau 3 ngày với bộ câu khác.</li></ul><button class="btn accent" data-test-start>Bắt đầu làm bài</button></div>`; return;
+  }
+  if (a.submitted) { v.innerHTML = testReport(a, t); return; }
+  const left = () => Math.max(0, a.started + 60 * 60e3 - Date.now());
+  if (left() <= 0) { submitTest(a); renderTest(); return; }
+  const q = a.quiz.map((id, i) => { const e = EX[id]; return `<div class="panel"><h3>Câu ${i + 1}</h3><div class="md">${md(e.question)}</div>${e.code ? codeBlock(e.code, 'csharp') : ''}<div class="opts">${e.options.map((o, j) => `<button class="opt" style="${a.ans[id] === j ? 'border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)' : ''}" data-tq="${id}" data-tj="${j}">${esc(o)}</button>`).join('')}</div></div>`; }).join('');
+  const c = a.code.map((id, i) => { const e = EX[id]; return `<div class="panel"><h3>Bài code ${i + 1} · ${stars(e.difficulty)}</h3><div class="md">${md(e.task)}</div>${e.starter ? codeBlock(e.starter, 'csharp') : ''}<div class="expect">${expectHTML(e.expect)}</div><label class="f" for="tc-${i}">Code bạn đã chạy (dán vào để lưu)</label><textarea class="code" style="min-height:160px" id="tc-${i}" data-tcode="${id}">${esc(a.codeText[id] || '')}</textarea><label class="f" for="ts-${i}">Tự chấm (hoặc theo Claude)</label><select class="in" id="ts-${i}" data-tscore="${id}"><option value="">Chưa chấm</option><option value="20" ${a.codeScore[id] == 20 ? 'selected' : ''}>Đúng hoàn toàn (20)</option><option value="10" ${a.codeScore[id] == 10 ? 'selected' : ''}>Đúng một phần (10)</option><option value="0" ${a.codeScore[id] === '0' ? 'selected' : ''}>Sai / chưa làm (0)</option></select><button class="btn small ghost" style="margin-top:8px" data-tclaude="${id}">Gửi Claude chấm</button></div>`; }).join('');
+  v.innerHTML = `<div class="ws-top" style="position:sticky;top:66px;background:var(--bg);z-index:5;padding:8px 0"><h1>Kiểm tra tháng ${esc(t.label)}</h1><span class="timer" id="test-left" style="font-size:18px;color:var(--ink)"></span><button class="btn accent" data-test-submit>Nộp bài</button></div><div id="test-confirm"></div><h2 style="font-size:20px;margin:10px 0">Trắc nghiệm</h2>${q}<h2 style="font-size:20px;margin:22px 0 10px">Bài code</h2>${c}`;
+  const tick = () => { const l = left(); const el = $('#test-left'); if (!el) { clearInterval(testTimer); return; } el.textContent = `Còn ${Math.floor(l / 6e4)}:${pad(Math.floor(l % 6e4 / 1e3))}`; if (l <= 0) { clearInterval(testTimer); submitTest(a); renderTest(); toast('Hết giờ — đã tự nộp bài'); } };
+  tick(); testTimer = setInterval(tick, 1000);
+}
+function testReport(a, t) {
+  const rows = a.quiz.map((id, i) => { const e = EX[id], ok = a.ans[id] === e.answer; return `<tr><td>Câu ${i + 1}</td><td>${esc(e.title)} <span class="muted">(Level ${e.level})</span></td><td>${ok ? '<span class="chip ok">Đúng</span>' : `<span class="chip bad">Sai</span> <span class="muted">Đáp án: ${esc(e.options[e.answer])}</span>`}</td></tr>`; }).join('')
+    + a.code.map((id, i) => `<tr><td>Code ${i + 1}</td><td>${esc(EX[id].title)}</td><td>${a.codeScore[id] ?? 0}/20</td></tr>`).join('');
+  const weak = (a.weak || []).map(l => LS[l]?.title).filter(Boolean);
+  return `<a class="crumb" href="#today">← Hôm nay</a><h1 style="font-size:32px">Kết quả kiểm tra tháng ${esc(t.label)}</h1>
+  <div class="${a.passed ? 'donebox' : 'notice'}" style="margin-top:12px"><b style="font-size:22px">${a.score}/100 · ${a.passed ? 'ĐẠT' : 'CHƯA ĐẠT'}</b><br>Trắc nghiệm ${a.qScore}/40 · Code ${a.cScore}/60${!a.fullCode ? ' · cần ít nhất 1 bài code đúng hoàn toàn' : ''}. ${esc(t.msg)}</div>
+  ${weak.length ? `<p><b>Nên luyện lại:</b> ${weak.map(esc).join(', ')}. Bài về nhà của các mục này đã được đưa vào ôn tập ngày mai.</p>` : ''}
+  ${t.canRetake ? '<button class="btn" data-test-start>Thi lại với bộ câu khác</button>' : ''}
+  <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Câu</th><th>Nội dung</th><th>Kết quả</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- THONG KE ---------- */
+function renderStats() {
+  const done = Object.entries(S.ex).filter(([, s]) => s.status === 'done');
+  const hwDone = done.filter(([id]) => EX[id] && isHW(EX[id]));
+  const indep = hwDone.filter(([, s]) => s.mode === 'independent').length;
+  const secs = Object.values(S.ex).reduce((s, x) => s + (x.timeSec || 0), 0);
+  const si = streakInfo();
+  $('#kpis').innerHTML = [[done.length + Object.keys(S.lessons).length, 'bài học và bài tập đã xong'], [hwDone.length ? Math.round(indep / hwDone.length * 100) + '%' : '—', 'bài về nhà tự làm, không trợ giúp'], [si.best, 'chuỗi ngày dài nhất'], [`${Math.floor(secs / 3600)}g ${pad(Math.floor(secs % 3600 / 60))}p`, 'thời gian làm bài']].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  // heatmap 12 tuan, bat dau thu Hai
+  const t = today(), dow = (new Date().getDay() + 6) % 7, start = addDays(t, -dow - 77);
+  const cells = []; for (let i = 0; i < 84; i++) { const d = addDays(start, i); const n = (S.log[d] || []).filter(x => !x.startsWith('g:')).length + (S.log[d] || []).filter(x => x.startsWith('g:')).length * .5; const l = d > t ? -1 : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3; cells.push(`<i ${l >= 0 ? `data-l="${l}"` : 'style="opacity:.25"'} class="${d === t ? 't' : ''}" title="${d}: ${Math.round(n)} việc"></i>`); }
+  $('#heat').innerHTML = cells.join('');
+  $('#mastery').innerHTML = `<div class="scroll"><table><thead><tr><th>Level</th><th class="num">Bài học</th><th class="num">Về nhà: tự làm</th><th class="num">Có trợ giúp</th><th>Nhiệm vụ bắt buộc</th></tr></thead><tbody>${D.levels.filter(L => !L.upcoming).map(L => {
+    const hw = levelEx(L.n).filter(isHW), k = keyOf(L.n);
+    const ind = hw.filter(e => S.ex[e.id]?.status === 'done' && S.ex[e.id].mode === 'independent').length;
+    const hel = hw.filter(e => S.ex[e.id]?.status === 'done' && S.ex[e.id].mode !== 'independent').length;
+    const ks = !k ? '—' : exDone(k.id) ? (S.ex[k.id].mode === 'independent' ? '<span class="chip ok">Đạt</span>' : '<span class="chip warn">Có trợ giúp</span>') : '<span class="chip">Chưa</span>';
+    return `<tr><td>${L.n} · ${esc(L.name)}</td><td class="num">${L.lessons.filter(lessonDone).length}/${L.lessons.length}</td><td class="num">${ind}/${hw.length}</td><td class="num">${hel}</td><td>${ks}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
+  const hard = done.filter(([id, s]) => EX[id] && isHW(EX[id]) && s.mode !== 'independent').concat(Object.entries(S.ex).filter(([id, s]) => s.status !== 'done' && (s.quizWrong || s.hints))).filter(([id]) => EX[id]).slice(0, 10);
+  $('#stuck').innerHTML = hard.length ? `<div class="list">${hard.map(([id]) => exRow(EX[id])).join('')}</div>` : '<p class="muted">Chưa có bài nào phải dùng trợ giúp.</p>';
+  const notes = Object.entries(S.ex).filter(([id, s]) => EX[id] && s.note && (s.note.seen || s.note.cause || s.note.check));
+  $('#notes').innerHTML = notes.length ? notes.map(([id, s]) => `<div class="card" style="margin-bottom:8px"><a href="#${hashFor(id)}"><b>${esc(id)} · ${esc(EX[id]?.title || '')}</b></a><p style="margin:6px 0 0;font-size:15px"><b>Thấy:</b> ${esc(s.note.seen || '—')}<br><b>Nguyên nhân:</b> ${esc(s.note.cause || '—')}<br><b>Kiểm tra lại:</b> ${esc(s.note.check || '—')}</p></div>`).join('') : '<p class="muted">Chưa có ghi chú. Mỗi bài có ô "Sổ tay lỗi" ở cột trái.</p>';
+  const tests = Object.entries(S.tests).flatMap(([m, T]) => (T.attempts || []).filter(a => a.submitted).map(a => ({ m, a })));
+  $('#tests').innerHTML = tests.length ? `<div class="scroll"><table><thead><tr><th>Tháng</th><th>Ngày làm</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${tests.map(({ m, a }) => `<tr><td>${esc(m)}</td><td>${esc(a.date)}</td><td class="num">${a.score}/100</td><td>${a.passed ? '<span class="chip ok">Đạt</span>' : '<span class="chip bad">Chưa đạt</span>'}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">${esc(testStatus().msg)}</p>`;
+}
+
+/* ---------- CAI DAT, NHAC NHO ---------- */
+function settingsHTML() {
+  const s = S.settings;
+  const perm = typeof Notification === 'undefined' ? 'unsupported' : Notification.permission;
+  return `<label class="f" for="set-name">Tên hiển thị</label><input class="in" id="set-name" value="${esc(s.name)}" placeholder="Ví dụ: Andrew">
+  <label class="f" for="set-time">Giờ nhắc học mỗi ngày</label><input class="in" type="time" id="set-time" value="${esc(s.reminder)}" style="max-width:180px">
+  <label class="check"><input type="checkbox" id="set-notify" ${s.notify ? 'checked' : ''} ${perm === 'unsupported' || perm === 'denied' ? 'disabled' : ''}><span>Hiện thông báo của trình duyệt vào giờ nhắc nếu chưa đạt mục tiêu (cần để tab này mở). ${perm === 'denied' ? '<br><span class="muted">Trình duyệt đang chặn thông báo cho trang này.</span>' : perm === 'unsupported' ? '<br><span class="muted">Trình duyệt hoặc chế độ xem này không hỗ trợ thông báo.</span>' : ''}</span></label>
+  <p class="muted" style="font-size:14px;margin:4px 0 8px">Để điện thoại nhắc cả khi không mở web: tải file lịch rồi mở bằng Google Calendar hoặc Lịch trên điện thoại.</p>
+  <div class="row"><button class="btn small" data-ics>Tải file lịch .ics</button><button class="btn small ghost" data-ics-copy>Sao chép nội dung .ics</button></div>
+  <label class="f" for="set-theme" style="margin-top:16px">Giao diện</label><select class="in" id="set-theme" style="max-width:220px"><option value="auto" ${s.theme === 'auto' ? 'selected' : ''}>Theo hệ thống</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>Sáng</option><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>Tối</option></select>
+  <p class="muted" style="font-size:14px;margin-top:16px">Số bài mỗi ngày: ngẫu nhiên 1–10, cố định trong ngày. Chấm bài: qua nút "Gửi Claude chấm" (sao chép sang chat Claude).</p>`;
+}
+function icsText() {
+  const [h, m] = (S.settings.reminder || '20:00').split(':');
+  const d = today().replace(/-/g, '');
+  const url = location.href.split('#')[0];
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Luyen CSharp//VI', 'BEGIN:VEVENT', `UID:luyen-csharp-${d}@local`, `DTSTAMP:${d}T000000Z`,
+    `DTSTART;TZID=Asia/Ho_Chi_Minh:${d}T${h}${m}00`, 'DURATION:PT30M', 'RRULE:FREQ=DAILY', 'SUMMARY:Luyện C# hôm nay', `DESCRIPTION:Mở dashboard và làm bài của hôm nay: ${url}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Đến giờ luyện C#', 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+function applyTheme() { const r = document.documentElement, t = S.settings.theme; if (t === 'auto') { if (r.dataset.appTheme) { delete r.dataset.theme; delete r.dataset.appTheme; } } else { r.dataset.theme = t; r.dataset.appTheme = '1'; } }
+function checkReminder() {
+  if (!D) return;
+  const [h, m] = (S.settings.reminder || '20:00').split(':').map(Number), now = new Date();
+  if (now.getHours() * 60 + now.getMinutes() < h * 60 + m || S.notified === today()) return;
+  const day = ensureDay(); if (day.met) return;
+  S.notified = today(); save();
+  const left = effGoal(day) - doneToday();
+  if (S.settings.notify && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+    try { new Notification('Đến giờ luyện C#', { body: `Hôm nay còn ${left} bài để đạt mục tiêu.` }); } catch (e) {}
+  }
+  toast(`Đến giờ luyện C# — còn ${left} bài hôm nay`);
+}
+
+/* ---------- Dieu huong ---------- */
+const VIEWS = ['today', 'learn', 'homework', 'stats', 'lesson', 'ex', 'test'];
+function route() {
+  stopTimer();
+  const h = (location.hash || '#today').slice(1);
+  let view = 'today';
+  if (VIEWS.includes(h)) view = h;
+  else if (h.startsWith('lesson-')) view = 'lesson';
+  else if (h.startsWith('ex-')) view = 'ex';
+  for (const v of VIEWS) $('#v-' + v).hidden = v !== view;
+  $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
+  const navKey = view === 'lesson' ? 'learn' : view === 'ex' ? (EX[idFromHash(h)]?.part === 'guided' ? 'learn' : 'homework') : view === 'test' ? 'today' : view;
+  const nv = $(`[data-nav="${navKey}"]`); if (nv) nv.setAttribute('aria-current', 'page');
+  if (view === 'today') renderToday();
+  if (view === 'learn') renderLearn();
+  if (view === 'homework') renderHomework();
+  if (view === 'stats') renderStats();
+  if (view === 'lesson') renderLesson(h.slice(7));
+  if (view === 'ex') { openEx(idFromHash(h)); startTimer(); }
+  if (view === 'test') renderTest();
+  renderMeta();
+  window.scrollTo(0, 0);
+}
+let exTimer = 0;
+function startTimer() {
+  exTimer = setInterval(() => {
+    if (!W || document.hidden) return;
+    const st = exS(W.id); st.timeSec = (st.timeSec || 0) + 1;
+    const el = $('#ex-timer'); if (el) el.textContent = fmtT(st.timeSec);
+    if (st.timeSec % 15 === 0) save();
+  }, 1000);
+}
+function stopTimer() { clearInterval(exTimer); if (W) save(); W = null; }
+
+/* ---------- Su kien ---------- */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button, [data-level]'); if (!b) return;
+  const d = b.dataset;
+  if ('copy' in d) { const code = b.parentElement.querySelector('code'); return copyText(code.textContent, 'Đã sao chép đoạn code'); }
+  if (d.level != null) { S.learnLevel = Number(d.level); save(); return renderLearn(); }
+  if (d.unlock) { $('#unlock-confirm').innerHTML = `<div class="confirm">Mở sớm Level ${d.unlock}? Nên làm thử nhiệm vụ bắt buộc của level trước để chắc chắn. <div class="row" style="margin-top:8px"><button class="btn small" data-unlock-yes="${d.unlock}">Mở</button><button class="btn small ghost" data-unlock-no>Thôi</button></div></div>`; return; }
+  if (d.unlockYes) { S.unlocked.push(Number(d.unlockYes)); save(true); return renderLearn(); }
+  if ('unlockNo' in d) return $('#unlock-confirm').innerHTML = '';
+  if (d.hwf) { S.hwFilter = d.hwf; save(); return renderHomework(); }
+  if (d.finishLesson) return finishLesson(d.finishLesson);
+  if (d.theory) { const l = LS[d.theory]; return modal(l.title, `<div class="md">${md(l.md)}</div>`); }
+  if (b.id === 'modal-close') return closeModal();
+  if (b.id === 'btn-settings') { modal('Cài đặt', settingsHTML()); return; }
+  if ('ics' in d) { if (!download('luyen-csharp.ics', icsText(), 'text/calendar')) toast('Không tải được ở chế độ xem này — dùng "Sao chép nội dung .ics"'); return; }
+  if ('icsCopy' in d) return copyText(icsText(), 'Đã sao chép nội dung file lịch');
+  // workspace
+  if (!W && !('testStart' in d) && !('testSubmit' in d) && d.tq == null && d.tclaude == null) {
+    if (b.id === 'btn-export') { const txt = exportText(); if (!download(`luyen-csharp-${today()}.json`, txt)) copyText(txt, 'Không tải file được — đã sao chép dữ liệu'); return; }
+    if (b.id === 'btn-copy-export') return copyText(exportText(), 'Đã sao chép dữ liệu tiến độ');
+    if (b.id === 'btn-paste-import') { $('#backup-box').innerHTML = `<label class="f" for="imp-txt">Dán dữ liệu đã xuất</label><textarea class="in mono" id="imp-txt" style="min-height:140px"></textarea><button class="btn small" data-import-txt style="margin-top:8px">Nhập</button>`; return; }
+    if ('importTxt' in d) return importData($('#imp-txt').value);
+    if (b.id === 'btn-reset') { $('#backup-box').innerHTML = `<div class="confirm">Xóa toàn bộ tiến độ trên trình duyệt này? Không thể hoàn tác. Gõ <b>XOA</b> rồi bấm Xác nhận.<div class="row" style="margin-top:8px"><input class="in" id="reset-txt" style="max-width:140px"><button class="btn small" data-reset-yes style="background:var(--bad);border-color:var(--bad)">Xác nhận</button></div></div>`; return; }
+    if ('resetYes' in d) { if ($('#reset-txt').value.trim().toUpperCase() !== 'XOA') return toast('Gõ đúng chữ XOA để xác nhận'); S = blank(); save(true); toast('Đã xóa tiến độ'); location.hash = '#today'; route(); return; }
+  }
+  if ('testStart' in d) return startTest();
+  if (d.tq != null) { const a = testStatus().attempt; a.ans[d.tq] = Number(d.tj); save(); $$(`[data-tq="${d.tq}"]`).forEach(x => x.style.cssText = Number(x.dataset.tj) === Number(d.tj) ? 'border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)' : ''); return; }
+  if (d.tclaude) { const e = EX[d.tclaude]; const a = testStatus().attempt; const st = { ...exS(e.id) }; const txt = claudePrompt(e, 'test').replace(/```csharp\n[\s\S]*?\n```/, '```csharp\n' + (a.codeText[e.id] || '') + '\n```'); return copyText(txt, 'Đã sao chép — dán vào chat Claude'); }
+  if ('testSubmit' in d) {
+    const a = testStatus().attempt; const missing = a.quiz.filter(id => a.ans[id] == null).length + a.code.filter(id => a.codeScore[id] == null || a.codeScore[id] === '').length;
+    if (missing && !b.dataset.sure) { $('#test-confirm').innerHTML = `<div class="confirm">Còn ${missing} câu/bài chưa trả lời hoặc chưa chấm. Vẫn nộp?<div class="row" style="margin-top:8px"><button class="btn small" data-test-submit data-sure="1">Nộp</button></div></div>`; return; }
+    submitTest(a); renderTest(); renderMeta(); return;
+  }
+  if (!W) return;
+  const e = EX[W.id], st = exS(e.id);
+  if (d.opt != null) return answerQuiz(e, st, Number(d.opt));
+  if (d.stab != null) { W.stuckTab = Number(d.stab); return renderEx(); }
+  if (d.free === 'hint') { W.freeHints = (W.freeHints ?? (st.hints || 0)) + 1; st.hints = Math.max(st.hints || 0, W.freeHints); save(); return renderEx(); }
+  if (d.free === 'sol') { W.freeSol = !W.freeSol; return renderEx(); }
+  if (d.help) {
+    const nH = (e.hints || []).length;
+    const hs0 = W.review ? W.rv : st;
+    const map = { hint: { label: `Gợi ý ${hs0.hints + 1}`, cost: hs0.hints === 0 ? 'trừ 20% điểm' : 'trừ thêm 10% điểm' }, lesson: { label: 'bài giảng', cost: 'trừ 20% điểm' }, sol: { label: 'lời giải', cost: 'đưa điểm về 0' } };
+    W.confirm = { k: d.help, ...map[d.help] }; void nH; return renderEx();
+  }
+  if ('helpNo' in d) { W.confirm = null; return renderEx(); }
+  if ('helpYes' in d) {
+    const k = W.confirm.k; W.confirm = null;
+    const hs = W.review ? W.rv : st;
+    if (k === 'hint') hs.hints = (hs.hints || 0) + 1;
+    if (k === 'lesson') { hs.lessonOpen = true; const l = LS[e.lesson]; setTimeout(() => modal(l.title, `<div class="md">${md(l.md)}</div>`), 0); }
+    if (k === 'sol') hs.solution = true;
+    if (W.review) W.reviewHelp = true;
+    if (st.status !== 'done') st.status = 'doing';
+    save(); return renderEx();
+  }
+  if ('copyStuck' in d) return copyText(stuckPrompt(e), 'Đã sao chép — dán vào chat Claude');
+  if ('claude' in d) return copyText(claudePrompt(e), 'Đã sao chép — dán vào chat Claude để được chấm');
+  if ('copyCode' in d) return copyText($('#code').value, 'Đã sao chép code');
+  if ('resetCode' in d) { st.code = e.starter || ''; save(); return renderEx(); }
+  if ('compare' in d) { st.out = $('#out').value; W.cmp = compareOut(st.out, e.expect); if (st.status !== 'done') st.status = 'doing'; st.attempts = (st.attempts || 0) + (W.cmp.ok ? 0 : 1); save(); return renderEx(); }
+  if ('finish' in d) { if (W.review && W.cmp && !W.cmp.ok) W.reviewWrong = true; return finishEx(e); }
+  if ('taskDone' in d) return finishEx(e);
+});
+function answerQuiz(e, st, i) {
+  const hw = isHW(e);
+  if (i === e.answer) {
+    if (W.review) { W.qDone = true; W.reviewWrong = (W.wrong || []).length > 0; finishEx(e); return; }
+    const qp = hw ? (st.quizWrong === 1 ? .5 : 0) : 0;
+    W.wrongMsg = ''; finishEx(e, { quizPenalty: qp }); return;
+  }
+  W.wrong = [...(W.wrong || []), i];
+  if (W.review) { W.reviewWrong = true; W.wrongMsg = 'Chưa đúng, thử lại.'; return renderEx(); }
+  st.quizWrong = (st.quizWrong || 0) + 1; st.attempts = (st.attempts || 0) + 1; st.status = 'doing';
+  if (hw && st.quizWrong >= 2) { W.wrongMsg = 'Sai lần thứ hai — đáp án đúng được đánh dấu bên trên. Bài tính 0 điểm và sẽ quay lại ở lượt ôn.'; save(); finishEx(e, { forceZero: true }); return; }
+  W.wrongMsg = hw ? 'Chưa đúng. Còn 1 lần thử (nếu đúng ở lần này, bài được một nửa số điểm).' : 'Chưa đúng, đọc lại đoạn code và thử đáp án khác.';
+  save(); renderEx();
+}
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (W && t.id === 'code') { const st = exS(W.id); if (W.review) st.reviewCode = t.value; else st.code = t.value; if (st.status === 'new') st.status = 'doing'; st.savedAt = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); const s = $('#saved-at'); if (s) s.textContent = 'Đã lưu ' + st.savedAt; save(); }
+  if (W && t.id === 'out') { exS(W.id).out = t.value; save(); }
+  if (W && t.dataset.note) { const st = exS(W.id); (st.note ||= {})[t.dataset.note] = t.value; save(); }
+  if (t.dataset.tcode) { const a = testStatus().attempt; a.codeText[t.dataset.tcode] = t.value; save(); }
+  if (t.id === 'set-name') { S.settings.name = t.value; save(); }
+});
+document.addEventListener('change', async ev => {
+  const t = ev.target;
+  if (W && t.id === 'ran') { const st = exS(W.id); if (W.review) W.ran = t.checked; else st.ran = t.checked; save(); const f = $('[data-finish]'); if (f) f.disabled = !((t.checked || W.cmp?.ok) && (st.status !== 'done' || W.review)); return; }
+  if (W && t.id === 'claude-ok') { exS(W.id).claude = t.checked; save(); return; }
+  if (W && t.dataset.step != null) { const st = exS(W.id); (st.steps ||= [])[Number(t.dataset.step)] = t.checked; if (st.status === 'new') st.status = 'doing'; save(); const f = $('[data-task-done]'); if (f) f.disabled = !(EX[W.id].steps.every((_, i) => st.steps[i]) && st.status !== 'done'); return; }
+  if (t.dataset.tscore) { const a = testStatus().attempt; a.codeScore[t.dataset.tscore] = t.value; save(); return; }
+  if (t.id === 'set-time') { S.settings.reminder = t.value || '20:00'; S.notified = ''; save(); }
+  if (t.id === 'set-theme') { S.settings.theme = t.value; applyTheme(); save(); }
+  if (t.id === 'set-notify') {
+    if (t.checked && typeof Notification !== 'undefined' && Notification.permission !== 'granted') {
+      try { const p = await Notification.requestPermission(); if (p !== 'granted') { t.checked = false; toast('Trình duyệt không cho phép thông báo'); } } catch (e) { t.checked = false; }
+    }
+    S.settings.notify = t.checked; save();
+  }
+  if (t.id === 'import-file' && t.files[0]) { importData(await t.files[0].text()); t.value = ''; }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && !$('#modal').hidden) closeModal();
+  if (ev.key === 'Tab' && ev.target.classList?.contains('code') && !ev.shiftKey) {
+    ev.preventDefault(); const t = ev.target, s = t.selectionStart;
+    t.value = t.value.slice(0, s) + '    ' + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 4;
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && W) { const f = $('[data-finish]:not(:disabled)'); if (f) f.click(); }
+});
+$('#modal').addEventListener('click', ev => { if (ev.target.id === 'modal') closeModal(); });
+function exportText() { return JSON.stringify({ app: 'luyen-csharp', exportedAt: new Date().toISOString(), state: S }, null, 1); }
+function importData(txt) {
+  try {
+    const j = JSON.parse(txt); if (j.app !== 'luyen-csharp' || !j.state) throw new Error('sai');
+    S = Object.assign(blank(), j.state); save(true); applyTheme(); toast('Đã nhập tiến độ'); $('#backup-box').innerHTML = ''; route();
+  } catch (e) { toast('Dữ liệu không hợp lệ — hãy dùng file xuất từ Luyện C#'); }
+}
+
+/* ---------- Khoi dong ---------- */
+async function boot() {
+  applyTheme(); flash();
+  try {
+    const r = await fetch('data/lessons.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    D = await r.json();
+  } catch (e) {
+    $('#v-today').innerHTML = '<div class="notice warn">Không tải được dữ liệu bài học (data/lessons.json). Nếu bạn mở file trực tiếp trên máy, hãy chạy qua một web server hoặc mở bản đã deploy.</div>'; return;
+  }
+  for (const L of D.levels) LV[L.n] = L;
+  for (const l of D.lessons) LS[l.id] = l;
+  for (const e of D.exercises) EX[e.id] = e;
+  if (S.learnLevel == null || !LV[S.learnLevel]) S.learnLevel = currentLevel();
+  window.addEventListener('hashchange', route);
+  route();
+  setInterval(() => { tickCountdown(); checkReminder(); }, 30e3);
+  checkReminder();
+  // doi ngay luc nua dem khi tab van mo
+  let dayNow = today();
+  setInterval(() => { if (today() !== dayNow) { dayNow = today(); if (!W) route(); } }, 60e3);
+}
+boot();
+}

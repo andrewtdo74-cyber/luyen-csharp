@@ -1,0 +1,1826 @@
+=== LEVEL 13 | Exception & file | Chương trình không sập khi gặp dữ liệu xấu, lưu và đọc dữ liệu từ file
+--- LESSON t13a | try / catch / finally — bắt lỗi khi chạy
+## Mục tiêu
+Viết chương trình không bị dừng đột ngột khi người dùng nhập sai hoặc khi phép tính không thực hiện được.
+
+## Ví dụ
+```csharp
+try
+{
+    Console.WriteLine("A");
+    int n = int.Parse("abc");
+    Console.WriteLine("B");
+}
+catch (FormatException)
+{
+    Console.WriteLine("C");
+}
+finally
+{
+    Console.WriteLine("D");
+}
+Console.WriteLine("E");
+```
+**Đoán trước:** chữ nào được in, chữ nào bị bỏ qua?
+
+:::reveal Xem kết quả
+```text
+A
+C
+D
+E
+```
+`int.Parse("abc")` ném lỗi, nên dòng in `B` bị bỏ qua và máy nhảy thẳng vào `catch`.
+:::
+
+## Giải thích
+- **Exception** là lỗi xảy ra *khi đang chạy* (khác lỗi gạch đỏ lúc viết code). Không bắt thì chương trình dừng và in chữ đỏ.
+- `try { ... }` bọc đoạn code có thể lỗi. Khi lỗi xảy ra, phần còn lại của `try` bị bỏ qua.
+- `catch (KieuLoi)` chỉ bắt đúng loại lỗi ghi trong ngoặc. Có thể viết nhiều `catch` liên tiếp.
+- `finally` **luôn chạy**, dù có lỗi hay không — hợp để dọn dẹp, in "kết thúc".
+
+| Lỗi hay gặp | Khi nào |
+|---|---|
+| `FormatException` | `int.Parse` gặp chữ |
+| `DivideByZeroException` | chia số nguyên cho 0 |
+| `IndexOutOfRangeException` | vượt chỉ số mảng |
+| `NullReferenceException` | dùng biến đang là `null` |
+
+`catch (Exception ex)` bắt **mọi** lỗi, xem chi tiết bằng `ex.Message`. Chỉ dùng khi thật sự không biết trước loại lỗi.
+
+## Thử thay đổi
+1. Đổi `"abc"` thành `"12"`: chữ nào được in bây giờ?
+2. Xóa khối `catch`, giữ `finally`: chương trình có còn sập không?
+--- LESSON t13b | Tự ném lỗi và tạo loại lỗi riêng
+## Mục tiêu
+Cho class tự báo lỗi khi nhận dữ liệu vô lý, thay vì lặng lẽ lưu giá trị sai.
+
+## Ví dụ
+```csharp
+try
+{
+    SetAge(-3);
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"Loi: {ex.Message}");
+}
+
+static void SetAge(int age)
+{
+    if (age < 0) throw new ArgumentException("Tuoi khong the am");
+    Console.WriteLine($"Tuoi: {age}");
+}
+```
+:::reveal Xem kết quả
+```text
+Loi: Tuoi khong the am
+```
+:::
+
+## Giải thích
+- `throw new ArgumentException("...")` **ném** lỗi: hàm dừng ngay, lỗi bay ra chỗ gọi hàm và được `catch` ở đó.
+- Tự tạo loại lỗi riêng bằng cách kế thừa `Exception` (bạn đã học kế thừa ở Level 12):
+```csharp
+class InsufficientFundsException : Exception
+{
+    public InsufficientFundsException(string message) : base(message) { }
+}
+```
+- Đặt tên lỗi riêng kết thúc bằng `Exception` để ai đọc cũng hiểu.
+
+## Thử thay đổi
+Bọc lệnh `SetAge(20)` và `SetAge(-1)` trong cùng một `try`. Dòng nào được in?
+--- LESSON t13c | Đọc và ghi file văn bản
+## Mục tiêu
+Lưu dữ liệu ra file để lần chạy sau vẫn còn, rồi đọc lại.
+
+## Ví dụ
+```csharp
+string path = "ghi-chu.txt";
+File.WriteAllText(path, "Dong 1\n");
+File.AppendAllText(path, "Dong 2\n");
+string[] lines = File.ReadAllLines(path);
+Console.WriteLine($"Co {lines.Length} dong");
+Console.WriteLine(File.Exists("khong-co.txt"));
+```
+:::reveal Xem kết quả
+```text
+Co 2 dong
+False
+```
+:::
+
+## Giải thích
+| Lệnh | Làm gì |
+|---|---|
+| `File.WriteAllText(path, text)` | ghi đè cả file bằng `text` |
+| `File.WriteAllLines(path, mang)` | ghi đè, mỗi phần tử một dòng |
+| `File.AppendAllText(path, text)` | ghi thêm vào cuối file |
+| `File.ReadAllText(path)` | đọc cả file thành một chuỗi |
+| `File.ReadAllLines(path)` | đọc thành mảng, mỗi dòng một phần tử |
+| `File.Exists(path)` | file có tồn tại không |
+
+:::tip File được tạo ở đâu?
+Chạy trong Rider, đường dẫn ngắn như `"ghi-chu.txt"` nằm trong thư mục `bin/Debug/net10.0` của project. Muốn xem file: chuột phải project → **Open In → Explorer**, rồi vào thư mục đó.
+:::
+
+:::tip Đọc số thập phân từ file
+Máy đặt vùng Việt Nam hiểu `8.5` là "85" hoặc báo lỗi. Khi đọc số từ file, luôn dùng định dạng chung:
+```csharp
+using System.Globalization;
+double.TryParse("8.5", NumberStyles.Float, CultureInfo.InvariantCulture, out double d);
+```
+:::
+
+## Thử thay đổi
+1. Chạy ví dụ hai lần. Vì sao số dòng vẫn là 2 mà không thành 4?
+2. Đọc `"khong-co.txt"` bằng `File.ReadAllText` mà không kiểm tra `File.Exists` — lỗi gì xuất hiện?
+--- LESSON t13d | Lưu đối tượng bằng JSON
+## Mục tiêu
+Lưu cả danh sách đối tượng (ví dụ danh bạ) ra file và nạp lại đúng như cũ.
+
+## Ví dụ
+```csharp
+using System.Text.Json;
+
+var p = new Contact { Name = "An", Phone = "0901" };
+string json = JsonSerializer.Serialize(p);
+Console.WriteLine(json);
+var back = JsonSerializer.Deserialize<Contact>(json);
+Console.WriteLine(back?.Name);
+
+class Contact
+{
+    public string Name { get; set; } = "";
+    public string Phone { get; set; } = "";
+}
+```
+:::reveal Xem kết quả
+```text
+{"Name":"An","Phone":"0901"}
+An
+```
+:::
+
+## Giải thích
+- **JSON** là định dạng văn bản lưu dữ liệu có cấu trúc, dễ đọc bằng mắt và dùng rộng rãi.
+- `JsonSerializer.Serialize(doiTuong)` → chuỗi JSON. `JsonSerializer.Deserialize<Kieu>(chuoi)` → đối tượng.
+- Class cần **property public có `get; set;`** để JSON đọc/ghi được.
+- Kết hợp với `File.WriteAllText` / `File.ReadAllText` để lưu ra file.
+--- EX 13.1 | code | t13a | Chia an toàn | 1 | g
+TASK:
+Nhập hai số nguyên a và b, in `a / b = ...`. Dùng `try/catch` để: nhập chữ thì in `Phai nhap so nguyen`, chia cho 0 thì in `Khong chia duoc cho 0`. Chạy thử 3 lần: `10` và `3`, `10` và `0`, `abc` và `2`.
+EXPECT:
+a = [[10]]
+b = [[0]]
+Khong chia duoc cho 0
+HINT:
+Đặt cả hai lệnh `int.Parse` và phép chia vào trong `try`.
+HINT:
+Viết hai khối `catch (FormatException)` và `catch (DivideByZeroException)` nối tiếp.
+SOL:
+Console.Write("a = ");
+string sa = Console.ReadLine();
+Console.Write("b = ");
+string sb = Console.ReadLine();
+try
+{
+    int a = int.Parse(sa);
+    int b = int.Parse(sb);
+    Console.WriteLine($"a / b = {a / b}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Phai nhap so nguyen");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Khong chia duoc cho 0");
+}
+--- EX 13.2 | read | t13a | Đọc code: finally luôn chạy | 2 | h
+Q:
+Chương trình in ra gì (trên một dòng)?
+CODE:
+try
+{
+    Console.Write("A");
+    int x = int.Parse("abc");
+    Console.Write("X");
+}
+catch (FormatException)
+{
+    Console.Write("B");
+}
+finally
+{
+    Console.Write("C");
+}
+Console.Write("D");
+OPT: ABCD
+OPT: AXBCD
+OPT: ABD
+OPT: AXCD
+ANS: 1
+WHY:
+`A` in xong thì `int.Parse("abc")` ném lỗi, nên `X` bị bỏ qua. Máy vào `catch` in `B`, sau đó `finally` luôn chạy in `C`, rồi chương trình chạy tiếp in `D`.
+--- EX 13.3 | fix | t13a | Sửa lỗi: catch không bắt được | 2 | h
+TASK:
+Nhập `abc` thì chương trình vẫn sập với chữ đỏ dù đã có `try/catch`. Tìm nguyên nhân và sửa để in `Du lieu khong hop le` (nhập `0` vẫn phải in `Khong chia duoc cho 0`).
+STARTER:
+Console.Write("Nhap so: ");
+string s = Console.ReadLine();
+try
+{
+    int n = int.Parse(s);
+    Console.WriteLine($"100 / {n} = {100 / n}");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Khong chia duoc cho 0");
+}
+EXPECT:
+Nhap so: [[abc]]
+Du lieu khong hop le
+HINT:
+Đọc tên lỗi trong chữ đỏ khi nhập `abc`. Khối `catch` hiện có bắt loại lỗi nào?
+SOL:
+Console.Write("Nhap so: ");
+string s = Console.ReadLine();
+try
+{
+    int n = int.Parse(s);
+    Console.WriteLine($"100 / {n} = {100 / n}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Du lieu khong hop le");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Khong chia duoc cho 0");
+}
+--- EX 13.4 | code | t13b | Tuổi không được âm | 1 | g
+TASK:
+Tạo class `Person` có property `Age` (chỉ đọc từ bên ngoài) và method `SetAge(int age)`: tuổi âm thì `throw new ArgumentException("Tuoi khong the am")`. Code chính gọi `SetAge(25)`, in tuổi, rồi gọi `SetAge(-3)` và bắt lỗi để in thông báo.
+STARTER:
+var p = new Person();
+try
+{
+    p.SetAge(25);
+    Console.WriteLine($"Tuoi: {p.Age}");
+    p.SetAge(-3);
+    Console.WriteLine("Dong nay khong duoc in");
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"Loi: {ex.Message}");
+}
+
+// Viet class Person o day
+EXPECT:
+Tuoi: 25
+Loi: Tuoi khong the am
+HINT:
+`public int Age { get; private set; }` — bên ngoài chỉ đọc được.
+SOL:
+var p = new Person();
+try
+{
+    p.SetAge(25);
+    Console.WriteLine($"Tuoi: {p.Age}");
+    p.SetAge(-3);
+    Console.WriteLine("Dong nay khong duoc in");
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"Loi: {ex.Message}");
+}
+
+class Person
+{
+    public int Age { get; private set; }
+    public void SetAge(int age)
+    {
+        if (age < 0) throw new ArgumentException("Tuoi khong the am");
+        Age = age;
+    }
+}
+--- EX 13.5 | code | t13b | Lỗi riêng: không đủ tiền | 2 | h
+TASK:
+Tạo loại lỗi `InsufficientFundsException` (kế thừa `Exception`) với thông báo `Khong du tien: con <so du>, can rut <so tien>`. Class `Account` có `Withdraw(decimal amount)` ném lỗi này khi rút quá số dư. Code chính đã có sẵn, chỉ cần viết hai class.
+STARTER:
+var acc = new Account(300);
+try
+{
+    acc.Withdraw(100);
+    Console.WriteLine($"Rut 100, con {acc.Balance}");
+    acc.Withdraw(500);
+}
+catch (InsufficientFundsException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+finally
+{
+    Console.WriteLine("Ket thuc giao dich");
+}
+EXPECT:
+Rut 100, con 200
+Khong du tien: con 200, can rut 500
+Ket thuc giao dich
+HINT:
+Constructor của lỗi riêng chuyển thông báo cho class cha: `: base($"Khong du tien: con {balance}, can rut {amount}")`.
+HINT:
+Trong `Withdraw`: `if (amount > Balance) throw new InsufficientFundsException(Balance, amount);`
+SOL:
+var acc = new Account(300);
+try
+{
+    acc.Withdraw(100);
+    Console.WriteLine($"Rut 100, con {acc.Balance}");
+    acc.Withdraw(500);
+}
+catch (InsufficientFundsException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+finally
+{
+    Console.WriteLine("Ket thuc giao dich");
+}
+
+class InsufficientFundsException : Exception
+{
+    public InsufficientFundsException(decimal balance, decimal amount)
+        : base($"Khong du tien: con {balance}, can rut {amount}") { }
+}
+
+class Account
+{
+    public decimal Balance { get; private set; }
+    public Account(decimal start) { Balance = start; }
+    public void Withdraw(decimal amount)
+    {
+        if (amount > Balance) throw new InsufficientFundsException(Balance, amount);
+        Balance -= amount;
+    }
+}
+--- EX 13.6 | code | t13c | Nhật ký học tập | 1 | g
+TASK:
+Ghi 2 dòng vào file `nhat-ky.txt` bằng `File.WriteAllLines`, ghi thêm dòng thứ 3 bằng `File.AppendAllText`, sau đó đọc lại và in có đánh số.
+EXPECT:
+File co 3 dong:
+1. Hoc try/catch
+2. Hoc doc ghi file
+3. On tap Level 12
+HINT:
+`File.AppendAllText(path, "On tap Level 12" + Environment.NewLine);` — nhớ thêm xuống dòng ở cuối.
+SOL:
+string path = "nhat-ky.txt";
+File.WriteAllLines(path, new[] { "Hoc try/catch", "Hoc doc ghi file" });
+File.AppendAllText(path, "On tap Level 12" + Environment.NewLine);
+string[] lines = File.ReadAllLines(path);
+Console.WriteLine($"File co {lines.Length} dong:");
+for (int i = 0; i < lines.Length; i++)
+    Console.WriteLine($"{i + 1}. {lines[i]}");
+--- EX 13.7 | code | t13c | Đọc file điểm, bỏ qua dòng lỗi | 2 | h
+TASK:
+Dòng đầu trong code khởi đầu tạo sẵn file `diem.csv` gồm 4 dòng, trong đó có 2 dòng lỗi. Đọc file, in từng điểm hợp lệ, in `Bo qua dong loi: ...` với dòng lỗi, cuối cùng in thống kê. Đọc số bằng `CultureInfo.InvariantCulture` (xem mẹo trong bài giảng).
+STARTER:
+using System.Globalization;
+
+File.WriteAllLines("diem.csv", new[] { "An,8.5", "Binh,abc", "Chi,7", "Dung" });
+// Doc file diem.csv o day
+EXPECT:
+An: 8.5
+Bo qua dong loi: Binh,abc
+Chi: 7
+Bo qua dong loi: Dung
+Hop le: 2, loi: 2, trung binh: 7.75
+HINT:
+Mỗi dòng: `line.Split(',')`. Dòng hợp lệ khi có đúng 2 phần và phần thứ hai chuyển được thành số.
+HINT:
+`double.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double d)`
+SOL:
+using System.Globalization;
+
+File.WriteAllLines("diem.csv", new[] { "An,8.5", "Binh,abc", "Chi,7", "Dung" });
+double sum = 0;
+int ok = 0, bad = 0;
+foreach (string line in File.ReadAllLines("diem.csv"))
+{
+    string[] p = line.Split(',');
+    if (p.Length == 2 && double.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double d))
+    {
+        Console.WriteLine($"{p[0]}: {d}");
+        sum += d;
+        ok++;
+    }
+    else
+    {
+        Console.WriteLine($"Bo qua dong loi: {line}");
+        bad++;
+    }
+}
+Console.WriteLine($"Hop le: {ok}, loi: {bad}, trung binh: {sum / ok:F2}");
+--- EX 13.8 | project | t13c | Dự án thư viện · Mốc 4: Lưu thư viện thật | 3 | h,key
+TASK:
+Tạo class `Book` (Title, Author, IsBorrowed). Chương trình:
+1. Nếu file `thu-vien.txt` đã có: nạp từng dòng dạng `Ten|Tac gia|1` (1 = đang mượn, 0 = có sẵn) và in `Da nap N sach tu file.`
+2. Nếu chưa có file: in `Chua co file, tao du lieu mau.` và tạo 2 sách mẫu như kết quả bên dưới.
+3. In danh sách sách, ghi lại toàn bộ vào file, in `Da luu thu vien.`
+
+Kết quả bên dưới là **lần chạy đầu**. Chạy lần thứ hai phải thấy `Da nap 2 sach tu file.` — đó là bằng chứng dữ liệu đã được lưu.
+EXPECT:
+Chua co file, tao du lieu mau.
+Clean Code - Robert Martin (co san)
+Refactoring - Martin Fowler (dang muon)
+Da luu thu vien.
+HINT:
+Tách việc thành 3 phần: nạp (hoặc tạo mẫu), in, lưu. Viết và chạy thử từng phần một.
+HINT:
+Đọc một dòng: `string[] p = line.Split('|');` rồi `new Book(p[0], p[1], p[2] == "1")`.
+HINT:
+Ghi: tạo `List<string>`, mỗi sách thêm `$"{b.Title}|{b.Author}|{(b.IsBorrowed ? 1 : 0)}"`, rồi `File.WriteAllLines`.
+SOL:
+string path = "thu-vien.txt";
+var books = new List<Book>();
+if (File.Exists(path))
+{
+    foreach (string line in File.ReadAllLines(path))
+    {
+        string[] p = line.Split('|');
+        if (p.Length == 3) books.Add(new Book(p[0], p[1], p[2] == "1"));
+    }
+    Console.WriteLine($"Da nap {books.Count} sach tu file.");
+}
+else
+{
+    Console.WriteLine("Chua co file, tao du lieu mau.");
+    books.Add(new Book("Clean Code", "Robert Martin", false));
+    books.Add(new Book("Refactoring", "Martin Fowler", true));
+}
+foreach (var b in books)
+    Console.WriteLine(b);
+var lines = new List<string>();
+foreach (var b in books)
+    lines.Add($"{b.Title}|{b.Author}|{(b.IsBorrowed ? 1 : 0)}");
+File.WriteAllLines(path, lines);
+Console.WriteLine("Da luu thu vien.");
+
+class Book
+{
+    public string Title { get; }
+    public string Author { get; }
+    public bool IsBorrowed { get; set; }
+    public Book(string title, string author, bool isBorrowed)
+    {
+        Title = title; Author = author; IsBorrowed = isBorrowed;
+    }
+    public override string ToString() => $"{Title} - {Author} ({(IsBorrowed ? "dang muon" : "co san")})";
+}
+--- EX 13.9 | code | t13d | Danh bạ JSON | 3 | h
+TASK:
+Tạo danh sách 2 liên hệ (class `Contact` có `Name`, `Phone`), lưu ra `contacts.json` bằng `JsonSerializer`, rồi đọc lại từ file và in ra.
+EXPECT:
+Da luu 2 lien he
+An - 0901
+Binh - 0912
+HINT:
+Ghi: `File.WriteAllText("contacts.json", JsonSerializer.Serialize(contacts));`
+HINT:
+Đọc: `JsonSerializer.Deserialize<List<Contact>>(File.ReadAllText("contacts.json"))`. Kết quả có thể là `null`, dùng `?? new List<Contact>()`.
+SOL:
+using System.Text.Json;
+
+var contacts = new List<Contact>
+{
+    new Contact { Name = "An", Phone = "0901" },
+    new Contact { Name = "Binh", Phone = "0912" }
+};
+File.WriteAllText("contacts.json", JsonSerializer.Serialize(contacts));
+Console.WriteLine($"Da luu {contacts.Count} lien he");
+var loaded = JsonSerializer.Deserialize<List<Contact>>(File.ReadAllText("contacts.json")) ?? new List<Contact>();
+foreach (var c in loaded)
+    Console.WriteLine($"{c.Name} - {c.Phone}");
+
+class Contact
+{
+    public string Name { get; set; } = "";
+    public string Phone { get; set; } = "";
+}
+
+=== LEVEL 14 | Delegate, lambda, LINQ | Truyền hàm như dữ liệu và xử lý danh sách ngắn gọn bằng LINQ
+--- LESSON t14a | Func, Action và lambda
+## Mục tiêu
+Lưu một hàm vào biến và truyền hàm vào hàm khác — nền tảng của LINQ.
+
+## Ví dụ
+```csharp
+Func<int, int> doubleIt = x => x * 2;
+Action<string> hello = name => Console.WriteLine($"Chao {name}");
+
+Console.WriteLine(doubleIt(5));
+hello("Binh");
+Console.WriteLine(Apply(doubleIt, 7));
+Console.WriteLine(Apply(x => x + 100, 7));
+
+static int Apply(Func<int, int> f, int value) => f(value);
+```
+**Đoán trước** 4 dòng in ra.
+
+:::reveal Xem kết quả
+```text
+10
+Chao Binh
+14
+107
+```
+:::
+
+## Giải thích
+- **Lambda** là hàm viết gọn không cần tên: `x => x * 2` đọc là "x thành x nhân 2". Nhiều tham số: `(a, b) => a + b`.
+- `Func<vao, ra>`: biến chứa hàm **có trả về**. `Func<int, int>` nhận int, trả int; `Func<int, int, bool>` nhận 2 int, trả bool.
+- `Action<vao>`: biến chứa hàm **không trả về** (void).
+- Hàm nhận `Func` làm tham số thì ai gọi cũng có thể "cắm" hành vi khác vào — giống `Apply` ở trên.
+--- LESSON t14b | LINQ — lọc, biến đổi, sắp xếp, thống kê
+## Mục tiêu
+Thay các vòng lặp lọc/tính toán quen thuộc bằng một chuỗi lệnh ngắn, dễ đọc.
+
+## Ví dụ: cùng một việc, hai cách
+```csharp
+var scores = new List<int> { 7, 9, 4, 10, 6 };
+
+// Cach 1: vong lap
+var high1 = new List<int>();
+foreach (int s in scores)
+    if (s >= 7) high1.Add(s);
+
+// Cach 2: LINQ
+var high2 = scores.Where(s => s >= 7).ToList();
+
+Console.WriteLine(string.Join(" ", high1));
+Console.WriteLine(string.Join(" ", high2));
+```
+:::reveal Xem kết quả
+```text
+7 9 10
+7 9 10
+```
+:::
+
+## Các lệnh hay dùng
+| Lệnh | Làm gì | Ví dụ |
+|---|---|---|
+| `Where` | lọc | `.Where(s => s >= 7)` |
+| `Select` | biến đổi từng phần tử | `.Select(s => s * 10)` |
+| `OrderBy` / `OrderByDescending` | sắp xếp | `.OrderBy(p => p.Price)` |
+| `ThenBy` | sắp xếp phụ khi bằng nhau | `.ThenBy(p => p.Name)` |
+| `First` / `FirstOrDefault` | phần tử đầu (thỏa điều kiện) | `.First(s => s > 8)` |
+| `Any` | có phần tử nào thỏa không | `.Any(s => s < 5)` |
+| `Count`, `Sum`, `Average`, `Max`, `Min` | thống kê | `.Sum(o => o.Amount)` |
+| `ToList()` | chốt kết quả thành List | |
+
+:::stuck Lỗi "Sequence contains no matching element"
+`First` không tìm thấy phần tử nào thỏa điều kiện thì ném lỗi. Kiểm tra trước bằng `Any`, hoặc lọc bằng `Where(...).ToList()` rồi xem `Count`.
+:::
+
+## Thử thay đổi
+Thêm `.OrderByDescending(s => s)` trước `.ToList()` — thứ tự in thay đổi thế nào?
+--- LESSON t14c | GroupBy và thực thi trễ
+## Mục tiêu
+Gom nhóm dữ liệu (ví dụ sản phẩm theo danh mục) và hiểu khi nào LINQ thực sự chạy.
+
+## Ví dụ
+```csharp
+var words = new List<string> { "an", "anh", "binh", "bao", "chi" };
+var groups = words.GroupBy(w => w[0]).OrderBy(g => g.Key);
+foreach (var g in groups)
+    Console.WriteLine($"{g.Key}: {g.Count()} tu - {string.Join(", ", g)}");
+```
+:::reveal Xem kết quả
+```text
+a: 2 tu - an, anh
+b: 2 tu - binh, bao
+c: 1 tu - chi
+```
+:::
+
+## Giải thích
+- `GroupBy(khoa)` chia danh sách thành các nhóm; mỗi nhóm có `Key` và bản thân nó là một danh sách để `Count()`, `Sum()`...
+- **Thực thi trễ**: `Where`, `Select`, `OrderBy`, `GroupBy` chỉ là *công thức*. Công thức chỉ chạy khi bạn duyệt `foreach`, gọi `Count()`, `ToList()`... Nếu danh sách gốc thay đổi trước đó, kết quả sẽ phản ánh thay đổi.
+- Muốn "chụp" kết quả tại một thời điểm: gọi `.ToList()` ngay.
+--- EX 14.1 | quiz | t14a | Lambda cơ bản | 1 | g
+Q:
+In ra gì?
+CODE:
+Func<int, int> f = x => x * 3 + 1;
+Console.WriteLine(f(4));
+OPT: 12
+OPT: 13
+OPT: 16
+OPT: 4
+ANS: 2
+WHY:
+Gọi `f(4)` nghĩa là thay x bằng 4: 4 × 3 + 1 = 13.
+--- EX 14.2 | code | t14a | Hàm Map tự viết | 2 | g
+TASK:
+Tạo biến `square` kiểu `Func<int, int>` (bình phương) và `greet` kiểu `Action<string>` (in lời chào). Viết hàm `Map(int[] a, Func<int, int> f)` trả về mảng mới, mỗi phần tử đã qua `f`.
+STARTER:
+// Tao bien square va greet o day
+
+greet("An");
+int[] nums = { 1, 2, 3, 4 };
+Console.WriteLine(string.Join(" ", Map(nums, square)));
+Console.WriteLine(string.Join(" ", Map(nums, x => x + 10)));
+
+// Viet ham Map o day
+EXPECT:
+Xin chao An
+1 4 9 16
+11 12 13 14
+HINT:
+`Func<int, int> square = x => x * x;`
+HINT:
+Trong `Map`: tạo `int[] r = new int[a.Length];`, gán `r[i] = f(a[i]);` cho từng i.
+SOL:
+Func<int, int> square = x => x * x;
+Action<string> greet = name => Console.WriteLine($"Xin chao {name}");
+
+greet("An");
+int[] nums = { 1, 2, 3, 4 };
+Console.WriteLine(string.Join(" ", Map(nums, square)));
+Console.WriteLine(string.Join(" ", Map(nums, x => x + 10)));
+
+static int[] Map(int[] a, Func<int, int> f)
+{
+    int[] r = new int[a.Length];
+    for (int i = 0; i < a.Length; i++)
+        r[i] = f(a[i]);
+    return r;
+}
+--- EX 14.3 | code | t14a | Áp dụng hai lần | 2 | h
+TASK:
+Viết hàm `ApplyTwice(Func<int, int> f, int x)` trả về `f(f(x))`. Code chính đã có sẵn.
+STARTER:
+Console.WriteLine(ApplyTwice(x => x + 3, 10));
+Console.WriteLine(ApplyTwice(x => x * 2, 5));
+Console.WriteLine(ApplyTwice(x => x * x, 3));
+EXPECT:
+16
+20
+81
+HINT:
+Kết quả lần áp dụng thứ nhất là đầu vào của lần thứ hai.
+SOL:
+Console.WriteLine(ApplyTwice(x => x + 3, 10));
+Console.WriteLine(ApplyTwice(x => x * 2, 5));
+Console.WriteLine(ApplyTwice(x => x * x, 3));
+
+static int ApplyTwice(Func<int, int> f, int x) => f(f(x));
+--- EX 14.4 | code | t14b | Lọc và biến đổi | 1 | g
+TASK:
+Với danh sách cho sẵn, dùng LINQ: lấy các số chẵn nhân 10; kiểm tra có số nào lớn hơn 30 không; tìm số đầu tiên lớn hơn 10.
+STARTER:
+var nums = new List<int> { 5, 12, 7, 20, 33, 8 };
+EXPECT:
+120, 200, 80
+Co so lon hon 30? True
+So dau tien > 10: 12
+HINT:
+`nums.Where(n => n % 2 == 0).Select(n => n * 10).ToList()` rồi in bằng `string.Join(", ", ...)`.
+SOL:
+var nums = new List<int> { 5, 12, 7, 20, 33, 8 };
+var result = nums.Where(n => n % 2 == 0).Select(n => n * 10).ToList();
+Console.WriteLine(string.Join(", ", result));
+Console.WriteLine($"Co so lon hon 30? {nums.Any(n => n > 30)}");
+Console.WriteLine($"So dau tien > 10: {nums.First(n => n > 10)}");
+--- EX 14.5 | code | t14b | Sắp xếp sản phẩm | 2 | h
+TASK:
+Sắp xếp sản phẩm theo giá tăng dần; hai sản phẩm cùng giá thì xếp theo tên. In từng sản phẩm, sau đó in tên sản phẩm đắt nhất.
+STARTER:
+var products = new List<Product>
+{
+    new Product("Ban phim", "Phu kien", 450000),
+    new Product("Tai nghe", "Phu kien", 250000),
+    new Product("Man hinh", "Thiet bi", 3200000),
+    new Product("Chuot", "Phu kien", 250000)
+};
+
+class Product
+{
+    public string Name { get; }
+    public string Category { get; }
+    public decimal Price { get; }
+    public Product(string name, string category, decimal price)
+    {
+        Name = name; Category = category; Price = price;
+    }
+}
+EXPECT:
+Chuot - 250,000
+Tai nghe - 250,000
+Ban phim - 450,000
+Man hinh - 3,200,000
+Dat nhat: Man hinh
+HINT:
+`products.OrderBy(p => p.Price).ThenBy(p => p.Name)`
+HINT:
+Đắt nhất: `OrderByDescending(p => p.Price).First().Name`. In giá bằng `{p.Price:N0}`.
+SOL:
+var products = new List<Product>
+{
+    new Product("Ban phim", "Phu kien", 450000),
+    new Product("Tai nghe", "Phu kien", 250000),
+    new Product("Man hinh", "Thiet bi", 3200000),
+    new Product("Chuot", "Phu kien", 250000)
+};
+foreach (var p in products.OrderBy(p => p.Price).ThenBy(p => p.Name))
+    Console.WriteLine($"{p.Name} - {p.Price:N0}");
+Console.WriteLine($"Dat nhat: {products.OrderByDescending(p => p.Price).First().Name}");
+
+class Product
+{
+    public string Name { get; }
+    public string Category { get; }
+    public decimal Price { get; }
+    public Product(string name, string category, decimal price)
+    {
+        Name = name; Category = category; Price = price;
+    }
+}
+--- EX 14.6 | code | t14b | Thống kê đơn hàng | 2 | h,key
+TASK:
+Từ danh sách đơn hàng, dùng LINQ tính: tổng doanh thu của các đơn **đã thanh toán**, trung bình giá trị mỗi đơn (tất cả đơn), đơn lớn nhất, số đơn chưa thanh toán. In số có phân cách hàng nghìn.
+STARTER:
+var orders = new List<Order>
+{
+    new Order("An", 120000, true),
+    new Order("Binh", 450000, false),
+    new Order("Chi", 80000, true),
+    new Order("Dung", 300000, true)
+};
+
+class Order
+{
+    public string Customer { get; }
+    public decimal Amount { get; }
+    public bool Paid { get; }
+    public Order(string customer, decimal amount, bool paid)
+    {
+        Customer = customer; Amount = amount; Paid = paid;
+    }
+}
+EXPECT:
+Tong doanh thu: 500,000
+Trung binh moi don: 237,500
+Don lon nhat: 450,000
+Chua thanh toan: 1 don
+HINT:
+Tổng của đơn đã thanh toán: lọc trước bằng `Where(o => o.Paid)` rồi `Sum(o => o.Amount)`.
+HINT:
+`Count(o => !o.Paid)` đếm có điều kiện mà không cần `Where`.
+SOL:
+var orders = new List<Order>
+{
+    new Order("An", 120000, true),
+    new Order("Binh", 450000, false),
+    new Order("Chi", 80000, true),
+    new Order("Dung", 300000, true)
+};
+Console.WriteLine($"Tong doanh thu: {orders.Where(o => o.Paid).Sum(o => o.Amount):N0}");
+Console.WriteLine($"Trung binh moi don: {orders.Average(o => o.Amount):N0}");
+Console.WriteLine($"Don lon nhat: {orders.Max(o => o.Amount):N0}");
+Console.WriteLine($"Chua thanh toan: {orders.Count(o => !o.Paid)} don");
+
+class Order
+{
+    public string Customer { get; }
+    public decimal Amount { get; }
+    public bool Paid { get; }
+    public Order(string customer, decimal amount, bool paid)
+    {
+        Customer = customer; Amount = amount; Paid = paid;
+    }
+}
+--- EX 14.7 | fix | t14b | Sửa lỗi: First không tìm thấy | 2 | h
+TASK:
+Chương trình sập với lỗi `Sequence contains no matching element`. Sửa để khi không có giá nào trên 1.000.000 thì in thông báo thay vì sập.
+STARTER:
+var prices = new List<decimal> { 250000, 450000, 900000 };
+decimal first = prices.First(p => p > 1000000);
+Console.WriteLine($"San pham dau tien tren 1000000: {first}");
+EXPECT:
+Khong co san pham nao tren 1000000
+HINT:
+Trước khi gọi `First`, hỏi "có phần tử nào thỏa không?" bằng lệnh nào?
+SOL:
+var prices = new List<decimal> { 250000, 450000, 900000 };
+if (prices.Any(p => p > 1000000))
+    Console.WriteLine($"San pham dau tien tren 1000000: {prices.First(p => p > 1000000)}");
+else
+    Console.WriteLine("Khong co san pham nao tren 1000000");
+--- EX 14.8 | code | t14c | Nhóm theo danh mục | 3 | h
+TASK:
+Gom sản phẩm theo danh mục (sắp xếp tên danh mục A→Z). Mỗi danh mục in số sản phẩm và tổng giá.
+STARTER:
+var products = new List<Product>
+{
+    new Product("Ban phim", "Phu kien", 450000),
+    new Product("Tai nghe", "Phu kien", 250000),
+    new Product("Man hinh", "Thiet bi", 3200000),
+    new Product("Chuot", "Phu kien", 250000)
+};
+
+class Product
+{
+    public string Name { get; }
+    public string Category { get; }
+    public decimal Price { get; }
+    public Product(string name, string category, decimal price)
+    {
+        Name = name; Category = category; Price = price;
+    }
+}
+EXPECT:
+Phu kien: 3 san pham, tong 950,000
+Thiet bi: 1 san pham, tong 3,200,000
+HINT:
+`products.GroupBy(p => p.Category).OrderBy(g => g.Key)`
+HINT:
+Trong mỗi nhóm `g`: `g.Key`, `g.Count()`, `g.Sum(p => p.Price)`.
+SOL:
+var products = new List<Product>
+{
+    new Product("Ban phim", "Phu kien", 450000),
+    new Product("Tai nghe", "Phu kien", 250000),
+    new Product("Man hinh", "Thiet bi", 3200000),
+    new Product("Chuot", "Phu kien", 250000)
+};
+foreach (var g in products.GroupBy(p => p.Category).OrderBy(g => g.Key))
+    Console.WriteLine($"{g.Key}: {g.Count()} san pham, tong {g.Sum(p => p.Price):N0}");
+
+class Product
+{
+    public string Name { get; }
+    public string Category { get; }
+    public decimal Price { get; }
+    public Product(string name, string category, decimal price)
+    {
+        Name = name; Category = category; Price = price;
+    }
+}
+--- EX 14.9 | read | t14c | Đọc code: thực thi trễ | 3 | h
+Q:
+In ra số mấy?
+CODE:
+var list = new List<int> { 1, 2, 3 };
+var q = list.Where(x => x > 1);
+list.Add(4);
+Console.WriteLine(q.Count());
+OPT: 2
+OPT: 3
+OPT: 4
+OPT: Báo lỗi vì list đã bị sửa
+ANS: 2
+WHY:
+`Where` chỉ là công thức, chưa chạy. Đến `q.Count()` nó mới lọc trên danh sách lúc đó là {1, 2, 3, 4}, nên có 3 số lớn hơn 1. Nếu viết `.Where(...).ToList()` ngay từ đầu thì kết quả là 2.
+--- EX 14.10 | project | t14b | Dự án thư viện · Lọc sách đang mượn | 2 | h
+TASK:
+Liệt kê sách đang được mượn theo **hai cách**: vòng lặp như Level 7–10, rồi LINQ (lọc, lấy tên, sắp xếp A→Z). So sánh độ dài hai cách.
+STARTER:
+var books = new List<Book>
+{
+    new Book("Refactoring", false),
+    new Book("Design Patterns", true),
+    new Book("C# in Depth", false),
+    new Book("Clean Code", true)
+};
+
+class Book
+{
+    public string Title { get; }
+    public bool IsBorrowed { get; }
+    public Book(string title, bool isBorrowed) { Title = title; IsBorrowed = isBorrowed; }
+}
+EXPECT:
+Cach 1 - vong lap:
+- Design Patterns
+- Clean Code
+Cach 2 - LINQ (A-Z):
+- Clean Code
+- Design Patterns
+HINT:
+Cách 2: `books.Where(b => b.IsBorrowed).Select(b => b.Title).OrderBy(t => t)`
+SOL:
+var books = new List<Book>
+{
+    new Book("Refactoring", false),
+    new Book("Design Patterns", true),
+    new Book("C# in Depth", false),
+    new Book("Clean Code", true)
+};
+Console.WriteLine("Cach 1 - vong lap:");
+foreach (var b in books)
+    if (b.IsBorrowed) Console.WriteLine($"- {b.Title}");
+Console.WriteLine("Cach 2 - LINQ (A-Z):");
+foreach (var t in books.Where(b => b.IsBorrowed).Select(b => b.Title).OrderBy(t => t))
+    Console.WriteLine($"- {t}");
+
+class Book
+{
+    public string Title { get; }
+    public bool IsBorrowed { get; }
+    public Book(string title, bool isBorrowed) { Title = title; IsBorrowed = isBorrowed; }
+}
+
+=== LEVEL 15 | Kiểu dữ liệu nâng cao | enum, struct, record, generics, pattern matching và null an toàn
+--- LESSON t15a | enum và struct
+## Mục tiêu
+Dùng `enum` cho tập giá trị cố định (trạng thái đơn hàng) và hiểu khác biệt khi sao chép `struct` với `class`.
+
+## Ví dụ
+```csharp
+var s = OrderStatus.Shipping;
+Console.WriteLine(s);
+Console.WriteLine((int)s);
+
+var a = new PointS { X = 1 };
+var b = a;
+b.X = 9;
+Console.WriteLine(a.X);
+
+enum OrderStatus { Pending, Shipping, Delivered }
+struct PointS { public int X; }
+```
+:::reveal Xem kết quả
+```text
+Shipping
+1
+1
+```
+`b = a` với **struct** là sao chép cả giá trị, nên sửa `b` không ảnh hưởng `a`.
+:::
+
+## Giải thích
+- **enum** đặt tên cho các lựa chọn cố định, tránh gõ chuỗi sai chính tả như `"Shiping"`. Bên dưới mỗi tên là một số (0, 1, 2...).
+- Duyệt mọi giá trị: `Enum.GetValues<OrderStatus>()`.
+- **struct** là *kiểu giá trị*: gán là sao chép. **class** là *kiểu tham chiếu*: gán là cùng trỏ vào một đối tượng.
+- Dùng struct cho dữ liệu nhỏ, đơn giản (tọa độ, màu); còn lại dùng class.
+--- LESSON t15b | record và generics
+## Mục tiêu
+Tạo kiểu dữ liệu gọn bằng `record`, và viết class/hàm dùng được cho nhiều kiểu bằng generics.
+
+## Ví dụ
+```csharp
+var a = new Product("But", 5000);
+var b = new Product("But", 5000);
+Console.WriteLine(a == b);
+Console.WriteLine(a with { Price = 6000 });
+Console.WriteLine(First(new[] { "x", "y" }));
+
+static T First<T>(T[] items) => items[0];
+record Product(string Name, decimal Price);
+```
+:::reveal Xem kết quả
+```text
+True
+Product { Name = But, Price = 6000 }
+x
+```
+:::
+
+## Giải thích
+- `record Product(string Name, decimal Price);` — một dòng tạo kiểu có constructor, property chỉ đọc, `ToString` đẹp.
+- Hai record **so sánh bằng giá trị**: cùng dữ liệu là bằng nhau (class thường so sánh "có phải cùng một đối tượng").
+- `with { ... }` tạo bản sao có sửa vài trường.
+- **Generics** `<T>`: viết một lần, dùng cho mọi kiểu. `List<T>` bạn đã dùng chính là generics.
+- `where T : IComparable<T>` giới hạn T phải so sánh được — cần khi viết hàm tìm lớn nhất.
+--- LESSON t15c | Pattern matching và null an toàn
+## Mục tiêu
+Viết điều kiện phức tạp ngắn gọn bằng pattern matching, và không bao giờ bị `NullReferenceException` vì quên kiểm tra null.
+
+## Ví dụ
+```csharp
+string? nickname = null;
+Console.WriteLine(nickname?.Length ?? 0);
+
+object x = 42;
+if (x is int n && n > 10) Console.WriteLine($"So lon: {n}");
+
+int score = 85;
+string rank = score switch
+{
+    >= 90 => "Xuat sac",
+    >= 80 => "Gioi",
+    _ => "Can co gang"
+};
+Console.WriteLine(rank);
+```
+:::reveal Xem kết quả
+```text
+0
+So lon: 42
+Gioi
+```
+:::
+
+## Giải thích
+- `string?` nghĩa là "có thể là null". `int?` là số có thể chưa có giá trị.
+- `a?.B` — nếu `a` là null thì cả biểu thức là null, không sập.
+- `a ?? b` — dùng `b` khi `a` là null.
+- `x is int n` vừa kiểm tra kiểu vừa gán vào biến `n`.
+- Trong `switch`: `>= 90` là **relational pattern**; `{ Total: >= 500000 }` là **property pattern** — kiểm tra property của đối tượng.
+--- EX 15.1 | code | t15a | Trạng thái đơn hàng | 1 | g
+TASK:
+Tạo `enum OrderStatus { Pending, Shipping, Delivered, Cancelled }` và hàm `Describe` dùng switch expression trả mô tả tiếng Việt. Duyệt mọi giá trị enum và in.
+EXPECT:
+Pending: Cho xac nhan
+Shipping: Dang giao
+Delivered: Da giao
+Cancelled: Da huy
+HINT:
+`foreach (OrderStatus s in Enum.GetValues<OrderStatus>())`
+SOL:
+foreach (OrderStatus s in Enum.GetValues<OrderStatus>())
+    Console.WriteLine($"{s}: {Describe(s)}");
+
+static string Describe(OrderStatus s) => s switch
+{
+    OrderStatus.Pending => "Cho xac nhan",
+    OrderStatus.Shipping => "Dang giao",
+    OrderStatus.Delivered => "Da giao",
+    OrderStatus.Cancelled => "Da huy",
+    _ => "Khong ro"
+};
+
+enum OrderStatus { Pending, Shipping, Delivered, Cancelled }
+--- EX 15.2 | read | t15a | Đọc code: struct hay class? | 2 | h
+Q:
+In ra gì?
+CODE:
+var p1 = new PointS { X = 1 };
+var p2 = p1;
+p2.X = 5;
+var c1 = new PointC { X = 1 };
+var c2 = c1;
+c2.X = 5;
+Console.WriteLine($"{p1.X} {c1.X}");
+
+struct PointS { public int X; }
+class PointC { public int X; }
+OPT: 1 1
+OPT: 5 5
+OPT: 1 5
+OPT: 5 1
+ANS: 3
+WHY:
+Struct sao chép giá trị: `p2` là bản sao riêng nên `p1.X` vẫn là 1. Class sao chép tham chiếu: `c1` và `c2` cùng chỉ vào một đối tượng nên `c1.X` thành 5.
+--- EX 15.3 | code | t15b | Record sản phẩm | 2 | g
+TASK:
+Khai báo `record Product(string Name, decimal Price);`. Tạo 2 sản phẩm giống nhau và so sánh bằng `==`, tạo bản sao đổi giá bằng `with`, in bản sao và giá của bản gốc.
+EXPECT:
+True
+Product { Name = But, Price = 6000 }
+5000
+HINT:
+`var c = a with { Price = 6000 };` — bản gốc `a` không đổi.
+SOL:
+var a = new Product("But", 5000);
+var b = new Product("But", 5000);
+Console.WriteLine(a == b);
+var c = a with { Price = 6000 };
+Console.WriteLine(c);
+Console.WriteLine(a.Price);
+
+record Product(string Name, decimal Price);
+--- EX 15.4 | code | t15b | Hộp chứa tổng quát | 3 | h
+TASK:
+Viết class generic `Box<T>` có property `Value` và method `Describe()` trả `Hop chua <ten kieu>: <gia tri>` (tên kiểu lấy bằng `typeof(T).Name`). Viết hàm generic `MaxOf<T>(T a, T b)` trả giá trị lớn hơn, với `where T : IComparable<T>`.
+STARTER:
+var b1 = new Box<int>(42);
+var b2 = new Box<string>("Xin chao");
+Console.WriteLine(b1.Describe());
+Console.WriteLine(b2.Describe());
+Console.WriteLine(MaxOf(3, 9));
+Console.WriteLine(MaxOf("an", "binh"));
+EXPECT:
+Hop chua Int32: 42
+Hop chua String: Xin chao
+9
+binh
+HINT:
+So sánh trong `MaxOf`: `a.CompareTo(b) >= 0 ? a : b`.
+SOL:
+var b1 = new Box<int>(42);
+var b2 = new Box<string>("Xin chao");
+Console.WriteLine(b1.Describe());
+Console.WriteLine(b2.Describe());
+Console.WriteLine(MaxOf(3, 9));
+Console.WriteLine(MaxOf("an", "binh"));
+
+static T MaxOf<T>(T a, T b) where T : IComparable<T> => a.CompareTo(b) >= 0 ? a : b;
+
+class Box<T>
+{
+    public T Value { get; }
+    public Box(T value) { Value = value; }
+    public string Describe() => $"Hop chua {typeof(T).Name}: {Value}";
+}
+--- EX 15.5 | code | t15c | Tính phí vận chuyển | 3 | h,key
+TASK:
+Cho `record Order(decimal Total, string City, bool Express);`. Viết hàm `Fee(Order o)` dùng switch expression với property pattern:
+- Tổng từ 500.000 trở lên: phí cơ bản 0
+- Giao trong `HCM`: 15.000
+- Nơi khác: 30.000
+- Giao nhanh (`Express`): cộng thêm 20.000
+
+In phí của 3 đơn mẫu.
+STARTER:
+var orders = new[]
+{
+    new Order(650000, "Ha Noi", false),
+    new Order(200000, "HCM", false),
+    new Order(200000, "Da Nang", true),
+};
+foreach (var o in orders)
+    Console.WriteLine($"{o.City}, {o.Total:N0}, nhanh: {(o.Express ? "co" : "khong")} -> phi {Fee(o):N0}");
+
+record Order(decimal Total, string City, bool Express);
+EXPECT:
+Ha Noi, 650,000, nhanh: khong -> phi 0
+HCM, 200,000, nhanh: khong -> phi 15,000
+Da Nang, 200,000, nhanh: co -> phi 50,000
+HINT:
+Thứ tự các nhánh trong switch quan trọng: đặt điều kiện miễn phí lên đầu.
+HINT:
+`{ Total: >= 500000 } => 0,` và `{ City: "HCM" } => 15000,`
+SOL:
+var orders = new[]
+{
+    new Order(650000, "Ha Noi", false),
+    new Order(200000, "HCM", false),
+    new Order(200000, "Da Nang", true),
+};
+foreach (var o in orders)
+    Console.WriteLine($"{o.City}, {o.Total:N0}, nhanh: {(o.Express ? "co" : "khong")} -> phi {Fee(o):N0}");
+
+static decimal Fee(Order o)
+{
+    decimal baseFee = o switch
+    {
+        { Total: >= 500000 } => 0,
+        { City: "HCM" } => 15000,
+        _ => 30000
+    };
+    return baseFee + (o.Express ? 20000 : 0);
+}
+
+record Order(decimal Total, string City, bool Express);
+--- EX 15.6 | code | t15c | Null an toàn | 1 | g
+TASK:
+Khai báo `string? nickname = null;` và `int? score = null;`. In biệt danh (mặc định `(chua co)`), độ dài biệt danh (mặc định 0), điểm (mặc định -1). Sau đó gán `score = 8` và in `HasValue`, `Value`.
+EXPECT:
+Biet danh: (chua co)
+Do dai: 0
+Diem: -1
+Co diem chua? True, diem = 8
+HINT:
+`nickname?.Length ?? 0` và `score ?? -1`.
+SOL:
+string? nickname = null;
+int? score = null;
+Console.WriteLine($"Biet danh: {nickname ?? "(chua co)"}");
+Console.WriteLine($"Do dai: {nickname?.Length ?? 0}");
+Console.WriteLine($"Diem: {score ?? -1}");
+score = 8;
+Console.WriteLine($"Co diem chua? {score.HasValue}, diem = {score.Value}");
+--- EX 15.7 | fix | t15c | Sửa lỗi: NullReferenceException | 1 | h
+TASK:
+Chương trình sập với `NullReferenceException`. Sửa **một dòng** để in độ dài là 0 khi ghi chú chưa có.
+STARTER:
+string? note = null;
+Console.WriteLine($"Do dai ghi chu: {note.Length}");
+EXPECT:
+Do dai ghi chu: 0
+HINT:
+Hai toán tử ở bài giảng giúp "nếu null thì dùng giá trị khác".
+SOL:
+string? note = null;
+Console.WriteLine($"Do dai ghi chu: {note?.Length ?? 0}");
+
+=== LEVEL 16 | Async & dự án tổng hợp | Hiểu bất đồng bộ, event, và hoàn thiện dự án quản lý thư viện
+--- LESSON t16a | async / await và Task
+## Mục tiêu
+Viết code chờ việc chậm (đọc file, tải mạng) mà không "đứng hình", và chạy nhiều việc chờ song song.
+
+## Ví dụ
+```csharp
+Console.WriteLine("1");
+var t = WorkAsync();
+Console.WriteLine("3");
+await t;
+Console.WriteLine("5");
+
+static async Task WorkAsync()
+{
+    Console.WriteLine("2");
+    await Task.Delay(100);
+    Console.WriteLine("4");
+}
+```
+**Đoán trước:** thứ tự 5 con số.
+
+:::reveal Xem kết quả
+```text
+1
+2
+3
+4
+5
+```
+`WorkAsync` chạy ngay tới `await` đầu tiên (in 2), rồi trả quyền về cho code gọi (in 3). Khi `await t`, chương trình chờ nó xong (in 4) mới in 5.
+:::
+
+## Giải thích
+- `Task` = một việc sẽ xong trong tương lai. `Task<string>` = việc sẽ trả về một chuỗi.
+- Hàm có `async` mới dùng được `await` bên trong. Quy ước đặt tên kết thúc bằng `Async`.
+- `await` = "chờ việc này xong rồi làm tiếp", nhưng không khóa cả chương trình.
+- `Task.Delay(ms)` giả lập việc chậm. `Task.WhenAll(t1, t2, t3)` chờ nhiều việc **chạy cùng lúc**.
+- Trong `Program.cs` dùng `await` trực tiếp được ở code chính.
+--- LESSON t16b | event — báo cho nơi khác biết "có chuyện xảy ra"
+## Mục tiêu
+Cho một class phát thông báo (event), còn nơi khác tự quyết định làm gì khi nhận được.
+
+## Ví dụ
+```csharp
+var door = new Door();
+door.Opened += () => Console.WriteLine("Den bat");
+door.Opened += () => Console.WriteLine("Chuong reo");
+door.Open();
+
+class Door
+{
+    public event Action? Opened;
+    public void Open()
+    {
+        Console.WriteLine("Cua mo");
+        Opened?.Invoke();
+    }
+}
+```
+:::reveal Xem kết quả
+```text
+Cua mo
+Den bat
+Chuong reo
+```
+:::
+
+## Giải thích
+- `public event Action? Opened;` khai báo sự kiện. Bên ngoài đăng ký bằng `+=`, hủy bằng `-=`.
+- `Opened?.Invoke()` phát sự kiện; dấu `?` để không lỗi khi chưa ai đăng ký.
+- Mẫu chuẩn của .NET: `EventHandler<T>` với chữ ký `(object? sender, T data)`.
+- Event giúp class không cần biết ai đang lắng nghe — cùng một `Door` có thể nối với đèn, chuông, camera.
+--- LESSON t16c | Dự án tổng hợp: quản lý thư viện
+## Mục tiêu
+Ghép mọi thứ đã học thành một chương trình hoàn chỉnh, tự chạy được và lưu được dữ liệu.
+
+## Bản đồ kiến thức trong dự án
+| Phần | Kiến thức | Level |
+|---|---|---|
+| Menu lặp đến khi thoát | `while`, `switch` | 5–6 |
+| Nhập liệu an toàn | `ReadLine`, kiểm tra rỗng | 4, 13 |
+| Danh sách sách | `List<Book>` | 10 |
+| Class `Book` | property, constructor, `ToString` | 11 |
+| Tìm, lọc, sắp xếp | LINQ | 14 |
+| Lưu và nạp | `File`, kiểm tra tồn tại | 13 |
+| Chia nhỏ | hàm `LoadBooks`, `SaveBooks`, `ShowBooks` | 9 |
+
+## Cách làm một chương trình lớn
+1. Viết **khung menu** trước, mỗi lựa chọn chỉ in "chưa làm". Chạy được rồi mới làm tiếp.
+2. Làm từng chức năng một, chạy thử ngay sau mỗi chức năng.
+3. Thử cả trường hợp xấu: lựa chọn ngoài menu, tên sách không có, sách đã được mượn.
+4. Cuối cùng mới thêm lưu file; kiểm tra bằng cách thoát rồi chạy lại.
+
+## Cách tự kiểm tra bài cuối
+Với mỗi chức năng, chuẩn bị 3 tình huống: **thành công**, **trường hợp đặc biệt** (đã mượn, chưa mượn), **không tìm thấy**. Chạy đủ cả 3 và đối chiếu với kết quả mẫu.
+--- EX 16.1 | code | t16a | Pha cà phê bất đồng bộ | 2 | g
+TASK:
+Viết hai hàm `async`: `BoilWaterAsync()` chờ 300 ms rồi trả `Nuoc da soi`, `BrewAsync()` chờ 200 ms rồi trả `Da pha xong`. Code chính lần lượt `await` từng hàm và in kết quả.
+EXPECT:
+Bat dau pha ca phe
+Nuoc da soi
+Da pha xong
+Ca phe da xong!
+HINT:
+`static async Task<string> BoilWaterAsync() { await Task.Delay(300); return "Nuoc da soi"; }`
+SOL:
+Console.WriteLine("Bat dau pha ca phe");
+string water = await BoilWaterAsync();
+Console.WriteLine(water);
+string coffee = await BrewAsync();
+Console.WriteLine(coffee);
+Console.WriteLine("Ca phe da xong!");
+
+static async Task<string> BoilWaterAsync()
+{
+    await Task.Delay(300);
+    return "Nuoc da soi";
+}
+
+static async Task<string> BrewAsync()
+{
+    await Task.Delay(200);
+    return "Da pha xong";
+}
+--- EX 16.2 | code | t16a | Chạy song song | 3 | h
+TASK:
+Code khởi đầu tải 3 tệp **lần lượt** (tổng 600 ms) nên in `Chay tuan tu`. Sửa để 3 việc chạy **cùng lúc** bằng `Task.WhenAll`, kết quả vẫn in theo thứ tự A, B, C và dòng cuối thành `Chay song song`.
+STARTER:
+using System.Diagnostics;
+
+var sw = Stopwatch.StartNew();
+string a = await Download("A", 300);
+string b = await Download("B", 200);
+string c = await Download("C", 100);
+string[] results = { a, b, c };
+sw.Stop();
+foreach (var r in results) Console.WriteLine(r);
+Console.WriteLine(sw.ElapsedMilliseconds < 500 ? "Chay song song" : "Chay tuan tu");
+
+static async Task<string> Download(string name, int ms)
+{
+    await Task.Delay(ms);
+    return $"Tai xong {name}";
+}
+EXPECT:
+Tai xong A
+Tai xong B
+Tai xong C
+Chay song song
+HINT:
+Gọi cả 3 hàm `Download` **trước**, chưa `await` từng cái.
+HINT:
+`string[] results = await Task.WhenAll(Download("A", 300), Download("B", 200), Download("C", 100));` — mảng kết quả giữ đúng thứ tự truyền vào.
+SOL:
+using System.Diagnostics;
+
+var sw = Stopwatch.StartNew();
+string[] results = await Task.WhenAll(Download("A", 300), Download("B", 200), Download("C", 100));
+sw.Stop();
+foreach (var r in results) Console.WriteLine(r);
+Console.WriteLine(sw.ElapsedMilliseconds < 500 ? "Chay song song" : "Chay tuan tu");
+
+static async Task<string> Download(string name, int ms)
+{
+    await Task.Delay(ms);
+    return $"Tai xong {name}";
+}
+--- EX 16.3 | read | t16a | Đọc code: thứ tự khi có await | 3 | h
+Q:
+In ra thứ tự nào?
+CODE:
+Console.Write("A");
+var t = Step();
+Console.Write("C");
+await t;
+Console.Write("E");
+
+static async Task Step()
+{
+    Console.Write("B");
+    await Task.Delay(50);
+    Console.Write("D");
+}
+OPT: ABCDE
+OPT: ACBDE
+OPT: ABDCE
+OPT: ACEBD
+ANS: 1
+WHY:
+Gọi `Step()` thì nó chạy ngay đến `await` đầu tiên (in B) rồi trả quyền về, nên C được in tiếp. `await t` chờ Step xong (in D), sau đó mới in E.
+--- EX 16.4 | code | t16b | Đếm ngược bằng event | 2 | g
+TASK:
+Class `Countdown` có 2 event: `Tick` (kiểu `Action<int>`, báo số còn lại) và `Finished` (kiểu `Action`). Method `Start(int from)` phát `Tick` từ `from` về 1 rồi phát `Finished`. Code chính đăng ký và in.
+STARTER:
+var cd = new Countdown();
+cd.Tick += n => Console.WriteLine($"Con {n}...");
+cd.Finished += () => Console.WriteLine("Het gio!");
+cd.Start(3);
+
+// Viet class Countdown o day
+EXPECT:
+Con 3...
+Con 2...
+Con 1...
+Het gio!
+HINT:
+`public event Action<int>? Tick;` rồi trong vòng lặp `Tick?.Invoke(i);`
+SOL:
+var cd = new Countdown();
+cd.Tick += n => Console.WriteLine($"Con {n}...");
+cd.Finished += () => Console.WriteLine("Het gio!");
+cd.Start(3);
+
+class Countdown
+{
+    public event Action<int>? Tick;
+    public event Action? Finished;
+    public void Start(int from)
+    {
+        for (int i = from; i >= 1; i--)
+            Tick?.Invoke(i);
+        Finished?.Invoke();
+    }
+}
+--- EX 16.5 | code | t16b | Cảnh báo số dư thấp | 2 | h
+TASK:
+Class `BankAccount` phát event `LowBalance` (kiểu `EventHandler<decimal>`) mỗi khi số dư sau khi rút **dưới 100**. Code chính đăng ký event để in cảnh báo.
+STARTER:
+var acc = new BankAccount(500);
+acc.LowBalance += (sender, balance) => Console.WriteLine($"Canh bao: so du chi con {balance}");
+acc.Withdraw(200);
+acc.Withdraw(250);
+acc.Withdraw(30);
+Console.WriteLine($"So du cuoi: {acc.Balance}");
+EXPECT:
+Rut 200, con 300
+Rut 250, con 50
+Canh bao: so du chi con 50
+Rut 30, con 20
+Canh bao: so du chi con 20
+So du cuoi: 20
+HINT:
+Phát event: `LowBalance?.Invoke(this, Balance);`
+SOL:
+var acc = new BankAccount(500);
+acc.LowBalance += (sender, balance) => Console.WriteLine($"Canh bao: so du chi con {balance}");
+acc.Withdraw(200);
+acc.Withdraw(250);
+acc.Withdraw(30);
+Console.WriteLine($"So du cuoi: {acc.Balance}");
+
+class BankAccount
+{
+    public decimal Balance { get; private set; }
+    public event EventHandler<decimal>? LowBalance;
+    public BankAccount(decimal start) { Balance = start; }
+    public void Withdraw(decimal amount)
+    {
+        Balance -= amount;
+        Console.WriteLine($"Rut {amount}, con {Balance}");
+        if (Balance < 100) LowBalance?.Invoke(this, Balance);
+    }
+}
+--- EX 16.6 | project | t16c | Dự án thư viện · Mốc 5: Chương trình hoàn chỉnh | 3 | h,key
+TASK:
+Viết chương trình quản lý thư viện có menu lặp:
+- `1` xem tất cả sách (đánh số, có ghi `(dang muon)` nếu đang mượn)
+- `2` thêm sách (hỏi tên và tác giả)
+- `3` mượn sách theo tên, không phân biệt hoa thường; báo nếu không tìm thấy hoặc đang được mượn
+- `4` liệt kê sách đang mượn (LINQ, A→Z)
+- `0` lưu vào `thu-vien.txt` rồi thoát; lựa chọn khác báo không hợp lệ
+
+Lần đầu chưa có file thì dùng 2 sách mẫu. Kết quả bên dưới là một lần chạy thử đầy đủ các tình huống. Sau đó chạy lại để thấy dữ liệu được nạp từ file.
+EXPECT:
+1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat
+Chon: [[1]]
+1. Clean Code - Robert Martin
+2. Refactoring - Martin Fowler
+1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat
+Chon: [[2]]
+Ten sach: [[Design Patterns]]
+Tac gia: [[Gang of Four]]
+Da them.
+1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat
+Chon: [[3]]
+Ten sach can muon: [[clean code]]
+Da muon: Clean Code
+1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat
+Chon: [[3]]
+Ten sach can muon: [[Clean Code]]
+Sach dang duoc muon.
+1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat
+Chon: [[3]]
+Ten sach can muon: [[Abc]]
+Khong tim thay sach.
+1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat
+Chon: [[4]]
+- Clean Code
+1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat
+Chon: [[9]]
+Lua chon khong hop le.
+1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat
+Chon: [[0]]
+Da luu. Tam biet!
+HINT:
+Bắt đầu bằng khung: `while (true)` + `switch (choice)` với mỗi case chỉ in "chua lam". Chạy được rồi làm từng case.
+HINT:
+Tìm sách không phân biệt hoa thường: `books.FirstOrDefault(b => b.Title.Equals(name, StringComparison.OrdinalIgnoreCase))` — kết quả `null` nghĩa là không có.
+HINT:
+Tách thành các hàm `LoadBooks(path)`, `SaveBooks(path, books)`, `ShowBooks(books)` giống bài 13.8.
+SOL:
+const string FilePath = "thu-vien.txt";
+var books = LoadBooks(FilePath);
+while (true)
+{
+    Console.WriteLine("1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat");
+    Console.Write("Chon: ");
+    string choice = Console.ReadLine() ?? "";
+    if (choice == "0")
+    {
+        SaveBooks(FilePath, books);
+        Console.WriteLine("Da luu. Tam biet!");
+        break;
+    }
+    switch (choice)
+    {
+        case "1":
+            ShowBooks(books);
+            break;
+        case "2":
+            Console.Write("Ten sach: ");
+            string title = Console.ReadLine() ?? "";
+            Console.Write("Tac gia: ");
+            string author = Console.ReadLine() ?? "";
+            books.Add(new Book(title, author));
+            Console.WriteLine("Da them.");
+            break;
+        case "3":
+            Console.Write("Ten sach can muon: ");
+            string name = Console.ReadLine() ?? "";
+            var book = books.FirstOrDefault(b => b.Title.Equals(name, StringComparison.OrdinalIgnoreCase));
+            if (book == null) Console.WriteLine("Khong tim thay sach.");
+            else if (book.IsBorrowed) Console.WriteLine("Sach dang duoc muon.");
+            else
+            {
+                book.IsBorrowed = true;
+                Console.WriteLine($"Da muon: {book.Title}");
+            }
+            break;
+        case "4":
+            var borrowed = books.Where(b => b.IsBorrowed).OrderBy(b => b.Title).ToList();
+            if (borrowed.Count == 0) Console.WriteLine("Chua co sach nao dang muon.");
+            foreach (var b in borrowed) Console.WriteLine($"- {b.Title}");
+            break;
+        default:
+            Console.WriteLine("Lua chon khong hop le.");
+            break;
+    }
+}
+
+static List<Book> LoadBooks(string path)
+{
+    var list = new List<Book>();
+    if (!File.Exists(path))
+    {
+        list.Add(new Book("Clean Code", "Robert Martin"));
+        list.Add(new Book("Refactoring", "Martin Fowler"));
+        return list;
+    }
+    foreach (string line in File.ReadAllLines(path))
+    {
+        string[] p = line.Split('|');
+        if (p.Length == 3) list.Add(new Book(p[0], p[1]) { IsBorrowed = p[2] == "1" });
+    }
+    return list;
+}
+
+static void SaveBooks(string path, List<Book> books)
+{
+    File.WriteAllLines(path, books.Select(b => $"{b.Title}|{b.Author}|{(b.IsBorrowed ? 1 : 0)}"));
+}
+
+static void ShowBooks(List<Book> books)
+{
+    for (int i = 0; i < books.Count; i++)
+        Console.WriteLine($"{i + 1}. {books[i]}");
+}
+
+class Book
+{
+    public string Title { get; }
+    public string Author { get; }
+    public bool IsBorrowed { get; set; }
+    public Book(string title, string author) { Title = title; Author = author; }
+    public override string ToString() => $"{Title} - {Author}{(IsBorrowed ? " (dang muon)" : "")}";
+}
+--- EX 16.7 | project | t16c | Bài cuối: thêm chức năng trả sách | 3 | h
+TASK:
+Đây là bài đo khả năng **tự làm** với yêu cầu mới. Lấy chương trình ở bài 16.6 (đã nạp sẵn làm code khởi đầu), thêm lựa chọn `5. Tra` vào menu:
+- Không tìm thấy tên sách → `Khong tim thay sach.`
+- Sách đang ở thư viện (chưa ai mượn) → `Sach nay dang o thu vien, khong can tra.`
+- Trả thành công → `Da tra: <ten sach>`
+
+Tự chạy đủ 3 tình huống như kết quả mẫu (xóa file `thu-vien.txt` trước để bắt đầu từ dữ liệu mẫu). Sau đó thoát, chạy lại và xem sách đã trả có còn ghi `(dang muon)` không.
+STARTER:
+const string FilePath = "thu-vien.txt";
+var books = LoadBooks(FilePath);
+while (true)
+{
+    Console.WriteLine("1. Xem  2. Them  3. Muon  4. Dang muon  0. Thoat");
+    Console.Write("Chon: ");
+    string choice = Console.ReadLine() ?? "";
+    if (choice == "0")
+    {
+        SaveBooks(FilePath, books);
+        Console.WriteLine("Da luu. Tam biet!");
+        break;
+    }
+    switch (choice)
+    {
+        case "1":
+            ShowBooks(books);
+            break;
+        case "2":
+            Console.Write("Ten sach: ");
+            string title = Console.ReadLine() ?? "";
+            Console.Write("Tac gia: ");
+            string author = Console.ReadLine() ?? "";
+            books.Add(new Book(title, author));
+            Console.WriteLine("Da them.");
+            break;
+        case "3":
+            Console.Write("Ten sach can muon: ");
+            string name = Console.ReadLine() ?? "";
+            var book = books.FirstOrDefault(b => b.Title.Equals(name, StringComparison.OrdinalIgnoreCase));
+            if (book == null) Console.WriteLine("Khong tim thay sach.");
+            else if (book.IsBorrowed) Console.WriteLine("Sach dang duoc muon.");
+            else
+            {
+                book.IsBorrowed = true;
+                Console.WriteLine($"Da muon: {book.Title}");
+            }
+            break;
+        case "4":
+            var borrowed = books.Where(b => b.IsBorrowed).OrderBy(b => b.Title).ToList();
+            if (borrowed.Count == 0) Console.WriteLine("Chua co sach nao dang muon.");
+            foreach (var b in borrowed) Console.WriteLine($"- {b.Title}");
+            break;
+        default:
+            Console.WriteLine("Lua chon khong hop le.");
+            break;
+    }
+}
+
+static List<Book> LoadBooks(string path)
+{
+    var list = new List<Book>();
+    if (!File.Exists(path))
+    {
+        list.Add(new Book("Clean Code", "Robert Martin"));
+        list.Add(new Book("Refactoring", "Martin Fowler"));
+        return list;
+    }
+    foreach (string line in File.ReadAllLines(path))
+    {
+        string[] p = line.Split('|');
+        if (p.Length == 3) list.Add(new Book(p[0], p[1]) { IsBorrowed = p[2] == "1" });
+    }
+    return list;
+}
+
+static void SaveBooks(string path, List<Book> books)
+{
+    File.WriteAllLines(path, books.Select(b => $"{b.Title}|{b.Author}|{(b.IsBorrowed ? 1 : 0)}"));
+}
+
+static void ShowBooks(List<Book> books)
+{
+    for (int i = 0; i < books.Count; i++)
+        Console.WriteLine($"{i + 1}. {books[i]}");
+}
+
+class Book
+{
+    public string Title { get; }
+    public string Author { get; }
+    public bool IsBorrowed { get; set; }
+    public Book(string title, string author) { Title = title; Author = author; }
+    public override string ToString() => $"{Title} - {Author}{(IsBorrowed ? " (dang muon)" : "")}";
+}
+EXPECT:
+1. Xem  2. Them  3. Muon  4. Dang muon  5. Tra  0. Thoat
+Chon: [[5]]
+Ten sach can tra: [[Clean Code]]
+Sach nay dang o thu vien, khong can tra.
+1. Xem  2. Them  3. Muon  4. Dang muon  5. Tra  0. Thoat
+Chon: [[3]]
+Ten sach can muon: [[Clean Code]]
+Da muon: Clean Code
+1. Xem  2. Them  3. Muon  4. Dang muon  5. Tra  0. Thoat
+Chon: [[5]]
+Ten sach can tra: [[clean code]]
+Da tra: Clean Code
+1. Xem  2. Them  3. Muon  4. Dang muon  5. Tra  0. Thoat
+Chon: [[5]]
+Ten sach can tra: [[Abc]]
+Khong tim thay sach.
+1. Xem  2. Them  3. Muon  4. Dang muon  5. Tra  0. Thoat
+Chon: [[0]]
+Da luu. Tam biet!
+HINT:
+Chức năng trả sách gần giống mượn sách — điều kiện nào cần đảo ngược?
+SOL:
+const string FilePath = "thu-vien.txt";
+var books = LoadBooks(FilePath);
+while (true)
+{
+    Console.WriteLine("1. Xem  2. Them  3. Muon  4. Dang muon  5. Tra  0. Thoat");
+    Console.Write("Chon: ");
+    string choice = Console.ReadLine() ?? "";
+    if (choice == "0")
+    {
+        SaveBooks(FilePath, books);
+        Console.WriteLine("Da luu. Tam biet!");
+        break;
+    }
+    switch (choice)
+    {
+        case "1":
+            ShowBooks(books);
+            break;
+        case "2":
+            Console.Write("Ten sach: ");
+            string title = Console.ReadLine() ?? "";
+            Console.Write("Tac gia: ");
+            string author = Console.ReadLine() ?? "";
+            books.Add(new Book(title, author));
+            Console.WriteLine("Da them.");
+            break;
+        case "3":
+            Console.Write("Ten sach can muon: ");
+            string name = Console.ReadLine() ?? "";
+            var book = FindBook(books, name);
+            if (book == null) Console.WriteLine("Khong tim thay sach.");
+            else if (book.IsBorrowed) Console.WriteLine("Sach dang duoc muon.");
+            else
+            {
+                book.IsBorrowed = true;
+                Console.WriteLine($"Da muon: {book.Title}");
+            }
+            break;
+        case "4":
+            var borrowed = books.Where(b => b.IsBorrowed).OrderBy(b => b.Title).ToList();
+            if (borrowed.Count == 0) Console.WriteLine("Chua co sach nao dang muon.");
+            foreach (var b in borrowed) Console.WriteLine($"- {b.Title}");
+            break;
+        case "5":
+            Console.Write("Ten sach can tra: ");
+            string returnName = Console.ReadLine() ?? "";
+            var rb = FindBook(books, returnName);
+            if (rb == null) Console.WriteLine("Khong tim thay sach.");
+            else if (!rb.IsBorrowed) Console.WriteLine("Sach nay dang o thu vien, khong can tra.");
+            else
+            {
+                rb.IsBorrowed = false;
+                Console.WriteLine($"Da tra: {rb.Title}");
+            }
+            break;
+        default:
+            Console.WriteLine("Lua chon khong hop le.");
+            break;
+    }
+}
+
+static Book? FindBook(List<Book> books, string name) =>
+    books.FirstOrDefault(b => b.Title.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+static List<Book> LoadBooks(string path)
+{
+    var list = new List<Book>();
+    if (!File.Exists(path))
+    {
+        list.Add(new Book("Clean Code", "Robert Martin"));
+        list.Add(new Book("Refactoring", "Martin Fowler"));
+        return list;
+    }
+    foreach (string line in File.ReadAllLines(path))
+    {
+        string[] p = line.Split('|');
+        if (p.Length == 3) list.Add(new Book(p[0], p[1]) { IsBorrowed = p[2] == "1" });
+    }
+    return list;
+}
+
+static void SaveBooks(string path, List<Book> books)
+{
+    File.WriteAllLines(path, books.Select(b => $"{b.Title}|{b.Author}|{(b.IsBorrowed ? 1 : 0)}"));
+}
+
+static void ShowBooks(List<Book> books)
+{
+    for (int i = 0; i < books.Count; i++)
+        Console.WriteLine($"{i + 1}. {books[i]}");
+}
+
+class Book
+{
+    public string Title { get; }
+    public string Author { get; }
+    public bool IsBorrowed { get; set; }
+    public Book(string title, string author) { Title = title; Author = author; }
+    public override string ToString() => $"{Title} - {Author}{(IsBorrowed ? " (dang muon)" : "")}";
+}

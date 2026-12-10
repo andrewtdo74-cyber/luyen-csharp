@@ -1,0 +1,66 @@
+# Luyện C#
+
+Dashboard tự học C# cho người mới 100%. Web tĩnh (HTML + JS thuần), không cần build, không cần server, không cần API key.
+
+## Cấu trúc
+
+```text
+index.html                 giao diện + CSS
+app.js                     toàn bộ logic (tab, bài học, làm bài, daily, ôn tập, kiểm tra tháng)
+data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
+content/*.txt              nội dung gốc: bài giảng + bài tập (sửa ở đây)
+tools/build_lessons.py     content/*.txt -> data/lessons.json
+tools/verify_solutions.py  biên dịch + chạy mọi lời giải bằng .NET, so với output mẫu
+vercel.json                header cache
+```
+
+## Deploy lên Vercel
+
+1. Đẩy thư mục này lên một repo GitHub (hoặc dùng `vercel` CLI trong thư mục này).
+2. Vercel → Add New Project → chọn repo → Framework Preset: **Other**, Build Command: để trống, Output Directory: để trống (gốc repo).
+3. Deploy. Mỗi lần push lên nhánh chính, Vercel tự deploy lại.
+
+Tiến độ học lưu trong `localStorage` của trình duyệt, không gửi lên server. Chuyển máy: tab Thống kê → Xuất / Nhập.
+
+## Thêm hoặc sửa bài
+
+1. Mở file trong `content/`, viết theo định dạng:
+
+```text
+--- EX 2.10 | code | t2b | Tên bài | 2 | h
+TASK:
+Đề bài (markdown).
+STARTER:
+code khởi đầu (không bắt buộc)
+EXPECT:
+Nhap ten: [[An]]
+Xin chao An
+HINT:
+Gợi ý 1
+HINT:
+Gợi ý 2
+SOL:
+code lời giải
+```
+
+- Loại bài: `code`, `fix` (tìm & sửa lỗi), `read` (đọc code), `quiz`, `task` (checklist), `project`.
+- Cờ cuối dòng: `g` = bài có hướng dẫn (trong phần Học), `h` = bài về nhà, `key` = nhiệm vụ bắt buộc của level.
+- Trong `EXPECT`, phần người dùng gõ khi chạy đặt trong `[[...]]` (script cũng tự nhận ra từ các lệnh `Console.Write("...")` ngay trước `ReadLine`).
+- Bài giảng: `--- LESSON id | Tiêu đề`, hỗ trợ `## tiêu đề`, danh sách, bảng, khối code, và khối gập `:::tip`, `:::stuck`, `:::reveal Tiêu đề ... :::`.
+- Mã bài là khóa lưu tiến độ — đừng đổi mã bài đã có.
+
+2. Build và kiểm tra:
+
+```bash
+python3 tools/build_lessons.py
+python3 tools/verify_solutions.py        # cần .NET SDK 8+
+```
+
+## Quy tắc chấm
+
+- Phần **Học**: gợi ý, bài giảng, lời giải mở tự do.
+- **Bài về nhà**: Gợi ý 1 −20%, mỗi gợi ý sau −10%, xem lại bài giảng −20%, lời giải → 0 điểm. Dùng trợ giúp thì bài ghi là "làm có trợ giúp" và vào hàng ôn.
+- Bài code chỉ tính xong khi đã tự chạy trong Rider (tick xác nhận) hoặc dán output khớp. "Gửi Claude chấm" chỉ sao chép đề + code để dán sang chat Claude.
+- Mở level kế tiếp: tự làm (không trợ giúp) nhiệm vụ bắt buộc của level trước, hoặc bấm "Mở sớm".
+- Ôn tập: 1 → 3 → 7 → 14 → 30 ngày; sai hoặc dùng trợ giúp thì quay về 1 ngày.
+- Kiểm tra tháng: mở khi đã hoàn thành ≥ 2 level; 60 phút, 10 trắc nghiệm (40đ) + 3 code (60đ); đạt khi ≥ 70 và có ít nhất 1 bài code đúng hoàn toàn; thi lại 1 lần sau 3 ngày.

@@ -1,0 +1,1044 @@
+=== LEVEL 9 | Phương thức (method) | Chia nhỏ chương trình: tham số, giá trị trả về, ref/out, overload, đệ quy
+--- THEORY t9a | Khai báo và gọi phương thức
+Phương thức gom một đoạn code thành khối có tên, tái sử dụng nhiều lần.
+```csharp
+// kieu_tra_ve TenPhuongThuc(tham so)
+static int Add(int a, int b)
+{
+    return a + b;
+}
+
+static void Greet(string name)   // void = khong tra ve gi
+{
+    Console.WriteLine($"Chao {name}");
+}
+
+static bool IsEven(int n) => n % 2 == 0;  // expression-bodied
+
+Console.WriteLine(Add(3, 4));  // 7
+Greet("An");
+```
+Với top-level statements, các hàm `static` viết **bên dưới** phần code chính trong `Program.cs`.
+
+## Tham số mặc định & đặt tên
+```csharp
+static double Price(double p, double tax = 0.1) => p * (1 + tax);
+Price(100);            // 110
+Price(100, tax: 0.05); // 105
+```
+## Nạp chồng (overload)
+Cùng tên, khác danh sách tham số. Lưu ý: các hàm viết thẳng bên dưới code chính (hàm cục bộ) **không** nạp chồng được. Muốn overload, đặt các hàm vào một `static class` rồi gọi qua tên class:
+```csharp
+Console.WriteLine(Calc.Max(3, 9));     // 9
+Console.WriteLine(Calc.Max(3, 9, 5));  // 9
+
+static class Calc
+{
+    public static int Max(int a, int b) => a > b ? a : b;
+    public static int Max(int a, int b, int c) => Max(Max(a, b), c);
+}
+```
+Bạn sẽ học kỹ về `class` ở Level 11; tạm hiểu `static class` là "hộp chứa các hàm".
+--- THEORY t9b | ref, out và đệ quy
+Mặc định tham số kiểu số được **truyền bản sao**. Muốn sửa biến gốc dùng `ref`; muốn trả thêm kết quả dùng `out`.
+```csharp
+static void Double(ref int x) { x *= 2; }
+int n = 5;
+Double(ref n);   // n = 10
+
+static void MinMax(int[] a, out int min, out int max)
+{
+    min = a.Min(); max = a.Max();
+}
+MinMax(new[] { 3, 9, 1 }, out int lo, out int hi);
+```
+**Đệ quy**: hàm tự gọi lại chính nó. Luôn cần **điều kiện dừng**.
+```csharp
+static int Factorial(int n)
+{
+    if (n <= 1) return 1;          // dieu kien dung
+    return n * Factorial(n - 1);   // goi lai voi bai toan nho hon
+}
+```
+--- EX 9.1 | code | t9a | Hàm tính diện tích | 1
+TASK:
+Viết hàm `static double RectArea(double w, double h)` trả về diện tích hình chữ nhật. Gọi hàm với (4, 2.5) và in kết quả.
+STARTER:
+Console.WriteLine($"Dien tich: {RectArea(4, 2.5)}");
+
+// Viet ham RectArea ben duoi
+EXPECT:
+Dien tich: 10
+HINT:
+`static double RectArea(double w, double h) { return w * h; }`
+SOL:
+Console.WriteLine($"Dien tich: {RectArea(4, 2.5)}");
+
+static double RectArea(double w, double h)
+{
+    return w * h;
+}
+--- EX 9.2 | code | t9a | Hàm kiểm tra số nguyên tố | 2 | key
+TASK:
+Viết hàm `static bool IsPrime(int n)`. Dùng nó in tất cả số nguyên tố nhỏ hơn 50.
+STARTER:
+EXPECT:
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
+HINT:
+Tận dụng lại logic bài 6.6, nhưng `return false` ngay khi tìm thấy ước.
+SOL:
+for (int i = 2; i < 50; i++)
+    if (IsPrime(i)) Console.Write(i + " ");
+
+static bool IsPrime(int n)
+{
+    if (n < 2) return false;
+    for (int i = 2; i * i <= n; i++)
+        if (n % i == 0) return false;
+    return true;
+}
+--- EX 9.3 | code | t9a | Nạp chồng hàm | 2
+TASK:
+Trong `static class Calc`, viết 3 phiên bản hàm `Sum`: cộng 2 số int, cộng 3 số int, và cộng một mảng int. Gọi cả 3 qua `Calc.Sum(...)`.
+STARTER:
+Console.WriteLine(Calc.Sum(2, 3));
+Console.WriteLine(Calc.Sum(2, 3, 4));
+Console.WriteLine(Calc.Sum(new int[] { 1, 2, 3, 4 }));
+
+static class Calc
+{
+    // Viet 3 ham Sum o day
+}
+EXPECT:
+5
+9
+10
+HINT:
+Cùng tên `Sum` nhưng khác số lượng / kiểu tham số. Mỗi hàm bắt đầu bằng `public static int Sum(...)`.
+SOL:
+Console.WriteLine(Calc.Sum(2, 3));
+Console.WriteLine(Calc.Sum(2, 3, 4));
+Console.WriteLine(Calc.Sum(new int[] { 1, 2, 3, 4 }));
+
+static class Calc
+{
+    public static int Sum(int a, int b) => a + b;
+    public static int Sum(int a, int b, int c) => a + b + c;
+    public static int Sum(int[] arr)
+    {
+        int s = 0;
+        foreach (int x in arr) s += x;
+        return s;
+    }
+}
+--- EX 9.4 | code | t9b | Hoán đổi bằng ref | 2
+TASK:
+Viết hàm `static void Swap(ref int a, ref int b)` để hoán đổi 2 biến.
+STARTER:
+int x = 1, y = 2;
+Swap(ref x, ref y);
+Console.WriteLine($"x = {x}, y = {y}");
+EXPECT:
+x = 2, y = 1
+HINT:
+Bên trong hàm dùng biến tạm như bài 2.3 — `ref` giúp thay đổi được biến bên ngoài.
+SOL:
+int x = 1, y = 2;
+Swap(ref x, ref y);
+Console.WriteLine($"x = {x}, y = {y}");
+
+static void Swap(ref int a, ref int b)
+{
+    int t = a; a = b; b = t;
+}
+--- EX 9.5 | code | t9b | Chia lấy thương và dư | 2
+TASK:
+Viết hàm `static int Divide(int a, int b, out int remainder)` trả về thương và đưa số dư qua `out`.
+STARTER:
+int q = Divide(17, 5, out int r);
+Console.WriteLine($"17 / 5 = {q} du {r}");
+EXPECT:
+17 / 5 = 3 du 2
+HINT:
+Bên trong hàm **bắt buộc** gán giá trị cho `remainder` trước khi return.
+SOL:
+int q = Divide(17, 5, out int r);
+Console.WriteLine($"17 / 5 = {q} du {r}");
+
+static int Divide(int a, int b, out int remainder)
+{
+    remainder = a % b;
+    return a / b;
+}
+--- EX 9.6 | code | t9b | Fibonacci đệ quy | 2
+TASK:
+Viết hàm đệ quy `static int Fib(int n)` (Fib(0)=0, Fib(1)=1). In 10 số Fibonacci đầu tiên.
+STARTER:
+EXPECT:
+0 1 1 2 3 5 8 13 21 34
+HINT:
+Điều kiện dừng: `if (n < 2) return n;`
+HINT:
+`return Fib(n - 1) + Fib(n - 2);`
+SOL:
+for (int i = 0; i < 10; i++) Console.Write(Fib(i) + " ");
+
+static int Fib(int n)
+{
+    if (n < 2) return n;
+    return Fib(n - 1) + Fib(n - 2);
+}
+--- EX 9.7 | code | t9b | Tổng chữ số đệ quy | 3
+TASK:
+Viết hàm đệ quy `SumDigits(int n)` (không dùng vòng lặp). Sau đó viết `DigitalRoot(int n)`: cộng chữ số lặp lại tới khi còn 1 chữ số (ví dụ 9875 → 29 → 11 → 2).
+STARTER:
+Console.WriteLine(SumDigits(9875));
+Console.WriteLine(DigitalRoot(9875));
+EXPECT:
+29
+2
+HINT:
+`SumDigits(n) = n % 10 + SumDigits(n / 10)`, dừng khi `n == 0`.
+HINT:
+`DigitalRoot(n)`: nếu `n < 10` trả về n, ngược lại `DigitalRoot(SumDigits(n))`.
+SOL:
+Console.WriteLine(SumDigits(9875));
+Console.WriteLine(DigitalRoot(9875));
+
+static int SumDigits(int n) => n == 0 ? 0 : n % 10 + SumDigits(n / 10);
+static int DigitalRoot(int n) => n < 10 ? n : DigitalRoot(SumDigits(n));
+--- EX 9.8 | quiz | t9b | Truyền tham trị | 2
+Q:
+In ra gì?
+CODE:
+int a = 5;
+AddTen(a);
+Console.WriteLine(a);
+
+static void AddTen(int x) { x += 10; }
+OPT: 15
+OPT: 5
+OPT: 10
+OPT: Lỗi biên dịch
+ANS: 2
+WHY:
+`int` được truyền **bản sao**, hàm chỉ sửa `x` nội bộ. Muốn sửa `a` phải dùng `ref` hoặc trả về giá trị mới.
+
+=== LEVEL 10 | Collections | List, Dictionary, HashSet, Queue, Stack — cấu trúc dữ liệu linh hoạt
+--- THEORY t10a | List<T>
+`List<T>` giống mảng nhưng **tự co giãn**.
+```csharp
+var names = new List<string> { "An", "Binh" };
+names.Add("Chi");           // them cuoi
+names.Insert(0, "Dung");    // chen vao vi tri 0
+names.Remove("Binh");       // xoa theo gia tri
+names.RemoveAt(0);          // xoa theo vi tri
+bool has = names.Contains("An");
+int count = names.Count;    // Count, khong phai Length
+names.Sort();
+
+foreach (var n in names) Console.WriteLine(n);
+```
+## Khi nào dùng gì?
+- Biết trước số lượng, không đổi → mảng
+- Thêm/xóa thường xuyên → `List<T>`
+--- THEORY t10b | Dictionary, HashSet, Queue, Stack
+**Dictionary<TKey, TValue>** — tra cứu theo khóa cực nhanh:
+```csharp
+var stock = new Dictionary<string, int>
+{
+    ["tao"] = 10,
+    ["cam"] = 5
+};
+stock["chuoi"] = 7;              // them / ghi de
+if (stock.ContainsKey("tao")) stock["tao"]--;
+if (stock.TryGetValue("le", out int q)) { ... }
+foreach (var kv in stock)
+    Console.WriteLine($"{kv.Key}: {kv.Value}");
+```
+**HashSet<T>** — tập hợp không trùng lặp:
+```csharp
+var set = new HashSet<int> { 1, 2, 2, 3 };  // {1, 2, 3}
+set.Add(2);  // false, da co
+```
+**Queue<T>** (FIFO — xếp hàng) và **Stack<T>** (LIFO — chồng đĩa):
+```csharp
+var q = new Queue<string>();
+q.Enqueue("A"); q.Enqueue("B");
+q.Dequeue();   // "A"
+
+var st = new Stack<int>();
+st.Push(1); st.Push(2);
+st.Pop();      // 2
+st.Peek();     // 1 (xem, khong lay ra)
+```
+--- EX 10.1 | code | t10a | Danh sách việc cần làm | 1
+TASK:
+Tạo `List<string>` việc cần làm, thêm 3 việc, xóa việc thứ 2, chèn một việc vào đầu danh sách, rồi in đánh số.
+STARTER:
+var todos = new List<string>();
+EXPECT:
+1. Uong ca phe
+2. Hoc C#
+3. Tap the duc
+HINT:
+Thêm "Hoc C#", "Doc sach", "Tap the duc" → `RemoveAt(1)` → `Insert(0, "Uong ca phe")`.
+SOL:
+var todos = new List<string>();
+todos.Add("Hoc C#");
+todos.Add("Doc sach");
+todos.Add("Tap the duc");
+todos.RemoveAt(1);
+todos.Insert(0, "Uong ca phe");
+for (int i = 0; i < todos.Count; i++)
+    Console.WriteLine($"{i + 1}. {todos[i]}");
+--- EX 10.2 | code | t10a | Lọc điểm cao | 2
+TASK:
+Nhập điểm liên tục cho đến khi gõ `-1`. Lưu vào `List<double>`, sau đó in số điểm đã nhập, điểm trung bình và các điểm ≥ 8.
+STARTER:
+EXPECT:
+Diem: 9
+Diem: 6.5
+Diem: 8
+Diem: -1
+So diem: 3
+Trung binh: 7.83
+Diem >= 8: 9 8
+HINT:
+Vòng `while (true)`, đọc điểm, `if (d == -1) break;` rồi `list.Add(d)`.
+SOL:
+var scores = new List<double>();
+while (true)
+{
+    Console.Write("Diem: ");
+    double d = double.Parse(Console.ReadLine());
+    if (d == -1) break;
+    scores.Add(d);
+}
+double sum = 0;
+foreach (var s in scores) sum += s;
+Console.WriteLine($"So diem: {scores.Count}");
+Console.WriteLine($"Trung binh: {sum / scores.Count:F2}");
+Console.Write("Diem >= 8: ");
+foreach (var s in scores) if (s >= 8) Console.Write(s + " ");
+--- EX 10.8 | project | t10a | Dự án thư viện · Mốc 3: Quản lý nhiều tên sách | 2
+TASK:
+Lưu nhiều tên sách trong `List<string>` và tách thành 3 hàm:
+- `ShowAll(list)`: danh sách trống thì in `Thu vien trong.`, ngược lại in đánh số
+- `AddBook(list, title)`: đã có (không phân biệt hoa thường) thì in `Da co: ...`, chưa có thì thêm và in `Da them: ...`
+- `Find(list, title)`: in vị trí tìm thấy hoặc `Khong co "..."`
+
+So sánh không phân biệt hoa thường: `a.Equals(b, StringComparison.OrdinalIgnoreCase)`. Code chính đã có sẵn.
+STARTER:
+var books = new List<string>();
+ShowAll(books);
+AddBook(books, "Clean Code");
+AddBook(books, "Refactoring");
+AddBook(books, "clean code");
+ShowAll(books);
+Find(books, "Refactoring");
+Find(books, "Design Patterns");
+
+// Viet 3 ham o day
+EXPECT:
+Thu vien trong.
+Da them: Clean Code
+Da them: Refactoring
+Da co: clean code
+1. Clean Code
+2. Refactoring
+Tim thay "Refactoring" o vi tri 2
+Khong co "Design Patterns"
+HINT:
+Mỗi hàm có dạng `static void TenHam(List<string> list, string title) { ... }`.
+HINT:
+Trong `AddBook`: duyệt `foreach`, gặp tên trùng thì in và `return;` ngay.
+SOL:
+var books = new List<string>();
+ShowAll(books);
+AddBook(books, "Clean Code");
+AddBook(books, "Refactoring");
+AddBook(books, "clean code");
+ShowAll(books);
+Find(books, "Refactoring");
+Find(books, "Design Patterns");
+
+static void AddBook(List<string> list, string title)
+{
+    foreach (string t in list)
+    {
+        if (t.Equals(title, StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine($"Da co: {title}");
+            return;
+        }
+    }
+    list.Add(title);
+    Console.WriteLine($"Da them: {title}");
+}
+
+static void ShowAll(List<string> list)
+{
+    if (list.Count == 0)
+    {
+        Console.WriteLine("Thu vien trong.");
+        return;
+    }
+    for (int i = 0; i < list.Count; i++)
+        Console.WriteLine($"{i + 1}. {list[i]}");
+}
+
+static void Find(List<string> list, string title)
+{
+    for (int i = 0; i < list.Count; i++)
+    {
+        if (list[i].Equals(title, StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine($"Tim thay \"{title}\" o vi tri {i + 1}");
+            return;
+        }
+    }
+    Console.WriteLine($"Khong co \"{title}\"");
+}
+--- EX 10.3 | code | t10b | Đếm tần suất từ | 2 | key
+TASK:
+Cho một câu, dùng `Dictionary<string, int>` đếm mỗi từ xuất hiện bao nhiêu lần (không phân biệt hoa thường).
+STARTER:
+string text = "Code hom nay code ngay mai CODE mai mai";
+EXPECT:
+code: 3
+hom: 1
+nay: 1
+ngay: 1
+mai: 3
+HINT:
+Tách từ, `ToLower()`, nếu đã có khóa thì `+1`, chưa có thì gán `1`.
+HINT:
+Gọn hơn: `dict[w] = dict.GetValueOrDefault(w) + 1;`
+SOL:
+string text = "Code hom nay code ngay mai CODE mai mai";
+var freq = new Dictionary<string, int>();
+foreach (string w in text.ToLower().Split(' '))
+    freq[w] = freq.GetValueOrDefault(w) + 1;
+foreach (var kv in freq)
+    Console.WriteLine($"{kv.Key}: {kv.Value}");
+--- EX 10.4 | code | t10b | Danh bạ điện thoại | 2
+TASK:
+Tạo danh bạ `Dictionary<string, string>` (tên → số). Thêm 3 người. Nhập một tên để tra cứu: có thì in số, không có in `Khong tim thay <ten>`.
+STARTER:
+EXPECT:
+Tra cuu: Binh
+Binh: 0912 345 678
+HINT:
+Dùng `TryGetValue(name, out string phone)`.
+SOL:
+var phones = new Dictionary<string, string>
+{
+    ["An"] = "0901 111 222",
+    ["Binh"] = "0912 345 678",
+    ["Chi"] = "0987 654 321"
+};
+Console.Write("Tra cuu: ");
+string name = Console.ReadLine();
+if (phones.TryGetValue(name, out string phone))
+    Console.WriteLine($"{name}: {phone}");
+else
+    Console.WriteLine($"Khong tim thay {name}");
+--- EX 10.5 | code | t10b | Loại bỏ trùng lặp | 1
+TASK:
+Cho mảng có phần tử trùng. Dùng `HashSet<int>` để in các giá trị duy nhất theo thứ tự xuất hiện, và số phần tử bị trùng đã loại.
+STARTER:
+int[] a = { 3, 1, 3, 7, 1, 9, 7, 3 };
+EXPECT:
+3 1 7 9
+Da loai 4 phan tu trung
+HINT:
+`set.Add(x)` trả về `false` nếu x đã có.
+SOL:
+int[] a = { 3, 1, 3, 7, 1, 9, 7, 3 };
+var seen = new HashSet<int>();
+int dup = 0;
+foreach (int x in a)
+{
+    if (seen.Add(x)) Console.Write(x + " ");
+    else dup++;
+}
+Console.WriteLine();
+Console.WriteLine($"Da loai {dup} phan tu trung");
+--- EX 10.6 | code | t10b | Kiểm tra dấu ngoặc | 3
+TASK:
+Dùng `Stack<char>` kiểm tra chuỗi ngoặc `()[]{}` có hợp lệ không. Ví dụ `{[()()]}` hợp lệ, `([)]` không hợp lệ.
+STARTER:
+string[] tests = { "{[()()]}", "([)]", "((", "a(b)c" };
+EXPECT:
+{[()()]} -> hop le
+([)] -> khong hop le
+(( -> khong hop le
+a(b)c -> hop le
+HINT:
+Gặp ngoặc mở → `Push`. Gặp ngoặc đóng → stack phải không rỗng và `Pop()` phải là ngoặc mở tương ứng.
+HINT:
+Cuối cùng stack phải rỗng. Ký tự khác thì bỏ qua.
+SOL:
+string[] tests = { "{[()()]}", "([)]", "((", "a(b)c" };
+foreach (var t in tests)
+    Console.WriteLine($"{t} -> {(IsValid(t) ? "hop le" : "khong hop le")}");
+
+static bool IsValid(string s)
+{
+    var st = new Stack<char>();
+    foreach (char c in s)
+    {
+        if (c == '(' || c == '[' || c == '{') st.Push(c);
+        else if (c == ')' || c == ']' || c == '}')
+        {
+            if (st.Count == 0) return false;
+            char open = st.Pop();
+            if ((c == ')' && open != '(') || (c == ']' && open != '[') || (c == '}' && open != '{'))
+                return false;
+        }
+    }
+    return st.Count == 0;
+}
+--- EX 10.7 | quiz | t10b | Queue hay Stack? | 1
+Q:
+Tính năng "Undo" (hoàn tác) trong trình soạn thảo nên dùng cấu trúc nào?
+OPT: Queue
+OPT: Stack
+OPT: HashSet
+OPT: Dictionary
+ANS: 2
+WHY:
+Undo hoàn tác thao tác **gần nhất trước** — đúng kiểu LIFO của Stack. Queue (FIFO) hợp với hàng đợi in, xử lý yêu cầu theo lượt.
+
+=== LEVEL 11 | OOP cơ bản | Lớp, đối tượng, constructor, property, đóng gói, static
+--- THEORY t11a | Class, object và constructor
+**Class** là bản thiết kế, **object** là sản phẩm tạo ra từ bản thiết kế đó.
+```csharp
+var p = new Person("An", 20);
+p.Introduce();
+
+class Person
+{
+    // field (truong du lieu)
+    private string name;
+    private int age;
+
+    // constructor: chay khi new
+    public Person(string name, int age)
+    {
+        this.name = name;   // this = doi tuong hien tai
+        this.age = age;
+    }
+
+    // method
+    public void Introduce()
+    {
+        Console.WriteLine($"Toi la {name}, {age} tuoi");
+    }
+}
+```
+## Phạm vi truy cập
+- `public`: ai cũng dùng được
+- `private`: chỉ dùng trong class (mặc định)
+- `protected`: class đó và class con
+--- THEORY t11b | Property, đóng gói và static
+**Property** thay cho field public, cho phép kiểm soát đọc/ghi:
+```csharp
+class Product
+{
+    public string Name { get; set; }        // auto-property
+    public int Id { get; }                  // chi doc
+    private decimal price;
+    public decimal Price
+    {
+        get => price;
+        set
+        {
+            if (value < 0) throw new ArgumentException("Gia am!");
+            price = value;
+        }
+    }
+    public decimal PriceWithVat => Price * 1.1m;  // tinh toan
+
+    public Product(int id) { Id = id; }
+}
+
+var p = new Product(1) { Name = "But", Price = 5000 };  // object initializer
+```
+**static** thuộc về class, không thuộc từng đối tượng:
+```csharp
+class Counter
+{
+    public static int Total = 0;
+    public Counter() { Total++; }
+}
+new Counter(); new Counter();
+Console.WriteLine(Counter.Total); // 2
+```
+--- EX 11.1 | code | t11a | Lớp hình chữ nhật | 1
+TASK:
+Tạo class `Rectangle` có 2 field `width`, `height`, constructor nhận 2 giá trị, và 2 method `Area()`, `Perimeter()`. Tạo đối tượng 5x3 và in kết quả.
+STARTER:
+var r = new Rectangle(5, 3);
+Console.WriteLine($"Dien tich: {r.Area()}");
+Console.WriteLine($"Chu vi: {r.Perimeter()}");
+
+// class Rectangle ...
+EXPECT:
+Dien tich: 15
+Chu vi: 16
+HINT:
+Constructor có tên trùng với class và không có kiểu trả về.
+SOL:
+var r = new Rectangle(5, 3);
+Console.WriteLine($"Dien tich: {r.Area()}");
+Console.WriteLine($"Chu vi: {r.Perimeter()}");
+
+class Rectangle
+{
+    private double width, height;
+    public Rectangle(double width, double height)
+    {
+        this.width = width;
+        this.height = height;
+    }
+    public double Area() => width * height;
+    public double Perimeter() => 2 * (width + height);
+}
+--- EX 11.2 | code | t11b | Tài khoản ngân hàng | 2 | key
+TASK:
+Tạo class `BankAccount` với property `Owner` (chỉ đọc), `Balance` (chỉ đọc từ bên ngoài — `private set`). Method `Deposit(decimal)` và `Withdraw(decimal)` — rút quá số dư thì in `So du khong du` và không trừ tiền.
+STARTER:
+var acc = new BankAccount("Andrew");
+acc.Deposit(500);
+acc.Withdraw(200);
+acc.Withdraw(1000);
+Console.WriteLine($"{acc.Owner}: {acc.Balance}");
+EXPECT:
+So du khong du
+Andrew: 300
+HINT:
+`public decimal Balance { get; private set; }`
+HINT:
+Trong `Withdraw`: `if (amount > Balance) { ...; return; }`
+SOL:
+var acc = new BankAccount("Andrew");
+acc.Deposit(500);
+acc.Withdraw(200);
+acc.Withdraw(1000);
+Console.WriteLine($"{acc.Owner}: {acc.Balance}");
+
+class BankAccount
+{
+    public string Owner { get; }
+    public decimal Balance { get; private set; }
+    public BankAccount(string owner) { Owner = owner; }
+    public void Deposit(decimal amount)
+    {
+        if (amount > 0) Balance += amount;
+    }
+    public void Withdraw(decimal amount)
+    {
+        if (amount > Balance)
+        {
+            Console.WriteLine("So du khong du");
+            return;
+        }
+        Balance -= amount;
+    }
+}
+--- EX 11.3 | code | t11b | Property có kiểm tra | 2
+TASK:
+Tạo class `Student` có `Name` và `Score`. Setter của `Score` chỉ nhận 0–10; ngoài khoảng thì giữ nguyên giá trị cũ và in `Diem khong hop le`. Thêm property chỉ đọc `Rank` trả về `Gioi`/`Kha`/`Trung binh`/`Yeu` (như bài 5.2).
+STARTER:
+var s = new Student { Name = "Chi", Score = 8.5 };
+s.Score = 12;
+Console.WriteLine($"{s.Name} - {s.Score} - {s.Rank}");
+EXPECT:
+Diem khong hop le
+Chi - 8.5 - Gioi
+HINT:
+Cần field riêng `private double score;` để property `Score` đọc/ghi.
+HINT:
+`public string Rank => score >= 8 ? "Gioi" : score >= 6.5 ? "Kha" : ...;`
+SOL:
+var s = new Student { Name = "Chi", Score = 8.5 };
+s.Score = 12;
+Console.WriteLine($"{s.Name} - {s.Score} - {s.Rank}");
+
+class Student
+{
+    public string Name { get; set; } = "";
+    private double score;
+    public double Score
+    {
+        get => score;
+        set
+        {
+            if (value < 0 || value > 10) { Console.WriteLine("Diem khong hop le"); return; }
+            score = value;
+        }
+    }
+    public string Rank => score >= 8 ? "Gioi" : score >= 6.5 ? "Kha" : score >= 5 ? "Trung binh" : "Yeu";
+}
+--- EX 11.4 | code | t11b | Mã tự tăng với static | 2
+TASK:
+Tạo class `Order` có `Id` tự động tăng (1, 2, 3...) mỗi khi tạo mới, dùng một biến `static`. In ra mã của 3 đơn và tổng số đơn.
+STARTER:
+var o1 = new Order("Ban phim");
+var o2 = new Order("Chuot");
+var o3 = new Order("Man hinh");
+Console.WriteLine($"{o1.Id} {o2.Id} {o3.Id}");
+Console.WriteLine($"Tong don: {Order.Count}");
+EXPECT:
+1 2 3
+Tong don: 3
+HINT:
+`private static int nextId = 1;` và trong constructor: `Id = nextId++;`
+SOL:
+var o1 = new Order("Ban phim");
+var o2 = new Order("Chuot");
+var o3 = new Order("Man hinh");
+Console.WriteLine($"{o1.Id} {o2.Id} {o3.Id}");
+Console.WriteLine($"Tong don: {Order.Count}");
+
+class Order
+{
+    private static int nextId = 1;
+    public static int Count => nextId - 1;
+    public int Id { get; }
+    public string Item { get; }
+    public Order(string item)
+    {
+        Id = nextId++;
+        Item = item;
+    }
+}
+--- EX 11.5 | code | t11a | Quản lý danh sách đối tượng | 3
+TASK:
+Tạo class `Book` (Title, Author, Year). Tạo `List<Book>` gồm 4 cuốn. In các sách xuất bản sau năm 2000 và cuốn cũ nhất — dùng vòng lặp, chưa dùng LINQ.
+STARTER:
+EXPECT:
+Sau 2000:
+- Clean Code (Robert Martin, 2008)
+- C# in Depth (Jon Skeet, 2019)
+Cu nhat: The Pragmatic Programmer (1999)
+HINT:
+Override `ToString()` để in sách gọn: `public override string ToString() => $"{Title} ({Author}, {Year})";`
+HINT:
+Tìm cũ nhất giống tìm min trong mảng: giả sử `oldest = books[0]`.
+SOL:
+var books = new List<Book>
+{
+    new Book("The Pragmatic Programmer", "Andy Hunt", 1999),
+    new Book("Clean Code", "Robert Martin", 2008),
+    new Book("Refactoring", "Martin Fowler", 1999),
+    new Book("C# in Depth", "Jon Skeet", 2019)
+};
+Console.WriteLine("Sau 2000:");
+foreach (var b in books)
+    if (b.Year > 2000) Console.WriteLine($"- {b}");
+Book oldest = books[0];
+foreach (var b in books)
+    if (b.Year < oldest.Year) oldest = b;
+Console.WriteLine($"Cu nhat: {oldest.Title} ({oldest.Year})");
+
+class Book
+{
+    public string Title { get; }
+    public string Author { get; }
+    public int Year { get; }
+    public Book(string title, string author, int year)
+    {
+        Title = title; Author = author; Year = year;
+    }
+    public override string ToString() => $"{Title} ({Author}, {Year})";
+}
+--- EX 11.6 | quiz | t11b | static hay instance? | 2
+Q:
+In ra gì?
+CODE:
+var a = new Box(); var b = new Box();
+a.Size = 5; Box.Made = 10;
+Console.WriteLine($"{b.Size} {Box.Made}");
+
+class Box
+{
+    public int Size;
+    public static int Made;
+}
+OPT: 5 10
+OPT: 0 10
+OPT: 0 0
+OPT: 5 0
+ANS: 2
+WHY:
+`Size` thuộc từng đối tượng — `b.Size` vẫn là giá trị mặc định 0. `Made` là `static`, dùng chung cho cả class nên là 10.
+
+=== LEVEL 12 | OOP nâng cao | Kế thừa, override, abstract, interface, đa hình
+--- THEORY t12a | Kế thừa và đa hình
+Class con **kế thừa** mọi thành phần public/protected của class cha.
+```csharp
+Animal[] zoo = { new Dog("Lu"), new Cat("Mun") };
+foreach (Animal a in zoo) a.Speak();   // da hinh
+// Lu: Gau gau!
+// Mun: Meo meo!
+
+class Animal
+{
+    public string Name { get; }
+    public Animal(string name) { Name = name; }
+    public virtual void Speak() => Console.WriteLine($"{Name}: ...");
+}
+
+class Dog : Animal
+{
+    public Dog(string name) : base(name) { }   // goi constructor cha
+    public override void Speak() => Console.WriteLine($"{Name}: Gau gau!");
+}
+
+class Cat : Animal
+{
+    public Cat(string name) : base(name) { }
+    public override void Speak() => Console.WriteLine($"{Name}: Meo meo!");
+}
+```
+- `virtual`: cho phép class con ghi đè
+- `override`: ghi đè
+- `base`: tham chiếu class cha
+- **Đa hình**: cùng lời gọi `a.Speak()`, hành vi khác nhau tùy đối tượng thật
+--- THEORY t12b | Abstract class và interface
+**abstract class**: không `new` được, có thể chứa method chưa cài đặt mà class con **bắt buộc** override.
+```csharp
+abstract class Shape
+{
+    public abstract double Area();                // khong co than ham
+    public void Print() => Console.WriteLine($"{GetType().Name}: {Area():F2}");
+}
+class Circle : Shape
+{
+    public double R { get; init; }
+    public override double Area() => Math.PI * R * R;
+}
+```
+**interface**: một "hợp đồng" — class cam kết có các thành phần này. Một class có thể implement **nhiều** interface.
+```csharp
+interface IPayable
+{
+    decimal GetAmount();
+}
+interface IPrintable
+{
+    void Print();
+}
+class Invoice : IPayable, IPrintable
+{
+    public decimal GetAmount() => 1000m;
+    public void Print() => Console.WriteLine("Hoa don");
+}
+```
+## Chọn cái nào?
+- Các class có **quan hệ "là một"** và dùng chung code → abstract class
+- Chỉ cần **khả năng** chung (có thể trả tiền, có thể in…) → interface
+--- EX 12.1 | code | t12a | Nhân viên và quản lý | 2
+TASK:
+Class `Employee` (Name, BaseSalary) có `virtual decimal GetSalary()` trả về lương cơ bản. Class `Manager : Employee` thêm `Bonus` và override `GetSalary()` = lương cơ bản + thưởng. In lương của cả hai.
+STARTER:
+var list = new List<Employee>
+{
+    new Employee("An", 10000000),
+    new Manager("Binh", 15000000, 5000000)
+};
+foreach (var e in list)
+    Console.WriteLine($"{e.Name}: {e.GetSalary():N0}");
+EXPECT:
+An: 10,000,000
+Binh: 20,000,000
+HINT:
+Constructor của Manager: `public Manager(string n, decimal s, decimal bonus) : base(n, s) { Bonus = bonus; }`
+SOL:
+var list = new List<Employee>
+{
+    new Employee("An", 10000000),
+    new Manager("Binh", 15000000, 5000000)
+};
+foreach (var e in list)
+    Console.WriteLine($"{e.Name}: {e.GetSalary():N0}");
+
+class Employee
+{
+    public string Name { get; }
+    public decimal BaseSalary { get; }
+    public Employee(string name, decimal baseSalary)
+    {
+        Name = name; BaseSalary = baseSalary;
+    }
+    public virtual decimal GetSalary() => BaseSalary;
+}
+
+class Manager : Employee
+{
+    public decimal Bonus { get; }
+    public Manager(string name, decimal baseSalary, decimal bonus) : base(name, baseSalary)
+    {
+        Bonus = bonus;
+    }
+    public override decimal GetSalary() => BaseSalary + Bonus;
+}
+--- EX 12.2 | code | t12b | Các hình học | 2 | key
+TASK:
+Tạo abstract class `Shape` với `abstract double Area()`. Cài đặt `Circle` (bán kính) và `Square` (cạnh). Duyệt một mảng `Shape[]` và in diện tích (2 số lẻ) cùng tổng diện tích.
+STARTER:
+Shape[] shapes = { new Circle(1), new Square(2), new Circle(2.5) };
+EXPECT:
+Circle: 3.14
+Square: 4.00
+Circle: 19.63
+Tong: 26.78
+HINT:
+Tên class lấy bằng `s.GetType().Name`.
+SOL:
+Shape[] shapes = { new Circle(1), new Square(2), new Circle(2.5) };
+double total = 0;
+foreach (var s in shapes)
+{
+    Console.WriteLine($"{s.GetType().Name}: {s.Area():F2}");
+    total += s.Area();
+}
+Console.WriteLine($"Tong: {total:F2}");
+
+abstract class Shape
+{
+    public abstract double Area();
+}
+class Circle : Shape
+{
+    private double r;
+    public Circle(double r) { this.r = r; }
+    public override double Area() => Math.PI * r * r;
+}
+class Square : Shape
+{
+    private double a;
+    public Square(double a) { this.a = a; }
+    public override double Area() => a * a;
+}
+--- EX 12.3 | code | t12b | Interface phương tiện | 2
+TASK:
+Tạo interface `IVehicle` với `string Name { get; }` và `int Move(int hours)` trả về quãng đường. `Bike` đi 15 km/h, `Car` đi 60 km/h. In quãng đường mỗi xe đi trong 3 giờ.
+STARTER:
+IVehicle[] vs = { new Bike(), new Car() };
+foreach (var v in vs)
+    Console.WriteLine($"{v.Name} di duoc {v.Move(3)} km");
+EXPECT:
+Xe dap di duoc 45 km
+O to di duoc 180 km
+HINT:
+`class Bike : IVehicle { public string Name => "Xe dap"; public int Move(int h) => 15 * h; }`
+SOL:
+IVehicle[] vs = { new Bike(), new Car() };
+foreach (var v in vs)
+    Console.WriteLine($"{v.Name} di duoc {v.Move(3)} km");
+
+interface IVehicle
+{
+    string Name { get; }
+    int Move(int hours);
+}
+class Bike : IVehicle
+{
+    public string Name => "Xe dap";
+    public int Move(int hours) => 15 * hours;
+}
+class Car : IVehicle
+{
+    public string Name => "O to";
+    public int Move(int hours) => 60 * hours;
+}
+--- EX 12.4 | code | t12a | Mini RPG | 3
+TASK:
+Tạo abstract class `Character` (Name, Hp, `abstract int Attack()`). `Warrior` đánh 12, `Mage` đánh 8 nhưng mỗi đòn thứ 3 gây gấp 3 (24). Cho Warrior và Mage (mỗi người 50 HP) đánh luân phiên (Warrior trước) cho đến khi một bên hết máu. In từng lượt và người thắng.
+STARTER:
+EXPECT:
+Arthur danh Merlin 12 -> Merlin con 38
+Merlin danh Arthur 8 -> Arthur con 42
+Arthur danh Merlin 12 -> Merlin con 26
+Merlin danh Arthur 8 -> Arthur con 34
+Arthur danh Merlin 12 -> Merlin con 14
+Merlin danh Arthur 24 -> Arthur con 10
+Arthur danh Merlin 12 -> Merlin con 2
+Merlin danh Arthur 8 -> Arthur con 2
+Arthur danh Merlin 12 -> Merlin con 0
+Arthur thang!
+HINT:
+Thêm method `TakeDamage(int dmg)` trong `Character`: `Hp = Math.Max(0, Hp - dmg);`
+HINT:
+Mage cần biến đếm số đòn: `count++; return count % 3 == 0 ? 24 : 8;`
+HINT:
+Vòng lặp: dùng 2 biến `attacker`, `defender` và hoán đổi sau mỗi lượt.
+SOL:
+Character attacker = new Warrior("Arthur");
+Character defender = new Mage("Merlin");
+while (true)
+{
+    int dmg = attacker.Attack();
+    defender.TakeDamage(dmg);
+    Console.WriteLine($"{attacker.Name} danh {defender.Name} {dmg} -> {defender.Name} con {defender.Hp}");
+    if (defender.Hp == 0)
+    {
+        Console.WriteLine($"{attacker.Name} thang!");
+        break;
+    }
+    (attacker, defender) = (defender, attacker);
+}
+
+abstract class Character
+{
+    public string Name { get; }
+    public int Hp { get; private set; } = 50;
+    protected Character(string name) { Name = name; }
+    public abstract int Attack();
+    public void TakeDamage(int dmg) => Hp = Math.Max(0, Hp - dmg);
+}
+class Warrior : Character
+{
+    public Warrior(string name) : base(name) { }
+    public override int Attack() => 12;
+}
+class Mage : Character
+{
+    private int count;
+    public Mage(string name) : base(name) { }
+    public override int Attack()
+    {
+        count++;
+        return count % 3 == 0 ? 24 : 8;
+    }
+}
+--- EX 12.5 | quiz | t12a | Đa hình khi chạy | 3
+Q:
+In ra gì?
+CODE:
+A obj = new B();
+obj.Hi();
+
+class A { public virtual void Hi() => Console.Write("A"); }
+class B : A { public override void Hi() => Console.Write("B"); }
+OPT: A
+OPT: B
+OPT: AB
+OPT: Lỗi biên dịch
+ANS: 2
+WHY:
+Biến có kiểu `A` nhưng đối tượng thật là `B`. Với `virtual/override`, C# gọi phiên bản của **đối tượng thật** khi chạy — đó chính là đa hình.
+--- EX 12.6 | quiz | t12b | Interface | 2
+Q:
+Phát biểu nào ĐÚNG?
+OPT: Một class chỉ được implement 1 interface
+OPT: Có thể viết `new IPayable()`
+OPT: Một class có thể kế thừa 1 class và implement nhiều interface
+OPT: Interface chứa được field (biến thể hiện)
+ANS: 3
+WHY:
+C# chỉ cho kế thừa **một** class nhưng implement **nhiều** interface: `class X : Base, IA, IB`. Interface không khởi tạo được và không chứa field thể hiện.
