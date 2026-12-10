@@ -31506,6 +31506,2258 @@
    "solution": "var ds = new List<Don> { {{newsC}} };\nforeach (var d in ds) Console.WriteLine($\"{d.Ma}: {d.TrangThai} - {d.GhiChu ?? \"khong ghi chu\"}\");\nConsole.WriteLine($\"Da giao: {ds.Where(d => d.TrangThai == TrangThai.DaGiao).Sum(d => d.Tien)}\");\nConsole.WriteLine($\"Don lon dang giao: {ds.FirstOrDefault(d => d is { TrangThai: TrangThai.DangGiao, Tien: >= {{t}} })?.Ma ?? \"khong co\"}\");\n\nenum TrangThai { ChoXuLy, DangGiao, DaGiao, DaHuy }\nrecord Don(string Ma, int Tien, TrangThai TrangThai, string? GhiChu);",
    "expect": "{{l1}}\n{{l2}}\n{{l3}}\n{{l4}}\nDa giao: {{sum}}\nDon lon dang giao: {{big}}",
    "pasteCheck": true
+  },
+  {
+   "id": "r16a.1",
+   "type": "code",
+   "needs": [
+    "t16a"
+   ],
+   "lesson": "t16a",
+   "mix": false,
+   "title": "Thứ tự chạy async: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Hàm async chạy ngay tới `await` đầu tiên, rồi trả quyền về cho chỗ gọi."
+   ],
+   "vars": [
+    "what",
+    "a",
+    "fn",
+    "c",
+    "e",
+    "b",
+    "d"
+   ],
+   "vals": [
+    [
+     "tải file",
+     "Bam tai",
+     "TaiFileAsync",
+     "Van dung duoc app",
+     "Mo file",
+     "Bat dau tai",
+     "Tai xong"
+    ],
+    [
+     "nấu cơm",
+     "Vo gao",
+     "NauComAsync",
+     "Nau canh trong luc cho",
+     "Don com",
+     "Bat noi com",
+     "Com chin"
+    ],
+    [
+     "giặt đồ",
+     "Bo do vao may",
+     "GiatDoAsync",
+     "Di rua chen",
+     "Phoi do",
+     "May bat dau giat",
+     "May giat xong"
+    ],
+    [
+     "đặt xe",
+     "Mo app",
+     "DatXeAsync",
+     "Chuan bi do",
+     "Len xe",
+     "Tim tai xe",
+     "Tai xe den"
+    ],
+    [
+     "gửi email",
+     "Viet email",
+     "GuiEmailAsync",
+     "Tra loi tin nhan khac",
+     "Dong hop thu",
+     "Dang gui",
+     "Da gui"
+    ],
+    [
+     "pha cà phê",
+     "Cho ca phe vao phin",
+     "PhaCaPheAsync",
+     "Nuong banh mi",
+     "An sang",
+     "Rot nuoc soi",
+     "Ca phe da nho xong"
+    ],
+    [
+     "cập nhật app",
+     "Bam cap nhat",
+     "CapNhatAsync",
+     "Doc tin tuc",
+     "Khoi dong lai",
+     "Dang tai ban moi",
+     "Cap nhat xong"
+    ],
+    [
+     "in tài liệu",
+     "Bam in",
+     "InAsync",
+     "Soan email",
+     "Lay giay",
+     "May in khoi dong",
+     "In xong"
+    ]
+   ],
+   "task": "Viết đúng chương trình sau rồi **đoán thứ tự 5 dòng** trước khi chạy:\n- In `{{a}}`\n- `var t = {{fn}}();`\n- In `{{c}}`\n- `await t;`\n- In `{{e}}`\n\nHàm `static async Task {{fn}}()` in `{{b}}`, `await Task.Delay(100)`, rồi in `{{d}}`.",
+   "solution": "Console.WriteLine(\"{{a}}\");\nvar t = {{fn}}();\nConsole.WriteLine(\"{{c}}\");\nawait t;\nConsole.WriteLine(\"{{e}}\");\n\nstatic async Task {{fn}}()\n{\n    Console.WriteLine(\"{{b}}\");\n    await Task.Delay(100);\n    Console.WriteLine(\"{{d}}\");\n}",
+   "expect": "{{a}}\n{{b}}\n{{c}}\n{{d}}\n{{e}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16a.2",
+   "type": "code",
+   "needs": [
+    "t16a"
+   ],
+   "lesson": "t16a",
+   "mix": false,
+   "title": "Task trả về giá trị: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`int kq = await {{fn}}({{a}}, {{b}});`"
+   ],
+   "vars": [
+    "what",
+    "fn",
+    "expr",
+    "a",
+    "b",
+    "c",
+    "d",
+    "label",
+    "r1",
+    "r2"
+   ],
+   "vals": [
+    [
+     "tính tiền",
+     "TinhTienAsync",
+     "a * b",
+     "3",
+     "45000",
+     "2",
+     "120000",
+     "Thanh tien",
+     "135000",
+     "240000"
+    ],
+    [
+     "tra tồn kho",
+     "TonKhoAsync",
+     "a - b",
+     "120",
+     "37",
+     "50",
+     "50",
+     "Con lai",
+     "83",
+     "0"
+    ],
+    [
+     "tính phí ship",
+     "PhiShipAsync",
+     "a * 5000 + b",
+     "4",
+     "15000",
+     "10",
+     "0",
+     "Phi ship",
+     "35000",
+     "50000"
+    ],
+    [
+     "đổi phút",
+     "DoiPhutAsync",
+     "a * 60 + b",
+     "2",
+     "15",
+     "1",
+     "45",
+     "Tong phut",
+     "135",
+     "105"
+    ],
+    [
+     "chia nhóm",
+     "ChiaNhomAsync",
+     "a / b",
+     "47",
+     "5",
+     "30",
+     "6",
+     "So nhom",
+     "9",
+     "5"
+    ],
+    [
+     "cộng điểm",
+     "CongDiemAsync",
+     "a + b",
+     "85",
+     "10",
+     "60",
+     "25",
+     "Tong diem",
+     "95",
+     "85"
+    ],
+    [
+     "tính diện tích",
+     "DienTichAsync",
+     "a * b",
+     "12",
+     "8",
+     "5",
+     "5",
+     "Dien tich",
+     "96",
+     "25"
+    ]
+   ],
+   "task": "Viết `static async Task<int> {{fn}}(int a, int b)` chờ `Task.Delay(50)` (giả lập {{what}} chậm) rồi trả `{{expr}}`. Dùng `await` gọi với `({{a}}, {{b}})` và `({{c}}, {{d}})`, in kết quả.",
+   "solution": "int x = await {{fn}}({{a}}, {{b}});\nConsole.WriteLine($\"{{label}}: {x}\");\nint y = await {{fn}}({{c}}, {{d}});\nConsole.WriteLine($\"{{label}}: {y}\");\n\nstatic async Task<int> {{fn}}(int a, int b)\n{\n    await Task.Delay(50);\n    return {{expr}};\n}",
+   "expect": "{{label}}: {{r1}}\n{{label}}: {{r2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16a.3",
+   "type": "code",
+   "needs": [
+    "t16a"
+   ],
+   "lesson": "t16a",
+   "mix": false,
+   "title": "Chạy song song với WhenAll: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`int[] kq = await Task.WhenAll(t1, t2, t3);` — thứ tự kết quả theo thứ tự truyền vào, không theo việc nào xong trước."
+   ],
+   "vars": [
+    "what",
+    "fn",
+    "t_txt",
+    "n1",
+    "v1",
+    "n2",
+    "v2",
+    "n3",
+    "v3",
+    "tot",
+    "m1",
+    "m2",
+    "m3"
+   ],
+   "vals": [
+    [
+     "Lấy doanh số 3 chi nhánh",
+     "LayDoanhSoAsync",
+     "Quan 1 300ms → 120, Quan 3 100ms → 95, Thu Duc 200ms → 140",
+     "Quan 1",
+     "120",
+     "Quan 3",
+     "95",
+     "Thu Duc",
+     "140",
+     "355",
+     "300",
+     "100",
+     "200"
+    ],
+    [
+     "Đếm lượt xem 3 video",
+     "DemLuotXemAsync",
+     "Video A 150ms → 1200, Video B 50ms → 560, Video C 250ms → 8900",
+     "Video A",
+     "1200",
+     "Video B",
+     "560",
+     "Video C",
+     "8900",
+     "10660",
+     "150",
+     "50",
+     "250"
+    ],
+    [
+     "Hỏi giá 3 nhà cung cấp",
+     "HoiGiaAsync",
+     "NCC 1 200ms → 350, NCC 2 300ms → 320, NCC 3 100ms → 410",
+     "NCC 1",
+     "350",
+     "NCC 2",
+     "320",
+     "NCC 3",
+     "410",
+     "1080",
+     "200",
+     "300",
+     "100"
+    ],
+    [
+     "Tải 3 file",
+     "TaiFileAsync",
+     "anh.png 120ms → 2, video.mp4 300ms → 45, nhac.mp3 60ms → 5",
+     "anh.png",
+     "2",
+     "video.mp4",
+     "45",
+     "nhac.mp3",
+     "5",
+     "52",
+     "120",
+     "300",
+     "60"
+    ],
+    [
+     "Đọc 3 cảm biến",
+     "DocCamBienAsync",
+     "Phong khach 80ms → 27, Phong ngu 40ms → 25, Bep 120ms → 31",
+     "Phong khach",
+     "27",
+     "Phong ngu",
+     "25",
+     "Bep",
+     "31",
+     "83",
+     "80",
+     "40",
+     "120"
+    ],
+    [
+     "Đếm khách 3 cửa hàng",
+     "DemKhachAsync",
+     "Shop A 100ms → 85, Shop B 250ms → 120, Shop C 50ms → 64",
+     "Shop A",
+     "85",
+     "Shop B",
+     "120",
+     "Shop C",
+     "64",
+     "269",
+     "100",
+     "250",
+     "50"
+    ],
+    [
+     "Kiểm tra kho 3 nơi",
+     "KiemKhoAsync",
+     "Kho HN 90ms → 500, Kho DN 30ms → 320, Kho HCM 150ms → 780",
+     "Kho HN",
+     "500",
+     "Kho DN",
+     "320",
+     "Kho HCM",
+     "780",
+     "1600",
+     "90",
+     "30",
+     "150"
+    ]
+   ],
+   "task": "{{what}}: viết `static async Task<int> {{fn}}(string ten, int ms, int ketQua)` chờ `Task.Delay(ms)` rồi trả `ketQua`. Tạo 3 task ({{t_txt}}), `await Task.WhenAll(...)` lấy mảng kết quả, in từng giá trị và tổng.",
+   "solution": "var t1 = {{fn}}(\"{{n1}}\", {{m1}}, {{v1}});\nvar t2 = {{fn}}(\"{{n2}}\", {{m2}}, {{v2}});\nvar t3 = {{fn}}(\"{{n3}}\", {{m3}}, {{v3}});\nint[] kq = await Task.WhenAll(t1, t2, t3);\nConsole.WriteLine($\"{{n1}}: {kq[0]}\");\nConsole.WriteLine($\"{{n2}}: {kq[1]}\");\nConsole.WriteLine($\"{{n3}}: {kq[2]}\");\nConsole.WriteLine($\"Tong: {kq[0] + kq[1] + kq[2]}\");\n\nstatic async Task<int> {{fn}}(string ten, int ms, int ketQua)\n{\n    await Task.Delay(ms);\n    return ketQua;\n}",
+   "expect": "{{n1}}: {{v1}}\n{{n2}}: {{v2}}\n{{n3}}: {{v3}}\nTong: {{tot}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16a.4",
+   "type": "code",
+   "needs": [
+    "t16a"
+   ],
+   "lesson": "t16a",
+   "mix": false,
+   "title": "Vòng lặp chờ từng bước: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`for (int i = 1; i <= soBuoc; i++) { await Task.Delay(20); Console.WriteLine($\"{{verb}} {i}/{soBuoc}\"); }`"
+   ],
+   "vars": [
+    "what",
+    "fn",
+    "verb",
+    "done",
+    "n"
+   ],
+   "vals": [
+    [
+     "Tải bài học",
+     "TaiBaiAsync",
+     "Da tai",
+     "Tai xong",
+     "3"
+    ],
+    [
+     "Sao lưu ảnh",
+     "SaoLuuAsync",
+     "Sao luu",
+     "Sao luu hoan tat",
+     "3"
+    ],
+    [
+     "Gửi hóa đơn",
+     "GuiHoaDonAsync",
+     "Gui",
+     "Da gui het",
+     "3"
+    ],
+    [
+     "Cài đặt",
+     "CaiDatAsync",
+     "Cai dat buoc",
+     "Cai dat xong",
+     "3"
+    ],
+    [
+     "Quét virus",
+     "QuetAsync",
+     "Quet",
+     "Khong co virus",
+     "3"
+    ],
+    [
+     "Đồng bộ",
+     "DongBoAsync",
+     "Dong bo",
+     "Da dong bo",
+     "3"
+    ],
+    [
+     "Xuất báo cáo",
+     "XuatAsync",
+     "Xuat trang",
+     "Xuat xong",
+     "3"
+    ]
+   ],
+   "task": "{{what}}: viết `static async Task {{fn}}(int soBuoc)` dùng `for` in `{{verb}} i/soBuoc` sau mỗi `await Task.Delay(20)`, cuối cùng in `{{done}}`. Gọi `await {{fn}}({{n}});`.",
+   "solution": "await {{fn}}({{n}});\n\nstatic async Task {{fn}}(int soBuoc)\n{\n    for (int i = 1; i <= soBuoc; i++)\n    {\n        await Task.Delay(20);\n        Console.WriteLine($\"{{verb}} {i}/{soBuoc}\");\n    }\n    Console.WriteLine(\"{{done}}\");\n}",
+   "expect": "{{verb}} 1/3\n{{verb}} 2/3\n{{verb}} 3/3\n{{done}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16a.5",
+   "type": "code",
+   "needs": [
+    "t16a"
+   ],
+   "lesson": "t16a",
+   "mix": false,
+   "title": "Nối hai việc async: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`var a = await {{f1}}(); var b = await {{f2}}(a);` — phải chờ việc 1 xong mới có dữ liệu cho việc 2."
+   ],
+   "vars": [
+    "what",
+    "t1",
+    "f1",
+    "v1",
+    "f2",
+    "expr",
+    "k1",
+    "o1",
+    "k2",
+    "o2"
+   ],
+   "vals": [
+    [
+     "Lấy mã đơn rồi tính tổng",
+     "int",
+     "LayMaDonAsync",
+     "1042",
+     "TongTienAsync",
+     "x % 100 * 10000",
+     "Ma don",
+     "1042",
+     "Tong tien",
+     "420000"
+    ],
+    [
+     "Lấy tên rồi đếm ký tự",
+     "string",
+     "LayTenAsync",
+     "\"Andrew\"",
+     "DemKyTuAsync",
+     "x.Length",
+     "Ten",
+     "Andrew",
+     "So ky tu",
+     "6"
+    ],
+    [
+     "Lấy số người rồi tính bàn",
+     "int",
+     "LaySoNguoiAsync",
+     "23",
+     "TinhBanAsync",
+     "(x + 3) / 4",
+     "So nguoi",
+     "23",
+     "So ban",
+     "6"
+    ],
+    [
+     "Lấy tuổi rồi tính năm sinh",
+     "int",
+     "LayTuoiAsync",
+     "29",
+     "NamSinhAsync",
+     "2026 - x",
+     "Tuoi",
+     "29",
+     "Nam sinh",
+     "1997"
+    ],
+    [
+     "Lấy email rồi tìm vị trí @",
+     "string",
+     "LayEmailAsync",
+     "\"lan@mail.com\"",
+     "ViTriAsync",
+     "x.IndexOf('@')",
+     "Email",
+     "lan@mail.com",
+     "Vi tri @",
+     "3"
+    ],
+    [
+     "Lấy số km rồi tính phí",
+     "int",
+     "LayKmAsync",
+     "12",
+     "TinhPhiAsync",
+     "x * 12000 + 10000",
+     "So km",
+     "12",
+     "Phi",
+     "154000"
+    ],
+    [
+     "Lấy mã phòng rồi lấy tầng",
+     "string",
+     "LayPhongAsync",
+     "\"P1208\"",
+     "LayTangAsync",
+     "int.Parse(x.Substring(1, 2))",
+     "Phong",
+     "P1208",
+     "Tang",
+     "12"
+    ]
+   ],
+   "task": "{{what}}: hàm 1 `static async Task<{{t1}}> {{f1}}()` trả `{{v1}}` sau `Task.Delay(30)`; hàm 2 `static async Task<int> {{f2}}({{t1}} x)` trả `{{expr}}` sau `Task.Delay(30)`. Kết quả hàm 1 là đầu vào hàm 2. In cả hai.",
+   "solution": "var a = await {{f1}}();\nConsole.WriteLine($\"{{k1}}: {a}\");\nint b = await {{f2}}(a);\nConsole.WriteLine($\"{{k2}}: {b}\");\n\nstatic async Task<{{t1}}> {{f1}}()\n{\n    await Task.Delay(30);\n    return {{v1}};\n}\n\nstatic async Task<int> {{f2}}({{t1}} x)\n{\n    await Task.Delay(30);\n    return {{expr}};\n}",
+   "expect": "{{k1}}: {{o1}}\n{{k2}}: {{o2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16a.6",
+   "type": "fix",
+   "needs": [
+    "t16a"
+   ],
+   "lesson": "t16a",
+   "mix": false,
+   "title": "Sửa lỗi quên await: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Hàm `async` trả `Task<int>`; muốn lấy `int` bên trong thì phải `await`."
+   ],
+   "vars": [
+    "what",
+    "label",
+    "res",
+    "fn",
+    "a",
+    "expr"
+   ],
+   "vals": [
+    [
+     "tính thuế",
+     "Thue",
+     "50000",
+     "TinhThueAsync",
+     "500000",
+     "x / 10"
+    ],
+    [
+     "đổi giờ",
+     "Phut",
+     "180",
+     "DoiPhutAsync",
+     "3",
+     "x * 60"
+    ],
+    [
+     "tính bình phương",
+     "Ket qua",
+     "144",
+     "BinhPhuongAsync",
+     "12",
+     "x * x"
+    ],
+    [
+     "đếm chữ số",
+     "So chu so",
+     "5",
+     "DemAsync",
+     "98765",
+     "x.ToString().Length"
+    ],
+    [
+     "tính điểm thưởng",
+     "Diem",
+     "356",
+     "DiemThuongAsync",
+     "356000",
+     "x / 1000"
+    ],
+    [
+     "tăng lương 10%",
+     "Luong moi",
+     "13200000",
+     "TangLuongAsync",
+     "12000000",
+     "x + x / 10"
+    ],
+    [
+     "tính vé người lớn",
+     "Tien ve",
+     "380000",
+     "VeAsync",
+     "4",
+     "x * 95000"
+    ]
+   ],
+   "task": "Chương trình {{what}} không biên dịch: gán `Task<int>` cho biến `int` vì quên `await`. Sửa dòng gọi hàm.",
+   "starter": "int kq = {{fn}}({{a}});\nConsole.WriteLine($\"{{label}}: {kq}\");\n\nstatic async Task<int> {{fn}}(int x)\n{\n    await Task.Delay(30);\n    return {{expr}};\n}",
+   "solution": "int kq = await {{fn}}({{a}});\nConsole.WriteLine($\"{{label}}: {kq}\");\n\nstatic async Task<int> {{fn}}(int x)\n{\n    await Task.Delay(30);\n    return {{expr}};\n}",
+   "expect": "{{label}}: {{res}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16a.7",
+   "type": "code",
+   "needs": [
+    "t16a"
+   ],
+   "lesson": "t16a",
+   "mix": false,
+   "title": "Bắt lỗi trong async: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Lỗi ném trong hàm async sẽ bay ra đúng chỗ `await` — bắt bằng `try/catch` như bình thường."
+   ],
+   "vars": [
+    "what",
+    "fn",
+    "bad",
+    "msg",
+    "expr",
+    "a",
+    "b",
+    "r1",
+    "r2"
+   ],
+   "vals": [
+    [
+     "đặt vé",
+     "DatVeAsync",
+     "x <= 0",
+     "So ve phai duong",
+     "x * 95000",
+     "2",
+     "0",
+     "2 -> 190000",
+     "0: So ve phai duong"
+    ],
+    [
+     "rút tiền",
+     "RutTienAsync",
+     "x > 5000",
+     "Vuot han muc",
+     "5000 - x",
+     "7000",
+     "1500",
+     "7000: Vuot han muc",
+     "1500 -> 3500"
+    ],
+    [
+     "tra cứu phòng",
+     "TraPhongAsync",
+     "x < 100 || x > 999",
+     "Ma phong sai",
+     "x / 100",
+     "1208",
+     "305",
+     "1208: Ma phong sai",
+     "305 -> 3"
+    ],
+    [
+     "đổi điểm",
+     "DoiDiemAsync",
+     "x < 100",
+     "Can it nhat 100 diem",
+     "x / 100",
+     "450",
+     "50",
+     "450 -> 4",
+     "50: Can it nhat 100 diem"
+    ],
+    [
+     "đặt bàn",
+     "DatBanAsync",
+     "x > 20",
+     "Qua so nguoi",
+     "(x + 3) / 4",
+     "6",
+     "25",
+     "6 -> 2",
+     "25: Qua so nguoi"
+    ],
+    [
+     "tính ship",
+     "ShipAsync",
+     "x > 50",
+     "Ngoai vung giao",
+     "x * 5000",
+     "12",
+     "80",
+     "12 -> 60000",
+     "80: Ngoai vung giao"
+    ],
+    [
+     "chọn tầng",
+     "ChonTangAsync",
+     "x < 1 || x > 30",
+     "Tang khong ton tai",
+     "x * 3",
+     "31",
+     "7",
+     "31: Tang khong ton tai",
+     "7 -> 21"
+    ]
+   ],
+   "task": "Hàm `static async Task<int> {{fn}}(int x)` chờ `Task.Delay(30)`; nếu `{{bad}}` thì ném `ArgumentException(\"{{msg}}\")`, ngược lại trả `{{expr}}`. Gọi với `{{a}}` rồi `{{b}}`, mỗi lần bọc `try`/`catch` quanh `await`.",
+   "solution": "foreach (int x in new[] { {{a}}, {{b}} })\n{\n    try\n    {\n        int kq = await {{fn}}(x);\n        Console.WriteLine($\"{x} -> {kq}\");\n    }\n    catch (ArgumentException ex)\n    {\n        Console.WriteLine($\"{x}: {ex.Message}\");\n    }\n}\n\nstatic async Task<int> {{fn}}(int x)\n{\n    await Task.Delay(30);\n    if ({{bad}}) throw new ArgumentException(\"{{msg}}\");\n    return {{expr}};\n}",
+   "expect": "{{r1}}\n{{r2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16b.1",
+   "type": "code",
+   "needs": [
+    "t16b"
+   ],
+   "lesson": "t16b",
+   "mix": false,
+   "title": "Event với hai người nghe: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Đăng ký: `x.{{ev}} += () => Console.WriteLine(\"{{s1}}\");`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "ev",
+    "m",
+    "mm",
+    "s1",
+    "s2"
+   ],
+   "vals": [
+    [
+     "cửa",
+     "Cua",
+     "DaMo",
+     "Mo",
+     "Cua mo",
+     "Den bat",
+     "Chuong reo"
+    ],
+    [
+     "máy pha cà phê",
+     "MayPha",
+     "PhaXong",
+     "Pha",
+     "Dang pha...",
+     "Bao den xanh",
+     "Phat nhac"
+    ],
+    [
+     "đơn hàng",
+     "DonHang",
+     "DaThanhToan",
+     "ThanhToan",
+     "Thanh toan thanh cong",
+     "Gui email xac nhan",
+     "Tru kho"
+    ],
+    [
+     "báo thức",
+     "BaoThuc",
+     "DenGio",
+     "Kiem",
+     "7:00 roi",
+     "Bat den",
+     "Mo nhac"
+    ],
+    [
+     "cảm biến khói",
+     "CamBienKhoi",
+     "PhatHienKhoi",
+     "Quet",
+     "Phat hien khoi!",
+     "Hu coi",
+     "Goi bao ve"
+    ],
+    [
+     "bài học",
+     "BaiHoc",
+     "HocXong",
+     "HoanThanh",
+     "Hoan thanh bai hoc",
+     "Cong 50 diem",
+     "Mo bai tiep theo"
+    ],
+    [
+     "máy giặt",
+     "MayGiat",
+     "GiatXong",
+     "Giat",
+     "Dang giat...",
+     "Bip bip",
+     "Gui thong bao dien thoai"
+    ],
+    [
+     "trận đấu",
+     "TranDau",
+     "KetThuc",
+     "ThoiCoi",
+     "Hiep 2 ket thuc",
+     "Cap nhat bang xep hang",
+     "Gui ket qua"
+    ]
+   ],
+   "task": "`class {{C}}` có `public event Action? {{ev}};` và phương thức `{{m}}()` in `{{mm}}` rồi phát sự kiện (`{{ev}}?.Invoke()`). Bên ngoài đăng ký 2 hành động: in `{{s1}}` và in `{{s2}}`. Gọi `{{m}}()`.",
+   "solution": "var x = new {{C}}();\nx.{{ev}} += () => Console.WriteLine(\"{{s1}}\");\nx.{{ev}} += () => Console.WriteLine(\"{{s2}}\");\nx.{{m}}();\n\nclass {{C}}\n{\n    public event Action? {{ev}};\n    public void {{m}}()\n    {\n        Console.WriteLine(\"{{mm}}\");\n        {{ev}}?.Invoke();\n    }\n}",
+   "expect": "{{mm}}\n{{s1}}\n{{s2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16b.2",
+   "type": "code",
+   "needs": [
+    "t16b"
+   ],
+   "lesson": "t16b",
+   "mix": false,
+   "title": "Event mang dữ liệu: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`{{ev}}?.Invoke(ten);` — người nghe nhận dữ liệu qua tham số lambda: `ten => ...`."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "ev",
+    "m",
+    "tpl_t",
+    "a",
+    "b",
+    "l1",
+    "l2",
+    "tpl"
+   ],
+   "vals": [
+    [
+     "khách vào cửa hàng",
+     "CuaHang",
+     "KhachVao",
+     "Vao",
+     "Xin chao <ten>!",
+     "Lan",
+     "Minh",
+     "Xin chao Lan!",
+     "Xin chao Minh!",
+     "Xin chao {ten}!"
+    ],
+    [
+     "tin nhắn mới",
+     "HopThu",
+     "CoTinMoi",
+     "Nhan",
+     "Tin moi tu <ten>",
+     "Me",
+     "Sep",
+     "Tin moi tu Me",
+     "Tin moi tu Sep",
+     "Tin moi tu {ten}"
+    ],
+    [
+     "đơn mới",
+     "Bep",
+     "CoDonMoi",
+     "NhanDon",
+     "Bep nhan mon: <ten>",
+     "Pho bo",
+     "Com ga",
+     "Bep nhan mon: Pho bo",
+     "Bep nhan mon: Com ga",
+     "Bep nhan mon: {ten}"
+    ],
+    [
+     "người chơi thắng",
+     "TroChoi",
+     "CoNguoiThang",
+     "KetThuc",
+     "*** <ten> chien thang ***",
+     "Andrew",
+     "Mai",
+     "*** Andrew chien thang ***",
+     "*** Mai chien thang ***",
+     "*** {ten} chien thang ***"
+    ],
+    [
+     "file tải xong",
+     "TrinhTai",
+     "TaiXong",
+     "HoanTat",
+     "Da tai: <ten>",
+     "anh.png",
+     "video.mp4",
+     "Da tai: anh.png",
+     "Da tai: video.mp4",
+     "Da tai: {ten}"
+    ],
+    [
+     "nhân viên check-in",
+     "MayChamCong",
+     "CheckIn",
+     "Quet",
+     "<ten> da den",
+     "Hung",
+     "Thao",
+     "Hung da den",
+     "Thao da den",
+     "{ten} da den"
+    ],
+    [
+     "sách được trả",
+     "ThuVien",
+     "SachDuocTra",
+     "Tra",
+     "Sach '<ten>' da ve ke",
+     "Sapiens",
+     "Dune",
+     "Sach 'Sapiens' da ve ke",
+     "Sach 'Dune' da ve ke",
+     "Sach '{ten}' da ve ke"
+    ]
+   ],
+   "task": "`class {{C}}` có `public event Action<string>? {{ev}};` và `{{m}}(string ten)` phát sự kiện kèm `ten`. Đăng ký một người nghe in `{{tpl_t}}`. Gọi `{{m}}` cho `{{a}}` và `{{b}}`.",
+   "solution": "var x = new {{C}}();\nx.{{ev}} += ten => Console.WriteLine($\"{{tpl}}\");\nx.{{m}}(\"{{a}}\");\nx.{{m}}(\"{{b}}\");\n\nclass {{C}}\n{\n    public event Action<string>? {{ev}};\n    public void {{m}}(string ten) => {{ev}}?.Invoke(ten);\n}",
+   "expect": "{{l1}}\n{{l2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16b.3",
+   "type": "code",
+   "needs": [
+    "t16b"
+   ],
+   "lesson": "t16b",
+   "mix": false,
+   "title": "Hủy đăng ký với -=: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Muốn hủy được, phải giữ lambda trong một biến rồi `-=` đúng biến đó."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "ev",
+    "m",
+    "mm",
+    "s1"
+   ],
+   "vals": [
+    [
+     "cửa",
+     "Cua",
+     "DaMo",
+     "Mo",
+     "Cua mo",
+     "Den bat"
+    ],
+    [
+     "máy pha cà phê",
+     "MayPha",
+     "PhaXong",
+     "Pha",
+     "Dang pha...",
+     "Bao den xanh"
+    ],
+    [
+     "đơn hàng",
+     "DonHang",
+     "DaThanhToan",
+     "ThanhToan",
+     "Thanh toan thanh cong",
+     "Gui email xac nhan"
+    ],
+    [
+     "báo thức",
+     "BaoThuc",
+     "DenGio",
+     "Kiem",
+     "7:00 roi",
+     "Bat den"
+    ],
+    [
+     "cảm biến khói",
+     "CamBienKhoi",
+     "PhatHienKhoi",
+     "Quet",
+     "Phat hien khoi!",
+     "Hu coi"
+    ],
+    [
+     "bài học",
+     "BaiHoc",
+     "HocXong",
+     "HoanThanh",
+     "Hoan thanh bai hoc",
+     "Cong 50 diem"
+    ],
+    [
+     "máy giặt",
+     "MayGiat",
+     "GiatXong",
+     "Giat",
+     "Dang giat...",
+     "Bip bip"
+    ]
+   ],
+   "task": "Dùng `class {{C}}` (event `{{ev}}`, phương thức `{{m}}()` in `{{mm}}` rồi phát sự kiện). Lưu hành động `Action nghe = () => Console.WriteLine(\"{{s1}}\");`, đăng ký, gọi `{{m}}()`; rồi **hủy đăng ký** bằng `-=` và gọi `{{m}}()` lần nữa.",
+   "solution": "var x = new {{C}}();\nAction nghe = () => Console.WriteLine(\"{{s1}}\");\nx.{{ev}} += nghe;\nx.{{m}}();\nx.{{ev}} -= nghe;\nx.{{m}}();\n\nclass {{C}}\n{\n    public event Action? {{ev}};\n    public void {{m}}()\n    {\n        Console.WriteLine(\"{{mm}}\");\n        {{ev}}?.Invoke();\n    }\n}",
+   "expect": "{{mm}}\n{{s1}}\n{{mm}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16b.4",
+   "type": "code",
+   "needs": [
+    "t16b"
+   ],
+   "lesson": "t16b",
+   "mix": false,
+   "title": "EventHandler chuẩn .NET: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Ép sender về đúng kiểu: `var nguon = ({{C}})sender!;`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "ev",
+    "m",
+    "fmt_t",
+    "a",
+    "n",
+    "res",
+    "fmt"
+   ],
+   "vals": [
+    [
+     "nhiệt kế",
+     "NhietKe",
+     "DoXong",
+     "Do",
+     "<so> do C",
+     "27",
+     "Phong khach",
+     "27 do C",
+     "{so} do C"
+    ],
+    [
+     "cân điện tử",
+     "Can",
+     "CanXong",
+     "CanHang",
+     "<so> gram",
+     "350",
+     "Can bep",
+     "350 gram",
+     "{so} gram"
+    ],
+    [
+     "đồng hồ bước",
+     "DongHo",
+     "CapNhat",
+     "DemBuoc",
+     "<so> buoc",
+     "8450",
+     "Dong ho cua Lan",
+     "8450 buoc",
+     "{so} buoc"
+    ],
+    [
+     "ví điện tử",
+     "Vi",
+     "NhanTien",
+     "Nap",
+     "+<so>d",
+     "200000",
+     "Vi cua Minh",
+     "+200000d",
+     "+{so}d"
+    ],
+    [
+     "kho",
+     "Kho",
+     "ThayDoi",
+     "Xuat",
+     "con <so> thung",
+     "48",
+     "Kho Ha Noi",
+     "con 48 thung",
+     "con {so} thung"
+    ],
+    [
+     "máy đo tốc độ",
+     "Radar",
+     "PhatHien",
+     "Do",
+     "<so> km/h",
+     "72",
+     "Radar so 3",
+     "72 km/h",
+     "{so} km/h"
+    ],
+    [
+     "bảng điểm",
+     "BangDiem",
+     "CoDiem",
+     "Cham",
+     "diem <so>",
+     "9",
+     "Lop CS01",
+     "diem 9",
+     "diem {so}"
+    ]
+   ],
+   "task": "`class {{C}}` có `public string Ten { get; }` (gán qua constructor) và `public event EventHandler<int>? {{ev}};`. Phương thức `{{m}}(int x)` phát `{{ev}}?.Invoke(this, x)`. Người nghe dùng `(sender, so) => ...` in `<Ten của sender>: {{fmt_t}}`. Gọi `{{m}}({{a}})`.",
+   "solution": "var x = new {{C}}(\"{{n}}\");\nx.{{ev}} += (sender, so) =>\n{\n    var nguon = ({{C}})sender!;\n    Console.WriteLine($\"{nguon.Ten}: {{fmt}}\");\n};\nx.{{m}}({{a}});\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public event EventHandler<int>? {{ev}};\n    public {{C}}(string ten) { Ten = ten; }\n    public void {{m}}(int x) => {{ev}}?.Invoke(this, x);\n}",
+   "expect": "{{n}}: {{res}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16b.5",
+   "type": "code",
+   "needs": [
+    "t16b"
+   ],
+   "lesson": "t16b",
+   "mix": false,
+   "title": "Phát sự kiện khi chạm ngưỡng: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`if ({{f}} <= {{t}}) {{ev}}?.Invoke();` đặt sau khi in."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "f",
+    "s",
+    "ev",
+    "m",
+    "t",
+    "alert",
+    "a",
+    "b",
+    "x1",
+    "x2"
+   ],
+   "vals": [
+    [
+     "kho hàng",
+     "Kho",
+     "ton",
+     "50",
+     "SapHet",
+     "Xuat",
+     "10",
+     "Canh bao: sap het hang",
+     "25",
+     "18",
+     "25",
+     "7"
+    ],
+    [
+     "pin",
+     "Pin",
+     "phanTram",
+     "60",
+     "PinYeu",
+     "Dung",
+     "15",
+     "Pin yeu, hay sac",
+     "30",
+     "20",
+     "30",
+     "10"
+    ],
+    [
+     "ví",
+     "Vi",
+     "soDu",
+     "500",
+     "SapHetTien",
+     "Chi",
+     "100",
+     "So du thap!",
+     "250",
+     "180",
+     "250",
+     "70"
+    ],
+    [
+     "bình xăng",
+     "BinhXang",
+     "lit",
+     "40",
+     "SapHetXang",
+     "Chay",
+     "5",
+     "Do xang ngay",
+     "20",
+     "16",
+     "20",
+     "4"
+    ],
+    [
+     "gói data",
+     "GoiData",
+     "mb",
+     "2000",
+     "SapHetData",
+     "DungData",
+     "200",
+     "Sap het data",
+     "1200",
+     "700",
+     "800",
+     "100"
+    ],
+    [
+     "vé sự kiện",
+     "SuKien",
+     "veCon",
+     "100",
+     "SapHetVe",
+     "Ban",
+     "10",
+     "Chi con it ve!",
+     "60",
+     "35",
+     "40",
+     "5"
+    ],
+    [
+     "hộp mực in",
+     "MucIn",
+     "phanTram",
+     "45",
+     "SapHetMuc",
+     "In",
+     "10",
+     "Thay muc in",
+     "20",
+     "18",
+     "25",
+     "7"
+    ]
+   ],
+   "task": "`class {{C}}` có field `{{f}} = {{s}}`, `public event Action? {{ev}};` và `{{m}}(int x)`: trừ `x`, in `Con: <giá trị>`; nếu còn **≤ {{t}}** thì phát `{{ev}}`. Người nghe in `{{alert}}`. Gọi `{{m}}({{a}})`, `{{m}}({{b}})`.",
+   "solution": "var x = new {{C}}();\nx.{{ev}} += () => Console.WriteLine(\"{{alert}}\");\nx.{{m}}({{a}});\nx.{{m}}({{b}});\n\nclass {{C}}\n{\n    private int {{f}} = {{s}};\n    public event Action? {{ev}};\n    public void {{m}}(int x)\n    {\n        {{f}} -= x;\n        Console.WriteLine($\"Con: {{{f}}}\");\n        if ({{f}} <= {{t}}) {{ev}}?.Invoke();\n    }\n}",
+   "expect": "Con: {{x1}}\nCon: {{x2}}\n{{alert}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16b.6",
+   "type": "fix",
+   "needs": [
+    "t16b"
+   ],
+   "lesson": "t16b",
+   "mix": false,
+   "title": "Sửa lỗi phát event khi chưa ai nghe: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`{{ev}}?.Invoke();` — dấu `?` bỏ qua khi event đang là null."
+   ],
+   "vars": [
+    "what",
+    "mm",
+    "C",
+    "m",
+    "ev"
+   ],
+   "vals": [
+    [
+     "máy pha cà phê",
+     "Dang pha...",
+     "MayPha",
+     "Pha",
+     "PhaXong"
+    ],
+    [
+     "đơn hàng",
+     "Thanh toan thanh cong",
+     "DonHang",
+     "ThanhToan",
+     "DaThanhToan"
+    ],
+    [
+     "báo thức",
+     "7:00 roi",
+     "BaoThuc",
+     "Kiem",
+     "DenGio"
+    ],
+    [
+     "cảm biến khói",
+     "Phat hien khoi!",
+     "CamBienKhoi",
+     "Quet",
+     "PhatHienKhoi"
+    ],
+    [
+     "bài học",
+     "Hoan thanh bai hoc",
+     "BaiHoc",
+     "HoanThanh",
+     "HocXong"
+    ],
+    [
+     "máy giặt",
+     "Dang giat...",
+     "MayGiat",
+     "Giat",
+     "GiatXong"
+    ],
+    [
+     "trận đấu",
+     "Hiep 2 ket thuc",
+     "TranDau",
+     "ThoiCoi",
+     "KetThuc"
+    ]
+   ],
+   "task": "Chương trình {{what}} bị `NullReferenceException` vì phát sự kiện khi **chưa có ai đăng ký**. Sửa dòng phát sự kiện.",
+   "starter": "var x = new {{C}}();\nx.{{m}}();\nConsole.WriteLine(\"Xong\");\n\nclass {{C}}\n{\n    public event Action? {{ev}};\n    public void {{m}}()\n    {\n        Console.WriteLine(\"{{mm}}\");\n        {{ev}}.Invoke();\n    }\n}",
+   "solution": "var x = new {{C}}();\nx.{{m}}();\nConsole.WriteLine(\"Xong\");\n\nclass {{C}}\n{\n    public event Action? {{ev}};\n    public void {{m}}()\n    {\n        Console.WriteLine(\"{{mm}}\");\n        {{ev}}?.Invoke();\n    }\n}",
+   "expect": "{{mm}}\nXong",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16b.7",
+   "type": "code",
+   "needs": [
+    "t16b"
+   ],
+   "lesson": "t16b",
+   "mix": false,
+   "title": "Đếm số lần sự kiện: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Lambda dùng được biến bên ngoài: `x.{{ev}} += () => dem++;`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "ev",
+    "m",
+    "mm",
+    "n"
+   ],
+   "vals": [
+    [
+     "cửa",
+     "Cua",
+     "DaMo",
+     "Mo",
+     "Cua mo",
+     "3"
+    ],
+    [
+     "máy pha cà phê",
+     "MayPha",
+     "PhaXong",
+     "Pha",
+     "Dang pha...",
+     "3"
+    ],
+    [
+     "đơn hàng",
+     "DonHang",
+     "DaThanhToan",
+     "ThanhToan",
+     "Thanh toan thanh cong",
+     "3"
+    ],
+    [
+     "báo thức",
+     "BaoThuc",
+     "DenGio",
+     "Kiem",
+     "7:00 roi",
+     "3"
+    ],
+    [
+     "cảm biến khói",
+     "CamBienKhoi",
+     "PhatHienKhoi",
+     "Quet",
+     "Phat hien khoi!",
+     "3"
+    ],
+    [
+     "bài học",
+     "BaiHoc",
+     "HocXong",
+     "HoanThanh",
+     "Hoan thanh bai hoc",
+     "3"
+    ],
+    [
+     "máy giặt",
+     "MayGiat",
+     "GiatXong",
+     "Giat",
+     "Dang giat...",
+     "3"
+    ]
+   ],
+   "task": "Dùng `class {{C}}` (event `{{ev}}`, `{{m}}()` in `{{mm}}` rồi phát). Bên ngoài có biến `int dem = 0;` và đăng ký `() => dem++`. Gọi `{{m}}()` bằng vòng `for` `{{n}}` lần, rồi in số lần sự kiện xảy ra.",
+   "solution": "var x = new {{C}}();\nint dem = 0;\nx.{{ev}} += () => dem++;\nfor (int i = 0; i < {{n}}; i++) x.{{m}}();\nConsole.WriteLine($\"Su kien xay ra: {dem} lan\");\n\nclass {{C}}\n{\n    public event Action? {{ev}};\n    public void {{m}}()\n    {\n        Console.WriteLine(\"{{mm}}\");\n        {{ev}}?.Invoke();\n    }\n}",
+   "expect": "{{mm}}\n{{mm}}\n{{mm}}\nSu kien xay ra: 3 lan",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16c.1",
+   "type": "code",
+   "needs": [
+    "t16c"
+   ],
+   "lesson": "t16c",
+   "mix": false,
+   "title": "Tìm kiếm không phân biệt hoa thường: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`x.Ten.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase)`"
+   ],
+   "vars": [
+    "what",
+    "C",
+    "A",
+    "table",
+    "q",
+    "o1",
+    "o2",
+    "newsC"
+   ],
+   "vals": [
+    [
+     "thư viện",
+     "Sach",
+     "TacGia",
+     "Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019)",
+     "DE",
+     "Homo Deus - Harari (2015)",
+     "Deep Work - Newport (2016)",
+     "new Sach(\"Sapiens\", \"Harari\", 2011), new Sach(\"Dune\", \"Herbert\", 1965), new Sach(\"Homo Deus\", \"Harari\", 2015), new Sach(\"Deep Work\", \"Newport\", 2016), new Sach(\"Digital Minimalism\", \"Newport\", 2019)"
+    ],
+    [
+     "tiệm cho thuê phim",
+     "Phim",
+     "DaoDien",
+     "Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024)",
+     "LAT MAT",
+     "Lat Mat 6 - Ly Hai (2023)",
+     "Lat Mat 7 - Ly Hai (2024)",
+     "new Phim(\"Mat Biec\", \"Victor Vu\", 2019), new Phim(\"Bo Gia\", \"Tran Thanh\", 2021), new Phim(\"Nha Ba Nu\", \"Tran Thanh\", 2023), new Phim(\"Lat Mat 6\", \"Ly Hai\", 2023), new Phim(\"Lat Mat 7\", \"Ly Hai\", 2024)"
+    ],
+    [
+     "tủ đồ chơi",
+     "DoChoi",
+     "Hang",
+     "Lego City - Lego (2022) / Lego Ninja - Lego (2023) / Rubik - GAN (2020) / Xe dieu khien - Hot Wheels (2021) / Puzzle 1000 - GAN (2019)",
+     "lego",
+     "Lego City - Lego (2022)",
+     "Lego Ninja - Lego (2023)",
+     "new DoChoi(\"Lego City\", \"Lego\", 2022), new DoChoi(\"Lego Ninja\", \"Lego\", 2023), new DoChoi(\"Rubik\", \"GAN\", 2020), new DoChoi(\"Xe dieu khien\", \"Hot Wheels\", 2021), new DoChoi(\"Puzzle 1000\", \"GAN\", 2019)"
+    ],
+    [
+     "kho dụng cụ",
+     "DungCu",
+     "Hang",
+     "May khoan - Bosch (2020) / May cat - Makita (2021) / Kim dien - Stanley (2018) / May bat vit - Bosch (2023) / Thuoc laser - Makita (2022)",
+     "o",
+     "May khoan - Bosch (2020)",
+     "Thuoc laser - Makita (2022)",
+     "new DungCu(\"May khoan\", \"Bosch\", 2020), new DungCu(\"May cat\", \"Makita\", 2021), new DungCu(\"Kim dien\", \"Stanley\", 2018), new DungCu(\"May bat vit\", \"Bosch\", 2023), new DungCu(\"Thuoc laser\", \"Makita\", 2022)"
+    ],
+    [
+     "thư viện game",
+     "Game",
+     "NhaPhatHanh",
+     "Skyrim - Bethesda (2011) / Fallout 4 - Bethesda (2015) / Hades - Supergiant (2020) / Celeste - Maddy (2018) / Starfield - Bethesda (2023)",
+     "es",
+     "Hades - Supergiant (2020)",
+     "Celeste - Maddy (2018)",
+     "new Game(\"Skyrim\", \"Bethesda\", 2011), new Game(\"Fallout 4\", \"Bethesda\", 2015), new Game(\"Hades\", \"Supergiant\", 2020), new Game(\"Celeste\", \"Maddy\", 2018), new Game(\"Starfield\", \"Bethesda\", 2023)"
+    ],
+    [
+     "tủ sách lập trình",
+     "SachIT",
+     "TacGia",
+     "Clean Code - Martin (2008) / Clean Architecture - Martin (2017) / Refactoring - Fowler (1999) / CSharp in Depth - Skeet (2019) / Patterns - Fowler (2002)",
+     "clean",
+     "Clean Code - Martin (2008)",
+     "Clean Architecture - Martin (2017)",
+     "new SachIT(\"Clean Code\", \"Martin\", 2008), new SachIT(\"Clean Architecture\", \"Martin\", 2017), new SachIT(\"Refactoring\", \"Fowler\", 1999), new SachIT(\"CSharp in Depth\", \"Skeet\", 2019), new SachIT(\"Patterns\", \"Fowler\", 2002)"
+    ],
+    [
+     "phòng nhạc cụ",
+     "NhacCu",
+     "Hang",
+     "Guitar go - Yamaha (2019) / Piano dien - Casio (2021) / Trong jazz - Pearl (2017) / Organ - Yamaha (2022) / Ukulele - Casio (2020)",
+     "AN",
+     "Piano dien - Casio (2021)",
+     "Organ - Yamaha (2022)",
+     "new NhacCu(\"Guitar go\", \"Yamaha\", 2019), new NhacCu(\"Piano dien\", \"Casio\", 2021), new NhacCu(\"Trong jazz\", \"Pearl\", 2017), new NhacCu(\"Organ\", \"Yamaha\", 2022), new NhacCu(\"Ukulele\", \"Casio\", 2020)"
+    ]
+   ],
+   "task": "Quản lý {{what}} (class `{{C}}` có `Ten`, `{{A}}`, `Nam`, `DangMuon`, `ToString`):\n```text\n{{table}}\n```\nHỏi từ khóa, dùng LINQ lọc các mục có `Ten` **chứa** từ khóa (không phân biệt hoa thường) và in từng mục; không có thì in `Khong tim thay`.",
+   "solution": "var ds = new List<{{C}}> { {{newsC}} };\nConsole.Write(\"Tu khoa: \");\nstring tuKhoa = Console.ReadLine() ?? \"\";\nvar kq = ds.Where(x => x.Ten.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase)).ToList();\nif (kq.Count == 0) Console.WriteLine(\"Khong tim thay\");\nforeach (var x in kq) Console.WriteLine(x);\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public string {{A}} { get; }\n    public int Nam { get; }\n    public bool DangMuon { get; set; }\n\n    public {{C}}(string ten, string a, int nam) { Ten = ten; {{A}} = a; Nam = nam; }\n\n    public override string ToString() => $\"{Ten} - {{{A}}} ({Nam}){(DangMuon ? \" [dang muon]\" : \"\")}\";\n}",
+   "expect": "Tu khoa: [[{{q}}]]\n{{o1}}\n{{o2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16c.2",
+   "type": "code",
+   "needs": [
+    "t16c"
+   ],
+   "lesson": "t16c",
+   "mix": false,
+   "title": "Mượn và trả: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Tìm: `var s = ds.FirstOrDefault(x => x.Ten == ten); if (s == null) return $\"Khong co {ten}\";`"
+   ],
+   "vars": [
+    "what",
+    "table",
+    "C",
+    "a",
+    "b",
+    "z",
+    "newsC",
+    "A"
+   ],
+   "vals": [
+    [
+     "thư viện",
+     "Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019)",
+     "Sach",
+     "Sapiens",
+     "Homo Deus",
+     "Atomic Habits",
+     "new Sach(\"Sapiens\", \"Harari\", 2011), new Sach(\"Dune\", \"Herbert\", 1965), new Sach(\"Homo Deus\", \"Harari\", 2015), new Sach(\"Deep Work\", \"Newport\", 2016), new Sach(\"Digital Minimalism\", \"Newport\", 2019)",
+     "TacGia"
+    ],
+    [
+     "tiệm cho thuê phim",
+     "Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024)",
+     "Phim",
+     "Mat Biec",
+     "Nha Ba Nu",
+     "Lat Mat 8",
+     "new Phim(\"Mat Biec\", \"Victor Vu\", 2019), new Phim(\"Bo Gia\", \"Tran Thanh\", 2021), new Phim(\"Nha Ba Nu\", \"Tran Thanh\", 2023), new Phim(\"Lat Mat 6\", \"Ly Hai\", 2023), new Phim(\"Lat Mat 7\", \"Ly Hai\", 2024)",
+     "DaoDien"
+    ],
+    [
+     "tủ đồ chơi",
+     "Lego City - Lego (2022) / Lego Ninja - Lego (2023) / Rubik - GAN (2020) / Xe dieu khien - Hot Wheels (2021) / Puzzle 1000 - GAN (2019)",
+     "DoChoi",
+     "Lego City",
+     "Rubik",
+     "Lego Star Wars",
+     "new DoChoi(\"Lego City\", \"Lego\", 2022), new DoChoi(\"Lego Ninja\", \"Lego\", 2023), new DoChoi(\"Rubik\", \"GAN\", 2020), new DoChoi(\"Xe dieu khien\", \"Hot Wheels\", 2021), new DoChoi(\"Puzzle 1000\", \"GAN\", 2019)",
+     "Hang"
+    ],
+    [
+     "kho dụng cụ",
+     "May khoan - Bosch (2020) / May cat - Makita (2021) / Kim dien - Stanley (2018) / May bat vit - Bosch (2023) / Thuoc laser - Makita (2022)",
+     "DungCu",
+     "May khoan",
+     "Kim dien",
+     "May han",
+     "new DungCu(\"May khoan\", \"Bosch\", 2020), new DungCu(\"May cat\", \"Makita\", 2021), new DungCu(\"Kim dien\", \"Stanley\", 2018), new DungCu(\"May bat vit\", \"Bosch\", 2023), new DungCu(\"Thuoc laser\", \"Makita\", 2022)",
+     "Hang"
+    ],
+    [
+     "thư viện game",
+     "Skyrim - Bethesda (2011) / Fallout 4 - Bethesda (2015) / Hades - Supergiant (2020) / Celeste - Maddy (2018) / Starfield - Bethesda (2023)",
+     "Game",
+     "Skyrim",
+     "Hades",
+     "Elden Ring",
+     "new Game(\"Skyrim\", \"Bethesda\", 2011), new Game(\"Fallout 4\", \"Bethesda\", 2015), new Game(\"Hades\", \"Supergiant\", 2020), new Game(\"Celeste\", \"Maddy\", 2018), new Game(\"Starfield\", \"Bethesda\", 2023)",
+     "NhaPhatHanh"
+    ],
+    [
+     "tủ sách lập trình",
+     "Clean Code - Martin (2008) / Clean Architecture - Martin (2017) / Refactoring - Fowler (1999) / CSharp in Depth - Skeet (2019) / Patterns - Fowler (2002)",
+     "SachIT",
+     "Clean Code",
+     "Refactoring",
+     "Head First",
+     "new SachIT(\"Clean Code\", \"Martin\", 2008), new SachIT(\"Clean Architecture\", \"Martin\", 2017), new SachIT(\"Refactoring\", \"Fowler\", 1999), new SachIT(\"CSharp in Depth\", \"Skeet\", 2019), new SachIT(\"Patterns\", \"Fowler\", 2002)",
+     "TacGia"
+    ],
+    [
+     "phòng nhạc cụ",
+     "Guitar go - Yamaha (2019) / Piano dien - Casio (2021) / Trong jazz - Pearl (2017) / Organ - Yamaha (2022) / Ukulele - Casio (2020)",
+     "NhacCu",
+     "Guitar go",
+     "Trong jazz",
+     "Saxophone",
+     "new NhacCu(\"Guitar go\", \"Yamaha\", 2019), new NhacCu(\"Piano dien\", \"Casio\", 2021), new NhacCu(\"Trong jazz\", \"Pearl\", 2017), new NhacCu(\"Organ\", \"Yamaha\", 2022), new NhacCu(\"Ukulele\", \"Casio\", 2020)",
+     "Hang"
+    ]
+   ],
+   "task": "Quản lý {{what}}:\n```text\n{{table}}\n```\nViết `static string Muon(List<{{C}}> ds, string ten)` và `static string Tra(...)` trả thông báo: không có → `Khong co <ten>`; mượn khi đang mượn → `<ten> da co nguoi muon`; trả khi chưa mượn → `<ten> chua duoc muon`; thành công → `Da muon <ten>` / `Da tra <ten>`. Chạy lần lượt: Muon `{{a}}`, Muon `{{a}}`, Tra `{{b}}`, Muon `{{z}}`, Tra `{{a}}`.",
+   "solution": "var ds = new List<{{C}}> { {{newsC}} };\nConsole.WriteLine(Muon(ds, \"{{a}}\"));\nConsole.WriteLine(Muon(ds, \"{{a}}\"));\nConsole.WriteLine(Tra(ds, \"{{b}}\"));\nConsole.WriteLine(Muon(ds, \"{{z}}\"));\nConsole.WriteLine(Tra(ds, \"{{a}}\"));\n\nstatic string Muon(List<{{C}}> ds, string ten)\n{\n    var s = ds.FirstOrDefault(x => x.Ten == ten);\n    if (s == null) return $\"Khong co {ten}\";\n    if (s.DangMuon) return $\"{ten} da co nguoi muon\";\n    s.DangMuon = true;\n    return $\"Da muon {ten}\";\n}\n\nstatic string Tra(List<{{C}}> ds, string ten)\n{\n    var s = ds.FirstOrDefault(x => x.Ten == ten);\n    if (s == null) return $\"Khong co {ten}\";\n    if (!s.DangMuon) return $\"{ten} chua duoc muon\";\n    s.DangMuon = false;\n    return $\"Da tra {ten}\";\n}\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public string {{A}} { get; }\n    public int Nam { get; }\n    public bool DangMuon { get; set; }\n\n    public {{C}}(string ten, string a, int nam) { Ten = ten; {{A}} = a; Nam = nam; }\n\n    public override string ToString() => $\"{Ten} - {{{A}}} ({Nam}){(DangMuon ? \" [dang muon]\" : \"\")}\";\n}",
+   "expect": "Da muon {{a}}\n{{a}} da co nguoi muon\n{{b}} chua duoc muon\nKhong co {{z}}\nDa tra {{a}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16c.3",
+   "type": "code",
+   "needs": [
+    "t16c"
+   ],
+   "lesson": "t16c",
+   "mix": false,
+   "title": "Menu lặp đến khi thoát: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Kiểm tra `0` trước `switch` để `break` khỏi `while`; mới nhất: `ds.OrderByDescending(x => x.Nam).First()`."
+   ],
+   "vars": [
+    "what",
+    "table",
+    "newest",
+    "C",
+    "newsC",
+    "A"
+   ],
+   "vals": [
+    [
+     "thư viện",
+     "Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019)",
+     "Digital Minimalism - Newport (2019)",
+     "Sach",
+     "new Sach(\"Sapiens\", \"Harari\", 2011), new Sach(\"Dune\", \"Herbert\", 1965), new Sach(\"Homo Deus\", \"Harari\", 2015), new Sach(\"Deep Work\", \"Newport\", 2016), new Sach(\"Digital Minimalism\", \"Newport\", 2019)",
+     "TacGia"
+    ],
+    [
+     "tiệm cho thuê phim",
+     "Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024)",
+     "Lat Mat 7 - Ly Hai (2024)",
+     "Phim",
+     "new Phim(\"Mat Biec\", \"Victor Vu\", 2019), new Phim(\"Bo Gia\", \"Tran Thanh\", 2021), new Phim(\"Nha Ba Nu\", \"Tran Thanh\", 2023), new Phim(\"Lat Mat 6\", \"Ly Hai\", 2023), new Phim(\"Lat Mat 7\", \"Ly Hai\", 2024)",
+     "DaoDien"
+    ],
+    [
+     "tủ đồ chơi",
+     "Lego City - Lego (2022) / Lego Ninja - Lego (2023) / Rubik - GAN (2020) / Xe dieu khien - Hot Wheels (2021) / Puzzle 1000 - GAN (2019)",
+     "Lego Ninja - Lego (2023)",
+     "DoChoi",
+     "new DoChoi(\"Lego City\", \"Lego\", 2022), new DoChoi(\"Lego Ninja\", \"Lego\", 2023), new DoChoi(\"Rubik\", \"GAN\", 2020), new DoChoi(\"Xe dieu khien\", \"Hot Wheels\", 2021), new DoChoi(\"Puzzle 1000\", \"GAN\", 2019)",
+     "Hang"
+    ],
+    [
+     "kho dụng cụ",
+     "May khoan - Bosch (2020) / May cat - Makita (2021) / Kim dien - Stanley (2018) / May bat vit - Bosch (2023) / Thuoc laser - Makita (2022)",
+     "May bat vit - Bosch (2023)",
+     "DungCu",
+     "new DungCu(\"May khoan\", \"Bosch\", 2020), new DungCu(\"May cat\", \"Makita\", 2021), new DungCu(\"Kim dien\", \"Stanley\", 2018), new DungCu(\"May bat vit\", \"Bosch\", 2023), new DungCu(\"Thuoc laser\", \"Makita\", 2022)",
+     "Hang"
+    ],
+    [
+     "thư viện game",
+     "Skyrim - Bethesda (2011) / Fallout 4 - Bethesda (2015) / Hades - Supergiant (2020) / Celeste - Maddy (2018) / Starfield - Bethesda (2023)",
+     "Starfield - Bethesda (2023)",
+     "Game",
+     "new Game(\"Skyrim\", \"Bethesda\", 2011), new Game(\"Fallout 4\", \"Bethesda\", 2015), new Game(\"Hades\", \"Supergiant\", 2020), new Game(\"Celeste\", \"Maddy\", 2018), new Game(\"Starfield\", \"Bethesda\", 2023)",
+     "NhaPhatHanh"
+    ],
+    [
+     "tủ sách lập trình",
+     "Clean Code - Martin (2008) / Clean Architecture - Martin (2017) / Refactoring - Fowler (1999) / CSharp in Depth - Skeet (2019) / Patterns - Fowler (2002)",
+     "CSharp in Depth - Skeet (2019)",
+     "SachIT",
+     "new SachIT(\"Clean Code\", \"Martin\", 2008), new SachIT(\"Clean Architecture\", \"Martin\", 2017), new SachIT(\"Refactoring\", \"Fowler\", 1999), new SachIT(\"CSharp in Depth\", \"Skeet\", 2019), new SachIT(\"Patterns\", \"Fowler\", 2002)",
+     "TacGia"
+    ],
+    [
+     "phòng nhạc cụ",
+     "Guitar go - Yamaha (2019) / Piano dien - Casio (2021) / Trong jazz - Pearl (2017) / Organ - Yamaha (2022) / Ukulele - Casio (2020)",
+     "Organ - Yamaha (2022)",
+     "NhacCu",
+     "new NhacCu(\"Guitar go\", \"Yamaha\", 2019), new NhacCu(\"Piano dien\", \"Casio\", 2021), new NhacCu(\"Trong jazz\", \"Pearl\", 2017), new NhacCu(\"Organ\", \"Yamaha\", 2022), new NhacCu(\"Ukulele\", \"Casio\", 2020)",
+     "Hang"
+    ]
+   ],
+   "task": "Menu {{what}} lặp bằng `while (true)`: `1` xem danh sách (dùng `ToString`), `2` đếm số mục, `3` mục mới nhất (theo `Nam`), `0` thoát (in `Tam biet`), số khác in `Khong co lua chon nay`. Dùng `switch`. Dữ liệu:\n```text\n{{table}}\n```",
+   "solution": "var ds = new List<{{C}}> { {{newsC}} };\nwhile (true)\n{\n    Console.Write(\"Chon: \");\n    string chon = Console.ReadLine() ?? \"\";\n    if (chon == \"0\")\n    {\n        Console.WriteLine(\"Tam biet\");\n        break;\n    }\n    switch (chon)\n    {\n        case \"1\":\n            foreach (var x in ds) Console.WriteLine(x);\n            break;\n        case \"2\":\n            Console.WriteLine($\"Co {ds.Count} muc\");\n            break;\n        case \"3\":\n            Console.WriteLine($\"Moi nhat: {ds.OrderByDescending(x => x.Nam).First()}\");\n            break;\n        default:\n            Console.WriteLine(\"Khong co lua chon nay\");\n            break;\n    }\n}\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public string {{A}} { get; }\n    public int Nam { get; }\n    public bool DangMuon { get; set; }\n\n    public {{C}}(string ten, string a, int nam) { Ten = ten; {{A}} = a; Nam = nam; }\n\n    public override string ToString() => $\"{Ten} - {{{A}}} ({Nam}){(DangMuon ? \" [dang muon]\" : \"\")}\";\n}",
+   "expect": "Chon: [[2]]\nCo 5 muc\nChon: [[3]]\nMoi nhat: {{newest}}\nChon: [[9]]\nKhong co lua chon nay\nChon: [[0]]\nTam biet",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16c.4",
+   "type": "code",
+   "needs": [
+    "t16c"
+   ],
+   "lesson": "t16c",
+   "mix": false,
+   "title": "Lưu và nạp file văn bản: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`File.WriteAllLines(path, ds.Select(x => $\"{x.Ten}|{x.{{A}}}|{x.Nam}\"));`"
+   ],
+   "vars": [
+    "what",
+    "file",
+    "A",
+    "table",
+    "last",
+    "C",
+    "newsC"
+   ],
+   "vals": [
+    [
+     "thư viện",
+     "sach-r16c4.txt",
+     "TacGia",
+     "Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019)",
+     "Digital Minimalism - Newport (2019)",
+     "Sach",
+     "new Sach(\"Sapiens\", \"Harari\", 2011), new Sach(\"Dune\", \"Herbert\", 1965), new Sach(\"Homo Deus\", \"Harari\", 2015), new Sach(\"Deep Work\", \"Newport\", 2016), new Sach(\"Digital Minimalism\", \"Newport\", 2019)"
+    ],
+    [
+     "tiệm cho thuê phim",
+     "phim-r16c4.txt",
+     "DaoDien",
+     "Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024)",
+     "Lat Mat 7 - Ly Hai (2024)",
+     "Phim",
+     "new Phim(\"Mat Biec\", \"Victor Vu\", 2019), new Phim(\"Bo Gia\", \"Tran Thanh\", 2021), new Phim(\"Nha Ba Nu\", \"Tran Thanh\", 2023), new Phim(\"Lat Mat 6\", \"Ly Hai\", 2023), new Phim(\"Lat Mat 7\", \"Ly Hai\", 2024)"
+    ],
+    [
+     "tủ đồ chơi",
+     "dochoi-r16c4.txt",
+     "Hang",
+     "Lego City - Lego (2022) / Lego Ninja - Lego (2023) / Rubik - GAN (2020) / Xe dieu khien - Hot Wheels (2021) / Puzzle 1000 - GAN (2019)",
+     "Puzzle 1000 - GAN (2019)",
+     "DoChoi",
+     "new DoChoi(\"Lego City\", \"Lego\", 2022), new DoChoi(\"Lego Ninja\", \"Lego\", 2023), new DoChoi(\"Rubik\", \"GAN\", 2020), new DoChoi(\"Xe dieu khien\", \"Hot Wheels\", 2021), new DoChoi(\"Puzzle 1000\", \"GAN\", 2019)"
+    ],
+    [
+     "kho dụng cụ",
+     "dungcu-r16c4.txt",
+     "Hang",
+     "May khoan - Bosch (2020) / May cat - Makita (2021) / Kim dien - Stanley (2018) / May bat vit - Bosch (2023) / Thuoc laser - Makita (2022)",
+     "Thuoc laser - Makita (2022)",
+     "DungCu",
+     "new DungCu(\"May khoan\", \"Bosch\", 2020), new DungCu(\"May cat\", \"Makita\", 2021), new DungCu(\"Kim dien\", \"Stanley\", 2018), new DungCu(\"May bat vit\", \"Bosch\", 2023), new DungCu(\"Thuoc laser\", \"Makita\", 2022)"
+    ],
+    [
+     "thư viện game",
+     "game-r16c4.txt",
+     "NhaPhatHanh",
+     "Skyrim - Bethesda (2011) / Fallout 4 - Bethesda (2015) / Hades - Supergiant (2020) / Celeste - Maddy (2018) / Starfield - Bethesda (2023)",
+     "Starfield - Bethesda (2023)",
+     "Game",
+     "new Game(\"Skyrim\", \"Bethesda\", 2011), new Game(\"Fallout 4\", \"Bethesda\", 2015), new Game(\"Hades\", \"Supergiant\", 2020), new Game(\"Celeste\", \"Maddy\", 2018), new Game(\"Starfield\", \"Bethesda\", 2023)"
+    ],
+    [
+     "tủ sách lập trình",
+     "sachit-r16c4.txt",
+     "TacGia",
+     "Clean Code - Martin (2008) / Clean Architecture - Martin (2017) / Refactoring - Fowler (1999) / CSharp in Depth - Skeet (2019) / Patterns - Fowler (2002)",
+     "Patterns - Fowler (2002)",
+     "SachIT",
+     "new SachIT(\"Clean Code\", \"Martin\", 2008), new SachIT(\"Clean Architecture\", \"Martin\", 2017), new SachIT(\"Refactoring\", \"Fowler\", 1999), new SachIT(\"CSharp in Depth\", \"Skeet\", 2019), new SachIT(\"Patterns\", \"Fowler\", 2002)"
+    ],
+    [
+     "phòng nhạc cụ",
+     "nhaccu-r16c4.txt",
+     "Hang",
+     "Guitar go - Yamaha (2019) / Piano dien - Casio (2021) / Trong jazz - Pearl (2017) / Organ - Yamaha (2022) / Ukulele - Casio (2020)",
+     "Ukulele - Casio (2020)",
+     "NhacCu",
+     "new NhacCu(\"Guitar go\", \"Yamaha\", 2019), new NhacCu(\"Piano dien\", \"Casio\", 2021), new NhacCu(\"Trong jazz\", \"Pearl\", 2017), new NhacCu(\"Organ\", \"Yamaha\", 2022), new NhacCu(\"Ukulele\", \"Casio\", 2020)"
+    ]
+   ],
+   "task": "Lưu {{what}} ra file `{{file}}`, mỗi mục một dòng dạng `Ten|{{A}}|Nam` (dùng `Select` + `File.WriteAllLines`). Sau đó nạp lại bằng `ReadAllLines` + `Split('|')` thành danh sách mới, in số mục và mục cuối cùng. Dữ liệu:\n```text\n{{table}}\n```",
+   "solution": "var ds = new List<{{C}}> { {{newsC}} };\nstring path = \"{{file}}\";\nFile.WriteAllLines(path, ds.Select(x => $\"{x.Ten}|{x.{{A}}}|{x.Nam}\"));\nConsole.WriteLine($\"Da luu {File.ReadAllLines(path).Length} dong\");\nvar moi = new List<{{C}}>();\nforeach (string dong in File.ReadAllLines(path))\n{\n    string[] p = dong.Split('|');\n    moi.Add(new {{C}}(p[0], p[1], int.Parse(p[2])));\n}\nConsole.WriteLine($\"Nap lai: {moi.Count} muc\");\nConsole.WriteLine($\"Cuoi cung: {moi[moi.Count - 1]}\");\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public string {{A}} { get; }\n    public int Nam { get; }\n    public bool DangMuon { get; set; }\n\n    public {{C}}(string ten, string a, int nam) { Ten = ten; {{A}} = a; Nam = nam; }\n\n    public override string ToString() => $\"{Ten} - {{{A}}} ({Nam}){(DangMuon ? \" [dang muon]\" : \"\")}\";\n}",
+   "expect": "Da luu 5 dong\nNap lai: 5 muc\nCuoi cung: {{last}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16c.5",
+   "type": "code",
+   "needs": [
+    "t16c"
+   ],
+   "lesson": "t16c",
+   "mix": false,
+   "title": "Sắp xếp theo năm: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`ds[1].DangMuon = true;` rồi `foreach (var x in ds.OrderBy(x => x.Nam).ThenBy(x => x.Ten))`."
+   ],
+   "vars": [
+    "what",
+    "table",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5",
+    "C",
+    "newsC",
+    "A"
+   ],
+   "vals": [
+    [
+     "thư viện",
+     "Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019)",
+     "Dune - Herbert (1965) [dang muon]",
+     "Sapiens - Harari (2011)",
+     "Homo Deus - Harari (2015)",
+     "Deep Work - Newport (2016)",
+     "Digital Minimalism - Newport (2019)",
+     "Sach",
+     "new Sach(\"Sapiens\", \"Harari\", 2011), new Sach(\"Dune\", \"Herbert\", 1965), new Sach(\"Homo Deus\", \"Harari\", 2015), new Sach(\"Deep Work\", \"Newport\", 2016), new Sach(\"Digital Minimalism\", \"Newport\", 2019)",
+     "TacGia"
+    ],
+    [
+     "tiệm cho thuê phim",
+     "Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024)",
+     "Mat Biec - Victor Vu (2019)",
+     "Bo Gia - Tran Thanh (2021) [dang muon]",
+     "Lat Mat 6 - Ly Hai (2023)",
+     "Nha Ba Nu - Tran Thanh (2023)",
+     "Lat Mat 7 - Ly Hai (2024)",
+     "Phim",
+     "new Phim(\"Mat Biec\", \"Victor Vu\", 2019), new Phim(\"Bo Gia\", \"Tran Thanh\", 2021), new Phim(\"Nha Ba Nu\", \"Tran Thanh\", 2023), new Phim(\"Lat Mat 6\", \"Ly Hai\", 2023), new Phim(\"Lat Mat 7\", \"Ly Hai\", 2024)",
+     "DaoDien"
+    ],
+    [
+     "tủ đồ chơi",
+     "Lego City - Lego (2022) / Lego Ninja - Lego (2023) / Rubik - GAN (2020) / Xe dieu khien - Hot Wheels (2021) / Puzzle 1000 - GAN (2019)",
+     "Puzzle 1000 - GAN (2019)",
+     "Rubik - GAN (2020)",
+     "Xe dieu khien - Hot Wheels (2021)",
+     "Lego City - Lego (2022)",
+     "Lego Ninja - Lego (2023) [dang muon]",
+     "DoChoi",
+     "new DoChoi(\"Lego City\", \"Lego\", 2022), new DoChoi(\"Lego Ninja\", \"Lego\", 2023), new DoChoi(\"Rubik\", \"GAN\", 2020), new DoChoi(\"Xe dieu khien\", \"Hot Wheels\", 2021), new DoChoi(\"Puzzle 1000\", \"GAN\", 2019)",
+     "Hang"
+    ],
+    [
+     "kho dụng cụ",
+     "May khoan - Bosch (2020) / May cat - Makita (2021) / Kim dien - Stanley (2018) / May bat vit - Bosch (2023) / Thuoc laser - Makita (2022)",
+     "Kim dien - Stanley (2018)",
+     "May khoan - Bosch (2020)",
+     "May cat - Makita (2021) [dang muon]",
+     "Thuoc laser - Makita (2022)",
+     "May bat vit - Bosch (2023)",
+     "DungCu",
+     "new DungCu(\"May khoan\", \"Bosch\", 2020), new DungCu(\"May cat\", \"Makita\", 2021), new DungCu(\"Kim dien\", \"Stanley\", 2018), new DungCu(\"May bat vit\", \"Bosch\", 2023), new DungCu(\"Thuoc laser\", \"Makita\", 2022)",
+     "Hang"
+    ],
+    [
+     "thư viện game",
+     "Skyrim - Bethesda (2011) / Fallout 4 - Bethesda (2015) / Hades - Supergiant (2020) / Celeste - Maddy (2018) / Starfield - Bethesda (2023)",
+     "Skyrim - Bethesda (2011)",
+     "Fallout 4 - Bethesda (2015) [dang muon]",
+     "Celeste - Maddy (2018)",
+     "Hades - Supergiant (2020)",
+     "Starfield - Bethesda (2023)",
+     "Game",
+     "new Game(\"Skyrim\", \"Bethesda\", 2011), new Game(\"Fallout 4\", \"Bethesda\", 2015), new Game(\"Hades\", \"Supergiant\", 2020), new Game(\"Celeste\", \"Maddy\", 2018), new Game(\"Starfield\", \"Bethesda\", 2023)",
+     "NhaPhatHanh"
+    ],
+    [
+     "tủ sách lập trình",
+     "Clean Code - Martin (2008) / Clean Architecture - Martin (2017) / Refactoring - Fowler (1999) / CSharp in Depth - Skeet (2019) / Patterns - Fowler (2002)",
+     "Refactoring - Fowler (1999)",
+     "Patterns - Fowler (2002)",
+     "Clean Code - Martin (2008)",
+     "Clean Architecture - Martin (2017) [dang muon]",
+     "CSharp in Depth - Skeet (2019)",
+     "SachIT",
+     "new SachIT(\"Clean Code\", \"Martin\", 2008), new SachIT(\"Clean Architecture\", \"Martin\", 2017), new SachIT(\"Refactoring\", \"Fowler\", 1999), new SachIT(\"CSharp in Depth\", \"Skeet\", 2019), new SachIT(\"Patterns\", \"Fowler\", 2002)",
+     "TacGia"
+    ],
+    [
+     "phòng nhạc cụ",
+     "Guitar go - Yamaha (2019) / Piano dien - Casio (2021) / Trong jazz - Pearl (2017) / Organ - Yamaha (2022) / Ukulele - Casio (2020)",
+     "Trong jazz - Pearl (2017)",
+     "Guitar go - Yamaha (2019)",
+     "Ukulele - Casio (2020)",
+     "Piano dien - Casio (2021) [dang muon]",
+     "Organ - Yamaha (2022)",
+     "NhacCu",
+     "new NhacCu(\"Guitar go\", \"Yamaha\", 2019), new NhacCu(\"Piano dien\", \"Casio\", 2021), new NhacCu(\"Trong jazz\", \"Pearl\", 2017), new NhacCu(\"Organ\", \"Yamaha\", 2022), new NhacCu(\"Ukulele\", \"Casio\", 2020)",
+     "Hang"
+    ]
+   ],
+   "task": "Danh sách {{what}}:\n```text\n{{table}}\n```\nIn các mục theo `Nam` **tăng dần** (cùng năm thì theo `Ten`) bằng LINQ và `ToString`. Đánh dấu mục thứ 2 là đang mượn trước khi in.",
+   "solution": "var ds = new List<{{C}}> { {{newsC}} };\nds[1].DangMuon = true;\nforeach (var x in ds.OrderBy(x => x.Nam).ThenBy(x => x.Ten))\n{\n    Console.WriteLine(x);\n}\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public string {{A}} { get; }\n    public int Nam { get; }\n    public bool DangMuon { get; set; }\n\n    public {{C}}(string ten, string a, int nam) { Ten = ten; {{A}} = a; Nam = nam; }\n\n    public override string ToString() => $\"{Ten} - {{{A}}} ({Nam}){(DangMuon ? \" [dang muon]\" : \"\")}\";\n}",
+   "expect": "{{l1}}\n{{l2}}\n{{l3}}\n{{l4}}\n{{l5}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16c.6",
+   "type": "code",
+   "needs": [
+    "t16c"
+   ],
+   "lesson": "t16c",
+   "mix": false,
+   "title": "Thống kê theo {{A}}: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`ds.GroupBy(x => x.{{A}}).OrderByDescending(g => g.Count()).ThenBy(g => g.Key)`"
+   ],
+   "vars": [
+    "A",
+    "what",
+    "table",
+    "l1",
+    "l2",
+    "l3",
+    "C",
+    "newsC"
+   ],
+   "vals": [
+    [
+     "TacGia",
+     "thư viện",
+     "Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019)",
+     "Harari: 2 (Sapiens, Homo Deus)",
+     "Newport: 2 (Deep Work, Digital Minimalism)",
+     "Herbert: 1 (Dune)",
+     "Sach",
+     "new Sach(\"Sapiens\", \"Harari\", 2011), new Sach(\"Dune\", \"Herbert\", 1965), new Sach(\"Homo Deus\", \"Harari\", 2015), new Sach(\"Deep Work\", \"Newport\", 2016), new Sach(\"Digital Minimalism\", \"Newport\", 2019)"
+    ],
+    [
+     "DaoDien",
+     "tiệm cho thuê phim",
+     "Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024)",
+     "Ly Hai: 2 (Lat Mat 6, Lat Mat 7)",
+     "Tran Thanh: 2 (Bo Gia, Nha Ba Nu)",
+     "Victor Vu: 1 (Mat Biec)",
+     "Phim",
+     "new Phim(\"Mat Biec\", \"Victor Vu\", 2019), new Phim(\"Bo Gia\", \"Tran Thanh\", 2021), new Phim(\"Nha Ba Nu\", \"Tran Thanh\", 2023), new Phim(\"Lat Mat 6\", \"Ly Hai\", 2023), new Phim(\"Lat Mat 7\", \"Ly Hai\", 2024)"
+    ],
+    [
+     "Hang",
+     "tủ đồ chơi",
+     "Lego City - Lego (2022) / Lego Ninja - Lego (2023) / Rubik - GAN (2020) / Xe dieu khien - Hot Wheels (2021) / Puzzle 1000 - GAN (2019)",
+     "GAN: 2 (Rubik, Puzzle 1000)",
+     "Lego: 2 (Lego City, Lego Ninja)",
+     "Hot Wheels: 1 (Xe dieu khien)",
+     "DoChoi",
+     "new DoChoi(\"Lego City\", \"Lego\", 2022), new DoChoi(\"Lego Ninja\", \"Lego\", 2023), new DoChoi(\"Rubik\", \"GAN\", 2020), new DoChoi(\"Xe dieu khien\", \"Hot Wheels\", 2021), new DoChoi(\"Puzzle 1000\", \"GAN\", 2019)"
+    ],
+    [
+     "Hang",
+     "kho dụng cụ",
+     "May khoan - Bosch (2020) / May cat - Makita (2021) / Kim dien - Stanley (2018) / May bat vit - Bosch (2023) / Thuoc laser - Makita (2022)",
+     "Bosch: 2 (May khoan, May bat vit)",
+     "Makita: 2 (May cat, Thuoc laser)",
+     "Stanley: 1 (Kim dien)",
+     "DungCu",
+     "new DungCu(\"May khoan\", \"Bosch\", 2020), new DungCu(\"May cat\", \"Makita\", 2021), new DungCu(\"Kim dien\", \"Stanley\", 2018), new DungCu(\"May bat vit\", \"Bosch\", 2023), new DungCu(\"Thuoc laser\", \"Makita\", 2022)"
+    ],
+    [
+     "NhaPhatHanh",
+     "thư viện game",
+     "Skyrim - Bethesda (2011) / Fallout 4 - Bethesda (2015) / Hades - Supergiant (2020) / Celeste - Maddy (2018) / Starfield - Bethesda (2023)",
+     "Bethesda: 3 (Skyrim, Fallout 4, Starfield)",
+     "Maddy: 1 (Celeste)",
+     "Supergiant: 1 (Hades)",
+     "Game",
+     "new Game(\"Skyrim\", \"Bethesda\", 2011), new Game(\"Fallout 4\", \"Bethesda\", 2015), new Game(\"Hades\", \"Supergiant\", 2020), new Game(\"Celeste\", \"Maddy\", 2018), new Game(\"Starfield\", \"Bethesda\", 2023)"
+    ],
+    [
+     "TacGia",
+     "tủ sách lập trình",
+     "Clean Code - Martin (2008) / Clean Architecture - Martin (2017) / Refactoring - Fowler (1999) / CSharp in Depth - Skeet (2019) / Patterns - Fowler (2002)",
+     "Fowler: 2 (Refactoring, Patterns)",
+     "Martin: 2 (Clean Code, Clean Architecture)",
+     "Skeet: 1 (CSharp in Depth)",
+     "SachIT",
+     "new SachIT(\"Clean Code\", \"Martin\", 2008), new SachIT(\"Clean Architecture\", \"Martin\", 2017), new SachIT(\"Refactoring\", \"Fowler\", 1999), new SachIT(\"CSharp in Depth\", \"Skeet\", 2019), new SachIT(\"Patterns\", \"Fowler\", 2002)"
+    ],
+    [
+     "Hang",
+     "phòng nhạc cụ",
+     "Guitar go - Yamaha (2019) / Piano dien - Casio (2021) / Trong jazz - Pearl (2017) / Organ - Yamaha (2022) / Ukulele - Casio (2020)",
+     "Casio: 2 (Piano dien, Ukulele)",
+     "Yamaha: 2 (Guitar go, Organ)",
+     "Pearl: 1 (Trong jazz)",
+     "NhacCu",
+     "new NhacCu(\"Guitar go\", \"Yamaha\", 2019), new NhacCu(\"Piano dien\", \"Casio\", 2021), new NhacCu(\"Trong jazz\", \"Pearl\", 2017), new NhacCu(\"Organ\", \"Yamaha\", 2022), new NhacCu(\"Ukulele\", \"Casio\", 2020)"
+    ],
+    [
+     "CaSi",
+     "kệ đĩa nhạc",
+     "Album 1 - Den (2019) / Album 2 - Den (2022) / Album 3 - Hoa Minzy (2021) / Album 4 - My Tam (2020) / Album 5 - My Tam (2023)",
+     "Den: 2 (Album 1, Album 2)",
+     "My Tam: 2 (Album 4, Album 5)",
+     "Hoa Minzy: 1 (Album 3)",
+     "Dia",
+     "new Dia(\"Album 1\", \"Den\", 2019), new Dia(\"Album 2\", \"Den\", 2022), new Dia(\"Album 3\", \"Hoa Minzy\", 2021), new Dia(\"Album 4\", \"My Tam\", 2020), new Dia(\"Album 5\", \"My Tam\", 2023)"
+    ]
+   ],
+   "task": "Danh sách {{what}}:\n```text\n{{table}}\n```\n`GroupBy(x => x.{{A}})`, sắp nhóm theo số lượng giảm dần rồi theo tên nhóm, in `<{{A}}>: <số mục> (<các Ten nối bằng \", \">)`.",
+   "solution": "var ds = new List<{{C}}> { {{newsC}} };\nforeach (var g in ds.GroupBy(x => x.{{A}}).OrderByDescending(g => g.Count()).ThenBy(g => g.Key))\n{\n    Console.WriteLine($\"{g.Key}: {g.Count()} ({string.Join(\", \", g.Select(x => x.Ten))})\");\n}\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public string {{A}} { get; }\n    public int Nam { get; }\n    public bool DangMuon { get; set; }\n\n    public {{C}}(string ten, string a, int nam) { Ten = ten; {{A}} = a; Nam = nam; }\n\n    public override string ToString() => $\"{Ten} - {{{A}}} ({Nam}){(DangMuon ? \" [dang muon]\" : \"\")}\";\n}",
+   "expect": "{{l1}}\n{{l2}}\n{{l3}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16c.7",
+   "type": "code",
+   "needs": [
+    "t16c"
+   ],
+   "lesson": "t16c",
+   "mix": false,
+   "title": "Lưu và nạp bằng JSON: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`JsonSerializer.Deserialize<List<{{R}}>>(File.ReadAllText(path))!`",
+    "Record có constructor chính nên JSON nạp lại được ngay."
+   ],
+   "vars": [
+    "what",
+    "R",
+    "A",
+    "file",
+    "table",
+    "oldest",
+    "recsC"
+   ],
+   "vals": [
+    [
+     "thư viện",
+     "SachRec",
+     "TacGia",
+     "sach-r16c7.json",
+     "Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019)",
+     "SachRec { Ten = Dune, TacGia = Herbert, Nam = 1965 }",
+     "new SachRec(\"Sapiens\", \"Harari\", 2011), new SachRec(\"Dune\", \"Herbert\", 1965), new SachRec(\"Homo Deus\", \"Harari\", 2015), new SachRec(\"Deep Work\", \"Newport\", 2016), new SachRec(\"Digital Minimalism\", \"Newport\", 2019)"
+    ],
+    [
+     "tiệm cho thuê phim",
+     "PhimRec",
+     "DaoDien",
+     "phim-r16c7.json",
+     "Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024)",
+     "PhimRec { Ten = Mat Biec, DaoDien = Victor Vu, Nam = 2019 }",
+     "new PhimRec(\"Mat Biec\", \"Victor Vu\", 2019), new PhimRec(\"Bo Gia\", \"Tran Thanh\", 2021), new PhimRec(\"Nha Ba Nu\", \"Tran Thanh\", 2023), new PhimRec(\"Lat Mat 6\", \"Ly Hai\", 2023), new PhimRec(\"Lat Mat 7\", \"Ly Hai\", 2024)"
+    ],
+    [
+     "tủ đồ chơi",
+     "DoChoiRec",
+     "Hang",
+     "dochoi-r16c7.json",
+     "Lego City - Lego (2022) / Lego Ninja - Lego (2023) / Rubik - GAN (2020) / Xe dieu khien - Hot Wheels (2021) / Puzzle 1000 - GAN (2019)",
+     "DoChoiRec { Ten = Puzzle 1000, Hang = GAN, Nam = 2019 }",
+     "new DoChoiRec(\"Lego City\", \"Lego\", 2022), new DoChoiRec(\"Lego Ninja\", \"Lego\", 2023), new DoChoiRec(\"Rubik\", \"GAN\", 2020), new DoChoiRec(\"Xe dieu khien\", \"Hot Wheels\", 2021), new DoChoiRec(\"Puzzle 1000\", \"GAN\", 2019)"
+    ],
+    [
+     "kho dụng cụ",
+     "DungCuRec",
+     "Hang",
+     "dungcu-r16c7.json",
+     "May khoan - Bosch (2020) / May cat - Makita (2021) / Kim dien - Stanley (2018) / May bat vit - Bosch (2023) / Thuoc laser - Makita (2022)",
+     "DungCuRec { Ten = Kim dien, Hang = Stanley, Nam = 2018 }",
+     "new DungCuRec(\"May khoan\", \"Bosch\", 2020), new DungCuRec(\"May cat\", \"Makita\", 2021), new DungCuRec(\"Kim dien\", \"Stanley\", 2018), new DungCuRec(\"May bat vit\", \"Bosch\", 2023), new DungCuRec(\"Thuoc laser\", \"Makita\", 2022)"
+    ],
+    [
+     "thư viện game",
+     "GameRec",
+     "NhaPhatHanh",
+     "game-r16c7.json",
+     "Skyrim - Bethesda (2011) / Fallout 4 - Bethesda (2015) / Hades - Supergiant (2020) / Celeste - Maddy (2018) / Starfield - Bethesda (2023)",
+     "GameRec { Ten = Skyrim, NhaPhatHanh = Bethesda, Nam = 2011 }",
+     "new GameRec(\"Skyrim\", \"Bethesda\", 2011), new GameRec(\"Fallout 4\", \"Bethesda\", 2015), new GameRec(\"Hades\", \"Supergiant\", 2020), new GameRec(\"Celeste\", \"Maddy\", 2018), new GameRec(\"Starfield\", \"Bethesda\", 2023)"
+    ],
+    [
+     "tủ sách lập trình",
+     "SachITRec",
+     "TacGia",
+     "sachit-r16c7.json",
+     "Clean Code - Martin (2008) / Clean Architecture - Martin (2017) / Refactoring - Fowler (1999) / CSharp in Depth - Skeet (2019) / Patterns - Fowler (2002)",
+     "SachITRec { Ten = Refactoring, TacGia = Fowler, Nam = 1999 }",
+     "new SachITRec(\"Clean Code\", \"Martin\", 2008), new SachITRec(\"Clean Architecture\", \"Martin\", 2017), new SachITRec(\"Refactoring\", \"Fowler\", 1999), new SachITRec(\"CSharp in Depth\", \"Skeet\", 2019), new SachITRec(\"Patterns\", \"Fowler\", 2002)"
+    ],
+    [
+     "phòng nhạc cụ",
+     "NhacCuRec",
+     "Hang",
+     "nhaccu-r16c7.json",
+     "Guitar go - Yamaha (2019) / Piano dien - Casio (2021) / Trong jazz - Pearl (2017) / Organ - Yamaha (2022) / Ukulele - Casio (2020)",
+     "NhacCuRec { Ten = Trong jazz, Hang = Pearl, Nam = 2017 }",
+     "new NhacCuRec(\"Guitar go\", \"Yamaha\", 2019), new NhacCuRec(\"Piano dien\", \"Casio\", 2021), new NhacCuRec(\"Trong jazz\", \"Pearl\", 2017), new NhacCuRec(\"Organ\", \"Yamaha\", 2022), new NhacCuRec(\"Ukulele\", \"Casio\", 2020)"
+    ]
+   ],
+   "task": "Dùng `record {{R}}(string Ten, string {{A}}, int Nam);` cho {{what}}. Serialize `List<{{R}}>` (5 mục dưới) vào `{{file}}`, đọc lại và Deserialize, in số mục và mục có `Nam` nhỏ nhất (record tự in đẹp).\n```text\n{{table}}\n```",
+   "solution": "using System.Text.Json;\n\nvar ds = new List<{{R}}> { {{recsC}} };\nstring path = \"{{file}}\";\nFile.WriteAllText(path, JsonSerializer.Serialize(ds));\nConsole.WriteLine($\"Da luu {path}\");\nvar moi = JsonSerializer.Deserialize<List<{{R}}>>(File.ReadAllText(path))!;\nConsole.WriteLine($\"Nap lai: {moi.Count} muc\");\nConsole.WriteLine($\"Cu nhat: {moi.OrderBy(x => x.Nam).First()}\");\n\nrecord {{R}}(string Ten, string {{A}}, int Nam);",
+   "expect": "Da luu {{file}}\nNap lai: 5 muc\nCu nhat: {{oldest}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r16x.1",
+   "type": "code",
+   "needs": [
+    "t13d",
+    "t14b",
+    "t16a",
+    "t16b",
+    "t16c"
+   ],
+   "lesson": "t16c",
+   "mix": true,
+   "title": "Tổng hợp cuối khóa · Hệ thống {{what}}",
+   "difficulty": 3,
+   "hints": [
+    "Phát event **trước** khi trả thông báo thành công nên dòng `[Log]` in trước.",
+    "Lưu: `JsonSerializer.Serialize(ds.Where(x => x.DangMuon).Select(x => x.Ten))`, nạp lại thành `List<string>`."
+   ],
+   "vars": [
+    "what",
+    "C",
+    "file",
+    "a",
+    "z",
+    "b",
+    "table",
+    "newsC",
+    "A"
+   ],
+   "vals": [
+    [
+     "thư viện",
+     "Sach",
+     "sach-x16.json",
+     "Dune",
+     "Atomic Habits",
+     "Deep Work",
+     "Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019)",
+     "new Sach(\"Sapiens\", \"Harari\", 2011), new Sach(\"Dune\", \"Herbert\", 1965), new Sach(\"Homo Deus\", \"Harari\", 2015), new Sach(\"Deep Work\", \"Newport\", 2016), new Sach(\"Digital Minimalism\", \"Newport\", 2019)",
+     "TacGia"
+    ],
+    [
+     "tiệm cho thuê phim",
+     "Phim",
+     "phim-x16.json",
+     "Bo Gia",
+     "Lat Mat 8",
+     "Lat Mat 6",
+     "Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024)",
+     "new Phim(\"Mat Biec\", \"Victor Vu\", 2019), new Phim(\"Bo Gia\", \"Tran Thanh\", 2021), new Phim(\"Nha Ba Nu\", \"Tran Thanh\", 2023), new Phim(\"Lat Mat 6\", \"Ly Hai\", 2023), new Phim(\"Lat Mat 7\", \"Ly Hai\", 2024)",
+     "DaoDien"
+    ],
+    [
+     "tủ đồ chơi",
+     "DoChoi",
+     "dochoi-x16.json",
+     "Lego Ninja",
+     "Lego Star Wars",
+     "Xe dieu khien",
+     "Lego City - Lego (2022) / Lego Ninja - Lego (2023) / Rubik - GAN (2020) / Xe dieu khien - Hot Wheels (2021) / Puzzle 1000 - GAN (2019)",
+     "new DoChoi(\"Lego City\", \"Lego\", 2022), new DoChoi(\"Lego Ninja\", \"Lego\", 2023), new DoChoi(\"Rubik\", \"GAN\", 2020), new DoChoi(\"Xe dieu khien\", \"Hot Wheels\", 2021), new DoChoi(\"Puzzle 1000\", \"GAN\", 2019)",
+     "Hang"
+    ],
+    [
+     "kho dụng cụ",
+     "DungCu",
+     "dungcu-x16.json",
+     "May cat",
+     "May han",
+     "May bat vit",
+     "May khoan - Bosch (2020) / May cat - Makita (2021) / Kim dien - Stanley (2018) / May bat vit - Bosch (2023) / Thuoc laser - Makita (2022)",
+     "new DungCu(\"May khoan\", \"Bosch\", 2020), new DungCu(\"May cat\", \"Makita\", 2021), new DungCu(\"Kim dien\", \"Stanley\", 2018), new DungCu(\"May bat vit\", \"Bosch\", 2023), new DungCu(\"Thuoc laser\", \"Makita\", 2022)",
+     "Hang"
+    ],
+    [
+     "thư viện game",
+     "Game",
+     "game-x16.json",
+     "Fallout 4",
+     "Elden Ring",
+     "Celeste",
+     "Skyrim - Bethesda (2011) / Fallout 4 - Bethesda (2015) / Hades - Supergiant (2020) / Celeste - Maddy (2018) / Starfield - Bethesda (2023)",
+     "new Game(\"Skyrim\", \"Bethesda\", 2011), new Game(\"Fallout 4\", \"Bethesda\", 2015), new Game(\"Hades\", \"Supergiant\", 2020), new Game(\"Celeste\", \"Maddy\", 2018), new Game(\"Starfield\", \"Bethesda\", 2023)",
+     "NhaPhatHanh"
+    ],
+    [
+     "tủ sách lập trình",
+     "SachIT",
+     "sachit-x16.json",
+     "Clean Architecture",
+     "Head First",
+     "CSharp in Depth",
+     "Clean Code - Martin (2008) / Clean Architecture - Martin (2017) / Refactoring - Fowler (1999) / CSharp in Depth - Skeet (2019) / Patterns - Fowler (2002)",
+     "new SachIT(\"Clean Code\", \"Martin\", 2008), new SachIT(\"Clean Architecture\", \"Martin\", 2017), new SachIT(\"Refactoring\", \"Fowler\", 1999), new SachIT(\"CSharp in Depth\", \"Skeet\", 2019), new SachIT(\"Patterns\", \"Fowler\", 2002)",
+     "TacGia"
+    ],
+    [
+     "phòng nhạc cụ",
+     "NhacCu",
+     "nhaccu-x16.json",
+     "Piano dien",
+     "Saxophone",
+     "Organ",
+     "Guitar go - Yamaha (2019) / Piano dien - Casio (2021) / Trong jazz - Pearl (2017) / Organ - Yamaha (2022) / Ukulele - Casio (2020)",
+     "new NhacCu(\"Guitar go\", \"Yamaha\", 2019), new NhacCu(\"Piano dien\", \"Casio\", 2021), new NhacCu(\"Trong jazz\", \"Pearl\", 2017), new NhacCu(\"Organ\", \"Yamaha\", 2022), new NhacCu(\"Ukulele\", \"Casio\", 2020)",
+     "Hang"
+    ]
+   ],
+   "task": "Ghép toàn bộ: hệ thống {{what}}.\n- `class ThuVien` giữ `List<{{C}}>`, có `public event Action<string>? DaMuon;` phát khi mượn thành công.\n- `public async Task<string> MuonAsync(string ten)` chờ `Task.Delay(20)` (giả lập gọi máy chủ), trả thông báo như bài mượn/trả.\n- Lưu danh sách các mục đang mượn ra `{{file}}` bằng JSON (chỉ lưu `Ten`).\nKịch bản: đăng ký event in `[Log] <ten>`; mượn `{{a}}`, `{{a}}`, `{{z}}`, `{{b}}`; lưu file; đọc lại và in số mục đang mượn.\n```text\n{{table}}\n```",
+   "solution": "using System.Text.Json;\n\nvar tv = new ThuVien(new List<{{C}}> { {{newsC}} });\ntv.DaMuon += ten => Console.WriteLine($\"[Log] {ten}\");\nforeach (string ten in new[] { \"{{a}}\", \"{{a}}\", \"{{z}}\", \"{{b}}\" })\n{\n    Console.WriteLine(await tv.MuonAsync(ten));\n}\nFile.WriteAllText(\"{{file}}\", JsonSerializer.Serialize(tv.DanhSach.Where(x => x.DangMuon).Select(x => x.Ten)));\nvar dangMuon = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(\"{{file}}\"))!;\nConsole.WriteLine($\"Dang muon (tu file): {dangMuon.Count}\");\n\nclass ThuVien\n{\n    public List<{{C}}> DanhSach { get; }\n    public event Action<string>? DaMuon;\n    public ThuVien(List<{{C}}> ds) { DanhSach = ds; }\n\n    public async Task<string> MuonAsync(string ten)\n    {\n        await Task.Delay(20);\n        var s = DanhSach.FirstOrDefault(x => x.Ten == ten);\n        if (s == null) return $\"Khong co {ten}\";\n        if (s.DangMuon) return $\"{ten} da co nguoi muon\";\n        s.DangMuon = true;\n        DaMuon?.Invoke(ten);\n        return $\"Da muon {ten}\";\n    }\n}\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public string {{A}} { get; }\n    public int Nam { get; }\n    public bool DangMuon { get; set; }\n\n    public {{C}}(string ten, string a, int nam) { Ten = ten; {{A}} = a; Nam = nam; }\n\n    public override string ToString() => $\"{Ten} - {{{A}}} ({Nam}){(DangMuon ? \" [dang muon]\" : \"\")}\";\n}",
+   "expect": "[Log] {{a}}\nDa muon {{a}}\n{{a}} da co nguoi muon\nKhong co {{z}}\n[Log] {{b}}\nDa muon {{b}}\nDang muon (tu file): 2",
+   "pasteCheck": true
   }
  ]
 }
