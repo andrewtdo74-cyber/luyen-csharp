@@ -54,13 +54,15 @@ def program(items):
     for i, e in enumerate(items):
         stdin, _ = split_expect(e["expect"])
         parts.append(f"{{ var sw = new StringWriter(); Console.SetOut(sw); Console.SetIn(new StringReader({json.dumps(stdin)}));")
-        parts.append(f"  try {{ N{i}.C.Run(); }} catch (Exception ex) {{ Console.WriteLine(\"!!EXC \" + ex.GetType().Name + \": \" + ex.Message); }}")
+        call = f"N{i}.C.Run().GetAwaiter().GetResult();" if "await " in e["solution"] else f"N{i}.C.Run();"
+        parts.append(f"  try {{ {call} }} catch (Exception ex) {{ Console.WriteLine(\"!!EXC \" + ex.GetType().Name + \": \" + ex.Message); }}")
         parts.append(f"  Console.SetOut(realOut); Console.Write(\"\\u0001{i}\\u0002\" + sw.ToString() + \"\\u0003\"); }}")
     for i, e in enumerate(items):
         body = USING.sub("", e["solution"])
         m = TYPE_DECL.search(body)
         main, types = (body[:m.start()], body[m.start():]) if m else (body, "")
-        parts.append(f"namespace N{i} {{\nstatic class C {{ public static void Run() {{\n#line 1 \"{e['id']}\"\n{main}\n#line default\n}} }}\n{types}\n}}")
+        sig = "public static async System.Threading.Tasks.Task Run()" if "await " in e["solution"] else "public static void Run()"
+        parts.append(f"namespace N{i} {{\nstatic class C {{ {sig} {{\n#line 1 \"{e['id']}\"\n{main}\n#line default\n}} }}\n{types}\n}}")
     return "\n".join(parts) + "\n"
 
 def build(items):
