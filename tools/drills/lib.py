@@ -47,10 +47,9 @@ def render(t):
     return "\n".join(out)
 
 def write(path, header):
+    body = "".join(render(t) + "\n" for t in TEMPLATES)  # render het truoc, loi thi khong ghi file do dang
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(f"# {header}\n# FILE TU SINH tu tools/drills/*.py - dung sua tay.\n")
-        for t in TEMPLATES:
-            f.write(render(t) + "\n")
+        f.write(f"# {header}\n# FILE TU SINH tu tools/drills/*.py - dung sua tay.\n" + body)
     n = len(TEMPLATES); v = sum(len(t["rows"]) for t in TEMPLATES)
     TEMPLATES.clear()
     return n, v

@@ -43,6 +43,7 @@ open(os.path.join(work, "nuget.config"), "w").write('<?xml version="1.0" encodin
 subprocess.run(["dotnet", "restore"], cwd=work, check=True, capture_output=True, env=env)
 
 USING = re.compile(r"^using [\w.]+;\s*$", re.M)
+TYPE_DECL = re.compile(r"^(?:(?:public|internal|static|abstract|sealed|partial)\s+)*(?:class|record|struct|enum|interface)\b", re.M)
 
 def program(items):
     extra = sorted({u.strip() for e in items for u in USING.findall(e["solution"])})
@@ -53,10 +54,13 @@ def program(items):
     for i, e in enumerate(items):
         stdin, _ = split_expect(e["expect"])
         parts.append(f"{{ var sw = new StringWriter(); Console.SetOut(sw); Console.SetIn(new StringReader({json.dumps(stdin)}));")
-        parts.append(f"  try {{ C{i}.Run(); }} catch (Exception ex) {{ Console.WriteLine(\"!!EXC \" + ex.GetType().Name + \": \" + ex.Message); }}")
+        parts.append(f"  try {{ N{i}.C.Run(); }} catch (Exception ex) {{ Console.WriteLine(\"!!EXC \" + ex.GetType().Name + \": \" + ex.Message); }}")
         parts.append(f"  Console.SetOut(realOut); Console.Write(\"\\u0001{i}\\u0002\" + sw.ToString() + \"\\u0003\"); }}")
     for i, e in enumerate(items):
-        parts.append(f"static class C{i} {{ public static void Run() {{\n#line 1 \"{e['id']}\"\n{USING.sub("", e['solution'])}\n#line default\n}} }}")
+        body = USING.sub("", e["solution"])
+        m = TYPE_DECL.search(body)
+        main, types = (body[:m.start()], body[m.start():]) if m else (body, "")
+        parts.append(f"namespace N{i} {{\nstatic class C {{ public static void Run() {{\n#line 1 \"{e['id']}\"\n{main}\n#line default\n}} }}\n{types}\n}}")
     return "\n".join(parts) + "\n"
 
 def build(items):

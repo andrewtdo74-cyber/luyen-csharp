@@ -1,0 +1,420 @@
+# Level 9 - Phuong thuc: t9a (khai bao, goi, tham so mac dinh, overload), t9b (ref, out, de quy)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r9a.1 | code | t9a | Hàm trả về giá trị: {{what}} | 1
+TASK:
+Viết hàm `static int {{fn}}(int {{p1}}, int {{p2}})` trả về `{{p1}} * {{p2}} + {{fee}}` ({{why}}). Gọi hàm cho 3 bộ giá trị và in kết quả.
+EXPECT:
+{{fn}}({{a1}}, {{b1}}) = {{r1}}
+{{fn}}({{a2}}, {{b2}}) = {{r2}}
+{{fn}}({{a3}}, {{b3}}) = {{r3}}
+HINT:
+Hàm viết bên dưới phần code chính: `static int {{fn}}(int {{p1}}, int {{p2}}) { return {{p1}} * {{p2}} + {{fee}}; }`
+SOL:
+Console.WriteLine($"{{fn}}({{a1}}, {{b1}}) = {{{fn}}({{a1}}, {{b1}})}");
+Console.WriteLine($"{{fn}}({{a2}}, {{b2}}) = {{{fn}}({{a2}}, {{b2}})}");
+Console.WriteLine($"{{fn}}({{a3}}, {{b3}}) = {{{fn}}({{a3}}, {{b3}})}");
+
+static int {{fn}}(int {{p1}}, int {{p2}})
+{
+    return {{p1}} * {{p2}} + {{fee}};
+}
+VARS: what ;; fn ;; p1 ;; p2 ;; fee ;; why ;; a1 ;; b1 ;; r1 ;; a2 ;; b2 ;; r2 ;; a3 ;; b3 ;; r3
+VAL: tiền taxi ;; TienTaxi ;; soKm ;; giaKm ;; 12000 ;; cộng phí mở cửa ;; 5 ;; 15000 ;; 87000 ;; 12 ;; 15000 ;; 192000 ;; 3 ;; 16000 ;; 60000
+VAL: tiền phòng ;; TienPhong ;; soDem ;; giaDem ;; 50000 ;; cộng phí dọn phòng ;; 2 ;; 500000 ;; 1050000 ;; 3 ;; 450000 ;; 1400000 ;; 1 ;; 800000 ;; 850000
+VAL: tiền gửi xe ;; TienGuiXe ;; soGio ;; giaGio ;; 5000 ;; cộng phí vé ;; 3 ;; 10000 ;; 35000 ;; 8 ;; 8000 ;; 69000 ;; 1 ;; 15000 ;; 20000
+VAL: tiền điện thoại ;; TienCuoc ;; soPhut ;; giaPhut ;; 49000 ;; cộng phí thuê bao ;; 120 ;; 800 ;; 145000 ;; 45 ;; 900 ;; 89500 ;; 300 ;; 700 ;; 259000
+VAL: tiền học thêm ;; HocPhi ;; soBuoi ;; giaBuoi ;; 100000 ;; cộng tiền tài liệu ;; 8 ;; 150000 ;; 1300000 ;; 12 ;; 120000 ;; 1540000 ;; 4 ;; 200000 ;; 900000
+VAL: tiền giao hàng ;; PhiShip ;; soKg ;; giaKg ;; 15000 ;; cộng phí cơ bản ;; 2 ;; 8000 ;; 31000 ;; 5 ;; 7000 ;; 50000 ;; 10 ;; 6000 ;; 75000
+VAL: tiền thuê xe đạp ;; TienThue ;; soGio ;; giaGio ;; 10000 ;; cộng tiền cọc ;; 2 ;; 20000 ;; 50000 ;; 4 ;; 18000 ;; 82000 ;; 6 ;; 15000 ;; 100000
+VAL: tiền nước ;; TienNuoc ;; soKhoi ;; giaKhoi ;; 20000 ;; cộng phí bảo trì ;; 12 ;; 8000 ;; 116000 ;; 20 ;; 9500 ;; 210000 ;; 7 ;; 7500 ;; 72500
+--- DRILL r9a.2 | code | t9a | Hàm void in nhãn: {{what}} | 1
+TASK:
+Viết hàm `static void {{fn}}(string ten, int so)` in một dòng `{{fmt}}`. Gọi hàm 3 lần cho {{what}}.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+Hàm `void` không có `return` giá trị, chỉ thực hiện việc in.
+SOL:
+{{fn}}("{{n1}}", {{v1}});
+{{fn}}("{{n2}}", {{v2}});
+{{fn}}("{{n3}}", {{v3}});
+
+static void {{fn}}(string ten, int so)
+{
+    Console.WriteLine($"{{tpl}}");
+}
+VARS: what ;; fn ;; fmt ;; l1 ;; l2 ;; l3 ;; n1 ;; v1 ;; n2 ;; v2 ;; n3 ;; v3 ;; tpl
+VAL: nhãn kệ hàng ;; InNhan ;; [<ten>] con <so> cai ;; [But bi] con 120 cai ;; [So tay] con 45 cai ;; [Thuoc ke] con 8 cai ;; But bi ;; 120 ;; So tay ;; 45 ;; Thuoc ke ;; 8 ;; [{ten}] con {so} cai
+VAL: thẻ bàn ;; InTheBan ;; Ban <so> - Khach: <ten> ;; Ban 5 - Khach: Anh Minh ;; Ban 12 - Khach: Chi Lan ;; Ban 3 - Khach: Co Ba ;; Anh Minh ;; 5 ;; Chi Lan ;; 12 ;; Co Ba ;; 3 ;; Ban {so} - Khach: {ten}
+VAL: bảng điểm ;; InDiem ;; <ten>: <so> diem ;; An: 9 diem ;; Binh: 7 diem ;; Chi: 10 diem ;; An ;; 9 ;; Binh ;; 7 ;; Chi ;; 10 ;; {ten}: {so} diem
+VAL: phòng khách sạn ;; InPhong ;; Phong <so> da giao cho <ten> ;; Phong 1208 da giao cho Ong Tam ;; Phong 305 da giao cho Ba Hoa ;; Phong 702 da giao cho Gia dinh Tuan ;; Ong Tam ;; 1208 ;; Ba Hoa ;; 305 ;; Gia dinh Tuan ;; 702 ;; Phong {so} da giao cho {ten}
+VAL: lịch hẹn ;; InLichHen ;; <so>h: hen <ten> ;; 9h: hen nha si ;; 14h: hen khach hang ;; 19h: hen ban cu ;; nha si ;; 9 ;; khach hang ;; 14 ;; ban cu ;; 19 ;; {so}h: hen {ten}
+VAL: bảng xếp hạng ;; InHang ;; #<so> <ten> ;; #1 Viet Nam ;; #2 Thai Lan ;; #3 Malaysia ;; Viet Nam ;; 1 ;; Thai Lan ;; 2 ;; Malaysia ;; 3 ;; #{so} {ten}
+VAL: vé xe ;; InVe ;; Ghe <so> | <ten> ;; Ghe 14 | Le Vy ;; Ghe 15 | Pham Duy ;; Ghe 22 | Tran Hai ;; Le Vy ;; 14 ;; Pham Duy ;; 15 ;; Tran Hai ;; 22 ;; Ghe {so} | {ten}
+--- DRILL r9a.3 | code | t9a | Hàm kiểm tra bool: {{what}} | 2
+TASK:
+Viết hàm `static bool {{fn}}(int n)` (dạng `=>` một dòng) trả về `true` khi {{desc}}. Duyệt mảng `{ {{arr}} }`, in các số thỏa mãn trên một dòng.
+EXPECT:
+{{res}}
+HINT:
+`static bool {{fn}}(int n) => {{cond}};`
+SOL:
+int[] a = { {{arr}} };
+foreach (int x in a)
+{
+    if ({{fn}}(x)) Console.Write(x + " ");
+}
+Console.WriteLine();
+
+static bool {{fn}}(int n) => {{cond}};
+VARS: what ;; fn ;; desc ;; arr ;; res ;; cond
+VAL: số chẵn ;; LaSoChan ;; n chẵn ;; 3, 8, 11, 14, 20, 7 ;; 8 14 20 ;; n % 2 == 0
+VAL: bội của 5 ;; LaBoiCua5 ;; n chia hết cho 5 ;; 12, 15, 40, 33, 55, 9 ;; 15 40 55 ;; n % 5 == 0
+VAL: điểm đạt ;; LaDat ;; n ≥ 50 ;; 45, 78, 50, 32, 91 ;; 78 50 91 ;; n >= 50
+VAL: tuổi đi làm ;; TuoiLaoDong ;; 15 ≤ n ≤ 60 ;; 12, 18, 65, 40, 15, 61 ;; 18 40 15 ;; n >= 15 && n <= 60
+VAL: số có 2 chữ số ;; HaiChuSo ;; 10 ≤ n ≤ 99 ;; 5, 42, 100, 99, 10, 7 ;; 42 99 10 ;; n >= 10 && n <= 99
+VAL: năm thế kỷ ;; NamTronTram ;; n chia hết cho 100 ;; 1900, 2026, 2000, 1999, 2100 ;; 1900 2000 2100 ;; n % 100 == 0
+VAL: giờ cao điểm ;; GioCaoDiem ;; 7 ≤ n ≤ 9 hoặc 17 ≤ n ≤ 19 ;; 6, 8, 12, 17, 20, 19 ;; 8 17 19 ;; (n >= 7 && n <= 9) || (n >= 17 && n <= 19)
+--- DRILL r9a.4 | code | t9a | Tham số mặc định: {{what}} | 2
+TASK:
+Viết hàm `static int {{fn}}(int gia, int phanTram = {{d}})` trả về `gia + gia * phanTram / 100` ({{what}}). Gọi: chỉ truyền giá `{{g}}`, rồi truyền thêm bằng tên `phanTram: {{p}}`.
+EXPECT:
+Mac dinh: {{r1}}
+Tuy chinh: {{r2}}
+HINT:
+Gọi có tên tham số: `{{fn}}({{g}}, phanTram: {{p}})`.
+SOL:
+Console.WriteLine($"Mac dinh: {{{fn}}({{g}})}");
+Console.WriteLine($"Tuy chinh: {{{fn}}({{g}}, phanTram: {{p}})}");
+
+static int {{fn}}(int gia, int phanTram = {{d}}) => gia + gia * phanTram / 100;
+VARS: what ;; fn ;; d ;; g ;; p ;; r1 ;; r2
+VAL: giá sau thuế VAT ;; GiaSauThue ;; 10 ;; 250000 ;; 8 ;; 275000 ;; 270000
+VAL: tiền boa nhà hàng ;; TongTienBoa ;; 5 ;; 800000 ;; 15 ;; 840000 ;; 920000
+VAL: giá sau phụ thu cuối tuần ;; GiaCuoiTuan ;; 20 ;; 450000 ;; 30 ;; 540000 ;; 585000
+VAL: lương sau tăng ;; LuongMoi ;; 7 ;; 12000000 ;; 12 ;; 12840000 ;; 13440000
+VAL: giá vé lễ ;; GiaVeLe ;; 25 ;; 95000 ;; 50 ;; 118750 ;; 142500
+VAL: giá ship đêm ;; PhiShipDem ;; 30 ;; 25000 ;; 40 ;; 32500 ;; 35000
+VAL: học phí sau phụ phí ;; HocPhiMoi ;; 3 ;; 2500000 ;; 6 ;; 2575000 ;; 2650000
+--- DRILL r9a.5 | code | t9a | Nạp chồng trong static class: {{what}} | 2
+TASK:
+Tạo `static class {{cls}}` có hai phương thức cùng tên `{{fn}}`: một bản nhận 2 tham số `int`, một bản nhận 3 tham số `int`, đều trả về {{desc}}. Gọi cả hai.
+EXPECT:
+{{fn}}({{a}}, {{b}}) = {{r2}}
+{{fn}}({{a}}, {{b}}, {{c}}) = {{r3}}
+HINT:
+`public static int {{fn}}(int a, int b) => ...;` và `public static int {{fn}}(int a, int b, int c) => ...;`
+HINT:
+Gọi qua tên class: `{{cls}}.{{fn}}(...)`.
+SOL:
+Console.WriteLine($"{{fn}}({{a}}, {{b}}) = {{{cls}}.{{fn}}({{a}}, {{b}})}");
+Console.WriteLine($"{{fn}}({{a}}, {{b}}, {{c}}) = {{{cls}}.{{fn}}({{a}}, {{b}}, {{c}})}");
+
+static class {{cls}}
+{
+    public static int {{fn}}(int a, int b) => {{e2}};
+    public static int {{fn}}(int a, int b, int c) => {{e3}};
+}
+VARS: what ;; cls ;; fn ;; desc ;; a ;; b ;; r2 ;; c ;; r3 ;; e2 ;; e3
+VAL: tổng điểm ;; Diem ;; Tong ;; tổng các tham số ;; 7 ;; 8 ;; 15 ;; 9 ;; 24 ;; a + b ;; a + b + c
+VAL: giá cao nhất ;; Gia ;; CaoNhat ;; giá trị lớn nhất ;; 350 ;; 420 ;; 420 ;; 390 ;; 420 ;; Math.Max(a, b) ;; Math.Max(Math.Max(a, b), c)
+VAL: giá thấp nhất ;; Gia ;; ThapNhat ;; giá trị nhỏ nhất ;; 350 ;; 420 ;; 350 ;; 290 ;; 290 ;; Math.Min(a, b) ;; Math.Min(Math.Min(a, b), c)
+VAL: thể tích ;; HinhHoc ;; TheTich ;; tích các tham số (diện tích hoặc thể tích) ;; 4 ;; 5 ;; 20 ;; 6 ;; 120 ;; a * b ;; a * b * c
+VAL: tổng phút ;; ThoiGian ;; TongPhut ;; tổng số phút (giờ×60 + phút [+ giây/60]) ;; 2 ;; 35 ;; 155 ;; 150 ;; 157 ;; a * 60 + b ;; a * 60 + b + c / 60
+VAL: chu vi ;; HinhHoc ;; ChuVi ;; chu vi (chữ nhật: 2 cạnh; tam giác: 3 cạnh) ;; 6 ;; 4 ;; 20 ;; 5 ;; 15 ;; (a + b) * 2 ;; a + b + c
+VAL: điểm trung bình (chia nguyên) ;; Diem ;; TrungBinh ;; trung bình chia nguyên ;; 7 ;; 9 ;; 8 ;; 8 ;; 8 ;; (a + b) / 2 ;; (a + b + c) / 3
+--- DRILL r9a.6 | fix | t9a | Sửa lỗi hàm thiếu return: {{what}} | 1
+TASK:
+Hàm tính {{what}} báo lỗi "not all code paths return a value". Sửa hàm để chạy đúng.
+STARTER:
+Console.WriteLine($"{{label}}: {{{fn}}({{a}}, {{b}})}");
+
+static int {{fn}}(int a, int b)
+{
+    int kq = {{expr}};
+}
+EXPECT:
+{{label}}: {{res}}
+HINT:
+Hàm có kiểu trả về `int` phải kết thúc bằng `return ...;`.
+SOL:
+Console.WriteLine($"{{label}}: {{{fn}}({{a}}, {{b}})}");
+
+static int {{fn}}(int a, int b)
+{
+    int kq = {{expr}};
+    return kq;
+}
+VARS: what ;; label ;; res ;; fn ;; a ;; b ;; expr
+VAL: tiền thối ;; Tien thoi ;; 173000 ;; TienThoi ;; 500000 ;; 327000 ;; a - b
+VAL: diện tích ;; Dien tich ;; 96 ;; DienTich ;; 12 ;; 8 ;; a * b
+VAL: số nhóm ;; So nhom ;; 7 ;; SoNhom ;; 37 ;; 5 ;; a / b
+VAL: số dư ;; Con du ;; 2 ;; ConDu ;; 37 ;; 5 ;; a % b
+VAL: tổng tuổi ;; Tong tuoi ;; 65 ;; TongTuoi ;; 34 ;; 31 ;; a + b
+VAL: chênh lệch ;; Chenh lech ;; 36 ;; ChenhLech ;; 2026 ;; 1990 ;; a - b
+VAL: tổng giây ;; Tong giay ;; 465 ;; TongGiay ;; 7 ;; 45 ;; a * 60 + b
+--- DRILL r9a.7 | code | t9a | Hàm đổi đơn vị: {{what}} | 1
+TASK:
+Viết hàm `static double {{fn}}(double x) => {{expr}};` ({{what}}). Gọi cho các giá trị `{{v1}}`, `{{v2}}`, `{{v3}}` bằng vòng `foreach` trên mảng.
+EXPECT:
+{{v1}} {{u1}} = {{r1}} {{u2}}
+{{v2}} {{u1}} = {{r2}} {{u2}}
+{{v3}} {{u1}} = {{r3}} {{u2}}
+HINT:
+`double[] ds = { {{v1}}, {{v2}}, {{v3}} };` rồi `foreach (double x in ds) Console.WriteLine($"{x} {{u1}} = {{{fn}}(x)} {{u2}}");`
+SOL:
+double[] ds = { {{v1}}, {{v2}}, {{v3}} };
+foreach (double x in ds)
+{
+    Console.WriteLine($"{x} {{u1}} = {{{fn}}(x)} {{u2}}");
+}
+
+static double {{fn}}(double x) => {{expr}};
+VARS: what ;; fn ;; expr ;; v1 ;; v2 ;; v3 ;; u1 ;; r1 ;; u2 ;; r2 ;; r3
+VAL: độ C sang độ F ;; DoiF ;; x * 9 / 5 + 32 ;; 0 ;; 25 ;; 100 ;; C ;; 32 ;; F ;; 77 ;; 212
+VAL: km sang mét ;; DoiMet ;; x * 1000 ;; 1.5 ;; 42 ;; 0.2 ;; km ;; 1500 ;; m ;; 42000 ;; 200
+VAL: giờ sang phút ;; DoiPhut ;; x * 60 ;; 1.5 ;; 2.25 ;; 8 ;; gio ;; 90 ;; phut ;; 135 ;; 480
+VAL: kg sang gam ;; DoiGam ;; x * 1000 ;; 0.5 ;; 2 ;; 12.5 ;; kg ;; 500 ;; g ;; 2000 ;; 12500
+VAL: m sang cm ;; DoiCm ;; x * 100 ;; 1.75 ;; 0.3 ;; 2 ;; m ;; 175 ;; cm ;; 30 ;; 200
+VAL: phút sang giờ ;; DoiGio ;; x / 60 ;; 90 ;; 30 ;; 150 ;; phut ;; 1.5 ;; gio ;; 0.5 ;; 2.5
+VAL: lít sang ml ;; DoiMl ;; x * 1000 ;; 0.25 ;; 1.5 ;; 4 ;; lit ;; 250 ;; ml ;; 1500 ;; 4000
+--- DRILL r9b.1 | code | t9b | Sửa biến gốc bằng ref: {{what}} | 2
+TASK:
+Viết hàm `static void {{fn}}(ref int x)` {{desc}}. Tạo biến `{{v}} = {{s}}`, gọi hàm **2 lần** với `ref`, in giá trị sau mỗi lần.
+EXPECT:
+Lan 1: {{r1}}
+Lan 2: {{r2}}
+HINT:
+Cả lúc khai báo hàm và lúc gọi đều phải ghi `ref`: `{{fn}}(ref {{v}});`
+SOL:
+int {{v}} = {{s}};
+{{fn}}(ref {{v}});
+Console.WriteLine($"Lan 1: {{{v}}}");
+{{fn}}(ref {{v}});
+Console.WriteLine($"Lan 2: {{{v}}}");
+
+static void {{fn}}(ref int x)
+{
+    {{body}}
+}
+VARS: what ;; fn ;; desc ;; v ;; s ;; r1 ;; r2 ;; body
+VAL: cộng điểm thưởng ;; CongThuong ;; cộng thêm 50 điểm ;; diem ;; 120 ;; 170 ;; 220 ;; x += 50;
+VAL: giảm giá ;; GiamGia ;; giảm 10% (chia nguyên) ;; gia ;; 200000 ;; 180000 ;; 162000 ;; x = x * 90 / 100;
+VAL: nhân đôi ;; NhanDoi ;; nhân đôi giá trị ;; soLuong ;; 7 ;; 14 ;; 28 ;; x *= 2;
+VAL: trừ phí ;; TruPhi ;; trừ phí 3000 ;; soDu ;; 50000 ;; 47000 ;; 44000 ;; x -= 3000;
+VAL: lên cấp ;; LenCap ;; tăng 1 cấp ;; cap ;; 9 ;; 10 ;; 11 ;; x++;
+VAL: tăng lương ;; TangLuong ;; tăng 5% (chia nguyên) ;; luong ;; 10000000 ;; 10500000 ;; 11025000 ;; x = x * 105 / 100;
+VAL: hết hạn dần ;; TruNgay ;; trừ đi 7 ngày ;; conLai ;; 30 ;; 23 ;; 16 ;; x -= 7;
+--- DRILL r9b.2 | code | t9b | Trả nhiều kết quả bằng out: {{what}} | 2
+TASK:
+Viết hàm `static void {{fn}}(int a, int b, out int {{o1}}, out int {{o2}})` trả về {{desc}}. Gọi với `{{a}}` và `{{b}}`.
+EXPECT:
+{{k1}}: {{r1}}
+{{k2}}: {{r2}}
+HINT:
+Gọi: `{{fn}}({{a}}, {{b}}, out int {{o1}}, out int {{o2}});` — hàm bắt buộc gán cả hai biến `out`.
+SOL:
+{{fn}}({{a}}, {{b}}, out int {{o1}}, out int {{o2}});
+Console.WriteLine($"{{k1}}: {{{o1}}}");
+Console.WriteLine($"{{k2}}: {{{o2}}}");
+
+static void {{fn}}(int a, int b, out int {{o1}}, out int {{o2}})
+{
+    {{o1}} = {{e1}};
+    {{o2}} = {{e2}};
+}
+VARS: what ;; fn ;; o1 ;; o2 ;; desc ;; a ;; b ;; k1 ;; r1 ;; k2 ;; r2 ;; e1 ;; e2
+VAL: chia kẹo ;; ChiaKeo ;; moiBe ;; du ;; số kẹo mỗi bé và số dư ;; 47 ;; 6 ;; Moi be ;; 7 ;; Con du ;; 5 ;; a / b ;; a % b
+VAL: đổi phút ;; DoiPhut ;; gio ;; phut ;; số giờ và số phút còn lại ;; 135 ;; 60 ;; Gio ;; 2 ;; Phut ;; 15 ;; a / b ;; a % b
+VAL: so giá ;; SoGia ;; lon ;; nho ;; giá lớn hơn và nhỏ hơn ;; 450 ;; 390 ;; Lon hon ;; 450 ;; Nho hon ;; 390 ;; Math.Max(a, b) ;; Math.Min(a, b)
+VAL: tổng và hiệu ;; TongHieu ;; tong ;; hieu ;; tổng và hiệu ;; 1200 ;; 750 ;; Tong ;; 1950 ;; Hieu ;; 450 ;; a + b ;; a - b
+VAL: hình chữ nhật ;; HinhChuNhat ;; dienTich ;; chuVi ;; diện tích và chu vi ;; 12 ;; 7 ;; Dien tich ;; 84 ;; Chu vi ;; 38 ;; a * b ;; (a + b) * 2
+VAL: xếp thùng ;; XepThung ;; thung ;; le ;; số thùng đầy và số lon lẻ ;; 250 ;; 24 ;; Thung day ;; 10 ;; Lon le ;; 10 ;; a / b ;; a % b
+VAL: đổi ngày ;; DoiNgay ;; tuan ;; ngay ;; số tuần và số ngày lẻ ;; 100 ;; 7 ;; Tuan ;; 14 ;; Ngay ;; 2 ;; a / b ;; a % b
+--- DRILL r9b.3 | code | t9b | Đệ quy cộng dồn: {{what}} | 2
+TASK:
+{{what}}: viết hàm **đệ quy** `static int Tong(int n)` trả về `1 + 2 + ... + n` (dừng khi `n <= 0`). In `Tong({{n}})`.
+EXPECT:
+Tong({{n}}) = {{s}}
+HINT:
+`if (n <= 0) return 0; return n + Tong(n - 1);`
+SOL:
+Console.WriteLine($"Tong({{n}}) = {Tong({{n}})}");
+
+static int Tong(int n)
+{
+    if (n <= 0) return 0;
+    return n + Tong(n - 1);
+}
+VARS: what ;; n ;; s
+VAL: Số ghế khán đài (hàng n có n ghế) ;; 30 ;; 465
+VAL: Số viên bi xếp tam giác ;; 12 ;; 78
+VAL: Tiền bỏ heo (ngày n bỏ n nghìn) ;; 100 ;; 5050
+VAL: Số cái bắt tay tăng dần ;; 15 ;; 120
+VAL: Số lon xếp kim tự tháp ;; 9 ;; 45
+VAL: Số bước tập tăng dần ;; 50 ;; 1275
+VAL: Số câu ôn tập ;; 20 ;; 210
+--- DRILL r9b.4 | code | t9b | Đệ quy lũy thừa: {{what}} | 2
+TASK:
+{{what}}: viết hàm đệ quy `static long LuyThua(int a, int n)` = a^n (dừng khi `n == 0` trả về 1). In kết quả với `a = {{a}}`, `n = {{n}}`.
+EXPECT:
+{{a}}^{{n}} = {{p}}
+HINT:
+`if (n == 0) return 1; return a * LuyThua(a, n - 1);`
+SOL:
+Console.WriteLine($"{{a}}^{{n}} = {LuyThua({{a}}, {{n}})}");
+
+static long LuyThua(int a, int n)
+{
+    if (n == 0) return 1;
+    return a * LuyThua(a, n - 1);
+}
+VARS: what ;; a ;; n ;; p
+VAL: Số vi khuẩn sau n lần nhân đôi ;; 2 ;; 16 ;; 65536
+VAL: Số mã PIN có thể ;; 10 ;; 6 ;; 1000000
+VAL: Số cách chọn đáp án 4 lựa chọn ;; 4 ;; 10 ;; 1048576
+VAL: Tin đồn lan 3 người mỗi lượt ;; 3 ;; 8 ;; 6561
+VAL: Số mật khẩu chữ cái ;; 26 ;; 3 ;; 17576
+VAL: Số hạt giống nhân 5 ;; 5 ;; 7 ;; 78125
+VAL: Số ô lưới ;; 7 ;; 4 ;; 2401
+--- DRILL r9b.5 | code | t9b | Đệ quy tổng chữ số: {{what}} | 2
+TASK:
+{{what}} là `{{n}}`. Viết hàm đệ quy `static int TongChuSo(int n)`: nếu `n < 10` trả về `n`, ngược lại trả về `n % 10 + TongChuSo(n / 10)`. In kết quả.
+EXPECT:
+Tong chu so cua {{n}}: {{s}}
+HINT:
+Mỗi lần gọi bỏ chữ số cuối (`n / 10`) và cộng chữ số đó (`n % 10`).
+SOL:
+Console.WriteLine($"Tong chu so cua {{n}}: {TongChuSo({{n}})}");
+
+static int TongChuSo(int n)
+{
+    if (n < 10) return n;
+    return n % 10 + TongChuSo(n / 10);
+}
+VARS: what ;; n ;; s
+VAL: Mã vé ;; 582047 ;; 26
+VAL: Số tài khoản ;; 190283 ;; 23
+VAL: Năm sinh ;; 1990 ;; 19
+VAL: Mã OTP ;; 849216 ;; 30
+VAL: Số hóa đơn ;; 1000207 ;; 10
+VAL: Mã kiện ;; 77777 ;; 35
+VAL: Số điện thoại cuối ;; 456789 ;; 39
+--- DRILL r9b.6 | code | t9b | Đệ quy Fibonacci: {{what}} | 3
+TASK:
+{{what}}: dãy Fibonacci F(1) = F(2) = 1, F(n) = F(n-1) + F(n-2). Viết hàm đệ quy `static int Fib(int n)` rồi dùng `for` in F(1) đến F({{n}}) trên một dòng.
+EXPECT:
+{{seq}}
+HINT:
+`if (n <= 2) return 1; return Fib(n - 1) + Fib(n - 2);`
+SOL:
+for (int i = 1; i <= {{n}}; i++)
+{
+    Console.Write(Fib(i) + " ");
+}
+Console.WriteLine();
+
+static int Fib(int n)
+{
+    if (n <= 2) return 1;
+    return Fib(n - 1) + Fib(n - 2);
+}
+VARS: what ;; n ;; seq
+VAL: Đàn thỏ sinh sản ;; 10 ;; 1 1 2 3 5 8 13 21 34 55
+VAL: Số cách leo cầu thang ;; 12 ;; 1 1 2 3 5 8 13 21 34 55 89 144
+VAL: Xoắn ốc hoa hướng dương ;; 8 ;; 1 1 2 3 5 8 13 21
+VAL: Dãy số trong bài thi ;; 15 ;; 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610
+VAL: Số nhánh cây ;; 9 ;; 1 1 2 3 5 8 13 21 34
+VAL: Số cặp ong ;; 11 ;; 1 1 2 3 5 8 13 21 34 55 89
+VAL: Mẫu xếp gạch ;; 14 ;; 1 1 2 3 5 8 13 21 34 55 89 144 233 377
+--- DRILL r9b.7 | fix | t9b | Sửa đệ quy không dừng: {{what}} | 2
+TASK:
+Hàm đệ quy {{what}} bị lỗi `StackOverflowException` vì **thiếu điều kiện dừng**. Thêm điều kiện dừng để in đúng.
+STARTER:
+Console.WriteLine($"{{label}}: {{{fn}}({{n}})}");
+
+static long {{fn}}(int n)
+{
+    return {{rec}};
+}
+EXPECT:
+{{label}}: {{res}}
+HINT:
+Đệ quy luôn cần: nếu `n` đủ nhỏ thì trả kết quả ngay, không gọi tiếp.
+HINT:
+Gợi ý điều kiện: `if (n <= {{stop}}) return {{base}};`
+SOL:
+Console.WriteLine($"{{label}}: {{{fn}}({{n}})}");
+
+static long {{fn}}(int n)
+{
+    if (n <= {{stop}}) return {{base}};
+    return {{rec}};
+}
+VARS: what ;; label ;; res ;; fn ;; n ;; stop ;; base ;; rec
+VAL: tính giai thừa ;; 10! ;; 3628800 ;; GiaiThua ;; 10 ;; 1 ;; 1 ;; n * GiaiThua(n - 1)
+VAL: tính tổng 1..n ;; Tong 1..100 ;; 5050 ;; Tong ;; 100 ;; 0 ;; 0 ;; n + Tong(n - 1)
+VAL: đếm số chữ số ;; So chu so cua 9876543 ;; 7 ;; DemChuSo ;; 9876543 ;; 9 ;; 1 ;; 1 + DemChuSo(n / 10)
+VAL: tính 2 mũ n ;; 2^20 ;; 1048576 ;; HaiMu ;; 20 ;; 0 ;; 1 ;; 2 * HaiMu(n - 1)
+VAL: tính tổng số chẵn tới n ;; Tong chan toi 50 ;; 650 ;; TongChan ;; 50 ;; 0 ;; 0 ;; n + TongChan(n - 2)
+VAL: tính tích 1..n ;; 8! ;; 40320 ;; Tich ;; 8 ;; 1 ;; 1 ;; n * Tich(n - 1)
+VAL: tính 3 mũ n ;; 3^12 ;; 531441 ;; BaMu ;; 12 ;; 0 ;; 1 ;; 3 * BaMu(n - 1)
+VAL: tính tổng bình phương ;; 1^2+...+10^2 ;; 385 ;; TongBP ;; 10 ;; 0 ;; 0 ;; n * n + TongBP(n - 1)
+--- DRILL r9x.1 | code | t7a+t9a+t9b | Tổng hợp L9 · Thống kê bằng hàm: {{what}} | 3
+TASK:
+{{what}}: `int[] a = { {{arr}} };`. Chia chương trình thành các hàm:
+- `static int Tong(int[] a)`
+- `static void MinMax(int[] a, out int min, out int max)`
+- `static string XepLoai(double tb)` trả `{{l1}}` nếu tb ≥ {{c1}}, `{{l2}}` nếu ≥ {{c2}}, còn lại `{{l3}}`
+Phần chính gọi các hàm và in 4 dòng như dưới (trung bình làm tròn 1 chữ số).
+EXPECT:
+Tong: {{s}}
+Trung binh: {{avg}}
+Thap nhat - cao nhat: {{mn}} - {{mx}}
+Xep loai: {{rank}}
+HINT:
+Trung bình: `Math.Round((double)Tong(a) / a.Length, 1)`.
+SOL:
+int[] a = { {{arr}} };
+int tong = Tong(a);
+double tb = Math.Round((double)tong / a.Length, 1);
+MinMax(a, out int min, out int max);
+Console.WriteLine($"Tong: {tong}");
+Console.WriteLine($"Trung binh: {tb}");
+Console.WriteLine($"Thap nhat - cao nhat: {min} - {max}");
+Console.WriteLine($"Xep loai: {XepLoai(tb)}");
+
+static int Tong(int[] a)
+{
+    int s = 0;
+    foreach (int x in a) s += x;
+    return s;
+}
+
+static void MinMax(int[] a, out int min, out int max)
+{
+    min = a[0];
+    max = a[0];
+    foreach (int x in a)
+    {
+        if (x < min) min = x;
+        if (x > max) max = x;
+    }
+}
+
+static string XepLoai(double tb)
+{
+    if (tb >= {{c1}}) return "{{l1}}";
+    if (tb >= {{c2}}) return "{{l2}}";
+    return "{{l3}}";
+}
+VARS: what ;; arr ;; l1 ;; c1 ;; l2 ;; c2 ;; l3 ;; s ;; avg ;; mn ;; mx ;; rank
+VAL: Điểm học kỳ ;; 7, 9, 8, 6, 10, 8 ;; Gioi ;; 8 ;; Kha ;; 6.5 ;; Trung binh ;; 48 ;; 8 ;; 6 ;; 10 ;; Gioi
+VAL: Số bước 7 ngày ;; 8200, 10500, 6300, 12000, 9100, 7400, 11800 ;; Rat nang dong ;; 10000 ;; Nang dong ;; 7000 ;; It van dong ;; 65300 ;; 9328.6 ;; 6300 ;; 12000 ;; Nang dong
+VAL: Điểm đánh giá quán ;; 4, 5, 3, 4, 5, 5, 2 ;; Xuat sac ;; 4.5 ;; Tot ;; 3.5 ;; Can cai thien ;; 28 ;; 4 ;; 2 ;; 5 ;; Tot
+VAL: Giờ ngủ 7 đêm ;; 6, 7, 5, 8, 7, 6, 5 ;; Du giac ;; 7 ;; Tam on ;; 6 ;; Thieu ngu ;; 44 ;; 6.3 ;; 5 ;; 8 ;; Tam on
+VAL: Doanh số 4 quý ;; 320, 410, 285, 505 ;; Vuot ke hoach ;; 400 ;; Dat ke hoach ;; 300 ;; Chua dat ;; 1520 ;; 380 ;; 285 ;; 505 ;; Dat ke hoach
+VAL: Điểm KPI 5 tháng ;; 78, 85, 92, 70, 88 ;; Xuat sac ;; 90 ;; Tot ;; 80 ;; Can co gang ;; 413 ;; 82.6 ;; 70 ;; 92 ;; Tot
+VAL: Tốc độ mạng 6 lần đo ;; 45, 52, 38, 61, 49, 55 ;; Rat nhanh ;; 60 ;; On dinh ;; 40 ;; Cham ;; 300 ;; 50 ;; 38 ;; 61 ;; On dinh
