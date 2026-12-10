@@ -1,0 +1,986 @@
+# Level 13 - Exception va file: t13a (try/catch/finally), t13b (throw, loi rieng), t13c (file van ban), t13d (JSON)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r13a.1 | code | t13a | Bắt lỗi nhập sai: {{what}} | 1
+TASK:
+Hỏi {{what}} và đổi bằng `int.Parse`. Bọc trong `try` / `catch (FormatException)`: hợp lệ thì in `{{ok}} <số>`, sai thì in `Vui long nhap so`. Có `finally` in `Ket thuc`.
+EXPECT:
+{{p}}: [[{{t}}]]
+{{res}}
+Ket thuc
+HINT:
+`try { int n = int.Parse(Console.ReadLine()); Console.WriteLine(...); } catch (FormatException) { ... } finally { ... }`
+SOL:
+Console.Write("{{p}}: ");
+try
+{
+    int n = int.Parse(Console.ReadLine());
+    Console.WriteLine($"{{ok}} {n}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Vui long nhap so");
+}
+finally
+{
+    Console.WriteLine("Ket thuc");
+}
+VARS: what ;; ok ;; p ;; t ;; res
+VAL: số vé ;; Da dat ;; So ve ;; 3 ;; Da dat 3
+VAL: tuổi ;; Tuoi cua ban: ;; Tuoi ;; hai muoi ;; Vui long nhap so
+VAL: số lượng ;; So luong: ;; So luong ;; 12 ;; So luong: 12
+VAL: số phòng ;; Phong ;; So phong ;; P12 ;; Vui long nhap so
+VAL: số km ;; Quang duong: ;; So km ;; 42 ;; Quang duong: 42
+VAL: mã PIN ;; PIN hop le: ;; Ma PIN ;; 12a4 ;; Vui long nhap so
+VAL: số người ;; Ban cho ;; So nguoi ;; 6 ;; Ban cho 6
+VAL: năm ;; Nam ;; Nam ;; 2026 ;; Nam 2026
+--- DRILL r13a.2 | code | t13a | Bắt lỗi chia cho 0: {{what}} | 1
+TASK:
+{{what}}: hỏi `{{p1}}` và `{{p2}}` (số nguyên), in kết quả chia nguyên. Bắt `DivideByZeroException` để in `Khong the chia cho 0`.
+EXPECT:
+{{p1}}: [[{{a}}]]
+{{p2}}: [[{{b}}]]
+{{res}}
+HINT:
+Chỉ phép chia **số nguyên** cho 0 mới ném `DivideByZeroException`.
+SOL:
+Console.Write("{{p1}}: ");
+int a = int.Parse(Console.ReadLine());
+Console.Write("{{p2}}: ");
+int b = int.Parse(Console.ReadLine());
+try
+{
+    Console.WriteLine($"{{label}}: {a / b}");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Khong the chia cho 0");
+}
+VARS: what ;; p1 ;; p2 ;; a ;; b ;; res ;; label
+VAL: Chia kẹo ;; So keo ;; So be ;; 47 ;; 6 ;; Moi be: 7 ;; Moi be
+VAL: Chia tiền ;; Tong tien ;; So nguoi ;; 900000 ;; 0 ;; Khong the chia cho 0 ;; Moi nguoi
+VAL: Chia nhóm ;; Hoc vien ;; So nhom ;; 30 ;; 4 ;; Moi nhom: 7 ;; Moi nhom
+VAL: Tốc độ ;; Quang duong ;; So gio ;; 240 ;; 0 ;; Khong the chia cho 0 ;; Km/gio
+VAL: Chia trang ;; So trang ;; So ngay ;; 320 ;; 7 ;; Trang/ngay: 45 ;; Trang/ngay
+VAL: Chia thùng ;; So lon ;; Lon/thung ;; 250 ;; 24 ;; So thung: 10 ;; So thung
+VAL: Chia ca ;; So gio ;; So nguoi ;; 48 ;; 0 ;; Khong the chia cho 0 ;; Gio/nguoi
+--- DRILL r13a.3 | code | t13a | Bắt lỗi vượt chỉ số: {{what}} | 1
+TASK:
+Mảng {{what}}: `string[] ds = { {{arrC}} };`. Hỏi số thứ tự (đếm từ 1), in phần tử đó. Bắt `IndexOutOfRangeException` để in `Chi co {{n}} muc`.
+EXPECT:
+So thu tu: [[{{i}}]]
+{{res}}
+HINT:
+Chỉ số mảng = số thứ tự − 1.
+SOL:
+string[] ds = { {{arrC}} };
+Console.Write("So thu tu: ");
+int i = int.Parse(Console.ReadLine());
+try
+{
+    Console.WriteLine(ds[i - 1]);
+}
+catch (IndexOutOfRangeException)
+{
+    Console.WriteLine($"Chi co {ds.Length} muc");
+}
+VARS: what ;; arrC ;; n ;; i ;; res
+VAL: món ăn ;; "Pho", "Bun cha", "Com tam" ;; 3 ;; 2 ;; Bun cha
+VAL: phòng họp ;; "Phong A", "Phong B" ;; 2 ;; 5 ;; Chi co 2 muc
+VAL: bài hát ;; "Bai 1", "Bai 2", "Bai 3", "Bai 4" ;; 4 ;; 4 ;; Bai 4
+VAL: ngày trong tuần ;; "Thu 2", "Thu 3", "Thu 4", "Thu 5", "Thu 6" ;; 5 ;; 0 ;; Chi co 5 muc
+VAL: nhân viên trực ;; "Lan", "Minh", "Hoa" ;; 3 ;; 3 ;; Hoa
+VAL: mã giảm giá ;; "SALE10", "FREESHIP" ;; 2 ;; 7 ;; Chi co 2 muc
+VAL: tầng ;; "Tang 1", "Tang 2", "Tang 3" ;; 3 ;; 1 ;; Tang 1
+--- DRILL r13a.4 | code | t13a | Nhiều catch: {{what}} | 2
+TASK:
+{{what}}: hỏi số {{u}}, in `{{total}} / số đó` (chia nguyên). Viết **hai `catch`**: `FormatException` in `Khong phai so`, `DivideByZeroException` in `So {{u}} phai khac 0`.
+EXPECT:
+So {{u}}: [[{{t}}]]
+{{res}}
+HINT:
+Lỗi nào xảy ra trước thì `catch` tương ứng chạy; các dòng sau trong `try` bị bỏ qua.
+SOL:
+Console.Write("So {{u}}: ");
+try
+{
+    int n = int.Parse(Console.ReadLine());
+    Console.WriteLine($"Moi {{u}}: {{{total}} / n}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Khong phai so");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("So {{u}} phai khac 0");
+}
+VARS: what ;; u ;; total ;; t ;; res
+VAL: Chia 100 cái bánh ;; nguoi ;; 100 ;; 8 ;; Moi nguoi: 12
+VAL: Chia 1000 nghìn tiền thưởng ;; nguoi ;; 1000 ;; 0 ;; So nguoi phai khac 0
+VAL: Chia 60 phút ;; bai ;; 60 ;; muoi ;; Khong phai so
+VAL: Chia 365 ngày ;; ky ;; 365 ;; 4 ;; Moi ky: 91
+VAL: Chia 500 trang ;; chuong ;; 500 ;; 0 ;; So chuong phai khac 0
+VAL: Chia 48 lon ;; thung ;; 48 ;; 6x ;; Khong phai so
+VAL: Chia 240 km ;; chang ;; 240 ;; 3 ;; Moi chang: 80
+--- DRILL r13a.5 | code | t13a | Hỏi lại đến khi đúng: {{what}} | 2
+TASK:
+Dùng `while (true)` hỏi {{what}}; mỗi lần đổi bằng `int.Parse` trong `try`, nhập sai (`FormatException`) thì in `Sai, nhap lai` và hỏi tiếp, đúng thì `break`. In giá trị cuối.
+EXPECT:
+{{p}}: [[{{a}}]]
+Sai, nhap lai
+{{p}}: [[{{b}}]]
+Sai, nhap lai
+{{p}}: [[{{c}}]]
+Da nhan: {{c}}
+HINT:
+Khai báo biến ngoài vòng lặp: `int n; while (true) { try { n = ...; break; } catch (FormatException) { ... } }`
+SOL:
+int n;
+while (true)
+{
+    Console.Write("{{p}}: ");
+    try
+    {
+        n = int.Parse(Console.ReadLine());
+        break;
+    }
+    catch (FormatException)
+    {
+        Console.WriteLine("Sai, nhap lai");
+    }
+}
+Console.WriteLine($"Da nhan: {n}");
+VARS: what ;; p ;; a ;; b ;; c
+VAL: số lượng ;; So luong ;; mot ;; 1.5 ;; 2
+VAL: tuổi ;; Tuoi ;;  ;; abc ;; 29
+VAL: số phòng ;; So phong ;; P101 ;; 101a ;; 101
+VAL: năm sinh ;; Nam sinh ;; chin muoi ;; 199O ;; 1990
+VAL: số km ;; So km ;; 5km ;; nam ;; 5
+VAL: điểm ;; Diem ;; tam ;; 8,5 ;; 8
+VAL: mã số ;; Ma so ;; A1 ;; 1 2 ;; 12
+--- DRILL r13a.6 | code | t13a | Gọi tên loại lỗi: {{what}} | 2
+TASK:
+Hỏi {{what}} rồi `int.Parse`. Dùng `catch (Exception ex)` và in **tên loại lỗi** bằng `ex.GetType().Name` (thay cho thông báo, vì thông báo đổi theo ngôn ngữ máy). Không lỗi thì in `OK <số>`.
+EXPECT:
+{{p}}: [[{{t}}]]
+{{res}}
+HINT:
+Số quá lớn so với `int` (hơn 2 147 483 647) ném `OverflowException`.
+SOL:
+Console.Write("{{p}}: ");
+try
+{
+    int n = int.Parse(Console.ReadLine());
+    Console.WriteLine($"OK {n}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Loi: {ex.GetType().Name}");
+}
+VARS: what ;; p ;; t ;; res
+VAL: số dư tài khoản ;; So du ;; 99999999999 ;; Loi: OverflowException
+VAL: số lượng ;; So luong ;; ba ;; Loi: FormatException
+VAL: số bước ;; So buoc ;; 12000 ;; OK 12000
+VAL: dân số ;; Dan so ;; 8100000000 ;; Loi: OverflowException
+VAL: số trang ;; So trang ;; 320 trang ;; Loi: FormatException
+VAL: năm ;; Nam ;; 2026 ;; OK 2026
+VAL: mã vạch ;; Ma vach ;; 8934567890123 ;; Loi: OverflowException
+--- DRILL r13a.7 | fix | t13a | Sửa catch sai loại: {{what}} | 1
+TASK:
+Chương trình {{what}} vẫn bị dừng (crash) khi người dùng gõ chữ, vì `catch` đang bắt **sai loại lỗi**. Sửa để in đúng thông báo.
+STARTER:
+Console.Write("{{p}}: ");
+try
+{
+    int n = int.Parse(Console.ReadLine());
+    Console.WriteLine($"Nhan {n}");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("{{msg}}");
+}
+EXPECT:
+{{p}}: [[{{t}}]]
+{{msg}}
+HINT:
+`int.Parse` gặp chữ ném lỗi gì? Xem bảng lỗi hay gặp trong bài giảng.
+SOL:
+Console.Write("{{p}}: ");
+try
+{
+    int n = int.Parse(Console.ReadLine());
+    Console.WriteLine($"Nhan {n}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("{{msg}}");
+}
+VARS: what ;; p ;; t ;; msg
+VAL: đặt vé ;; So ve ;; hai ;; So ve phai la so
+VAL: nhập điểm ;; Diem ;; A+ ;; Diem phai la so
+VAL: nhập tuổi ;; Tuoi ;; muoi tam ;; Tuoi phai la so
+VAL: nhập số phòng ;; Phong ;; P12 ;; Chi nhap so phong
+VAL: nhập số tiền ;; So tien ;; 100k ;; Nhap so, khong kem chu
+VAL: nhập số km ;; So km ;; 10 km ;; Bo chu km di
+VAL: nhập năm ;; Nam ;; nam nay ;; Nam phai la so
+--- DRILL r13b.1 | code | t13b | Tự ném ArgumentException: {{what}} | 1
+TASK:
+Viết hàm `static void {{fn}}(int x)`: nếu `{{bad}}` thì `throw new ArgumentException("{{msg}}")`, ngược lại in `{{okmsg}} <x>`. Gọi hàm với `{{a}}` rồi `{{b}}`, **mỗi lần một `try`/`catch`** riêng, in `Loi: <ex.Message>`.
+EXPECT:
+{{r1}}
+{{r2}}
+HINT:
+`catch (ArgumentException ex) { Console.WriteLine($"Loi: {ex.Message}"); }`
+SOL:
+try { {{fn}}({{a}}); }
+catch (ArgumentException ex) { Console.WriteLine($"Loi: {ex.Message}"); }
+try { {{fn}}({{b}}); }
+catch (ArgumentException ex) { Console.WriteLine($"Loi: {ex.Message}"); }
+
+static void {{fn}}(int x)
+{
+    if ({{bad}}) throw new ArgumentException("{{msg}}");
+    Console.WriteLine($"{{okmsg}} {x}");
+}
+VARS: what ;; fn ;; bad ;; msg ;; okmsg ;; a ;; b ;; r1 ;; r2
+VAL: tuổi ;; DatTuoi ;; x < 0 || x > 150 ;; Tuoi khong hop le ;; Tuoi: ;; 25 ;; -3 ;; Tuoi: 25 ;; Loi: Tuoi khong hop le
+VAL: điểm ;; NhapDiem ;; x < 0 || x > 10 ;; Diem phai tu 0 den 10 ;; Diem: ;; 12 ;; 8 ;; Loi: Diem phai tu 0 den 10 ;; Diem: 8
+VAL: số lượng ;; DatHang ;; x <= 0 ;; So luong phai lon hon 0 ;; Da dat ;; 0 ;; 4 ;; Loi: So luong phai lon hon 0 ;; Da dat 4
+VAL: tháng ;; ChonThang ;; x < 1 || x > 12 ;; Thang tu 1 den 12 ;; Thang ;; 13 ;; 7 ;; Loi: Thang tu 1 den 12 ;; Thang 7
+VAL: số người ;; DatBan ;; x > 20 ;; Toi da 20 nguoi ;; Dat ban cho ;; 6 ;; 35 ;; Dat ban cho 6 ;; Loi: Toi da 20 nguoi
+VAL: phần trăm ;; GiamGia ;; x < 0 || x > 100 ;; Phan tram tu 0 den 100 ;; Giam ;; 15 ;; 150 ;; Giam 15 ;; Loi: Phan tram tu 0 den 100
+VAL: số tầng ;; ChonTang ;; x < 1 || x > 30 ;; Toa nha chi co 30 tang ;; Len tang ;; 31 ;; 12 ;; Loi: Toa nha chi co 30 tang ;; Len tang 12
+VAL: giờ ;; DatGio ;; x < 8 || x > 22 ;; Chi nhan tu 8h den 22h ;; Hen luc ;; 9 ;; 23 ;; Hen luc 9 ;; Loi: Chi nhan tu 8h den 22h
+--- DRILL r13b.2 | code | t13b | Loại lỗi riêng: {{what}} | 2
+TASK:
+Tạo `class {{E}} : Exception` (constructor nhận `message` gọi `base(message)`). Class `{{C}}` có `{{f}}` = `{{s}}` và phương thức `{{m}}(int x)`: nếu `x > {{f}}` thì ném `{{E}}` với thông báo `{{msg}}`, ngược lại trừ và in còn lại.
+Gọi `{{m}}({{a}})` rồi `{{m}}({{b}})` trong một `try`, `catch ({{E}} ex)` in `ex.Message`.
+EXPECT:
+Con lai: {{left}}
+{{msg}}
+HINT:
+Lỗi ở lần gọi thứ hai làm phần còn lại của `try` bị bỏ qua.
+SOL:
+var o = new {{C}}();
+try
+{
+    o.{{m}}({{a}});
+    o.{{m}}({{b}});
+}
+catch ({{E}} ex)
+{
+    Console.WriteLine(ex.Message);
+}
+
+class {{E}} : Exception
+{
+    public {{E}}(string message) : base(message) { }
+}
+
+class {{C}}
+{
+    private int {{f}} = {{s}};
+    public void {{m}}(int x)
+    {
+        if (x > {{f}}) throw new {{E}}("{{msg}}");
+        {{f}} -= x;
+        Console.WriteLine($"Con lai: {{{f}}}");
+    }
+}
+VARS: what ;; E ;; C ;; f ;; s ;; m ;; msg ;; a ;; b ;; left
+VAL: rút tiền ;; KhongDuTienException ;; TaiKhoan ;; soDu ;; 500 ;; Rut ;; So du khong du ;; 300 ;; 400 ;; 200
+VAL: xuất kho ;; HetHangException ;; Kho ;; ton ;; 50 ;; Xuat ;; Kho khong du hang ;; 20 ;; 40 ;; 30
+VAL: đặt chỗ ;; HetChoException ;; XeKhach ;; choTrong ;; 10 ;; DatCho ;; Xe da het cho ;; 6 ;; 5 ;; 4
+VAL: dùng điểm ;; KhongDuDiemException ;; ViDiem ;; diem ;; 1000 ;; Doi ;; Khong du diem doi qua ;; 700 ;; 500 ;; 300
+VAL: dùng dung lượng ;; HetDungLuongException ;; OCung ;; conTrong ;; 256 ;; Luu ;; O cung day ;; 200 ;; 100 ;; 56
+VAL: tiêu ngân sách ;; VuotNganSachException ;; DuAn ;; nganSach ;; 100 ;; Chi ;; Vuot ngan sach ;; 60 ;; 50 ;; 40
+VAL: mượn sách ;; HetSachException ;; ThuVien ;; soSach ;; 3 ;; Muon ;; Thu vien het sach ;; 2 ;; 2 ;; 1
+--- DRILL r13b.3 | code | t13b | Setter ném lỗi: {{what}} | 2
+TASK:
+`class {{C}}` có property `{{P}}` với field riêng; trong `set`, nếu `{{bad}}` thì `throw new ArgumentException("{{msg}}")`. Gán `{{a}}` (hợp lệ) rồi `{{b}}` trong `try`, in giá trị và lỗi. Cuối cùng in giá trị đang lưu.
+EXPECT:
+Da gan: {{a}}
+Loi: {{msg}}
+Gia tri hien tai: {{a}}
+HINT:
+Khi `set` ném lỗi, field không bị đổi nên vẫn giữ giá trị cũ.
+SOL:
+var o = new {{C}}();
+try
+{
+    o.{{P}} = {{a}};
+    Console.WriteLine($"Da gan: {o.{{P}}}");
+    o.{{P}} = {{b}};
+    Console.WriteLine($"Da gan: {o.{{P}}}");
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"Loi: {ex.Message}");
+}
+Console.WriteLine($"Gia tri hien tai: {o.{{P}}}");
+
+class {{C}}
+{
+    private int {{f}};
+    public int {{P}}
+    {
+        get => {{f}};
+        set
+        {
+            if ({{bad}}) throw new ArgumentException("{{msg}}");
+            {{f}} = value;
+        }
+    }
+}
+VARS: what ;; C ;; P ;; bad ;; msg ;; a ;; b ;; f
+VAL: giá sản phẩm ;; SanPham ;; Gia ;; value < 0 ;; Gia khong the am ;; 150000 ;; -5000 ;; gia
+VAL: tuổi học viên ;; HocVien ;; Tuoi ;; value < 6 || value > 99 ;; Tuoi khong hop le ;; 25 ;; 3 ;; tuoi
+VAL: nhiệt độ tủ lạnh ;; TuLanh ;; NhietDo ;; value > 10 ;; Qua nong cho tu lanh ;; 4 ;; 15 ;; nhietDo
+VAL: số ghế ;; PhongChieu ;; SoGhe ;; value <= 0 ;; So ghe phai duong ;; 120 ;; 0 ;; soGhe
+VAL: điểm số ;; BaiThi ;; Diem ;; value > 100 ;; Diem toi da la 100 ;; 95 ;; 105 ;; diem
+VAL: số trang ;; Sach ;; SoTrang ;; value < 1 ;; Sach phai co it nhat 1 trang ;; 320 ;; -1 ;; soTrang
+VAL: tốc độ ;; Xe ;; TocDo ;; value > 120 ;; Vuot toc do toi da ;; 80 ;; 150 ;; tocDo
+--- DRILL r13b.4 | code | t13b | Bắt lỗi từng mục rồi làm tiếp: {{what}} | 2
+TASK:
+Danh sách {{what}}: `{ {{arr}} }`. Hàm `static int {{fn}}(int x)` ném `ArgumentException("{{msg}}")` khi `{{bad}}`, ngược lại trả `{{expr}}`. Duyệt mảng, **mỗi phần tử một `try`**: in kết quả hoặc `Bo qua <x>: <thông báo>`. Cuối cùng in tổng các kết quả hợp lệ.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+{{l4}}
+Tong: {{tot}}
+HINT:
+Đặt `try`/`catch` **bên trong** `foreach` để lỗi một mục không dừng cả vòng lặp.
+SOL:
+int[] a = { {{arr}} };
+int tong = 0;
+foreach (int x in a)
+{
+    try
+    {
+        int kq = {{fn}}(x);
+        Console.WriteLine($"{x} -> {kq}");
+        tong += kq;
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"Bo qua {x}: {ex.Message}");
+    }
+}
+Console.WriteLine($"Tong: {tong}");
+
+static int {{fn}}(int x)
+{
+    if ({{bad}}) throw new ArgumentException("{{msg}}");
+    return {{expr}};
+}
+VARS: what ;; arr ;; fn ;; msg ;; bad ;; expr ;; l1 ;; l2 ;; l3 ;; l4 ;; tot
+VAL: số giờ làm (tính lương 50k/giờ) ;; 8, 15, 6, -2 ;; TinhLuong ;; So gio khong hop le ;; x < 0 || x > 12 ;; x * 50000 ;; 8 -> 400000 ;; Bo qua 15: So gio khong hop le ;; 6 -> 300000 ;; Bo qua -2: So gio khong hop le ;; 700000
+VAL: điểm (đổi sang thang 4) ;; 8, 10, 11, 5 ;; DoiThang4 ;; Diem ngoai thang 10 ;; x < 0 || x > 10 ;; x * 4 / 10 ;; 8 -> 3 ;; 10 -> 4 ;; Bo qua 11: Diem ngoai thang 10 ;; 5 -> 2 ;; 9
+VAL: số lượng (nhân giá 20k) ;; 3, 0, 5, -1 ;; ThanhTien ;; So luong phai duong ;; x <= 0 ;; x * 20000 ;; 3 -> 60000 ;; Bo qua 0: So luong phai duong ;; 5 -> 100000 ;; Bo qua -1: So luong phai duong ;; 160000
+VAL: tuổi (năm sinh từ 2026) ;; 30, 130, 18, 45 ;; NamSinh ;; Tuoi khong hop le ;; x < 0 || x > 120 ;; 2026 - x ;; 30 -> 1996 ;; Bo qua 130: Tuoi khong hop le ;; 18 -> 2008 ;; 45 -> 1981 ;; 5985
+VAL: km (phí 12k/km) ;; 5, 120, 0, 18 ;; PhiTaxi ;; Ngoai pham vi phuc vu ;; x <= 0 || x > 100 ;; x * 12000 ;; 5 -> 60000 ;; Bo qua 120: Ngoai pham vi phuc vu ;; Bo qua 0: Ngoai pham vi phuc vu ;; 18 -> 216000 ;; 276000
+VAL: cân nặng (phí 18k/kg) ;; 2, 35, 7, 1 ;; PhiShip ;; Kien hang khong hop le ;; x <= 0 || x > 30 ;; x * 18000 ;; 2 -> 36000 ;; Bo qua 35: Kien hang khong hop le ;; 7 -> 126000 ;; 1 -> 18000 ;; 180000
+VAL: phút (đổi giờ) ;; 135, -10, 60, 245 ;; DoiGio ;; Phut am ;; x < 0 ;; x / 60 ;; 135 -> 2 ;; Bo qua -10: Phut am ;; 60 -> 1 ;; 245 -> 4 ;; 7
+--- DRILL r13b.5 | code | t13b | Thứ tự catch cụ thể trước: {{what}} | 2
+TASK:
+Tạo `class {{E}} : Exception`. Hàm `static void KiemTra(int x)`: `x < 0` → ném `ArgumentException("So am")`; `x > {{lim}}` → ném `{{E}}("{{msg}}")`; còn lại in `Hop le: <x>`. Gọi với `{{a}}`, `{{b}}`, `{{c}}` (mỗi lần một `try`), có `catch ({{E}} ex)` in `[{{tag}}] <Message>` **đặt trước** `catch (Exception ex)` in `[Khac] <Message>`.
+EXPECT:
+{{r1}}
+{{r2}}
+{{r3}}
+HINT:
+`catch` được xét từ trên xuống: loại lỗi cụ thể phải đứng trước `Exception`.
+SOL:
+int[] ds = { {{a}}, {{b}}, {{c}} };
+foreach (int x in ds)
+{
+    try
+    {
+        KiemTra(x);
+    }
+    catch ({{E}} ex)
+    {
+        Console.WriteLine($"[{{tag}}] {ex.Message}");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[Khac] {ex.Message}");
+    }
+}
+
+static void KiemTra(int x)
+{
+    if (x < 0) throw new ArgumentException("So am");
+    if (x > {{lim}}) throw new {{E}}("{{msg}}");
+    Console.WriteLine($"Hop le: {x}");
+}
+
+class {{E}} : Exception
+{
+    public {{E}}(string message) : base(message) { }
+}
+VARS: what ;; E ;; lim ;; msg ;; a ;; b ;; c ;; tag ;; r1 ;; r2 ;; r3
+VAL: cân nặng hành lý ;; QuaTaiException ;; 23 ;; Vuot 23kg ;; 20 ;; 30 ;; -1 ;; Qua tai ;; Hop le: 20 ;; [Qua tai] Vuot 23kg ;; [Khac] So am
+VAL: tốc độ ;; VuotTocException ;; 60 ;; Qua 60 km/h ;; 75 ;; -5 ;; 50 ;; Vuot toc ;; [Vuot toc] Qua 60 km/h ;; [Khac] So am ;; Hop le: 50
+VAL: số khách ;; QuaDongException ;; 40 ;; Qua suc chua ;; -2 ;; 35 ;; 41 ;; Qua dong ;; [Khac] So am ;; Hop le: 35 ;; [Qua dong] Qua suc chua
+VAL: nhiệt độ ;; QuaNongException ;; 38 ;; Sot cao ;; 37 ;; 39 ;; -10 ;; Canh bao ;; Hop le: 37 ;; [Canh bao] Sot cao ;; [Khac] So am
+VAL: số tiền rút ;; VuotHanMucException ;; 5000 ;; Vuot han muc ngay ;; 6000 ;; 2000 ;; -100 ;; Han muc ;; [Han muc] Vuot han muc ngay ;; Hop le: 2000 ;; [Khac] So am
+VAL: dung lượng file (MB) ;; FileQuaLonException ;; 25 ;; File qua 25MB ;; 10 ;; -3 ;; 40 ;; Qua lon ;; Hop le: 10 ;; [Khac] So am ;; [Qua lon] File qua 25MB
+VAL: số giờ làm ;; LamQuaGioException ;; 12 ;; Lam qua 12 gio ;; 13 ;; 8 ;; -1 ;; Qua gio ;; [Qua gio] Lam qua 12 gio ;; Hop le: 8 ;; [Khac] So am
+--- DRILL r13b.6 | fix | t13b | Sửa class lỗi chưa kế thừa: {{what}} | 1
+TASK:
+Class `{{E}}` dùng để báo lỗi {{what}} nhưng chương trình không biên dịch: `throw` chỉ dùng được với kiểu kế thừa `Exception`. Sửa class lỗi (thêm kế thừa và constructor nhận thông báo).
+STARTER:
+try
+{
+    throw new {{E}}("{{msg}}");
+}
+catch ({{E}} ex)
+{
+    Console.WriteLine($"Bat duoc: {ex.Message}");
+}
+
+class {{E}}
+{
+}
+EXPECT:
+Bat duoc: {{msg}}
+HINT:
+`class {{E}} : Exception { public {{E}}(string message) : base(message) { } }`
+SOL:
+try
+{
+    throw new {{E}}("{{msg}}");
+}
+catch ({{E}} ex)
+{
+    Console.WriteLine($"Bat duoc: {ex.Message}");
+}
+
+class {{E}} : Exception
+{
+    public {{E}}(string message) : base(message) { }
+}
+VARS: what ;; E ;; msg
+VAL: hết vé ;; HetVeException ;; Suat chieu da het ve
+VAL: sai mật khẩu ;; SaiMatKhauException ;; Mat khau khong dung
+VAL: quá hạn ;; QuaHanException ;; Sach da qua han tra
+VAL: trùng email ;; TrungEmailException ;; Email da duoc dang ky
+VAL: hết pin ;; HetPinException ;; Pin duoi 5%
+VAL: sai định dạng ;; SaiDinhDangException ;; File phai la .csv
+VAL: không tìm thấy ;; KhongTimThayException ;; Khong co don hang DH999
+--- DRILL r13b.7 | code | t13b | Kiểm tra chuỗi rỗng: {{what}} | 1 | nopaste
+TASK:
+Hỏi {{what}}. Hàm `static string ChuanHoa(string s)`: nếu `string.IsNullOrWhiteSpace(s)` thì ném `ArgumentException("{{msg}}")`, ngược lại trả `s.Trim().ToUpper()`. Bắt lỗi và in.
+EXPECT:
+{{p}}: [[{{t}}]]
+{{res}}
+HINT:
+`string.IsNullOrWhiteSpace` đúng với chuỗi rỗng hoặc chỉ có khoảng trắng.
+SOL:
+Console.Write("{{p}}: ");
+try
+{
+    Console.WriteLine($"Ket qua: {ChuanHoa(Console.ReadLine())}");
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"Loi: {ex.Message}");
+}
+
+static string ChuanHoa(string s)
+{
+    if (string.IsNullOrWhiteSpace(s)) throw new ArgumentException("{{msg}}");
+    return s.Trim().ToUpper();
+}
+VARS: what ;; msg ;; p ;; t ;; res
+VAL: tên đăng nhập ;; Chua nhap ten ;; Ten dang nhap ;; andrew ;; Ket qua: ANDREW
+VAL: mã giảm giá ;; Ma khong duoc de trong ;; Ma ;;  ;; Loi: Ma khong duoc de trong
+VAL: tên thành phố ;; Hay nhap thanh pho ;; Thanh pho ;;   da lat  ;; Ket qua: DA LAT
+VAL: họ tên ;; Ho ten trong ;; Ho ten ;;     ;; Loi: Ho ten trong
+VAL: biển số ;; Thieu bien so ;; Bien so ;; 59x1-23456 ;; Ket qua: 59X1-23456
+VAL: tên sản phẩm ;; Ten san pham trong ;; San pham ;;  ;; Loi: Ten san pham trong
+VAL: email ;; Email trong ;; Email ;; lan@mail.com ;; Ket qua: LAN@MAIL.COM
+--- DRILL r13c.1 | code | t13c | Ghi rồi đọc file: {{what}} | 1
+TASK:
+Ghi {{what}} ra file `{{file}}` bằng `File.WriteAllLines` (mảng `{ {{arrC}} }`), rồi đọc lại bằng `File.ReadAllLines`, in số dòng và từng dòng có số thứ tự.
+EXPECT:
+Co 4 dong
+1. {{a}}
+2. {{b}}
+3. {{c}}
+4. {{d}}
+HINT:
+`string[] doc = File.ReadAllLines("{{file}}");` rồi `for` với chỉ số.
+SOL:
+string[] ds = { {{arrC}} };
+File.WriteAllLines("{{file}}", ds);
+string[] doc = File.ReadAllLines("{{file}}");
+Console.WriteLine($"Co {doc.Length} dong");
+for (int i = 0; i < doc.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {doc[i]}");
+}
+VARS: what ;; file ;; arrC ;; a ;; b ;; c ;; d
+VAL: danh sách việc ;; viec.txt ;; "Tra email", "Hop nhom", "Viet bao cao", "Hoc C#" ;; Tra email ;; Hop nhom ;; Viet bao cao ;; Hoc C#
+VAL: thực đơn ;; menu.txt ;; "Pho", "Bun cha", "Com tam", "Banh xeo" ;; Pho ;; Bun cha ;; Com tam ;; Banh xeo
+VAL: khách mời ;; khach.txt ;; "Anh Tuan", "Chi Vy", "Ban Khoa", "Co Lan" ;; Anh Tuan ;; Chi Vy ;; Ban Khoa ;; Co Lan
+VAL: đồ đi biển ;; di-bien.txt ;; "Do boi", "Kem chong nang", "Kinh ram", "Khan" ;; Do boi ;; Kem chong nang ;; Kinh ram ;; Khan
+VAL: mục tiêu năm ;; muc-tieu.txt ;; "Doc 12 cuon sach", "Chay 21km", "Hoc xong C#", "Tiet kiem 20%" ;; Doc 12 cuon sach ;; Chay 21km ;; Hoc xong C# ;; Tiet kiem 20%
+VAL: playlist ;; playlist.txt ;; "Bai A", "Bai B", "Bai C", "Bai D" ;; Bai A ;; Bai B ;; Bai C ;; Bai D
+VAL: ghi chú họp ;; hop.txt ;; "Chot ngan sach", "Tuyen them 1 nguoi", "Doi lich release", "Hop lai thu 6" ;; Chot ngan sach ;; Tuyen them 1 nguoi ;; Doi lich release ;; Hop lai thu 6
+VAL: thành phố ;; thanh-pho.txt ;; "Ha Noi", "Hue", "Da Nang", "Can Tho" ;; Ha Noi ;; Hue ;; Da Nang ;; Can Tho
+--- DRILL r13c.2 | code | t13c | Nhật ký ghi thêm: {{what}} | 1
+TASK:
+Tạo file nhật ký {{what}} `{{file}}`: `WriteAllText` dòng tiêu đề `{{head}}\n`, rồi `AppendAllText` thêm 3 dòng `{{a}}`, `{{b}}`, `{{c}}` (mỗi dòng có `\n`). Đọc cả file bằng `ReadAllText` và in ra (dùng `Console.Write`).
+EXPECT:
+{{head}}
+{{a}}
+{{b}}
+{{c}}
+HINT:
+`WriteAllText` ghi đè (xóa nội dung cũ), `AppendAllText` ghi nối vào cuối.
+SOL:
+string path = "{{file}}";
+File.WriteAllText(path, "{{head}}\n");
+File.AppendAllText(path, "{{a}}\n");
+File.AppendAllText(path, "{{b}}\n");
+File.AppendAllText(path, "{{c}}\n");
+Console.Write(File.ReadAllText(path));
+VARS: what ;; file ;; head ;; a ;; b ;; c
+VAL: tập luyện ;; tap-luyen.txt ;; NHAT KY TAP ;; T2: chay 5km ;; T4: gym 1 gio ;; T6: boi 30 phut
+VAL: chi tiêu ;; chi-tieu.txt ;; CHI TIEU THANG 12 ;; An sang 35k ;; Xang 80k ;; Sach 150k
+VAL: học C# ;; hoc-csharp.txt ;; TIEN DO HOC ;; Xong bai 1.1 ;; Xong bai 1.2 ;; Lam 3 bai luyen
+VAL: lỗi hệ thống ;; loi.log ;; LOG LOI ;; 08:01 Mat ket noi ;; 08:05 Ket noi lai ;; 09:30 Het bo nho
+VAL: cuộc họp ;; hop.txt ;; BIEN BAN HOP ;; Chot ngan sach ;; Giao viec cho Lan ;; Hop lai thu 6
+VAL: đọc sách ;; doc-sach.txt ;; SACH DA DOC ;; Sapiens ;; Deep Work ;; Atomic Habits
+VAL: bán hàng ;; ban-hang.txt ;; DON TRONG NGAY ;; DH01 - 250k ;; DH02 - 99k ;; DH03 - 1.2tr
+--- DRILL r13c.3 | code | t13c | Kiểm tra file tồn tại: {{what}} | 1 | nopaste
+TASK:
+Với file {{what}} `{{file}}`: in `File.Exists` (chưa có), ghi nội dung `{{content}}` bằng `WriteAllText`, in `File.Exists` lần nữa, rồi đọc và in nội dung.
+EXPECT:
+Truoc: False
+Sau: True
+Noi dung: {{content}}
+HINT:
+Tên file trong bài là duy nhất nên lần đầu chạy chắc chắn chưa có. (Chạy lần 2 thì dòng đầu sẽ là True.)
+SOL:
+string path = "{{file}}";
+Console.WriteLine($"Truoc: {File.Exists(path)}");
+File.WriteAllText(path, "{{content}}");
+Console.WriteLine($"Sau: {File.Exists(path)}");
+Console.WriteLine($"Noi dung: {File.ReadAllText(path)}");
+VARS: what ;; file ;; content
+VAL: cài đặt ;; cai-dat-r13c3a.txt ;; theme=dark
+VAL: điểm cao ;; diem-cao-r13c3b.txt ;; 9800
+VAL: ghi chú ;; ghi-chu-r13c3c.txt ;; Mua sua
+VAL: phiên bản ;; version-r13c3d.txt ;; 2.1.0
+VAL: người dùng cuối ;; user-r13c3e.txt ;; andrew
+VAL: ngày sao lưu ;; backup-r13c3f.txt ;; 2026-12-11
+VAL: ngôn ngữ ;; lang-r13c3g.txt ;; vi
+--- DRILL r13c.4 | code | t13c | Cộng số trong file: {{what}} | 2
+TASK:
+Ghi {{what}} `{ {{arr}} }` ra file `{{file}}` (mỗi số một dòng, dùng `WriteAllLines` với mảng chuỗi). Đọc lại, đổi từng dòng sang `int` và in tổng, lớn nhất.
+EXPECT:
+So dong: {{n}}
+Tong: {{s}}
+Lon nhat: {{mx}}
+HINT:
+Mảng chuỗi: `string[] ds = { "12", "7", ... };` — đọc lại rồi `int.Parse(dong)`.
+SOL:
+string[] ds = { {{arrC}} };
+File.WriteAllLines("{{file}}", ds);
+int tong = 0, max = int.MinValue;
+string[] dong = File.ReadAllLines("{{file}}");
+foreach (string d in dong)
+{
+    int x = int.Parse(d);
+    tong += x;
+    if (x > max) max = x;
+}
+Console.WriteLine($"So dong: {dong.Length}");
+Console.WriteLine($"Tong: {tong}");
+Console.WriteLine($"Lon nhat: {max}");
+VARS: what ;; arr ;; file ;; n ;; s ;; mx ;; arrC
+VAL: số bước 5 ngày ;; 8200, 10500, 6300, 12000, 9100 ;; buoc.txt ;; 5 ;; 46100 ;; 12000 ;; "8200", "10500", "6300", "12000", "9100"
+VAL: doanh thu 4 tuần ;; 320, 410, 285, 505 ;; doanh-thu.txt ;; 4 ;; 1520 ;; 505 ;; "320", "410", "285", "505"
+VAL: điểm 6 bài ;; 7, 9, 6, 8, 10, 8 ;; diem.txt ;; 6 ;; 48 ;; 10 ;; "7", "9", "6", "8", "10", "8"
+VAL: số khách 7 ngày ;; 120, 95, 143, 110, 87, 160, 152 ;; khach.txt ;; 7 ;; 867 ;; 160 ;; "120", "95", "143", "110", "87", "160", "152"
+VAL: chi phí 3 tháng ;; 4500, 5200, 4800 ;; chi-phi.txt ;; 3 ;; 14500 ;; 5200 ;; "4500", "5200", "4800"
+VAL: lượt xem 5 video ;; 1500, 3200, 980, 2750, 4100 ;; luot-xem.txt ;; 5 ;; 12530 ;; 4100 ;; "1500", "3200", "980", "2750", "4100"
+VAL: km chạy 4 buổi ;; 5, 8, 6, 10 ;; km.txt ;; 4 ;; 29 ;; 10 ;; "5", "8", "6", "10"
+--- DRILL r13c.5 | code | t13c | Đọc file CSV: {{what}} | 2
+TASK:
+Ghi file `{{file}}` gồm 3 dòng CSV `ten,so` ({{data_t}}). Đọc lại, `Split(',')` mỗi dòng, in `<ten>: <so>` căn trái 10 ký tự cho tên (`{ten,-10}`), rồi in trung bình (1 chữ số lẻ, `:F1`).
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+Trung binh: {{avg}}
+HINT:
+`string[] p = dong.Split(',');` → `p[0]` là tên, `int.Parse(p[1])` là số.
+SOL:
+string[] ds = { {{dataC}} };
+File.WriteAllLines("{{file}}", ds);
+int tong = 0;
+string[] dong = File.ReadAllLines("{{file}}");
+foreach (string d in dong)
+{
+    string[] p = d.Split(',');
+    string ten = p[0];
+    int so = int.Parse(p[1]);
+    Console.WriteLine($"{ten,-10}: {so}");
+    tong += so;
+}
+Console.WriteLine($"Trung binh: {(double)tong / dong.Length:F1}");
+VARS: what ;; file ;; data_t ;; l1 ;; l2 ;; l3 ;; avg ;; dataC
+VAL: điểm ;; diem.csv ;; An,78, Binh,92, Chi,85 ;; An        : 78 ;; Binh      : 92 ;; Chi       : 85 ;; 85.0 ;; "An,78", "Binh,92", "Chi,85"
+VAL: doanh số ;; doanh-so.csv ;; Lan,120, Minh,95, Tuan,140 ;; Lan       : 120 ;; Minh      : 95 ;; Tuan      : 140 ;; 118.3 ;; "Lan,120", "Minh,95", "Tuan,140"
+VAL: cân nặng ;; can-nang.csv ;; Mochi,4, Lu,12, Mun,5 ;; Mochi     : 4 ;; Lu        : 12 ;; Mun       : 5 ;; 7.0 ;; "Mochi,4", "Lu,12", "Mun,5"
+VAL: số giờ học ;; gio-hoc.csv ;; Thu 2,2, Thu 4,3, Thu 6,1 ;; Thu 2     : 2 ;; Thu 4     : 3 ;; Thu 6     : 1 ;; 2.0 ;; "Thu 2,2", "Thu 4,3", "Thu 6,1"
+VAL: tồn kho ;; ton-kho.csv ;; But,120, Vo,45, Thuoc,8 ;; But       : 120 ;; Vo        : 45 ;; Thuoc     : 8 ;; 57.7 ;; "But,120", "Vo,45", "Thuoc,8"
+VAL: lượt tải ;; tai.csv ;; GhiChu,540, LichHoc,312, ChiTieu,18 ;; GhiChu    : 540 ;; LichHoc   : 312 ;; ChiTieu   : 18 ;; 290.0 ;; "GhiChu,540", "LichHoc,312", "ChiTieu,18"
+VAL: tuổi ;; tuoi.csv ;; Bo,56, Me,53, Em,21 ;; Bo        : 56 ;; Me        : 53 ;; Em        : 21 ;; 43.3 ;; "Bo,56", "Me,53", "Em,21"
+--- DRILL r13c.6 | code | t13c | Lọc dòng trong file log: {{what}} | 2
+TASK:
+Ghi file log {{what}} `{{file}}` gồm 5 dòng (mảng `{ {{arrC}} }`). Đọc lại và in những dòng có chứa `{{kw}}` (`Contains`), cuối cùng in số dòng tìm thấy.
+EXPECT:
+{{m1}}
+{{m2}}
+Tim thay: 2
+HINT:
+`foreach (string d in File.ReadAllLines(...)) if (d.Contains("{{kw}}")) { ... }`
+SOL:
+string[] ds = { {{arrC}} };
+File.WriteAllLines("{{file}}", ds);
+int dem = 0;
+foreach (string d in File.ReadAllLines("{{file}}"))
+{
+    if (d.Contains("{{kw}}"))
+    {
+        Console.WriteLine(d);
+        dem++;
+    }
+}
+Console.WriteLine($"Tim thay: {dem}");
+VARS: what ;; file ;; arrC ;; kw ;; m1 ;; m2
+VAL: máy chủ ;; server.log ;; "08:00 INFO Start", "08:05 ERROR Mat DB", "08:10 INFO Retry", "08:12 ERROR Timeout", "08:20 INFO OK" ;; ERROR ;; 08:05 ERROR Mat DB ;; 08:12 ERROR Timeout
+VAL: đăng nhập ;; login.log ;; "an OK", "binh FAIL", "chi OK", "dung FAIL", "em OK" ;; FAIL ;; binh FAIL ;; dung FAIL
+VAL: đơn hàng ;; don.log ;; "DH01 GIAO", "DH02 HUY", "DH03 GIAO", "DH04 GIAO", "DH05 HUY" ;; HUY ;; DH02 HUY ;; DH05 HUY
+VAL: cảm biến ;; cam-bien.log ;; "26C BINH THUONG", "39C CAO", "27C BINH THUONG", "41C CAO", "25C BINH THUONG" ;; CAO ;; 39C CAO ;; 41C CAO
+VAL: thanh toán ;; pay.log ;; "TT01 THANH CONG", "TT02 LOI THE", "TT03 THANH CONG", "TT04 THANH CONG", "TT05 LOI MANG" ;; LOI ;; TT02 LOI THE ;; TT05 LOI MANG
+VAL: bài nộp ;; nop-bai.log ;; "Lan DUNG HAN", "Minh TRE", "Hoa DUNG HAN", "Tuan DUNG HAN", "Vy TRE" ;; TRE ;; Minh TRE ;; Vy TRE
+VAL: xe ra vào ;; bai-xe.log ;; "59X1 VAO", "51G RA", "30A VAO", "59X1 RA", "43B RA" ;; VAO ;; 59X1 VAO ;; 30A VAO
+--- DRILL r13c.7 | code | t13c | Bắt lỗi file không tồn tại: {{what}} | 1 | nopaste
+TASK:
+Thử đọc file {{what}} `{{file}}` (không có sẵn) bằng `File.ReadAllText` trong `try`. Bắt `FileNotFoundException` và in `Chua co file {{file}}, tao moi`; sau đó tạo file với nội dung `{{content}}` và in nội dung đọc lại.
+EXPECT:
+Chua co file {{file}}, tao moi
+Noi dung: {{content}}
+HINT:
+`FileNotFoundException` nằm trong `System.IO` (đã có sẵn trong project console).
+SOL:
+string path = "{{file}}";
+try
+{
+    Console.WriteLine(File.ReadAllText(path));
+}
+catch (FileNotFoundException)
+{
+    Console.WriteLine($"Chua co file {path}, tao moi");
+    File.WriteAllText(path, "{{content}}");
+}
+Console.WriteLine($"Noi dung: {File.ReadAllText(path)}");
+VARS: what ;; file ;; content
+VAL: cấu hình ;; config-r13c7a.txt ;; font=14
+VAL: điểm cao ;; highscore-r13c7b.txt ;; 0
+VAL: danh bạ ;; danh-ba-r13c7c.txt ;; Me: 0901
+VAL: lịch hẹn ;; lich-r13c7d.txt ;; Thu 2: nha si
+VAL: giỏ hàng ;; gio-r13c7e.txt ;; trong
+VAL: ghi chú ;; note-r13c7f.txt ;; Hoc LINQ
+VAL: số lần chạy ;; dem-r13c7g.txt ;; 1
+--- DRILL r13d.1 | code | t13d | Đối tượng sang JSON: {{what}} | 1
+TASK:
+`class {{C}}` có 3 property `{{f1}}`, `{{f2}}`, `{{f3}}` (`get; set;`). Tạo đối tượng `{ {{init1}} }`, dùng `JsonSerializer.Serialize` in chuỗi JSON.
+EXPECT:
+{{j1}}
+HINT:
+Cần `using System.Text.Json;` ở dòng đầu. Thứ tự trong JSON theo thứ tự khai báo property.
+SOL:
+using System.Text.Json;
+
+var x = new {{C}} { {{init1}} };
+Console.WriteLine(JsonSerializer.Serialize(x));
+
+class {{C}}
+{
+    {{p1}}
+    {{p2}}
+    {{p3}}
+}
+VARS: what ;; C ;; f1 ;; f2 ;; f3 ;; init1 ;; j1 ;; p1 ;; p2 ;; p3
+VAL: danh bạ ;; LienHe ;; Ten ;; SoDienThoai ;; Tuoi ;; Ten = "An", SoDienThoai = "0901", Tuoi = 25 ;; {"Ten":"An","SoDienThoai":"0901","Tuoi":25} ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; }
+VAL: sản phẩm ;; SanPham ;; Ten ;; Gia ;; ConHang ;; Ten = "Ban phim", Gia = 890000, ConHang = true ;; {"Ten":"Ban phim","Gia":890000,"ConHang":true} ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; }
+VAL: sách ;; Sach ;; TenSach ;; TacGia ;; SoTrang ;; TenSach = "Sapiens", TacGia = "Harari", SoTrang = 512 ;; {"TenSach":"Sapiens","TacGia":"Harari","SoTrang":512} ;; public string TenSach { get; set; } = ""; ;; public string TacGia { get; set; } = ""; ;; public int SoTrang { get; set; }
+VAL: học viên ;; HocVien ;; HoTen ;; Diem ;; DaTotNghiep ;; HoTen = "Mai", Diem = 85, DaTotNghiep = false ;; {"HoTen":"Mai","Diem":85,"DaTotNghiep":false} ;; public string HoTen { get; set; } = ""; ;; public int Diem { get; set; } ;; public bool DaTotNghiep { get; set; }
+VAL: phòng ;; Phong ;; Ma ;; Tang ;; CoBanCong ;; Ma = "P101", Tang = 1, CoBanCong = true ;; {"Ma":"P101","Tang":1,"CoBanCong":true} ;; public string Ma { get; set; } = ""; ;; public int Tang { get; set; } ;; public bool CoBanCong { get; set; }
+VAL: chuyến bay ;; ChuyenBay ;; SoHieu ;; DiemDen ;; SoGhe ;; SoHieu = "VN123", DiemDen = "Ha Noi", SoGhe = 180 ;; {"SoHieu":"VN123","DiemDen":"Ha Noi","SoGhe":180} ;; public string SoHieu { get; set; } = ""; ;; public string DiemDen { get; set; } = ""; ;; public int SoGhe { get; set; }
+VAL: công việc ;; CongViec ;; TieuDe ;; UuTien ;; DaXong ;; TieuDe = "Viet bao cao", UuTien = 1, DaXong = false ;; {"TieuDe":"Viet bao cao","UuTien":1,"DaXong":false} ;; public string TieuDe { get; set; } = ""; ;; public int UuTien { get; set; } ;; public bool DaXong { get; set; }
+VAL: bài hát ;; BaiHat ;; Ten ;; CaSi ;; Giay ;; Ten = "Bai A", CaSi = "Den", Giay = 215 ;; {"Ten":"Bai A","CaSi":"Den","Giay":215} ;; public string Ten { get; set; } = ""; ;; public string CaSi { get; set; } = ""; ;; public int Giay { get; set; }
+--- DRILL r13d.2 | code | t13d | JSON sang đối tượng: {{what}} | 2
+TASK:
+Cho chuỗi JSON `{{j1}}`. Dùng `JsonSerializer.Deserialize<{{C}}>` để chuyển thành đối tượng, rồi in từng property trên một dòng `<Ten property>: <giá trị>`.
+EXPECT:
+{{f1}}: {{v11}}
+{{f2}}: {{v21}}
+{{f3}}: {{V31}}
+HINT:
+Viết chuỗi JSON trong C#: dấu `"` bên trong phải viết `\"`.
+HINT:
+`var x = JsonSerializer.Deserialize<{{C}}>(json);` — dùng `x!.{{f1}}` hoặc `x?.{{f1}}`.
+SOL:
+using System.Text.Json;
+
+string json = "{{jesc}}";
+var x = JsonSerializer.Deserialize<{{C}}>(json)!;
+Console.WriteLine($"{{f1}}: {x.{{f1}}}");
+Console.WriteLine($"{{f2}}: {x.{{f2}}}");
+Console.WriteLine($"{{f3}}: {x.{{f3}}}");
+
+class {{C}}
+{
+    {{p1}}
+    {{p2}}
+    {{p3}}
+}
+VARS: what ;; j1 ;; C ;; f1 ;; v11 ;; f2 ;; v21 ;; f3 ;; V31 ;; jesc ;; p1 ;; p2 ;; p3
+VAL: danh bạ ;; {"Ten":"An","SoDienThoai":"0901","Tuoi":25} ;; LienHe ;; Ten ;; An ;; SoDienThoai ;; 0901 ;; Tuoi ;; 25 ;; {\"Ten\":\"An\",\"SoDienThoai\":\"0901\",\"Tuoi\":25} ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; }
+VAL: sản phẩm ;; {"Ten":"Ban phim","Gia":890000,"ConHang":true} ;; SanPham ;; Ten ;; Ban phim ;; Gia ;; 890000 ;; ConHang ;; True ;; {\"Ten\":\"Ban phim\",\"Gia\":890000,\"ConHang\":true} ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; }
+VAL: sách ;; {"TenSach":"Sapiens","TacGia":"Harari","SoTrang":512} ;; Sach ;; TenSach ;; Sapiens ;; TacGia ;; Harari ;; SoTrang ;; 512 ;; {\"TenSach\":\"Sapiens\",\"TacGia\":\"Harari\",\"SoTrang\":512} ;; public string TenSach { get; set; } = ""; ;; public string TacGia { get; set; } = ""; ;; public int SoTrang { get; set; }
+VAL: học viên ;; {"HoTen":"Mai","Diem":85,"DaTotNghiep":false} ;; HocVien ;; HoTen ;; Mai ;; Diem ;; 85 ;; DaTotNghiep ;; False ;; {\"HoTen\":\"Mai\",\"Diem\":85,\"DaTotNghiep\":false} ;; public string HoTen { get; set; } = ""; ;; public int Diem { get; set; } ;; public bool DaTotNghiep { get; set; }
+VAL: phòng ;; {"Ma":"P101","Tang":1,"CoBanCong":true} ;; Phong ;; Ma ;; P101 ;; Tang ;; 1 ;; CoBanCong ;; True ;; {\"Ma\":\"P101\",\"Tang\":1,\"CoBanCong\":true} ;; public string Ma { get; set; } = ""; ;; public int Tang { get; set; } ;; public bool CoBanCong { get; set; }
+VAL: chuyến bay ;; {"SoHieu":"VN123","DiemDen":"Ha Noi","SoGhe":180} ;; ChuyenBay ;; SoHieu ;; VN123 ;; DiemDen ;; Ha Noi ;; SoGhe ;; 180 ;; {\"SoHieu\":\"VN123\",\"DiemDen\":\"Ha Noi\",\"SoGhe\":180} ;; public string SoHieu { get; set; } = ""; ;; public string DiemDen { get; set; } = ""; ;; public int SoGhe { get; set; }
+VAL: công việc ;; {"TieuDe":"Viet bao cao","UuTien":1,"DaXong":false} ;; CongViec ;; TieuDe ;; Viet bao cao ;; UuTien ;; 1 ;; DaXong ;; False ;; {\"TieuDe\":\"Viet bao cao\",\"UuTien\":1,\"DaXong\":false} ;; public string TieuDe { get; set; } = ""; ;; public int UuTien { get; set; } ;; public bool DaXong { get; set; }
+--- DRILL r13d.3 | code | t13d | Lưu danh sách ra file JSON: {{what}} | 2
+TASK:
+Tạo `List<{{C}}>` gồm 2 {{what}} (`{ {{init1}} }` và `{ {{init2}} }`). Serialize rồi `File.WriteAllText` vào `{{file}}`. Đọc file, Deserialize thành `List<{{C}}>`, in số phần tử và `{{f1}}` của từng phần tử.
+EXPECT:
+Da luu {{file}}
+Doc lai: 2 muc
+- {{v11}}
+- {{v12}}
+HINT:
+`var ds2 = JsonSerializer.Deserialize<List<{{C}}>>(File.ReadAllText("{{file}}"))!;`
+SOL:
+using System.Text.Json;
+
+var ds = new List<{{C}}> { new {{C}} { {{init1}} }, new {{C}} { {{init2}} } };
+File.WriteAllText("{{file}}", JsonSerializer.Serialize(ds));
+Console.WriteLine("Da luu {{file}}");
+var ds2 = JsonSerializer.Deserialize<List<{{C}}>>(File.ReadAllText("{{file}}"))!;
+Console.WriteLine($"Doc lai: {ds2.Count} muc");
+foreach (var x in ds2)
+{
+    Console.WriteLine($"- {x.{{f1}}}");
+}
+
+class {{C}}
+{
+    {{p1}}
+    {{p2}}
+    {{p3}}
+}
+VARS: what ;; C ;; init1 ;; init2 ;; file ;; f1 ;; v11 ;; v12 ;; p1 ;; p2 ;; p3
+VAL: danh bạ ;; LienHe ;; Ten = "An", SoDienThoai = "0901", Tuoi = 25 ;; Ten = "Binh", SoDienThoai = "0902", Tuoi = 31 ;; danh-ba.json ;; Ten ;; An ;; Binh ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; }
+VAL: sản phẩm ;; SanPham ;; Ten = "Ban phim", Gia = 890000, ConHang = true ;; Ten = "Chuot", Gia = 350000, ConHang = false ;; san-pham.json ;; Ten ;; Ban phim ;; Chuot ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; }
+VAL: sách ;; Sach ;; TenSach = "Sapiens", TacGia = "Harari", SoTrang = 512 ;; TenSach = "Dune", TacGia = "Herbert", SoTrang = 412 ;; sach.json ;; TenSach ;; Sapiens ;; Dune ;; public string TenSach { get; set; } = ""; ;; public string TacGia { get; set; } = ""; ;; public int SoTrang { get; set; }
+VAL: học viên ;; HocVien ;; HoTen = "Mai", Diem = 85, DaTotNghiep = false ;; HoTen = "Tuan", Diem = 72, DaTotNghiep = true ;; hoc-vien.json ;; HoTen ;; Mai ;; Tuan ;; public string HoTen { get; set; } = ""; ;; public int Diem { get; set; } ;; public bool DaTotNghiep { get; set; }
+VAL: phòng ;; Phong ;; Ma = "P101", Tang = 1, CoBanCong = true ;; Ma = "P205", Tang = 2, CoBanCong = false ;; phong.json ;; Ma ;; P101 ;; P205 ;; public string Ma { get; set; } = ""; ;; public int Tang { get; set; } ;; public bool CoBanCong { get; set; }
+VAL: chuyến bay ;; ChuyenBay ;; SoHieu = "VN123", DiemDen = "Ha Noi", SoGhe = 180 ;; SoHieu = "VJ456", DiemDen = "Da Nang", SoGhe = 230 ;; chuyen-bay.json ;; SoHieu ;; VN123 ;; VJ456 ;; public string SoHieu { get; set; } = ""; ;; public string DiemDen { get; set; } = ""; ;; public int SoGhe { get; set; }
+VAL: công việc ;; CongViec ;; TieuDe = "Viet bao cao", UuTien = 1, DaXong = false ;; TieuDe = "Hoc C#", UuTien = 3, DaXong = true ;; cong-viec.json ;; TieuDe ;; Viet bao cao ;; Hoc C# ;; public string TieuDe { get; set; } = ""; ;; public int UuTien { get; set; } ;; public bool DaXong { get; set; }
+--- DRILL r13d.4 | code | t13d | JSON thụt lề dễ đọc: {{what}} | 1
+TASK:
+Serialize đối tượng {{what}} `{ {{init1}} }` với `new JsonSerializerOptions { WriteIndented = true }` và in ra.
+EXPECT:
+{
+  {{l1}}
+  {{l2}}
+  {{l3}}
+}
+HINT:
+`JsonSerializer.Serialize(x, new JsonSerializerOptions { WriteIndented = true })`
+SOL:
+using System.Text.Json;
+
+var x = new {{C}} { {{init1}} };
+var opt = new JsonSerializerOptions { WriteIndented = true };
+Console.WriteLine(JsonSerializer.Serialize(x, opt));
+
+class {{C}}
+{
+    {{p1}}
+    {{p2}}
+    {{p3}}
+}
+VARS: what ;; init1 ;; l1 ;; l2 ;; l3 ;; C ;; p1 ;; p2 ;; p3
+VAL: danh bạ ;; Ten = "An", SoDienThoai = "0901", Tuoi = 25 ;; "Ten": "An", ;; "SoDienThoai": "0901", ;; "Tuoi": 25 ;; LienHe ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; }
+VAL: sản phẩm ;; Ten = "Ban phim", Gia = 890000, ConHang = true ;; "Ten": "Ban phim", ;; "Gia": 890000, ;; "ConHang": true ;; SanPham ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; }
+VAL: sách ;; TenSach = "Sapiens", TacGia = "Harari", SoTrang = 512 ;; "TenSach": "Sapiens", ;; "TacGia": "Harari", ;; "SoTrang": 512 ;; Sach ;; public string TenSach { get; set; } = ""; ;; public string TacGia { get; set; } = ""; ;; public int SoTrang { get; set; }
+VAL: học viên ;; HoTen = "Mai", Diem = 85, DaTotNghiep = false ;; "HoTen": "Mai", ;; "Diem": 85, ;; "DaTotNghiep": false ;; HocVien ;; public string HoTen { get; set; } = ""; ;; public int Diem { get; set; } ;; public bool DaTotNghiep { get; set; }
+VAL: phòng ;; Ma = "P101", Tang = 1, CoBanCong = true ;; "Ma": "P101", ;; "Tang": 1, ;; "CoBanCong": true ;; Phong ;; public string Ma { get; set; } = ""; ;; public int Tang { get; set; } ;; public bool CoBanCong { get; set; }
+VAL: chuyến bay ;; SoHieu = "VN123", DiemDen = "Ha Noi", SoGhe = 180 ;; "SoHieu": "VN123", ;; "DiemDen": "Ha Noi", ;; "SoGhe": 180 ;; ChuyenBay ;; public string SoHieu { get; set; } = ""; ;; public string DiemDen { get; set; } = ""; ;; public int SoGhe { get; set; }
+VAL: công việc ;; TieuDe = "Viet bao cao", UuTien = 1, DaXong = false ;; "TieuDe": "Viet bao cao", ;; "UuTien": 1, ;; "DaXong": false ;; CongViec ;; public string TieuDe { get; set; } = ""; ;; public int UuTien { get; set; } ;; public bool DaXong { get; set; }
+--- DRILL r13d.5 | code | t13d | Sửa dữ liệu rồi lưu lại: {{what}} | 2
+TASK:
+Từ JSON `{{j1}}`, Deserialize thành `{{C}}`, đổi `{{f1}}` thành `"{{v12}}"`, rồi Serialize lại và in.
+EXPECT:
+{{jnew}}
+HINT:
+Đổi property như bình thường: `x.{{f1}} = "{{v12}}";`
+SOL:
+using System.Text.Json;
+
+string json = "{{jesc}}";
+var x = JsonSerializer.Deserialize<{{C}}>(json)!;
+x.{{f1}} = "{{v12}}";
+Console.WriteLine(JsonSerializer.Serialize(x));
+
+class {{C}}
+{
+    {{p1}}
+    {{p2}}
+    {{p3}}
+}
+VARS: what ;; j1 ;; C ;; f1 ;; v12 ;; jnew ;; jesc ;; p1 ;; p2 ;; p3
+VAL: danh bạ ;; {"Ten":"An","SoDienThoai":"0901","Tuoi":25} ;; LienHe ;; Ten ;; Binh ;; {"Ten":"Binh","SoDienThoai":"0901","Tuoi":25} ;; {\"Ten\":\"An\",\"SoDienThoai\":\"0901\",\"Tuoi\":25} ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; }
+VAL: sản phẩm ;; {"Ten":"Ban phim","Gia":890000,"ConHang":true} ;; SanPham ;; Ten ;; Chuot ;; {"Ten":"Chuot","Gia":890000,"ConHang":true} ;; {\"Ten\":\"Ban phim\",\"Gia\":890000,\"ConHang\":true} ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; }
+VAL: sách ;; {"TenSach":"Sapiens","TacGia":"Harari","SoTrang":512} ;; Sach ;; TenSach ;; Dune ;; {"TenSach":"Dune","TacGia":"Harari","SoTrang":512} ;; {\"TenSach\":\"Sapiens\",\"TacGia\":\"Harari\",\"SoTrang\":512} ;; public string TenSach { get; set; } = ""; ;; public string TacGia { get; set; } = ""; ;; public int SoTrang { get; set; }
+VAL: học viên ;; {"HoTen":"Mai","Diem":85,"DaTotNghiep":false} ;; HocVien ;; HoTen ;; Tuan ;; {"HoTen":"Tuan","Diem":85,"DaTotNghiep":false} ;; {\"HoTen\":\"Mai\",\"Diem\":85,\"DaTotNghiep\":false} ;; public string HoTen { get; set; } = ""; ;; public int Diem { get; set; } ;; public bool DaTotNghiep { get; set; }
+VAL: phòng ;; {"Ma":"P101","Tang":1,"CoBanCong":true} ;; Phong ;; Ma ;; P205 ;; {"Ma":"P205","Tang":1,"CoBanCong":true} ;; {\"Ma\":\"P101\",\"Tang\":1,\"CoBanCong\":true} ;; public string Ma { get; set; } = ""; ;; public int Tang { get; set; } ;; public bool CoBanCong { get; set; }
+VAL: chuyến bay ;; {"SoHieu":"VN123","DiemDen":"Ha Noi","SoGhe":180} ;; ChuyenBay ;; SoHieu ;; VJ456 ;; {"SoHieu":"VJ456","DiemDen":"Ha Noi","SoGhe":180} ;; {\"SoHieu\":\"VN123\",\"DiemDen\":\"Ha Noi\",\"SoGhe\":180} ;; public string SoHieu { get; set; } = ""; ;; public string DiemDen { get; set; } = ""; ;; public int SoGhe { get; set; }
+VAL: công việc ;; {"TieuDe":"Viet bao cao","UuTien":1,"DaXong":false} ;; CongViec ;; TieuDe ;; Hoc C# ;; {"TieuDe":"Hoc C#","UuTien":1,"DaXong":false} ;; {\"TieuDe\":\"Viet bao cao\",\"UuTien\":1,\"DaXong\":false} ;; public string TieuDe { get; set; } = ""; ;; public int UuTien { get; set; } ;; public bool DaXong { get; set; }
+--- DRILL r13d.6 | fix | t13d | Sửa lỗi JSON ra rỗng: {{what}} | 2
+TASK:
+Chương trình lưu {{what}} chạy được nhưng in ra `{}`: class đang dùng **field** public, mà `JsonSerializer` chỉ đọc **property**. Sửa class.
+STARTER:
+using System.Text.Json;
+
+var x = new {{C}} { {{init1}} };
+Console.WriteLine(JsonSerializer.Serialize(x));
+
+class {{C}}
+{
+    {{fld1}}
+    {{fld2}}
+    {{fld3}}
+}
+EXPECT:
+{{j1}}
+HINT:
+Đổi mỗi field `public string Ten;` thành property `public string Ten { get; set; }`.
+SOL:
+using System.Text.Json;
+
+var x = new {{C}} { {{init1}} };
+Console.WriteLine(JsonSerializer.Serialize(x));
+
+class {{C}}
+{
+    {{p1}}
+    {{p2}}
+    {{p3}}
+}
+VARS: what ;; j1 ;; C ;; init1 ;; p1 ;; p2 ;; p3 ;; fld1 ;; fld2 ;; fld3
+VAL: danh bạ ;; {"Ten":"An","SoDienThoai":"0901","Tuoi":25} ;; LienHe ;; Ten = "An", SoDienThoai = "0901", Tuoi = 25 ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; } ;; public string Ten; ;; public string SoDienThoai; ;; public int Tuoi;
+VAL: sản phẩm ;; {"Ten":"Ban phim","Gia":890000,"ConHang":true} ;; SanPham ;; Ten = "Ban phim", Gia = 890000, ConHang = true ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; } ;; public string Ten; ;; public int Gia; ;; public bool ConHang;
+VAL: sách ;; {"TenSach":"Sapiens","TacGia":"Harari","SoTrang":512} ;; Sach ;; TenSach = "Sapiens", TacGia = "Harari", SoTrang = 512 ;; public string TenSach { get; set; } = ""; ;; public string TacGia { get; set; } = ""; ;; public int SoTrang { get; set; } ;; public string TenSach; ;; public string TacGia; ;; public int SoTrang;
+VAL: học viên ;; {"HoTen":"Mai","Diem":85,"DaTotNghiep":false} ;; HocVien ;; HoTen = "Mai", Diem = 85, DaTotNghiep = false ;; public string HoTen { get; set; } = ""; ;; public int Diem { get; set; } ;; public bool DaTotNghiep { get; set; } ;; public string HoTen; ;; public int Diem; ;; public bool DaTotNghiep;
+VAL: phòng ;; {"Ma":"P101","Tang":1,"CoBanCong":true} ;; Phong ;; Ma = "P101", Tang = 1, CoBanCong = true ;; public string Ma { get; set; } = ""; ;; public int Tang { get; set; } ;; public bool CoBanCong { get; set; } ;; public string Ma; ;; public int Tang; ;; public bool CoBanCong;
+VAL: chuyến bay ;; {"SoHieu":"VN123","DiemDen":"Ha Noi","SoGhe":180} ;; ChuyenBay ;; SoHieu = "VN123", DiemDen = "Ha Noi", SoGhe = 180 ;; public string SoHieu { get; set; } = ""; ;; public string DiemDen { get; set; } = ""; ;; public int SoGhe { get; set; } ;; public string SoHieu; ;; public string DiemDen; ;; public int SoGhe;
+VAL: công việc ;; {"TieuDe":"Viet bao cao","UuTien":1,"DaXong":false} ;; CongViec ;; TieuDe = "Viet bao cao", UuTien = 1, DaXong = false ;; public string TieuDe { get; set; } = ""; ;; public int UuTien { get; set; } ;; public bool DaXong { get; set; } ;; public string TieuDe; ;; public int UuTien; ;; public bool DaXong;
+--- DRILL r13d.7 | code | t13d | Tính toán trên dữ liệu JSON: {{what}} | 2
+TASK:
+Chuỗi JSON là một mảng 2 {{what}}: `{{jboth}}`. Deserialize thành `List<{{C}}>` rồi in `{{f1}}` và `{{f3}}` của từng phần tử, dạng `<{{f1}}> | <{{f3}}>`.
+EXPECT:
+{{v11}} | {{V31}}
+{{v12}} | {{V32}}
+HINT:
+`JsonSerializer.Deserialize<List<{{C}}>>(json)!`
+SOL:
+using System.Text.Json;
+
+string json = "{{jbothesc}}";
+var ds = JsonSerializer.Deserialize<List<{{C}}>>(json)!;
+foreach (var x in ds)
+{
+    Console.WriteLine($"{x.{{f1}}} | {x.{{f3}}}");
+}
+
+class {{C}}
+{
+    {{p1}}
+    {{p2}}
+    {{p3}}
+}
+VARS: what ;; jboth ;; C ;; f1 ;; f3 ;; v11 ;; V31 ;; v12 ;; V32 ;; jbothesc ;; p1 ;; p2 ;; p3
+VAL: danh bạ ;; [{"Ten":"An","SoDienThoai":"0901","Tuoi":25},{"Ten":"Binh","SoDienThoai":"0902","Tuoi":31}] ;; LienHe ;; Ten ;; Tuoi ;; An ;; 25 ;; Binh ;; 31 ;; [{\"Ten\":\"An\",\"SoDienThoai\":\"0901\",\"Tuoi\":25},{\"Ten\":\"Binh\",\"SoDienThoai\":\"0902\",\"Tuoi\":31}] ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; }
+VAL: sản phẩm ;; [{"Ten":"Ban phim","Gia":890000,"ConHang":true},{"Ten":"Chuot","Gia":350000,"ConHang":false}] ;; SanPham ;; Ten ;; ConHang ;; Ban phim ;; True ;; Chuot ;; False ;; [{\"Ten\":\"Ban phim\",\"Gia\":890000,\"ConHang\":true},{\"Ten\":\"Chuot\",\"Gia\":350000,\"ConHang\":false}] ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; }
+VAL: sách ;; [{"TenSach":"Sapiens","TacGia":"Harari","SoTrang":512},{"TenSach":"Dune","TacGia":"Herbert","SoTrang":412}] ;; Sach ;; TenSach ;; SoTrang ;; Sapiens ;; 512 ;; Dune ;; 412 ;; [{\"TenSach\":\"Sapiens\",\"TacGia\":\"Harari\",\"SoTrang\":512},{\"TenSach\":\"Dune\",\"TacGia\":\"Herbert\",\"SoTrang\":412}] ;; public string TenSach { get; set; } = ""; ;; public string TacGia { get; set; } = ""; ;; public int SoTrang { get; set; }
+VAL: học viên ;; [{"HoTen":"Mai","Diem":85,"DaTotNghiep":false},{"HoTen":"Tuan","Diem":72,"DaTotNghiep":true}] ;; HocVien ;; HoTen ;; DaTotNghiep ;; Mai ;; False ;; Tuan ;; True ;; [{\"HoTen\":\"Mai\",\"Diem\":85,\"DaTotNghiep\":false},{\"HoTen\":\"Tuan\",\"Diem\":72,\"DaTotNghiep\":true}] ;; public string HoTen { get; set; } = ""; ;; public int Diem { get; set; } ;; public bool DaTotNghiep { get; set; }
+VAL: phòng ;; [{"Ma":"P101","Tang":1,"CoBanCong":true},{"Ma":"P205","Tang":2,"CoBanCong":false}] ;; Phong ;; Ma ;; CoBanCong ;; P101 ;; True ;; P205 ;; False ;; [{\"Ma\":\"P101\",\"Tang\":1,\"CoBanCong\":true},{\"Ma\":\"P205\",\"Tang\":2,\"CoBanCong\":false}] ;; public string Ma { get; set; } = ""; ;; public int Tang { get; set; } ;; public bool CoBanCong { get; set; }
+VAL: chuyến bay ;; [{"SoHieu":"VN123","DiemDen":"Ha Noi","SoGhe":180},{"SoHieu":"VJ456","DiemDen":"Da Nang","SoGhe":230}] ;; ChuyenBay ;; SoHieu ;; SoGhe ;; VN123 ;; 180 ;; VJ456 ;; 230 ;; [{\"SoHieu\":\"VN123\",\"DiemDen\":\"Ha Noi\",\"SoGhe\":180},{\"SoHieu\":\"VJ456\",\"DiemDen\":\"Da Nang\",\"SoGhe\":230}] ;; public string SoHieu { get; set; } = ""; ;; public string DiemDen { get; set; } = ""; ;; public int SoGhe { get; set; }
+VAL: công việc ;; [{"TieuDe":"Viet bao cao","UuTien":1,"DaXong":false},{"TieuDe":"Hoc C#","UuTien":3,"DaXong":true}] ;; CongViec ;; TieuDe ;; DaXong ;; Viet bao cao ;; False ;; Hoc C# ;; True ;; [{\"TieuDe\":\"Viet bao cao\",\"UuTien\":1,\"DaXong\":false},{\"TieuDe\":\"Hoc C#\",\"UuTien\":3,\"DaXong\":true}] ;; public string TieuDe { get; set; } = ""; ;; public int UuTien { get; set; } ;; public bool DaXong { get; set; }
+--- DRILL r13x.1 | code | t13a+t13c+t13d | Tổng hợp L13 · Sổ {{what}} lưu file | 3
+TASK:
+Sổ {{what}} lưu bằng JSON trong `{{file}}`:
+- Viết hàm `static List<{{C}}> Nap(string path)`: nếu file chưa có (`File.Exists`) trả danh sách rỗng; nếu đọc/parse lỗi (`catch (JsonException)`) in `File hong, bat dau lai` và trả danh sách rỗng.
+- Phần chính: ghi trước vào file nội dung **hỏng** `{{broken}}`, gọi `Nap` (in thông báo), thêm 2 mục `{ {{init1}} }`, `{ {{init2}} }`, lưu lại, gọi `Nap` lần nữa và in số mục + `{{f1}}` từng mục.
+EXPECT:
+File hong, bat dau lai
+Da luu 2 muc
+- {{v11}}
+- {{v12}}
+HINT:
+`JsonException` nằm trong `System.Text.Json`.
+SOL:
+using System.Text.Json;
+
+string path = "{{file}}";
+File.WriteAllText(path, "{{broken}}");
+var ds = Nap(path);
+ds.Add(new {{C}} { {{init1}} });
+ds.Add(new {{C}} { {{init2}} });
+File.WriteAllText(path, JsonSerializer.Serialize(ds));
+var ds2 = Nap(path);
+Console.WriteLine($"Da luu {ds2.Count} muc");
+foreach (var x in ds2) Console.WriteLine($"- {x.{{f1}}}");
+
+static List<{{C}}> Nap(string path)
+{
+    if (!File.Exists(path)) return new List<{{C}}>();
+    try
+    {
+        return JsonSerializer.Deserialize<List<{{C}}>>(File.ReadAllText(path)) ?? new List<{{C}}>();
+    }
+    catch (JsonException)
+    {
+        Console.WriteLine("File hong, bat dau lai");
+        return new List<{{C}}>();
+    }
+}
+
+class {{C}}
+{
+    {{p1}}
+    {{p2}}
+    {{p3}}
+}
+VARS: what ;; file ;; C ;; broken ;; init1 ;; init2 ;; f1 ;; v11 ;; v12 ;; p1 ;; p2 ;; p3
+VAL: danh bạ ;; x13-danh-ba.json ;; LienHe ;; [{abc ;; Ten = "An", SoDienThoai = "0901", Tuoi = 25 ;; Ten = "Binh", SoDienThoai = "0902", Tuoi = 31 ;; Ten ;; An ;; Binh ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; }
+VAL: sản phẩm ;; x13-san-pham.json ;; SanPham ;; khong phai json ;; Ten = "Ban phim", Gia = 890000, ConHang = true ;; Ten = "Chuot", Gia = 350000, ConHang = false ;; Ten ;; Ban phim ;; Chuot ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; }
+VAL: sách ;; x13-sach.json ;; Sach ;; {] ;; TenSach = "Sapiens", TacGia = "Harari", SoTrang = 512 ;; TenSach = "Dune", TacGia = "Herbert", SoTrang = 412 ;; TenSach ;; Sapiens ;; Dune ;; public string TenSach { get; set; } = ""; ;; public string TacGia { get; set; } = ""; ;; public int SoTrang { get; set; }
+VAL: học viên ;; x13-hoc-vien.json ;; HocVien ;; [1,2 ;; HoTen = "Mai", Diem = 85, DaTotNghiep = false ;; HoTen = "Tuan", Diem = 72, DaTotNghiep = true ;; HoTen ;; Mai ;; Tuan ;; public string HoTen { get; set; } = ""; ;; public int Diem { get; set; } ;; public bool DaTotNghiep { get; set; }
+VAL: phòng ;; x13-phong.json ;; Phong ;; null} ;; Ma = "P101", Tang = 1, CoBanCong = true ;; Ma = "P205", Tang = 2, CoBanCong = false ;; Ma ;; P101 ;; P205 ;; public string Ma { get; set; } = ""; ;; public int Tang { get; set; } ;; public bool CoBanCong { get; set; }
+VAL: chuyến bay ;; x13-chuyen-bay.json ;; ChuyenBay ;; <xml/> ;; SoHieu = "VN123", DiemDen = "Ha Noi", SoGhe = 180 ;; SoHieu = "VJ456", DiemDen = "Da Nang", SoGhe = 230 ;; SoHieu ;; VN123 ;; VJ456 ;; public string SoHieu { get; set; } = ""; ;; public string DiemDen { get; set; } = ""; ;; public int SoGhe { get; set; }
+VAL: công việc ;; x13-cong-viec.json ;; CongViec ;; {ten: ;; TieuDe = "Viet bao cao", UuTien = 1, DaXong = false ;; TieuDe = "Hoc C#", UuTien = 3, DaXong = true ;; TieuDe ;; Viet bao cao ;; Hoc C# ;; public string TieuDe { get; set; } = ""; ;; public int UuTien { get; set; } ;; public bool DaXong { get; set; }
