@@ -248,6 +248,7 @@ An
 - Một chữ rơi xuống dòng sau → kiểm tra lệnh **ngay trước** nó là `Write` hay `WriteLine`.
 - Rider báo lỗi trước khi chạy → đối chiếu cặp nháy, cặp ngoặc và dấu `;`.
 --- LESSON t1c | Ký tự đặc biệt trong chuỗi
+VIDEO: https://youtu.be/Oapcil9wY5E
 ## Mục tiêu
 In được những ký tự không gõ thẳng vào chuỗi: xuống dòng, tab, dấu nháy kép, dấu `\`.
 

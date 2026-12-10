@@ -696,6 +696,7 @@
    "id": "t1c",
    "title": "Ký tự đặc biệt trong chuỗi",
    "md": "## Mục tiêu\nIn được những ký tự không gõ thẳng vào chuỗi: xuống dòng, tab, dấu nháy kép, dấu `\\`.\n\n## Ví dụ\n```csharp\nConsole.WriteLine(\"Dong 1\\nDong 2\");\nConsole.WriteLine(\"Ten:\\tAndrew\");\nConsole.WriteLine(\"Anh ay noi \\\"Hello\\\"\");\nConsole.WriteLine(\"C:\\\\Users\\\\Andrew\");\n```\n:::reveal Xem kết quả\n```text\nDong 1\nDong 2\nTen:\tAndrew\nAnh ay noi \"Hello\"\nC:\\Users\\Andrew\n```\n:::\n\n## Giải thích\nDấu `\\` trong chuỗi báo cho máy biết \"ký tự ngay sau là ký tự đặc biệt\". Cặp này gọi là **escape sequence**.\n\n| Viết trong chuỗi | In ra |\n|---|---|\n| `\\n` | xuống dòng |\n| `\\t` | một khoảng tab |\n| `\\\"` | dấu nháy kép `\"` |\n| `\\\\` | một dấu `\\` |\n\nCách khác cho đường dẫn: đặt `@` trước chuỗi thì `\\` được in nguyên: `@\"C:\\Users\\Andrew\"`.\n\n## Thử thay đổi\n1. Bỏ một dấu `\\` trong `\"C:\\\\Users\"` rồi chạy — đọc lỗi hoặc kết quả lạ, sau đó sửa lại.\n2. Dùng một lệnh `WriteLine` duy nhất để in 3 dòng `A`, `B`, `C`.",
+   "video": "https://youtu.be/Oapcil9wY5E",
    "level": 1
   },
   {
