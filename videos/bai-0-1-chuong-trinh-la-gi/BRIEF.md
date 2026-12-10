@@ -37,4 +37,4 @@ Video bài giảng Level 0 · Bài 1 "Chương trình là gì?" của khóa Luy�
 ## Delivered (2026-12-10)
 
 - Render: `renders/bai-0-1-chuong-trinh-la-gi.mp4` — 7:08, 1920×1080, 30 fps, có giọng, 18 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/q4luUst1zl4 (đã gắn dashboard 2026-12-11)
