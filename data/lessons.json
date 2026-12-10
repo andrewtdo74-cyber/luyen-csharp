@@ -29222,6 +29222,2290 @@
    "solution": "var ds = new List<{{C}}>\n{\n    {{listC}}\n};\nInNhom(ds, x => x.{{V}} >= {{t}}, \"Cao\");\nInNhom(ds, x => x.{{V}} < {{t}}, \"Thap\");\nstring top = ds.GroupBy(x => x.{{K}}).OrderByDescending(g => g.Sum(x => x.{{V}})).First().Key;\nConsole.WriteLine($\"Nhom lon nhat: {top}\");\n\nstatic void InNhom(IEnumerable<{{C}}> ds, Func<{{C}}, bool> dieuKien, string tieuDe)\n{\n    var ten = ds.Where(dieuKien).Select(x => x.Ten);\n    Console.WriteLine($\"{tieuDe}: {string.Join(\", \", ten)}\");\n}\n\nclass {{C}}\n{\n    public string Ten { get; set; } = \"\";\n    public string {{K}} { get; set; } = \"\";\n    public int {{V}} { get; set; }\n}",
    "expect": "Cao: {{hi}}\nThap: {{lo}}\nNhom lon nhat: {{topg}}",
    "pasteCheck": true
+  },
+  {
+   "id": "r15a.1",
+   "type": "code",
+   "needs": [
+    "t15a"
+   ],
+   "lesson": "t15a",
+   "mix": false,
+   "title": "Liệt kê enum: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`foreach (var v in Enum.GetValues<{{E}}>()) Console.WriteLine($\"{(int)v}: {v}\");`"
+   ],
+   "vars": [
+    "what",
+    "E",
+    "vals",
+    "pick",
+    "ipick",
+    "v0",
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "vals": [
+    [
+     "trạng thái đơn hàng",
+     "TrangThaiDon",
+     "ChoXuLy, DangGiao, DaGiao, DaHuy",
+     "ChoXuLy",
+     "0",
+     "ChoXuLy",
+     "DangGiao",
+     "DaGiao",
+     "DaHuy"
+    ],
+    [
+     "mức ưu tiên",
+     "MucUuTien",
+     "Thap, TrungBinh, Cao, KhanCap",
+     "TrungBinh",
+     "1",
+     "Thap",
+     "TrungBinh",
+     "Cao",
+     "KhanCap"
+    ],
+    [
+     "ngày trong tuần",
+     "Thu",
+     "ThuHai, ThuBa, ThuTu, ThuNam",
+     "ThuTu",
+     "2",
+     "ThuHai",
+     "ThuBa",
+     "ThuTu",
+     "ThuNam"
+    ],
+    [
+     "mùa",
+     "Mua",
+     "Xuan, Ha, Thu, Dong",
+     "Dong",
+     "3",
+     "Xuan",
+     "Ha",
+     "Thu",
+     "Dong"
+    ],
+    [
+     "hạng thành viên",
+     "HangThe",
+     "Thuong, Bac, Vang, KimCuong",
+     "Thuong",
+     "0",
+     "Thuong",
+     "Bac",
+     "Vang",
+     "KimCuong"
+    ],
+    [
+     "hướng",
+     "Huong",
+     "Bac, Dong, Nam, Tay",
+     "Dong",
+     "1",
+     "Bac",
+     "Dong",
+     "Nam",
+     "Tay"
+    ],
+    [
+     "đèn giao thông",
+     "Den",
+     "Do, Vang, Xanh, Tat",
+     "Xanh",
+     "2",
+     "Do",
+     "Vang",
+     "Xanh",
+     "Tat"
+    ],
+    [
+     "cấp độ game",
+     "CapDo",
+     "De, Vua, Kho, AcMong",
+     "AcMong",
+     "3",
+     "De",
+     "Vua",
+     "Kho",
+     "AcMong"
+    ]
+   ],
+   "task": "Khai báo `enum {{E}} { {{vals}} }`. In giá trị `{{E}}.{{pick}}` và số nguyên bên dưới (`(int)`), rồi dùng `Enum.GetValues<{{E}}>()` in mọi giá trị dạng `<số>: <tên>`.",
+   "solution": "var x = {{E}}.{{pick}};\nConsole.WriteLine($\"{x} = {(int)x}\");\nforeach (var v in Enum.GetValues<{{E}}>())\n{\n    Console.WriteLine($\"{(int)v}: {v}\");\n}\n\nenum {{E}} { {{vals}} }",
+   "expect": "{{pick}} = {{ipick}}\n0: {{v0}}\n1: {{v1}}\n2: {{v2}}\n3: {{v3}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15a.2",
+   "type": "code",
+   "needs": [
+    "t15a"
+   ],
+   "lesson": "t15a",
+   "mix": false,
+   "title": "Enum trong switch: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`x switch { {{E}}.{{v0}} => \"{{d0}}\", ..., _ => \"?\" }`"
+   ],
+   "vars": [
+    "what",
+    "E",
+    "vals",
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "v0",
+    "v1",
+    "v2",
+    "v3"
+   ],
+   "vals": [
+    [
+     "trạng thái đơn hàng",
+     "TrangThaiDon",
+     "ChoXuLy, DangGiao, DaGiao, DaHuy",
+     "Dang cho xac nhan",
+     "Shipper dang giao",
+     "Khach da nhan",
+     "Don da huy",
+     "ChoXuLy",
+     "DangGiao",
+     "DaGiao",
+     "DaHuy"
+    ],
+    [
+     "mức ưu tiên",
+     "MucUuTien",
+     "Thap, TrungBinh, Cao, KhanCap",
+     "Lam khi ranh",
+     "Lam trong tuan",
+     "Lam trong ngay",
+     "Lam ngay lap tuc",
+     "Thap",
+     "TrungBinh",
+     "Cao",
+     "KhanCap"
+    ],
+    [
+     "ngày trong tuần",
+     "Thu",
+     "ThuHai, ThuBa, ThuTu, ThuNam",
+     "Hop dau tuan",
+     "Hoc C#",
+     "Gym",
+     "Bao cao",
+     "ThuHai",
+     "ThuBa",
+     "ThuTu",
+     "ThuNam"
+    ],
+    [
+     "mùa",
+     "Mua",
+     "Xuan, Ha, Thu, Dong",
+     "Hoa no",
+     "Nang nong",
+     "La vang",
+     "Lanh gia",
+     "Xuan",
+     "Ha",
+     "Thu",
+     "Dong"
+    ],
+    [
+     "hạng thành viên",
+     "HangThe",
+     "Thuong, Bac, Vang, KimCuong",
+     "Giam 0%",
+     "Giam 5%",
+     "Giam 10%",
+     "Giam 20%",
+     "Thuong",
+     "Bac",
+     "Vang",
+     "KimCuong"
+    ],
+    [
+     "hướng",
+     "Huong",
+     "Bac, Dong, Nam, Tay",
+     "Len",
+     "Phai",
+     "Xuong",
+     "Trai",
+     "Bac",
+     "Dong",
+     "Nam",
+     "Tay"
+    ],
+    [
+     "đèn giao thông",
+     "Den",
+     "Do, Vang, Xanh, Tat",
+     "Dung lai",
+     "Cham lai",
+     "Duoc di",
+     "Tu quan sat",
+     "Do",
+     "Vang",
+     "Xanh",
+     "Tat"
+    ]
+   ],
+   "task": "Với `enum {{E}} { {{vals}} }`, viết hàm `static string MoTa({{E}} x)` dùng switch expression trả `{{d0}}` / `{{d1}}` / `{{d2}}` / `{{d3}}`. Duyệt `Enum.GetValues` và in `<tên>: <mô tả>`.",
+   "solution": "foreach (var v in Enum.GetValues<{{E}}>())\n{\n    Console.WriteLine($\"{v}: {MoTa(v)}\");\n}\n\nstatic string MoTa({{E}} x) => x switch\n{\n    {{E}}.{{v0}} => \"{{d0}}\",\n    {{E}}.{{v1}} => \"{{d1}}\",\n    {{E}}.{{v2}} => \"{{d2}}\",\n    {{E}}.{{v3}} => \"{{d3}}\",\n    _ => \"?\"\n};\n\nenum {{E}} { {{vals}} }",
+   "expect": "{{v0}}: {{d0}}\n{{v1}}: {{d1}}\n{{v2}}: {{d2}}\n{{v3}}: {{d3}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15a.3",
+   "type": "code",
+   "needs": [
+    "t15a"
+   ],
+   "lesson": "t15a",
+   "mix": false,
+   "title": "Đổi số sang enum: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`Enum.IsDefined(typeof({{E}}), n)` trả `true` nếu số đó có tên trong enum."
+   ],
+   "vars": [
+    "what",
+    "E",
+    "vals",
+    "n",
+    "res"
+   ],
+   "vals": [
+    [
+     "trạng thái đơn hàng",
+     "TrangThaiDon",
+     "ChoXuLy, DangGiao, DaGiao, DaHuy",
+     "1",
+     "DangGiao"
+    ],
+    [
+     "mức ưu tiên",
+     "MucUuTien",
+     "Thap, TrungBinh, Cao, KhanCap",
+     "3",
+     "KhanCap"
+    ],
+    [
+     "ngày trong tuần",
+     "Thu",
+     "ThuHai, ThuBa, ThuTu, ThuNam",
+     "7",
+     "Khong hop le"
+    ],
+    [
+     "mùa",
+     "Mua",
+     "Xuan, Ha, Thu, Dong",
+     "2",
+     "Thu"
+    ],
+    [
+     "hạng thành viên",
+     "HangThe",
+     "Thuong, Bac, Vang, KimCuong",
+     "0",
+     "Thuong"
+    ],
+    [
+     "hướng",
+     "Huong",
+     "Bac, Dong, Nam, Tay",
+     "-1",
+     "Khong hop le"
+    ],
+    [
+     "đèn giao thông",
+     "Den",
+     "Do, Vang, Xanh, Tat",
+     "2",
+     "Xanh"
+    ]
+   ],
+   "task": "Với `enum {{E}} { {{vals}} }`, hỏi một số. Nếu `Enum.IsDefined(typeof({{E}}), n)` thì ép `({{E}})n` và in tên, ngược lại in `Khong hop le`.",
+   "solution": "Console.Write(\"Nhap so: \");\nint n = int.Parse(Console.ReadLine());\nif (Enum.IsDefined(typeof({{E}}), n))\n    Console.WriteLine(({{E}})n);\nelse\n    Console.WriteLine(\"Khong hop le\");\n\nenum {{E}} { {{vals}} }",
+   "expect": "Nhap so: [[{{n}}]]\n{{res}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15a.4",
+   "type": "code",
+   "needs": [
+    "t15a"
+   ],
+   "lesson": "t15a",
+   "mix": false,
+   "title": "struct sao chép, class dùng chung: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "struct là kiểu giá trị (gán là sao chép); class là kiểu tham chiếu (hai biến cùng trỏ một đối tượng)."
+   ],
+   "vars": [
+    "what",
+    "S",
+    "f",
+    "C",
+    "x",
+    "y"
+   ],
+   "vals": [
+    [
+     "tọa độ",
+     "DiemS",
+     "X",
+     "DiemC",
+     "1",
+     "9"
+    ],
+    [
+     "màu",
+     "MauS",
+     "Do",
+     "MauC",
+     "255",
+     "0"
+    ],
+    [
+     "điểm số",
+     "DiemThiS",
+     "Diem",
+     "DiemThiC",
+     "7",
+     "10"
+    ],
+    [
+     "kích thước",
+     "KichThuocS",
+     "Rong",
+     "KichThuocC",
+     "1920",
+     "1280"
+    ],
+    [
+     "nhiệt độ",
+     "NhietS",
+     "Do",
+     "NhietC",
+     "25",
+     "40"
+    ],
+    [
+     "tiền",
+     "TienS",
+     "SoTien",
+     "TienC",
+     "500",
+     "0"
+    ],
+    [
+     "số lượng",
+     "SoLuongS",
+     "Con",
+     "SoLuongC",
+     "12",
+     "3"
+    ]
+   ],
+   "task": "Khai báo `struct {{S}} { public int {{f}}; }` và `class {{C}} { public int {{f}}; }`. Với mỗi loại: tạo `a` có `{{f}} = {{x}}`, gán `b = a`, sửa `b.{{f}} = {{y}}`, rồi in `a.{{f}}`.\nĐoán trước hai con số.",
+   "solution": "var s1 = new {{S}} { {{f}} = {{x}} };\nvar s2 = s1;\ns2.{{f}} = {{y}};\nConsole.WriteLine($\"struct: a.{{f}} = {s1.{{f}}}\");\nvar c1 = new {{C}} { {{f}} = {{x}} };\nvar c2 = c1;\nc2.{{f}} = {{y}};\nConsole.WriteLine($\"class: a.{{f}} = {c1.{{f}}}\");\n\nstruct {{S}}\n{\n    public int {{f}};\n}\n\nclass {{C}}\n{\n    public int {{f}};\n}",
+   "expect": "struct: a.{{f}} = {{x}}\nclass: a.{{f}} = {{y}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15a.5",
+   "type": "code",
+   "needs": [
+    "t15a"
+   ],
+   "lesson": "t15a",
+   "mix": false,
+   "title": "Mảng struct: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Khởi tạo: `new {{S}} { {{a}} = 3, {{b}} = 4 }`."
+   ],
+   "vars": [
+    "what",
+    "S",
+    "a",
+    "b",
+    "m",
+    "expr",
+    "data_t",
+    "l1",
+    "l2",
+    "l3",
+    "tot",
+    "newsC",
+    "label"
+   ],
+   "vals": [
+    [
+     "hình chữ nhật",
+     "HCN",
+     "Dai",
+     "Rong",
+     "DienTich",
+     "Dai * Rong",
+     "(3, 4), (5, 2), (6, 6)",
+     "Dien tich: 12",
+     "Dien tich: 10",
+     "Dien tich: 36",
+     "58",
+     "new HCN { Dai = 3, Rong = 4 }, new HCN { Dai = 5, Rong = 2 }, new HCN { Dai = 6, Rong = 6 }",
+     "Dien tich"
+    ],
+    [
+     "dòng hóa đơn",
+     "Dong",
+     "SoLuong",
+     "DonGia",
+     "ThanhTien",
+     "SoLuong * DonGia",
+     "(2, 45), (3, 20), (1, 150)",
+     "Thanh tien: 90",
+     "Thanh tien: 60",
+     "Thanh tien: 150",
+     "300",
+     "new Dong { SoLuong = 2, DonGia = 45 }, new Dong { SoLuong = 3, DonGia = 20 }, new Dong { SoLuong = 1, DonGia = 150 }",
+     "Thanh tien"
+    ],
+    [
+     "thời gian",
+     "ThoiGian",
+     "Gio",
+     "Phut",
+     "TongPhut",
+     "Gio * 60 + Phut",
+     "(1, 30), (2, 15), (0, 45)",
+     "Phut: 90",
+     "Phut: 135",
+     "Phut: 45",
+     "270",
+     "new ThoiGian { Gio = 1, Phut = 30 }, new ThoiGian { Gio = 2, Phut = 15 }, new ThoiGian { Gio = 0, Phut = 45 }",
+     "Phut"
+    ],
+    [
+     "trận đấu",
+     "Tran",
+     "Thang",
+     "Hoa",
+     "Diem",
+     "Thang * 3 + Hoa",
+     "(5, 2), (3, 4), (7, 0)",
+     "Diem: 17",
+     "Diem: 13",
+     "Diem: 21",
+     "51",
+     "new Tran { Thang = 5, Hoa = 2 }, new Tran { Thang = 3, Hoa = 4 }, new Tran { Thang = 7, Hoa = 0 }",
+     "Diem"
+    ],
+    [
+     "vector",
+     "Vec",
+     "X",
+     "Y",
+     "BinhPhuongDoDai",
+     "X * X + Y * Y",
+     "(3, 4), (1, 1), (6, 8)",
+     "Do dai^2: 25",
+     "Do dai^2: 2",
+     "Do dai^2: 100",
+     "127",
+     "new Vec { X = 3, Y = 4 }, new Vec { X = 1, Y = 1 }, new Vec { X = 6, Y = 8 }",
+     "Do dai^2"
+    ],
+    [
+     "kho",
+     "O",
+     "Nhap",
+     "Xuat",
+     "Ton",
+     "Nhap - Xuat",
+     "(50, 20), (30, 30), (80, 15)",
+     "Ton: 30",
+     "Ton: 0",
+     "Ton: 65",
+     "95",
+     "new O { Nhap = 50, Xuat = 20 }, new O { Nhap = 30, Xuat = 30 }, new O { Nhap = 80, Xuat = 15 }",
+     "Ton"
+    ],
+    [
+     "lương",
+     "Luong",
+     "SoGio",
+     "GiaGio",
+     "Tong",
+     "SoGio * GiaGio",
+     "(40, 50), (35, 60), (20, 45)",
+     "Luong: 2000",
+     "Luong: 2100",
+     "Luong: 900",
+     "5000",
+     "new Luong { SoGio = 40, GiaGio = 50 }, new Luong { SoGio = 35, GiaGio = 60 }, new Luong { SoGio = 20, GiaGio = 45 }",
+     "Luong"
+    ]
+   ],
+   "task": "Khai báo `struct {{S}}` có 2 field `int {{a}}, {{b}}` và phương thức `public int {{m}}() => {{expr}};`. Tạo mảng 3 phần tử `{ {{data_t}} }`, in `{{m}}()` của từng cái và tổng.",
+   "solution": "{{S}}[] ds = { {{newsC}} };\nint tong = 0;\nforeach (var x in ds)\n{\n    Console.WriteLine($\"{{label}}: {x.{{m}}()}\");\n    tong += x.{{m}}();\n}\nConsole.WriteLine($\"Tong: {tong}\");\n\nstruct {{S}}\n{\n    public int {{a}};\n    public int {{b}};\n    public int {{m}}() => {{expr}};\n}",
+   "expect": "{{l1}}\n{{l2}}\n{{l3}}\nTong: {{tot}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15a.6",
+   "type": "code",
+   "needs": [
+    "t15a"
+   ],
+   "lesson": "t15a",
+   "mix": false,
+   "title": "Đếm theo enum: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`ds.Count(x => x == v)`"
+   ],
+   "vars": [
+    "what",
+    "E",
+    "vals",
+    "seq",
+    "v0",
+    "c0",
+    "v1",
+    "c1",
+    "v2",
+    "c2",
+    "v3",
+    "c3",
+    "seqC"
+   ],
+   "vals": [
+    [
+     "trạng thái đơn hàng",
+     "TrangThaiDon",
+     "ChoXuLy, DangGiao, DaGiao, DaHuy",
+     "DaGiao, DangGiao, DaGiao, ChoXuLy, DaGiao, DaHuy",
+     "ChoXuLy",
+     "1",
+     "DangGiao",
+     "1",
+     "DaGiao",
+     "3",
+     "DaHuy",
+     "1",
+     "TrangThaiDon.DaGiao, TrangThaiDon.DangGiao, TrangThaiDon.DaGiao, TrangThaiDon.ChoXuLy, TrangThaiDon.DaGiao, TrangThaiDon.DaHuy"
+    ],
+    [
+     "mức ưu tiên",
+     "MucUuTien",
+     "Thap, TrungBinh, Cao, KhanCap",
+     "Cao, Thap, Cao, KhanCap, TrungBinh, Cao",
+     "Thap",
+     "1",
+     "TrungBinh",
+     "1",
+     "Cao",
+     "3",
+     "KhanCap",
+     "1",
+     "MucUuTien.Cao, MucUuTien.Thap, MucUuTien.Cao, MucUuTien.KhanCap, MucUuTien.TrungBinh, MucUuTien.Cao"
+    ],
+    [
+     "ngày trong tuần",
+     "Thu",
+     "ThuHai, ThuBa, ThuTu, ThuNam",
+     "ThuHai, ThuBa, ThuHai, ThuNam, ThuHai",
+     "ThuHai",
+     "3",
+     "ThuBa",
+     "1",
+     "ThuTu",
+     "0",
+     "ThuNam",
+     "1",
+     "Thu.ThuHai, Thu.ThuBa, Thu.ThuHai, Thu.ThuNam, Thu.ThuHai"
+    ],
+    [
+     "mùa",
+     "Mua",
+     "Xuan, Ha, Thu, Dong",
+     "Ha, Ha, Dong, Xuan, Ha, Thu",
+     "Xuan",
+     "1",
+     "Ha",
+     "3",
+     "Thu",
+     "1",
+     "Dong",
+     "1",
+     "Mua.Ha, Mua.Ha, Mua.Dong, Mua.Xuan, Mua.Ha, Mua.Thu"
+    ],
+    [
+     "hạng thành viên",
+     "HangThe",
+     "Thuong, Bac, Vang, KimCuong",
+     "Vang, Thuong, Thuong, Bac, KimCuong, Thuong",
+     "Thuong",
+     "3",
+     "Bac",
+     "1",
+     "Vang",
+     "1",
+     "KimCuong",
+     "1",
+     "HangThe.Vang, HangThe.Thuong, HangThe.Thuong, HangThe.Bac, HangThe.KimCuong, HangThe.Thuong"
+    ],
+    [
+     "hướng",
+     "Huong",
+     "Bac, Dong, Nam, Tay",
+     "Bac, Nam, Bac, Tay, Dong, Bac, Nam",
+     "Bac",
+     "3",
+     "Dong",
+     "1",
+     "Nam",
+     "2",
+     "Tay",
+     "1",
+     "Huong.Bac, Huong.Nam, Huong.Bac, Huong.Tay, Huong.Dong, Huong.Bac, Huong.Nam"
+    ],
+    [
+     "đèn giao thông",
+     "Den",
+     "Do, Vang, Xanh, Tat",
+     "Do, Xanh, Vang, Do, Xanh, Xanh, Tat",
+     "Do",
+     "2",
+     "Vang",
+     "1",
+     "Xanh",
+     "3",
+     "Tat",
+     "1",
+     "Den.Do, Den.Xanh, Den.Vang, Den.Do, Den.Xanh, Den.Xanh, Den.Tat"
+    ]
+   ],
+   "task": "`enum {{E}} { {{vals}} }`. Danh sách `List<{{E}}>` gồm `{{seq}}`. Duyệt `Enum.GetValues` và với mỗi giá trị đếm số lần xuất hiện (LINQ `Count(x => x == v)`), in `<tên>: <số>`.",
+   "solution": "var ds = new List<{{E}}> { {{seqC}} };\nforeach (var v in Enum.GetValues<{{E}}>())\n{\n    Console.WriteLine($\"{v}: {ds.Count(x => x == v)}\");\n}\n\nenum {{E}} { {{vals}} }",
+   "expect": "{{v0}}: {{c0}}\n{{v1}}: {{c1}}\n{{v2}}: {{c2}}\n{{v3}}: {{c3}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15a.7",
+   "type": "fix",
+   "needs": [
+    "t15a"
+   ],
+   "lesson": "t15a",
+   "mix": false,
+   "title": "Sửa lỗi gõ sai tên enum: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Đối chiếu với danh sách trong khai báo `enum`."
+   ],
+   "vars": [
+    "what",
+    "E",
+    "pick",
+    "vals",
+    "typo"
+   ],
+   "vals": [
+    [
+     "trạng thái đơn hàng",
+     "TrangThaiDon",
+     "ChoXuLy",
+     "ChoXuLy, DangGiao, DaGiao, DaHuy",
+     "ChoXuyL"
+    ],
+    [
+     "mức ưu tiên",
+     "MucUuTien",
+     "TrungBinh",
+     "Thap, TrungBinh, Cao, KhanCap",
+     "TrungBihn"
+    ],
+    [
+     "ngày trong tuần",
+     "Thu",
+     "ThuTu",
+     "ThuHai, ThuBa, ThuTu, ThuNam",
+     "ThuuT"
+    ],
+    [
+     "mùa",
+     "Mua",
+     "Dong",
+     "Xuan, Ha, Thu, Dong",
+     "Dogn"
+    ],
+    [
+     "hạng thành viên",
+     "HangThe",
+     "Thuong",
+     "Thuong, Bac, Vang, KimCuong",
+     "Thuogn"
+    ],
+    [
+     "hướng",
+     "Huong",
+     "Dong",
+     "Bac, Dong, Nam, Tay",
+     "Dogn"
+    ],
+    [
+     "đèn giao thông",
+     "Den",
+     "Xanh",
+     "Do, Vang, Xanh, Tat",
+     "Xahn"
+    ]
+   ],
+   "task": "Chương trình dùng `enum {{E}}` nhưng gõ sai tên giá trị nên không biên dịch (đây là ưu điểm của enum so với chuỗi: sai là biết ngay). Sửa tên cho đúng.",
+   "starter": "var x = {{E}}.{{typo}};\nConsole.WriteLine($\"Hien tai: {x}\");\n\nenum {{E}} { {{vals}} }",
+   "solution": "var x = {{E}}.{{pick}};\nConsole.WriteLine($\"Hien tai: {x}\");\n\nenum {{E}} { {{vals}} }",
+   "expect": "Hien tai: {{pick}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15b.1",
+   "type": "code",
+   "needs": [
+    "t15b"
+   ],
+   "lesson": "t15b",
+   "mix": false,
+   "title": "Record so sánh bằng giá trị: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "Record so sánh **dữ liệu**, không so sánh \"có phải cùng một đối tượng\"."
+   ],
+   "vars": [
+    "what",
+    "R",
+    "params",
+    "a",
+    "b",
+    "p2",
+    "b2",
+    "p1",
+    "la"
+   ],
+   "vals": [
+    [
+     "sản phẩm",
+     "SanPham",
+     "string Ten, int Gia",
+     "But",
+     "5000",
+     "Gia",
+     "6000",
+     "Ten",
+     "\"But\""
+    ],
+    [
+     "điểm tọa độ",
+     "Diem",
+     "int X, int Y",
+     "3",
+     "4",
+     "Y",
+     "10",
+     "X",
+     "3"
+    ],
+    [
+     "học viên",
+     "HocVien",
+     "string Ten, int Diem",
+     "Mai",
+     "85",
+     "Diem",
+     "90",
+     "Ten",
+     "\"Mai\""
+    ],
+    [
+     "vé",
+     "Ve",
+     "string Phim, int Ghe",
+     "Dune",
+     "12",
+     "Ghe",
+     "14",
+     "Phim",
+     "\"Dune\""
+    ],
+    [
+     "phòng",
+     "Phong",
+     "string Ma, int Tang",
+     "P101",
+     "1",
+     "Tang",
+     "3",
+     "Ma",
+     "\"P101\""
+    ],
+    [
+     "sách",
+     "Sach",
+     "string Ten, int Nam",
+     "Sapiens",
+     "2011",
+     "Nam",
+     "2015",
+     "Ten",
+     "\"Sapiens\""
+    ],
+    [
+     "thời tiết",
+     "ThoiTiet",
+     "string ThanhPho, int NhietDo",
+     "Hue",
+     "27",
+     "NhietDo",
+     "31",
+     "ThanhPho",
+     "\"Hue\""
+    ],
+    [
+     "tài khoản",
+     "TaiKhoan",
+     "string Ten, int SoDu",
+     "Lan",
+     "500",
+     "SoDu",
+     "800",
+     "Ten",
+     "\"Lan\""
+    ]
+   ],
+   "task": "Khai báo `record {{R}}({{params}});`. Tạo `x` và `y` cùng dữ liệu `({{a}}, {{b}})`, và `z` với `{{p2}} = {{b2}}`. In `x == y`, `x == z` và `x` (ToString tự động).",
+   "solution": "var x = new {{R}}({{la}}, {{b}});\nvar y = new {{R}}({{la}}, {{b}});\nvar z = new {{R}}({{la}}, {{b2}});\nConsole.WriteLine($\"x == y: {x == y}\");\nConsole.WriteLine($\"x == z: {x == z}\");\nConsole.WriteLine(x);\n\nrecord {{R}}({{params}});",
+   "expect": "x == y: True\nx == z: False\n{{R}} { {{p1}} = {{a}}, {{p2}} = {{b}} }",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15b.2",
+   "type": "code",
+   "needs": [
+    "t15b"
+   ],
+   "lesson": "t15b",
+   "mix": false,
+   "title": "Sao chép có sửa bằng with: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`with` tạo bản sao mới, bản gốc giữ nguyên."
+   ],
+   "vars": [
+    "what",
+    "R",
+    "params",
+    "a",
+    "b",
+    "p2",
+    "b2",
+    "p1",
+    "la"
+   ],
+   "vals": [
+    [
+     "sản phẩm",
+     "SanPham",
+     "string Ten, int Gia",
+     "But",
+     "5000",
+     "Gia",
+     "6000",
+     "Ten",
+     "\"But\""
+    ],
+    [
+     "điểm tọa độ",
+     "Diem",
+     "int X, int Y",
+     "3",
+     "4",
+     "Y",
+     "10",
+     "X",
+     "3"
+    ],
+    [
+     "học viên",
+     "HocVien",
+     "string Ten, int Diem",
+     "Mai",
+     "85",
+     "Diem",
+     "90",
+     "Ten",
+     "\"Mai\""
+    ],
+    [
+     "vé",
+     "Ve",
+     "string Phim, int Ghe",
+     "Dune",
+     "12",
+     "Ghe",
+     "14",
+     "Phim",
+     "\"Dune\""
+    ],
+    [
+     "phòng",
+     "Phong",
+     "string Ma, int Tang",
+     "P101",
+     "1",
+     "Tang",
+     "3",
+     "Ma",
+     "\"P101\""
+    ],
+    [
+     "sách",
+     "Sach",
+     "string Ten, int Nam",
+     "Sapiens",
+     "2011",
+     "Nam",
+     "2015",
+     "Ten",
+     "\"Sapiens\""
+    ],
+    [
+     "thời tiết",
+     "ThoiTiet",
+     "string ThanhPho, int NhietDo",
+     "Hue",
+     "27",
+     "NhietDo",
+     "31",
+     "ThanhPho",
+     "\"Hue\""
+    ]
+   ],
+   "task": "`record {{R}}({{params}});` Tạo `goc = ({{a}}, {{b}})`, rồi `moi = goc with { {{p2}} = {{b2}} }`. In cả hai và `goc == moi`.",
+   "solution": "var goc = new {{R}}({{la}}, {{b}});\nvar moi = goc with { {{p2}} = {{b2}} };\nConsole.WriteLine(goc);\nConsole.WriteLine(moi);\nConsole.WriteLine($\"Bang nhau: {goc == moi}\");\n\nrecord {{R}}({{params}});",
+   "expect": "{{R}} { {{p1}} = {{a}}, {{p2}} = {{b}} }\n{{R}} { {{p1}} = {{a}}, {{p2}} = {{b2}} }\nBang nhau: False",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15b.3",
+   "type": "code",
+   "needs": [
+    "t15b"
+   ],
+   "lesson": "t15b",
+   "mix": false,
+   "title": "Hàm generic: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`<T>` cho phép cùng một hàm dùng với mọi kiểu phần tử."
+   ],
+   "vars": [
+    "what",
+    "fn",
+    "body",
+    "desc",
+    "ints",
+    "strsC",
+    "r1",
+    "r2"
+   ],
+   "vals": [
+    [
+     "phần tử đầu",
+     "Dau",
+     "ds[0]",
+     "lấy phần tử đầu",
+     "5, 8, 2",
+     "\"An\", \"Binh\", \"Chi\"",
+     "5",
+     "An"
+    ],
+    [
+     "phần tử cuối",
+     "Cuoi",
+     "ds[ds.Length - 1]",
+     "lấy phần tử cuối",
+     "5, 8, 2",
+     "\"Pho\", \"Bun\", \"Com\"",
+     "2",
+     "Com"
+    ],
+    [
+     "phần tử giữa",
+     "Giua",
+     "ds[ds.Length / 2]",
+     "lấy phần tử giữa",
+     "1, 2, 3, 4, 5",
+     "\"T2\", \"T3\", \"T4\"",
+     "3",
+     "T3"
+    ],
+    [
+     "phần tử thứ hai",
+     "ThuHai",
+     "ds[1]",
+     "lấy phần tử thứ hai",
+     "10, 20, 30",
+     "\"Hue\", \"Hoi An\", \"Da Lat\"",
+     "20",
+     "Hoi An"
+    ],
+    [
+     "phần tử đầu (khác mẫu)",
+     "LayDau",
+     "ds[0]",
+     "lấy phần tử đầu",
+     "2026, 1990",
+     "\"csharp\", \"java\"",
+     "2026",
+     "csharp"
+    ],
+    [
+     "phần tử áp chót",
+     "ApChot",
+     "ds[ds.Length - 2]",
+     "lấy phần tử áp chót",
+     "7, 9, 4, 10",
+     "\"Xuan\", \"Ha\", \"Thu\", \"Dong\"",
+     "4",
+     "Thu"
+    ],
+    [
+     "phần tử cuối (mã)",
+     "MaCuoi",
+     "ds[^1]",
+     "lấy phần tử cuối bằng `^1`",
+     "101, 205, 310",
+     "\"DH01\", \"DH02\"",
+     "310",
+     "DH02"
+    ]
+   ],
+   "task": "Viết `static T {{fn}}<T>(T[] ds) => {{body}};` ({{desc}}). Gọi cho mảng `int[] { {{ints}} }` và `string[] { {{strsC}} }`.",
+   "solution": "Console.WriteLine({{fn}}(new int[] { {{ints}} }));\nConsole.WriteLine({{fn}}(new string[] { {{strsC}} }));\n\nstatic T {{fn}}<T>(T[] ds) => {{body}};",
+   "expect": "{{r1}}\n{{r2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15b.4",
+   "type": "code",
+   "needs": [
+    "t15b"
+   ],
+   "lesson": "t15b",
+   "mix": false,
+   "title": "Generic có ràng buộc: {{what}}",
+   "difficulty": 3,
+   "hints": [
+    "`if (x.CompareTo(kq) {{op}} 0) kq = x;`"
+   ],
+   "vars": [
+    "what",
+    "fn",
+    "desc",
+    "ints",
+    "strsC",
+    "r1",
+    "r2",
+    "op"
+   ],
+   "vals": [
+    [
+     "lớn nhất",
+     "LonNhat",
+     "lớn nhất",
+     "5, 18, 2, 11",
+     "\"an\", \"binh\", \"chi\"",
+     "18",
+     "chi",
+     ">"
+    ],
+    [
+     "nhỏ nhất",
+     "NhoNhat",
+     "nhỏ nhất",
+     "5, 18, 2, 11",
+     "\"pho\", \"bun\", \"com\"",
+     "2",
+     "bun",
+     "<"
+    ],
+    [
+     "điểm cao nhất",
+     "CaoNhat",
+     "lớn nhất",
+     "78, 92, 85",
+     "\"mai\", \"lan\", \"vy\"",
+     "92",
+     "vy",
+     ">"
+    ],
+    [
+     "giá thấp nhất",
+     "ReNhat",
+     "nhỏ nhất",
+     "350, 120, 480",
+     "\"tao\", \"cam\", \"xoai\"",
+     "120",
+     "cam",
+     "<"
+    ],
+    [
+     "năm gần nhất",
+     "MoiNhat",
+     "lớn nhất",
+     "2011, 2026, 1999",
+     "\"hue\", \"da lat\", \"ha noi\"",
+     "2026",
+     "hue",
+     ">"
+    ],
+    [
+     "tuổi nhỏ nhất",
+     "TreNhat",
+     "nhỏ nhất",
+     "34, 28, 41",
+     "\"khoa\", \"tuan\", \"son\"",
+     "28",
+     "khoa",
+     "<"
+    ],
+    [
+     "mã lớn nhất",
+     "MaLonNhat",
+     "lớn nhất",
+     "101, 310, 205",
+     "\"dh01\", \"dh03\", \"dh02\"",
+     "310",
+     "dh03",
+     ">"
+    ]
+   ],
+   "task": "Viết `static T {{fn}}<T>(T[] ds) where T : IComparable<T>` tìm phần tử {{desc}} (dùng `CompareTo`). Gọi cho `int[] { {{ints}} }` và `string[] { {{strsC}} }` (chuỗi so theo thứ tự chữ cái).",
+   "solution": "Console.WriteLine({{fn}}(new int[] { {{ints}} }));\nConsole.WriteLine({{fn}}(new string[] { {{strsC}} }));\n\nstatic T {{fn}}<T>(T[] ds) where T : IComparable<T>\n{\n    T kq = ds[0];\n    foreach (T x in ds)\n    {\n        if (x.CompareTo(kq) {{op}} 0) kq = x;\n    }\n    return kq;\n}",
+   "expect": "{{r1}}\n{{r2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15b.5",
+   "type": "code",
+   "needs": [
+    "t15b"
+   ],
+   "lesson": "t15b",
+   "mix": false,
+   "title": "Class generic: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`public {{G}}(T giaTri) { GiaTri = giaTri; }`"
+   ],
+   "vars": [
+    "what",
+    "G",
+    "tag",
+    "i",
+    "s"
+   ],
+   "vals": [
+    [
+     "hộp quà",
+     "HopQua",
+     "Trong hop",
+     "100",
+     "Gau bong"
+    ],
+    [
+     "ô nhớ",
+     "ONho",
+     "Gia tri",
+     "42",
+     "xin chao"
+    ],
+    [
+     "phần thưởng",
+     "PhanThuong",
+     "Phan thuong",
+     "500",
+     "Huy chuong vang"
+    ],
+    [
+     "ngăn tủ",
+     "NganTu",
+     "Ngan chua",
+     "7",
+     "Tai lieu"
+    ],
+    [
+     "kết quả",
+     "KetQua",
+     "Ket qua",
+     "200",
+     "OK"
+    ],
+    [
+     "thẻ",
+     "The",
+     "Noi dung the",
+     "2026",
+     "VIP"
+    ],
+    [
+     "tin nhắn",
+     "TinNhan",
+     "Tin",
+     "3",
+     "Hen 7h"
+    ]
+   ],
+   "task": "Viết `class {{G}}<T>` có property `T GiaTri { get; }` (gán qua constructor) và `public string MoTa() => $\"{{tag}}: {GiaTri}\";`. Tạo `{{G}}<int>({{i}})` và `{{G}}<string>(\"{{s}}\")`, in `MoTa()` của cả hai.",
+   "solution": "Console.WriteLine(new {{G}}<int>({{i}}).MoTa());\nConsole.WriteLine(new {{G}}<string>(\"{{s}}\").MoTa());\n\nclass {{G}}<T>\n{\n    public T GiaTri { get; }\n    public {{G}}(T giaTri) { GiaTri = giaTri; }\n    public string MoTa() => $\"{{tag}}: {GiaTri}\";\n}",
+   "expect": "{{tag}}: {{i}}\n{{tag}}: {{s}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15b.6",
+   "type": "code",
+   "needs": [
+    "t15b"
+   ],
+   "lesson": "t15b",
+   "mix": false,
+   "title": "Danh sách record + LINQ: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`foreach (var x in ds.Where(x => x.{{p2}} >= {{t}}).OrderByDescending(x => x.{{p2}})) Console.WriteLine(x);`"
+   ],
+   "vars": [
+    "what",
+    "R",
+    "params",
+    "data_t",
+    "p2",
+    "t",
+    "l1",
+    "l2",
+    "newsC"
+   ],
+   "vals": [
+    [
+     "sản phẩm",
+     "SanPham",
+     "string Ten, int Gia",
+     "(But, 5000), (Vo, 12000), (Thuoc, 8000), (Tay, 3000)",
+     "Gia",
+     "6000",
+     "SanPham { Ten = Vo, Gia = 12000 }",
+     "SanPham { Ten = Thuoc, Gia = 8000 }",
+     "new SanPham(\"But\", 5000), new SanPham(\"Vo\", 12000), new SanPham(\"Thuoc\", 8000), new SanPham(\"Tay\", 3000)"
+    ],
+    [
+     "điểm tọa độ",
+     "Diem",
+     "int X, int Y",
+     "(1, 5), (2, 3), (3, 8), (4, 1)",
+     "Y",
+     "4",
+     "Diem { X = 3, Y = 8 }",
+     "Diem { X = 1, Y = 5 }",
+     "new Diem(1, 5), new Diem(2, 3), new Diem(3, 8), new Diem(4, 1)"
+    ],
+    [
+     "học viên",
+     "HocVien",
+     "string Ten, int Diem",
+     "(Mai, 85), (Tuan, 72), (Lan, 91), (Hung, 64)",
+     "Diem",
+     "80",
+     "HocVien { Ten = Lan, Diem = 91 }",
+     "HocVien { Ten = Mai, Diem = 85 }",
+     "new HocVien(\"Mai\", 85), new HocVien(\"Tuan\", 72), new HocVien(\"Lan\", 91), new HocVien(\"Hung\", 64)"
+    ],
+    [
+     "vé",
+     "Ve",
+     "string Phim, int Ghe",
+     "(Dune, 12), (Mat Biec, 5), (Lat Mat, 20), (Bo Gia, 8)",
+     "Ghe",
+     "10",
+     "Ve { Phim = Lat Mat, Ghe = 20 }",
+     "Ve { Phim = Dune, Ghe = 12 }",
+     "new Ve(\"Dune\", 12), new Ve(\"Mat Biec\", 5), new Ve(\"Lat Mat\", 20), new Ve(\"Bo Gia\", 8)"
+    ],
+    [
+     "phòng",
+     "Phong",
+     "string Ma, int Tang",
+     "(P101, 1), (P205, 2), (P310, 3), (P001, 0)",
+     "Tang",
+     "2",
+     "Phong { Ma = P310, Tang = 3 }",
+     "Phong { Ma = P205, Tang = 2 }",
+     "new Phong(\"P101\", 1), new Phong(\"P205\", 2), new Phong(\"P310\", 3), new Phong(\"P001\", 0)"
+    ],
+    [
+     "sách",
+     "Sach",
+     "string Ten, int Nam",
+     "(Sapiens, 2011), (Dune, 1965), (Atomic, 2018), (Deep Work, 2016)",
+     "Nam",
+     "2016",
+     "Sach { Ten = Atomic, Nam = 2018 }",
+     "Sach { Ten = Deep Work, Nam = 2016 }",
+     "new Sach(\"Sapiens\", 2011), new Sach(\"Dune\", 1965), new Sach(\"Atomic\", 2018), new Sach(\"Deep Work\", 2016)"
+    ],
+    [
+     "thời tiết",
+     "ThoiTiet",
+     "string ThanhPho, int NhietDo",
+     "(Hue, 27), (Sa Pa, 18), (Can Tho, 32), (Da Lat, 19)",
+     "NhietDo",
+     "27",
+     "ThoiTiet { ThanhPho = Can Tho, NhietDo = 32 }",
+     "ThoiTiet { ThanhPho = Hue, NhietDo = 27 }",
+     "new ThoiTiet(\"Hue\", 27), new ThoiTiet(\"Sa Pa\", 18), new ThoiTiet(\"Can Tho\", 32), new ThoiTiet(\"Da Lat\", 19)"
+    ]
+   ],
+   "task": "`record {{R}}({{params}});` Tạo `List<{{R}}>` gồm `{{data_t}}`. Dùng LINQ lọc `{{p2}} >= {{t}}`, sắp `{{p2}}` giảm dần và in từng record (ToString tự động).",
+   "solution": "var ds = new List<{{R}}> { {{newsC}} };\nforeach (var x in ds.Where(x => x.{{p2}} >= {{t}}).OrderByDescending(x => x.{{p2}}))\n{\n    Console.WriteLine(x);\n}\n\nrecord {{R}}({{params}});",
+   "expect": "{{l1}}\n{{l2}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15b.7",
+   "type": "fix",
+   "needs": [
+    "t15b"
+   ],
+   "lesson": "t15b",
+   "mix": false,
+   "title": "Sửa lỗi gán property record: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`x = x with { {{p2}} = {{b2}} };` — cần khai báo `x` là biến có thể gán lại (`var` là được)."
+   ],
+   "vars": [
+    "what",
+    "R",
+    "p1",
+    "a",
+    "p2",
+    "b2",
+    "la",
+    "b",
+    "params"
+   ],
+   "vals": [
+    [
+     "điểm tọa độ",
+     "Diem",
+     "X",
+     "3",
+     "Y",
+     "10",
+     "3",
+     "4",
+     "int X, int Y"
+    ],
+    [
+     "học viên",
+     "HocVien",
+     "Ten",
+     "Mai",
+     "Diem",
+     "90",
+     "\"Mai\"",
+     "85",
+     "string Ten, int Diem"
+    ],
+    [
+     "vé",
+     "Ve",
+     "Phim",
+     "Dune",
+     "Ghe",
+     "14",
+     "\"Dune\"",
+     "12",
+     "string Phim, int Ghe"
+    ],
+    [
+     "phòng",
+     "Phong",
+     "Ma",
+     "P101",
+     "Tang",
+     "3",
+     "\"P101\"",
+     "1",
+     "string Ma, int Tang"
+    ],
+    [
+     "sách",
+     "Sach",
+     "Ten",
+     "Sapiens",
+     "Nam",
+     "2015",
+     "\"Sapiens\"",
+     "2011",
+     "string Ten, int Nam"
+    ],
+    [
+     "thời tiết",
+     "ThoiTiet",
+     "ThanhPho",
+     "Hue",
+     "NhietDo",
+     "31",
+     "\"Hue\"",
+     "27",
+     "string ThanhPho, int NhietDo"
+    ],
+    [
+     "tài khoản",
+     "TaiKhoan",
+     "Ten",
+     "Lan",
+     "SoDu",
+     "800",
+     "\"Lan\"",
+     "500",
+     "string Ten, int SoDu"
+    ]
+   ],
+   "task": "Property của record tạo bằng cú pháp ngắn là **chỉ đọc** (init-only), nên dòng gán trực tiếp không biên dịch. Sửa bằng `with` để tạo bản mới.",
+   "starter": "var x = new {{R}}({{la}}, {{b}});\nx.{{p2}} = {{b2}};\nConsole.WriteLine(x);\n\nrecord {{R}}({{params}});",
+   "solution": "var x = new {{R}}({{la}}, {{b}});\nx = x with { {{p2}} = {{b2}} };\nConsole.WriteLine(x);\n\nrecord {{R}}({{params}});",
+   "expect": "{{R}} { {{p1}} = {{a}}, {{p2}} = {{b2}} }",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15c.1",
+   "type": "code",
+   "needs": [
+    "t15c"
+   ],
+   "lesson": "t15c",
+   "mix": false,
+   "title": "Null an toàn với ?. và ??: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`?.` trả `null` nếu biến là null; `??` thay giá trị null bằng giá trị mặc định."
+   ],
+   "vars": [
+    "what",
+    "v",
+    "lit",
+    "dflt",
+    "len",
+    "show"
+   ],
+   "vals": [
+    [
+     "biệt danh",
+     "bietDanh",
+     "null",
+     "Khach",
+     "0",
+     "Khach"
+    ],
+    [
+     "ghi chú đơn",
+     "ghiChu",
+     "\"Giao gio hanh chinh\"",
+     "(khong co)",
+     "19",
+     "Giao gio hanh chinh"
+    ],
+    [
+     "email phụ",
+     "emailPhu",
+     "null",
+     "chua cap nhat",
+     "0",
+     "chua cap nhat"
+    ],
+    [
+     "mã giới thiệu",
+     "maGioiThieu",
+     "\"SALE2026\"",
+     "KHONG",
+     "8",
+     "SALE2026"
+    ],
+    [
+     "tên công ty",
+     "congTy",
+     "null",
+     "Tu do",
+     "0",
+     "Tu do"
+    ],
+    [
+     "số phòng",
+     "soPhong",
+     "\"P1208\"",
+     "Chua xep",
+     "5",
+     "P1208"
+    ],
+    [
+     "địa chỉ 2",
+     "diaChi2",
+     "null",
+     "-",
+     "0",
+     "-"
+    ],
+    [
+     "họ tên",
+     "hoTen",
+     "\"Andrew\"",
+     "An danh",
+     "6",
+     "Andrew"
+    ]
+   ],
+   "task": "Biến `string? {{v}} = {{lit}};`. In độ dài bằng `{{v}}?.Length ?? 0`, và tên hiển thị bằng `{{v}} ?? \"{{dflt}}\"`.",
+   "solution": "string? {{v}} = {{lit}};\nConsole.WriteLine($\"Do dai: {{{v}}?.Length ?? 0}\");\nConsole.WriteLine($\"Hien thi: {{{v}} ?? \"{{dflt}}\"}\");",
+   "expect": "Do dai: {{len}}\nHien thi: {{show}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15c.2",
+   "type": "code",
+   "needs": [
+    "t15c"
+   ],
+   "lesson": "t15c",
+   "mix": false,
+   "title": "Kiểm tra kiểu bằng is: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`if (x is int n) ... else if (x is string s) ... else if (x is bool b) ... else ...`"
+   ],
+   "vars": [
+    "what",
+    "items",
+    "l1",
+    "l2",
+    "l3",
+    "l4"
+   ],
+   "vals": [
+    [
+     "dữ liệu form",
+     "42, \"Andrew\", true, 3.5",
+     "So nguyen: 42",
+     "Chuoi: Andrew (6)",
+     "Dung sai: True",
+     "Kieu khac: Double"
+    ],
+    [
+     "ô bảng tính",
+     "\"Tong\", 1200, false, 99.9m",
+     "Chuoi: Tong (4)",
+     "So nguyen: 1200",
+     "Dung sai: False",
+     "Kieu khac: Decimal"
+    ],
+    [
+     "tin nhắn hệ thống",
+     "true, \"OK\", 7, 'A'",
+     "Dung sai: True",
+     "Chuoi: OK (2)",
+     "So nguyen: 7",
+     "Kieu khac: Char"
+    ],
+    [
+     "dòng log",
+     "\"ERROR\", 500, 1.25, false",
+     "Chuoi: ERROR (5)",
+     "So nguyen: 500",
+     "Kieu khac: Double",
+     "Dung sai: False"
+    ],
+    [
+     "cấu hình",
+     "\"dark\", 14, true, 0.8",
+     "Chuoi: dark (4)",
+     "So nguyen: 14",
+     "Dung sai: True",
+     "Kieu khac: Double"
+    ],
+    [
+     "phiếu khảo sát",
+     "5, \"Hai long\", false, 4.5",
+     "So nguyen: 5",
+     "Chuoi: Hai long (8)",
+     "Dung sai: False",
+     "Kieu khac: Double"
+    ],
+    [
+     "dữ liệu cảm biến",
+     "27, 65.5, \"C\", true",
+     "So nguyen: 27",
+     "Kieu khac: Double",
+     "Chuoi: C (1)",
+     "Dung sai: True"
+    ]
+   ],
+   "task": "Mảng `object[] ds = { {{items}} };` ({{what}}). Duyệt và dùng `is` để in: số nguyên → `So nguyen: <n>`; chuỗi → `Chuoi: <s> (<độ dài>)`; `bool` → `Dung sai: <b>`; còn lại → `Kieu khac: <tên kiểu>` (`GetType().Name`).",
+   "solution": "object[] ds = { {{items}} };\nforeach (object x in ds)\n{\n    if (x is int n) Console.WriteLine($\"So nguyen: {n}\");\n    else if (x is string s) Console.WriteLine($\"Chuoi: {s} ({s.Length})\");\n    else if (x is bool b) Console.WriteLine($\"Dung sai: {b}\");\n    else Console.WriteLine($\"Kieu khac: {x.GetType().Name}\");\n}",
+   "expect": "{{l1}}\n{{l2}}\n{{l3}}\n{{l4}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15c.3",
+   "type": "code",
+   "needs": [
+    "t15c"
+   ],
+   "lesson": "t15c",
+   "mix": false,
+   "title": "Switch theo khoảng: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`string kq = x switch { >= {{c1}} => \"{{l1}}\", >= {{c2}} and < {{c1}} => ..., _ => \"Khong hop le\" };`"
+   ],
+   "vars": [
+    "what",
+    "c1",
+    "l1",
+    "c2",
+    "l2",
+    "l3",
+    "p",
+    "v",
+    "res"
+   ],
+   "vals": [
+    [
+     "điểm",
+     "80",
+     "Gioi",
+     "50",
+     "Dat",
+     "Chua dat",
+     "Diem",
+     "85",
+     "Gioi"
+    ],
+    [
+     "tốc độ mạng",
+     "100",
+     "Rat nhanh",
+     "20",
+     "On",
+     "Cham",
+     "Mbps",
+     "45",
+     "On"
+    ],
+    [
+     "pin",
+     "60",
+     "Tot",
+     "20",
+     "Trung binh",
+     "Yeu",
+     "Pin",
+     "-5",
+     "Khong hop le"
+    ],
+    [
+     "số bước",
+     "10000",
+     "Xuat sac",
+     "5000",
+     "Kha",
+     "It",
+     "So buoc",
+     "3200",
+     "It"
+    ],
+    [
+     "AQI",
+     "150",
+     "Xau",
+     "50",
+     "Trung binh",
+     "Tot",
+     "AQI",
+     "150",
+     "Xau"
+    ],
+    [
+     "nhiệt độ",
+     "35",
+     "Nong",
+     "20",
+     "De chiu",
+     "Lanh",
+     "Nhiet do",
+     "19",
+     "Lanh"
+    ],
+    [
+     "số dư (nghìn)",
+     "1000",
+     "Du dung",
+     "100",
+     "Can tiet kiem",
+     "Sap het",
+     "So du",
+     "100",
+     "Can tiet kiem"
+    ]
+   ],
+   "task": "Hỏi {{what}}. Dùng switch expression với relational pattern (`>=`, `<`, `and`) để xếp: `>= {{c1}}` → `{{l1}}`; `>= {{c2}} and < {{c1}}` → `{{l2}}`; `>= 0 and < {{c2}}` → `{{l3}}`; còn lại → `Khong hop le`.",
+   "solution": "Console.Write(\"{{p}}: \");\nint x = int.Parse(Console.ReadLine());\nstring kq = x switch\n{\n    >= {{c1}} => \"{{l1}}\",\n    >= {{c2}} and < {{c1}} => \"{{l2}}\",\n    >= 0 and < {{c2}} => \"{{l3}}\",\n    _ => \"Khong hop le\"\n};\nConsole.WriteLine(kq);",
+   "expect": "{{p}}: [[{{v}}]]\n{{res}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15c.4",
+   "type": "code",
+   "needs": [
+    "t15c"
+   ],
+   "lesson": "t15c",
+   "mix": false,
+   "title": "Property pattern: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Các nhánh xét từ trên xuống — đối tượng thỏa cả hai điều kiện sẽ rơi vào nhánh đầu."
+   ],
+   "vars": [
+    "what",
+    "R",
+    "p1",
+    "p2",
+    "fn",
+    "t",
+    "l1",
+    "s",
+    "l2",
+    "l3",
+    "r1",
+    "r2",
+    "r3",
+    "newsC"
+   ],
+   "vals": [
+    [
+     "phí giao hàng",
+     "DonHang",
+     "ThanhPho",
+     "TongTien",
+     "PhiShip",
+     "500",
+     "Mien phi",
+     "TPHCM",
+     "15k",
+     "30k",
+     "HaNoi/600: Mien phi",
+     "TPHCM/200: 15k",
+     "DaNang/100: 30k",
+     "new DonHang(\"HaNoi\", 600), new DonHang(\"TPHCM\", 200), new DonHang(\"DaNang\", 100)"
+    ],
+    [
+     "ưu đãi thành viên",
+     "KhachHang",
+     "Hang",
+     "Diem",
+     "UuDai",
+     "5000",
+     "Giam 20%",
+     "Vang",
+     "Giam 10%",
+     "Khong giam",
+     "Bac/6000: Giam 20%",
+     "Vang/3000: Giam 10%",
+     "Thuong/100: Khong giam",
+     "new KhachHang(\"Bac\", 6000), new KhachHang(\"Vang\", 3000), new KhachHang(\"Thuong\", 100)"
+    ],
+    [
+     "xếp lớp",
+     "HocVien",
+     "Lop",
+     "Diem",
+     "XepLop",
+     "90",
+     "Lop tai nang",
+     "CS01",
+     "Lop chinh",
+     "Lop thuong",
+     "CS02/95: Lop tai nang",
+     "CS01/70: Lop chinh",
+     "CS03/60: Lop thuong",
+     "new HocVien(\"CS02\", 95), new HocVien(\"CS01\", 70), new HocVien(\"CS03\", 60)"
+    ],
+    [
+     "cảnh báo kho",
+     "MatHang",
+     "Loai",
+     "Ton",
+     "CanhBao",
+     "100",
+     "Du hang",
+     "TuoiSong",
+     "Nhap gap",
+     "Theo doi",
+     "Kho/150: Du hang",
+     "TuoiSong/20: Nhap gap",
+     "DoHop/30: Theo doi",
+     "new MatHang(\"Kho\", 150), new MatHang(\"TuoiSong\", 20), new MatHang(\"DoHop\", 30)"
+    ],
+    [
+     "phân luồng xe",
+     "Xe",
+     "Loai",
+     "TaiTrong",
+     "Lan",
+     "10",
+     "Lan xe tai",
+     "Buyt",
+     "Lan buyt",
+     "Lan hon hop",
+     "Tai/15: Lan xe tai",
+     "Buyt/8: Lan buyt",
+     "Con/2: Lan hon hop",
+     "new Xe(\"Tai\", 15), new Xe(\"Buyt\", 8), new Xe(\"Con\", 2)"
+    ],
+    [
+     "ưu tiên ticket",
+     "Ticket",
+     "KhachHang",
+     "MucDo",
+     "UuTien",
+     "8",
+     "Xu ly ngay",
+     "VIP",
+     "Trong 1 gio",
+     "Trong ngay",
+     "Thuong/9: Xu ly ngay",
+     "VIP/3: Trong 1 gio",
+     "Thuong/2: Trong ngay",
+     "new Ticket(\"Thuong\", 9), new Ticket(\"VIP\", 3), new Ticket(\"Thuong\", 2)"
+    ],
+    [
+     "thưởng nhân viên",
+     "NhanVien",
+     "PhongBan",
+     "KPI",
+     "Thuong",
+     "95",
+     "Thuong lon",
+     "Sales",
+     "Thuong doanh so",
+     "Thuong co ban",
+     "IT/97: Thuong lon",
+     "Sales/80: Thuong doanh so",
+     "HR/70: Thuong co ban",
+     "new NhanVien(\"IT\", 97), new NhanVien(\"Sales\", 80), new NhanVien(\"HR\", 70)"
+    ]
+   ],
+   "task": "`record {{R}}(string {{p1}}, int {{p2}});` Hàm `static string {{fn}}({{R}} x)` dùng switch với property pattern: `{ {{p2}}: >= {{t}} }` → `{{l1}}`; `{ {{p1}}: \"{{s}}\" }` → `{{l2}}`; `_` → `{{l3}}`. In kết quả cho 3 đối tượng.",
+   "solution": "{{R}}[] ds = { {{newsC}} };\nforeach (var x in ds) Console.WriteLine($\"{x.{{p1}}}/{x.{{p2}}}: {{{fn}}(x)}\");\n\nstatic string {{fn}}({{R}} x) => x switch\n{\n    { {{p2}}: >= {{t}} } => \"{{l1}}\",\n    { {{p1}}: \"{{s}}\" } => \"{{l2}}\",\n    _ => \"{{l3}}\"\n};\n\nrecord {{R}}(string {{p1}}, int {{p2}});",
+   "expect": "{{r1}}\n{{r2}}\n{{r3}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15c.5",
+   "type": "code",
+   "needs": [
+    "t15c"
+   ],
+   "lesson": "t15c",
+   "mix": false,
+   "title": "Số có thể rỗng int?: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "`foreach (int? x in ds) { Console.Write($\"{x ?? -1} \"); if (x.HasValue) { dem++; tong += x.Value; } }`"
+   ],
+   "vars": [
+    "what",
+    "arr",
+    "show",
+    "n",
+    "s"
+   ],
+   "vals": [
+    [
+     "điểm các bài (bài chưa chấm là null)",
+     "8, null, 7, 9, null",
+     "8 -1 7 9 -1",
+     "3",
+     "24"
+    ],
+    [
+     "số bước 5 ngày",
+     "8200, 10500, null, 12000, 9100",
+     "8200 10500 -1 12000 9100",
+     "4",
+     "39800"
+    ],
+    [
+     "nhiệt độ đo được",
+     "null, 31, 33, null, 29",
+     "-1 31 33 -1 29",
+     "3",
+     "93"
+    ],
+    [
+     "doanh thu chi nhánh",
+     "320, null, null, 505",
+     "320 -1 -1 505",
+     "2",
+     "825"
+    ],
+    [
+     "số khách các bàn",
+     "4, 2, null, 6",
+     "4 2 -1 6",
+     "3",
+     "12"
+    ],
+    [
+     "cân nặng hàng tuần",
+     "72, 71, null, 70, 69",
+     "72 71 -1 70 69",
+     "4",
+     "282"
+    ],
+    [
+     "lượt xem video",
+     "null, 3200, 980, null",
+     "-1 3200 980 -1",
+     "2",
+     "4180"
+    ]
+   ],
+   "task": "Mảng `int?[] ds = { {{arr}} };` ({{what}}, `null` là chưa có dữ liệu). Đếm số ô có dữ liệu (`HasValue`), tính tổng các ô có dữ liệu, và in từng ô với `?? -1` cho ô trống.",
+   "solution": "int?[] ds = { {{arr}} };\nint dem = 0, tong = 0;\nforeach (int? x in ds)\n{\n    Console.Write($\"{x ?? -1} \");\n    if (x.HasValue)\n    {\n        dem++;\n        tong += x.Value;\n    }\n}\nConsole.WriteLine();\nConsole.WriteLine($\"Co du lieu: {dem}\");\nConsole.WriteLine($\"Tong: {tong}\");",
+   "expect": "{{show}}\nCo du lieu: {{n}}\nTong: {{s}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15c.6",
+   "type": "fix",
+   "needs": [
+    "t15c"
+   ],
+   "lesson": "t15c",
+   "mix": false,
+   "title": "Sửa lỗi NullReferenceException: {{what}}",
+   "difficulty": 1,
+   "hints": [
+    "`{{v}}?.ToUpper() ?? \"{{show}}\"`"
+   ],
+   "vars": [
+    "what",
+    "show",
+    "label",
+    "v"
+   ],
+   "vals": [
+    [
+     "hiển thị tên người dùng",
+     "KHACH",
+     "Xin chao",
+     "ten"
+    ],
+    [
+     "in mã giảm giá",
+     "KHONG CO",
+     "Ma",
+     "maGiam"
+    ],
+    [
+     "in ghi chú",
+     "(TRONG)",
+     "Ghi chu",
+     "ghiChu"
+    ],
+    [
+     "in tên thành phố",
+     "CHUA RO",
+     "Thanh pho",
+     "thanhPho"
+    ],
+    [
+     "in tên công ty",
+     "TU DO",
+     "Cong ty",
+     "congTy"
+    ],
+    [
+     "in biệt danh",
+     "CHUA DAT",
+     "Biet danh",
+     "bietDanh"
+    ],
+    [
+     "in tên sản phẩm",
+     "CHUA CHON",
+     "San pham",
+     "sanPham"
+    ]
+   ],
+   "task": "Chương trình {{what}} bị crash `NullReferenceException` vì biến có thể là `null`. Sửa dòng in bằng `?.` và `??` để in `{{show}}` khi chưa có dữ liệu.",
+   "starter": "string? {{v}} = null;\nConsole.WriteLine($\"{{label}}: {{{v}}.ToUpper()}\");",
+   "solution": "string? {{v}} = null;\nConsole.WriteLine($\"{{label}}: {{{v}}?.ToUpper() ?? \"{{show}}\"}\");",
+   "expect": "{{label}}: {{show}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15c.7",
+   "type": "code",
+   "needs": [
+    "t15c"
+   ],
+   "lesson": "t15c",
+   "mix": false,
+   "title": "Pattern and/or: {{what}}",
+   "difficulty": 2,
+   "hints": [
+    "Ví dụ: `x is >= 1 and <= 5`, `x is 0 or 6`."
+   ],
+   "vars": [
+    "what",
+    "arr",
+    "l1",
+    "pat",
+    "l2",
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+   ],
+   "vals": [
+    [
+     "ngày trong tuần (0 = CN, 6 = T7)",
+     "0, 3, 6, 5",
+     "Cuoi tuan",
+     "0 or 6",
+     "Ngay thuong",
+     "0: Cuoi tuan",
+     "3: Ngay thuong",
+     "6: Cuoi tuan",
+     "5: Ngay thuong"
+    ],
+    [
+     "điểm đánh giá",
+     "3, 5, 1, 4",
+     "Hai long",
+     ">= 4 and <= 5",
+     "Chua hai long",
+     "3: Chua hai long",
+     "5: Hai long",
+     "1: Chua hai long",
+     "4: Hai long"
+    ],
+    [
+     "giờ",
+     "7, 12, 18, 23",
+     "Gio hanh chinh",
+     ">= 8 and < 17",
+     "Ngoai gio",
+     "7: Ngoai gio",
+     "12: Gio hanh chinh",
+     "18: Ngoai gio",
+     "23: Ngoai gio"
+    ],
+    [
+     "tháng",
+     "1, 6, 12, 2",
+     "Mua dong",
+     "12 or 1 or 2",
+     "Mua khac",
+     "1: Mua dong",
+     "6: Mua khac",
+     "12: Mua dong",
+     "2: Mua dong"
+    ],
+    [
+     "tuổi",
+     "5, 15, 30, 70",
+     "Mien phi ve",
+     "< 6 or >= 65",
+     "Mua ve",
+     "5: Mien phi ve",
+     "15: Mua ve",
+     "30: Mua ve",
+     "70: Mien phi ve"
+    ],
+    [
+     "nhiệt độ",
+     "-2, 15, 37, 40",
+     "Canh bao",
+     "< 0 or > 38",
+     "Binh thuong",
+     "-2: Canh bao",
+     "15: Binh thuong",
+     "37: Binh thuong",
+     "40: Canh bao"
+    ],
+    [
+     "số tầng",
+     "1, 13, 4, 7",
+     "Tang kieng",
+     "4 or 13",
+     "Tang thuong",
+     "1: Tang thuong",
+     "13: Tang kieng",
+     "4: Tang kieng",
+     "7: Tang thuong"
+    ]
+   ],
+   "task": "Mảng {{what}} `{ {{arr}} }`. Với mỗi số, dùng `is` kết hợp `and`/`or` để in `{{l1}}` nếu `x is {{pat}}`, ngược lại `{{l2}}`.",
+   "solution": "int[] ds = { {{arr}} };\nforeach (int x in ds)\n{\n    Console.WriteLine(x is {{pat}} ? $\"{x}: {{l1}}\" : $\"{x}: {{l2}}\");\n}",
+   "expect": "{{o1}}\n{{o2}}\n{{o3}}\n{{o4}}",
+   "pasteCheck": true
+  },
+  {
+   "id": "r15x.1",
+   "type": "code",
+   "needs": [
+    "t14b",
+    "t15a",
+    "t15b",
+    "t15c"
+   ],
+   "lesson": "t15c",
+   "mix": true,
+   "title": "Tổng hợp L15 · Theo dõi đơn {{shop}}",
+   "difficulty": 3,
+   "hints": [
+    "`ds.FirstOrDefault(d => d is { TrangThai: TrangThai.DangGiao, Tien: >= {{t}} })?.Ma ?? \"khong co\"`"
+   ],
+   "vars": [
+    "shop",
+    "data_t",
+    "t",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "sum",
+    "big",
+    "newsC"
+   ],
+   "vals": [
+    [
+     "Cafe Gio",
+     "D1 150 DaGiao (null); D2 320 DangGiao Goi truoc; D3 90 DaGiao It da; D4 250 DaHuy (null)",
+     "200",
+     "D1: DaGiao - khong ghi chu",
+     "D2: DangGiao - Goi truoc",
+     "D3: DaGiao - It da",
+     "D4: DaHuy - khong ghi chu",
+     "240",
+     "D2",
+     "new Don(\"D1\", 150, TrangThai.DaGiao, null), new Don(\"D2\", 320, TrangThai.DangGiao, \"Goi truoc\"), new Don(\"D3\", 90, TrangThai.DaGiao, \"It da\"), new Don(\"D4\", 250, TrangThai.DaHuy, null)"
+    ],
+    [
+     "Nha sach",
+     "S1 450 DangGiao (null); S2 180 DaGiao Boc qua; S3 620 DangGiao Giao gio HC; S4 99 DaGiao (null)",
+     "500",
+     "S1: DangGiao - khong ghi chu",
+     "S2: DaGiao - Boc qua",
+     "S3: DangGiao - Giao gio HC",
+     "S4: DaGiao - khong ghi chu",
+     "279",
+     "S3",
+     "new Don(\"S1\", 450, TrangThai.DangGiao, null), new Don(\"S2\", 180, TrangThai.DaGiao, \"Boc qua\"), new Don(\"S3\", 620, TrangThai.DangGiao, \"Giao gio HC\"), new Don(\"S4\", 99, TrangThai.DaGiao, null)"
+    ],
+    [
+     "Dien may",
+     "E1 12500 DaGiao (null); E2 890 DangGiao (null); E3 3200 ChoXuLy Kiem tra kho; E4 450 DaGiao Lap dat",
+     "5000",
+     "E1: DaGiao - khong ghi chu",
+     "E2: DangGiao - khong ghi chu",
+     "E3: ChoXuLy - Kiem tra kho",
+     "E4: DaGiao - Lap dat",
+     "12950",
+     "khong co",
+     "new Don(\"E1\", 12500, TrangThai.DaGiao, null), new Don(\"E2\", 890, TrangThai.DangGiao, null), new Don(\"E3\", 3200, TrangThai.ChoXuLy, \"Kiem tra kho\"), new Don(\"E4\", 450, TrangThai.DaGiao, \"Lap dat\")"
+    ],
+    [
+     "Thoi trang",
+     "F1 299 DangGiao (null); F2 149 DaGiao Doi size; F3 450 DaHuy (null); F4 89 ChoXuLy (null)",
+     "300",
+     "F1: DangGiao - khong ghi chu",
+     "F2: DaGiao - Doi size",
+     "F3: DaHuy - khong ghi chu",
+     "F4: ChoXuLy - khong ghi chu",
+     "149",
+     "khong co",
+     "new Don(\"F1\", 299, TrangThai.DangGiao, null), new Don(\"F2\", 149, TrangThai.DaGiao, \"Doi size\"), new Don(\"F3\", 450, TrangThai.DaHuy, null), new Don(\"F4\", 89, TrangThai.ChoXuLy, null)"
+    ],
+    [
+     "Tap hoa",
+     "T1 85 DaGiao (null); T2 120 DangGiao Goi cong; T3 60 DaGiao (null); T4 200 DangGiao (null)",
+     "100",
+     "T1: DaGiao - khong ghi chu",
+     "T2: DangGiao - Goi cong",
+     "T3: DaGiao - khong ghi chu",
+     "T4: DangGiao - khong ghi chu",
+     "145",
+     "T2",
+     "new Don(\"T1\", 85, TrangThai.DaGiao, null), new Don(\"T2\", 120, TrangThai.DangGiao, \"Goi cong\"), new Don(\"T3\", 60, TrangThai.DaGiao, null), new Don(\"T4\", 200, TrangThai.DangGiao, null)"
+    ],
+    [
+     "Hoa tuoi",
+     "H1 350 DangGiao Kem thiep; H2 500 DaGiao (null); H3 420 DangGiao (null); H4 180 DaGiao Giao sang",
+     "400",
+     "H1: DangGiao - Kem thiep",
+     "H2: DaGiao - khong ghi chu",
+     "H3: DangGiao - khong ghi chu",
+     "H4: DaGiao - Giao sang",
+     "680",
+     "H3",
+     "new Don(\"H1\", 350, TrangThai.DangGiao, \"Kem thiep\"), new Don(\"H2\", 500, TrangThai.DaGiao, null), new Don(\"H3\", 420, TrangThai.DangGiao, null), new Don(\"H4\", 180, TrangThai.DaGiao, \"Giao sang\")"
+    ],
+    [
+     "Banh ngot",
+     "B1 320 ChoXuLy Viet chu; B2 120 DaGiao (null); B3 90 DangGiao (null); B4 210 DaGiao (null)",
+     "250",
+     "B1: ChoXuLy - Viet chu",
+     "B2: DaGiao - khong ghi chu",
+     "B3: DangGiao - khong ghi chu",
+     "B4: DaGiao - khong ghi chu",
+     "330",
+     "khong co",
+     "new Don(\"B1\", 320, TrangThai.ChoXuLy, \"Viet chu\"), new Don(\"B2\", 120, TrangThai.DaGiao, null), new Don(\"B3\", 90, TrangThai.DangGiao, null), new Don(\"B4\", 210, TrangThai.DaGiao, null)"
+    ]
+   ],
+   "task": "Cửa hàng {{shop}}:\n- `enum TrangThai { ChoXuLy, DangGiao, DaGiao, DaHuy }`\n- `record Don(string Ma, int Tien, TrangThai TrangThai, string? GhiChu);`\nDữ liệu: {{data_t}}. In:\n1. Mỗi đơn: `<Ma>: <TrangThai> - <GhiChu ?? \"khong ghi chu\">`\n2. Tổng tiền các đơn `DaGiao` (LINQ)\n3. Đơn đầu tiên khớp property pattern `{ TrangThai: TrangThai.DangGiao, Tien: >= {{t}} }` (dùng `FirstOrDefault`, in `?.Ma ?? \"khong co\"`)",
+   "solution": "var ds = new List<Don> { {{newsC}} };\nforeach (var d in ds) Console.WriteLine($\"{d.Ma}: {d.TrangThai} - {d.GhiChu ?? \"khong ghi chu\"}\");\nConsole.WriteLine($\"Da giao: {ds.Where(d => d.TrangThai == TrangThai.DaGiao).Sum(d => d.Tien)}\");\nConsole.WriteLine($\"Don lon dang giao: {ds.FirstOrDefault(d => d is { TrangThai: TrangThai.DangGiao, Tien: >= {{t}} })?.Ma ?? \"khong co\"}\");\n\nenum TrangThai { ChoXuLy, DangGiao, DaGiao, DaHuy }\nrecord Don(string Ma, int Tien, TrangThai TrangThai, string? GhiChu);",
+   "expect": "{{l1}}\n{{l2}}\n{{l3}}\n{{l4}}\nDa giao: {{sum}}\nDon lon dang giao: {{big}}",
+   "pasteCheck": true
   }
  ]
 }
