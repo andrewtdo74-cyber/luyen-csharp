@@ -37,4 +37,4 @@ Video bài giảng Level 0 · Bài 2 "Cài công cụ trên Windows" của khóa
 ## Delivered (2026-12-10)
 
 - Render: `renders/bai-0-2-cai-cong-cu-tren-windows.mp4` — 7:53, 1920×1080, 30 fps, có giọng, 18 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/u-ZvTvPiI9A (đã gắn dashboard 2026-12-11)
