@@ -1,0 +1,526 @@
+# Level 5 - Re nhanh: t5a (if/else, so sanh, && || !), t5b (switch, switch expression, toan tu ba ngoi)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r5a.1 | code | t5a | Phân loại theo mốc: {{what}} | 1
+TASK:
+Hỏi {{what}} (số nguyên) rồi phân loại bằng `if / else if / else`:
+- từ `{{c1}}` trở lên: `{{l1}}`
+- từ `{{c2}}` trở lên: `{{l2}}`
+- từ `{{c3}}` trở lên: `{{l3}}`
+- còn lại: `{{l4}}`
+EXPECT:
+{{p}}: [[{{v}}]]
+Ket qua: {{res}}
+HINT:
+Xét từ mốc **cao nhất** xuống: nhánh đúng đầu tiên sẽ được chọn.
+SOL:
+Console.Write("{{p}}: ");
+int x = int.Parse(Console.ReadLine());
+string kq;
+if (x >= {{c1}})
+{
+    kq = "{{l1}}";
+}
+else if (x >= {{c2}})
+{
+    kq = "{{l2}}";
+}
+else if (x >= {{c3}})
+{
+    kq = "{{l3}}";
+}
+else
+{
+    kq = "{{l4}}";
+}
+Console.WriteLine($"Ket qua: {kq}");
+VARS: what ;; c1 ;; l1 ;; c2 ;; l2 ;; c3 ;; l3 ;; l4 ;; p ;; v ;; res
+VAL: điểm thi (thang 100) ;; 85 ;; Gioi ;; 70 ;; Kha ;; 50 ;; Trung binh ;; Yeu ;; Diem ;; 73 ;; Kha
+VAL: điểm tích lũy thành viên ;; 5000 ;; Kim cuong ;; 2000 ;; Vang ;; 500 ;; Bac ;; Thuong ;; Diem tich luy ;; 2600 ;; Vang
+VAL: chỉ số chất lượng không khí AQI ;; 200 ;; Rat xau ;; 150 ;; Xau ;; 100 ;; Kem ;; Tot ;; AQI ;; 164 ;; Xau
+VAL: phần trăm pin ;; 80 ;; Day ;; 40 ;; Binh thuong ;; 15 ;; Yeu ;; Can sac ngay ;; Pin (%) ;; 9 ;; Can sac ngay
+VAL: số bước chân trong ngày ;; 12000 ;; Xuat sac ;; 8000 ;; Tot ;; 4000 ;; Tam on ;; Qua it ;; So buoc ;; 8000 ;; Tot
+VAL: tốc độ mạng (Mbps) ;; 100 ;; Rat nhanh ;; 50 ;; Nhanh ;; 10 ;; Cham ;; Rat cham ;; Toc do ;; 35 ;; Cham
+VAL: nhiệt độ ngoài trời ;; 35 ;; Nang nong ;; 28 ;; Am ap ;; 20 ;; Mat me ;; Lanh ;; Nhiet do ;; 19 ;; Lanh
+VAL: số giờ ngủ ;; 9 ;; Ngu nhieu ;; 7 ;; Du giac ;; 5 ;; Hoi thieu ;; Thieu ngu ;; So gio ngu ;; 6 ;; Hoi thieu
+--- DRILL r5a.2 | code | t5a | Chẵn lẻ, âm dương: {{what}} | 1
+TASK:
+Hỏi {{what}}. In số đó **chẵn hay lẻ**, và **dương, âm hay bằng 0** (hai câu `if` riêng).
+EXPECT:
+{{p}}: [[{{v}}]]
+{{v}} la so {{pl}}
+{{v}} la so {{sign}}
+HINT:
+Chẵn khi `x % 2 == 0`.
+HINT:
+Ba trường hợp dấu: `> 0`, `< 0`, còn lại là 0.
+SOL:
+Console.Write("{{p}}: ");
+int x = int.Parse(Console.ReadLine());
+if (x % 2 == 0)
+    Console.WriteLine($"{x} la so chan");
+else
+    Console.WriteLine($"{x} la so le");
+if (x > 0)
+    Console.WriteLine($"{x} la so duong");
+else if (x < 0)
+    Console.WriteLine($"{x} la so am");
+else
+    Console.WriteLine($"{x} la so khong");
+VARS: what ;; p ;; v ;; pl ;; sign
+VAL: nhiệt độ lúc nửa đêm ;; Nhiet do ;; -7 ;; le ;; am
+VAL: số dư tài khoản (nghìn) ;; So du ;; 1250 ;; chan ;; duong
+VAL: lãi/lỗ hôm nay (nghìn) ;; Lai lo ;; -340 ;; chan ;; am
+VAL: số tầng thang máy đang đứng (âm là hầm) ;; Tang ;; -2 ;; chan ;; am
+VAL: chênh lệch điểm ;; Chenh lech ;; 0 ;; chan ;; khong
+VAL: số km còn lại ;; So km ;; 37 ;; le ;; duong
+VAL: độ cao so với mặt biển (m) ;; Do cao ;; -15 ;; le ;; am
+--- DRILL r5a.3 | code | t5a | Đủ điều kiện với &&: {{what}} | 2
+TASK:
+Xét {{what}}: đủ điều kiện khi **{{c1t}} ≥ {{c1}}** **và** **{{c2t}} ≥ {{c2}}**. Hỏi hai giá trị rồi in kết quả.
+EXPECT:
+{{c1t}}: [[{{a}}]]
+{{c2t}}: [[{{b}}]]
+{{res}}
+HINT:
+Ghép hai điều kiện bằng `&&`: `if (a >= {{c1}} && b >= {{c2}})`.
+SOL:
+Console.Write("{{c1t}}: ");
+int a = int.Parse(Console.ReadLine());
+Console.Write("{{c2t}}: ");
+int b = int.Parse(Console.ReadLine());
+if (a >= {{c1}} && b >= {{c2}})
+{
+    Console.WriteLine("{{ok}}");
+}
+else
+{
+    Console.WriteLine("{{no}}");
+}
+VARS: what ;; c1t ;; c1 ;; c2t ;; c2 ;; a ;; b ;; res ;; ok ;; no
+VAL: thi bằng lái xe máy ;; Tuoi ;; 18 ;; Diem ly thuyet ;; 21 ;; 19 ;; 23 ;; Duoc thi thuc hanh ;; Duoc thi thuc hanh ;; Chua du dieu kien
+VAL: vay mua laptop trả góp ;; Tuoi ;; 20 ;; Thu nhap (trieu) ;; 5 ;; 22 ;; 4 ;; Tu choi ho so ;; Duyet ho so ;; Tu choi ho so
+VAL: lên tàu lượn ;; Chieu cao (cm) ;; 140 ;; Tuoi ;; 10 ;; 145 ;; 12 ;; Moi len tau ;; Moi len tau ;; Xin loi, chua du
+VAL: nhận học bổng ;; Diem TB (x10) ;; 80 ;; Diem ren luyen ;; 85 ;; 83 ;; 90 ;; Nhan hoc bong ;; Nhan hoc bong ;; Chua dat
+VAL: miễn phí giao hàng ;; Gia tri don (nghin) ;; 300 ;; So mon ;; 2 ;; 450 ;; 1 ;; Phi giao 30.000d ;; Mien phi giao hang ;; Phi giao 30.000d
+VAL: chạy giải 21 km ;; Tuoi ;; 16 ;; So km da chay thang nay ;; 60 ;; 30 ;; 75 ;; Dang ky thanh cong ;; Dang ky thanh cong ;; Hay luyen them
+VAL: lên hạng nhân viên ;; So nam lam viec ;; 3 ;; Diem KPI ;; 85 ;; 2 ;; 95 ;; Chua duoc len hang ;; Duoc len hang ;; Chua duoc len hang
+--- DRILL r5a.4 | code | t5a | Giảm giá khi đúng một trong hai điều kiện: {{what}} | 2
+TASK:
+{{what}}: được giảm `{{pct}}`% nếu **{{c1t}}** **hoặc** **{{c2t}}**. Hỏi hai giá trị, in giá phải trả (giá gốc `{{price}}`, tính số nguyên).
+EXPECT:
+{{p1}}: [[{{a}}]]
+{{p2}}: [[{{b}}]]
+Phai tra: {{pay}}
+HINT:
+Dùng `||`: chỉ cần một điều kiện đúng.
+HINT:
+Giá sau giảm: `gia - gia * {{pct}} / 100`.
+SOL:
+const int Gia = {{price}};
+Console.Write("{{p1}}: ");
+int a = int.Parse(Console.ReadLine());
+Console.Write("{{p2}}: ");
+int b = int.Parse(Console.ReadLine());
+int phaiTra = Gia;
+if ({{cond}})
+{
+    phaiTra = Gia - Gia * {{pct}} / 100;
+}
+Console.WriteLine($"Phai tra: {phaiTra}");
+VARS: what ;; pct ;; c1t ;; c2t ;; price ;; p1 ;; a ;; p2 ;; b ;; pay ;; cond
+VAL: Vé xem phim ;; 20 ;; tuổi dưới 12 ;; tuổi từ 60 ;; 95000 ;; Tuoi ;; 65 ;; So ve ;; 2 ;; 76000 ;; a < 12 || a >= 60
+VAL: Vé bơi ;; 30 ;; là thứ 2 (ngày = 2) ;; đi từ 4 người ;; 60000 ;; Thu (2-8) ;; 5 ;; So nguoi ;; 4 ;; 42000 ;; a == 2 || b >= 4
+VAL: Gói gym tháng ;; 15 ;; là sinh viên (mã 1) ;; đăng ký từ 6 tháng ;; 500000 ;; Sinh vien (1/0) ;; 0 ;; So thang ;; 3 ;; 500000 ;; a == 1 || b >= 6
+VAL: Đơn cà phê ;; 10 ;; trước 9 giờ ;; mua từ 5 ly ;; 45000 ;; Gio ;; 8 ;; So ly ;; 1 ;; 40500 ;; a < 9 || b >= 5
+VAL: Phòng khách sạn ;; 25 ;; là thứ 2 đến thứ 5 ;; ở từ 3 đêm ;; 800000 ;; Thu (2-8) ;; 7 ;; So dem ;; 1 ;; 800000 ;; (a >= 2 && a <= 5) || b >= 3
+VAL: Khóa học ;; 40 ;; mã giới thiệu 2026 ;; đã học từ 2 khóa ;; 2500000 ;; Ma gioi thieu ;; 1234 ;; So khoa da hoc ;; 3 ;; 1500000 ;; a == 2026 || b >= 2
+VAL: Vé tàu ;; 50 ;; tuổi dưới 6 ;; là thương binh (mã 9) ;; 420000 ;; Tuoi ;; 35 ;; Ma uu tien ;; 0 ;; 420000 ;; a < 6 || b == 9
+--- DRILL r5a.5 | code | t5a | Lớn nhất trong ba: {{what}} | 2
+TASK:
+Hỏi {{what}} của 3 {{who}}. Dùng `if` (không dùng `Math.Max`) để tìm giá trị lớn nhất và in ra.
+EXPECT:
+{{n1}}: [[{{a}}]]
+{{n2}}: [[{{b}}]]
+{{n3}}: [[{{c}}]]
+Cao nhat: {{mx}}
+HINT:
+Đặt `max = a`, rồi `if (b > max) max = b;` và tương tự với `c`.
+SOL:
+Console.Write("{{n1}}: ");
+int a = int.Parse(Console.ReadLine());
+Console.Write("{{n2}}: ");
+int b = int.Parse(Console.ReadLine());
+Console.Write("{{n3}}: ");
+int c = int.Parse(Console.ReadLine());
+int max = a;
+if (b > max) max = b;
+if (c > max) max = c;
+Console.WriteLine($"Cao nhat: {max}");
+VARS: what ;; who ;; n1 ;; a ;; n2 ;; b ;; n3 ;; c ;; mx
+VAL: điểm ;; ban ;; An ;; 78 ;; Binh ;; 91 ;; Chi ;; 85 ;; 91
+VAL: doanh số ;; chi nhanh ;; Quan 1 ;; 420 ;; Quan 3 ;; 380 ;; Thu Duc ;; 455 ;; 455
+VAL: giá thầu ;; nha thau ;; Cong ty A ;; 1500 ;; Cong ty B ;; 1500 ;; Cong ty C ;; 1320 ;; 1500
+VAL: lượt xem ;; video ;; Video 1 ;; 9800 ;; Video 2 ;; 12400 ;; Video 3 ;; 7300 ;; 12400
+VAL: chiều cao ;; cay ;; Cay bang ;; 1200 ;; Cay phuong ;; 950 ;; Cay sao ;; 2100 ;; 2100
+VAL: số bàn thắng ;; cau thu ;; Quang Hai ;; 7 ;; Tien Linh ;; 11 ;; Van Toan ;; 9 ;; 11
+VAL: nhiệt độ ;; thanh pho ;; Ha Noi ;; 31 ;; Da Nang ;; 34 ;; Can Tho ;; 33 ;; 34
+--- DRILL r5a.6 | fix | t5a | Sửa thứ tự mốc: {{what}} | 2
+TASK:
+Chương trình xếp loại {{what}} chạy được nhưng **luôn ra mốc thấp** vì xét điều kiện sai thứ tự. Sửa lại (giữ nguyên các mốc và nhãn).
+STARTER:
+Console.Write("{{p}}: ");
+int x = int.Parse(Console.ReadLine());
+if (x >= {{c3}})
+    Console.WriteLine("{{l3}}");
+else if (x >= {{c2}})
+    Console.WriteLine("{{l2}}");
+else if (x >= {{c1}})
+    Console.WriteLine("{{l1}}");
+else
+    Console.WriteLine("{{l4}}");
+EXPECT:
+{{p}}: [[{{v}}]]
+{{res}}
+HINT:
+Các nhánh xét từ trên xuống, gặp nhánh đúng đầu tiên là dừng. Mốc nào phải xét trước?
+SOL:
+Console.Write("{{p}}: ");
+int x = int.Parse(Console.ReadLine());
+if (x >= {{c1}})
+    Console.WriteLine("{{l1}}");
+else if (x >= {{c2}})
+    Console.WriteLine("{{l2}}");
+else if (x >= {{c3}})
+    Console.WriteLine("{{l3}}");
+else
+    Console.WriteLine("{{l4}}");
+VARS: what ;; p ;; v ;; res ;; c1 ;; l1 ;; c2 ;; l2 ;; c3 ;; l3 ;; l4
+VAL: hạng thẻ tín dụng ;; Chi tieu (trieu) ;; 150 ;; Gold ;; 200 ;; Platinum ;; 100 ;; Gold ;; 30 ;; Classic ;; Chua xep hang
+VAL: huy chương ;; Diem ;; 95 ;; Vang ;; 90 ;; Vang ;; 80 ;; Bac ;; 70 ;; Dong ;; Khong co
+VAL: mức thưởng Tết ;; So thang lam ;; 8 ;; Nua thang ;; 12 ;; 1 thang luong ;; 6 ;; Nua thang ;; 3 ;; 1 trieu ;; Qua Tet
+VAL: cấp độ game ;; Kinh nghiem ;; 12500 ;; Huyen thoai ;; 10000 ;; Huyen thoai ;; 5000 ;; Cao thu ;; 1000 ;; Tap su ;; Moi choi
+VAL: mức phí ship ;; Khoang cach (km) ;; 12 ;; 30.000d ;; 20 ;; 50.000d ;; 10 ;; 30.000d ;; 3 ;; 15.000d ;; Mien phi
+VAL: xếp loại sức bền ;; So cai hit dat ;; 27 ;; Tot ;; 40 ;; Xuat sac ;; 25 ;; Tot ;; 10 ;; Dat ;; Can co gang
+VAL: cảnh báo mực nước ;; Muc nuoc (cm) ;; 320 ;; Bao dong 2 ;; 350 ;; Bao dong 3 ;; 300 ;; Bao dong 2 ;; 250 ;; Bao dong 1 ;; Binh thuong
+--- DRILL r5a.7 | code | t5a | Phí vận chuyển theo bậc: {{what}} | 2
+TASK:
+{{what}}: hỏi giá trị đơn hàng (nghìn đồng). Phí ship: dưới `{{x}}` → `{{f1}}`; từ `{{x}}` đến dưới `{{y}}` → `{{f2}}`; từ `{{y}}` trở lên → miễn phí. In phí và tổng phải trả.
+EXPECT:
+Gia tri don: [[{{v}}]]
+Phi ship: {{fee}}
+Tong: {{tot}}
+HINT:
+`if (don < {{x}}) ... else if (don < {{y}}) ... else ...`
+SOL:
+Console.Write("Gia tri don: ");
+int don = int.Parse(Console.ReadLine());
+int phi;
+if (don < {{x}})
+    phi = {{f1}};
+else if (don < {{y}})
+    phi = {{f2}};
+else
+    phi = 0;
+Console.WriteLine($"Phi ship: {phi}");
+Console.WriteLine($"Tong: {don + phi}");
+VARS: what ;; x ;; f1 ;; y ;; f2 ;; v ;; fee ;; tot
+VAL: Shop quần áo ;; 200 ;; 35 ;; 500 ;; 20 ;; 350 ;; 20 ;; 370
+VAL: Tiệm sách ;; 150 ;; 25 ;; 300 ;; 15 ;; 90 ;; 25 ;; 115
+VAL: Siêu thị online ;; 300 ;; 40 ;; 700 ;; 20 ;; 720 ;; 0 ;; 720
+VAL: Cửa hàng điện máy ;; 1000 ;; 100 ;; 3000 ;; 50 ;; 2500 ;; 50 ;; 2550
+VAL: Tiệm bánh ;; 100 ;; 20 ;; 250 ;; 10 ;; 250 ;; 0 ;; 250
+VAL: Nhà thuốc ;; 80 ;; 15 ;; 200 ;; 8 ;; 79 ;; 15 ;; 94
+VAL: Shop mỹ phẩm ;; 250 ;; 30 ;; 600 ;; 15 ;; 600 ;; 0 ;; 600
+--- DRILL r5a.8 | code | t5a | Năm nhuận: {{what}} | 2
+TASK:
+{{what}}: hỏi năm. Năm nhuận khi **chia hết cho 4 nhưng không chia hết cho 100**, **hoặc** chia hết cho 400. In năm đó có bao nhiêu ngày.
+EXPECT:
+Nam: [[{{y}}]]
+{{y}} co {{d}} ngay
+HINT:
+`(y % 4 == 0 && y % 100 != 0) || y % 400 == 0`
+SOL:
+Console.Write("Nam: ");
+int y = int.Parse(Console.ReadLine());
+bool nhuan = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+if (nhuan)
+    Console.WriteLine($"{y} co 366 ngay");
+else
+    Console.WriteLine($"{y} co 365 ngay");
+VARS: what ;; y ;; d
+VAL: Lịch đặt phòng ;; 2028 ;; 366
+VAL: Kế hoạch năm ;; 2100 ;; 365
+VAL: Lịch sử ;; 2000 ;; 366
+VAL: Năm tốt nghiệp ;; 2026 ;; 365
+VAL: Năm sinh của bố ;; 1964 ;; 366
+VAL: Năm Olympic ;; 2032 ;; 366
+VAL: Năm thế kỷ ;; 1900 ;; 365
+--- DRILL r5b.1 | code | t5b | Menu chọn số: {{what}} | 1
+TASK:
+Hiện menu {{what}} rồi hỏi lựa chọn. Dùng `switch` (có `case 1:` ... `default:`) để in món đã chọn; chọn số khác in `Lua chon khong hop le`.
+EXPECT:
+1. {{a}}
+2. {{b}}
+3. {{c}}
+Chon: [[{{v}}]]
+{{res}}
+HINT:
+Mỗi `case` kết thúc bằng `break;`.
+SOL:
+Console.WriteLine("1. {{a}}");
+Console.WriteLine("2. {{b}}");
+Console.WriteLine("3. {{c}}");
+Console.Write("Chon: ");
+int chon = int.Parse(Console.ReadLine());
+switch (chon)
+{
+    case 1: Console.WriteLine("Ban chon: {{a}}"); break;
+    case 2: Console.WriteLine("Ban chon: {{b}}"); break;
+    case 3: Console.WriteLine("Ban chon: {{c}}"); break;
+    default: Console.WriteLine("Lua chon khong hop le"); break;
+}
+VARS: what ;; a ;; b ;; c ;; v ;; res
+VAL: đồ uống ;; Ca phe ;; Tra dao ;; Sinh to bo ;; 2 ;; Ban chon: Tra dao
+VAL: phương thức thanh toán ;; Tien mat ;; The ngan hang ;; Vi dien tu ;; 3 ;; Ban chon: Vi dien tu
+VAL: ngôn ngữ ;; Tieng Viet ;; English ;; Nihongo ;; 1 ;; Ban chon: Tieng Viet
+VAL: loại vé ;; Ve thuong ;; Ve VIP ;; Ve doi ;; 5 ;; Lua chon khong hop le
+VAL: size áo ;; Size S ;; Size M ;; Size L ;; 2 ;; Ban chon: Size M
+VAL: chế độ chơi ;; De ;; Trung binh ;; Kho ;; 3 ;; Ban chon: Kho
+VAL: phòng ban ;; Ke toan ;; Nhan su ;; Ky thuat ;; 0 ;; Lua chon khong hop le
+VAL: điểm đến ;; Da Lat ;; Nha Trang ;; Phu Quoc ;; 1 ;; Ban chon: Da Lat
+--- DRILL r5b.2 | code | t5b | Switch expression: {{what}} | 2
+TASK:
+Hỏi {{what}} (một chữ cái in hoa). Dùng **switch expression** (`=>`, `_` cho mặc định) để đổi ra ý nghĩa rồi in.
+EXPECT:
+{{p}}: [[{{v}}]]
+{{res}}
+HINT:
+`string kq = ma switch { "{{k1}}" => "{{m1}}", ..., _ => "{{md}}" };`
+SOL:
+Console.Write("{{p}}: ");
+string ma = Console.ReadLine();
+string kq = ma switch
+{
+    "{{k1}}" => "{{m1}}",
+    "{{k2}}" => "{{m2}}",
+    "{{k3}}" => "{{m3}}",
+    _ => "{{md}}"
+};
+Console.WriteLine(kq);
+VARS: what ;; p ;; v ;; res ;; k1 ;; m1 ;; k2 ;; m2 ;; k3 ;; m3 ;; md
+VAL: hạng ghế máy bay ;; Hang ghe ;; C ;; Thuong gia ;; F ;; Hang nhat ;; C ;; Thuong gia ;; Y ;; Pho thong ;; Khong ro hang
+VAL: loại phòng ;; Loai phong ;; F ;; Phong gia dinh ;; S ;; Phong don ;; D ;; Phong doi ;; F ;; Phong gia dinh ;; Khong co loai nay
+VAL: xếp loại ;; Xep loai ;; D ;; Can lam lai ;; A ;; Xuat sac ;; B ;; Kha ;; C ;; Dat ;; Can lam lai
+VAL: trạng thái đơn ;; Trang thai ;; S ;; Dang giao ;; P ;; Dang xu ly ;; S ;; Dang giao ;; D ;; Da giao ;; Ma khong hop le
+VAL: hướng đi ;; Huong ;; E ;; Dong ;; N ;; Bac ;; S ;; Nam ;; E ;; Dong ;; Tay hoac khong ro
+VAL: nhóm máu ;; Nhom mau ;; O ;; Nhom O ;; A ;; Nhom A ;; B ;; Nhom B ;; O ;; Nhom O ;; Nhom AB hoac khac
+VAL: cỡ ly ;; Co ly ;; X ;; Khong co co nay ;; S ;; Nho - 350ml ;; M ;; Vua - 500ml ;; L ;; Lon - 700ml ;; Khong co co nay
+--- DRILL r5b.3 | code | t5b | Toán tử ba ngôi: {{what}} | 1
+TASK:
+Hỏi {{what}}. Dùng **toán tử ba ngôi** `dieuKien ? a : b` (không dùng `if`) để chọn câu và in ra.
+EXPECT:
+{{p}}: [[{{v}}]]
+{{res}}
+HINT:
+`string kq = x {{op}} {{t}} ? "{{yes}}" : "{{no}}";`
+SOL:
+Console.Write("{{p}}: ");
+int x = int.Parse(Console.ReadLine());
+string kq = x {{op}} {{t}} ? "{{yes}}" : "{{no}}";
+Console.WriteLine(kq);
+VARS: what ;; p ;; v ;; res ;; op ;; t ;; yes ;; no
+VAL: điểm thi ;; Diem ;; 48 ;; Rot ;; >= ;; 50 ;; Dau ;; Rot
+VAL: số hàng tồn ;; Ton kho ;; 3 ;; Con hang ;; > ;; 0 ;; Con hang ;; Het hang
+VAL: tuổi ;; Tuoi ;; 17 ;; Tre vi thanh nien ;; >= ;; 18 ;; Nguoi lon ;; Tre vi thanh nien
+VAL: giờ hiện tại ;; Gio ;; 9 ;; Chao buoi sang ;; < ;; 12 ;; Chao buoi sang ;; Chao buoi chieu
+VAL: số dư (nghìn) ;; So du ;; 85 ;; Khong du tien ;; >= ;; 100 ;; Du tien thanh toan ;; Khong du tien
+VAL: tốc độ (km/h) ;; Toc do ;; 72 ;; Qua toc do ;; > ;; 60 ;; Qua toc do ;; Toc do an toan
+VAL: số người đăng ký ;; So nguoi ;; 10 ;; Mo lop ;; >= ;; 10 ;; Mo lop ;; Hoan lop
+--- DRILL r5b.4 | code | t5b | Gộp case: {{what}} | 2
+TASK:
+Hỏi tháng (1–12). Dùng `switch` với **nhiều `case` chung một khối** để in {{what}}.
+EXPECT:
+Thang: [[{{m}}]]
+{{res}}
+HINT:
+`case 1: case 3: case 5: ... Console.WriteLine(...); break;`
+SOL:
+Console.Write("Thang: ");
+int m = int.Parse(Console.ReadLine());
+switch (m)
+{
+    {{cases1}}
+        Console.WriteLine("{{l1}}"); break;
+    {{cases2}}
+        Console.WriteLine("{{l2}}"); break;
+    {{cases3}}
+        Console.WriteLine("{{l3}}"); break;
+    default:
+        Console.WriteLine("Thang khong hop le"); break;
+}
+VARS: what ;; m ;; res ;; cases1 ;; l1 ;; cases2 ;; l2 ;; cases3 ;; l3
+VAL: số ngày của tháng (năm thường) ;; 9 ;; 30 ngay ;; case 1: case 3: case 5: case 7: case 8: case 10: case 12: ;; 31 ngay ;; case 4: case 6: case 9: case 11: ;; 30 ngay ;; case 2: ;; 28 ngay
+VAL: quý của tháng (chỉ quý 1–3) ;; 5 ;; Quy 2 ;; case 1: case 2: case 3: ;; Quy 1 ;; case 4: case 5: case 6: ;; Quy 2 ;; case 7: case 8: case 9: ;; Quy 3
+VAL: mùa ở miền Nam ;; 3 ;; Mua kho nong ;; case 5: case 6: case 7: case 8: case 9: case 10: ;; Mua mua ;; case 11: case 12: case 1: case 2: ;; Mua kho mat ;; case 3: case 4: ;; Mua kho nong
+VAL: học kỳ ;; 7 ;; Nghi he ;; case 9: case 10: case 11: case 12: ;; Hoc ky 1 ;; case 1: case 2: case 3: case 4: case 5: ;; Hoc ky 2 ;; case 6: case 7: case 8: ;; Nghi he
+VAL: mùa du lịch Đà Lạt ;; 1 ;; Mua cao diem ;; case 12: case 1: case 2: case 3: ;; Mua cao diem ;; case 4: case 5: case 6: case 7: case 8: ;; Mua he ;; case 9: case 10: case 11: ;; Mua thap diem
+VAL: mùa cao điểm bán hàng ;; 12 ;; Cao diem Tet ;; case 11: case 12: case 1: ;; Cao diem Tet ;; case 6: case 7: case 8: ;; Cao diem he ;; case 2: case 3: case 4: case 5: case 9: case 10: ;; Binh thuong
+VAL: mùa ở miền Bắc ;; 13 ;; Thang khong hop le ;; case 12: case 1: case 2: ;; Mua dong ;; case 6: case 7: case 8: ;; Mua he ;; case 3: case 4: case 5: case 9: case 10: case 11: ;; Xuan hoac thu
+--- DRILL r5b.5 | code | t5b | Máy tính bằng switch: {{what}} | 2
+TASK:
+{{what}}: hỏi số thứ nhất, phép tính (`+ - * /`) và số thứ hai. Dùng `switch` theo phép tính; phép khác in `Phep tinh khong ho tro`. Phép chia dùng chia nguyên.
+EXPECT:
+So thu nhat: [[{{a}}]]
+Phep tinh: [[{{op}}]]
+So thu hai: [[{{b}}]]
+{{res}}
+HINT:
+Đọc phép tính là `string`: `string op = Console.ReadLine();` rồi `switch (op) { case "+": ... }`.
+SOL:
+Console.Write("So thu nhat: ");
+int a = int.Parse(Console.ReadLine());
+Console.Write("Phep tinh: ");
+string op = Console.ReadLine();
+Console.Write("So thu hai: ");
+int b = int.Parse(Console.ReadLine());
+switch (op)
+{
+    case "+": Console.WriteLine($"{a} + {b} = {a + b}"); break;
+    case "-": Console.WriteLine($"{a} - {b} = {a - b}"); break;
+    case "*": Console.WriteLine($"{a} * {b} = {a * b}"); break;
+    case "/": Console.WriteLine($"{a} / {b} = {a / b}"); break;
+    default: Console.WriteLine("Phep tinh khong ho tro"); break;
+}
+VARS: what ;; a ;; op ;; b ;; res
+VAL: Tính tiền thối ;; 500 ;; - ;; 287 ;; 500 - 287 = 213
+VAL: Tính tổng hóa đơn ;; 125 ;; + ;; 348 ;; 125 + 348 = 473
+VAL: Tính tiền 6 vé ;; 95 ;; * ;; 6 ;; 95 * 6 = 570
+VAL: Chia đều quà ;; 50 ;; / ;; 7 ;; 50 / 7 = 7
+VAL: Thử phép lũy thừa ;; 2 ;; ^ ;; 8 ;; Phep tinh khong ho tro
+VAL: Tính diện tích ;; 24 ;; * ;; 15 ;; 24 * 15 = 360
+VAL: Chia nhóm ;; 100 ;; / ;; 12 ;; 100 / 12 = 8
+--- DRILL r5b.6 | fix | t5b | Sửa switch thiếu break: {{what}} | 1
+TASK:
+Chương trình đổi mã {{what}} không chạy được: Rider báo lỗi "Control cannot fall through". Sửa để chạy đúng.
+STARTER:
+Console.Write("Ma: ");
+int ma = int.Parse(Console.ReadLine());
+switch (ma)
+{
+    case 1:
+        Console.WriteLine("{{a}}");
+    case 2:
+        Console.WriteLine("{{b}}");
+    case 3:
+        Console.WriteLine("{{c}}");
+        break;
+    default:
+        Console.WriteLine("Khong ro");
+        break;
+}
+EXPECT:
+Ma: [[{{v}}]]
+{{res}}
+HINT:
+Trong C#, mỗi `case` có lệnh bên trong phải kết thúc bằng `break;`.
+SOL:
+Console.Write("Ma: ");
+int ma = int.Parse(Console.ReadLine());
+switch (ma)
+{
+    case 1:
+        Console.WriteLine("{{a}}");
+        break;
+    case 2:
+        Console.WriteLine("{{b}}");
+        break;
+    case 3:
+        Console.WriteLine("{{c}}");
+        break;
+    default:
+        Console.WriteLine("Khong ro");
+        break;
+}
+VARS: what ;; v ;; res ;; a ;; b ;; c
+VAL: đèn giao thông ;; 2 ;; Den vang: cham lai ;; Den do: dung lai ;; Den vang: cham lai ;; Den xanh: di
+VAL: mức cay ;; 3 ;; Rat cay ;; Khong cay ;; Cay vua ;; Rat cay
+VAL: tầng ;; 1 ;; Tang 1: Sanh ;; Tang 1: Sanh ;; Tang 2: Nha hang ;; Tang 3: Ho boi
+VAL: ca làm ;; 2 ;; Ca chieu ;; Ca sang ;; Ca chieu ;; Ca dem
+VAL: hình thức nhận hàng ;; 3 ;; Gui buu dien ;; Giao tan noi ;; Nhan tai cua hang ;; Gui buu dien
+VAL: độ khó ;; 4 ;; Khong ro ;; De ;; Vua ;; Kho
+VAL: phương tiện ;; 1 ;; Xe buyt ;; Xe buyt ;; Tau dien ;; Xe dap
+--- DRILL r5b.7 | code | t5b | Ba ngôi trong câu: {{what}} | 2
+TASK:
+{{what}}: hỏi số {{u}} còn và tổng tiền. Dùng **toán tử ba ngôi** (không dùng `if`) để chọn trạng thái hàng (còn > 0) và phí giao (miễn phí khi tổng từ `{{free}}`, ngược lại `{{fee}}d`), rồi in 2 dòng.
+EXPECT:
+So {{u}} con: [[{{n}}]]
+Tong tien: [[{{t}}]]
+Trang thai: {{s1}}
+Giao hang: {{s2}}
+HINT:
+`string trangThai = con > 0 ? "Con hang" : "Het hang";`
+SOL:
+Console.Write("So {{u}} con: ");
+int con = int.Parse(Console.ReadLine());
+Console.Write("Tong tien: ");
+int tong = int.Parse(Console.ReadLine());
+string trangThai = con > 0 ? "Con hang" : "Het hang";
+string giao = tong >= {{free}} ? "Mien phi" : "{{fee}}d";
+Console.WriteLine($"Trang thai: {trangThai}");
+Console.WriteLine($"Giao hang: {giao}");
+VARS: what ;; u ;; free ;; fee ;; n ;; t ;; s1 ;; s2
+VAL: Shop giày ;; doi ;; 500000 ;; 30000 ;; 4 ;; 850000 ;; Con hang ;; Mien phi
+VAL: Tiệm sách ;; cuon ;; 300000 ;; 20000 ;; 0 ;; 120000 ;; Het hang ;; 20000d
+VAL: Shop điện thoại ;; may ;; 1000000 ;; 50000 ;; 12 ;; 9990000 ;; Con hang ;; Mien phi
+VAL: Cửa hàng trà ;; hop ;; 400000 ;; 25000 ;; 0 ;; 450000 ;; Het hang ;; Mien phi
+VAL: Shop đồ chơi ;; bo ;; 250000 ;; 15000 ;; 2 ;; 199000 ;; Con hang ;; 15000d
+VAL: Tiệm hoa ;; bo ;; 300000 ;; 40000 ;; 7 ;; 300000 ;; Con hang ;; Mien phi
+VAL: Cửa hàng gạo ;; bao ;; 200000 ;; 35000 ;; 25 ;; 180000 ;; Con hang ;; 35000d
+--- DRILL r5x.1 | code | t4b+t5a+t5b | Tổng hợp L5 · Tính tiền điện {{who}} | 3
+TASK:
+Tính tiền điện cho {{who}} theo bậc: 50 số đầu `{{p1}}`đ/số, 50 số tiếp `{{p2}}`đ/số, phần trên 100 số `{{p3}}`đ/số.
+- Đọc số điện bằng `int.TryParse`; nhập sai (hoặc âm) in 2 dòng `So dien khong hop le` và `Vui long nhap lai` rồi thôi (dùng `if/else`).
+- In tiền điện có `:N0`, rồi xếp mức bằng **switch expression** trên `soDien / 100`: 0 → `Tiet kiem`, 1 → `Binh thuong`, còn lại → `Cao`.
+EXPECT:
+So dien (kWh): [[{{kwh}}]]
+{{o1}}
+{{o2}}
+HINT:
+Tính bậc: `if (soDien <= 50) ... else if (soDien <= 100) ... else ...`.
+HINT:
+Ví dụ 130 số: 50×p1 + 50×p2 + 30×p3.
+SOL:
+const int P1 = {{p1}}, P2 = {{p2}}, P3 = {{p3}};
+Console.Write("So dien (kWh): ");
+bool ok = int.TryParse(Console.ReadLine(), out int soDien);
+if (!ok || soDien < 0)
+{
+    Console.WriteLine("So dien khong hop le");
+    Console.WriteLine("Vui long nhap lai");
+}
+else
+{
+    int tien;
+    if (soDien <= 50)
+        tien = soDien * P1;
+    else if (soDien <= 100)
+        tien = 50 * P1 + (soDien - 50) * P2;
+    else
+        tien = 50 * P1 + 50 * P2 + (soDien - 100) * P3;
+    string muc = (soDien / 100) switch
+    {
+        0 => "Tiet kiem",
+        1 => "Binh thuong",
+        _ => "Cao"
+    };
+    Console.WriteLine($"Tien dien: {tien:N0} dong");
+    Console.WriteLine($"Muc su dung: {muc}");
+}
+VARS: who ;; p1 ;; p2 ;; p3 ;; kwh ;; o1 ;; o2
+VAL: nhà Andrew ;; 1893 ;; 1956 ;; 2271 ;; 130 ;; Tien dien: 260,580 dong ;; Muc su dung: Binh thuong
+VAL: phòng trọ ;; 1893 ;; 1956 ;; 2271 ;; 45 ;; Tien dien: 85,185 dong ;; Muc su dung: Tiet kiem
+VAL: tiệm cà phê ;; 1893 ;; 1956 ;; 2271 ;; 320 ;; Tien dien: 692,070 dong ;; Muc su dung: Cao
+VAL: nhà bác Tư ;; 1893 ;; 1956 ;; 2271 ;; mot tram ;; So dien khong hop le ;; Vui long nhap lai
+VAL: căn hộ ;; 1806 ;; 1866 ;; 2167 ;; 100 ;; Tien dien: 183,600 dong ;; Muc su dung: Binh thuong
+VAL: văn phòng nhỏ ;; 1806 ;; 1866 ;; 2167 ;; 215 ;; Tien dien: 432,805 dong ;; Muc su dung: Cao
+VAL: nhà kho ;; 1806 ;; 1866 ;; 2167 ;; -20 ;; So dien khong hop le ;; Vui long nhap lai

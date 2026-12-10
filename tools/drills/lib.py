@@ -33,6 +33,7 @@ def render(t):
             if " ;; " in v or "\n" in v or v.startswith(";; ") or v.endswith(" ;;"): raise ValueError(f"{t['id']}: gia tri {n} khong hop le: {v!r}")
         if names and str(r[names[-1]]) != str(r[names[-1]]).rstrip():
             raise ValueError(f"{t['id']}: gia tri cuoi dong ({names[-1]}) khong duoc ket thuc bang khoang trang")
+    if "|" in t["title"]: raise ValueError(f"{t['id']}: tieu de khong duoc chua |")
     head = f"--- DRILL {t['id']} | {t['type']} | {t['needs']} | {t['title']} | {t['diff']}" + (f" | {t['flags']}" if t["flags"] else "")
     out = [head, "TASK:", ded(t["task"])]
     if t["starter"]: out += ["STARTER:", ded(t["starter"])]

@@ -1,0 +1,485 @@
+# Level 6 - Vong lap: t6a (for, while, do-while, cong don), t6b (break, continue, vong lap long)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r6a.1 | code | t6a | Đánh số bằng for: {{what}} | 1
+TASK:
+Dùng vòng `for` in {{what}}: từ `{{lab}} 1` đến `{{lab}} 5`, mỗi dòng có thêm `{{suf}}`.
+EXPECT:
+{{lab}} 1{{suf}}
+{{lab}} 2{{suf}}
+{{lab}} 3{{suf}}
+{{lab}} 4{{suf}}
+{{lab}} 5{{suf}}
+HINT:
+`for (int i = 1; i <= 5; i++) Console.WriteLine($"{{lab}} {i}{{suf}}");`
+SOL:
+for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"{{lab}} {i}{{suf}}");
+}
+VARS: what ;; lab ;; suf
+VAL: danh sách bàn ;; Ban ;; : trong
+VAL: lịch tuần học ;; Tuan ;;  - hoc C#
+VAL: các tầng ;; Tang ;;  da kiem tra
+VAL: số vé ;; Ve so ;;  - da ban
+VAL: các hiệp đấu ;; Hiep ;; : san sang
+VAL: các phòng ;; Phong 10 ;;  - da don
+VAL: các bước khởi động ;; Buoc ;;  xong
+--- DRILL r6a.2 | code | t6a | Cộng dồn tăng dần: {{what}} | 2
+TASK:
+{{what}}: ngày thứ `i` {{verb}} `i × {{k}}` {{u}}, trong `{{n}}` ngày. Dùng `for` và mẫu cộng dồn để tính tổng.
+EXPECT:
+Tong sau {{n}} ngay: {{s}} {{u}}
+HINT:
+`int tong = 0; for (int i = 1; i <= {{n}}; i++) tong += i * {{k}};`
+SOL:
+int tong = 0;
+for (int i = 1; i <= {{n}}; i++)
+{
+    tong += i * {{k}};
+}
+Console.WriteLine($"Tong sau {{n}} ngay: {tong} {{u}}");
+VARS: what ;; verb ;; k ;; u ;; n ;; s
+VAL: Thử thách tiết kiệm ;; bỏ heo ;; 10000 ;; dong ;; 30 ;; 4650000
+VAL: Tập hít đất ;; làm ;; 2 ;; cai ;; 21 ;; 462
+VAL: Tập chạy ;; chạy ;; 1 ;; km ;; 14 ;; 105
+VAL: Thử thách đọc sách ;; đọc ;; 5 ;; trang ;; 20 ;; 1050
+VAL: Học từ vựng ;; học ;; 3 ;; tu ;; 15 ;; 360
+VAL: Tập plank ;; giữ ;; 10 ;; giay ;; 12 ;; 780
+VAL: Thử thách uống nước ;; uống thêm ;; 50 ;; ml ;; 10 ;; 2750
+--- DRILL r6a.3 | code | t6a | Bảng cửu chương {{k}} | 1
+TASK:
+Dùng `for` in bảng nhân {{k}} từ 1 đến 10 ({{what}}).
+EXPECT:
+{{k}} x 1 = {{m1}}
+{{k}} x 2 = {{m2}}
+{{k}} x 3 = {{m3}}
+{{k}} x 4 = {{m4}}
+{{k}} x 5 = {{m5}}
+{{k}} x 6 = {{m6}}
+{{k}} x 7 = {{m7}}
+{{k}} x 8 = {{m8}}
+{{k}} x 9 = {{m9}}
+{{k}} x 10 = {{m10}}
+HINT:
+`Console.WriteLine($"{{k}} x {i} = {{{k}} * i}");`
+SOL:
+for (int i = 1; i <= 10; i++)
+{
+    Console.WriteLine($"{{k}} x {i} = {{{k}} * i}");
+}
+VARS: k ;; what ;; m1 ;; m2 ;; m3 ;; m4 ;; m5 ;; m6 ;; m7 ;; m8 ;; m9 ;; m10
+VAL: 6 ;; ôn cho bé ;; 6 ;; 12 ;; 18 ;; 24 ;; 30 ;; 36 ;; 42 ;; 48 ;; 54 ;; 60
+VAL: 7 ;; kiểm tra nhẩm ;; 7 ;; 14 ;; 21 ;; 28 ;; 35 ;; 42 ;; 49 ;; 56 ;; 63 ;; 70
+VAL: 8 ;; in dán tường ;; 8 ;; 16 ;; 24 ;; 32 ;; 40 ;; 48 ;; 56 ;; 64 ;; 72 ;; 80
+VAL: 9 ;; luyện thi ;; 9 ;; 18 ;; 27 ;; 36 ;; 45 ;; 54 ;; 63 ;; 72 ;; 81 ;; 90
+VAL: 12 ;; đếm hộp trứng ;; 12 ;; 24 ;; 36 ;; 48 ;; 60 ;; 72 ;; 84 ;; 96 ;; 108 ;; 120
+VAL: 15 ;; đổi phút ;; 15 ;; 30 ;; 45 ;; 60 ;; 75 ;; 90 ;; 105 ;; 120 ;; 135 ;; 150
+VAL: 25 ;; đếm tiền xu ;; 25 ;; 50 ;; 75 ;; 100 ;; 125 ;; 150 ;; 175 ;; 200 ;; 225 ;; 250
+--- DRILL r6a.4 | code | t6a | Đếm và cộng chữ số bằng while: {{what}} | 2
+TASK:
+{{what}} là `{{n}}`. Dùng `while (n > 0)` để đếm số chữ số và cộng các chữ số (lấy `n % 10`, rồi `n /= 10`).
+EXPECT:
+So chu so: {{c}}
+Tong chu so: {{s}}
+HINT:
+Mỗi vòng: `tong += n % 10; n /= 10; dem++;`
+SOL:
+int n = {{n}};
+int dem = 0, tong = 0;
+while (n > 0)
+{
+    tong += n % 10;
+    n /= 10;
+    dem++;
+}
+Console.WriteLine($"So chu so: {dem}");
+Console.WriteLine($"Tong chu so: {tong}");
+VARS: what ;; n ;; c ;; s
+VAL: Mã đơn hàng ;; 582047 ;; 6 ;; 26
+VAL: Số tài khoản ;; 190283746 ;; 9 ;; 40
+VAL: Mã sinh viên ;; 22110345 ;; 8 ;; 18
+VAL: Số seri ;; 70031 ;; 5 ;; 11
+VAL: Mã OTP ;; 849216 ;; 6 ;; 30
+VAL: Số hóa đơn ;; 1000207 ;; 7 ;; 10
+VAL: Mã vận đơn ;; 33058172 ;; 8 ;; 29
+--- DRILL r6a.5 | code | t6a | Bao lâu thì đạt: {{what}} | 2
+TASK:
+{{what}}: bắt đầu `{{start}}`, mỗi năm tăng `{{rate}}`% (tính số nguyên: `x = x * {{r100}} / 100`). Dùng `while` đếm số năm cần để đạt ít nhất `{{target}}`.
+EXPECT:
+Can {{years}} nam
+Luc do: {{final}}
+HINT:
+`while (x < {{target}}) { x = x * {{r100}} / 100; nam++; }`
+SOL:
+int x = {{start}};
+int nam = 0;
+while (x < {{target}})
+{
+    x = x * {{r100}} / 100;
+    nam++;
+}
+Console.WriteLine($"Can {nam} nam");
+Console.WriteLine($"Luc do: {x}");
+VARS: what ;; start ;; rate ;; r100 ;; target ;; years ;; final
+VAL: Tiền tiết kiệm (nghìn) ;; 10000 ;; 7 ;; 107 ;; 20000 ;; 11 ;; 21042
+VAL: Dân số thị trấn ;; 50000 ;; 3 ;; 103 ;; 60000 ;; 7 ;; 61492
+VAL: Số người dùng app ;; 1200 ;; 25 ;; 125 ;; 10000 ;; 10 ;; 11166
+VAL: Giá đất (triệu/m2) ;; 40 ;; 12 ;; 112 ;; 100 ;; 9 ;; 105
+VAL: Lượt theo dõi kênh ;; 800 ;; 40 ;; 140 ;; 5000 ;; 6 ;; 6022
+VAL: Đàn gà ;; 30 ;; 50 ;; 150 ;; 500 ;; 7 ;; 505
+VAL: Doanh thu (triệu) ;; 250 ;; 15 ;; 115 ;; 600 ;; 7 ;; 661
+--- DRILL r6a.6 | code | t6a | Hỏi lại đến khi hợp lệ: {{what}} | 2
+TASK:
+Dùng `do-while` hỏi {{what}} cho đến khi nhập số **từ {{lo}} đến {{hi}}**. In giá trị hợp lệ cuối cùng.
+EXPECT:
+{{p}} ({{lo}}-{{hi}}): [[{{t1}}]]
+{{p}} ({{lo}}-{{hi}}): [[{{t2}}]]
+{{p}} ({{lo}}-{{hi}}): [[{{t3}}]]
+Da nhan: {{t3}}
+HINT:
+`do { ... x = int.Parse(Console.ReadLine()); } while (x < {{lo}} || x > {{hi}});`
+SOL:
+int x;
+do
+{
+    Console.Write("{{p}} ({{lo}}-{{hi}}): ");
+    x = int.Parse(Console.ReadLine());
+} while (x < {{lo}} || x > {{hi}});
+Console.WriteLine($"Da nhan: {x}");
+VARS: what ;; lo ;; hi ;; p ;; t1 ;; t2 ;; t3
+VAL: điểm đánh giá ;; 1 ;; 5 ;; Danh gia ;; 7 ;; 0 ;; 4
+VAL: tháng sinh ;; 1 ;; 12 ;; Thang ;; 13 ;; -1 ;; 8
+VAL: số người ;; 1 ;; 10 ;; So nguoi ;; 0 ;; 15 ;; 6
+VAL: giờ hẹn ;; 8 ;; 17 ;; Gio ;; 7 ;; 20 ;; 14
+VAL: tầng ;; 1 ;; 30 ;; Tang ;; 45 ;; 31 ;; 12
+VAL: phần trăm ;; 0 ;; 100 ;; Phan tram ;; 150 ;; -5 ;; 75
+VAL: số câu ;; 5 ;; 50 ;; So cau ;; 3 ;; 60 ;; 20
+--- DRILL r6a.7 | code | t6a | Đếm ngược: {{what}} | 1
+TASK:
+Dùng `for` đếm ngược {{what}} từ `{{n}}` về `{{step}}`, mỗi bước giảm `{{step}}`, in trên **một dòng** cách nhau bởi dấu cách, rồi xuống dòng in `{{end}}`.
+EXPECT:
+{{seq}}
+{{end}}
+HINT:
+`for (int i = {{n}}; i >= {{step}}; i -= {{step}}) Console.Write(i + " ");`
+HINT:
+Dư một dấu cách cuối dòng cũng không sao: dashboard bỏ qua khoảng trắng cuối dòng.
+SOL:
+for (int i = {{n}}; i >= {{step}}; i -= {{step}})
+{
+    Console.Write(i + " ");
+}
+Console.WriteLine();
+Console.WriteLine("{{end}}");
+VARS: what ;; n ;; step ;; end ;; seq
+VAL: năm mới ;; 10 ;; 1 ;; Chuc mung nam moi! ;; 10 9 8 7 6 5 4 3 2 1
+VAL: phóng tên lửa ;; 20 ;; 2 ;; Phong! ;; 20 18 16 14 12 10 8 6 4 2
+VAL: giờ chạy ;; 30 ;; 5 ;; Xuat phat! ;; 30 25 20 15 10 5
+VAL: mở bán ;; 15 ;; 3 ;; Mo ban! ;; 15 12 9 6 3
+VAL: hết giờ thi ;; 60 ;; 10 ;; Het gio lam bai ;; 60 50 40 30 20 10
+VAL: tắt máy ;; 9 ;; 1 ;; Tat may ;; 9 8 7 6 5 4 3 2 1
+VAL: lên sân khấu ;; 100 ;; 20 ;; Moi len san khau ;; 100 80 60 40 20
+--- DRILL r6a.8 | code | t6a | Nhân dồn: {{what}} | 2
+TASK:
+{{what}}: tính `{{desc}}` bằng vòng `for` với biến nhân dồn kiểu `long` bắt đầu từ 1.
+EXPECT:
+{{label}} = {{res}}
+HINT:
+`long kq = 1; for (...) kq *= ...;`
+SOL:
+long kq = 1;
+for (int i = 1; i <= {{n}}; i++)
+{
+    kq *= {{factor}};
+}
+Console.WriteLine($"{{label}} = {kq}");
+VARS: what ;; desc ;; label ;; res ;; n ;; factor
+VAL: Số cách xếp 8 người vào 8 ghế ;; 8! = 1 x 2 x ... x 8 ;; 8! ;; 40320 ;; 8 ;; i
+VAL: Số mật khẩu 6 chữ số ;; 10 mũ 6 ;; 10^6 ;; 1000000 ;; 6 ;; 10
+VAL: Số cách xếp 12 cuốn sách ;; 12! ;; 12! ;; 479001600 ;; 12 ;; i
+VAL: Số tế bào sau 20 lần phân đôi ;; 2 mũ 20 ;; 2^20 ;; 1048576 ;; 20 ;; 2
+VAL: Số cách xếp 5 món ;; 5! ;; 5! ;; 120 ;; 5 ;; i
+VAL: Số tổ hợp 4 kí tự (26 chữ cái) ;; 26 mũ 4 ;; 26^4 ;; 456976 ;; 4 ;; 26
+VAL: Số tin nhắn lan truyền 3 người mỗi lượt, 10 lượt ;; 3 mũ 10 ;; 3^10 ;; 59049 ;; 10 ;; 3
+--- DRILL r6b.1 | code | t6b | Bỏ qua bằng continue: {{what}} | 1
+TASK:
+In {{what}} từ 1 đến `{{n}}` trên một dòng, **bỏ qua** số chia hết cho `{{k}}` (dùng `continue`).
+EXPECT:
+{{seq}}
+HINT:
+`if (i % {{k}} == 0) continue;` đặt trước lệnh in.
+SOL:
+for (int i = 1; i <= {{n}}; i++)
+{
+    if (i % {{k}} == 0) continue;
+    Console.Write(i + " ");
+}
+Console.WriteLine();
+VARS: what ;; n ;; k ;; seq
+VAL: số phòng (phòng chia hết cho 4 đang sửa) ;; 15 ;; 4 ;; 1 2 3 5 6 7 9 10 11 13 14 15
+VAL: số tầng (tầng chia hết cho 3 là tầng kỹ thuật) ;; 12 ;; 3 ;; 1 2 4 5 7 8 10 11
+VAL: số ghế (ghế chẵn đã bán) ;; 16 ;; 2 ;; 1 3 5 7 9 11 13 15
+VAL: ngày trong tháng (bỏ ngày nghỉ chia hết 7) ;; 20 ;; 7 ;; 1 2 3 4 5 6 8 9 10 11 12 13 15 16 17 18 19 20
+VAL: mã vé (bỏ mã chia hết 5) ;; 18 ;; 5 ;; 1 2 3 4 6 7 8 9 11 12 13 14 16 17 18
+VAL: số trang (trang chia hết 6 là trang trắng) ;; 25 ;; 6 ;; 1 2 3 4 5 7 8 9 10 11 13 14 15 16 17 19 20 21 22 23 25
+VAL: số thứ tự (bỏ bội của 10) ;; 30 ;; 10 ;; 1 2 3 4 5 6 7 8 9 11 12 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29
+--- DRILL r6b.2 | code | t6b | Tìm rồi dừng bằng break: {{what}} | 2
+TASK:
+{{what}}: tìm số **đầu tiên từ `{{start}}` trở lên** chia hết cho `{{k}}`. Dùng `for` không giới hạn trên và `break` khi tìm thấy.
+EXPECT:
+Tim thay: {{res}}
+HINT:
+`for (int i = {{start}}; ; i++) { if (i % {{k}} == 0) { ...; break; } }`
+SOL:
+for (int i = {{start}}; ; i++)
+{
+    if (i % {{k}} == 0)
+    {
+        Console.WriteLine($"Tim thay: {i}");
+        break;
+    }
+}
+VARS: what ;; start ;; k ;; res
+VAL: Số trang để in vừa tờ 4 trang ;; 37 ;; 4 ;; 40
+VAL: Số người để chia đội 6 ;; 50 ;; 6 ;; 54
+VAL: Năm tiếp theo có Thế vận hội (chia hết 4) ;; 2025 ;; 4 ;; 2028
+VAL: Số kẹo để chia đều 9 bé ;; 100 ;; 9 ;; 108
+VAL: Số ghế cho bàn 8 người ;; 61 ;; 8 ;; 64
+VAL: Số phút tròn chục tiếp theo ;; 143 ;; 10 ;; 150
+VAL: Số hộp 12 cái để chứa ;; 130 ;; 12 ;; 132
+--- DRILL r6b.3 | code | t6b | Tam giác ký tự: {{what}} | 2
+TASK:
+Dùng hai vòng `for` lồng nhau vẽ {{what}}: 5 dòng, dòng thứ `i` có `i` ký tự `{{ch}}`.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+{{l4}}
+{{l5}}
+HINT:
+Vòng ngoài chạy theo dòng, vòng trong in `i` ký tự bằng `Write`, hết vòng trong thì `WriteLine()`.
+SOL:
+for (int i = 1; i <= 5; i++)
+{
+    for (int j = 1; j <= i; j++)
+    {
+        Console.Write("{{ch}}");
+    }
+    Console.WriteLine();
+}
+VARS: what ;; ch ;; l1 ;; l2 ;; l3 ;; l4 ;; l5
+VAL: bậc thang ;; # ;; # ;; ## ;; ### ;; #### ;; #####
+VAL: cây thông ;; * ;; * ;; ** ;; *** ;; **** ;; *****
+VAL: tháp tiền xu ;; o ;; o ;; oo ;; ooo ;; oooo ;; ooooo
+VAL: biểu đồ tăng trưởng ;; = ;; = ;; == ;; === ;; ==== ;; =====
+VAL: dãy cờ ;; + ;; + ;; ++ ;; +++ ;; ++++ ;; +++++
+VAL: kim tự tháp ;; ^ ;; ^ ;; ^^ ;; ^^^ ;; ^^^^ ;; ^^^^^
+VAL: hàng rào ;; | ;; | ;; || ;; ||| ;; |||| ;; |||||
+--- DRILL r6b.4 | code | t6b | Lưới chỗ ngồi: {{what}} | 2
+TASK:
+Dùng hai vòng `for` lồng nhau in sơ đồ {{what}}: 3 hàng, mỗi hàng `{{w}}` chỗ. Mỗi chỗ in dạng `{{pre}}<hang><cot> ` (ví dụ `{{pre}}12 ` là hàng 1, cột 2).
+EXPECT:
+{{r1}}
+{{r2}}
+{{r3}}
+HINT:
+`Console.Write($"{{pre}}{hang}{cot} ");` trong vòng trong, `Console.WriteLine();` sau vòng trong.
+SOL:
+for (int hang = 1; hang <= 3; hang++)
+{
+    for (int cot = 1; cot <= {{w}}; cot++)
+    {
+        Console.Write($"{{pre}}{hang}{cot} ");
+    }
+    Console.WriteLine();
+}
+VARS: what ;; w ;; pre ;; r1 ;; r2 ;; r3
+VAL: rạp phim mini ;; 5 ;; G ;; G11 G12 G13 G14 G15 ;; G21 G22 G23 G24 G25 ;; G31 G32 G33 G34 G35
+VAL: lớp học ;; 4 ;; B ;; B11 B12 B13 B14 ;; B21 B22 B23 B24 ;; B31 B32 B33 B34
+VAL: xe khách ;; 4 ;; X ;; X11 X12 X13 X14 ;; X21 X22 X23 X24 ;; X31 X32 X33 X34
+VAL: phòng thi ;; 6 ;; P ;; P11 P12 P13 P14 P15 P16 ;; P21 P22 P23 P24 P25 P26 ;; P31 P32 P33 P34 P35 P36
+VAL: bàn tiệc ;; 3 ;; T ;; T11 T12 T13 ;; T21 T22 T23 ;; T31 T32 T33
+VAL: bãi xe ;; 7 ;; O ;; O11 O12 O13 O14 O15 O16 O17 ;; O21 O22 O23 O24 O25 O26 O27 ;; O31 O32 O33 O34 O35 O36 O37
+VAL: kệ hàng ;; 5 ;; K ;; K11 K12 K13 K14 K15 ;; K21 K22 K23 K24 K25 ;; K31 K32 K33 K34 K35
+VAL: khán đài ;; 8 ;; S ;; S11 S12 S13 S14 S15 S16 S17 S18 ;; S21 S22 S23 S24 S25 S26 S27 S28 ;; S31 S32 S33 S34 S35 S36 S37 S38
+--- DRILL r6b.5 | code | t6b | Bảng nhân nhỏ: {{what}} | 2
+TASK:
+Dùng hai vòng `for` lồng nhau in bảng nhân {{what}}: hàng `i` từ `{{a}}` đến `{{b}}`, cột `j` từ 1 đến 4, mỗi ô `i*j` căn phải rộng 4 (`{i * j,4}`).
+EXPECT:
+{{r1}}
+{{r2}}
+{{r3}}
+HINT:
+`Console.Write($"{i * j,4}");`
+SOL:
+for (int i = {{a}}; i <= {{b}}; i++)
+{
+    for (int j = 1; j <= 4; j++)
+    {
+        Console.Write($"{i * j,4}");
+    }
+    Console.WriteLine();
+}
+VARS: what ;; a ;; b ;; r1 ;; r2 ;; r3
+VAL: từ 2 đến 4 ;; 2 ;; 4 ;;    2   4   6   8 ;;    3   6   9  12 ;;    4   8  12  16
+VAL: từ 5 đến 7 ;; 5 ;; 7 ;;    5  10  15  20 ;;    6  12  18  24 ;;    7  14  21  28
+VAL: từ 7 đến 9 ;; 7 ;; 9 ;;    7  14  21  28 ;;    8  16  24  32 ;;    9  18  27  36
+VAL: từ 11 đến 13 ;; 11 ;; 13 ;;   11  22  33  44 ;;   12  24  36  48 ;;   13  26  39  52
+VAL: từ 15 đến 17 ;; 15 ;; 17 ;;   15  30  45  60 ;;   16  32  48  64 ;;   17  34  51  68
+VAL: từ 20 đến 22 ;; 20 ;; 22 ;;   20  40  60  80 ;;   21  42  63  84 ;;   22  44  66  88
+VAL: từ 98 đến 100 ;; 98 ;; 100 ;;   98 196 294 392 ;;   99 198 297 396 ;;  100 200 300 400
+--- DRILL r6b.6 | code | t6b | Nhập đến khi gõ 0: {{what}} | 2
+TASK:
+{{what}}: dùng `while (true)` đọc từng số; gặp `0` thì `break`. In tổng và số lượng đã nhập (không tính số 0).
+EXPECT:
+{{p}}: [[{{a}}]]
+{{p}}: [[{{b}}]]
+{{p}}: [[{{c}}]]
+{{p}}: [[0]]
+Tong: {{s}}
+So lan: 3
+HINT:
+`while (true) { ... if (x == 0) break; tong += x; dem++; }`
+SOL:
+int tong = 0, dem = 0;
+while (true)
+{
+    Console.Write("{{p}}: ");
+    int x = int.Parse(Console.ReadLine());
+    if (x == 0) break;
+    tong += x;
+    dem++;
+}
+Console.WriteLine($"Tong: {tong}");
+Console.WriteLine($"So lan: {dem}");
+VARS: what ;; p ;; a ;; b ;; c ;; s
+VAL: Cộng tiền chợ (nghìn) ;; Khoan chi ;; 45 ;; 120 ;; 33 ;; 198
+VAL: Cộng điểm các vòng ;; Diem ;; 8 ;; 9 ;; 7 ;; 24
+VAL: Cộng km mỗi chặng ;; Chang ;; 12 ;; 35 ;; 8 ;; 55
+VAL: Cộng số khách mỗi bàn ;; So khach ;; 4 ;; 6 ;; 2 ;; 12
+VAL: Cộng phút gọi điện ;; Phut ;; 15 ;; 3 ;; 27 ;; 45
+VAL: Cộng số bước mỗi giờ ;; Buoc ;; 1200 ;; 850 ;; 2100 ;; 4150
+VAL: Cộng lượt like ;; Like ;; 56 ;; 102 ;; 31 ;; 189
+VAL: Cộng cân nặng các kiện (kg) ;; Kien ;; 18 ;; 25 ;; 7 ;; 50
+--- DRILL r6b.7 | fix | t6b | Sửa lỗi lệch một vòng: {{what}} | 1
+TASK:
+Chương trình tính tổng {{what}} từ 1 đến `{{n}}` nhưng **thiếu mất số cuối**. Sửa điều kiện vòng lặp.
+STARTER:
+int tong = 0;
+for (int i = 1; i < {{n}}; i++)
+{
+    tong += i * {{k}};
+}
+Console.WriteLine($"Tong: {tong}");
+EXPECT:
+Tong: {{s}}
+HINT:
+Muốn chạy cả `i = {{n}}` thì điều kiện phải là gì?
+SOL:
+int tong = 0;
+for (int i = 1; i <= {{n}}; i++)
+{
+    tong += i * {{k}};
+}
+Console.WriteLine($"Tong: {tong}");
+VARS: what ;; n ;; s ;; k
+VAL: tiền gửi (ngày i gửi i nghìn) ;; 30 ;; 465000 ;; 1000
+VAL: số ghế (hàng i có i ghế) ;; 20 ;; 210 ;; 1
+VAL: số bước (ngày i đi i nghìn bước) ;; 7 ;; 28000 ;; 1000
+VAL: số viên gạch (tầng i có 2i viên) ;; 10 ;; 110 ;; 2
+VAL: điểm thưởng (cấp i được 5i điểm) ;; 12 ;; 390 ;; 5
+VAL: số trang (ngày i đọc 3i trang) ;; 14 ;; 315 ;; 3
+VAL: số ly (giờ i bán 4i ly) ;; 9 ;; 180 ;; 4
+--- DRILL r6x.1 | code | t5a+t6a+t6b | Tổng hợp L6 · Kiểm tra số nguyên tố: {{what}} | 3
+TASK:
+{{what}}: hỏi một số. Dùng vòng `for` từ 2 đến `n - 1`, gặp ước thì ghi nhận và `break`. In kết luận; nếu không phải số nguyên tố thì in ước nhỏ nhất tìm được.
+EXPECT:
+Nhap so: [[{{n}}]]
+{{res}}
+HINT:
+`bool laNT = n >= 2; int uoc = 0; for (int d = 2; d < n; d++) if (n % d == 0) { laNT = false; uoc = d; break; }`
+SOL:
+Console.Write("Nhap so: ");
+int n = int.Parse(Console.ReadLine());
+bool laNT = n >= 2;
+int uoc = 0;
+for (int d = 2; d < n; d++)
+{
+    if (n % d == 0)
+    {
+        laNT = false;
+        uoc = d;
+        break;
+    }
+}
+if (laNT)
+    Console.WriteLine($"{n} la so nguyen to");
+else if (uoc > 0)
+    Console.WriteLine($"{n} khong phai so nguyen to, chia het cho {uoc}");
+else
+    Console.WriteLine($"{n} khong phai so nguyen to");
+VARS: what ;; n ;; res
+VAL: Mã khóa bí mật ;; 97 ;; 97 la so nguyen to
+VAL: Số phòng may mắn ;; 91 ;; 91 khong phai so nguyen to, chia het cho 7
+VAL: Số thành viên ;; 1 ;; 1 khong phai so nguyen to
+VAL: Mã thẻ ;; 221 ;; 221 khong phai so nguyen to, chia het cho 13
+VAL: Số năm ;; 2027 ;; 2027 la so nguyen to
+VAL: Số ghế ;; 49 ;; 49 khong phai so nguyen to, chia het cho 7
+VAL: Mã game ;; 113 ;; 113 la so nguyen to
+--- DRILL r6x.2 | code | t5b+t6a+t6b | Tổng hợp L6 · Máy ATM mini {{bank}} | 3
+TASK:
+Máy ATM {{bank}}, số dư ban đầu `{{bal}}` (nghìn). Lặp menu bằng `while (true)`: `1` gửi, `2` rút, `0` thoát (`break`). Dùng `switch` cho lựa chọn.
+- Rút quá số dư: in `Khong du tien` và không trừ.
+- Mỗi lần gửi/rút xong in số dư mới. Thoát thì in `Tam biet`.
+EXPECT:
+Chon (1 gui, 2 rut, 0 thoat): [[1]]
+So tien: [[{{d}}]]
+So du: {{b1}}
+Chon (1 gui, 2 rut, 0 thoat): [[2]]
+So tien: [[{{w1}}]]
+{{m2}}
+Chon (1 gui, 2 rut, 0 thoat): [[2]]
+So tien: [[{{w2}}]]
+{{m3}}
+Chon (1 gui, 2 rut, 0 thoat): [[0]]
+Tam biet
+HINT:
+Đọc lựa chọn trong vòng lặp; `case 0` không thể `break` khỏi `while` — dùng biến `bool chay = true;` và `while (chay)`, hoặc kiểm tra `if (chon == 0) break;` trước `switch`.
+SOL:
+int soDu = {{bal}};
+while (true)
+{
+    Console.Write("Chon (1 gui, 2 rut, 0 thoat): ");
+    int chon = int.Parse(Console.ReadLine());
+    if (chon == 0)
+    {
+        Console.WriteLine("Tam biet");
+        break;
+    }
+    Console.Write("So tien: ");
+    int tien = int.Parse(Console.ReadLine());
+    switch (chon)
+    {
+        case 1:
+            soDu += tien;
+            Console.WriteLine($"So du: {soDu}");
+            break;
+        case 2:
+            if (tien > soDu)
+                Console.WriteLine("Khong du tien");
+            else
+            {
+                soDu -= tien;
+                Console.WriteLine($"So du: {soDu}");
+            }
+            break;
+    }
+}
+VARS: bank ;; bal ;; d ;; b1 ;; w1 ;; m2 ;; w2 ;; m3
+VAL: Vietcom ;; 500 ;; 200 ;; 700 ;; 650 ;; So du: 50 ;; 100 ;; Khong du tien
+VAL: ACB ;; 1000 ;; 500 ;; 1500 ;; 300 ;; So du: 1200 ;; 2000 ;; Khong du tien
+VAL: Techcom ;; 50 ;; 100 ;; 150 ;; 200 ;; Khong du tien ;; 150 ;; So du: 0
+VAL: BIDV ;; 2000 ;; 0 ;; 2000 ;; 1500 ;; So du: 500 ;; 500 ;; So du: 0
+VAL: MB ;; 300 ;; 700 ;; 1000 ;; 1000 ;; So du: 0 ;; 1 ;; Khong du tien
+VAL: TPBank ;; 120 ;; 80 ;; 200 ;; 100 ;; So du: 100 ;; 150 ;; Khong du tien
+VAL: VPBank ;; 900 ;; 100 ;; 1000 ;; 1000 ;; So du: 0 ;; 50 ;; Khong du tien
