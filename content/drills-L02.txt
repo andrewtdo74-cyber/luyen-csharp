@@ -1,0 +1,515 @@
+# Level 2 - Bien va kieu du lieu: t2a (bien), t2b (ghep bien vao cau, var, const)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r2a.1 | code | t2a | Bốn biến cho {{what}} | 1
+TASK:
+Tạo 4 biến lưu thông tin {{what}}:
+- `{{n1}}` kiểu `string` = `"{{v1}}"`
+- `{{n2}}` kiểu `int` = `{{v2}}`
+- `{{n3}}` kiểu `double` = `{{v3}}`
+- `{{n4}}` kiểu `bool` = `{{v4}}`
+
+In mỗi biến một dòng: nhãn in bằng `Write`, giá trị in bằng `WriteLine(tenBien)` (không nháy kép).
+EXPECT:
+{{k1}}: {{v1}}
+{{k2}}: {{v2}}
+{{k3}}: {{v3}}
+{{k4}}: {{V4}}
+HINT:
+Khai báo: `string {{n1}} = "{{v1}}";` — chuỗi có nháy kép, số và bool thì không.
+HINT:
+`bool` in ra là `True`/`False` (chữ đầu viết hoa).
+SOL:
+string {{n1}} = "{{v1}}";
+int {{n2}} = {{v2}};
+double {{n3}} = {{v3}};
+bool {{n4}} = {{v4}};
+Console.Write("{{k1}}: ");
+Console.WriteLine({{n1}});
+Console.Write("{{k2}}: ");
+Console.WriteLine({{n2}});
+Console.Write("{{k3}}: ");
+Console.WriteLine({{n3}});
+Console.Write("{{k4}}: ");
+Console.WriteLine({{n4}});
+VARS: what ;; n1 ;; v1 ;; n2 ;; v2 ;; n3 ;; v3 ;; n4 ;; v4 ;; k1 ;; k2 ;; k3 ;; k4 ;; V4
+VAL: một quyển sách ;; tenSach ;; Dac Nhan Tam ;; soTrang ;; 320 ;; danhGia ;; 4.5 ;; conHang ;; true ;; Ten sach ;; So trang ;; Danh gia ;; Con hang ;; True
+VAL: một học viên ;; hoTen ;; Tran Thi Mai ;; tuoi ;; 24 ;; diemTB ;; 8.25 ;; daDongHocPhi ;; false ;; Ho ten ;; Tuoi ;; Diem TB ;; Da dong hoc phi ;; False
+VAL: một căn hộ ;; duAn ;; Sky Garden ;; tang ;; 15 ;; dienTich ;; 68.5 ;; coBanCong ;; true ;; Du an ;; Tang ;; Dien tich ;; Co ban cong ;; True
+VAL: một chuyến bay ;; soHieu ;; VJ135 ;; soGhe ;; 180 ;; thoiGianBay ;; 1.75 ;; biTre ;; false ;; So hieu ;; So ghe ;; Gio bay ;; Bi tre ;; False
+VAL: một món ăn ;; tenMon ;; Bun cha ;; calo ;; 550 ;; danhGia ;; 4.8 ;; cay ;; false ;; Mon ;; Calo ;; Danh gia ;; Cay ;; False
+VAL: một chiếc xe ;; hangXe ;; Toyota Vios ;; namSanXuat ;; 2021 ;; tieuThu ;; 5.7 ;; xeSoTuDong ;; true ;; Hang xe ;; Nam SX ;; Lit/100km ;; So tu dong ;; True
+VAL: một bộ phim ;; tenPhim ;; Mat Biec ;; thoiLuong ;; 117 ;; diemIMDb ;; 7.1 ;; coPhuDe ;; true ;; Phim ;; Phut ;; IMDb ;; Co phu de ;; True
+VAL: một nhân viên ;; tenNV ;; Le Van Hung ;; soNgayPhep ;; 12 ;; heSoLuong ;; 2.34 ;; lamTuXa ;; false ;; Nhan vien ;; Ngay phep ;; He so luong ;; Lam tu xa ;; False
+--- DRILL r2a.2 | code | t2a | Đổi giá trị biến: {{what}} | 1
+TASK:
+Tạo biến `{{name}}` kiểu `int` với giá trị `{{a}}`, in ra. Sau đó **gán lại** `{{name}}` thành `{{b}}` ({{why}}) rồi in lần nữa.
+Nhãn in bằng `Write`, giá trị in bằng `WriteLine({{name}})`.
+EXPECT:
+{{k}} luc dau: {{a}}
+{{k}} luc sau: {{b}}
+HINT:
+Gán lại không cần ghi kiểu nữa: `{{name}} = {{b}};`
+SOL:
+int {{name}} = {{a}};
+Console.Write("{{k}} luc dau: ");
+Console.WriteLine({{name}});
+{{name}} = {{b}};
+Console.Write("{{k}} luc sau: ");
+Console.WriteLine({{name}});
+VARS: what ;; name ;; a ;; b ;; why ;; k
+VAL: tồn kho ;; tonKho ;; 40 ;; 28 ;; đã bán 12 cái ;; Ton kho
+VAL: điểm thi ;; diem ;; 6 ;; 8 ;; phúc khảo được cộng ;; Diem
+VAL: số khách ;; soKhach ;; 15 ;; 22 ;; có thêm khách đến ;; So khach
+VAL: nhiệt độ phòng ;; nhietDo ;; 30 ;; 25 ;; đã bật máy lạnh ;; Nhiet do
+VAL: số trang đã đọc ;; trangDaDoc ;; 45 ;; 120 ;; đọc thêm cuối tuần ;; Trang da doc
+VAL: cân nặng ;; canNang ;; 72 ;; 69 ;; sau 1 tháng tập ;; Can nang
+VAL: số bước chân ;; soBuoc ;; 3500 ;; 10200 ;; sau khi đi bộ buổi tối ;; So buoc
+--- DRILL r2a.3 | code | t2a | Hoán đổi: {{what}} | 2
+TASK:
+Hai biến `string` đang để nhầm: `{{n1}} = "{{v2}}"` và `{{n2}} = "{{v1}}"`. Dùng thêm một biến tạm để **hoán đổi** giá trị hai biến, rồi in ra (nhãn bằng `Write`, giá trị bằng `WriteLine`).
+EXPECT:
+{{k1}}: {{v1}}
+{{k2}}: {{v2}}
+HINT:
+Ba bước: `string tam = {{n1}};` → `{{n1}} = {{n2}};` → `{{n2}} = tam;`
+SOL:
+string {{n1}} = "{{v2}}";
+string {{n2}} = "{{v1}}";
+string tam = {{n1}};
+{{n1}} = {{n2}};
+{{n2}} = tam;
+Console.Write("{{k1}}: ");
+Console.WriteLine({{n1}});
+Console.Write("{{k2}}: ");
+Console.WriteLine({{n2}});
+VARS: what ;; n1 ;; v2 ;; n2 ;; v1 ;; k1 ;; k2
+VAL: hai ly nước ;; lyTrai ;; Tra sua ;; lyPhai ;; Ca phe ;; Ly trai ;; Ly phai
+VAL: ca trực ;; caSang ;; Chi Ha ;; caToi ;; Anh Nam ;; Ca sang ;; Ca toi
+VAL: thủ môn và tiền đạo ;; thuMon ;; Quang ;; tienDao ;; Dung ;; Thu mon ;; Tien dao
+VAL: hai phòng họp ;; phongA ;; Team IT ;; phongB ;; Team Sales ;; Phong A ;; Phong B
+VAL: món chính và tráng miệng ;; monChinh ;; Che khuc bach ;; trangMieng ;; Ga nuong ;; Mon chinh ;; Trang mieng
+VAL: người lái và người dẫn đường ;; taiXe ;; Me ;; danDuong ;; Bo ;; Tai xe ;; Dan duong
+VAL: file chính và file dự phòng ;; fileChinh ;; bao-cao-v1.docx ;; fileDuPhong ;; bao-cao-v2.docx ;; File chinh ;; File du phong
+--- DRILL r2a.4 | fix | t2a | Sửa sai kiểu dữ liệu: {{what}} | 1
+TASK:
+Chương trình lưu thông tin {{what}} nhưng Rider báo lỗi ở cả 3 dòng khai báo. Sửa **kiểu dữ liệu hoặc cách viết giá trị** cho đúng (không đổi tên biến, không đổi giá trị) để in đúng kết quả.
+STARTER:
+int {{n1}} = {{v1}};
+string {{n2}} = {{v2}};
+bool {{n3}} = "true";
+Console.WriteLine({{n1}});
+Console.WriteLine({{n2}});
+Console.WriteLine({{n3}});
+EXPECT:
+{{v1}}
+{{v2}}
+True
+HINT:
+`int` chỉ chứa số nguyên. Số có phần lẻ thì dùng kiểu nào?
+HINT:
+Chữ phải nằm trong nháy kép; `bool` thì không có nháy kép.
+SOL:
+double {{n1}} = {{v1}};
+string {{n2}} = "{{v2}}";
+bool {{n3}} = true;
+Console.WriteLine({{n1}});
+Console.WriteLine({{n2}});
+Console.WriteLine({{n3}});
+VARS: what ;; v1 ;; v2 ;; n1 ;; n2 ;; n3
+VAL: một sản phẩm ;; 1.25 ;; Den ;; canNang ;; mauSac ;; conHang
+VAL: một học viên ;; 7.5 ;; CSharp01 ;; diemTB ;; lop ;; daDangKy
+VAL: thời tiết ;; 12.8 ;; Hue ;; luongMua ;; thanhPho ;; coBao
+VAL: một căn phòng ;; 18.5 ;; Dong ;; dienTich ;; huong ;; coCuaSo
+VAL: một chuyến đi ;; 42.3 ;; VungTau ;; quangDuong ;; diemDen ;; daDatXe
+VAL: một bài hát ;; 3.45 ;; Den ;; thoiLuong ;; caSi ;; yeuThich
+VAL: một cây xanh ;; 1.8 ;; Bang ;; chieuCao ;; loai ;; canTuoi
+--- DRILL r2a.5 | code | t2a | Chép giá trị: {{what}} | 2
+TASK:
+Làm đúng theo các bước:
+1. Tạo `int {{a}} = {{x}};`
+2. Tạo `int {{b}} = {{a}};` (chép giá trị)
+3. Gán lại `{{a}} = {{y}};`
+4. In cả hai biến như kết quả dưới.
+
+Đoán trước `{{b}}` là bao nhiêu rồi mới chạy.
+EXPECT:
+{{ka}}: {{y}}
+{{kb}}: {{x}}
+HINT:
+`{{b}} = {{a}}` chỉ chép giá trị **lúc đó**. Đổi `{{a}}` sau này không làm `{{b}}` đổi theo.
+SOL:
+int {{a}} = {{x}};
+int {{b}} = {{a}};
+{{a}} = {{y}};
+Console.Write("{{ka}}: ");
+Console.WriteLine({{a}});
+Console.Write("{{kb}}: ");
+Console.WriteLine({{b}});
+VARS: what ;; a ;; x ;; b ;; y ;; ka ;; kb
+VAL: giá cũ và giá mới ;; giaHienTai ;; 250000 ;; giaCu ;; 199000 ;; Gia hien tai ;; Gia cu
+VAL: kỷ lục ;; diemLanNay ;; 980 ;; kyLuc ;; 720 ;; Diem lan nay ;; Ky luc
+VAL: số dư ;; soDu ;; 5000000 ;; soDuDauThang ;; 3200000 ;; So du ;; So du dau thang
+VAL: nhiệt độ sáng và trưa ;; nhietDo ;; 24 ;; nhietDoSang ;; 33 ;; Nhiet do bay gio ;; Nhiet do sang
+VAL: phiên bản ;; banMoiNhat ;; 12 ;; banDangDung ;; 13 ;; Ban moi nhat ;; Ban dang dung
+VAL: hàng chờ ;; soNguoiCho ;; 8 ;; luotGhiNhan ;; 3 ;; So nguoi dang cho ;; Luc ghi nhan
+VAL: km đồng hồ ;; soKm ;; 15000 ;; kmBaoDuong ;; 16850 ;; So km hien tai ;; Km lan bao duong
+--- DRILL r2a.6 | code | t2a | char và decimal: {{what}} | 2
+TASK:
+Tạo 3 biến cho {{what}}:
+- `char {{c}}` = `'{{cv}}'` (nháy **đơn**)
+- `decimal {{d}}` = `{{dv}}m` (có chữ `m` ở cuối)
+- `string {{s}}` = `"{{sv}}"`
+
+In ra như dưới (nhãn bằng `Write`, giá trị bằng `WriteLine`).
+EXPECT:
+{{kc}}: {{cv}}
+{{kd}}: {{dv}}
+{{ks}}: {{sv}}
+HINT:
+`char` chứa đúng **một** ký tự trong nháy đơn: `'{{cv}}'`.
+HINT:
+Số tiền kiểu `decimal` phải có hậu tố `m`, ví dụ `{{dv}}m`.
+SOL:
+char {{c}} = '{{cv}}';
+decimal {{d}} = {{dv}}m;
+string {{s}} = "{{sv}}";
+Console.Write("{{kc}}: ");
+Console.WriteLine({{c}});
+Console.Write("{{kd}}: ");
+Console.WriteLine({{d}});
+Console.Write("{{ks}}: ");
+Console.WriteLine({{s}});
+VARS: what ;; c ;; cv ;; d ;; dv ;; s ;; sv ;; kc ;; kd ;; ks
+VAL: một vé máy bay ;; hangVe ;; B ;; giaVe ;; 1250000.50 ;; hanhTrinh ;; SGN - HAN ;; Hang ve ;; Gia ve ;; Hanh trinh
+VAL: kết quả học tập ;; xepLoai ;; A ;; hocBong ;; 3500000 ;; hocKy ;; HK1 2026 ;; Xep loai ;; Hoc bong ;; Hoc ky
+VAL: một ghế xem phim ;; hangGhe ;; F ;; giaGhe ;; 95000 ;; phim ;; Lat Mat 8 ;; Hang ghe ;; Gia ;; Phim
+VAL: size áo ;; size ;; M ;; gia ;; 189000.99 ;; mau ;; Xanh navy ;; Size ;; Gia ;; Mau
+VAL: một khoản vay ;; loaiVay ;; T ;; soTien ;; 20000000.75 ;; nganHang ;; ACB ;; Loai ;; So tien ;; Ngan hang
+VAL: khu vực đỗ xe ;; khu ;; C ;; phiGio ;; 25000 ;; toaNha ;; Landmark ;; Khu ;; Phi/gio ;; Toa nha
+VAL: một phòng thi ;; day ;; D ;; lePhi ;; 300000.5 ;; monThi ;; Tieng Anh ;; Day ;; Le phi ;; Mon thi
+--- DRILL r2a.7 | fix | t2a | Sửa lỗi tên biến: {{what}} | 1
+TASK:
+Chương trình về {{what}} không chạy được vì dùng sai tên biến (C# phân biệt hoa thường, tên không được bắt đầu bằng số). Sửa để in đúng kết quả.
+STARTER:
+int 2{{n1}} = {{v1}};
+string {{n2}} = "{{v2}}";
+Console.WriteLine({{n1}});
+Console.WriteLine({{N2}});
+EXPECT:
+{{v1}}
+{{v2}}
+HINT:
+Tên biến không được bắt đầu bằng chữ số: bỏ số `2` ở đầu.
+HINT:
+`{{N2}}` và `{{n2}}` là hai tên khác nhau với C#.
+SOL:
+int {{n1}} = {{v1}};
+string {{n2}} = "{{v2}}";
+Console.WriteLine({{n1}});
+Console.WriteLine({{n2}});
+VARS: what ;; v1 ;; v2 ;; n1 ;; n2 ;; N2
+VAL: lớp học ;; 32 ;; CSharp K5 ;; soHocVien ;; tenLop ;; TenLop
+VAL: kho hàng ;; 140 ;; KHO-B ;; soThung ;; maKho ;; MaKho
+VAL: bãi xe ;; 17 ;; Bai xe tang ham ;; choTrong ;; tenBai ;; TenBai
+VAL: cuộc thi ;; 12 ;; 10 trieu ;; soDoi ;; giaiThuong ;; GiaiThuong
+VAL: phòng khám ;; 45 ;; BS Hoa ;; soBenhNhan ;; bacSi ;; BacSi
+VAL: chuyến xe ;; 29 ;; Sai Gon - Da Lat ;; soKhach ;; tuyen ;; Tuyen
+VAL: thư viện ;; 2500 ;; Co Tam ;; soSach ;; thuThu ;; ThuThu
+--- DRILL r2a.8 | code | t2a | Chọn kiểu cho đúng: {{what}} | 2
+TASK:
+Lưu thông tin {{what}} dưới đây vào 5 biến, **tự chọn kiểu phù hợp** (`string`, `int`, `double`, `bool`, `char`), rồi in mỗi biến một dòng bằng `WriteLine(tenBien)`:
+- {{d1}}: `{{v1}}`
+- {{d2}}: `{{v2}}`
+- {{d3}}: `{{v3}}`
+- {{d4}}: `{{v4}}`
+- {{d5}}: `{{v5}}`
+EXPECT:
+{{v1}}
+{{v2}}
+{{v3}}
+{{V4}}
+{{v5}}
+HINT:
+Một ký tự → `char` (nháy đơn). Số có phần lẻ → `double`. Đúng/sai → `bool`.
+SOL:
+string a = "{{v1}}";
+int b = {{v2}};
+double c = {{v3}};
+bool d = {{v4}};
+char e = '{{v5}}';
+Console.WriteLine(a);
+Console.WriteLine(b);
+Console.WriteLine(c);
+Console.WriteLine(d);
+Console.WriteLine(e);
+VARS: what ;; d1 ;; v1 ;; d2 ;; v2 ;; d3 ;; v3 ;; d4 ;; v4 ;; d5 ;; v5 ;; V4
+VAL: một thí sinh ;; Họ tên ;; Vo Thanh Tam ;; Số báo danh ;; 10245 ;; Điểm ;; 27.75 ;; Đậu ;; true ;; Khối ;; A ;; True
+VAL: một gói cước ;; Tên gói ;; MAX90 ;; Số GB ;; 60 ;; Giá (nghìn) ;; 89.9 ;; Tự gia hạn ;; false ;; Loại ;; T ;; False
+VAL: một phòng trọ ;; Địa chỉ ;; Hem 45 Le Van Sy ;; Số người ;; 2 ;; Diện tích ;; 22.5 ;; Có gác ;; true ;; Dãy ;; B ;; True
+VAL: một đơn thuốc ;; Tên thuốc ;; Paracetamol ;; Số viên ;; 20 ;; Liều (g) ;; 0.5 ;; Cần toa ;; false ;; Nhóm ;; C ;; False
+VAL: một trận đấu ;; Đội nhà ;; Hai Phong FC ;; Khán giả ;; 18000 ;; Kiểm soát bóng (%) ;; 56.4 ;; Thắng ;; true ;; Bảng ;; D ;; True
+VAL: một chuyến tàu ;; Mã tàu ;; SE3 ;; Số toa ;; 14 ;; Giờ chạy ;; 31.5 ;; Có toa ăn ;; true ;; Hạng ;; N ;; True
+VAL: một máy tính ;; Model ;; ThinkPad E14 ;; RAM (GB) ;; 16 ;; Màn hình (inch) ;; 15.6 ;; Có SSD ;; true ;; Thế hệ ;; G ;; True
+--- DRILL r2b.1 | code | t2b | Câu từ biến: {{what}} | 1
+TASK:
+Có sẵn 3 biến dưới đây. Dùng **một lệnh** `Console.WriteLine($"...")` để in câu như kết quả.
+```csharp
+string {{n1}} = "{{v1}}";
+string {{n2}} = "{{v2}}";
+int {{n3}} = {{v3}};
+```
+EXPECT:
+{{sentence}}
+HINT:
+Đặt `$` trước dấu nháy mở, tên biến đặt trong `{ }`: `$"... {{{n1}}} ..."`
+SOL:
+string {{n1}} = "{{v1}}";
+string {{n2}} = "{{v2}}";
+int {{n3}} = {{v3}};
+Console.WriteLine($"{{tpl}}");
+VARS: what ;; n1 ;; v1 ;; n2 ;; v2 ;; n3 ;; v3 ;; sentence ;; tpl
+VAL: đặt bàn ;; ten ;; Andrew ;; nhaHang ;; Pizza 4P ;; soNguoi ;; 4 ;; Andrew da dat ban o Pizza 4P cho 4 nguoi. ;; {ten} da dat ban o {nhaHang} cho {soNguoi} nguoi.
+VAL: giao hàng ;; shipper ;; Anh Tai ;; khuVuc ;; Quan 7 ;; soDon ;; 15 ;; Anh Tai con 15 don o Quan 7. ;; {shipper} con {soDon} don o {khuVuc}.
+VAL: lớp học ;; giaoVien ;; Co Lan ;; mon ;; C# ;; siSo ;; 28 ;; Lop C# cua Co Lan co 28 hoc vien. ;; Lop {mon} cua {giaoVien} co {siSo} hoc vien.
+VAL: chuyến đi ;; diemDi ;; Ha Noi ;; diemDen ;; Sa Pa ;; soGio ;; 6 ;; Tu Ha Noi den Sa Pa mat khoang 6 gio. ;; Tu {diemDi} den {diemDen} mat khoang {soGio} gio.
+VAL: sách mượn ;; docGia ;; Minh ;; sach ;; Nha Gia Kim ;; soNgay ;; 14 ;; Minh muon cuon Nha Gia Kim trong 14 ngay. ;; {docGia} muon cuon {sach} trong {soNgay} ngay.
+VAL: trận đấu ;; doiNha ;; Ha Noi FC ;; doiKhach ;; Viettel ;; phut ;; 90 ;; Ha Noi FC gap Viettel, tran dau keo dai 90 phut. ;; {doiNha} gap {doiKhach}, tran dau keo dai {phut} phut.
+VAL: khóa học online ;; khoa ;; SQL co ban ;; nenTang ;; Udemy ;; soBai ;; 42 ;; Khoa SQL co ban tren Udemy gom 42 bai. ;; Khoa {khoa} tren {nenTang} gom {soBai} bai.
+VAL: căn hộ cho thuê ;; duAn ;; Vinhomes ;; quan ;; Binh Thanh ;; tang ;; 21 ;; Can ho Vinhomes o Binh Thanh, tang 21. ;; Can ho {duAn} o {quan}, tang {tang}.
+--- DRILL r2b.2 | code | t2b | Tính tiền trong câu: {{item}} | 1
+TASK:
+Tạo biến `soLuong = {{qty}}` và `donGia = {{price}}` (kiểu `int`). In câu dưới, trong đó **tổng tiền tính ngay trong `{ }`** bằng `soLuong * donGia` (không tạo biến tổng).
+EXPECT:
+Mua {{qty}} {{unit}} {{item}}, moi {{unit}} {{price}}d, tong {{total}}d
+HINT:
+Trong `{ }` viết được phép tính: `{soLuong * donGia}`.
+SOL:
+int soLuong = {{qty}};
+int donGia = {{price}};
+Console.WriteLine($"Mua {soLuong} {{unit}} {{item}}, moi {{unit}} {donGia}d, tong {soLuong * donGia}d");
+VARS: item ;; qty ;; price ;; unit ;; total
+VAL: banh mi ;; 3 ;; 20000 ;; o ;; 60000
+VAL: tra sua ;; 4 ;; 35000 ;; ly ;; 140000
+VAL: ve xem phim ;; 2 ;; 95000 ;; ve ;; 190000
+VAL: so tay ;; 5 ;; 18000 ;; cuon ;; 90000
+VAL: ca phe ;; 6 ;; 42000 ;; goi ;; 252000
+VAL: ao thun ;; 2 ;; 149000 ;; cai ;; 298000
+VAL: sau rieng ;; 3 ;; 115000 ;; kg ;; 345000
+VAL: ve xe buyt ;; 10 ;; 7000 ;; ve ;; 70000
+--- DRILL r2b.3 | code | t2b | Hằng số: {{what}} | 2
+TASK:
+Khai báo hằng số `const int {{cname}} = {{cval}};` và biến `int {{vname}} = {{v}};`. In câu dưới, kết quả quy đổi tính trong `{ }` bằng `{{vname}} * {{cname}}`.
+EXPECT:
+{{v}} {{u1}} = {{res}} {{u2}}
+HINT:
+Hằng số dùng như biến bình thường, chỉ là không gán lại được: `{{{vname}} * {{cname}}}`.
+SOL:
+const int {{cname}} = {{cval}};
+int {{vname}} = {{v}};
+Console.WriteLine($"{{{vname}}} {{u1}} = {{{vname}} * {{cname}}} {{u2}}");
+VARS: what ;; cname ;; cval ;; vname ;; v ;; u1 ;; res ;; u2
+VAL: giờ ra phút ;; PhutMoiGio ;; 60 ;; soGio ;; 8 ;; gio ;; 480 ;; phut
+VAL: tuần ra ngày ;; NgayMoiTuan ;; 7 ;; soTuan ;; 12 ;; tuan ;; 84 ;; ngay
+VAL: km ra mét ;; MetMoiKm ;; 1000 ;; soKm ;; 21 ;; km ;; 21000 ;; m
+VAL: phút ra giây ;; GiayMoiPhut ;; 60 ;; soPhut ;; 45 ;; phut ;; 2700 ;; giay
+VAL: tá ra cái ;; CaiMoiTa ;; 12 ;; soTa ;; 9 ;; ta ;; 108 ;; cai
+VAL: năm ra tháng ;; ThangMoiNam ;; 12 ;; soNam ;; 3 ;; nam ;; 36 ;; thang
+VAL: kg ra gam ;; GamMoiKg ;; 1000 ;; soKg ;; 5 ;; kg ;; 5000 ;; g
+VAL: thùng ra lon ;; LonMoiThung ;; 24 ;; soThung ;; 7 ;; thung ;; 168 ;; lon
+--- DRILL r2b.4 | fix | t2b | Sửa lỗi ghép chuỗi: {{what}} | 1
+TASK:
+Chương trình in thông tin {{what}} nhưng có 3 lỗi: dòng 1 in ra nguyên chữ `{...}`, dòng 2 không chạy được, dòng 3 thiếu ngoặc nhọn. Sửa cho đúng kết quả.
+STARTER:
+string {{n1}} = "{{v1}}";
+int {{n2}} = {{v2}};
+Console.WriteLine("{{k1}}: {{{n1}}}");
+Console.WriteLine($"{{k2}}: {{{N2}}}");
+Console.WriteLine($"Gap doi: {{n2}} * 2");
+EXPECT:
+{{k1}}: {{v1}}
+{{k2}}: {{v2}}
+Gap doi: {{dbl}}
+HINT:
+Thiếu `$` thì `{...}` được in nguyên văn.
+HINT:
+Tên biến phân biệt hoa thường; phép tính phải nằm trong `{ }`.
+SOL:
+string {{n1}} = "{{v1}}";
+int {{n2}} = {{v2}};
+Console.WriteLine($"{{k1}}: {{{n1}}}");
+Console.WriteLine($"{{k2}}: {{{n2}}}");
+Console.WriteLine($"Gap doi: {{{n2}} * 2}");
+VARS: what ;; k1 ;; v1 ;; k2 ;; v2 ;; dbl ;; n1 ;; n2 ;; N2
+VAL: cửa hàng ;; Shop ;; Shop Hoa ;; So don ;; 37 ;; 74 ;; tenShop ;; soDon ;; SoDon
+VAL: khách sạn ;; Khach san ;; Muong Thanh ;; So phong ;; 120 ;; 240 ;; khachSan ;; soPhong ;; SoPhong
+VAL: game ;; Nhan vat ;; Hiep si ;; Mau ;; 250 ;; 500 ;; nhanVat ;; mau ;; Mau
+VAL: lớp học ;; Lop ;; 10A1 ;; Si so ;; 42 ;; 84 ;; lop ;; siSo ;; SiSo
+VAL: vườn cây ;; Loai cay ;; Cam sanh ;; So cay ;; 85 ;; 170 ;; loaiCay ;; soCay ;; SoCay
+VAL: đội bóng ;; Doi ;; Song Lam ;; So ban thang ;; 19 ;; 38 ;; doi ;; soBan ;; SoBan
+VAL: quán cà phê ;; Quan ;; Cafe Gio ;; So ban ;; 16 ;; 32 ;; quan ;; soBan ;; SoBan
+--- DRILL r2b.5 | code | t2b | Dùng var: {{what}} | 1
+TASK:
+Dùng `var` để tạo 3 biến cho {{what}}: `{{n1}} = "{{v1}}"`, `{{n2}} = {{v2}}`, `{{n3}} = {{v3}}`. In 2 dòng như dưới; dòng 2 tính tổng `{{n2}} + {{n3}}` ngay trong `{ }`.
+EXPECT:
+{{v1}}: {{v2}} va {{v3}}
+Tong: {{sum}}
+HINT:
+`var` để máy tự đoán kiểu: `var {{n2}} = {{v2}};` sẽ là `int`.
+SOL:
+var {{n1}} = "{{v1}}";
+var {{n2}} = {{v2}};
+var {{n3}} = {{v3}};
+Console.WriteLine($"{{{n1}}}: {{{n2}}} va {{{n3}}}");
+Console.WriteLine($"Tong: {{{n2}} + {{n3}}}");
+VARS: what ;; n1 ;; v1 ;; n2 ;; v2 ;; n3 ;; v3 ;; sum
+VAL: hai ca bán hàng ;; cuaHang ;; Chi nhanh Q1 ;; caSang ;; 34 ;; caChieu ;; 51 ;; 85
+VAL: điểm hai hiệp ;; tranDau ;; Chung ket ;; hiep1 ;; 2 ;; hiep2 ;; 3 ;; 5
+VAL: khách hai ngày ;; suKien ;; Hoi cho sach ;; ngay1 ;; 1250 ;; ngay2 ;; 1830 ;; 3080
+VAL: bài viết hai tuần ;; blog ;; TechMAG ;; tuan1 ;; 12 ;; tuan2 ;; 15 ;; 27
+VAL: lượt tải hai bản ;; ungDung ;; App ghi chu ;; banIOS ;; 4200 ;; banAndroid ;; 6900 ;; 11100
+VAL: học sinh hai lớp ;; khoi ;; Khoi 10 ;; lopA ;; 40 ;; lopB ;; 38 ;; 78
+VAL: km hai ngày ;; chuyenDi ;; Phuot Ha Giang ;; ngayDau ;; 180 ;; ngaySau ;; 145 ;; 325
+--- DRILL r2b.6 | code | t2b | Phiếu nhiều dòng một lệnh: {{what}} | 2
+TASK:
+Tạo các biến `{{n1}} = "{{v1}}"`, `{{n2}} = {{v2}}`, `{{n3}} = "{{v3}}"`. Dùng **đúng một lệnh** `Console.WriteLine($"...")` có `\n` để in phiếu 3 dòng như dưới.
+EXPECT:
+{{k1}}: {{v1}}
+{{k2}}: {{v2}}
+{{k3}}: {{v3}}
+HINT:
+Kết hợp `$` và `\n` trong cùng một chuỗi: `$"{{k1}}: {{{n1}}}\n{{k2}}: ..."`.
+SOL:
+string {{n1}} = "{{v1}}";
+int {{n2}} = {{v2}};
+string {{n3}} = "{{v3}}";
+Console.WriteLine($"{{k1}}: {{{n1}}}\n{{k2}}: {{{n2}}}\n{{k3}}: {{{n3}}}");
+VARS: what ;; n1 ;; v1 ;; n2 ;; v2 ;; n3 ;; v3 ;; k1 ;; k2 ;; k3
+VAL: phiếu khám ;; benhNhan ;; Nguyen Hoa ;; stt ;; 17 ;; phong ;; Noi tong quat ;; Benh nhan ;; So thu tu ;; Phong
+VAL: phiếu gửi đồ ;; khach ;; Tran Long ;; soTu ;; 42 ;; gioGui ;; 09:15 ;; Khach ;; So tu ;; Gio gui
+VAL: vé tàu ;; hanhKhach ;; Le Vy ;; toa ;; 5 ;; ghe ;; 22B ;; Hanh khach ;; Toa ;; Ghe
+VAL: phiếu bảo hành ;; sanPham ;; Tai nghe Sony ;; soThang ;; 12 ;; serial ;; SN-88421 ;; San pham ;; Bao hanh (thang) ;; Serial
+VAL: thẻ dự thi ;; thiSinh ;; Pham Duy ;; sbd ;; 2045 ;; phongThi ;; P.305 ;; Thi sinh ;; SBD ;; Phong thi
+VAL: đơn sửa xe ;; chuXe ;; Anh Ba ;; soKm ;; 23450 ;; hangMuc ;; Thay nhot ;; Chu xe ;; So km ;; Hang muc
+VAL: phiếu mượn sách ;; docGia ;; Thu Trang ;; soCuon ;; 3 ;; hanTra ;; 25/12 ;; Doc gia ;; So cuon ;; Han tra
+--- DRILL r2b.7 | code | t2b | Nối bằng + và bằng $: {{what}} | 2
+TASK:
+Với 2 biến `string {{n1}} = "{{v1}}"` và `int {{n2}} = {{v2}}`, in **cùng một câu hai lần**: dòng 1 ghép bằng dấu `+`, dòng 2 ghép bằng `$"..."`. Hai dòng phải giống hệt nhau.
+EXPECT:
+{{line}}
+{{line}}
+HINT:
+Cách `+`: `"{{pre}}" + {{n1}} + "..."` — để ý khoảng trắng nằm trong các chuỗi ghép.
+SOL:
+string {{n1}} = "{{v1}}";
+int {{n2}} = {{v2}};
+Console.WriteLine("{{pre}}" + {{n1}} + "{{mid}}" + {{n2}} + "{{post}}");
+Console.WriteLine($"{{pre}}{{{n1}}}{{mid}}{{{n2}}}{{post}}");
+VARS: what ;; n1 ;; v1 ;; n2 ;; v2 ;; line ;; pre ;; mid ;; post
+VAL: lời chào ;; ten ;; Andrew ;; soNgay ;; 15 ;; Chao Andrew, ban da hoc 15 ngay lien tiep ;; Chao  ;; , ban da hoc  ;;  ngay lien tiep
+VAL: thông báo kho ;; hang ;; Ban phim ;; ton ;; 8 ;; Mat hang Ban phim chi con 8 cai ;; Mat hang  ;;  chi con  ;;  cai
+VAL: vé số ;; nguoiTrung ;; Chu Tu ;; giai ;; 2 ;; Chu Tu trung giai 2 ;;  ;;  trung giai  ;; 
+VAL: tin nhắn ;; nguoiGui ;; Me ;; soTin ;; 3 ;; Ban co Me3 tin nhan moi ;; Ban co  ;;  ;;  tin nhan moi
+VAL: nhiệm vụ game ;; nhiemVu ;; Diet rong ;; thuong ;; 500 ;; Hoan thanh Diet rong, thuong 500 vang ;; Hoan thanh  ;; , thuong  ;;  vang
+VAL: đặt phòng ;; khachSan ;; Ana Mandara ;; soDem ;; 2 ;; Dat Ana Mandara trong 2 dem ;; Dat  ;;  trong  ;;  dem
+VAL: hẹn giờ ;; viec ;; Hop nhom ;; phut ;; 10 ;; Hop nhom bat dau sau 10 phut ;;  ;;  bat dau sau  ;;  phut
+--- DRILL r2b.8 | code | t2b | Bảng điểm có tính toán: {{what}} | 2
+TASK:
+Tạo 3 biến `int`: `{{n1}} = {{a}}`, `{{n2}} = {{b}}`, `{{n3}} = {{c}}`. In 3 dòng, mọi phép tính viết ngay trong `{ }`:
+- Dòng 1: liệt kê 3 giá trị
+- Dòng 2: tổng 3 giá trị
+- Dòng 3: {{n1}} hơn {{n3}} bao nhiêu
+EXPECT:
+{{k}}: {{a}}, {{b}}, {{c}}
+Tong: {{sum}}
+Chenh lech: {{diff}}
+HINT:
+Dòng 3: `{{{n1}} - {{n3}}}`.
+SOL:
+int {{n1}} = {{a}};
+int {{n2}} = {{b}};
+int {{n3}} = {{c}};
+Console.WriteLine($"{{k}}: {{{n1}}}, {{{n2}}}, {{{n3}}}");
+Console.WriteLine($"Tong: {{{n1}} + {{n2}} + {{n3}}}");
+Console.WriteLine($"Chenh lech: {{{n1}} - {{n3}}}");
+VARS: what ;; n1 ;; a ;; n2 ;; b ;; n3 ;; c ;; k ;; sum ;; diff
+VAL: doanh số 3 tháng ;; thang10 ;; 320 ;; thang11 ;; 280 ;; thang12 ;; 190 ;; Doanh so ;; 790 ;; 130
+VAL: điểm 3 vòng thi ;; vong1 ;; 95 ;; vong2 ;; 88 ;; vong3 ;; 72 ;; Diem ;; 255 ;; 23
+VAL: số khách 3 ngày ;; thu6 ;; 410 ;; thu7 ;; 385 ;; chuNhat ;; 260 ;; Khach ;; 1055 ;; 150
+VAL: km chạy 3 tuần ;; tuan1 ;; 42 ;; tuan2 ;; 35 ;; tuan3 ;; 28 ;; Km ;; 105 ;; 14
+VAL: lượt xem 3 video ;; video1 ;; 15000 ;; video2 ;; 9200 ;; video3 ;; 4300 ;; Luot xem ;; 28500 ;; 10700
+VAL: đơn hàng 3 ca ;; caSang ;; 87 ;; caTrua ;; 64 ;; caToi ;; 39 ;; Don ;; 190 ;; 48
+VAL: sách bán 3 quầy ;; quayA ;; 156 ;; quayB ;; 133 ;; quayC ;; 98 ;; Sach ;; 387 ;; 58
+--- DRILL r2x.1 | code | t1c+t2a+t2b | Tổng hợp L2 · Hóa đơn {{shop}} | 3
+TASK:
+Viết chương trình in hóa đơn như dưới. Yêu cầu:
+- Tên cửa hàng lưu trong `const string TenShop = "{{SHOP}}";`
+- Tên khách, tên món (`string`), số lượng, đơn giá (`int`) lưu trong biến.
+- Dòng món và dòng tổng dùng `$"..."`; tổng tính trong `{ }`.
+- Lời cảm ơn nằm trong dấu nháy kép.
+EXPECT:
+{{border}}
+{{mid}}
+{{border}}
+Khach: {{khach}}
+{{item}} x {{qty}} = {{total}}d
+"Cam on {{khach}}!"
+HINT:
+Khung có thể ghép: `$"| {TenShop} |"` cho dòng giữa.
+HINT:
+Nháy kép trong chuỗi `$`: `$"\"Cam on {khach}!\""`.
+SOL:
+const string TenShop = "{{SHOP}}";
+string khach = "{{khach}}";
+string mon = "{{item}}";
+int soLuong = {{qty}};
+int donGia = {{price}};
+Console.WriteLine("{{border}}");
+Console.WriteLine($"| {TenShop} |");
+Console.WriteLine("{{border}}");
+Console.WriteLine($"Khach: {khach}");
+Console.WriteLine($"{mon} x {soLuong} = {soLuong * donGia}d");
+Console.WriteLine($"\"Cam on {khach}!\"");
+VARS: shop ;; SHOP ;; border ;; mid ;; khach ;; item ;; qty ;; total ;; price
+VAL: Cafe Gio ;; CAFE GIO ;; +==========+ ;; | CAFE GIO | ;; Anh Minh ;; Bac xiu ;; 3 ;; 87000 ;; 29000
+VAL: Pho Thin ;; PHO THIN ;; +==========+ ;; | PHO THIN | ;; Chi Lan ;; Pho tai ;; 2 ;; 120000 ;; 60000
+VAL: Tiem Sach Xua ;; TIEM SACH XUA ;; +===============+ ;; | TIEM SACH XUA | ;; Ban Khoa ;; So tay ;; 4 ;; 100000 ;; 25000
+VAL: Banh Mi Huynh Hoa ;; BANH MI HUYNH HOA ;; +===================+ ;; | BANH MI HUYNH HOA | ;; Co Ba ;; Banh mi dac biet ;; 5 ;; 340000 ;; 68000
+VAL: Tra Sua Moc ;; TRA SUA MOC ;; +=============+ ;; | TRA SUA MOC | ;; Be Na ;; Tra dao ;; 2 ;; 80000 ;; 40000
+VAL: Hoa Tuoi Lan ;; HOA TUOI LAN ;; +==============+ ;; | HOA TUOI LAN | ;; Anh Phuc ;; Bo hoa hong ;; 1 ;; 350000 ;; 350000
+VAL: Com Tam Ba Ghien ;; COM TAM BA GHIEN ;; +==================+ ;; | COM TAM BA GHIEN | ;; Chu Sau ;; Com suon bi cha ;; 3 ;; 225000 ;; 75000
+--- DRILL r2x.2 | code | t2a+t2b | Tổng hợp L2 · Hồ sơ {{name}} | 3
+TASK:
+In hồ sơ nhân viên 5 dòng như dưới. Yêu cầu:
+- `const string CongTy = "{{company}}";`
+- Họ tên `string`, tuổi `int`, lương tháng `int`, làm từ xa `bool`, hạng `char`.
+- Mọi dòng dùng `$"..."`; lương năm = lương tháng × 12 tính trong `{ }`.
+EXPECT:
+Cong ty: {{company}}
+Nhan vien: {{name}} ({{age}} tuoi) - hang {{grade}}
+Luong thang: {{salary}}
+Luong nam: {{year}}
+Lam tu xa: {{REMOTE}}
+HINT:
+`char hang = '{{grade}}';` — nháy đơn.
+HINT:
+`{luongThang * 12}` cho dòng lương năm.
+SOL:
+const string CongTy = "{{company}}";
+string hoTen = "{{name}}";
+int tuoi = {{age}};
+int luongThang = {{salary}};
+bool lamTuXa = {{remote}};
+char hang = '{{grade}}';
+Console.WriteLine($"Cong ty: {CongTy}");
+Console.WriteLine($"Nhan vien: {hoTen} ({tuoi} tuoi) - hang {hang}");
+Console.WriteLine($"Luong thang: {luongThang}");
+Console.WriteLine($"Luong nam: {luongThang * 12}");
+Console.WriteLine($"Lam tu xa: {lamTuXa}");
+VARS: name ;; company ;; age ;; grade ;; salary ;; year ;; REMOTE ;; remote
+VAL: Do Minh Tri ;; TechMAG ;; 29 ;; B ;; 18000000 ;; 216000000 ;; True ;; true
+VAL: Nguyen Thu Ha ;; Phuong Bac ;; 34 ;; A ;; 22000000 ;; 264000000 ;; False ;; false
+VAL: Le Quoc Bao ;; Sao Viet ;; 25 ;; C ;; 12500000 ;; 150000000 ;; True ;; true
+VAL: Tran Mai Anh ;; An Phat ;; 41 ;; A ;; 35000000 ;; 420000000 ;; False ;; false
+VAL: Pham Gia Huy ;; Hoa Sen ;; 23 ;; D ;; 9800000 ;; 117600000 ;; False ;; false
+VAL: Vo Ngoc Han ;; Minh Long ;; 31 ;; B ;; 27000000 ;; 324000000 ;; True ;; true
+VAL: Huynh Tan Loc ;; Dong A ;; 38 ;; A ;; 30500000 ;; 366000000 ;; True ;; true

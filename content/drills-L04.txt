@@ -1,0 +1,430 @@
+# Level 4 - Nhap du lieu va ep kieu: t4a (ReadLine, Parse, ep kieu), t4b (TryParse, dinh dang so)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r4a.1 | code | t4a | Hỏi tên và năm sinh: {{what}} | 1
+TASK:
+Chương trình {{what}}: hỏi tên và năm sinh, rồi in lời chào kèm tuổi trong năm `{{y}}` (năm sinh đổi sang `int` bằng `int.Parse`).
+EXPECT:
+Nhap ten: [[{{name}}]]
+Nam sinh: [[{{born}}]]
+{{greet}} {{name}}, nam {{y}} ban {{age}} tuoi.
+HINT:
+`Console.ReadLine()` luôn trả về `string`; muốn trừ phải `int.Parse(...)`.
+SOL:
+Console.Write("Nhap ten: ");
+string ten = Console.ReadLine();
+Console.Write("Nam sinh: ");
+int namSinh = int.Parse(Console.ReadLine());
+Console.WriteLine($"{{greet}} {ten}, nam {{y}} ban {{{y}} - namSinh} tuoi.");
+VARS: what ;; y ;; name ;; born ;; greet ;; age
+VAL: đăng ký phòng gym ;; 2026 ;; Andrew ;; 1990 ;; Chao mung ;; 36
+VAL: làm thẻ thư viện ;; 2026 ;; Mai ;; 2004 ;; Xin chao ;; 22
+VAL: chúc mừng sinh nhật ;; 2026 ;; Tuan ;; 1998 ;; Chuc mung sinh nhat ;; 28
+VAL: đăng ký khóa học ;; 2027 ;; Lan Anh ;; 2001 ;; Chao ;; 26
+VAL: tính tuổi khi tốt nghiệp ;; 2030 ;; Khoa ;; 2008 ;; Ban ;; 22
+VAL: đăng ký thi bằng lái ;; 2026 ;; Hung ;; 2007 ;; Xin chao ;; 19
+VAL: làm hồ sơ hưu trí ;; 2026 ;; Bac Tam ;; 1966 ;; Kinh chao ;; 60
+--- DRILL r4a.2 | code | t4a | Nhập số lượng tính tiền: {{item}} | 1
+TASK:
+Hỏi người dùng mua bao nhiêu {{unit}} {{item}} (giá `{{price}}` đồng/{{unit}}), rồi in tổng tiền.
+EXPECT:
+So {{unit}} {{item}}: [[{{qty}}]]
+Tong tien: {{total}} dong
+HINT:
+`int soLuong = int.Parse(Console.ReadLine());`
+SOL:
+const int Gia = {{price}};
+Console.Write("So {{unit}} {{item}}: ");
+int soLuong = int.Parse(Console.ReadLine());
+Console.WriteLine($"Tong tien: {soLuong * Gia} dong");
+VARS: item ;; unit ;; price ;; qty ;; total
+VAL: banh bao ;; cai ;; 15000 ;; 6 ;; 90000
+VAL: nuoc suoi ;; chai ;; 8000 ;; 12 ;; 96000
+VAL: ve cong vien ;; ve ;; 120000 ;; 4 ;; 480000
+VAL: giay A4 ;; ram ;; 75000 ;; 5 ;; 375000
+VAL: cam sanh ;; kg ;; 32000 ;; 3 ;; 96000
+VAL: sua chua ;; hu ;; 7000 ;; 16 ;; 112000
+VAL: xang ;; lit ;; 23000 ;; 4 ;; 92000
+VAL: sach giao khoa ;; cuon ;; 18000 ;; 9 ;; 162000
+--- DRILL r4a.3 | code | t4a | Đổi đơn vị: {{a}} → {{b}} | 1
+TASK:
+Hỏi người dùng số {{a}}, đổi sang {{b}} (1 {{a}} = {{f}} {{b}}) và in kết quả. Đọc bằng `double.Parse`.
+EXPECT:
+Nhap so {{a}}: [[{{v}}]]
+{{v}} {{a}} = {{res}} {{b}}
+HINT:
+`double x = double.Parse(Console.ReadLine());` rồi nhân với {{f}}.
+SOL:
+Console.Write("Nhap so {{a}}: ");
+double x = double.Parse(Console.ReadLine());
+Console.WriteLine($"{x} {{a}} = {x * {{f}}} {{b}}");
+VARS: a ;; b ;; f ;; v ;; res
+VAL: km ;; m ;; 1000 ;; 21 ;; 21000
+VAL: gio ;; phut ;; 60 ;; 7 ;; 420
+VAL: inch ;; cm ;; 2.54 ;; 15 ;; 38.1
+VAL: USD ;; VND ;; 25400 ;; 35 ;; 889000
+VAL: dam ;; km ;; 1.609 ;; 10 ;; 16.09
+VAL: pound ;; kg ;; 0.45 ;; 200 ;; 90
+VAL: ngay ;; gio ;; 24 ;; 45 ;; 1080
+--- DRILL r4a.4 | code | t4a | Ép kiểu và làm tròn: {{what}} | 2
+TASK:
+Hỏi {{q1}} và {{q2}} (số nguyên), tính trung bình kiểu `double`. In trung bình, phần nguyên bằng `(int)` (cắt bỏ phần lẻ) và số làm tròn bằng `Convert.ToInt32`.
+EXPECT:
+{{q1}}: [[{{a}}]]
+{{q2}}: [[{{b}}]]
+Trung binh: {{avg}}
+(int): {{cut}}
+Convert.ToInt32: {{rnd}}
+HINT:
+`double tb = (double)tong / so;`
+HINT:
+`(int)tb` cắt bỏ phần lẻ; `Convert.ToInt32(tb)` làm tròn.
+SOL:
+Console.Write("{{q1}}: ");
+int tong = int.Parse(Console.ReadLine());
+Console.Write("{{q2}}: ");
+int so = int.Parse(Console.ReadLine());
+double tb = (double)tong / so;
+Console.WriteLine($"Trung binh: {tb}");
+Console.WriteLine($"(int): {(int)tb}");
+Console.WriteLine($"Convert.ToInt32: {Convert.ToInt32(tb)}");
+VARS: what ;; q1 ;; q2 ;; a ;; b ;; avg ;; cut ;; rnd
+VAL: km mỗi ngày ;; Tong so km ;; So ngay ;; 47 ;; 5 ;; 9.4 ;; 9 ;; 9
+VAL: điểm trung bình ;; Tong diem ;; So bai ;; 38 ;; 5 ;; 7.6 ;; 7 ;; 8
+VAL: phút mỗi bài ;; Tong so phut ;; So bai ;; 77 ;; 4 ;; 19.25 ;; 19 ;; 19
+VAL: trang mỗi ngày ;; Tong so trang ;; So ngay ;; 123 ;; 10 ;; 12.3 ;; 12 ;; 12
+VAL: tiền mỗi người ;; Tong tien (nghin) ;; So nguoi ;; 1385 ;; 4 ;; 346.25 ;; 346 ;; 346
+VAL: khách mỗi giờ ;; Tong so khach ;; So gio ;; 211 ;; 8 ;; 26.375 ;; 26 ;; 26
+VAL: lít mỗi lần đổ xăng ;; Tong so lit ;; So lan ;; 94 ;; 5 ;; 18.8 ;; 18 ;; 19
+--- DRILL r4a.5 | fix | t4a | Sửa lỗi quên Parse: {{what}} | 1
+TASK:
+Chương trình {{what}} không chạy được: Rider báo không thể gán `string` cho `int`. Sửa 2 dòng đọc dữ liệu.
+STARTER:
+Console.Write("{{p1}}: ");
+int a = Console.ReadLine();
+Console.Write("{{p2}}: ");
+int b = Console.ReadLine();
+Console.WriteLine($"{{label}}: {a {{op}} b}");
+EXPECT:
+{{p1}}: [[{{a}}]]
+{{p2}}: [[{{b}}]]
+{{label}}: {{res}}
+HINT:
+Bọc `Console.ReadLine()` trong `int.Parse( ... )`.
+SOL:
+Console.Write("{{p1}}: ");
+int a = int.Parse(Console.ReadLine());
+Console.Write("{{p2}}: ");
+int b = int.Parse(Console.ReadLine());
+Console.WriteLine($"{{label}}: {a {{op}} b}");
+VARS: what ;; p1 ;; a ;; p2 ;; b ;; label ;; res ;; op
+VAL: cộng điểm hai hiệp ;; Hiep 1 ;; 45 ;; Hiep 2 ;; 52 ;; Tong diem ;; 97 ;; +
+VAL: tính tiền thối ;; Khach dua ;; 500000 ;; Tien hang ;; 365000 ;; Tien thoi ;; 135000 ;; -
+VAL: tính diện tích ;; Chieu dai ;; 12 ;; Chieu rong ;; 9 ;; Dien tich ;; 108 ;; *
+VAL: tính chênh lệch nhiệt độ ;; Ban ngay ;; 34 ;; Ban dem ;; 25 ;; Chenh lech ;; 9 ;; -
+VAL: tính tổng khách ;; Ca sang ;; 138 ;; Ca chieu ;; 167 ;; Tong khach ;; 305 ;; +
+VAL: tính tổng tiền thuê ;; So ngay ;; 3 ;; Gia moi ngay ;; 450000 ;; Tien thue ;; 1350000 ;; *
+VAL: tính số hàng còn ;; Nhap ve ;; 240 ;; Da ban ;; 187 ;; Con lai ;; 53 ;; -
+--- DRILL r4a.6 | code | t4a | Máy tính hai số: {{what}} | 2
+TASK:
+Hỏi {{p1}} và {{p2}}, in kết quả 5 phép tính `+ - * / %` (chia nguyên) như dưới.
+EXPECT:
+{{p1}}: [[{{a}}]]
+{{p2}}: [[{{b}}]]
+{{a}} + {{b}} = {{s}}
+{{a}} - {{b}} = {{d}}
+{{a}} * {{b}} = {{m}}
+{{a}} / {{b}} = {{q}}
+{{a}} % {{b}} = {{r}}
+HINT:
+Đọc hai số bằng `int.Parse`, mỗi phép tính một dòng `$"{a} + {b} = {a + b}"`.
+SOL:
+Console.Write("{{p1}}: ");
+int a = int.Parse(Console.ReadLine());
+Console.Write("{{p2}}: ");
+int b = int.Parse(Console.ReadLine());
+Console.WriteLine($"{a} + {b} = {a + b}");
+Console.WriteLine($"{a} - {b} = {a - b}");
+Console.WriteLine($"{a} * {b} = {a * b}");
+Console.WriteLine($"{a} / {b} = {a / b}");
+Console.WriteLine($"{a} % {b} = {a % b}");
+VARS: what ;; p1 ;; p2 ;; a ;; b ;; s ;; d ;; m ;; q ;; r
+VAL: số táo và số giỏ ;; So tao ;; So gio ;; 53 ;; 6 ;; 59 ;; 47 ;; 318 ;; 8 ;; 5
+VAL: số phút và 60 ;; So phut ;; Chia cho ;; 135 ;; 60 ;; 195 ;; 75 ;; 8100 ;; 2 ;; 15
+VAL: hai số bất kỳ ;; So thu nhat ;; So thu hai ;; 100 ;; 7 ;; 107 ;; 93 ;; 700 ;; 14 ;; 2
+VAL: số học viên và số nhóm ;; Hoc vien ;; So nhom ;; 29 ;; 4 ;; 33 ;; 25 ;; 116 ;; 7 ;; 1
+VAL: số ngày và 7 ;; So ngay ;; Chia cho ;; 45 ;; 7 ;; 52 ;; 38 ;; 315 ;; 6 ;; 3
+VAL: số trang và số chương ;; So trang ;; So chuong ;; 312 ;; 11 ;; 323 ;; 301 ;; 3432 ;; 28 ;; 4
+VAL: số tiền và mệnh giá ;; So tien (nghin) ;; Menh gia ;; 950 ;; 200 ;; 1150 ;; 750 ;; 190000 ;; 4 ;; 150
+--- DRILL r4a.7 | code | t4a | Nhập phút đổi ra giờ: {{what}} | 2
+TASK:
+Hỏi {{what}} (số phút), in ra dạng giờ và phút.
+EXPECT:
+{{prompt}}: [[{{m}}]]
+{{label}}: {{h}} gio {{mm}} phut
+HINT:
+Giờ = `phut / 60`, phút còn lại = `phut % 60`.
+SOL:
+Console.Write("{{prompt}}: ");
+int phut = int.Parse(Console.ReadLine());
+Console.WriteLine($"{{label}}: {phut / 60} gio {phut % 60} phut");
+VARS: what ;; prompt ;; m ;; label ;; h ;; mm
+VAL: thời gian chơi game trong tuần ;; So phut choi game ;; 437 ;; Ban da choi ;; 7 ;; 17
+VAL: thời lượng cuộc gọi ;; Phut goi ;; 95 ;; Thoi luong ;; 1 ;; 35
+VAL: thời gian học ;; Phut hoc ;; 250 ;; Da hoc ;; 4 ;; 10
+VAL: thời gian chạy bộ ;; Phut chay ;; 72 ;; Da chay ;; 1 ;; 12
+VAL: thời gian bay ;; Phut bay ;; 165 ;; Chuyen bay ;; 2 ;; 45
+VAL: thời lượng podcast ;; Phut podcast ;; 128 ;; Do dai ;; 2 ;; 8
+VAL: thời gian chờ ;; Phut cho ;; 61 ;; Da cho ;; 1 ;; 1
+--- DRILL r4a.8 | code | t4a | Còn thiếu bao nhiêu: {{what}} | 1
+TASK:
+Hỏi tên và {{q}} hiện tại. Mục tiêu là `{{goal}}`. In câu cho biết còn thiếu bao nhiêu, và đã đạt bao nhiêu phần trăm (số nguyên: nhân 100 trước rồi chia).
+EXPECT:
+Ten: [[{{name}}]]
+{{q}}: [[{{cur}}]]
+{{name}} con thieu {{miss}} {{u}} de dat {{goal}}.
+Da dat {{pct}}% muc tieu.
+HINT:
+Phần trăm nguyên: `hienTai * 100 / MucTieu`.
+SOL:
+const int MucTieu = {{goal}};
+Console.Write("Ten: ");
+string ten = Console.ReadLine();
+Console.Write("{{q}}: ");
+int hienTai = int.Parse(Console.ReadLine());
+Console.WriteLine($"{ten} con thieu {MucTieu - hienTai} {{u}} de dat {MucTieu}.");
+Console.WriteLine($"Da dat {hienTai * 100 / MucTieu}% muc tieu.");
+VARS: what ;; q ;; goal ;; name ;; cur ;; miss ;; u ;; pct
+VAL: bước chân ;; So buoc ;; 10000 ;; Andrew ;; 6380 ;; 3620 ;; buoc ;; 63
+VAL: điểm thưởng ;; Diem ;; 5000 ;; Mai ;; 3725 ;; 1275 ;; diem ;; 74
+VAL: tiền tiết kiệm ;; Da tiet kiem (nghin) ;; 20000 ;; Tuan ;; 12450 ;; 7550 ;; nghin ;; 62
+VAL: số trang ;; Trang da doc ;; 500 ;; Lan ;; 318 ;; 182 ;; trang ;; 63
+VAL: lượt theo dõi ;; Follower ;; 1000 ;; Kenh TechMAG ;; 742 ;; 258 ;; follower ;; 74
+VAL: km chạy trong tháng ;; So km ;; 100 ;; Hung ;; 64 ;; 36 ;; km ;; 64
+VAL: giờ tình nguyện ;; So gio ;; 120 ;; Vy ;; 85 ;; 35 ;; gio ;; 70
+--- DRILL r4b.1 | code | t4b | Thử chuyển số an toàn: {{what}} | 2
+TASK:
+Hỏi {{what}}. Dùng `int.TryParse` để thử chuyển, in kết quả `True/False` và giá trị nhận được (không crash dù người dùng gõ chữ).
+EXPECT:
+{{p}}: [[{{typed}}]]
+Hop le: {{ok}}
+Gia tri: {{val}}
+HINT:
+`bool ok = int.TryParse(Console.ReadLine(), out int so);`
+HINT:
+Khi chuyển thất bại, `so` nhận giá trị 0.
+SOL:
+Console.Write("{{p}}: ");
+bool ok = int.TryParse(Console.ReadLine(), out int so);
+Console.WriteLine($"Hop le: {ok}");
+Console.WriteLine($"Gia tri: {so}");
+VARS: what ;; p ;; typed ;; ok ;; val
+VAL: số vé muốn đặt ;; So ve ;; 4 ;; True ;; 4
+VAL: tuổi ;; Tuoi ;; hai muoi ;; False ;; 0
+VAL: số lượng hàng ;; So luong ;; 12a ;; False ;; 0
+VAL: số phòng ;; So phong ;; 1208 ;; True ;; 1208
+VAL: mã giảm giá ;; Ma so ;; SALE50 ;; False ;; 0
+VAL: nhiệt độ ;; Nhiet do ;; -5 ;; True ;; -5
+VAL: số người ;; So nguoi ;; ba ;; False ;; 0
+VAL: năm sinh ;; Nam sinh ;; 1995 ;; True ;; 1995
+--- DRILL r4b.2 | code | t4b | Định dạng tiền: {{what}} | 1
+TASK:
+{{what}}: `{{qty}}` × `{{price}}` đồng. In đơn giá và thành tiền với **dấu phân cách hàng nghìn** (`:N0`).
+EXPECT:
+Don gia: {{p}} dong
+Thanh tien: {{t}} dong
+HINT:
+`$"{gia:N0}"` — máy đặt vùng Việt Nam sẽ in dấu chấm thay dấu phẩy, vẫn đúng.
+SOL:
+int soLuong = {{qty}};
+int gia = {{price}};
+Console.WriteLine($"Don gia: {gia:N0} dong");
+Console.WriteLine($"Thanh tien: {soLuong * gia:N0} dong");
+VARS: what ;; qty ;; price ;; p ;; t
+VAL: Laptop văn phòng ;; 3 ;; 15490000 ;; 15,490,000 ;; 46,470,000
+VAL: Vé máy bay ;; 4 ;; 1890000 ;; 1,890,000 ;; 7,560,000
+VAL: Bàn làm việc ;; 6 ;; 2350000 ;; 2,350,000 ;; 14,100,000
+VAL: Máy lọc nước ;; 2 ;; 7990000 ;; 7,990,000 ;; 15,980,000
+VAL: Điện thoại ;; 5 ;; 8990000 ;; 8,990,000 ;; 44,950,000
+VAL: Ghế công thái học ;; 10 ;; 3200000 ;; 3,200,000 ;; 32,000,000
+VAL: Tủ lạnh ;; 2 ;; 12500000 ;; 12,500,000 ;; 25,000,000
+--- DRILL r4b.3 | code | t4b | Hai chữ số thập phân: {{what}} | 1
+TASK:
+{{what}}: tổng `{{a}}` chia cho `{{b}}`. In kết quả với **đúng 2 chữ số thập phân** bằng `:F2`.
+EXPECT:
+{{label}}: {{res}}
+HINT:
+`$"{ketQua:F2}"` — nhớ chia số thực: `(double)tong / so`.
+SOL:
+int tong = {{a}};
+int so = {{b}};
+double ketQua = (double)tong / so;
+Console.WriteLine($"{{label}}: {ketQua:F2}");
+VARS: what ;; a ;; b ;; label ;; res
+VAL: Giá mỗi lít ;; 236000 ;; 9 ;; Gia/lit ;; 26222.22
+VAL: Điểm trung bình ;; 47 ;; 6 ;; Diem TB ;; 7.83
+VAL: Tốc độ (km/h) ;; 350 ;; 4 ;; Toc do ;; 87.50
+VAL: Chi phí mỗi người ;; 1000000 ;; 6 ;; Moi nguoi ;; 166666.67
+VAL: Lượt xem mỗi ngày ;; 12345 ;; 7 ;; Luot xem/ngay ;; 1763.57
+VAL: Calo mỗi phần ;; 2150 ;; 3 ;; Calo/phan ;; 716.67
+VAL: Giờ học mỗi tuần ;; 25 ;; 4 ;; Gio/tuan ;; 6.25
+--- DRILL r4b.4 | code | t4b | Bảng căn cột: {{what}} | 2
+TASK:
+In bảng {{what}} 4 dòng như dưới: cột tên **căn trái rộng 12** (`{ten,-12}`), cột số **căn phải rộng 6** (`{so,6}`).
+EXPECT:
+{{H1}}{{H2}}
+{{R1}}
+{{R2}}
+{{R3}}
+HINT:
+Lưu chữ vào biến trước rồi định dạng: `string ten = "{{a}}"; int so = {{na}};` → `$"{ten,-12}{so,6}"`.
+SOL:
+string h1 = "{{h1}}", h2 = "{{h2}}";
+Console.WriteLine($"{h1,-12}{h2,6}");
+string a = "{{a}}", b = "{{b}}", c = "{{c}}";
+int na = {{na}}, nb = {{nb}}, nc = {{nc}};
+Console.WriteLine($"{a,-12}{na,6}");
+Console.WriteLine($"{b,-12}{nb,6}");
+Console.WriteLine($"{c,-12}{nc,6}");
+VARS: what ;; H1 ;; H2 ;; R1 ;; R2 ;; R3 ;; h1 ;; h2 ;; a ;; b ;; c ;; na ;; nb ;; nc
+VAL: tồn kho ;; Mat hang     ;;     SL ;; But bi         120 ;; So tay          45 ;; Thuoc ke         8 ;; Mat hang ;; SL ;; But bi ;; So tay ;; Thuoc ke ;; 120 ;; 45 ;; 8
+VAL: điểm thi ;; Hoc vien     ;;   Diem ;; An               9 ;; Binh            10 ;; Chi              7 ;; Hoc vien ;; Diem ;; An ;; Binh ;; Chi ;; 9 ;; 10 ;; 7
+VAL: doanh số ;; Nhan vien    ;;    Don ;; Hoa            152 ;; Tuan            98 ;; Linh          1204 ;; Nhan vien ;; Don ;; Hoa ;; Tuan ;; Linh ;; 152 ;; 98 ;; 1204
+VAL: số khách ;; Chi nhanh    ;;  Khach ;; Quan 1         830 ;; Thu Duc        415 ;; Go Vap          77 ;; Chi nhanh ;; Khach ;; Quan 1 ;; Thu Duc ;; Go Vap ;; 830 ;; 415 ;; 77
+VAL: lượt tải ;; Ung dung     ;;   Luot ;; GhiChu        5400 ;; LichHoc        312 ;; ChiTieu         18 ;; Ung dung ;; Luot ;; GhiChu ;; LichHoc ;; ChiTieu ;; 5400 ;; 312 ;; 18
+VAL: tiến độ đọc ;; Sach         ;;  Trang ;; Sapiens        512 ;; Atomic         320 ;; Deep Work       96 ;; Sach ;; Trang ;; Sapiens ;; Atomic ;; Deep Work ;; 512 ;; 320 ;; 96
+VAL: huy chương ;; Doan         ;;    HCV ;; Viet Nam        58 ;; Thai Lan       105 ;; Lao              2 ;; Doan ;; HCV ;; Viet Nam ;; Thai Lan ;; Lao ;; 58 ;; 105 ;; 2
+--- DRILL r4b.5 | code | t4b | Phần trăm: {{what}} | 2
+TASK:
+{{what}}: đạt `{{a}}` trên tổng `{{b}}`. Tính tỉ lệ kiểu `double` rồi in dạng phần trăm 1 chữ số lẻ bằng `:P1`.
+EXPECT:
+{{label}}: {{res}}
+HINT:
+Tỉ lệ = `(double)a / b` (ví dụ 0.85); `:P1` tự nhân 100 và thêm dấu %.
+SOL:
+int a = {{a}};
+int b = {{b}};
+double tiLe = (double)a / b;
+Console.WriteLine($"{{label}}: {tiLe:P1}");
+VARS: what ;; a ;; b ;; label ;; res
+VAL: Bài tập đã làm ;; 37 ;; 50 ;; Hoan thanh ;; 74.0%
+VAL: Khách hài lòng ;; 412 ;; 480 ;; Hai long ;; 85.8%
+VAL: Pin còn ;; 1950 ;; 5000 ;; Pin ;; 39.0%
+VAL: Câu trả lời đúng ;; 23 ;; 30 ;; Ty le dung ;; 76.7%
+VAL: Vé đã bán ;; 289 ;; 350 ;; Lap day ;; 82.6%
+VAL: Ngày đi tập ;; 19 ;; 31 ;; Chuyen can ;; 61.3%
+VAL: Đơn đúng hẹn ;; 943 ;; 1000 ;; Dung hen ;; 94.3%
+--- DRILL r4b.6 | code | t4b | Nhập an toàn rồi tính: {{what}} | 2
+TASK:
+Hỏi {{what}} bằng `int.TryParse`. In giá trị đọc được và **gấp {{k}} lần** giá trị đó. (Nếu gõ sai, giá trị là 0 và chương trình vẫn chạy.)
+EXPECT:
+{{p}}: [[{{typed}}]]
+Doc duoc: {{v}}
+Gap {{k}}: {{vk}}
+HINT:
+`int.TryParse(Console.ReadLine(), out int so);` — không cần dùng kết quả true/false ở bài này.
+SOL:
+Console.Write("{{p}}: ");
+int.TryParse(Console.ReadLine(), out int so);
+Console.WriteLine($"Doc duoc: {so}");
+Console.WriteLine($"Gap {{k}}: {so * {{k}}}");
+VARS: what ;; k ;; p ;; typed ;; v ;; vk
+VAL: số phần ăn ;; 2 ;; So phan ;; 3 ;; 3 ;; 6
+VAL: số giờ làm ;; 3 ;; So gio ;; tam ;; 0 ;; 0
+VAL: số km ;; 4 ;; So km ;; 15 ;; 15 ;; 60
+VAL: số ly ;; 5 ;; So ly ;; 2ly ;; 0 ;; 0
+VAL: số trang ;; 3 ;; So trang ;; 40 ;; 40 ;; 120
+VAL: số vé ;; 10 ;; So ve ;; 7 ;; 7 ;; 70
+VAL: số bước ;; 7 ;; So buoc ;; 1000 ;; 1000 ;; 7000
+--- DRILL r4b.7 | code | t4b | Bảng giá căn phải: {{what}} | 2
+TASK:
+In bảng giá {{what}}: tên món **căn trái rộng 14**, giá **căn phải rộng 12 có dấu phân cách nghìn** (`{gia,12:N0}`).
+EXPECT:
+{{R1}}
+{{R2}}
+{{R3}}
+HINT:
+Căn lề và định dạng ghép được: `{gia,12:N0}`.
+SOL:
+string a = "{{a}}", b = "{{b}}", c = "{{c}}";
+int pa = {{pa}}, pb = {{pb}}, pc = {{pc}};
+Console.WriteLine($"{a,-14}{pa,12:N0}");
+Console.WriteLine($"{b,-14}{pb,12:N0}");
+Console.WriteLine($"{c,-14}{pc,12:N0}");
+VARS: what ;; R1 ;; R2 ;; R3 ;; a ;; b ;; c ;; pa ;; pb ;; pc
+VAL: đồ điện tử ;; Tai nghe         1,290,000 ;; Chuot              350,000 ;; Man hinh         4,590,000 ;; Tai nghe ;; Chuot ;; Man hinh ;; 1290000 ;; 350000 ;; 4590000
+VAL: nội thất ;; Sofa            12,900,000 ;; Ban tra          2,100,000 ;; Ke sach            890,000 ;; Sofa ;; Ban tra ;; Ke sach ;; 12900000 ;; 2100000 ;; 890000
+VAL: khóa học ;; C# co ban        1,500,000 ;; SQL                990,000 ;; Unity 2D         3,000,000 ;; C# co ban ;; SQL ;; Unity 2D ;; 1500000 ;; 990000 ;; 3000000
+VAL: vé máy bay ;; Ha Noi           1,650,000 ;; Da Nang            980,000 ;; Phu Quoc         2,250,000 ;; Ha Noi ;; Da Nang ;; Phu Quoc ;; 1650000 ;; 980000 ;; 2250000
+VAL: đồ gia dụng ;; Noi com          1,190,000 ;; Am sieu toc        390,000 ;; May xay          1,750,000 ;; Noi com ;; Am sieu toc ;; May xay ;; 1190000 ;; 390000 ;; 1750000
+VAL: gói du lịch ;; Sa Pa 3N         4,990,000 ;; Hue 2N           2,790,000 ;; Con Dao 4N       9,500,000 ;; Sa Pa 3N ;; Hue 2N ;; Con Dao 4N ;; 4990000 ;; 2790000 ;; 9500000
+VAL: thiết bị văn phòng ;; May in           3,690,000 ;; May huy giay     2,450,000 ;; Den ban            420,000 ;; May in ;; May huy giay ;; Den ban ;; 3690000 ;; 2450000 ;; 420000
+--- DRILL r4x.1 | code | t4a+t4b | Tổng hợp L4 · Phiếu mua hàng {{shop}} | 3
+TASK:
+Cửa hàng {{shop}} bán `{{a}}` giá `{{pa}}` và `{{b}}` giá `{{pb}}` (dùng `const`). Hỏi số lượng mỗi món (đọc an toàn bằng `int.TryParse`), rồi in phiếu căn cột:
+- Tên món căn trái 12, số lượng căn phải 4, thành tiền căn phải 12 có `:N0`.
+- Dòng Tong: chữ `Tong` căn trái 16, tổng tiền căn phải 12 có `:N0`.
+EXPECT:
+So {{a}}: [[{{qa}}]]
+So {{b}}: [[{{qb}}]]
+{{L1}}
+{{L2}}
+{{L3}}
+HINT:
+Lưu tên món vào biến: `string tenA = "{{a}}";` rồi `$"{tenA,-12}{slA,4}{slA * GiaA,12:N0}"`.
+SOL:
+const int GiaA = {{pa}};
+const int GiaB = {{pb}};
+Console.Write("So {{a}}: ");
+int.TryParse(Console.ReadLine(), out int slA);
+Console.Write("So {{b}}: ");
+int.TryParse(Console.ReadLine(), out int slB);
+string tenA = "{{a}}", tenB = "{{b}}", tong = "Tong";
+Console.WriteLine($"{tenA,-12}{slA,4}{slA * GiaA,12:N0}");
+Console.WriteLine($"{tenB,-12}{slB,4}{slB * GiaB,12:N0}");
+Console.WriteLine($"{tong,-16}{slA * GiaA + slB * GiaB,12:N0}");
+VARS: shop ;; a ;; pa ;; b ;; pb ;; qa ;; qb ;; L1 ;; L2 ;; L3
+VAL: Cafe Gio ;; Bac xiu ;; 29000 ;; Banh mi ;; 25000 ;; 3 ;; 2 ;; Bac xiu        3      87,000 ;; Banh mi        2      50,000 ;; Tong                 137,000
+VAL: Van phong pham ;; Giay A4 ;; 75000 ;; But bi ;; 5000 ;; 4 ;; 20 ;; Giay A4        4     300,000 ;; But bi        20     100,000 ;; Tong                 400,000
+VAL: Trai cay Xanh ;; Xoai ;; 45000 ;; Nho ;; 120000 ;; 2 ;; 3 ;; Xoai           2      90,000 ;; Nho            3     360,000 ;; Tong                 450,000
+VAL: Pizza 4P ;; Pizza ;; 189000 ;; Nuoc ngot ;; 25000 ;; 2 ;; 4 ;; Pizza          2     378,000 ;; Nuoc ngot      4     100,000 ;; Tong                 478,000
+VAL: Nha sach Mot ;; Sach C# ;; 150000 ;; So tay ;; 35000 ;; 1 ;; 6 ;; Sach C#        1     150,000 ;; So tay         6     210,000 ;; Tong                 360,000
+VAL: Dien may An ;; Bong den ;; 89000 ;; O cam ;; 145000 ;; 10 ;; 3 ;; Bong den      10     890,000 ;; O cam          3     435,000 ;; Tong               1,325,000
+VAL: Tiem banh Mai ;; Banh kem ;; 320000 ;; Nen ;; 12000 ;; 1 ;; 5 ;; Banh kem       1     320,000 ;; Nen            5      60,000 ;; Tong                 380,000
+--- DRILL r4x.2 | code | t3b+t4a+t4b | Tổng hợp L4 · Chỉ số BMI của {{name}} | 3
+TASK:
+Hỏi cân nặng (kg) và chiều cao (cm) — số nguyên. Tính BMI = cân nặng / (chiều cao mét)², với chiều cao mét = cm / 100.0. In:
+- BMI với 1 chữ số lẻ (`:F1`)
+- Cân nặng lý tưởng ở BMI 22 = 22 × (chiều cao mét)², làm tròn 1 chữ số bằng `Math.Round`
+- Chênh lệch so với lý tưởng (trị tuyệt đối, `:F1`)
+EXPECT:
+Ten: [[{{name}}]]
+Can nang (kg): [[{{kg}}]]
+Chieu cao (cm): [[{{cm}}]]
+BMI cua {{name}}: {{bmi}}
+Can nang ly tuong: {{ideal}} kg
+Chenh lech: {{diff}} kg
+HINT:
+`double m = cm / 100.0;` rồi `double bmi = kg / (m * m);`
+HINT:
+Lý tưởng: `Math.Round(22 * m * m, 1)`; chênh lệch: `Math.Abs(kg - lyTuong)`.
+SOL:
+Console.Write("Ten: ");
+string ten = Console.ReadLine();
+Console.Write("Can nang (kg): ");
+int kg = int.Parse(Console.ReadLine());
+Console.Write("Chieu cao (cm): ");
+int cm = int.Parse(Console.ReadLine());
+double m = cm / 100.0;
+double bmi = kg / (m * m);
+double lyTuong = Math.Round(22 * m * m, 1);
+Console.WriteLine($"BMI cua {ten}: {bmi:F1}");
+Console.WriteLine($"Can nang ly tuong: {lyTuong} kg");
+Console.WriteLine($"Chenh lech: {Math.Abs(kg - lyTuong):F1} kg");
+VARS: name ;; kg ;; cm ;; bmi ;; ideal ;; diff
+VAL: Andrew ;; 72 ;; 175 ;; 23.5 ;; 67.4 ;; 4.6
+VAL: Mai ;; 50 ;; 158 ;; 20.0 ;; 54.9 ;; 4.9
+VAL: Tuan ;; 85 ;; 170 ;; 29.4 ;; 63.6 ;; 21.4
+VAL: Lan ;; 47 ;; 162 ;; 17.9 ;; 57.7 ;; 10.7
+VAL: Hung ;; 68 ;; 181 ;; 20.8 ;; 72.1 ;; 4.1
+VAL: Vy ;; 55 ;; 165 ;; 20.2 ;; 59.9 ;; 4.9
+VAL: Khoa ;; 90 ;; 183 ;; 26.9 ;; 73.7 ;; 16.3

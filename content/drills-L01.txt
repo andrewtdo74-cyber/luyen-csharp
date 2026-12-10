@@ -1,0 +1,624 @@
+# Level 1 - In chu ra man hinh: t1a (WriteLine), t1b (Write), t1c (ky tu dac biet)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r1a.1 | code | t1a | In bảng: {{what}} | 1
+TASK:
+In {{what}} đúng 5 dòng như dưới, mỗi dòng một lệnh `Console.WriteLine`.
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+{{l4}}
+{{l5}}
+HINT:
+Mỗi dòng trong kết quả là một lệnh `Console.WriteLine("...");`, viết theo đúng thứ tự từ trên xuống.
+SOL:
+Console.WriteLine("{{l1}}");
+Console.WriteLine("{{l2}}");
+Console.WriteLine("{{l3}}");
+Console.WriteLine("{{l4}}");
+Console.WriteLine("{{l5}}");
+VARS: what ;; l1 ;; l2 ;; l3 ;; l4 ;; l5
+VAL: giờ mở cửa thư viện ;; THU VIEN QUAN 3 ;; Thu 2 - Thu 6: 8h - 20h ;; Thu 7: 8h - 17h ;; Chu nhat: nghi ;; Lien he: 028 3930 1234
+VAL: lịch tập gym ;; LICH TAP TUAN NAY ;; Thu 2: Nguc va tay ;; Thu 4: Chan ;; Thu 6: Lung va vai ;; Chu nhat: Chay bo 5km
+VAL: thông báo cúp điện ;; THONG BAO CUP DIEN ;; Khu vuc: Phuong 7 ;; Ngay: 15/12 ;; Tu 7h30 den 16h00 ;; Xin loi vi su bat tien
+VAL: nội quy hồ bơi ;; NOI QUY HO BOI ;; 1. Tam sach truoc khi xuong ho ;; 2. Doi mu boi ;; 3. Khong chay nhay tren bo ;; 4. Tre em phai co nguoi lon di kem
+VAL: danh sách đi chợ ;; DI CHO CUOI TUAN ;; - 1kg thit ba chi ;; - 2 bo rau muong ;; - 1 khay trung ;; - 1 chai nuoc mam
+VAL: lịch chiếu phim ;; RAP SAO MAI - HOM NAY ;; Phong 1: 09:30 ;; Phong 1: 13:15 ;; Phong 2: 18:00 ;; Phong 2: 21:45
+VAL: thời khóa biểu thứ Hai ;; THU HAI ;; Tiet 1: Toan ;; Tiet 2: Van ;; Tiet 3: Tieng Anh ;; Tiet 4: Tin hoc
+VAL: thực đơn trà sữa ;; TRA SUA MOC ;; Tra sua tran chau: 35k ;; Tra dao cam sa: 40k ;; Hong tra kem cheese: 45k ;; Topping them: 5k
+--- DRILL r1a.2 | code | t1a | Hai nhóm thông tin: {{what}} | 1
+TASK:
+In {{what}} thành **hai nhóm**, giữa hai nhóm có **một dòng trống**. Dòng trống in bằng `Console.WriteLine();`.
+EXPECT:
+{{h1}}
+{{a1}}
+{{a2}}
+
+{{h2}}
+{{b1}}
+{{b2}}
+HINT:
+Dòng trống không cần chữ: viết `Console.WriteLine();` (cặp ngoặc rỗng) ở giữa hai nhóm.
+SOL:
+Console.WriteLine("{{h1}}");
+Console.WriteLine("{{a1}}");
+Console.WriteLine("{{a2}}");
+Console.WriteLine();
+Console.WriteLine("{{h2}}");
+Console.WriteLine("{{b1}}");
+Console.WriteLine("{{b2}}");
+VARS: what ;; h1 ;; a1 ;; a2 ;; h2 ;; b1 ;; b2
+VAL: món ăn và đồ uống của quán ;; MON AN ;; Com tam suon ;; Bun bo Hue ;; DO UONG ;; Tra da ;; Nuoc mia
+VAL: việc buổi sáng và buổi chiều ;; BUOI SANG ;; Hop nhom luc 9h ;; Gui bao cao ;; BUOI CHIEU ;; Goi khach hang ;; Hoc C# 30 phut
+VAL: đồ cần mang khi đi biển ;; QUAN AO ;; Do boi ;; Mu rong vanh ;; VAT DUNG ;; Kem chong nang ;; Khan tam
+VAL: thông tin người gửi và người nhận ;; NGUOI GUI ;; Tran Minh ;; 0901 111 222 ;; NGUOI NHAN ;; Le Hoa ;; 0912 333 444
+VAL: đội hình hai đội bóng ;; DOI XANH ;; Thu mon: Nam ;; Tien dao: Phuc ;; DOI DO ;; Thu mon: Khoa ;; Tien dao: Dat
+VAL: giờ làm ngày thường và cuối tuần ;; NGAY THUONG ;; Mo cua: 7h ;; Dong cua: 22h ;; CUOI TUAN ;; Mo cua: 8h ;; Dong cua: 23h
+VAL: ưu điểm và nhược điểm của căn hộ ;; UU DIEM ;; Gan cho ;; Co thang may ;; NHUOC DIEM ;; Hoi on ;; Phi giu xe cao
+--- DRILL r1a.3 | fix | t1a | Sửa lỗi: {{what}} | 1
+TASK:
+Chương trình in {{what}} nhưng Rider báo lỗi, không chạy được. Có **3 chỗ sai**, mỗi dòng một chỗ. Sửa để in đúng kết quả.
+STARTER:
+Console.WriteLine("{{l1}}")
+console.WriteLine("{{l2}}");
+Console.Writeline("{{l3}}");
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+Dòng 1: cuối lệnh thiếu gì?
+HINT:
+C# phân biệt chữ hoa, chữ thường: so `console` với `Console`, `Writeline` với `WriteLine`.
+SOL:
+Console.WriteLine("{{l1}}");
+Console.WriteLine("{{l2}}");
+Console.WriteLine("{{l3}}");
+VARS: what ;; l1 ;; l2 ;; l3
+VAL: lời chào khách ;; Chao mung quy khach ;; Moi vao ben trong ;; Chuc mot ngay vui ve
+VAL: biển báo bãi xe ;; BAI GIU XE ;; Xe may: 5.000d ;; O to: 30.000d
+VAL: lời nhắn cho đồng nghiệp ;; Gui chi Lan ;; Em da gui file bao gia ;; Chi kiem tra giup em nhe
+VAL: kết quả trận đấu ;; KET QUA ;; Viet Nam 2 - 1 Thai Lan ;; Ban thang phut 89
+VAL: thông tin chuyến bay ;; Chuyen bay VN123 ;; Ha Noi - Da Nang ;; Cat canh: 14:05
+VAL: mật khẩu wifi quán ;; WIFI: Cafe Nha ;; Mat khau: caphesua ;; Cam on quy khach
+VAL: lời chúc sinh nhật ;; Chuc mung sinh nhat! ;; Tuoi moi that nhieu suc khoe ;; Code it bug hon nhe
+--- DRILL r1a.4 | fix | t1a | Sắp lại thứ tự: {{what}} | 1
+TASK:
+Chương trình in các bước {{what}} nhưng **sai thứ tự**. Chỉ được đổi chỗ các dòng lệnh (không sửa chữ) để in đúng thứ tự Buoc 1 → Buoc 4.
+STARTER:
+Console.WriteLine("Buoc 3: {{s3}}");
+Console.WriteLine("Buoc 1: {{s1}}");
+Console.WriteLine("Buoc 4: {{s4}}");
+Console.WriteLine("Buoc 2: {{s2}}");
+EXPECT:
+Buoc 1: {{s1}}
+Buoc 2: {{s2}}
+Buoc 3: {{s3}}
+Buoc 4: {{s4}}
+HINT:
+Máy chạy từ trên xuống: lệnh in "Buoc 1" phải nằm trên cùng.
+SOL:
+Console.WriteLine("Buoc 1: {{s1}}");
+Console.WriteLine("Buoc 2: {{s2}}");
+Console.WriteLine("Buoc 3: {{s3}}");
+Console.WriteLine("Buoc 4: {{s4}}");
+VARS: what ;; s1 ;; s2 ;; s3 ;; s4
+VAL: pha cà phê phin ;; Tran phin bang nuoc soi ;; Cho 2 muong ca phe ;; Rot nuoc soi, cho 5 phut ;; Them sua va da
+VAL: nấu mì gói ;; Dun soi 400ml nuoc ;; Cho mi vao ;; Cho goi gia vi ;; Doi 3 phut roi an
+VAL: rút tiền ATM ;; Dua the vao may ;; Nhap ma PIN ;; Chon so tien ;; Nhan tien va the
+VAL: gửi email xin nghỉ ;; Mo hop thu ;; Bam Soan thu ;; Nhap nguoi nhan va noi dung ;; Bam Gui
+VAL: trồng cây con ;; Chuan bi chau va dat ;; Dao mot lo nho ;; Dat cay vao va lap dat ;; Tuoi nuoc
+VAL: chạy chương trình trong Rider ;; Mo solution HocCSharp ;; Mo file Program.cs ;; Sua code ;; Bam Run
+VAL: giặt đồ bằng máy ;; Bo quan ao vao long may ;; Cho nuoc giat ;; Chon che do giat nhanh ;; Bam Start
+VAL: đặt xe công nghệ ;; Mo ung dung ;; Nhap diem den ;; Chon loai xe ;; Bam Dat xe
+--- DRILL r1a.5 | code | t1a | Đóng khung: {{text}} | 1
+TASK:
+In dòng chữ `{{text}}` nằm trong khung như dưới (3 dòng). Đếm kỹ số dấu `-` cho bằng chiều dài dòng giữa.
+EXPECT:
+{{border}}
+{{mid}}
+{{border}}
+HINT:
+Dòng trên và dòng dưới giống hệt nhau, nên chép lại lệnh in dòng trên.
+HINT:
+Dòng giữa bắt đầu bằng `| ` và kết thúc bằng ` |` (có khoảng trắng bên trong).
+SOL:
+Console.WriteLine("{{border}}");
+Console.WriteLine("{{mid}}");
+Console.WriteLine("{{border}}");
+VARS: text ;; border ;; mid
+VAL: TIEM BANH MAI ;; +---------------+ ;; | TIEM BANH MAI |
+VAL: PHONG HOP 2 ;; +-------------+ ;; | PHONG HOP 2 |
+VAL: KHUYEN MAI 50% ;; +----------------+ ;; | KHUYEN MAI 50% |
+VAL: HOC C# MOI NGAY ;; +-----------------+ ;; | HOC C# MOI NGAY |
+VAL: QUAY THU NGAN ;; +---------------+ ;; | QUAY THU NGAN |
+VAL: BAN 07 ;; +--------+ ;; | BAN 07 |
+VAL: XIN CHAO ANDREW ;; +-----------------+ ;; | XIN CHAO ANDREW |
+VAL: CUA HANG SO 9 ;; +---------------+ ;; | CUA HANG SO 9 |
+--- DRILL r1a.6 | fix | t1a | Tắt bớt dòng bằng chú thích: {{what}} | 1
+TASK:
+Chương trình đang in 5 dòng {{what}}. Hãy biến **2 dòng lệnh** thành chú thích (thêm `//` ở đầu, không xóa) để chỉ còn in đúng 3 dòng như kết quả cần đạt.
+STARTER:
+Console.WriteLine("{{a}}");
+Console.WriteLine("{{x}}");
+Console.WriteLine("{{b}}");
+Console.WriteLine("{{y}}");
+Console.WriteLine("{{c}}");
+EXPECT:
+{{a}}
+{{b}}
+{{c}}
+HINT:
+So từng dòng kết quả cần đạt với 5 lệnh: dòng nào không có trong kết quả thì thêm `//` trước lệnh đó.
+SOL:
+Console.WriteLine("{{a}}");
+// Console.WriteLine("{{x}}");
+Console.WriteLine("{{b}}");
+// Console.WriteLine("{{y}}");
+Console.WriteLine("{{c}}");
+VARS: what ;; a ;; b ;; c ;; x ;; y
+VAL: trong thông báo ;; THONG BAO ;; Hop luc 15h ;; Phong 302 ;; (ban nhap - chua duyet) ;; TODO: hoi lai sep
+VAL: danh sách khách mời ;; KHACH MOI ;; Chi Mai ;; Ban Ngoc ;; Anh Tuan (da huy) ;; Anh Long (da huy)
+VAL: menu hôm nay ;; MENU HOM NAY ;; Ga nuong ;; Canh chua ;; Ca kho (het) ;; Bo luc lac (het)
+VAL: log chương trình ;; Bat dau ;; Dang xu ly ;; Hoan tat ;; DEBUG: x = 5 ;; DEBUG: xong vong 1
+VAL: lịch học ;; LICH HOC ;; Thu 5: C# co ban ;; Thu 7: Lam bai tap ;; Thu 3: nghi le ;; Thu 6: doi lich
+VAL: bảng giá ;; BANG GIA ;; Ao thun: 120k ;; Quan jean: 250k ;; Gia cu: 50k ;; Gia cu: 90k
+VAL: lời bài phát biểu ;; Kinh thua quy vi ;; Cam on moi nguoi da den ;; Xin chuc moi nguoi vui ve ;; (ngung 2 giay) ;; (nhin ve phia khan gia)
+--- DRILL r1a.7 | code | t1a | Danh sách thụt lề: {{what}} | 1
+TASK:
+In {{what}} như dưới. Các dòng con **thụt vào 2 khoảng trắng** (khoảng trắng nằm bên trong nháy kép).
+EXPECT:
+{{t}}
+  {{a}}
+  {{b}}
+{{u}}
+  {{c}}
+  {{d}}
+HINT:
+Dòng con viết như `Console.WriteLine("  ...");` — hai khoảng trắng đứng ngay sau dấu nháy mở.
+SOL:
+Console.WriteLine("{{t}}");
+Console.WriteLine("  {{a}}");
+Console.WriteLine("  {{b}}");
+Console.WriteLine("{{u}}");
+Console.WriteLine("  {{c}}");
+Console.WriteLine("  {{d}}");
+VARS: what ;; t ;; a ;; b ;; u ;; c ;; d
+VAL: mục lục sách ;; Chuong 1: Bat dau ;; 1.1 Cai dat ;; 1.2 Chuong trinh dau tien ;; Chuong 2: Bien ;; 2.1 Kieu du lieu ;; 2.2 Dat ten bien
+VAL: cây thư mục dự án ;; HocCSharp ;; Program.cs ;; HocCSharp.csproj ;; TaiLieu ;; ghi-chu.txt ;; bai-tap.txt
+VAL: phòng ban công ty ;; Phong Kinh doanh ;; Anh Hung ;; Chi Thao ;; Phong Ky thuat ;; Anh Son ;; Ban Vy
+VAL: lịch trình du lịch ;; Ngay 1 - Da Lat ;; Ho Xuan Huong ;; Cho dem ;; Ngay 2 - Da Lat ;; Thung lung Tinh Yeu ;; Doi che Cau Dat
+VAL: thực đơn theo nhóm ;; Khai vi ;; Goi cuon ;; Cha gio ;; Mon chinh ;; Lau thai ;; Ga nuong muoi ot
+VAL: danh mục sản phẩm ;; Dien thoai ;; Samsung A55 ;; iPhone 15 ;; Laptop ;; Dell Inspiron ;; MacBook Air
+VAL: việc theo ưu tiên ;; Can lam ngay ;; Tra loi email khach ;; Nop bao cao thang ;; Lam sau ;; Don ban lam viec ;; Doc sach
+--- DRILL r1a.8 | fix | t1a | Sửa lỗi dấu nháy và ngoặc: {{what}} | 1
+TASK:
+Chương trình in {{what}} bị lỗi cú pháp ở cả 3 dòng: thiếu dấu nháy kép hoặc thiếu ngoặc. Sửa cho chạy đúng.
+STARTER:
+Console.WriteLine("{{l1}});
+Console.WriteLine "{{l2}}");
+Console.WriteLine("{{l3}}";
+EXPECT:
+{{l1}}
+{{l2}}
+{{l3}}
+HINT:
+Mỗi chuỗi cần đủ **cặp** nháy kép `" "`, mỗi lệnh cần đủ **cặp** ngoặc `( )`.
+SOL:
+Console.WriteLine("{{l1}}");
+Console.WriteLine("{{l2}}");
+Console.WriteLine("{{l3}}");
+VARS: what ;; l1 ;; l2 ;; l3
+VAL: phiếu gửi xe ;; PHIEU GUI XE ;; So: 0425 ;; Gio vao: 08:12
+VAL: hóa đơn điện ;; HOA DON DIEN ;; Thang 11 ;; So tien: 450.000d
+VAL: lời nhắc uống nước ;; Da 2 tieng roi ;; Uong mot ly nuoc nhe ;; Dung day di bo 5 phut
+VAL: thông tin phòng khách sạn ;; Phong 1208 ;; Tang 12 ;; Check-out truoc 12h
+VAL: kết quả thi ;; KET QUA THI ;; Toan: 8.5 ;; Tieng Anh: 9.0
+VAL: lời mời họp ;; Moi hop giao ban ;; Thu 2 luc 8h30 ;; Phong hop tang 3
+VAL: thẻ thành viên ;; THE THANH VIEN ;; Hang: Vang ;; Diem: 1250
+--- DRILL r1b.1 | code | t1b | Thẻ thông tin: {{what}} | 1
+TASK:
+In {{what}} 3 dòng như dưới. Mỗi dòng dùng **một lệnh `Write`** cho phần nhãn (có dấu `: `) và **một lệnh `WriteLine`** cho phần giá trị.
+EXPECT:
+{{k1}}: {{v1}}
+{{k2}}: {{v2}}
+{{k3}}: {{v3}}
+HINT:
+Dòng đầu: `Console.Write("{{k1}}: ");` rồi `Console.WriteLine("{{v1}}");`
+SOL:
+Console.Write("{{k1}}: ");
+Console.WriteLine("{{v1}}");
+Console.Write("{{k2}}: ");
+Console.WriteLine("{{v2}}");
+Console.Write("{{k3}}: ");
+Console.WriteLine("{{v3}}");
+VARS: what ;; k1 ;; v1 ;; k2 ;; v2 ;; k3 ;; v3
+VAL: thẻ sản phẩm ;; San pham ;; Ban phim co ;; Gia ;; 890.000d ;; Con hang ;; 12 cai
+VAL: thẻ sinh viên ;; Ho ten ;; Nguyen Van Binh ;; MSSV ;; 22110345 ;; Nganh ;; Cong nghe thong tin
+VAL: vé xem phim ;; Phim ;; Hanh tinh cat ;; Phong ;; 05 ;; Ghe ;; H12
+VAL: thông tin sách ;; Ten sach ;; Clean Code ;; Tac gia ;; Robert C. Martin ;; So trang ;; 464
+VAL: đơn giao hàng ;; Ma don ;; DH20231 ;; Nguoi nhan ;; Pham Thu ;; Trang thai ;; Dang giao
+VAL: thông tin xe ;; Bien so ;; 59X1-234.56 ;; Hieu xe ;; Honda Vision ;; Mau ;; Trang
+VAL: hồ sơ thú cưng ;; Ten ;; Mochi ;; Loai ;; Meo Anh long ngan ;; Tuoi ;; 2
+VAL: thời tiết hôm nay ;; Thanh pho ;; Da Nang ;; Nhiet do ;; 27 do C ;; Troi ;; Co mua rao
+--- DRILL r1b.2 | fix | t1b | Sửa xuống dòng sai: {{what}} | 1
+TASK:
+Chương trình in {{what}} nhưng sai vị trí xuống dòng và chữ bị dính. Chỉ được **đổi `Write` ↔ `WriteLine`** và **thêm khoảng trắng** trong chuỗi, không thêm lệnh mới.
+STARTER:
+Console.WriteLine("{{a}}");
+Console.Write("{{b}}");
+Console.Write("{{c}}");
+EXPECT:
+{{a}} {{b}}
+{{c}}
+HINT:
+`{{a}}` và `{{b}}` phải cùng dòng: lệnh in `{{a}}` không được xuống dòng.
+HINT:
+Giữa hai phần cùng dòng cần một khoảng trắng; sau `{{b}}` phải xuống dòng.
+SOL:
+Console.Write("{{a}} ");
+Console.WriteLine("{{b}}");
+Console.WriteLine("{{c}}");
+VARS: what ;; a ;; b ;; c
+VAL: lời chào ;; Xin chao ;; Andrew ;; Chuc ban hoc tot
+VAL: tên món và giá ;; Banh mi thit ;; 20.000d ;; Het hang luc 10h
+VAL: giờ hẹn ;; Hen gap luc ;; 19h30 ;; Tai quan Gio Bien
+VAL: điểm số ;; Diem cua ban: ;; 95 ;; Xep hang: 3
+VAL: trạng thái đơn ;; Don hang ;; DH778 ;; Da giao thanh cong
+VAL: tiêu đề và tác giả ;; Bai viet: ;; Hoc C# trong 30 ngay ;; Tac gia: Minh
+VAL: nhiệt độ ;; Nhiet do hien tai: ;; 31 do C ;; Do am 70%
+--- DRILL r1b.3 | code | t1b | Ghép câu từng mảnh: {{what}} | 1
+TASK:
+In câu về {{what}} trên **một dòng** bằng đúng **3 lệnh `Write`** rồi **1 lệnh `WriteLine`** (mỗi lệnh in một mảnh). Sau đó in thêm dòng thứ hai bằng một `WriteLine`.
+EXPECT:
+{{p1}}{{p2}}{{p3}}{{p4}}
+{{l2}}
+HINT:
+Chia câu thành 4 mảnh: `{{p1}}` / `{{p2}}` / `{{p3}}` / `{{p4}}`. Để ý khoảng trắng nằm ở cuối mảnh nào.
+SOL:
+Console.Write("{{p1}}");
+Console.Write("{{p2}}");
+Console.Write("{{p3}}");
+Console.WriteLine("{{p4}}");
+Console.WriteLine("{{l2}}");
+VARS: what ;; p1 ;; p2 ;; p3 ;; p4 ;; l2
+VAL: việc học hôm nay ;; Hom nay  ;; toi hoc  ;; C# trong  ;; 30 phut. ;; Ngay mai hoc tiep.
+VAL: đơn hàng ;; Ban da dat  ;; 2 ly  ;; tra sua  ;; size L. ;; Vui long doi 10 phut.
+VAL: chuyến tàu ;; Tau SE1  ;; khoi hanh  ;; luc 19h  ;; tu ga Sai Gon. ;; Chuc quy khach thuong lo binh an.
+VAL: lịch họp ;; Cuoc hop  ;; bat dau  ;; luc 9h  ;; o phong 4. ;; Mang theo laptop.
+VAL: cân nặng ;; Thang nay  ;; toi da  ;; giam  ;; 2kg. ;; Co len!
+VAL: điểm thưởng ;; Ban vua  ;; nhan  ;; duoc 50  ;; diem thuong. ;; Tong diem: 320.
+VAL: sách mượn ;; Sach  ;; cua ban  ;; het han  ;; ngay 20/12. ;; Hay tra dung han nhe.
+VAL: thời tiết ;; Chieu nay  ;; co the  ;; co mua  ;; lon. ;; Nho mang ao mua.
+--- DRILL r1b.4 | code | t1b | Thanh tiến trình: {{verb}} | 1
+TASK:
+Mô phỏng thanh tiến trình: dòng 1 gồm chữ `{{verb}}` và **4 dấu chấm in bằng 4 lệnh `Write(".")` riêng**, cuối dòng là ` {{done}}`. Dòng 2 in `{{after}}`.
+EXPECT:
+{{verb}}.... {{done}}
+{{after}}
+HINT:
+`Console.Write("{{verb}}");` rồi 4 lần `Console.Write(".");`, sau đó `Console.WriteLine(" {{done}}");`
+SOL:
+Console.Write("{{verb}}");
+Console.Write(".");
+Console.Write(".");
+Console.Write(".");
+Console.Write(".");
+Console.WriteLine(" {{done}}");
+Console.WriteLine("{{after}}");
+VARS: verb ;; done ;; after
+VAL: Dang tai ;; xong! ;; Da tai 100%
+VAL: Dang luu file ;; OK ;; File: bao-cao.docx
+VAL: Dang ket noi wifi ;; thanh cong ;; Toc do: 50 Mbps
+VAL: Dang in hoa don ;; xong ;; Cam on quy khach
+VAL: Dang cap nhat ;; hoan tat ;; Phien ban moi: 2.1
+VAL: Dang gui email ;; da gui ;; Nguoi nhan: sep@congty.vn
+VAL: Dang sac pin ;; day ;; Pin: 100%
+--- DRILL r1b.5 | code | t1b | Bảng giá một dòng mỗi món: {{what}} | 1
+TASK:
+In {{what}}: mỗi dòng gồm tên món (in bằng `Write`), dấu ` - ` (in bằng `Write`) và giá (in bằng `WriteLine`). Tổng cộng 3 dòng, 9 lệnh.
+EXPECT:
+{{a}} - {{pa}}
+{{b}} - {{pb}}
+{{c}} - {{pc}}
+HINT:
+Mỗi dòng: `Write("tên")`, `Write(" - ")`, `WriteLine("giá")`.
+SOL:
+Console.Write("{{a}}");
+Console.Write(" - ");
+Console.WriteLine("{{pa}}");
+Console.Write("{{b}}");
+Console.Write(" - ");
+Console.WriteLine("{{pb}}");
+Console.Write("{{c}}");
+Console.Write(" - ");
+Console.WriteLine("{{pc}}");
+VARS: what ;; a ;; pa ;; b ;; pb ;; c ;; pc
+VAL: giá trái cây ;; Xoai cat ;; 45k/kg ;; Sau rieng ;; 120k/kg ;; Thanh long ;; 25k/kg
+VAL: giá vé xe buýt ;; Ve luot ;; 7.000d ;; Ve thang ;; 200.000d ;; Ve sinh vien ;; 100.000d
+VAL: giá phòng khách sạn ;; Phong don ;; 500k ;; Phong doi ;; 750k ;; Phong gia dinh ;; 1.200k
+VAL: giá khóa học ;; C# co ban ;; 1.5 trieu ;; C# nang cao ;; 2.5 trieu ;; Unity 2D ;; 3 trieu
+VAL: giá dịch vụ giặt ủi ;; Giat say ;; 15k/kg ;; Ui ;; 5k/cai ;; Giat chan ;; 60k/cai
+VAL: giá xăng hôm nay ;; RON 95 ;; 23.450d ;; E5 RON 92 ;; 22.300d ;; Dau DO ;; 20.100d
+VAL: giá cắt tóc ;; Cat nam ;; 60k ;; Goi dau ;; 40k ;; Nhuom ;; 250k
+--- DRILL r1b.6 | fix | t1b | Chữ bị dính: {{what}} | 1
+TASK:
+Chương trình in {{what}} nhưng các từ bị dính vào nhau. Chỉ được **thêm khoảng trắng** bên trong chuỗi (không đổi lệnh) để in đúng.
+STARTER:
+Console.Write("{{a}}");
+Console.Write("{{b}}");
+Console.WriteLine("{{c}}");
+Console.Write("{{d}}");
+Console.WriteLine("{{e}}");
+EXPECT:
+{{a}} {{b}} {{c}}
+{{d}} {{e}}
+HINT:
+Mỗi lệnh `Write` mà ngay sau nó còn chữ trên cùng dòng thì cần một khoảng trắng ở cuối chuỗi.
+SOL:
+Console.Write("{{a}} ");
+Console.Write("{{b}} ");
+Console.WriteLine("{{c}}");
+Console.Write("{{d}} ");
+Console.WriteLine("{{e}}");
+VARS: what ;; a ;; b ;; c ;; d ;; e
+VAL: lời giới thiệu ;; Toi ;; ten la ;; Andrew ;; Rat vui ;; duoc gap ban
+VAL: tin nhắn giao hàng ;; Shipper ;; dang den ;; nha ban ;; Vui long ;; nghe may
+VAL: khẩu hiệu ;; Hoc ;; moi ngay ;; mot chut ;; Tien bo ;; moi ngay
+VAL: thông báo bàn ;; Ban so ;; 12 ;; da duoc dat ;; Gio den: ;; 19h
+VAL: lời cảm ơn ;; Cam on ;; ban rat ;; nhieu ;; Hen gap ;; lan sau
+VAL: ghi chú ;; Nho ;; mua sua ;; cho be ;; Truoc ;; 6h chieu
+VAL: thông tin phòng ;; Phong ;; hop ;; tang 5 ;; Suc chua: ;; 20 nguoi
+--- DRILL r1b.7 | code | t1b | Hai câu hỏi một dòng: {{what}} | 1
+TASK:
+In phiếu {{what}}: mỗi dòng là câu hỏi in bằng `Write` và câu trả lời in bằng `WriteLine`; dòng cuối là `WriteLine` riêng. Kết quả đúng như dưới.
+EXPECT:
+{{q1}} {{a1}}
+{{q2}} {{a2}}
+{{end}}
+HINT:
+Câu hỏi kết thúc bằng khoảng trắng: `Console.Write("{{q1}} ");`
+SOL:
+Console.Write("{{q1}} ");
+Console.WriteLine("{{a1}}");
+Console.Write("{{q2}} ");
+Console.WriteLine("{{a2}}");
+Console.WriteLine("{{end}}");
+VARS: what ;; q1 ;; a1 ;; q2 ;; a2 ;; end
+VAL: khảo sát ;; Ban bao nhieu tuoi? ;; 28 ;; Ban thich mon gi? ;; Pho ;; Cam on ban da tra loi!
+VAL: đăng ký khóa học ;; Khoa hoc? ;; C# co ban ;; Lich hoc? ;; Toi thu 3, 5 ;; Da dang ky.
+VAL: đặt bàn ;; So nguoi? ;; 4 ;; Gio den? ;; 18h30 ;; Hen gap quy khach.
+VAL: phỏng vấn ;; Vi tri ung tuyen? ;; Lap trinh vien ;; Kinh nghiem? ;; 1 nam ;; Chung toi se lien he lai.
+VAL: đổi trả hàng ;; Ma don? ;; DH5521 ;; Ly do? ;; Sai kich co ;; Yeu cau da duoc ghi nhan.
+VAL: khám bệnh ;; Trieu chung? ;; Ho, sot nhe ;; Tu khi nao? ;; 2 ngay ;; Moi ban vao phong 3.
+VAL: thuê xe ;; Loai xe? ;; Xe so ;; So ngay? ;; 3 ;; Vui long mang CCCD.
+--- DRILL r1c.1 | code | t1c | Trích lời và đường dẫn: {{who}} | 2
+TASK:
+In 2 dòng sau, chính xác từng ký tự (có dấu nháy kép và dấu `\`):
+```text
+{{who}} noi: "{{quote}}"
+File: {{path}}
+```
+EXPECT:
+{{who}} noi: "{{quote}}"
+File: {{path}}
+HINT:
+Dấu nháy kép bên trong chuỗi viết là `\"`.
+HINT:
+Mỗi dấu `\` trong đường dẫn viết thành `\\`, hoặc đặt `@` trước chuỗi.
+SOL:
+Console.WriteLine("{{who}} noi: \"{{quote}}\"");
+Console.WriteLine("File: {{pathEsc}}");
+VARS: who ;; quote ;; path ;; pathEsc
+VAL: Sep ;; Gui bao cao truoc 5h ;; D:\BaoCao\thang11.xlsx ;; D:\\BaoCao\\thang11.xlsx
+VAL: Co giao ;; Lam bai tap ve nha ;; C:\Hoc\bai-tap.docx ;; C:\\Hoc\\bai-tap.docx
+VAL: Me ;; Nho an sang ;; E:\Anh\gia-dinh.jpg ;; E:\\Anh\\gia-dinh.jpg
+VAL: Khach hang ;; Giao hang nhanh qua ;; D:\DonHang\danh-gia.txt ;; D:\\DonHang\\danh-gia.txt
+VAL: Andrew ;; Code moi ngay ;; C:\Projects\HocCSharp\Program.cs ;; C:\\Projects\\HocCSharp\\Program.cs
+VAL: Bac si ;; Ngu du 8 tieng ;; D:\SucKhoe\lich-kham.pdf ;; D:\\SucKhoe\\lich-kham.pdf
+VAL: HLV ;; Chay them 1 vong ;; E:\TheThao\lich-tap.xlsx ;; E:\\TheThao\\lich-tap.xlsx
+VAL: Thu thu ;; Giu yen lang ;; C:\ThuVien\noi-quy.txt ;; C:\\ThuVien\\noi-quy.txt
+--- DRILL r1c.2 | code | t1c | Một lệnh, nhiều dòng: {{what}} | 2
+TASK:
+Dùng **đúng một lệnh** `Console.WriteLine` để in {{what}} 4 dòng như dưới (dùng `\n` để xuống dòng).
+EXPECT:
+{{a}}
+{{b}}
+{{c}}
+{{d}}
+HINT:
+Ghép 4 dòng vào một chuỗi, giữa các dòng đặt `\n`: `"{{a}}\n{{b}}..."`
+SOL:
+Console.WriteLine("{{a}}\n{{b}}\n{{c}}\n{{d}}");
+VARS: what ;; a ;; b ;; c ;; d
+VAL: danh sách việc ;; VIEC HOM NAY ;; 1. Hoc C# ;; 2. Tap the duc ;; 3. Doc sach
+VAL: địa chỉ giao hàng ;; Nguoi nhan: Lan ;; So 12, duong Le Loi ;; Quan 1, TP HCM ;; SDT: 0903 456 789
+VAL: bài thơ tự làm ;; Code chay roi ;; Bug lai den ;; Sua mot dong ;; Them muoi dong
+VAL: biên lai ;; BIEN LAI ;; Phi gui xe: 5.000d ;; Ngay: 10/12 ;; Cam on!
+VAL: chỉ đường ;; Di thang 200m ;; Re trai o nga tu ;; Qua cau ;; Nha thu 3 ben phai
+VAL: thông báo lớp ;; LOP C# TOI THU 5 ;; Doi sang phong 204 ;; Bat dau luc 19h ;; Mang theo laptop
+VAL: bảng điểm ;; BANG DIEM ;; Nam: 9 ;; Hoa: 8 ;; Binh: 10
+--- DRILL r1c.3 | fix | t1c | Sửa lỗi đường dẫn: {{what}} | 2
+TASK:
+Rider báo lỗi (hoặc in sai) ở các đường dẫn {{what}}. Sửa để in đúng y nguyên đường dẫn.
+STARTER:
+Console.WriteLine("{{p1}}");
+Console.WriteLine("{{p2}}");
+EXPECT:
+{{p1}}
+{{p2}}
+HINT:
+Trong chuỗi, `\` báo hiệu ký tự đặc biệt (`\n`, `\t`...). Muốn in đúng một dấu `\` thì viết `\\`.
+HINT:
+Cách khác: đặt `@` trước chuỗi, ví dụ `@"C:\Temp"`.
+SOL:
+Console.WriteLine("{{e1}}");
+Console.WriteLine("{{e2}}");
+VARS: what ;; p1 ;; p2 ;; e1 ;; e2
+VAL: thư mục ảnh ;; D:\Photos\Dalat ;; D:\Photos\Hue ;; D:\\Photos\\Dalat ;; D:\\Photos\\Hue
+VAL: file kế toán ;; C:\KeToan\Quy4 ;; C:\KeToan\Thue ;; C:\\KeToan\\Quy4 ;; C:\\KeToan\\Thue
+VAL: dự án Unity ;; E:\Games\ZombieTown ;; E:\Games\Assets ;; E:\\Games\\ZombieTown ;; E:\\Games\\Assets
+VAL: tài liệu học ;; D:\Hoc\CSharp ;; D:\Hoc\SQL ;; D:\\Hoc\\CSharp ;; D:\\Hoc\\SQL
+VAL: nhạc ;; C:\Music\Pop ;; C:\Music\Rock ;; C:\\Music\\Pop ;; C:\\Music\\Rock
+VAL: sao lưu ;; F:\Backup\Data ;; F:\Backup\Mail ;; F:\\Backup\\Data ;; F:\\Backup\\Mail
+VAL: hóa đơn ;; D:\HoaDon\Dien ;; D:\HoaDon\Nuoc ;; D:\\HoaDon\\Dien ;; D:\\HoaDon\\Nuoc
+--- DRILL r1c.4 | code | t1c | Vẽ hình có dấu \ : {{what}} | 2
+TASK:
+In hình {{what}} 3 dòng như dưới, giữ đúng khoảng trắng. Hình có dấu `\` nên phải viết đúng trong chuỗi.
+```text
+{{a}}
+{{b}}
+{{c}}
+```
+EXPECT:
+{{a}}
+{{b}}
+{{c}}
+HINT:
+Mỗi dấu `\` trong hình viết thành `\\` trong code. Dấu `/` thì viết bình thường.
+SOL:
+Console.WriteLine("{{ea}}");
+Console.WriteLine("{{eb}}");
+Console.WriteLine("{{ec}}");
+VARS: what ;; a ;; b ;; c ;; ea ;; eb ;; ec
+VAL: mái nhà ;;   /\ ;;  /  \ ;; /____\ ;;   /\\ ;;  /  \\ ;; /____\\
+VAL: mặt mèo ;;  /\_/\ ;; ( o.o ) ;;  > ^ < ;;  /\\_/\\ ;; ( o.o ) ;;  > ^ <
+VAL: ngọn núi ;;    /\ ;;   /  \/\ ;;  /      \ ;;    /\\ ;;   /  \\/\\ ;;  /      \\
+VAL: cái ô ;;   ____ ;;  /    \ ;;    | ;;   ____ ;;  /    \\ ;;    |
+VAL: mũi tên xuống ;; \    / ;;  \  / ;;   \/ ;; \\    / ;;  \\  / ;;   \\/
+VAL: vương miện ;; \/\/\/ ;; |    | ;; |____| ;; \\/\\/\\/ ;; |    | ;; |____|
+VAL: con cá ;;   /\ ;; ><  > ;;   \/ ;;   /\\ ;; ><  > ;;   \\/
+--- DRILL r1c.5 | code | t1c | Tab cho thẳng cột: {{what}} | 2 | nopaste
+TASK:
+In {{what}} 3 dòng, giữa hai cột là **một ký tự tab** (`\t`). Mỗi dòng dùng một lệnh `WriteLine`.
+EXPECT:
+{{h1}}	{{h2}}
+{{a1}}	{{a2}}
+{{b1}}	{{b2}}
+HINT:
+Viết `\t` ở giữa hai cột trong cùng một chuỗi: `"{{h1}}\t{{h2}}"`.
+SOL:
+Console.WriteLine("{{h1}}\t{{h2}}");
+Console.WriteLine("{{a1}}\t{{a2}}");
+Console.WriteLine("{{b1}}\t{{b2}}");
+VARS: what ;; h1 ;; h2 ;; a1 ;; a2 ;; b1 ;; b2
+VAL: bảng tên và tuổi ;; Ten ;; Tuoi ;; An ;; 25 ;; Binh ;; 31
+VAL: bảng món và giá ;; Mon ;; Gia ;; Pho ;; 50k ;; Bun ;; 40k
+VAL: bảng điểm ;; Mon ;; Diem ;; Toan ;; 9 ;; Ly ;; 7
+VAL: lịch làm việc ;; Ngay ;; Ca ;; T2 ;; Sang ;; T3 ;; Chieu
+VAL: bảng tồn kho ;; Hang ;; SL ;; But ;; 120 ;; Vo ;; 85
+VAL: danh bạ ;; Ten ;; SDT ;; Me ;; 0901 ;; Bo ;; 0902
+VAL: bảng nhiệt độ ;; TP ;; Do C ;; HN ;; 18 ;; HCM ;; 32
+--- DRILL r1c.6 | code | t1c | Lời thoại có nháy kép: {{what}} | 2
+TASK:
+In đoạn hội thoại {{what}} 3 dòng như dưới, lời nói nằm trong dấu nháy kép.
+EXPECT:
+{{n1}}: "{{s1}}"
+{{n2}}: "{{s2}}"
+{{n1}}: "{{s3}}"
+HINT:
+Mỗi dấu `"` bên trong chuỗi phải viết là `\"`.
+SOL:
+Console.WriteLine("{{n1}}: \"{{s1}}\"");
+Console.WriteLine("{{n2}}: \"{{s2}}\"");
+Console.WriteLine("{{n1}}: \"{{s3}}\"");
+VARS: what ;; n1 ;; s1 ;; n2 ;; s2 ;; s3
+VAL: ở quán cà phê ;; Khach ;; Cho minh mot ly bac xiu ;; Nhan vien ;; Da, size nao a? ;; Size vua nhe
+VAL: gọi điện hỏi giờ ;; Lan ;; May gio hop? ;; Minh ;; 9h sang mai ;; Ok, cam on
+VAL: hỏi đường ;; Du khach ;; Cho Ben Thanh o dau? ;; Ban ;; Di thang 500m ;; Cam on ban
+VAL: phỏng vấn ;; HR ;; Ban biet C# chua? ;; Ung vien ;; Em dang hoc moi ngay ;; Tot lam
+VAL: trong lớp ;; Thay ;; Ai lam xong bai? ;; Hoa ;; Em xong roi a ;; Gioi lam
+VAL: mua hàng online ;; Khach ;; Con size M khong? ;; Shop ;; Con 2 cai a ;; Chot don nhe
+VAL: ở phòng khám ;; Bac si ;; Ban bi lau chua? ;; Benh nhan ;; Ba ngay roi ;; Uong thuoc dung gio nhe
+--- DRILL r1c.7 | code | t1c | Dùng @ cho đường dẫn: {{what}} | 2
+TASK:
+In 2 đường dẫn {{what}} như dưới. Yêu cầu: dòng 1 dùng cách viết `\\`, dòng 2 dùng chuỗi có `@` phía trước.
+EXPECT:
+{{p1}}
+{{p2}}
+HINT:
+Chuỗi `@"..."` in nguyên dấu `\`, không cần nhân đôi.
+SOL:
+Console.WriteLine("{{e1}}");
+Console.WriteLine(@"{{p2}}");
+VARS: what ;; p1 ;; p2 ;; e1
+VAL: hai ổ đĩa ;; C:\Windows\System32 ;; D:\DuLieu\CaNhan ;; C:\\Windows\\System32
+VAL: thư mục công việc ;; D:\CongViec\2026 ;; D:\CongViec\HopDong ;; D:\\CongViec\\2026
+VAL: game ;; E:\Steam\Games ;; E:\Steam\Mods ;; E:\\Steam\\Games
+VAL: ảnh và video ;; F:\Media\Anh ;; F:\Media\Video ;; F:\\Media\\Anh
+VAL: code ;; C:\Code\WebApp ;; C:\Code\ConsoleApp ;; C:\\Code\\WebApp
+VAL: tài liệu ;; D:\Docs\HopDong ;; D:\Docs\HoaDon ;; D:\\Docs\\HopDong
+VAL: tải về ;; C:\Users\An\Downloads ;; C:\Users\An\Desktop ;; C:\\Users\\An\\Downloads
+--- DRILL r1x.1 | code | t1a+t1b+t1c | Tổng hợp L1 · Thiệp: {{title}} | 2
+TASK:
+Làm tấm thiệp gồm 7 dòng như dưới, yêu cầu:
+- Khung trên và dưới in bằng `WriteLine`.
+- Dòng `Gui: ...` in nhãn bằng `Write`, tên bằng `WriteLine`.
+- Lời chúc nằm trong dấu nháy kép.
+- Có một dòng trống trước dòng ký tên.
+EXPECT:
+{{border}}
+{{mid}}
+{{border}}
+Gui: {{to}}
+"{{wish}}"
+
+Tu: {{frm}}
+HINT:
+Dòng trống: `Console.WriteLine();`
+HINT:
+Dấu nháy kép trong chuỗi: `\"`.
+SOL:
+Console.WriteLine("{{border}}");
+Console.WriteLine("{{mid}}");
+Console.WriteLine("{{border}}");
+Console.Write("Gui: ");
+Console.WriteLine("{{to}}");
+Console.WriteLine("\"{{wish}}\"");
+Console.WriteLine();
+Console.WriteLine("Tu: {{frm}}");
+VARS: title ;; border ;; mid ;; to ;; wish ;; frm
+VAL: CHUC MUNG SINH NHAT ;; +=====================+ ;; | CHUC MUNG SINH NHAT | ;; Chi Hai ;; Tuoi moi ruc ro ;; Em Andrew
+VAL: MUNG NAM MOI ;; +==============+ ;; | MUNG NAM MOI | ;; Gia dinh bac Tu ;; An khang thinh vuong ;; Chau Minh
+VAL: CAM ON THAY CO ;; +================+ ;; | CAM ON THAY CO | ;; Co Thu ;; Cam on co da day em ;; Hoc tro Lan
+VAL: CHUC MUNG TOT NGHIEP ;; +======================+ ;; | CHUC MUNG TOT NGHIEP | ;; Ban Khoa ;; Chuc ban som co viec tot ;; Nhom C#
+VAL: MUNG KHAI TRUONG ;; +==================+ ;; | MUNG KHAI TRUONG | ;; Tiem banh Mai ;; Buon may ban dat ;; Hang xom
+VAL: CHUC MUNG DAM CUOI ;; +====================+ ;; | CHUC MUNG DAM CUOI | ;; Anh Tuan va chi Vy ;; Tram nam hanh phuc ;; Dong nghiep
+VAL: CHUC MUNG THANG CHUC ;; +======================+ ;; | CHUC MUNG THANG CHUC | ;; Anh Duc ;; Cang ngay cang thanh cong ;; Team Marketing
+--- DRILL r1x.2 | code | t1a+t1b+t1c | Tổng hợp L1 · Hóa đơn: {{shop}} | 2 | nopaste
+TASK:
+In hóa đơn 7 dòng như dưới:
+- Dòng tên cửa hàng và dòng kẻ dùng `WriteLine`.
+- Mỗi dòng món: tên món in bằng `Write`, giữa tên và giá là một **tab** (`\t`), giá in bằng `WriteLine`.
+- Dòng cuối có đường dẫn lưu hóa đơn (có dấu `\`).
+EXPECT:
+{{shop}}
+--------------------
+{{a}}	{{pa}}
+{{b}}	{{pb}}
+--------------------
+Tong	{{total}}
+Luu tai: {{path}}
+HINT:
+`Console.Write("{{a}}\t");` rồi `Console.WriteLine("{{pa}}");`
+HINT:
+Đường dẫn: mỗi `\` viết thành `\\`.
+SOL:
+Console.WriteLine("{{shop}}");
+Console.WriteLine("--------------------");
+Console.Write("{{a}}\t");
+Console.WriteLine("{{pa}}");
+Console.Write("{{b}}\t");
+Console.WriteLine("{{pb}}");
+Console.WriteLine("--------------------");
+Console.Write("Tong\t");
+Console.WriteLine("{{total}}");
+Console.WriteLine("Luu tai: {{pathEsc}}");
+VARS: shop ;; a ;; pa ;; b ;; pb ;; total ;; path ;; pathEsc
+VAL: CAFE GIO ;; Bac xiu ;; 29k ;; Tra dao ;; 35k ;; 64k ;; D:\HoaDon\cafe.txt ;; D:\\HoaDon\\cafe.txt
+VAL: TIEM SACH AN ;; Sach C# ;; 150k ;; But bi ;; 10k ;; 160k ;; D:\HoaDon\sach.txt ;; D:\\HoaDon\\sach.txt
+VAL: PHO HONG ;; Pho bo ;; 55k ;; Quay ;; 10k ;; 65k ;; C:\Bills\pho.txt ;; C:\\Bills\\pho.txt
+VAL: TIEM HOA LY ;; Hoa hong ;; 200k ;; Thiep ;; 20k ;; 220k ;; E:\Shop\hoa.txt ;; E:\\Shop\\hoa.txt
+VAL: TAP HOA SAU ;; Gao ;; 80k ;; Trung ;; 35k ;; 115k ;; D:\ChiTieu\taphoa.txt ;; D:\\ChiTieu\\taphoa.txt
+VAL: GIAT UI SACH ;; Giat ;; 45k ;; Ui ;; 15k ;; 60k ;; C:\HoaDon\giat.txt ;; C:\\HoaDon\\giat.txt
+VAL: NHA THUOC AN ;; Vitamin C ;; 60k ;; Khau trang ;; 25k ;; 85k ;; D:\SucKhoe\thuoc.txt ;; D:\\SucKhoe\\thuoc.txt

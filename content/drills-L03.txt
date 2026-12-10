@@ -1,0 +1,439 @@
+# Level 3 - Toan tu va bieu thuc: t3a (so hoc, chia nguyen, %), t3b (gan ket hop, ++/--, Math)
+# FILE TU SINH tu tools/drills/*.py - dung sua tay.
+--- DRILL r3a.1 | code | t3a | Chia đều: {{what}} | 1
+TASK:
+Có `{{n}}` {{item}} chia đều cho `{{k}}` {{who}}. Tạo 2 biến `int`, rồi in mỗi {{who}} được bao nhiêu {{item}} và còn dư bao nhiêu (dùng `/` và `%`).
+EXPECT:
+Moi {{who}} duoc: {{q}} {{item}}
+Con du: {{r}} {{item}}
+HINT:
+Chia hai số nguyên `{{n}} / {{k}}` cho phần nguyên; `{{n}} % {{k}}` cho phần dư.
+SOL:
+int tong = {{n}};
+int soPhan = {{k}};
+Console.WriteLine($"Moi {{who}} duoc: {tong / soPhan} {{item}}");
+Console.WriteLine($"Con du: {tong % soPhan} {{item}}");
+VARS: what ;; n ;; item ;; k ;; who ;; q ;; r
+VAL: kẹo cho các bé ;; 47 ;; cai keo ;; 6 ;; be ;; 7 ;; 5
+VAL: sách lên kệ ;; 125 ;; cuon sach ;; 8 ;; ke ;; 15 ;; 5
+VAL: trứng vào hộp ;; 100 ;; qua trung ;; 12 ;; hop ;; 8 ;; 4
+VAL: học viên vào nhóm ;; 38 ;; hoc vien ;; 5 ;; nhom ;; 7 ;; 3
+VAL: tiền thưởng ;; 1000 ;; nghin dong ;; 7 ;; nguoi ;; 142 ;; 6
+VAL: lon nước vào thùng ;; 250 ;; lon ;; 24 ;; thung ;; 10 ;; 10
+VAL: ghế vào bàn tiệc ;; 95 ;; ghe ;; 10 ;; ban ;; 9 ;; 5
+VAL: viên gạch mỗi hàng ;; 333 ;; vien gach ;; 9 ;; hang ;; 37 ;; 0
+--- DRILL r3a.2 | code | t3a | Đổi thời gian: {{what}} | 2
+TASK:
+{{what}} dài `{{total}}` {{u}}. Dùng `/` và `%` để đổi ra dạng `{{big}} va {{small}}` như kết quả.
+EXPECT:
+{{label}}: {{a}} {{big}} {{b}} {{small}}
+HINT:
+Số {{big}} = `{{total}} / {{f}}`; số {{small}} còn lại = `{{total}} % {{f}}`.
+SOL:
+int tong = {{total}};
+Console.WriteLine($"{{label}}: {tong / {{f}}} {{big}} {tong % {{f}}} {{small}}");
+VARS: what ;; total ;; u ;; big ;; small ;; label ;; a ;; b ;; f
+VAL: Video bài giảng ;; 487 ;; giây ;; phut ;; giay ;; Thoi luong ;; 8 ;; 7 ;; 60
+VAL: Chuyến bay ;; 135 ;; phút ;; gio ;; phut ;; Thoi gian bay ;; 2 ;; 15 ;; 60
+VAL: Bộ phim ;; 148 ;; phút ;; gio ;; phut ;; Phim dai ;; 2 ;; 28 ;; 60
+VAL: Kỳ nghỉ ;; 23 ;; ngày ;; tuan ;; ngay ;; Nghi ;; 3 ;; 2 ;; 7
+VAL: Bài chạy bộ ;; 2735 ;; giây ;; phut ;; giay ;; Thoi gian chay ;; 45 ;; 35 ;; 60
+VAL: Dự án ;; 40 ;; tháng ;; nam ;; thang ;; Thoi gian du an ;; 3 ;; 4 ;; 12
+VAL: Ca trực ;; 610 ;; phút ;; gio ;; phut ;; Ca truc ;; 10 ;; 10 ;; 60
+VAL: Hợp đồng ;; 100 ;; ngày ;; thang ;; ngay ;; Hop dong (thang 30 ngay) ;; 3 ;; 10 ;; 30
+--- DRILL r3a.3 | code | t3a | Trung bình có phần lẻ: {{what}} | 2
+TASK:
+Tính trung bình {{what}} của 4 giá trị `{{a}}, {{b}}, {{c}}, {{d}}` (kiểu `int`). Kết quả phải **giữ phần lẻ**, không bị cắt thành số nguyên.
+EXPECT:
+Tong: {{sum}}
+Trung binh: {{avg}}
+HINT:
+`int / int` sẽ bỏ phần lẻ. Chia cho `4.0` (hoặc ép `(double)`) để ra số thực.
+SOL:
+int a = {{a}}, b = {{b}}, c = {{c}}, d = {{d}};
+int tong = a + b + c + d;
+Console.WriteLine($"Tong: {tong}");
+Console.WriteLine($"Trung binh: {tong / 4.0}");
+VARS: what ;; a ;; b ;; c ;; d ;; sum ;; avg
+VAL: điểm 4 bài kiểm tra ;; 7 ;; 8 ;; 9 ;; 7 ;; 31 ;; 7.75
+VAL: số giờ ngủ 4 đêm ;; 6 ;; 7 ;; 5 ;; 8 ;; 26 ;; 6.5
+VAL: km chạy 4 buổi ;; 5 ;; 8 ;; 6 ;; 10 ;; 29 ;; 7.25
+VAL: số khách 4 ngày ;; 120 ;; 95 ;; 143 ;; 110 ;; 468 ;; 117
+VAL: nhiệt độ 4 thời điểm ;; 26 ;; 31 ;; 33 ;; 29 ;; 119 ;; 29.75
+VAL: số trang đọc 4 ngày ;; 30 ;; 25 ;; 41 ;; 17 ;; 113 ;; 28.25
+VAL: lượt like 4 bài đăng ;; 230 ;; 415 ;; 198 ;; 302 ;; 1145 ;; 286.25
+--- DRILL r3a.4 | code | t3a | Tách chữ số: {{what}} | 2
+TASK:
+{{what}} là số `{{n}}`. Dùng `/` và `%` để tách chữ số hàng trăm, chục, đơn vị, rồi tính tổng các chữ số.
+EXPECT:
+Hang tram: {{h}}
+Hang chuc: {{t}}
+Hang don vi: {{u}}
+Tong chu so: {{s}}
+HINT:
+Hàng đơn vị: `n % 10`. Hàng trăm: `n / 100`.
+HINT:
+Hàng chục: bỏ chữ số cuối rồi lấy chữ số cuối: `n / 10 % 10`.
+SOL:
+int n = {{n}};
+int tram = n / 100;
+int chuc = n / 10 % 10;
+int donVi = n % 10;
+Console.WriteLine($"Hang tram: {tram}");
+Console.WriteLine($"Hang chuc: {chuc}");
+Console.WriteLine($"Hang don vi: {donVi}");
+Console.WriteLine($"Tong chu so: {tram + chuc + donVi}");
+VARS: what ;; n ;; h ;; t ;; u ;; s
+VAL: Số phòng khách sạn ;; 517 ;; 5 ;; 1 ;; 7 ;; 13
+VAL: Mã vé ;; 284 ;; 2 ;; 8 ;; 4 ;; 14
+VAL: Số nhà ;; 963 ;; 9 ;; 6 ;; 3 ;; 18
+VAL: Mã bàn ;; 408 ;; 4 ;; 0 ;; 8 ;; 12
+VAL: Số báo danh ;; 735 ;; 7 ;; 3 ;; 5 ;; 15
+VAL: Mã kệ hàng ;; 190 ;; 1 ;; 9 ;; 0 ;; 10
+VAL: Số xe buýt ;; 152 ;; 1 ;; 5 ;; 2 ;; 8
+VAL: Mã giảm giá ;; 876 ;; 8 ;; 7 ;; 6 ;; 21
+--- DRILL r3a.5 | fix | t3a | Sửa lỗi chia nguyên: {{what}} | 2
+TASK:
+Chương trình tính tỉ lệ {{what}} (%) nhưng luôn in `0`. Sửa dòng tính `tiLe` để in đúng. Gợi ý thứ tự: **nhân với `100.0` trước, chia sau**.
+STARTER:
+int {{n1}} = {{a}};
+int {{n2}} = {{b}};
+double tiLe = {{n1}} / {{n2}} * 100;
+Console.WriteLine($"Ti le: {tiLe}%");
+EXPECT:
+Ti le: {{p}}%
+HINT:
+`{{n1}} / {{n2}}` là chia hai số nguyên → ra 0. Cần ít nhất một vế là số thực.
+HINT:
+Viết `{{n1}} * 100.0 / {{n2}}`.
+SOL:
+int {{n1}} = {{a}};
+int {{n2}} = {{b}};
+double tiLe = {{n1}} * 100.0 / {{n2}};
+Console.WriteLine($"Ti le: {tiLe}%");
+VARS: what ;; p ;; n1 ;; a ;; n2 ;; b
+VAL: câu trả lời đúng ;; 85 ;; soCauDung ;; 17 ;; tongSoCau ;; 20
+VAL: khách quay lại ;; 75 ;; khachQuayLai ;; 45 ;; tongKhach ;; 60
+VAL: đơn giao đúng hẹn ;; 87.5 ;; donDungHen ;; 7 ;; tongDon ;; 8
+VAL: ngày đi học đủ ;; 82.5 ;; ngayCoMat ;; 33 ;; tongNgay ;; 40
+VAL: sản phẩm đạt chuẩn ;; 94 ;; sanPhamDat ;; 188 ;; tongSanPham ;; 200
+VAL: vé đã bán ;; 75 ;; veDaBan ;; 9 ;; tongVe ;; 12
+VAL: pin còn lại ;; 25 ;; mAhConLai ;; 1300 ;; dungLuong ;; 5200
+--- DRILL r3a.6 | code | t3a | Chẵn lẻ và chữ số cuối: {{what}} | 1
+TASK:
+Với {{what}} `{{n}}`, in 3 dòng: số dư khi chia cho 2 (0 là chẵn, 1 là lẻ), chữ số cuối, và số còn lại sau khi bỏ chữ số cuối.
+EXPECT:
+{{n}} % 2 = {{m2}}
+Chu so cuoi: {{last}}
+Bo chu so cuoi: {{rest}}
+HINT:
+`n % 2`, `n % 10`, `n / 10`.
+SOL:
+int n = {{n}};
+Console.WriteLine($"{n} % 2 = {n % 2}");
+Console.WriteLine($"Chu so cuoi: {n % 10}");
+Console.WriteLine($"Bo chu so cuoi: {n / 10}");
+VARS: what ;; n ;; m2 ;; last ;; rest
+VAL: số thứ tự ;; 2027 ;; 1 ;; 7 ;; 202
+VAL: mã đơn ;; 48316 ;; 0 ;; 6 ;; 4831
+VAL: số điện thoại cuối ;; 5559 ;; 1 ;; 9 ;; 555
+VAL: số km ;; 12804 ;; 0 ;; 4 ;; 1280
+VAL: số tài khoản cuối ;; 7781 ;; 1 ;; 1 ;; 778
+VAL: mã nhân viên ;; 30452 ;; 0 ;; 2 ;; 3045
+VAL: số ghế ;; 137 ;; 1 ;; 7 ;; 13
+--- DRILL r3a.7 | fix | t3a | Sửa thứ tự phép tính: {{what}} | 2
+TASK:
+Chương trình tính {{what}} bị sai vì quên dấu ngoặc (phép `/` làm trước `+`). Sửa để ra đúng.
+STARTER:
+int {{n1}} = {{a}};
+int {{n2}} = {{b}};
+double ketQua = {{n1}} + {{n2}} / 2.0;
+Console.WriteLine($"{{label}}: {ketQua}");
+EXPECT:
+{{label}}: {{res}}
+HINT:
+`*` `/` `%` làm trước `+` `-`. Muốn cộng trước thì đặt trong `( )`.
+SOL:
+int {{n1}} = {{a}};
+int {{n2}} = {{b}};
+double ketQua = ({{n1}} + {{n2}}) / 2.0;
+Console.WriteLine($"{{label}}: {ketQua}");
+VARS: what ;; label ;; res ;; n1 ;; a ;; n2 ;; b
+VAL: điểm trung bình 2 bài ;; Diem TB ;; 7.5 ;; bai1 ;; 7 ;; bai2 ;; 8
+VAL: giá trung bình 2 shop ;; Gia TB (nghin) ;; 262.5 ;; shopA ;; 250 ;; shopB ;; 275
+VAL: nhiệt độ trung bình ngày đêm ;; Nhiet do TB ;; 28.5 ;; ngay ;; 33 ;; dem ;; 24
+VAL: tốc độ trung bình 2 chặng ;; Toc do TB ;; 52.5 ;; chang1 ;; 60 ;; chang2 ;; 45
+VAL: chiều cao trung bình 2 bạn ;; Chieu cao TB ;; 171.5 ;; an ;; 168 ;; binh ;; 175
+VAL: lượt mua trung bình 2 ngày ;; Luot mua TB ;; 89.5 ;; thu7 ;; 83 ;; chuNhat ;; 96
+VAL: số bước trung bình 2 ngày ;; Buoc TB ;; 9323.5 ;; homQua ;; 8432 ;; homNay ;; 10215
+--- DRILL r3a.8 | code | t3a | Diện tích và chu vi: {{what}} | 1
+TASK:
+{{what}} hình chữ nhật dài `{{a}}` m, rộng `{{b}}` m. In diện tích và chu vi.
+EXPECT:
+Dien tich: {{area}} m2
+Chu vi: {{per}} m
+HINT:
+Diện tích = dài × rộng. Chu vi = (dài + rộng) × 2 — nhớ dấu ngoặc.
+SOL:
+int dai = {{a}};
+int rong = {{b}};
+Console.WriteLine($"Dien tich: {dai * rong} m2");
+Console.WriteLine($"Chu vi: {(dai + rong) * 2} m");
+VARS: what ;; a ;; b ;; area ;; per
+VAL: Phòng khách ;; 6 ;; 4 ;; 24 ;; 20
+VAL: Mảnh vườn ;; 15 ;; 8 ;; 120 ;; 46
+VAL: Sân bóng mini ;; 40 ;; 20 ;; 800 ;; 120
+VAL: Bể bơi ;; 25 ;; 12 ;; 300 ;; 74
+VAL: Kho hàng ;; 30 ;; 18 ;; 540 ;; 96
+VAL: Phòng ngủ ;; 5 ;; 4 ;; 20 ;; 18
+VAL: Bãi đỗ xe ;; 50 ;; 35 ;; 1750 ;; 170
+VAL: Sân thượng ;; 9 ;; 7 ;; 63 ;; 32
+--- DRILL r3b.1 | code | t3b | Số dư thay đổi: {{what}} | 1
+TASK:
+{{what}}: ban đầu `{{start}}`. Lần lượt: {{e1}} `{{inc}}`, {{e2}} `{{dec1}}`, {{e3}} `{{dec2}}`. Dùng `+=` và `-=` để cập nhật **một biến**, in sau mỗi lần.
+EXPECT:
+Sau khi {{e1}}: {{x1}}
+Sau khi {{e2}}: {{x2}}
+Sau khi {{e3}}: {{x3}}
+HINT:
+`{{v}} += {{inc}};` nghĩa là `{{v}} = {{v}} + {{inc}};`
+SOL:
+int {{v}} = {{start}};
+{{v}} += {{inc}};
+Console.WriteLine($"Sau khi {{e1}}: {{{v}}}");
+{{v}} -= {{dec1}};
+Console.WriteLine($"Sau khi {{e2}}: {{{v}}}");
+{{v}} -= {{dec2}};
+Console.WriteLine($"Sau khi {{e3}}: {{{v}}}");
+VARS: what ;; start ;; e1 ;; inc ;; e2 ;; dec1 ;; e3 ;; dec2 ;; x1 ;; x2 ;; x3 ;; v
+VAL: Ví tiền ;; 500000 ;; nhan luong ;; 8000000 ;; tra tien nha ;; 3500000 ;; di cho ;; 650000 ;; 8500000 ;; 5000000 ;; 4350000 ;; vi
+VAL: Bồn nước (lít) ;; 200 ;; bom them ;; 300 ;; tuoi cay ;; 80 ;; giat do ;; 120 ;; 500 ;; 420 ;; 300 ;; nuoc
+VAL: Kho áo thun ;; 120 ;; nhap hang ;; 60 ;; ban online ;; 45 ;; ban tai shop ;; 38 ;; 180 ;; 135 ;; 97 ;; kho
+VAL: Điểm game ;; 1500 ;; thang tran ;; 250 ;; mua vat pham ;; 400 ;; thua tran ;; 120 ;; 1750 ;; 1350 ;; 1230 ;; diem
+VAL: Pin điện thoại (%) ;; 35 ;; sac ;; 50 ;; xem video ;; 30 ;; choi game ;; 25 ;; 85 ;; 55 ;; 30 ;; pin
+VAL: Tài khoản tiết kiệm ;; 12000000 ;; gui them ;; 3000000 ;; rut mua laptop ;; 9500000 ;; dong hoc phi ;; 2500000 ;; 15000000 ;; 5500000 ;; 3000000 ;; taiKhoan
+VAL: Số chỗ trống bãi xe ;; 80 ;; xe roi bai ;; 15 ;; xe vao ca sang ;; 62 ;; xe vao ca trua ;; 21 ;; 95 ;; 33 ;; 12 ;; choTrong
+--- DRILL r3b.2 | code | t3b | Định lý Pytago: {{what}} | 2
+TASK:
+{{what}}: hai cạnh góc vuông là `{{a}}` và `{{b}}` ({{u}}). Dùng `Math.Sqrt` và `Math.Pow` để tính cạnh huyền.
+EXPECT:
+{{label}}: {{c}} {{u}}
+HINT:
+Cạnh huyền = √(a² + b²): `Math.Sqrt(Math.Pow(a, 2) + Math.Pow(b, 2))`.
+SOL:
+double a = {{a}};
+double b = {{b}};
+double c = Math.Sqrt(Math.Pow(a, 2) + Math.Pow(b, 2));
+Console.WriteLine($"{{label}}: {c} {{u}}");
+VARS: what ;; a ;; b ;; u ;; label ;; c
+VAL: Cái thang dựa tường cao 4 m, chân thang cách tường 3 m ;; 3 ;; 4 ;; m ;; Chieu dai thang ;; 5
+VAL: Màn hình TV rộng 48, cao 36 ;; 48 ;; 36 ;; inch ;; Duong cheo ;; 60
+VAL: Đi bộ 6 km về hướng Bắc rồi 8 km về hướng Đông ;; 6 ;; 8 ;; km ;; Khoang cach thang ;; 10
+VAL: Mảnh đất tam giác vuông ;; 5 ;; 12 ;; m ;; Canh huyen ;; 13
+VAL: Dây diều: diều cao 15 m, người đứng cách 8 m ;; 8 ;; 15 ;; m ;; Do dai day ;; 17
+VAL: Đường chéo phòng 9 x 12 ;; 9 ;; 12 ;; m ;; Duong cheo phong ;; 15
+VAL: Cáp néo cột: cột 21 m, chân cáp cách 20 m ;; 20 ;; 21 ;; m ;; Chieu dai cap ;; 29
+--- DRILL r3b.3 | code | t3b | So giá: {{what}} | 1
+TASK:
+{{what}}: nơi A bán `{{a}}`, nơi B bán `{{b}}`. Dùng `Math.Min`, `Math.Max`, `Math.Abs` để in giá rẻ hơn, đắt hơn và chênh lệch (lấy `a - b` rồi trị tuyệt đối).
+EXPECT:
+Re hon: {{mn}}
+Dat hon: {{mx}}
+Chenh lech: {{d}}
+HINT:
+`Math.Abs(a - b)` luôn ra số không âm, dù a nhỏ hơn b.
+SOL:
+int a = {{a}};
+int b = {{b}};
+Console.WriteLine($"Re hon: {Math.Min(a, b)}");
+Console.WriteLine($"Dat hon: {Math.Max(a, b)}");
+Console.WriteLine($"Chenh lech: {Math.Abs(a - b)}");
+VARS: what ;; a ;; b ;; mn ;; mx ;; d
+VAL: Tai nghe ;; 1290000 ;; 1150000 ;; 1150000 ;; 1290000 ;; 140000
+VAL: Vé máy bay ;; 1450000 ;; 1890000 ;; 1450000 ;; 1890000 ;; 440000
+VAL: Gói cước ;; 120000 ;; 99000 ;; 99000 ;; 120000 ;; 21000
+VAL: Bàn phím ;; 750000 ;; 820000 ;; 750000 ;; 820000 ;; 70000
+VAL: Khóa học ;; 2500000 ;; 1990000 ;; 1990000 ;; 2500000 ;; 510000
+VAL: Giày chạy ;; 2190000 ;; 2350000 ;; 2190000 ;; 2350000 ;; 160000
+VAL: Nồi chiên ;; 1590000 ;; 1490000 ;; 1490000 ;; 1590000 ;; 100000
+--- DRILL r3b.4 | code | t3b | Đếm ra vào: {{what}} | 1
+TASK:
+{{what}} lúc đầu có `{{s}}` {{unit}}. Lần lượt: 3 {{unit}} vào (mỗi lần `++`), 1 {{unit}} ra (`--`), 2 {{unit}} vào (`++`). In số {{unit}} sau cùng.
+EXPECT:
+{{label}} luc dau: {{s}}
+{{label}} sau cung: {{e}}
+HINT:
+`dem++;` tăng 1, `dem--;` giảm 1. Viết đủ 6 lệnh theo đúng thứ tự.
+SOL:
+int dem = {{s}};
+Console.WriteLine($"{{label}} luc dau: {dem}");
+dem++;
+dem++;
+dem++;
+dem--;
+dem++;
+dem++;
+Console.WriteLine($"{{label}} sau cung: {dem}");
+VARS: what ;; s ;; unit ;; label ;; e
+VAL: Thang máy ;; 2 ;; nguoi ;; So nguoi ;; 6
+VAL: Phòng họp ;; 5 ;; nguoi ;; So nguoi ;; 9
+VAL: Bãi xe ;; 18 ;; xe ;; So xe ;; 22
+VAL: Hàng chờ thu ngân ;; 3 ;; khach ;; So khach ;; 7
+VAL: Chuồng gà ;; 10 ;; con ;; So con ;; 14
+VAL: Giỏ hàng ;; 1 ;; mon ;; So mon ;; 5
+VAL: Phòng chờ ;; 7 ;; benh nhan ;; So benh nhan ;; 11
+--- DRILL r3b.5 | code | t3b | Làm tròn: {{what}} | 2
+TASK:
+{{what}}: tổng `{{total}}` chia cho `{{n}}`. In kết quả **làm tròn 2 chữ số thập phân** bằng `Math.Round(..., 2)`.
+EXPECT:
+{{label}}: {{res}}
+HINT:
+Ép số thực trước khi chia: `(double){{total}} / {{n}}` hoặc `{{total}} / {{n}}.0`.
+SOL:
+int tong = {{total}};
+int so = {{n}};
+double ketQua = Math.Round((double)tong / so, 2);
+Console.WriteLine($"{{label}}: {ketQua}");
+VARS: what ;; total ;; n ;; label ;; res
+VAL: Chia tiền ăn ;; 500000 ;; 3 ;; Moi nguoi tra ;; 166666.67
+VAL: Giá mỗi kg ;; 85000 ;; 6 ;; Gia/kg ;; 14166.67
+VAL: Điểm trung bình ;; 52 ;; 7 ;; Diem TB ;; 7.43
+VAL: Km mỗi lít xăng ;; 410 ;; 9 ;; Km/lit ;; 45.56
+VAL: Phút mỗi bài ;; 100 ;; 6 ;; Phut/bai ;; 16.67
+VAL: Doanh thu mỗi ngày ;; 12500 ;; 7 ;; Trung binh/ngay ;; 1785.71
+VAL: Trang mỗi ngày ;; 350 ;; 9 ;; Trang/ngay ;; 38.89
+--- DRILL r3b.6 | code | t3b | Lãi kép: {{what}} | 3
+TASK:
+{{what}}: gửi `{{p}}` đồng, lãi `{{rate}}`%/năm, sau `{{y}}` năm. Tiền cuối = gốc × (1 + lãi)^năm. Dùng `Math.Pow`, rồi `Math.Round(..., 0)` để làm tròn đến đồng.
+EXPECT:
+Sau {{y}} nam: {{res}} dong
+HINT:
+Lãi {{rate}}% viết thành `{{r}}`.
+HINT:
+`Math.Round(goc * Math.Pow(1 + {{r}}, {{y}}), 0)`
+SOL:
+double goc = {{p}};
+double lai = {{r}};
+int nam = {{y}};
+double tien = Math.Round(goc * Math.Pow(1 + lai, nam), 0);
+Console.WriteLine($"Sau {nam} nam: {tien} dong");
+VARS: what ;; p ;; rate ;; y ;; res ;; r
+VAL: Sổ tiết kiệm ;; 10000000 ;; 6 ;; 2 ;; 11236000 ;; 0.06
+VAL: Quỹ học phí ;; 50000000 ;; 5 ;; 3 ;; 57881250 ;; 0.05
+VAL: Tiền mừng tuổi ;; 2000000 ;; 7 ;; 4 ;; 2621592 ;; 0.07
+VAL: Quỹ khẩn cấp ;; 30000000 ;; 4 ;; 5 ;; 36499587 ;; 0.04
+VAL: Quỹ mua xe ;; 80000000 ;; 8 ;; 2 ;; 93312000 ;; 0.08
+VAL: Tiền thưởng Tết ;; 15000000 ;; 6 ;; 3 ;; 17865240 ;; 0.06
+VAL: Quỹ du lịch ;; 20000000 ;; 5 ;; 2 ;; 22050000 ;; 0.05
+--- DRILL r3b.7 | code | t3b | Nhân chia công thức: {{what}} | 2
+TASK:
+Công thức {{what}} cho `{{base}}` người cần `{{q}}` {{u}}. Dùng một biến và `*=`, `/=`: nhân `{{m}}` (cho `{{big}}` người), rồi chia `{{d}}` (bớt lại cho `{{small}}` người). In sau mỗi bước.
+EXPECT:
+Cho {{big}} nguoi: {{x1}} {{u}}
+Cho {{small}} nguoi: {{x2}} {{u}}
+HINT:
+`luong *= {{m}};` rồi `luong /= {{d}};`
+SOL:
+int luong = {{q}};
+luong *= {{m}};
+Console.WriteLine($"Cho {{big}} nguoi: {luong} {{u}}");
+luong /= {{d}};
+Console.WriteLine($"Cho {{small}} nguoi: {luong} {{u}}");
+VARS: what ;; base ;; q ;; u ;; m ;; big ;; d ;; small ;; x1 ;; x2
+VAL: bánh bông lan ;; 4 ;; 200 ;; g bot ;; 3 ;; 12 ;; 2 ;; 6 ;; 600 ;; 300
+VAL: nồi canh chua ;; 2 ;; 300 ;; g ca ;; 4 ;; 8 ;; 2 ;; 4 ;; 1200 ;; 600
+VAL: nước chanh ;; 5 ;; 6 ;; qua chanh ;; 2 ;; 10 ;; 5 ;; 2 ;; 12 ;; 2
+VAL: cơm chiên ;; 3 ;; 450 ;; g com ;; 4 ;; 12 ;; 3 ;; 4 ;; 1800 ;; 600
+VAL: sinh tố bơ ;; 2 ;; 2 ;; qua bo ;; 5 ;; 10 ;; 2 ;; 5 ;; 10 ;; 5
+VAL: phở gà ;; 4 ;; 800 ;; g banh pho ;; 3 ;; 12 ;; 4 ;; 3 ;; 2400 ;; 600
+VAL: chè đậu đỏ ;; 6 ;; 300 ;; g dau ;; 2 ;; 12 ;; 3 ;; 4 ;; 600 ;; 200
+--- DRILL r3b.8 | fix | t3b | Sửa =+ và =-: {{what}} | 2
+TASK:
+Chương trình cập nhật {{what}} chạy được nhưng ra **sai số**, vì gõ nhầm `=+` / `=-` thay cho `+=` / `-=`. Tìm và sửa.
+STARTER:
+int {{v}} = {{s}};
+{{v}} =+ {{a}};
+{{v}} =- {{b}};
+Console.WriteLine($"{{label}}: {{{v}}}");
+EXPECT:
+{{label}}: {{e}}
+HINT:
+`x =+ 5` thực ra là `x = +5` (gán bằng 5), không phải cộng thêm.
+SOL:
+int {{v}} = {{s}};
+{{v}} += {{a}};
+{{v}} -= {{b}};
+Console.WriteLine($"{{label}}: {{{v}}}");
+VARS: what ;; label ;; e ;; v ;; s ;; a ;; b
+VAL: điểm tích lũy ;; Diem ;; 390 ;; diem ;; 320 ;; 150 ;; 80
+VAL: số sách trong kho ;; So sach ;; 93 ;; soSach ;; 75 ;; 40 ;; 22
+VAL: tiền quỹ lớp ;; Quy lop ;; 1350000 ;; quy ;; 1200000 ;; 500000 ;; 350000
+VAL: số follower ;; Follower ;; 1188 ;; follower ;; 980 ;; 245 ;; 37
+VAL: lượng nước trong bể ;; Nuoc (lit) ;; 625 ;; nuoc ;; 500 ;; 250 ;; 125
+VAL: số vé còn lại ;; Ve con ;; 35 ;; ve ;; 60 ;; 20 ;; 45
+VAL: cân nặng kiện hàng ;; Kg ;; 20 ;; kg ;; 18 ;; 7 ;; 5
+--- DRILL r3x.1 | code | t2b+t3a+t3b | Tổng hợp L3 · Chia hóa đơn {{what}} | 3
+TASK:
+Nhóm `{{n}}` người đi {{what}}: gọi `{{qty}}` phần, mỗi phần `{{price}}` đồng, được giảm `{{pct}}`%. Tính và in:
+- Tạm tính = số phần × giá
+- Giảm = tạm tính × {{pct}} / 100 (chia nguyên)
+- Phải trả = tạm tính − giảm
+- Mỗi người = phải trả / số người, làm tròn 2 chữ số bằng `Math.Round`.
+EXPECT:
+Tam tinh: {{sub}}
+Giam {{pct}}%: {{disc}}
+Phai tra: {{after}}
+Moi nguoi: {{ppl}}
+HINT:
+Tính giảm: `tamTinh * {{pct}} / 100` — nhân trước để không bị chia nguyên ra 0.
+HINT:
+Mỗi người: `Math.Round((double)phaiTra / soNguoi, 2)`.
+SOL:
+int soNguoi = {{n}};
+int soPhan = {{qty}};
+int gia = {{price}};
+const int PhanTramGiam = {{pct}};
+int tamTinh = soPhan * gia;
+int giam = tamTinh * PhanTramGiam / 100;
+int phaiTra = tamTinh - giam;
+Console.WriteLine($"Tam tinh: {tamTinh}");
+Console.WriteLine($"Giam {PhanTramGiam}%: {giam}");
+Console.WriteLine($"Phai tra: {phaiTra}");
+Console.WriteLine($"Moi nguoi: {Math.Round((double)phaiTra / soNguoi, 2)}");
+VARS: what ;; n ;; qty ;; price ;; pct ;; sub ;; disc ;; after ;; ppl
+VAL: ăn lẩu ;; 3 ;; 4 ;; 129000 ;; 10 ;; 516000 ;; 51600 ;; 464400 ;; 154800
+VAL: uống cà phê ;; 7 ;; 7 ;; 45000 ;; 15 ;; 315000 ;; 47250 ;; 267750 ;; 38250
+VAL: ăn buffet ;; 6 ;; 6 ;; 299000 ;; 20 ;; 1794000 ;; 358800 ;; 1435200 ;; 239200
+VAL: hát karaoke ;; 9 ;; 3 ;; 250000 ;; 5 ;; 750000 ;; 37500 ;; 712500 ;; 79166.67
+VAL: ăn pizza ;; 4 ;; 3 ;; 189000 ;; 12 ;; 567000 ;; 68040 ;; 498960 ;; 124740
+VAL: ăn nướng ;; 7 ;; 9 ;; 85000 ;; 8 ;; 765000 ;; 61200 ;; 703800 ;; 100542.86
+VAL: xem phim ;; 3 ;; 5 ;; 95000 ;; 25 ;; 475000 ;; 118750 ;; 356250 ;; 118750
+--- DRILL r3x.2 | code | t3a+t3b | Tổng hợp L3 · Bảng công {{who}} | 3
+TASK:
+{{who}} làm 3 ca trong ngày: `{{a}}`, `{{b}}`, `{{c}}` phút. Dùng `+=` cộng dồn vào một biến `tongPhut`, rồi in:
+- Tổng thời gian dạng giờ và phút
+- Số phút tăng ca = tổng − 480, nhưng không âm (dùng `Math.Max(0, ...)`)
+- Tiền tăng ca = phút tăng ca × `{{rate}}` / 60 (chia nguyên)
+EXPECT:
+Tong: {{h}} gio {{mm}} phut
+Tang ca: {{over}} phut
+Tien tang ca: {{pay}}
+HINT:
+`int tangCa = Math.Max(0, tongPhut - 480);`
+SOL:
+int tongPhut = 0;
+tongPhut += {{a}};
+tongPhut += {{b}};
+tongPhut += {{c}};
+int tangCa = Math.Max(0, tongPhut - 480);
+Console.WriteLine($"Tong: {tongPhut / 60} gio {tongPhut % 60} phut");
+Console.WriteLine($"Tang ca: {tangCa} phut");
+Console.WriteLine($"Tien tang ca: {tangCa * {{rate}} / 60}");
+VARS: who ;; a ;; b ;; c ;; rate ;; h ;; mm ;; over ;; pay
+VAL: Anh Nam ;; 180 ;; 200 ;; 155 ;; 45000 ;; 8 ;; 55 ;; 55 ;; 41250
+VAL: Chi Hoa ;; 240 ;; 180 ;; 30 ;; 50000 ;; 7 ;; 30 ;; 0 ;; 0
+VAL: Ban Tuan ;; 210 ;; 210 ;; 120 ;; 40000 ;; 9 ;; 0 ;; 60 ;; 40000
+VAL: Co Lien ;; 150 ;; 160 ;; 95 ;; 38000 ;; 6 ;; 45 ;; 0 ;; 0
+VAL: Anh Duc ;; 300 ;; 185 ;; 70 ;; 60000 ;; 9 ;; 15 ;; 75 ;; 75000
+VAL: Chi Vy ;; 245 ;; 235 ;; 45 ;; 42000 ;; 8 ;; 45 ;; 45 ;; 31500
+VAL: Ban Khang ;; 190 ;; 200 ;; 135 ;; 36000 ;; 8 ;; 45 ;; 45 ;; 27000

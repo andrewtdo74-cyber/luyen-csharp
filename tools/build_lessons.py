@@ -65,6 +65,8 @@ LINKS = {
          ("Exercism C# track", "https://exercism.org/tracks/csharp", "167 bài, có người hướng dẫn chấm")],
 }
 
+DRILLS = []  # bai luyen ngau nhien (mau + boi canh)
+
 def parse(text, src):
     levels, cur_lv, cur, sect, errors = [], None, None, None, []
     lines = text.split("\n")
@@ -80,6 +82,15 @@ def parse(text, src):
         if m:
             cur = {"kind": "lesson", "id": m.group(2), "title": m.group(3).strip(), "md": []}
             cur_lv["lessons"].append(cur); sect = None; continue
+        m = re.match(r"^--- DRILL (\S+) \| (.+)$", line)
+        if m:
+            f = [p.strip() for p in m.group(2).split("|")]
+            needs = [x.strip() for x in f[1].split("+") if x.strip()]
+            cur = {"kind": "drill", "id": m.group(1), "type": f[0], "needs": needs, "lesson": needs[-1],
+                   "mix": len(needs) > 1, "title": f[2], "difficulty": int(f[3]),
+                   "flags": [x.strip() for x in (f[4].split(",") if len(f) > 4 else []) if x.strip()],
+                   "hints": [], "vars": [], "vals": [], "_b": {}, "_src": f"{src}:{ln_no}"}
+            DRILLS.append(cur); sect = None; continue
         m = re.match(r"^--- EX (\S+) \| (.+)$", line)
         if m:
             f = [p.strip() for p in m.group(2).split("|")]
@@ -96,6 +107,13 @@ def parse(text, src):
             if m:
                 cur["video"] = m.group(1); continue
             cur["md"].append(line); continue
+        if cur["kind"] == "drill":
+            m = re.match(r"^(VARS|VAL):\s?(.*)$", line)
+            if m:
+                cells = m.group(2).rstrip("\r").split(" ;; ")  # khong strip: giu khoang trang co nghia
+                if m.group(1) == "VARS": cur["vars"] = cells
+                else: cur["vals"].append(cells)
+                sect = None; continue
         m = re.match(r"^(OPT|ANS):\s?(.*)$", line)
         if m:
             if m.group(1) == "OPT": cur["options"].append(m.group(2).strip())
@@ -206,6 +224,51 @@ def validate(levels, lessons, exs):
         if e["type"] == "task" and not e.get("steps"): errs.append(f"{e['id']}: thieu STEPS")
     return errs
 
+PH = re.compile(r"\{\{(\w+)\}\}")
+
+def fill(s, vars_, vals):
+    return PH.sub(lambda m: vals[vars_.index(m.group(1))] if m.group(1) in vars_ else m.group(0), s or "")
+
+def finalize_drills(lids):
+    out, errs, seen = [], [], set()
+    for d in DRILLS:
+        b = d.pop("_b"); src = d.pop("_src"); flags = d.pop("flags"); d.pop("kind")
+        d["task"] = clean(b.get("TASK", [])); d["starter"] = clean(b.get("STARTER", []))
+        d["solution"] = clean(b.get("SOL", [])); d["expect"] = clean(b.get("EXPECT", []))
+        d["hints"] = [clean(h) for h in d["hints"]]
+        d["pasteCheck"] = bool(d["expect"]) and "Random" not in d["solution"] and "nopaste" not in flags
+        tag = f"{d['id']} ({src})"
+        if d["id"] in seen: errs.append(f"trung ma mau {tag}")
+        seen.add(d["id"])
+        if "-" in d["id"]: errs.append(f"{tag}: ma khong duoc chua dau -")
+        if d["type"] not in ("code", "fix"): errs.append(f"{tag}: mau chi nhan code/fix")
+        for l in d["needs"]:
+            if l not in lids: errs.append(f"{tag}: khong co bai hoc {l}")
+        if not d["solution"] or not d["expect"]: errs.append(f"{tag}: thieu SOL/EXPECT")
+        if d["type"] == "fix" and not d["starter"]: errs.append(f"{tag}: bai sua loi can STARTER")
+        if len(d["vals"]) < 2: errs.append(f"{tag}: can it nhat 2 dong VAL")
+        used = set()
+        for k in ("title", "task", "starter", "solution", "expect"): used |= set(PH.findall(d[k]))
+        for h in d["hints"]: used |= set(PH.findall(h))
+        for u in used - set(d["vars"]): errs.append(f"{tag}: bien {{{{{u}}}}} chua khai bao trong VARS")
+        for i, v in enumerate(d["vals"]):
+            if len(v) != len(d["vars"]): errs.append(f"{tag}: VAL dong {i+1} co {len(v)} gia tri, can {len(d['vars'])}")
+        for k in [k for k, v in list(d.items()) if v in ("", [], None) and k not in ("hints",)]:
+            d.pop(k)
+        out.append(d)
+    return out, errs
+
+def expand_drill(d):
+    """Tra ve cac bai cu the (id mau.k) - dung cho verify; dashboard tu mo rong o trinh duyet."""
+    res = []
+    for k, v in enumerate(d["vals"], 1):
+        e = {"id": f"{d['id']}.{k}", "type": d["type"]}
+        for f in ("title", "task", "starter", "solution", "expect"):
+            if d.get(f): e[f] = fill(d[f], d["vars"], v)
+        e["pasteCheck"] = d.get("pasteCheck", False)
+        res.append(e)
+    return res
+
 def main():
     files = sorted(glob.glob(os.path.join(ROOT, "content", "*.txt")))
     all_lv, errs = [], []
@@ -223,17 +286,21 @@ def main():
     all_lv = sorted(merged.values(), key=lambda l: l["n"])
     levels, lessons, exs = finalize(all_lv)
     errs += validate(levels, lessons, exs)
+    drills, derr = finalize_drills({l["id"] for l in lessons})
+    errs += derr
     if errs:
         print("\n".join(errs)); sys.exit(1)
     upcoming = []
     for lv in levels:
         lv["links"] = [{"title": t, "url": u, "note": n} for t, u, n in LINKS.get(lv["n"], [])]
-    data = {"version": "2026-12-10", "levels": levels + upcoming, "lessons": lessons, "exercises": exs}
+    data = {"version": "2026-12-11", "levels": levels + upcoming, "lessons": lessons, "exercises": exs, "drills": drills}
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     out = os.path.join(ROOT, "data", "lessons.json")
     json.dump(data, open(out, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     g = sum(1 for e in exs if e["part"] == "guided")
-    print(f"OK: {len(levels)} level, {len(lessons)} bai hoc, {len(exs)} bai ({g} co huong dan, {len(exs)-g} ve nha) -> {out}")
+    nv = sum(len(d["vals"]) for d in drills)
+    print(f"OK: {len(levels)} level, {len(lessons)} bai hoc, {len(exs)} bai ({g} co huong dan, {len(exs)-g} ve nha), "
+          f"{len(drills)} mau luyen ngau nhien ({nv} bai cu the) -> {out}")
 
 if __name__ == "__main__":
     main()

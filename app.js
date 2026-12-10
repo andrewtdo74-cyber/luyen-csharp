@@ -49,6 +49,8 @@ const keyOf = n => D.exercises.find(e => e.level === n && e.key);
 const lessonDone = lid => !!S.lessons[lid];
 const exDone = id => S.ex[id]?.status === 'done';
 const isHW = e => e.part === 'homework';
+const isDrill = e => e?.part === 'drill';
+const scored = e => isHW(e) || isDrill(e); // bai tinh diem, mo tro giup bi tru diem
 
 function levelUnlocked(n) {
   const L = LV[n]; if (!L || L.upcoming) return false;
@@ -114,15 +116,96 @@ function nextLessons() {
 }
 function pendingHW() { const p = D.exercises.filter(e => isHW(e) && homeworkOpen(e) && !exDone(e.id)); return p.filter(e => !e.extra).concat(p.filter(e => e.extra)); }
 function ensureDay(date = today()) {
-  if (S.days[date]?.plan) return S.days[date];
-  const goal = dailyGoal(date), plan = [];
-  reviewsDue(date).slice(0, Math.ceil(goal / 3)).forEach(e => plan.push({ t: 'review', id: e.id }));
-  const nl = nextLessons(), hw = pendingHW();
-  if (plan.length < goal && nl.length) plan.push({ t: 'lesson', id: nl.shift() });
-  while (plan.length < goal && hw.length) plan.push({ t: 'ex', id: hw.shift().id });
-  while (plan.length < goal && nl.length) plan.push({ t: 'lesson', id: nl.shift() });
-  S.days[date] = { goal, plan, met: false };
-  save(); return S.days[date];
+  let day = S.days[date];
+  if (!day?.plan) {
+    const goal = dailyGoal(date), plan = [];
+    reviewsDue(date).slice(0, Math.ceil(goal / 3)).forEach(e => plan.push({ t: 'review', id: e.id }));
+    const nl = nextLessons(), hw = pendingHW();
+    if (plan.length < goal && nl.length) plan.push({ t: 'lesson', id: nl.shift() });
+    while (plan.length < goal && hw.length) plan.push({ t: 'ex', id: hw.shift().id });
+    while (plan.length < goal && nl.length) plan.push({ t: 'lesson', id: nl.shift() });
+    day = S.days[date] = { goal, plan, met: false };
+    save();
+  }
+  if (date === today() && !day.drills?.length) addDailyDrill(day, date);
+  return day;
+}
+
+/* ---------- Luyen ngau nhien: mau bai + nhieu boi canh ---------- */
+// Moi mau (D.drills) luyen mot ky nang; moi dong VAL la mot boi canh khac -> bai cu the "<mau>.<k>".
+const fillVars = (s, vars, vals) => s == null ? s : s.replace(/\{\{(\w+)\}\}/g, (m, k) => { const i = vars.indexOf(k); return i < 0 ? m : vals[i]; });
+const variantsOf = t => t.vals.map((_, k) => `${t.id}.${k + 1}`);
+function expandDrills() {
+  for (const t of D.drills || []) {
+    t.vals.forEach((v, k) => {
+      const e = { id: `${t.id}.${k + 1}`, tpl: t.id, part: 'drill', type: t.type, lesson: t.lesson, needs: t.needs, mix: !!t.mix,
+        level: LS[t.lesson]?.level ?? 0, difficulty: t.difficulty, pasteCheck: !!t.pasteCheck, hints: (t.hints || []).map(h => fillVars(h, t.vars, v)) };
+      for (const f of ['title', 'task', 'starter', 'expect', 'solution']) if (t[f]) e[f] = fillVars(t[f], t.vars, v);
+      EX[e.id] = e;
+    });
+  }
+}
+const drillOpen = e => (e.needs || [e.lesson]).every(lessonDone);
+function drillScope() {
+  const learned = D.lessons.filter(l => l.level > 0 && lessonDone(l.id));
+  return learned.length ? learned[learned.length - 1] : null;
+}
+function pickDrill(date, salt = 0) {
+  const assigned = new Set(Object.values(S.days).flatMap(d => d.drills || []));
+  const recent = new Set();
+  for (let i = 0; i <= 3; i++) (S.days[addDays(date, -i)]?.drills || []).forEach(id => recent.add(EX[id]?.tpl));
+  const latest = drillScope()?.id;
+  const cand = [];
+  for (const t of D.drills || []) {
+    if (!t.needs.every(lessonDone)) continue;
+    // thu tu boi canh co dinh theo mau, lan luot dung boi canh chua gap
+    const v = shuffle(variantsOf(t), rng('v' + t.id)).find(id => !assigned.has(id) && !S.ex[id]);
+    if (!v) continue;
+    let w = 1;
+    if (t.lesson === latest) w += 2;   // uu tien kien thuc vua hoc
+    if (t.mix) w += 2;                 // bai tong hop dai hon
+    if (recent.has(t.id)) w *= .15;    // tranh lap lai cung dang bai may ngay lien
+    cand.push([v, w]);
+  }
+  if (!cand.length) return null;
+  let x = rng(`drill${date}:${salt}`)() * cand.reduce((s, c) => s + c[1], 0);
+  for (const [v, w] of cand) { x -= w; if (x <= 0) return v; }
+  return cand[cand.length - 1][0];
+}
+function addDailyDrill(day, date) {
+  const v = pickDrill(date); if (!v) return;
+  day.drills = [v];
+  const it = { t: 'drill', id: v };
+  if (day.plan.length < day.goal) day.plan.push(it);
+  else {
+    // ngay da du viec: thay viec cuoi chua lam (khong dung vao on tap) bang bai luyen
+    let i = day.plan.length - 1;
+    while (i > 0 && (itemDone(day.plan[i], date) || day.plan[i].t === 'review')) i--;
+    if (i > 0) day.plan[i] = it; else day.plan.push(it);
+  }
+  save();
+}
+function moreDrill() {
+  const day = ensureDay(), date = today();
+  const v = pickDrill(date, (day.drills || []).length + 1);
+  if (!v) return toast('Đã dùng hết kho bài luyện cho phần bạn đã học — nhắn Claude để soạn thêm.');
+  (day.drills ||= []).push(v); save(true); location.hash = '#' + hashFor(v);
+}
+function drillSection() {
+  const day = ensureDay(), scope = drillScope();
+  const box = $('#drills'); if (!box) return;
+  if (!(D.drills || []).length) { box.innerHTML = ''; return; }
+  if (!scope) { box.innerHTML = `<div class="sec"><h2>Luyện ngẫu nhiên</h2><p class="muted">Học xong bài đầu tiên của Level 1, mỗi ngày sẽ có 1 bài luyện bốc ngẫu nhiên từ phần bạn đã học.</p></div>`; return; }
+  const extra = (day.drills || []).slice(1).filter(id => EX[id]);
+  const past = Object.entries(S.days).filter(([d]) => d < today()).sort((a, b) => b[0].localeCompare(a[0]))
+    .flatMap(([, d]) => d.drills || []).filter(id => EX[id]).slice(0, 40);
+  const total = (D.drills || []).filter(t => t.needs.every(lessonDone)).reduce((s, t) => s + t.vals.length, 0);
+  const used = new Set(Object.values(S.days).flatMap(d => d.drills || []));
+  box.innerHTML = `<div class="sec"><h2>Luyện ngẫu nhiên</h2>
+  <p class="muted" style="margin:0 0 10px;font-size:14.5px">Mỗi ngày bốc 1 bài (nằm trong "Việc của hôm nay"), chỉ dùng kiến thức tới bài <b>${esc(scope.title)}</b>. Cùng một dạng bài sẽ quay lại với bối cảnh khác. Mở bài giải khi chưa làm xong bị trừ điểm như bài về nhà; làm xong thì xem lại thoải mái. Kho hiện mở: ${total - [...used].filter(id => EX[id] && drillOpen(EX[id])).length}/${total} bài chưa gặp.</p>
+  ${extra.length ? `<div class="list">${extra.map(id => exRow(EX[id])).join('')}</div>` : ''}
+  <div class="row" style="margin-top:10px"><button class="btn small" data-drill-more>Bốc thêm 1 bài khác</button></div>
+  ${past.length ? `<details class="xtra"><summary>Bài luyện các ngày trước · ${past.filter(exDone).length}/${past.length} đã làm</summary><div class="list">${past.map(id => exRow(EX[id])).join('')}</div></details>` : ''}</div>`;
 }
 function doneToday(date = today()) { return (S.log[date] || []).filter(x => !x.startsWith('g:')).length; }
 function effGoal(day) { return Math.max(1, Math.min(day.goal, day.plan.length || day.goal)); }
@@ -130,6 +213,7 @@ function itemDone(it, date = today()) {
   const log = S.log[date] || [];
   if (it.t === 'lesson') return lessonDone(it.id);
   if (it.t === 'review') return log.includes('r:' + it.id);
+  if (it.t === 'drill') return exDone(it.id);
   return exDone(it.id);
 }
 function refreshMet(date = today()) {
@@ -237,6 +321,8 @@ function renderMeta() {
 function planLabel(it) {
   if (it.t === 'lesson') { const l = LS[it.id]; return { tag: 'Bài học', title: l.title, sub: `Level ${l.level} · đọc bài giảng và làm bài có hướng dẫn`, href: '#lesson-' + it.id }; }
   const e = EX[it.id];
+  if (!e) return { tag: '—', title: it.id, sub: 'Bài không còn trong dữ liệu', href: '#today' };
+  if (it.t === 'drill') return { tag: 'Luyện', title: e.title, sub: `Luyện ngẫu nhiên · ${TYPE[e.type]} · ${e.mix ? 'bài tổng hợp nhiều kiến thức' : `ôn bài "${LS[e.lesson].title}"`}`, href: '#' + hashFor(e.id) };
   return { tag: it.t === 'review' ? 'Ôn tập' : 'Về nhà', title: `${e.id} · ${e.title}`, sub: `${TYPE[e.type]} · Level ${e.level}${e.key ? ' · nhiệm vụ bắt buộc' : ''}${it.t === 'review' ? ' · làm lại từ trang trống' : ''}`, href: '#' + hashFor(e.id) };
 }
 function nextAction() {
@@ -272,6 +358,7 @@ function renderToday() {
   $('#lv-bar').style.width = Math.round(levelPct(cl) * 100) + '%';
   $('#plan').innerHTML = day.plan.length ? day.plan.map(it => { const p = planLabel(it), dn = itemDone(it); return `<a class="item ${dn ? 'done' : ''}" href="${p.href}"><span class="tag">${esc(p.tag)}</span><span><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.sub)}</span></span><span class="chip ${dn ? 'ok' : ''}">${dn ? 'Xong' : 'Chưa làm'}</span></a>`; }).join('')
     : `<p class="muted">Chưa có việc nào mở được.</p>`;
+  drillSection();
 }
 function tickCountdown() {
   const el = $('#countdown'); if (!el || !D) return;
@@ -341,7 +428,7 @@ function renderLesson(lid) {
 function exRow(e, open = true) {
   const st = S.ex[e.id]; const dn = st?.status === 'done';
   const chip = !open ? ['Khóa', ''] : dn ? (st.mode === 'independent' || st.mode === 'learned' ? ['Xong', 'ok'] : st.mode === 'solution' ? ['Xem lời giải', 'bad'] : ['Có trợ giúp', 'warn']) : st?.status === 'doing' ? ['Đang làm', 'warn'] : ['Chưa làm', ''];
-  const inner = `<span class="tag">${esc(e.id)}</span><span><span class="t">${esc(e.title)}</span>${e.key ? ' <span class="chip key">Bắt buộc</span>' : ''}${e.extra ? ' <span class="chip">Luyện thêm</span>' : ''}<br><span class="s">${TYPE[e.type]} · ${stars(e.difficulty)}</span></span><span class="chip ${chip[1]}">${chip[0]}</span>`;
+  const inner = `<span class="tag">${esc(e.id)}</span><span><span class="t">${esc(e.title)}</span>${e.key ? ' <span class="chip key">Bắt buộc</span>' : ''}${e.extra ? ' <span class="chip">Luyện thêm</span>' : ''}${e.mix ? ' <span class="chip">Tổng hợp</span>' : ''}<br><span class="s">${TYPE[e.type]} · ${stars(e.difficulty)}</span></span><span class="chip ${chip[1]}">${chip[0]}</span>`;
   const sol = e.type === 'task' ? '' : `<button class="btn small ghost solbtn" data-sol="${esc(e.id)}" aria-label="Bài giải ${esc(e.id)}">Bài giải</button>`;
   return `<div class="rowx">${open ? `<a class="item" href="#${hashFor(e.id)}">${inner}</a>` : `<div class="item" style="opacity:.6">${inner}</div>`}${sol}</div>`;
 }
@@ -386,7 +473,7 @@ function compareOut(actual, expect) {
 }
 function claudePrompt(e, mode) {
   const st = exS(e.id), code = (W?.review ? st.reviewCode : st.code) || '';
-  const hw = isHW(e) || mode === 'test';
+  const hw = scored(e) || mode === 'test';
   return [`Chấm giúp mình bài C# này. ${hw ? 'Đây là bài tự làm: chỉ trả lời ĐẠT hoặc CHƯA ĐẠT, chỉ ra dòng sai và vì sao sai, KHÔNG gợi ý cách sửa và KHÔNG viết lại code.' : 'Đây là bài đang học: nếu sai, chỉ ra lỗi và gợi ý MỘT bước kiểm tra tiếp theo, không viết lại toàn bộ lời giải.'} Trả lời bằng tiếng Việt, ngắn gọn.`,
     '', `Bài ${e.id} – ${e.title} (${TYPE[e.type]}, Level ${e.level})`, '', 'Đề:', e.task || e.question || '',
     '', 'Kết quả mong đợi (phần trong [[...]] là người dùng gõ):', e.expect || '', '', 'Code của mình:', '```csharp', code, '```',
@@ -402,7 +489,8 @@ function inReview(e) { const st = S.ex[e.id]; return isHW(e) && st?.status === '
 function openEx(id) {
   const e = EX[id]; const v = $('#v-ex');
   if (!e) { v.innerHTML = '<p>Không tìm thấy bài.</p>'; return; }
-  if (e.part === 'guided' ? !levelUnlocked(e.level) : !homeworkOpen(e)) {
+  if (isDrill(e) ? !drillOpen(e) : e.part === 'guided' ? !levelUnlocked(e.level) : !homeworkOpen(e)) {
+    if (isDrill(e)) { v.innerHTML = `<a class="crumb" href="#today">← Hôm nay</a><div class="notice">Bài luyện này cần học xong: ${e.needs.map(l => esc(LS[l].title)).join(', ')}.</div>`; return; }
     v.innerHTML = `<a class="crumb" href="#homework">← Bài về nhà</a><div class="notice">Bài ${esc(e.id)} chưa mở. ${e.part === 'guided' ? `Level ${e.level} chưa mở.` : `Học xong bài "${esc(LS[e.lesson].title)}" để mở.`} <a href="#lesson-${e.lesson}">Mở bài học</a></div>`; return;
   }
   const st = exS(e.id);
@@ -414,11 +502,11 @@ function openEx(id) {
   renderEx();
 }
 function renderEx() {
-  const e = EX[W.id], st = exS(e.id), v = $('#v-ex'), hw = isHW(e), dn = st.status === 'done' && !W.review;
-  const back = e.part === 'guided' ? `#lesson-${e.lesson}` : '#homework';
-  const badge = W.review ? '<span class="chip warn">Ôn tập</span>' : hw ? '<span class="chip">Về nhà</span>' : '<span class="chip ok">Có hướng dẫn</span>';
+  const e = EX[W.id], st = exS(e.id), v = $('#v-ex'), hw = scored(e), dn = st.status === 'done' && !W.review;
+  const back = e.part === 'guided' ? `#lesson-${e.lesson}` : isDrill(e) ? '#today' : '#homework';
+  const badge = isDrill(e) ? `<span class="chip">Luyện ngẫu nhiên</span>${e.mix ? '<span class="chip">Tổng hợp</span>' : ''}<span class="chip" title="Phạm vi kiến thức">Kiến thức tới: ${esc(LS[e.lesson].title)}</span>` : W.review ? '<span class="chip warn">Ôn tập</span>' : hw ? '<span class="chip">Về nhà</span>' : '<span class="chip ok">Có hướng dẫn</span>';
   const L = [];
-  L.push(`<a class="crumb" href="${back}">← ${e.part === 'guided' ? esc(LS[e.lesson].title) : 'Bài về nhà'}</a>`);
+  L.push(`<a class="crumb" href="${back}">← ${e.part === 'guided' ? esc(LS[e.lesson].title) : isDrill(e) ? 'Hôm nay' : 'Bài về nhà'}</a>`);
   L.push(`<div class="ws-top"><span class="tag">${esc(e.id)}</span><h1>${esc(e.title)}</h1>${badge}${e.key ? '<span class="chip key">Nhiệm vụ bắt buộc</span>' : ''}<span class="chip">${TYPE[e.type]} · ${stars(e.difficulty)}</span><span class="timer" id="ex-timer" title="Thời gian đã làm bài này">${fmtT(st.timeSec)}</span>${e.type !== 'task' ? `<button class="btn small ghost" data-sol="${esc(e.id)}">Bài giải</button>` : ''}</div>`);
   if (dn) L.push(doneBox(e, st));
   L.push('<div class="ws"><div>');
@@ -444,6 +532,7 @@ function doneBox(e, st) {
   return `<div class="donebox"><b>Hoàn thành · +${Math.round(st.points || 0)} điểm</b> — ${mode}.${rv}<div class="row" style="margin-top:10px">${nx ? `<a class="btn" href="${nx.href}">${esc(nx.label)}</a>` : ''}<a class="btn" href="#today">Về Hôm nay</a></div></div>`;
 }
 function nextAfter(e) {
+  if (isDrill(e)) { const n = (S.days[today()]?.drills || []).find(id => id !== e.id && EX[id] && !exDone(id)); return n ? { href: '#' + hashFor(n), label: 'Bài luyện tiếp theo' } : null; }
   if (e.part === 'guided') { const g = exOf(e.lesson, 'guided'); const i = g.indexOf(e); return g[i + 1] ? { href: '#' + hashFor(g[i + 1].id), label: 'Bài tiếp theo' } : { href: '#lesson-' + e.lesson, label: 'Quay lại bài học' }; }
   const n = pendingHW()[0]; return n ? { href: '#' + hashFor(n.id), label: `Bài về nhà tiếp: ${n.id}` } : null;
 }
@@ -510,7 +599,7 @@ function cmpHTML(c) {
   return `<div class="res bad"><b>Khác ở dòng ${c.line + 1}.</b><pre>Cần:   ${esc(c.exp)}\nĐang có: ${esc(c.act)}</pre><span class="muted" style="font-size:14px">Kiểm tra lệnh in ra dòng này: khoảng trắng, dấu câu, chữ hoa/thường, hoặc phép tính trước đó.</span></div>`;
 }
 function finishEx(e, extra = {}) {
-  const st = exS(e.id); const hw = isHW(e);
+  const st = exS(e.id); const hw = scored(e);
   if (W?.review) {
     const clean = !W.reviewHelp && !W.reviewWrong;
     const r = st.review || { stage: 0 };
@@ -523,7 +612,13 @@ function finishEx(e, extra = {}) {
   }
   if (st.status === 'done') return;
   st.status = 'done'; st.attempts = (st.attempts || 0) + 1;
-  if (!hw) { st.mode = 'learned'; st.points = base(e) * .5; logDone('g:' + e.id); }
+  if (isDrill(e)) {
+    const p = extra.forceZero ? 1 : penalty(e, st) + (extra.quizPenalty || 0);
+    st.mode = st.solution || extra.forceZero ? 'solution' : (st.hints || st.lessonOpen || extra.quizPenalty) ? 'helped' : 'independent';
+    st.points = Math.max(0, base(e) * (1 - Math.min(1, p)));
+    logDone('d:' + e.id);
+  }
+  else if (!hw) { st.mode = 'learned'; st.points = base(e) * .5; logDone('g:' + e.id); }
   else {
     const p = extra.forceZero ? 1 : penalty(e, st) + (extra.quizPenalty || 0);
     st.mode = st.solution || extra.forceZero ? 'solution' : (st.hints || st.lessonOpen || extra.quizPenalty) ? 'helped' : 'independent';
@@ -545,12 +640,12 @@ function solutionHTML(e) {
 function showSolution(id, force) {
   const e = EX[id]; if (!e) return;
   const st = S.ex[id];
-  const costly = isHW(e) && st?.status !== 'done' && !st?.solution && !(W?.review && W.id === id ? W.rv.solution : false);
+  const costly = scored(e) && st?.status !== 'done' && !st?.solution && !(W?.review && W.id === id ? W.rv.solution : false);
   if (costly && !force) {
-    modal(`Bài giải ${e.id}`, `<p>Đây là bài về nhà chưa làm xong. Mở bài giải lúc này thì bài còn <b>0 điểm</b> và được ghi là "xem lời giải" (sẽ quay lại ở lượt ôn).</p><p class="muted" style="font-size:14px">Muốn gợi ý nhẹ hơn, đóng hộp này và dùng mục "Tôi đang kẹt" trong bài.</p><div class="row"><button class="btn" data-sol="${esc(id)}" data-sol-force="1">Vẫn mở bài giải</button><button class="btn ghost" id="modal-close2">Thôi, tự làm tiếp</button></div>`);
+    modal(`Bài giải ${e.id}`, `<p>Đây là ${isDrill(e) ? 'bài luyện' : 'bài về nhà'} chưa làm xong. Mở bài giải lúc này thì bài còn <b>0 điểm</b> và được ghi là "xem lời giải"${isDrill(e) ? '' : ' (sẽ quay lại ở lượt ôn)'}.</p><p class="muted" style="font-size:14px">Muốn gợi ý nhẹ hơn, đóng hộp này và dùng mục "Tôi đang kẹt" trong bài.</p><div class="row"><button class="btn" data-sol="${esc(id)}" data-sol-force="1">Vẫn mở bài giải</button><button class="btn ghost" id="modal-close2">Thôi, tự làm tiếp</button></div>`);
     return;
   }
-  if (isHW(e) && st?.status !== 'done') {
+  if (scored(e) && st?.status !== 'done') {
     const s2 = exS(id);
     if (W?.review && W.id === id) { W.rv.solution = true; W.reviewHelp = true; } else s2.solution = true;
     if (s2.status === 'new') s2.status = 'doing';
@@ -674,7 +769,7 @@ function settingsHTML() {
   <p class="muted" style="font-size:14px;margin:4px 0 8px">Để điện thoại nhắc cả khi không mở web: tải file lịch rồi mở bằng Google Calendar hoặc Lịch trên điện thoại.</p>
   <div class="row"><button class="btn small" data-ics>Tải file lịch .ics</button><button class="btn small ghost" data-ics-copy>Sao chép nội dung .ics</button></div>
   <label class="f" for="set-theme" style="margin-top:16px">Giao diện</label><select class="in" id="set-theme" style="max-width:220px"><option value="auto" ${s.theme === 'auto' ? 'selected' : ''}>Theo hệ thống</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>Sáng</option><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>Tối</option></select>
-  <p class="muted" style="font-size:14px;margin-top:16px">Số bài mỗi ngày: ngẫu nhiên 1–10, cố định trong ngày. Chấm bài: qua nút "Gửi Claude chấm" (sao chép sang chat Claude).</p>`;
+  <p class="muted" style="font-size:14px;margin-top:16px">Số bài mỗi ngày: ngẫu nhiên 1–10, cố định trong ngày, trong đó có 1 bài luyện ngẫu nhiên lấy từ phần đã học. Chấm bài: qua nút "Gửi Claude chấm" (sao chép sang chat Claude).</p>`;
 }
 function icsText() {
   const [h, m] = (S.settings.reminder || '20:00').split(':');
@@ -709,7 +804,7 @@ function route() {
   else if (h.startsWith('ex-')) view = 'ex';
   for (const v of VIEWS) $('#v-' + v).hidden = v !== view;
   $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
-  const navKey = view === 'lesson' ? 'learn' : view === 'ex' ? (EX[idFromHash(h)]?.part === 'guided' ? 'learn' : 'homework') : view === 'test' ? 'today' : view;
+  const navKey = view === 'lesson' ? 'learn' : view === 'ex' ? (EX[idFromHash(h)]?.part === 'guided' ? 'learn' : isDrill(EX[idFromHash(h)]) ? 'today' : 'homework') : view === 'test' ? 'today' : view;
   const nv = $(`[data-nav="${navKey}"]`); if (nv) nv.setAttribute('aria-current', 'page');
   if (view === 'today') renderToday();
   if (view === 'learn') renderLearn();
@@ -745,10 +840,11 @@ document.addEventListener('click', async ev => {
   if (d.finishLesson) return finishLesson(d.finishLesson);
   if (d.theory) { const l = LS[d.theory]; return modal(l.title, `<div class="md">${md(l.md)}</div>`); }
   if (b.id === 'modal-close' || b.id === 'modal-close2') return closeModal();
-  if (d.sol) { const back = location.hash; showSolution(d.sol, !!d.solForce); if (!W && location.hash === back) { const h = back.slice(1); if (h === 'homework') renderHomework(); else if (h.startsWith('lesson-')) renderLesson(h.slice(7)); else if (h === 'stats') renderStats(); } return; }
+  if (d.sol) { const back = location.hash; showSolution(d.sol, !!d.solForce); if (!W && location.hash === back) { const h = back.slice(1); if (h === 'homework') renderHomework(); else if (h === 'today' || h === '') renderToday(); else if (h.startsWith('lesson-')) renderLesson(h.slice(7)); else if (h === 'stats') renderStats(); } return; }
   if (b.id === 'btn-settings') { modal('Cài đặt', settingsHTML()); return; }
   if ('ics' in d) { if (!download('luyen-csharp.ics', icsText(), 'text/calendar')) toast('Không tải được ở chế độ xem này — dùng "Sao chép nội dung .ics"'); return; }
   if ('icsCopy' in d) return copyText(icsText(), 'Đã sao chép nội dung file lịch');
+  if ('drillMore' in d) return moreDrill();
   // workspace
   if (!W && !('testStart' in d) && !('testSubmit' in d) && d.tq == null && d.tclaude == null) {
     if (b.id === 'btn-export') { const txt = exportText(); if (!download(`luyen-csharp-${today()}.json`, txt)) copyText(txt, 'Không tải file được — đã sao chép dữ liệu'); return; }
@@ -798,7 +894,7 @@ document.addEventListener('click', async ev => {
   if ('taskDone' in d) return finishEx(e);
 });
 function answerQuiz(e, st, i) {
-  const hw = isHW(e);
+  const hw = scored(e);
   if (i === e.answer) {
     if (W.review) { W.qDone = true; W.reviewWrong = (W.wrong || []).length > 0; finishEx(e); return; }
     const qp = hw ? (st.quizWrong === 1 ? .5 : 0) : 0;
@@ -866,6 +962,7 @@ async function boot() {
   for (const L of D.levels) LV[L.n] = L;
   for (const l of D.lessons) LS[l.id] = l;
   for (const e of D.exercises) EX[e.id] = e;
+  expandDrills();
   if (S.learnLevel == null || !LV[S.learnLevel]) S.learnLevel = currentLevel();
   window.addEventListener('hashchange', route);
   route();

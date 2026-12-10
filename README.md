@@ -65,3 +65,9 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Mở level kế tiếp: tự làm (không trợ giúp) nhiệm vụ bắt buộc của level trước, hoặc bấm "Mở sớm".
 - Ôn tập: 1 → 3 → 7 → 14 → 30 ngày; sai hoặc dùng trợ giúp thì quay về 1 ngày.
 - Kiểm tra tháng: mở khi đã hoàn thành ≥ 2 level; 60 phút, 10 trắc nghiệm (40đ) + 3 code (60đ); đạt khi ≥ 70 và có ít nhất 1 bài code đúng hoàn toàn; thi lại 1 lần sau 3 ngày.
+
+## Luyện ngẫu nhiên mỗi ngày
+- Kho bài nằm ở `content/drills-LNN.txt`, **sinh tự động** từ `tools/drills/lNN.py` (đừng sửa tay file .txt).
+- Mỗi *mẫu* (`--- DRILL`) luyện một kỹ năng; mỗi dòng `VAL:` là một bối cảnh khác → một bài cụ thể `<mẫu>.<k>`.
+- Dashboard mỗi ngày bốc 1 bài (vào "Việc của hôm nay") từ các mẫu có `needs` đều đã học; ưu tiên bài vừa học và bài tổng hợp, tránh lặp dạng bài trong 3 ngày.
+- Thêm bài: sửa/viết `tools/drills/lNN.py` → `python3 tools/drills/gen.py` → `python3 tools/build_lessons.py` → `python3 tools/verify_drills.py` (chạy mọi lời giải bằng .NET).
