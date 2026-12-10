@@ -1,5 +1,6 @@
 === LEVEL 0 | Bắt đầu ở đây | Cài công cụ, tạo và chạy chương trình C# đầu tiên, tự mở lại được
 --- LESSON s0a | Chương trình là gì?
+VIDEO: https://youtu.be/q4luUst1zl4
 ## Mục tiêu
 Hiểu "chương trình" và "chạy chương trình" nghĩa là gì trước khi gõ dòng code đầu tiên.
 
