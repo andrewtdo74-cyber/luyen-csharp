@@ -27,6 +27,7 @@ Toi dang hoc C#
 C# in được tiếng Việt có dấu, nhưng cửa sổ console trên Windows đôi khi hiện sai ký tự. Để tránh rối khi mới học, mọi chữ trong code của khóa này đều viết không dấu.
 :::
 --- LESSON s0b | Cài công cụ trên Windows
+VIDEO: https://youtu.be/u-ZvTvPiI9A
 ## Mục tiêu
 Cài xong 2 thứ: **.NET SDK** (bộ công cụ để biên dịch và chạy C#) và **JetBrains Rider** (nơi viết và chạy chương trình). Làm một lần duy nhất, mất khoảng 20–30 phút.
 
