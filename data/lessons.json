@@ -688,6 +688,7 @@
    "id": "t1a",
    "title": "Console.WriteLine — in một dòng",
    "md": "## Mục tiêu\nTự viết được chương trình in nhiều dòng chữ theo yêu cầu.\n\n## Ví dụ\n```csharp\nConsole.WriteLine(\"Mot\");\nConsole.WriteLine(\"Hai\");\nConsole.WriteLine();\nConsole.WriteLine(\"Ba\");\n```\n**Đoán trước:** chương trình in ra mấy dòng? Viết ra giấy rồi mới mở kết quả.\n\n:::reveal Xem kết quả\n```text\nMot\nHai\n\nBa\n```\n`Console.WriteLine();` không có chữ bên trong sẽ in ra **một dòng trống**.\n:::\n\n## Giải thích\n- Mỗi lệnh `Console.WriteLine(\"...\")` in chữ rồi **xuống dòng**.\n- Máy làm lần lượt từ trên xuống, nên thứ tự lệnh = thứ tự dòng.\n- Mỗi lệnh kết thúc bằng `;`. C# **phân biệt hoa thường**: `console.writeline` là sai.\n\n## Thử thay đổi\n1. Đổi chỗ dòng `\"Mot\"` và `\"Hai\"`, đoán kết quả, chạy lại.\n2. Xóa dấu `;` ở một dòng rồi chạy: đọc thông báo lỗi Rider hiện ra, sau đó sửa lại.\n\n## Ghi nhớ\n| Viết | Ý nghĩa |\n|---|---|\n| `Console.WriteLine(\"abc\");` | In `abc` rồi xuống dòng |\n| `Console.WriteLine();` | In một dòng trống |\n| `// ghi chu` | Chú thích, máy bỏ qua |",
+   "video": "https://youtu.be/ArFCXHEPk_g",
    "level": 1
   },
   {

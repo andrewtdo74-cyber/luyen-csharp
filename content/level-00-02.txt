@@ -182,6 +182,7 @@ Mở lại HocCSharp và tìm được Program.cs
 
 === LEVEL 1 | In chữ ra màn hình | Dùng WriteLine, Write và ký tự đặc biệt để in đúng nội dung, đúng dòng
 --- LESSON t1a | Console.WriteLine — in một dòng
+VIDEO: https://youtu.be/ArFCXHEPk_g
 ## Mục tiêu
 Tự viết được chương trình in nhiều dòng chữ theo yêu cầu.
 
