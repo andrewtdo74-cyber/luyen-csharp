@@ -37,4 +37,4 @@ Video bài giảng Level 0 · Bài 5 "Đóng và tự mở lại project" của 
 ## Delivered (2026-12-11)
 
 - Render: `renders/bai-0-5-dong-va-tu-mo-lai-project.mp4` — 6:28, 1920×1080, 30 fps, có giọng, 16 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/bhQS6p42PL0
