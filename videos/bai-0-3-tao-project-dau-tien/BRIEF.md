@@ -37,4 +37,4 @@ Video bài giảng Level 0 · Bài 3 "Tạo project đầu tiên" của khóa Lu
 ## Delivered (2026-12-10)
 
 - Render: `renders/bai-0-3-tao-project-dau-tien.mp4` — 6:55, 1920×1080, 30 fps, có giọng, 17 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/p-SSVywcxSc

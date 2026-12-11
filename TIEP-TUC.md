@@ -7,7 +7,7 @@
 | 1.3 | t1c | Đã render, đã gắn YouTube https://youtu.be/Oapcil9wY5E |
 | 0.1 | s0a | Đã render (7:08), đã gắn YouTube https://youtu.be/q4luUst1zl4 |
 | 0.2 | s0b | Đã render (7:53), đã gắn YouTube https://youtu.be/u-ZvTvPiI9A |
-| 0.3 | s0c | Đã dựng và render (6:55) trên máy Tram16, chờ duyệt rồi đăng YouTube |
+| 0.3 | s0c | Đã render (6:55), đã gắn YouTube https://youtu.be/p-SSVywcxSc |
 | còn lại | xem kich-ban/DANH-SACH-BAI.md | chưa làm |
 
 File MP4 không lên git (renders/). Render lại được bằng render.sh.
