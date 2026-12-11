@@ -9,6 +9,7 @@ index.html                 giao diện + CSS
 app.js                     toàn bộ logic (tab, bài học, làm bài, daily, ôn tập, kiểm tra tháng)
 data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
 content/*.txt              nội dung gốc: bài giảng + bài tập (sửa ở đây)
+                           them-*.txt: bộ bài luyện thêm thứ hai (206 bài, cờ x)
 tools/build_lessons.py     content/*.txt -> data/lessons.json
 tools/verify_solutions.py  biên dịch + chạy mọi lời giải bằng .NET, so với output mẫu
 vercel.json                header cache

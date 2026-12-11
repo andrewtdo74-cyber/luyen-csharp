@@ -1,0 +1,1715 @@
+=== LEVEL 9 | Phương thức (method) |
+--- EX 9.14 | code | t9a | Hàm vẽ đường kẻ | 1 | x
+TASK:
+Viết hàm `void Ke(int doDai, char kyTu = '-')` in một đường kẻ. Dùng nó để in khung tiêu đề như mẫu: đường `=` dài 20, chữ, rồi đường `-` dài 20 (dùng giá trị mặc định).
+EXPECT:
+====================
+BAO CAO THANG 12
+--------------------
+HINT:
+Trong hàm: vòng `for` in `kyTu` đúng `doDai` lần bằng `Write`, cuối cùng `WriteLine()`.
+SOL:
+Ke(20, '=');
+Console.WriteLine("BAO CAO THANG 12");
+Ke(20);
+
+static void Ke(int doDai, char kyTu = '-')
+{
+    for (int i = 0; i < doDai; i++)
+    {
+        Console.Write(kyTu);
+    }
+    Console.WriteLine();
+}
+--- EX 9.15 | code | t9a | Hàm xếp loại | 2 | x
+TASK:
+Viết hàm `string XepLoai(double diem)` trả về `Gioi` (từ 8), `Kha` (từ 6.5), `Trung binh` (từ 5), còn lại `Yeu`. Gọi hàm cho từng điểm trong mảng.
+STARTER:
+double[] diem = { 9.2, 6.5, 4.8, 7.9, 5 };
+EXPECT:
+9.2: Gioi
+6.5: Kha
+4.8: Yeu
+7.9: Kha
+5: Trung binh
+HINT:
+Hàm dùng `if` và `return` ở mỗi nhánh. Vòng `foreach` ở code chính gọi `XepLoai(d)`.
+SOL:
+double[] diem = { 9.2, 6.5, 4.8, 7.9, 5 };
+foreach (double d in diem)
+{
+    Console.WriteLine($"{d}: {XepLoai(d)}");
+}
+
+static string XepLoai(double diem)
+{
+    if (diem >= 8) return "Gioi";
+    if (diem >= 6.5) return "Kha";
+    if (diem >= 5) return "Trung binh";
+    return "Yeu";
+}
+--- EX 9.16 | code | t9a | Từ có nhiều nguyên âm nhất | 2 | x
+TASK:
+Viết hàm `int DemNguyenAm(string tu)` đếm các chữ `a e i o u` (không phân biệt hoa thường). Dùng hàm để tìm từ có nhiều nguyên âm nhất trong mảng (bằng nhau thì lấy từ đầu tiên).
+STARTER:
+string[] tu = { "banana", "kiwi", "Avocado", "plum", "papaya" };
+EXPECT:
+banana: 3
+kiwi: 2
+Avocado: 4
+plum: 1
+papaya: 3
+Nhieu nhat: Avocado
+HINT:
+Trong hàm: `foreach (char c in tu.ToLower())` và `if ("aeiou".Contains(c)) dem++;`
+SOL:
+string[] tu = { "banana", "kiwi", "Avocado", "plum", "papaya" };
+string tot = tu[0];
+foreach (string t in tu)
+{
+    Console.WriteLine($"{t}: {DemNguyenAm(t)}");
+    if (DemNguyenAm(t) > DemNguyenAm(tot)) tot = t;
+}
+Console.WriteLine($"Nhieu nhat: {tot}");
+
+static int DemNguyenAm(string tu)
+{
+    int dem = 0;
+    foreach (char c in tu.ToLower())
+    {
+        if ("aeiou".Contains(c)) dem++;
+    }
+    return dem;
+}
+--- EX 9.17 | code | t9a | Hàm năm nhuận và số ngày | 2 | x
+TASK:
+Viết hai hàm: `bool LaNamNhuan(int nam)` và `int SoNgayTrongNam(int nam)` (hàm thứ hai **gọi** hàm thứ nhất). In kết quả cho các năm trong mảng.
+
+Năm nhuận: chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết cho 100.
+STARTER:
+int[] nam = { 2024, 1900, 2000, 2026 };
+EXPECT:
+2024: 366 ngay
+1900: 365 ngay
+2000: 366 ngay
+2026: 365 ngay
+HINT:
+`static bool LaNamNhuan(int nam) => nam % 400 == 0 || (nam % 4 == 0 && nam % 100 != 0);`
+SOL:
+int[] nam = { 2024, 1900, 2000, 2026 };
+foreach (int n in nam)
+{
+    Console.WriteLine($"{n}: {SoNgayTrongNam(n)} ngay");
+}
+
+static bool LaNamNhuan(int nam) => nam % 400 == 0 || (nam % 4 == 0 && nam % 100 != 0);
+
+static int SoNgayTrongNam(int nam) => LaNamNhuan(nam) ? 366 : 365;
+--- EX 9.18 | code | t9a | Nạp chồng: định dạng tiền | 2 | x
+TASK:
+Trong `static class TienTe`, viết 3 phiên bản hàm `Hien`:
+- `Hien(int so)` → `"<so> dong"`
+- `Hien(double so)` → làm tròn thành số nguyên rồi thêm `" dong"`
+- `Hien(int so, string donVi)` → `"<so> <donVi>"`
+EXPECT:
+45000 dong
+12346 dong
+20 USD
+HINT:
+Hàm cục bộ không nạp chồng được — đặt cả 3 hàm vào `static class TienTe` và gọi `TienTe.Hien(...)`.
+HINT:
+Làm tròn: `Math.Round(so)`.
+SOL:
+Console.WriteLine(TienTe.Hien(45000));
+Console.WriteLine(TienTe.Hien(12345.67));
+Console.WriteLine(TienTe.Hien(20, "USD"));
+
+static class TienTe
+{
+    public static string Hien(int so) => $"{so} dong";
+    public static string Hien(double so) => $"{Math.Round(so)} dong";
+    public static string Hien(int so, string donVi) => $"{so} {donVi}";
+}
+--- EX 9.19 | fix | t9a | Sửa lỗi: hàm thiếu return | 2 | x
+TASK:
+Rider báo lỗi "not all code paths return a value" ở hàm `LonHon`. Sửa hàm để chương trình chạy đúng.
+STARTER:
+Console.WriteLine(LonHon(3, 9));
+Console.WriteLine(LonHon(12, 5));
+
+static int LonHon(int a, int b)
+{
+    if (a > b)
+    {
+        return a;
+    }
+}
+EXPECT:
+9
+12
+HINT:
+Nếu `a > b` sai thì hàm trả về gì? Mọi đường đi trong hàm có kiểu trả về đều phải gặp `return`.
+SOL:
+Console.WriteLine(LonHon(3, 9));
+Console.WriteLine(LonHon(12, 5));
+
+static int LonHon(int a, int b)
+{
+    if (a > b)
+    {
+        return a;
+    }
+    return b;
+}
+--- EX 9.20 | code | t9b | Đệ quy đếm ngược | 1 | x
+TASK:
+Viết hàm đệ quy `void DemNguoc(int n)` in `n`, `n-1`, ... `1` trên cùng một dòng, rồi in `Het gio!`. Không dùng vòng lặp.
+EXPECT:
+5 4 3 2 1 Het gio!
+HINT:
+Điều kiện dừng: `if (n == 0) { Console.WriteLine("Het gio!"); return; }`
+SOL:
+DemNguoc(5);
+
+static void DemNguoc(int n)
+{
+    if (n == 0)
+    {
+        Console.WriteLine("Het gio!");
+        return;
+    }
+    Console.Write(n + " ");
+    DemNguoc(n - 1);
+}
+--- EX 9.21 | code | t9b | Tách giờ phút giây bằng out | 2 | x
+TASK:
+Viết hàm `void TachThoiGian(int tongGiay, out int gio, out int phut, out int giay)`. Gọi cho 2 giá trị và in theo dạng `hh:mm:ss`.
+EXPECT:
+3725 giay = 01:02:05
+86399 giay = 23:59:59
+HINT:
+In 2 chữ số bằng `{gio:D2}`.
+SOL:
+int[] ds = { 3725, 86399 };
+foreach (int t in ds)
+{
+    TachThoiGian(t, out int h, out int m, out int s);
+    Console.WriteLine($"{t} giay = {h:D2}:{m:D2}:{s:D2}");
+}
+
+static void TachThoiGian(int tongGiay, out int gio, out int phut, out int giay)
+{
+    gio = tongGiay / 3600;
+    phut = tongGiay % 3600 / 60;
+    giay = tongGiay % 60;
+}
+--- EX 9.22 | code | t9b | Tăng lương bằng ref | 2 | x
+TASK:
+Viết hàm `void TangLuong(ref decimal luong, decimal phanTram)` sửa trực tiếp biến lương. Tăng 10% rồi tăng tiếp 5%, in sau mỗi lần.
+EXPECT:
+Ban dau: 10000000
+Sau lan 1: 11000000
+Sau lan 2: 11550000
+HINT:
+`luong += luong * phanTram / 100;` — nhớ ghi `ref` cả khi khai báo lẫn khi gọi.
+HINT:
+`decimal` có thể in `11000000.0`; dùng `{luong:0}` để bỏ phần lẻ khi in.
+SOL:
+decimal luong = 10000000m;
+Console.WriteLine($"Ban dau: {luong:0}");
+TangLuong(ref luong, 10);
+Console.WriteLine($"Sau lan 1: {luong:0}");
+TangLuong(ref luong, 5);
+Console.WriteLine($"Sau lan 2: {luong:0}");
+
+static void TangLuong(ref decimal luong, decimal phanTram)
+{
+    luong += luong * phanTram / 100;
+}
+--- EX 9.23 | code | t9b | Đảo chuỗi bằng đệ quy | 2 | x
+TASK:
+Viết hàm đệ quy `string Dao(string s)`: chuỗi rỗng hoặc 1 ký tự thì trả về chính nó; ngược lại trả về `Dao(phần sau ký tự đầu) + ký tự đầu`.
+EXPECT:
+prahSC
+pmahc
+a
+HINT:
+`return Dao(s.Substring(1)) + s[0];`
+SOL:
+Console.WriteLine(Dao("CSharp"));
+Console.WriteLine(Dao("champ"));
+Console.WriteLine(Dao("a"));
+
+static string Dao(string s)
+{
+    if (s.Length <= 1) return s;
+    return Dao(s.Substring(1)) + s[0];
+}
+--- EX 9.24 | code | t9b | Đổi sang hệ nhị phân bằng đệ quy | 3 | x
+TASK:
+Viết hàm đệ quy `string NhiPhan(int n)` đổi số nguyên dương sang hệ nhị phân. Ý tưởng: nhị phân của `n` = nhị phân của `n / 2` ghép với chữ số `n % 2`.
+EXPECT:
+1 -> 1
+5 -> 101
+13 -> 1101
+64 -> 1000000
+HINT:
+Điều kiện dừng: `if (n < 2) return n.ToString();`
+HINT:
+`return NhiPhan(n / 2) + (n % 2).ToString();`
+SOL:
+int[] so = { 1, 5, 13, 64 };
+foreach (int n in so)
+{
+    Console.WriteLine($"{n} -> {NhiPhan(n)}");
+}
+
+static string NhiPhan(int n)
+{
+    if (n < 2) return n.ToString();
+    return NhiPhan(n / 2) + (n % 2).ToString();
+}
+--- EX 9.25 | read | t9b | Đọc code: in trước hay sau lời gọi đệ quy? | 3 | x
+Q:
+Chương trình in ra gì?
+CODE:
+F(3);
+Console.WriteLine();
+G(3);
+
+static void F(int n)
+{
+    if (n == 0) return;
+    Console.Write(n);
+    F(n - 1);
+}
+
+static void G(int n)
+{
+    if (n == 0) return;
+    G(n - 1);
+    Console.Write(n);
+}
+OPT: 321 rồi dòng sau 321
+OPT: 123 rồi dòng sau 321
+OPT: 321 rồi dòng sau 123
+OPT: 123 rồi dòng sau 123
+ANS: 3
+WHY:
+`F` in **trước** rồi mới gọi tiếp, nên in 3, 2, 1. `G` gọi đệ quy **trước**, đợi `G(2)`, `G(1)` chạy xong mới in, nên số nhỏ nhất được in đầu tiên: 1, 2, 3.
+--- EX 9.26 | code | t9b | Tháp Hà Nội | 3 | x
+TASK:
+Có 3 cọc A, B, C và 3 đĩa ở cọc A (đĩa nhỏ nằm trên). Chuyển hết sang cọc C, mỗi lần một đĩa, không đặt đĩa lớn lên đĩa nhỏ. Viết hàm đệ quy `void Chuyen(int n, char tu, char den, char trungGian)` in từng bước, cuối cùng in tổng số bước.
+EXPECT:
+Dia 1: A -> C
+Dia 2: A -> B
+Dia 1: C -> B
+Dia 3: A -> C
+Dia 1: B -> A
+Dia 2: B -> C
+Dia 1: A -> C
+Tong so buoc: 7
+HINT:
+Muốn chuyển `n` đĩa từ `tu` sang `den`: chuyển `n - 1` đĩa sang `trungGian`, chuyển đĩa `n` sang `den`, rồi chuyển `n - 1` đĩa từ `trungGian` sang `den`.
+HINT:
+Đếm bước bằng một biến `int` truyền `ref`, hoặc tính bằng công thức 2ⁿ − 1.
+SOL:
+int soBuoc = 0;
+Chuyen(3, 'A', 'C', 'B', ref soBuoc);
+Console.WriteLine($"Tong so buoc: {soBuoc}");
+
+static void Chuyen(int n, char tu, char den, char trungGian, ref int soBuoc)
+{
+    if (n == 0) return;
+    Chuyen(n - 1, tu, trungGian, den, ref soBuoc);
+    Console.WriteLine($"Dia {n}: {tu} -> {den}");
+    soBuoc++;
+    Chuyen(n - 1, trungGian, den, tu, ref soBuoc);
+}
+
+=== LEVEL 10 | Collections |
+--- EX 10.14 | code | t10a | Danh sách điểm thay đổi | 1 | x
+TASK:
+Thực hiện lần lượt trên `List<int>` và in danh sách sau mỗi bước: thêm 7 vào cuối, chèn 10 vào đầu, xóa số 4, sắp xếp tăng dần.
+STARTER:
+var diem = new List<int> { 8, 4, 6 };
+EXPECT:
+Them 7: 8 4 6 7
+Chen 10: 10 8 4 6 7
+Xoa 4: 10 8 6 7
+Sap xep: 6 7 8 10
+HINT:
+`Add`, `Insert(0, ...)`, `Remove(...)`, `Sort()`. In nhanh bằng `string.Join(" ", diem)`.
+SOL:
+var diem = new List<int> { 8, 4, 6 };
+diem.Add(7);
+Console.WriteLine($"Them 7: {string.Join(" ", diem)}");
+diem.Insert(0, 10);
+Console.WriteLine($"Chen 10: {string.Join(" ", diem)}");
+diem.Remove(4);
+Console.WriteLine($"Xoa 4: {string.Join(" ", diem)}");
+diem.Sort();
+Console.WriteLine($"Sap xep: {string.Join(" ", diem)}");
+--- EX 10.15 | code | t10a | Xóa mọi số âm | 2 | x
+TASK:
+Xóa tất cả số âm khỏi danh sách bằng vòng `for` chạy **ngược** từ cuối về đầu và `RemoveAt`. In danh sách còn lại và số phần tử đã xóa.
+STARTER:
+var so = new List<int> { 5, -2, -7, 8, 0, -1, 3 };
+EXPECT:
+Con lai: 5 8 0 3
+Da xoa: 3
+HINT:
+Chạy ngược để việc xóa không làm lệch chỉ số của các phần tử chưa xét: `for (int i = so.Count - 1; i >= 0; i--)`.
+SOL:
+var so = new List<int> { 5, -2, -7, 8, 0, -1, 3 };
+int daXoa = 0;
+for (int i = so.Count - 1; i >= 0; i--)
+{
+    if (so[i] < 0)
+    {
+        so.RemoveAt(i);
+        daXoa++;
+    }
+}
+Console.WriteLine($"Con lai: {string.Join(" ", so)}");
+Console.WriteLine($"Da xoa: {daXoa}");
+--- EX 10.16 | fix | t10a | Sửa lỗi: xóa trong foreach | 2 | x
+TASK:
+Chương trình dừng với lỗi `Collection was modified` vì xóa phần tử ngay trong `foreach`. Sửa để xóa các việc đã xong (bắt đầu bằng `[x]`) mà không lỗi.
+STARTER:
+var viec = new List<string> { "[x] Mua sua", "[ ] Hoc C#", "[x] Tap the duc", "[ ] Doc sach" };
+foreach (string v in viec)
+{
+    if (v.StartsWith("[x]")) viec.Remove(v);
+}
+Console.WriteLine(string.Join(" | ", viec));
+EXPECT:
+[ ] Hoc C# | [ ] Doc sach
+HINT:
+`foreach` không cho sửa danh sách đang duyệt. Dùng `for` chạy ngược với `RemoveAt(i)`.
+SOL:
+var viec = new List<string> { "[x] Mua sua", "[ ] Hoc C#", "[x] Tap the duc", "[ ] Doc sach" };
+for (int i = viec.Count - 1; i >= 0; i--)
+{
+    if (viec[i].StartsWith("[x]")) viec.RemoveAt(i);
+}
+Console.WriteLine(string.Join(" | ", viec));
+--- EX 10.17 | code | t10a | Chèn giữ đúng thứ tự | 2 | x
+TASK:
+Danh sách đã sắp xếp tăng dần. Chèn từng số mới vào **đúng vị trí** (không gọi `Sort`), in danh sách sau mỗi lần chèn.
+STARTER:
+var ds = new List<int> { 3, 8, 15, 20 };
+int[] moi = { 10, 1, 25 };
+EXPECT:
+Chen 10: 3 8 10 15 20
+Chen 1: 1 3 8 10 15 20
+Chen 25: 1 3 8 10 15 20 25
+HINT:
+Tìm vị trí `i` đầu tiên có `ds[i] > x`; nếu không có thì vị trí là `ds.Count`. Sau đó `ds.Insert(i, x)`.
+SOL:
+var ds = new List<int> { 3, 8, 15, 20 };
+int[] moi = { 10, 1, 25 };
+foreach (int x in moi)
+{
+    int viTri = ds.Count;
+    for (int i = 0; i < ds.Count; i++)
+    {
+        if (ds[i] > x)
+        {
+            viTri = i;
+            break;
+        }
+    }
+    ds.Insert(viTri, x);
+    Console.WriteLine($"Chen {x}: {string.Join(" ", ds)}");
+}
+--- EX 10.18 | code | t10a | Nhập danh sách khách mời | 2 | x
+TASK:
+Nhập tên khách mời đến khi gõ dòng trống. Bỏ qua tên đã có (không phân biệt hoa thường thì chưa cần). In danh sách có số thứ tự và tổng số khách.
+EXPECT:
+Ten khach (Enter de dung): [[Lan]]
+Ten khach (Enter de dung): [[Minh]]
+Ten khach (Enter de dung): [[Lan]]
+Lan da co trong danh sach
+Ten khach (Enter de dung): [[Huy]]
+Ten khach (Enter de dung): [[]]
+1. Lan
+2. Minh
+3. Huy
+Tong: 3 khach
+HINT:
+`if (ten == "") break;` rồi `if (khach.Contains(ten)) ... else khach.Add(ten);`
+SOL:
+var khach = new List<string>();
+while (true)
+{
+    Console.Write("Ten khach (Enter de dung): ");
+    string ten = Console.ReadLine();
+    if (ten == "") break;
+    if (khach.Contains(ten))
+    {
+        Console.WriteLine($"{ten} da co trong danh sach");
+    }
+    else
+    {
+        khach.Add(ten);
+    }
+}
+for (int i = 0; i < khach.Count; i++)
+{
+    Console.WriteLine($"{i + 1}. {khach[i]}");
+}
+Console.WriteLine($"Tong: {khach.Count} khach");
+--- EX 10.19 | code | t10a | Gộp hai danh sách không trùng | 2 | x
+TASK:
+Gộp danh sách học viên của hai lớp thành một danh sách không trùng tên (giữ thứ tự xuất hiện), rồi sắp xếp theo bảng chữ cái.
+STARTER:
+var lopA = new List<string> { "Minh", "Lan", "Tuan" };
+var lopB = new List<string> { "Hoa", "Lan", "Bao", "Minh" };
+EXPECT:
+Gop: Minh, Lan, Tuan, Hoa, Bao
+Sap xep: Bao, Hoa, Lan, Minh, Tuan
+HINT:
+Tạo `new List<string>(lopA)` để sao chép lớp A, rồi duyệt lớp B và chỉ `Add` khi chưa `Contains`.
+SOL:
+var lopA = new List<string> { "Minh", "Lan", "Tuan" };
+var lopB = new List<string> { "Hoa", "Lan", "Bao", "Minh" };
+var gop = new List<string>(lopA);
+foreach (string ten in lopB)
+{
+    if (!gop.Contains(ten)) gop.Add(ten);
+}
+Console.WriteLine($"Gop: {string.Join(", ", gop)}");
+gop.Sort();
+Console.WriteLine($"Sap xep: {string.Join(", ", gop)}");
+--- EX 10.20 | code | t10b | Từ điển Anh – Việt mini | 1 | x
+TASK:
+Tạo `Dictionary<string, string>` 4 từ. Nhập một từ tiếng Anh, tra bằng `TryGetValue`: có thì in nghĩa, không có thì in `Chua co tu nay`.
+EXPECT:
+Tra tu: [[book]]
+book = quyen sach
+HINT:
+`if (tuDien.TryGetValue(tu, out string nghia)) ...`
+SOL:
+var tuDien = new Dictionary<string, string>
+{
+    ["book"] = "quyen sach",
+    ["pen"] = "cay but",
+    ["table"] = "cai ban",
+    ["window"] = "cua so"
+};
+Console.Write("Tra tu: ");
+string tu = Console.ReadLine();
+if (tuDien.TryGetValue(tu, out string nghia))
+{
+    Console.WriteLine($"{tu} = {nghia}");
+}
+else
+{
+    Console.WriteLine("Chua co tu nay");
+}
+--- EX 10.21 | code | t10b | Cập nhật tồn kho theo đơn hàng | 2 | x
+TASK:
+Tồn kho lưu trong `Dictionary`. Duyệt mảng đơn hàng dạng `"ten:soLuong"`: nếu đủ hàng thì trừ kho và in `OK`, không đủ hoặc không có mặt hàng thì in lý do. Cuối cùng in tồn kho.
+STARTER:
+var kho = new Dictionary<string, int> { ["ao"] = 10, ["quan"] = 4, ["mu"] = 6 };
+string[] don = { "ao:3", "quan:5", "giay:1", "mu:6" };
+EXPECT:
+ao:3 -> OK
+quan:5 -> khong du hang
+giay:1 -> khong co mat hang
+mu:6 -> OK
+ao: 7
+quan: 4
+mu: 0
+HINT:
+Tách đơn: `string[] p = d.Split(':');` rồi `int sl = int.Parse(p[1]);`
+HINT:
+Kiểm tra `ContainsKey` trước, rồi mới so sánh `kho[ten] >= sl`.
+SOL:
+var kho = new Dictionary<string, int> { ["ao"] = 10, ["quan"] = 4, ["mu"] = 6 };
+string[] don = { "ao:3", "quan:5", "giay:1", "mu:6" };
+foreach (string d in don)
+{
+    string[] p = d.Split(':');
+    string ten = p[0];
+    int sl = int.Parse(p[1]);
+    if (!kho.ContainsKey(ten))
+    {
+        Console.WriteLine($"{d} -> khong co mat hang");
+    }
+    else if (kho[ten] < sl)
+    {
+        Console.WriteLine($"{d} -> khong du hang");
+    }
+    else
+    {
+        kho[ten] -= sl;
+        Console.WriteLine($"{d} -> OK");
+    }
+}
+foreach (var kv in kho)
+{
+    Console.WriteLine($"{kv.Key}: {kv.Value}");
+}
+--- EX 10.22 | code | t10b | Đi học đủ cả hai buổi | 2 | x
+TASK:
+Mỗi buổi học lưu danh sách có mặt trong một `HashSet<string>`. In những bạn có mặt **cả hai** buổi, và những bạn chỉ đi buổi 1.
+STARTER:
+var buoi1 = new HashSet<string> { "An", "Binh", "Chi", "Dung" };
+var buoi2 = new HashSet<string> { "Binh", "Dung", "Giang" };
+EXPECT:
+Ca hai buoi: Binh, Dung
+Chi buoi 1: An, Chi
+HINT:
+Duyệt `buoi1`, dùng `buoi2.Contains(ten)` để chia vào hai `List<string>`.
+SOL:
+var buoi1 = new HashSet<string> { "An", "Binh", "Chi", "Dung" };
+var buoi2 = new HashSet<string> { "Binh", "Dung", "Giang" };
+var caHai = new List<string>();
+var chiBuoi1 = new List<string>();
+foreach (string ten in buoi1)
+{
+    if (buoi2.Contains(ten)) caHai.Add(ten);
+    else chiBuoi1.Add(ten);
+}
+caHai.Sort();
+chiBuoi1.Sort();
+Console.WriteLine($"Ca hai buoi: {string.Join(", ", caHai)}");
+Console.WriteLine($"Chi buoi 1: {string.Join(", ", chiBuoi1)}");
+--- EX 10.23 | code | t10b | Hàng đợi máy in | 2 | x
+TASK:
+Máy in nhận lệnh theo thứ tự đến (`Queue<string>`), mỗi lượt in tối đa 2 tài liệu. Mô phỏng các lượt in cho đến khi hết hàng đợi.
+STARTER:
+var hang = new Queue<string>();
+hang.Enqueue("baocao.pdf");
+hang.Enqueue("hopdong.docx");
+hang.Enqueue("anh.png");
+hang.Enqueue("thu.txt");
+hang.Enqueue("bang.xlsx");
+EXPECT:
+Luot 1: baocao.pdf, hopdong.docx
+Luot 2: anh.png, thu.txt
+Luot 3: bang.xlsx
+Da in xong. Con lai: 0
+HINT:
+Vòng ngoài `while (hang.Count > 0)`. Trong mỗi lượt, lấy tối đa 2 lần `Dequeue()` khi hàng còn tài liệu.
+SOL:
+var hang = new Queue<string>();
+hang.Enqueue("baocao.pdf");
+hang.Enqueue("hopdong.docx");
+hang.Enqueue("anh.png");
+hang.Enqueue("thu.txt");
+hang.Enqueue("bang.xlsx");
+int luot = 0;
+while (hang.Count > 0)
+{
+    luot++;
+    var dot = new List<string>();
+    for (int i = 0; i < 2 && hang.Count > 0; i++)
+    {
+        dot.Add(hang.Dequeue());
+    }
+    Console.WriteLine($"Luot {luot}: {string.Join(", ", dot)}");
+}
+Console.WriteLine($"Da in xong. Con lai: {hang.Count}");
+--- EX 10.24 | code | t10b | Nút Hoàn tác (Undo) | 2 | x
+TASK:
+Mô phỏng trình soạn thảo: mảng lệnh gồm `"go:<chu>"` (gõ thêm chữ) và `"undo"` (hoàn tác lần gõ gần nhất). Dùng `Stack<string>` lưu nội dung **trước** mỗi lần gõ. In nội dung sau mỗi lệnh.
+STARTER:
+string[] lenh = { "go:Xin", "go: chao", "go: ban", "undo", "go: C#", "undo", "undo" };
+EXPECT:
+go:Xin -> Xin
+go: chao -> Xin chao
+go: ban -> Xin chao ban
+undo -> Xin chao
+go: C# -> Xin chao C#
+undo -> Xin chao
+undo -> Xin
+HINT:
+Trước khi gõ: `lichSu.Push(noiDung);`. Khi undo: `if (lichSu.Count > 0) noiDung = lichSu.Pop();`
+SOL:
+string[] lenh = { "go:Xin", "go: chao", "go: ban", "undo", "go: C#", "undo", "undo" };
+var lichSu = new Stack<string>();
+string noiDung = "";
+foreach (string l in lenh)
+{
+    if (l == "undo")
+    {
+        if (lichSu.Count > 0) noiDung = lichSu.Pop();
+    }
+    else
+    {
+        lichSu.Push(noiDung);
+        noiDung += l.Substring(3);
+    }
+    Console.WriteLine($"{l} -> {noiDung}");
+}
+--- EX 10.25 | read | t10b | Đọc code: gán vào khóa đã có | 2 | x
+Q:
+Chương trình in ra gì?
+CODE:
+var d = new Dictionary<string, int>();
+d["tao"] = 3;
+d["cam"] = 5;
+d["tao"] = 8;
+var s = new HashSet<string> { "tao", "cam", "tao" };
+Console.WriteLine($"{d.Count} {d["tao"]} {s.Count}");
+OPT: 3 3 3
+OPT: 2 8 2
+OPT: 2 11 3
+OPT: Báo lỗi vì khóa "tao" bị trùng
+ANS: 2
+WHY:
+Gán `d["tao"] = 8` khi khóa đã có thì **ghi đè** giá trị, không tạo khóa mới và không cộng dồn: Dictionary có 2 khóa, `tao` = 8. `HashSet` bỏ qua phần tử trùng nên chỉ có 2 phần tử. (Chỉ `d.Add("tao", 8)` mới báo lỗi trùng khóa.)
+--- EX 10.26 | code | t10b | Nhóm từ theo chữ cái đầu | 3 | x
+TASK:
+Dùng `Dictionary<char, List<string>>` gom các từ theo chữ cái đầu. In mỗi nhóm theo thứ tự chữ cái, các từ trong nhóm cũng sắp xếp.
+STARTER:
+string[] tu = { "cam", "buoi", "chuoi", "dua", "bo", "chanh", "dao" };
+EXPECT:
+b: bo, buoi
+c: cam, chanh, chuoi
+d: dao, dua
+HINT:
+Khi gặp chữ cái mới: `if (!nhom.ContainsKey(c)) nhom[c] = new List<string>();` rồi `nhom[c].Add(t);`
+HINT:
+Để in theo thứ tự: chép các khóa vào `List<char>`, gọi `Sort()`, rồi duyệt.
+SOL:
+string[] tu = { "cam", "buoi", "chuoi", "dua", "bo", "chanh", "dao" };
+var nhom = new Dictionary<char, List<string>>();
+foreach (string t in tu)
+{
+    char c = t[0];
+    if (!nhom.ContainsKey(c)) nhom[c] = new List<string>();
+    nhom[c].Add(t);
+}
+var khoa = new List<char>(nhom.Keys);
+khoa.Sort();
+foreach (char c in khoa)
+{
+    nhom[c].Sort();
+    Console.WriteLine($"{c}: {string.Join(", ", nhom[c])}");
+}
+
+=== LEVEL 11 | OOP cơ bản |
+--- EX 11.11 | code | t11a | Lớp Sách | 1 | x
+TASK:
+Tạo class `Sach` có 3 field private (tên, tác giả, số trang), một constructor nhận đủ 3 giá trị, và method `InThongTin()`. Tạo 2 cuốn sách và in thông tin.
+EXPECT:
+Sach: Nha Gia Kim - Paulo Coelho (228 trang)
+Sach: Dac Nhan Tam - Dale Carnegie (320 trang)
+HINT:
+Trong constructor dùng `this.ten = ten;` khi tên tham số trùng tên field.
+SOL:
+var s1 = new Sach("Nha Gia Kim", "Paulo Coelho", 228);
+var s2 = new Sach("Dac Nhan Tam", "Dale Carnegie", 320);
+s1.InThongTin();
+s2.InThongTin();
+
+class Sach
+{
+    private string ten;
+    private string tacGia;
+    private int soTrang;
+
+    public Sach(string ten, string tacGia, int soTrang)
+    {
+        this.ten = ten;
+        this.tacGia = tacGia;
+        this.soTrang = soTrang;
+    }
+
+    public void InThongTin()
+    {
+        Console.WriteLine($"Sach: {ten} - {tacGia} ({soTrang} trang)");
+    }
+}
+--- EX 11.12 | code | t11a | Đèn giao thông | 2 | x
+TASK:
+Class `DenGiaoThong` nhớ màu hiện tại (bắt đầu là `Do`). Method `Chuyen()` đổi màu theo vòng Do → Xanh → Vang → Do. Method `HienThi()` in màu. Gọi `Chuyen()` 4 lần, in sau mỗi lần.
+EXPECT:
+Den: Do
+Den: Xanh
+Den: Vang
+Den: Do
+Den: Xanh
+HINT:
+Trong `Chuyen()`: `mau = mau switch { "Do" => "Xanh", "Xanh" => "Vang", _ => "Do" };`
+SOL:
+var den = new DenGiaoThong();
+den.HienThi();
+for (int i = 0; i < 4; i++)
+{
+    den.Chuyen();
+    den.HienThi();
+}
+
+class DenGiaoThong
+{
+    private string mau = "Do";
+
+    public void Chuyen()
+    {
+        mau = mau switch
+        {
+            "Do" => "Xanh",
+            "Xanh" => "Vang",
+            _ => "Do"
+        };
+    }
+
+    public void HienThi()
+    {
+        Console.WriteLine($"Den: {mau}");
+    }
+}
+--- EX 11.13 | code | t11a | Hai constructor cho Học viên | 2 | x
+TASK:
+Class `HocVien` có tên và khóa học. Viết **hai** constructor: một nhận cả tên và khóa học; một chỉ nhận tên, khi đó khóa học mặc định là `C# co ban`. Tạo 2 học viên bằng 2 cách và in.
+EXPECT:
+Lan dang hoc Python
+Minh dang hoc C# co ban
+HINT:
+Hai constructor cùng tên class nhưng khác danh sách tham số — giống nạp chồng hàm.
+SOL:
+var a = new HocVien("Lan", "Python");
+var b = new HocVien("Minh");
+a.Gioithieu();
+b.Gioithieu();
+
+class HocVien
+{
+    private string ten;
+    private string khoaHoc;
+
+    public HocVien(string ten, string khoaHoc)
+    {
+        this.ten = ten;
+        this.khoaHoc = khoaHoc;
+    }
+
+    public HocVien(string ten)
+    {
+        this.ten = ten;
+        khoaHoc = "C# co ban";
+    }
+
+    public void Gioithieu()
+    {
+        Console.WriteLine($"{ten} dang hoc {khoaHoc}");
+    }
+}
+--- EX 11.14 | code | t11a | Điểm trên mặt phẳng | 2 | x
+TASK:
+Class `Diem` có tọa độ `x`, `y` (field private), constructor, method `double KhoangCach(Diem khac)` và `void DiChuyen(int dx, int dy)`. Thực hiện như code mẫu.
+STARTER:
+var a = new Diem(0, 0);
+var b = new Diem(3, 4);
+Console.WriteLine($"AB = {a.KhoangCach(b)}");
+b.DiChuyen(3, 4);
+Console.WriteLine($"AB sau khi di chuyen = {a.KhoangCach(b)}");
+EXPECT:
+AB = 5
+AB sau khi di chuyen = 10
+HINT:
+Trong `KhoangCach`, truy cập được `khac.x` dù là `private`, vì đang ở bên trong class `Diem`.
+SOL:
+var a = new Diem(0, 0);
+var b = new Diem(3, 4);
+Console.WriteLine($"AB = {a.KhoangCach(b)}");
+b.DiChuyen(3, 4);
+Console.WriteLine($"AB sau khi di chuyen = {a.KhoangCach(b)}");
+
+class Diem
+{
+    private int x;
+    private int y;
+
+    public Diem(int x, int y)
+    {
+        this.x = x;
+        this.y = y;
+    }
+
+    public double KhoangCach(Diem khac)
+    {
+        int dx = khac.x - x;
+        int dy = khac.y - y;
+        return Math.Sqrt(dx * dx + dy * dy);
+    }
+
+    public void DiChuyen(int dx, int dy)
+    {
+        x += dx;
+        y += dy;
+    }
+}
+--- EX 11.15 | read | t11a | Đọc code: hai biến, một đối tượng | 2 | x
+Q:
+Chương trình in ra gì?
+CODE:
+var a = new Hop();
+a.SoLuong = 5;
+var b = a;
+b.SoLuong = 9;
+var c = new Hop();
+c.SoLuong = a.SoLuong;
+c.SoLuong++;
+Console.WriteLine($"{a.SoLuong} {b.SoLuong} {c.SoLuong}");
+
+class Hop
+{
+    public int SoLuong;
+}
+OPT: 5 9 10
+OPT: 9 9 10
+OPT: 5 9 6
+OPT: 9 9 9
+ANS: 2
+WHY:
+`var b = a;` không tạo hộp mới: `a` và `b` cùng trỏ vào **một** đối tượng, nên sửa qua `b` thì `a` cũng thấy 9. `c` là đối tượng riêng (có `new`), nhận giá trị 9 rồi tăng thành 10.
+--- EX 11.16 | code | t11a | Phân số | 3 | x
+TASK:
+Class `PhanSo` có tử và mẫu. Constructor tự **rút gọn** phân số. Method `Cong(PhanSo khac)` trả về phân số mới là tổng. Method `ToString()` trả về `tu/mau`.
+STARTER:
+var a = new PhanSo(2, 4);
+var b = new PhanSo(1, 3);
+Console.WriteLine($"a = {a}");
+Console.WriteLine($"b = {b}");
+Console.WriteLine($"a + b = {a.Cong(b)}");
+Console.WriteLine($"a + a = {a.Cong(a)}");
+EXPECT:
+a = 1/2
+b = 1/3
+a + b = 5/6
+a + a = 1/1
+HINT:
+Rút gọn: chia cả tử và mẫu cho ước chung lớn nhất (viết hàm `static int Ucln(int a, int b)` trong class).
+HINT:
+Tổng: `new PhanSo(tu * khac.mau + khac.tu * mau, mau * khac.mau)` — constructor tự rút gọn. Muốn `$"{a}"` in đẹp, viết `public override string ToString() => $"{tu}/{mau}";`
+SOL:
+var a = new PhanSo(2, 4);
+var b = new PhanSo(1, 3);
+Console.WriteLine($"a = {a}");
+Console.WriteLine($"b = {b}");
+Console.WriteLine($"a + b = {a.Cong(b)}");
+Console.WriteLine($"a + a = {a.Cong(a)}");
+
+class PhanSo
+{
+    private int tu;
+    private int mau;
+
+    public PhanSo(int tu, int mau)
+    {
+        int u = Ucln(Math.Abs(tu), Math.Abs(mau));
+        this.tu = tu / u;
+        this.mau = mau / u;
+    }
+
+    public PhanSo Cong(PhanSo khac)
+    {
+        return new PhanSo(tu * khac.mau + khac.tu * mau, mau * khac.mau);
+    }
+
+    public override string ToString() => $"{tu}/{mau}";
+
+    private static int Ucln(int a, int b)
+    {
+        while (b != 0)
+        {
+            int r = a % b;
+            a = b;
+            b = r;
+        }
+        return a;
+    }
+}
+--- EX 11.17 | code | t11b | Nhiệt kế hai đơn vị | 1 | x
+TASK:
+Class `NhietKe` có auto-property `DoC`, và property **chỉ đọc tính toán** `DoF` (= DoC × 9 / 5 + 32). Đặt nhiệt độ hai lần và in cả hai đơn vị.
+EXPECT:
+30 do C = 86 do F
+-10 do C = 14 do F
+HINT:
+`public double DoF => DoC * 9 / 5 + 32;`
+SOL:
+var nk = new NhietKe();
+nk.DoC = 30;
+Console.WriteLine($"{nk.DoC} do C = {nk.DoF} do F");
+nk.DoC = -10;
+Console.WriteLine($"{nk.DoC} do C = {nk.DoF} do F");
+
+class NhietKe
+{
+    public double DoC { get; set; }
+    public double DoF => DoC * 9 / 5 + 32;
+}
+--- EX 11.18 | code | t11b | Tuổi phải hợp lý | 2 | x
+TASK:
+Class `HocSinh` có property `Tuoi` với field riêng. Setter chỉ nhận tuổi từ 6 đến 18; giá trị khác thì **giữ nguyên** tuổi cũ và in cảnh báo. Thử gán 3 giá trị như mẫu.
+EXPECT:
+Tuoi hien tai: 10
+Tuoi 25 khong hop le, giu nguyen 10
+Tuoi hien tai: 10
+Tuoi hien tai: 15
+HINT:
+Trong `set`: `if (value < 6 || value > 18) { Console.WriteLine(...); return; }` rồi mới `tuoi = value;`
+SOL:
+var hs = new HocSinh();
+hs.Tuoi = 10;
+Console.WriteLine($"Tuoi hien tai: {hs.Tuoi}");
+hs.Tuoi = 25;
+Console.WriteLine($"Tuoi hien tai: {hs.Tuoi}");
+hs.Tuoi = 15;
+Console.WriteLine($"Tuoi hien tai: {hs.Tuoi}");
+
+class HocSinh
+{
+    private int tuoi = 6;
+    public int Tuoi
+    {
+        get => tuoi;
+        set
+        {
+            if (value < 6 || value > 18)
+            {
+                Console.WriteLine($"Tuoi {value} khong hop le, giu nguyen {tuoi}");
+                return;
+            }
+            tuoi = value;
+        }
+    }
+}
+--- EX 11.19 | code | t11b | Bình nước | 2 | x
+TASK:
+Class `BinhNuoc` có `DungTich` (chỉ đọc, đặt qua constructor) và `LuongNuoc` (đọc công khai, chỉ sửa được bên trong class: `{ get; private set; }`). Method `Do(int ml)` đổ thêm nhưng không vượt dung tích (phần thừa bị tràn); method `Rot(int ml)` rót ra nhưng không âm. Trả về số ml thực sự đổ/rót.
+STARTER:
+var binh = new BinhNuoc(500);
+Console.WriteLine($"Do vao: {binh.Do(350)} ml -> {binh.LuongNuoc}/{binh.DungTich}");
+Console.WriteLine($"Do vao: {binh.Do(300)} ml -> {binh.LuongNuoc}/{binh.DungTich}");
+Console.WriteLine($"Rot ra: {binh.Rot(200)} ml -> {binh.LuongNuoc}/{binh.DungTich}");
+Console.WriteLine($"Rot ra: {binh.Rot(400)} ml -> {binh.LuongNuoc}/{binh.DungTich}");
+EXPECT:
+Do vao: 350 ml -> 350/500
+Do vao: 150 ml -> 500/500
+Rot ra: 200 ml -> 300/500
+Rot ra: 300 ml -> 0/500
+HINT:
+Lượng đổ thực tế: `Math.Min(ml, DungTich - LuongNuoc)`. Lượng rót thực tế: `Math.Min(ml, LuongNuoc)`.
+SOL:
+var binh = new BinhNuoc(500);
+Console.WriteLine($"Do vao: {binh.Do(350)} ml -> {binh.LuongNuoc}/{binh.DungTich}");
+Console.WriteLine($"Do vao: {binh.Do(300)} ml -> {binh.LuongNuoc}/{binh.DungTich}");
+Console.WriteLine($"Rot ra: {binh.Rot(200)} ml -> {binh.LuongNuoc}/{binh.DungTich}");
+Console.WriteLine($"Rot ra: {binh.Rot(400)} ml -> {binh.LuongNuoc}/{binh.DungTich}");
+
+class BinhNuoc
+{
+    public int DungTich { get; }
+    public int LuongNuoc { get; private set; }
+
+    public BinhNuoc(int dungTich)
+    {
+        DungTich = dungTich;
+    }
+
+    public int Do(int ml)
+    {
+        int thucTe = Math.Min(ml, DungTich - LuongNuoc);
+        LuongNuoc += thucTe;
+        return thucTe;
+    }
+
+    public int Rot(int ml)
+    {
+        int thucTe = Math.Min(ml, LuongNuoc);
+        LuongNuoc -= thucTe;
+        return thucTe;
+    }
+}
+--- EX 11.20 | code | t11b | Tổng doanh thu dùng chung | 2 | x
+TASK:
+Class `DonHang` có `Ma` và `TongTien`. Dùng hai thành phần **static**: `SoDon` (đếm số đơn đã tạo) và `DoanhThu` (cộng dồn tổng tiền mọi đơn) — cập nhật trong constructor.
+STARTER:
+new DonHang("DH01", 250000);
+new DonHang("DH02", 120000);
+new DonHang("DH03", 430000);
+Console.WriteLine($"So don: {DonHang.SoDon}");
+Console.WriteLine($"Doanh thu: {DonHang.DoanhThu}");
+EXPECT:
+Tao DH01: 250000
+Tao DH02: 120000
+Tao DH03: 430000
+So don: 3
+Doanh thu: 800000
+HINT:
+`public static int SoDon { get; private set; }` và trong constructor: `SoDon++; DoanhThu += tongTien;`
+SOL:
+new DonHang("DH01", 250000);
+new DonHang("DH02", 120000);
+new DonHang("DH03", 430000);
+Console.WriteLine($"So don: {DonHang.SoDon}");
+Console.WriteLine($"Doanh thu: {DonHang.DoanhThu}");
+
+class DonHang
+{
+    public static int SoDon { get; private set; }
+    public static decimal DoanhThu { get; private set; }
+
+    public string Ma { get; }
+    public decimal TongTien { get; }
+
+    public DonHang(string ma, decimal tongTien)
+    {
+        Ma = ma;
+        TongTien = tongTien;
+        SoDon++;
+        DoanhThu += tongTien;
+        Console.WriteLine($"Tao {Ma}: {TongTien}");
+    }
+}
+--- EX 11.21 | code | t11b | Tỉ giá dùng chung | 2 | x
+TASK:
+Class `SanPham` có `Ten`, `GiaUsd` và property tính toán `GiaVnd = GiaUsd × TiGia`, trong đó `TiGia` là field **static** dùng chung (ban đầu 25000). Đổi tỉ giá một lần thì giá mọi sản phẩm đổi theo.
+EXPECT:
+Tai nghe: 40 USD = 1000000 VND
+Ban phim: 60 USD = 1500000 VND
+Doi ti gia sang 26000
+Tai nghe: 40 USD = 1040000 VND
+Ban phim: 60 USD = 1560000 VND
+HINT:
+`public static decimal TiGia = 25000;` và `public decimal GiaVnd => GiaUsd * TiGia;`. Đổi bằng `SanPham.TiGia = 26000;`.
+SOL:
+var ds = new List<SanPham>
+{
+    new SanPham { Ten = "Tai nghe", GiaUsd = 40 },
+    new SanPham { Ten = "Ban phim", GiaUsd = 60 }
+};
+foreach (var sp in ds) Console.WriteLine($"{sp.Ten}: {sp.GiaUsd} USD = {sp.GiaVnd} VND");
+SanPham.TiGia = 26000;
+Console.WriteLine("Doi ti gia sang 26000");
+foreach (var sp in ds) Console.WriteLine($"{sp.Ten}: {sp.GiaUsd} USD = {sp.GiaVnd} VND");
+
+class SanPham
+{
+    public static decimal TiGia = 25000;
+    public string Ten { get; set; } = "";
+    public decimal GiaUsd { get; set; }
+    public decimal GiaVnd => GiaUsd * TiGia;
+}
+--- EX 11.22 | quiz | t11b | Dòng nào báo lỗi? | 2 | x
+Q:
+Với class bên dưới, dòng nào khiến Rider báo lỗi?
+CODE:
+var p = new The("A01") { Ten = "Lan" };   // (1)
+p.Ten = "Lan Anh";                        // (2)
+Console.WriteLine(p.Ma);                  // (3)
+p.Ma = "B02";                             // (4)
+
+class The
+{
+    public string Ma { get; }
+    public string Ten { get; set; } = "";
+    public The(string ma) { Ma = ma; }
+}
+OPT: (1)
+OPT: (2)
+OPT: (3)
+OPT: (4)
+ANS: 4
+WHY:
+`Ma` chỉ có `get` nên chỉ gán được trong constructor. Bên ngoài chỉ đọc được (dòng 3), gán (dòng 4) là lỗi. `Ten` có `set` nên gán bằng object initializer (dòng 1) hay gán trực tiếp (dòng 2) đều được.
+--- EX 11.23 | code | t11b | Đồng hồ bấm giờ | 3 | x
+TASK:
+Class `BamGio` có field private đếm giây. Method `Tick(int giay)` cộng thêm giây, `Reset()` đặt về 0. Property chỉ đọc `HienThi` trả về dạng `mm:ss` (phút có thể vượt 59). Property `SoLanReset` đếm số lần reset, chỉ sửa được trong class.
+STARTER:
+var bg = new BamGio();
+bg.Tick(75);
+Console.WriteLine(bg.HienThi);
+bg.Tick(3600);
+Console.WriteLine(bg.HienThi);
+bg.Reset();
+bg.Tick(9);
+Console.WriteLine($"{bg.HienThi} (reset {bg.SoLanReset} lan)");
+EXPECT:
+01:15
+61:15
+00:09 (reset 1 lan)
+HINT:
+`public string HienThi => $"{giay / 60:D2}:{giay % 60:D2}";`
+SOL:
+var bg = new BamGio();
+bg.Tick(75);
+Console.WriteLine(bg.HienThi);
+bg.Tick(3600);
+Console.WriteLine(bg.HienThi);
+bg.Reset();
+bg.Tick(9);
+Console.WriteLine($"{bg.HienThi} (reset {bg.SoLanReset} lan)");
+
+class BamGio
+{
+    private int giay;
+    public int SoLanReset { get; private set; }
+    public string HienThi => $"{giay / 60:D2}:{giay % 60:D2}";
+
+    public void Tick(int soGiay)
+    {
+        giay += soGiay;
+    }
+
+    public void Reset()
+    {
+        giay = 0;
+        SoLanReset++;
+    }
+}
+
+=== LEVEL 12 | OOP nâng cao |
+--- EX 12.11 | code | t12a | Tài khoản tiết kiệm kế thừa | 2 | x
+TASK:
+Class `TaiKhoan` có `ChuTk`, `SoDu` (đọc công khai, `protected set`) và method `NapTien`. Class con `TaiKhoanTietKiem` thêm `LaiSuat` và method `TinhLai()` cộng lãi một năm vào số dư.
+STARTER:
+var tk = new TaiKhoanTietKiem("Hoa", 0.06m);
+tk.NapTien(20000000);
+tk.TinhLai();
+Console.WriteLine($"{tk.ChuTk}: {tk.SoDu:0}");
+EXPECT:
+Nap 20000000 -> so du 20000000
+Cong lai 1200000 -> so du 21200000
+Hoa: 21200000
+HINT:
+Constructor con gọi constructor cha: `public TaiKhoanTietKiem(string chu, decimal lai) : base(chu) { LaiSuat = lai; }`
+HINT:
+`protected set` cho phép class con sửa `SoDu`, còn code bên ngoài thì không.
+SOL:
+var tk = new TaiKhoanTietKiem("Hoa", 0.06m);
+tk.NapTien(20000000);
+tk.TinhLai();
+Console.WriteLine($"{tk.ChuTk}: {tk.SoDu:0}");
+
+class TaiKhoan
+{
+    public string ChuTk { get; }
+    public decimal SoDu { get; protected set; }
+
+    public TaiKhoan(string chuTk)
+    {
+        ChuTk = chuTk;
+    }
+
+    public void NapTien(decimal tien)
+    {
+        SoDu += tien;
+        Console.WriteLine($"Nap {tien:0} -> so du {SoDu:0}");
+    }
+}
+
+class TaiKhoanTietKiem : TaiKhoan
+{
+    public decimal LaiSuat { get; }
+
+    public TaiKhoanTietKiem(string chuTk, decimal laiSuat) : base(chuTk)
+    {
+        LaiSuat = laiSuat;
+    }
+
+    public void TinhLai()
+    {
+        decimal lai = SoDu * LaiSuat;
+        SoDu += lai;
+        Console.WriteLine($"Cong lai {lai:0} -> so du {SoDu:0}");
+    }
+}
+--- EX 12.12 | code | t12a | Gửi thông báo nhiều kênh | 2 | x
+TASK:
+Class cha `KenhThongBao` có method `virtual void Gui(string noiDung)`. Hai class con `Email` và `Sms` ghi đè: Email in kèm tiêu đề, Sms cắt nội dung còn tối đa 20 ký tự. Gửi cùng một nội dung qua mảng các kênh.
+EXPECT:
+[Thong bao] Don hang DH01 da duoc giao thanh cong
+[Email] Tieu de: Cap nhat don hang | Don hang DH01 da duoc giao thanh cong
+[SMS] Don hang DH01 da ...
+HINT:
+Trong `Sms.Gui`: `noiDung.Length > 20 ? noiDung.Substring(0, 17) + "..." : noiDung`.
+SOL:
+KenhThongBao[] kenh = { new KenhThongBao(), new Email(), new Sms() };
+foreach (var k in kenh)
+{
+    k.Gui("Don hang DH01 da duoc giao thanh cong");
+}
+
+class KenhThongBao
+{
+    public virtual void Gui(string noiDung) => Console.WriteLine($"[Thong bao] {noiDung}");
+}
+
+class Email : KenhThongBao
+{
+    public override void Gui(string noiDung) => Console.WriteLine($"[Email] Tieu de: Cap nhat don hang | {noiDung}");
+}
+
+class Sms : KenhThongBao
+{
+    public override void Gui(string noiDung)
+    {
+        string ngan = noiDung.Length > 20 ? noiDung.Substring(0, 17) + "..." : noiDung;
+        Console.WriteLine($"[SMS] {ngan}");
+    }
+}
+--- EX 12.13 | code | t12a | Mở rộng mô tả bằng base | 2 | x
+TASK:
+Class `XeCo` có `virtual string MoTa()` trả về hãng và năm. Class `XeDien : XeCo` ghi đè `MoTa()` bằng cách **gọi lại** `base.MoTa()` rồi nối thêm dung lượng pin.
+EXPECT:
+VinFast 2024
+VinFast 2025, pin 87 kWh
+HINT:
+`public override string MoTa() => base.MoTa() + $", pin {Pin} kWh";`
+SOL:
+XeCo a = new XeCo("VinFast", 2024);
+XeCo b = new XeDien("VinFast", 2025, 87);
+Console.WriteLine(a.MoTa());
+Console.WriteLine(b.MoTa());
+
+class XeCo
+{
+    public string Hang { get; }
+    public int Nam { get; }
+
+    public XeCo(string hang, int nam)
+    {
+        Hang = hang;
+        Nam = nam;
+    }
+
+    public virtual string MoTa() => $"{Hang} {Nam}";
+}
+
+class XeDien : XeCo
+{
+    public int Pin { get; }
+
+    public XeDien(string hang, int nam, int pin) : base(hang, nam)
+    {
+        Pin = pin;
+    }
+
+    public override string MoTa() => base.MoTa() + $", pin {Pin} kWh";
+}
+--- EX 12.14 | read | t12a | Đọc code: lớp giữa không ghi đè | 3 | x
+Q:
+Chương trình in ra dòng nào?
+CODE:
+Cha[] ds = { new Cha(), new Con(), new Chau() };
+foreach (Cha x in ds) Console.Write(x.Ten() + " ");
+
+class Cha
+{
+    public virtual string Ten() => "Cha";
+}
+class Con : Cha
+{
+}
+class Chau : Con
+{
+    public override string Ten() => "Chau";
+}
+OPT: Cha Con Chau
+OPT: Cha Cha Chau
+OPT: Cha Cha Cha
+OPT: Báo lỗi vì Con không ghi đè Ten()
+ANS: 2
+WHY:
+`Con` không ghi đè nên dùng lại `Ten()` của `Cha`. `Chau` kế thừa `Con` (gián tiếp từ `Cha`) và vẫn ghi đè được vì phương thức gốc là `virtual`. Đa hình chọn phiên bản theo đối tượng thật: Cha, Cha, Chau.
+--- EX 12.15 | code | t12a | Lương theo vai trò dùng protected | 2 | x
+TASK:
+Class `NhanVien` có field `protected decimal luongCoBan` và `virtual decimal TinhLuong()` trả về lương cơ bản. `TruongNhom` cộng thêm phụ cấp 3 000 000; `ThucTapSinh` chỉ nhận 60% lương cơ bản. In lương từng người và tổng quỹ lương.
+EXPECT:
+An: 12000000
+Binh: 15000000
+Chi: 7200000
+Tong quy luong: 34200000
+HINT:
+Class con dùng trực tiếp `luongCoBan` nhờ `protected`: `public override decimal TinhLuong() => luongCoBan * 0.6m;`
+SOL:
+NhanVien[] ds =
+{
+    new NhanVien("An", 12000000),
+    new TruongNhom("Binh", 12000000),
+    new ThucTapSinh("Chi", 12000000)
+};
+decimal tong = 0;
+foreach (var nv in ds)
+{
+    Console.WriteLine($"{nv.Ten}: {nv.TinhLuong():0}");
+    tong += nv.TinhLuong();
+}
+Console.WriteLine($"Tong quy luong: {tong:0}");
+
+class NhanVien
+{
+    public string Ten { get; }
+    protected decimal luongCoBan;
+
+    public NhanVien(string ten, decimal luongCoBan)
+    {
+        Ten = ten;
+        this.luongCoBan = luongCoBan;
+    }
+
+    public virtual decimal TinhLuong() => luongCoBan;
+}
+
+class TruongNhom : NhanVien
+{
+    public TruongNhom(string ten, decimal luong) : base(ten, luong) { }
+    public override decimal TinhLuong() => luongCoBan + 3000000;
+}
+
+class ThucTapSinh : NhanVien
+{
+    public ThucTapSinh(string ten, decimal luong) : base(ten, luong) { }
+    public override decimal TinhLuong() => luongCoBan * 0.6m;
+}
+--- EX 12.16 | code | t12a | Ghi đè ToString | 2 | x
+TASK:
+Class `Phim` ghi đè `ToString()` để in đẹp; class con `PhimBo : Phim` có thêm số tập và ghi đè `ToString()` dùng lại `base.ToString()`. In cả danh sách bằng `Console.WriteLine(p)`.
+EXPECT:
+Mai (2024, 131 phut)
+Gap lai chi bau (2024, 45 phut) - 30 tap
+Lat mat 7 (2024, 138 phut)
+HINT:
+`public override string ToString() => $"{Ten} ({Nam}, {ThoiLuong} phut)";`
+SOL:
+var ds = new List<Phim>
+{
+    new Phim("Mai", 2024, 131),
+    new PhimBo("Gap lai chi bau", 2024, 45, 30),
+    new Phim("Lat mat 7", 2024, 138)
+};
+foreach (var p in ds) Console.WriteLine(p);
+
+class Phim
+{
+    public string Ten { get; }
+    public int Nam { get; }
+    public int ThoiLuong { get; }
+
+    public Phim(string ten, int nam, int thoiLuong)
+    {
+        Ten = ten;
+        Nam = nam;
+        ThoiLuong = thoiLuong;
+    }
+
+    public override string ToString() => $"{Ten} ({Nam}, {ThoiLuong} phut)";
+}
+
+class PhimBo : Phim
+{
+    public int SoTap { get; }
+
+    public PhimBo(string ten, int nam, int thoiLuong, int soTap) : base(ten, nam, thoiLuong)
+    {
+        SoTap = soTap;
+    }
+
+    public override string ToString() => base.ToString() + $" - {SoTap} tap";
+}
+--- EX 12.17 | code | t12a | Thực đơn có món đặc biệt | 3 | x
+TASK:
+Class `Mon` có `Ten`, `Gia` và `virtual decimal GiaBan(int soLuong)` = giá × số lượng. `DoUong` cộng thêm 5000 mỗi ly nếu size `L`. `MonCombo` giảm 15% tổng. Tính hóa đơn cho danh sách gọi món.
+EXPECT:
+Pho bo x2: 90000
+Tra dao (L) x3: 120000
+Combo gia dinh x1: 255000
+Tong: 465000
+HINT:
+Lưu danh sách các cặp (món, số lượng) bằng hai mảng song song: `Mon[] mon` và `int[] sl`.
+HINT:
+`DoUong` ghi đè: `base.GiaBan(soLuong) + (Size == "L" ? 5000 * soLuong : 0)`.
+SOL:
+Mon[] mon = { new Mon("Pho bo", 45000), new DoUong("Tra dao", 35000, "L"), new MonCombo("Combo gia dinh", 300000) };
+int[] sl = { 2, 3, 1 };
+decimal tong = 0;
+for (int i = 0; i < mon.Length; i++)
+{
+    decimal tien = mon[i].GiaBan(sl[i]);
+    Console.WriteLine($"{mon[i].TenHienThi()} x{sl[i]}: {tien:0}");
+    tong += tien;
+}
+Console.WriteLine($"Tong: {tong:0}");
+
+class Mon
+{
+    public string Ten { get; }
+    public decimal Gia { get; }
+
+    public Mon(string ten, decimal gia)
+    {
+        Ten = ten;
+        Gia = gia;
+    }
+
+    public virtual string TenHienThi() => Ten;
+    public virtual decimal GiaBan(int soLuong) => Gia * soLuong;
+}
+
+class DoUong : Mon
+{
+    public string Size { get; }
+
+    public DoUong(string ten, decimal gia, string size) : base(ten, gia)
+    {
+        Size = size;
+    }
+
+    public override string TenHienThi() => $"{Ten} ({Size})";
+    public override decimal GiaBan(int soLuong) => base.GiaBan(soLuong) + (Size == "L" ? 5000 * soLuong : 0);
+}
+
+class MonCombo : Mon
+{
+    public MonCombo(string ten, decimal gia) : base(ten, gia) { }
+    public override decimal GiaBan(int soLuong) => base.GiaBan(soLuong) * 0.85m;
+}
+--- EX 12.18 | code | t12b | Phí gửi xe theo loại | 2 | x
+TASK:
+Abstract class `PhuongTien` có `BienSo` và abstract method `decimal PhiGui(int soGio)`. `XeMay`: 5000 mỗi lượt (không phụ thuộc giờ). `OTo`: 30000 cho 2 giờ đầu, mỗi giờ sau thêm 15000. In phí cho từng xe.
+EXPECT:
+59X1-234.56 gui 5 gio: 5000
+51G-888.88 gui 2 gio: 30000
+30A-123.45 gui 5 gio: 75000
+HINT:
+`OTo.PhiGui`: `soGio <= 2 ? 30000 : 30000 + (soGio - 2) * 15000`.
+SOL:
+PhuongTien[] xe = { new XeMay("59X1-234.56"), new OTo("51G-888.88"), new OTo("30A-123.45") };
+int[] gio = { 5, 2, 5 };
+for (int i = 0; i < xe.Length; i++)
+{
+    Console.WriteLine($"{xe[i].BienSo} gui {gio[i]} gio: {xe[i].PhiGui(gio[i])}");
+}
+
+abstract class PhuongTien
+{
+    public string BienSo { get; }
+    protected PhuongTien(string bienSo) { BienSo = bienSo; }
+    public abstract decimal PhiGui(int soGio);
+}
+
+class XeMay : PhuongTien
+{
+    public XeMay(string bienSo) : base(bienSo) { }
+    public override decimal PhiGui(int soGio) => 5000;
+}
+
+class OTo : PhuongTien
+{
+    public OTo(string bienSo) : base(bienSo) { }
+    public override decimal PhiGui(int soGio) => soGio <= 2 ? 30000 : 30000 + (soGio - 2) * 15000;
+}
+--- EX 12.19 | code | t12b | Thiết bị có nhiều khả năng | 2 | x
+TASK:
+Hai interface: `IBatTat` (`void Bat()`, `void Tat()`) và `IHenGio` (`void HenGio(int phut)`). `DenThongMinh` chỉ có `IBatTat`; `MayLanh` có cả hai. Duyệt danh sách `IBatTat`, bật từng thiết bị; thiết bị nào cũng là `IHenGio` thì hẹn tắt sau 30 phút.
+EXPECT:
+Den phong khach: bat
+May lanh phong ngu: bat
+May lanh phong ngu: hen tat sau 30 phut
+HINT:
+Kiểm tra một đối tượng có implement interface không: `if (tb is IHenGio h) h.HenGio(30);`
+SOL:
+var ds = new List<IBatTat> { new DenThongMinh("Den phong khach"), new MayLanh("May lanh phong ngu") };
+foreach (var tb in ds)
+{
+    tb.Bat();
+    if (tb is IHenGio h) h.HenGio(30);
+}
+
+interface IBatTat
+{
+    void Bat();
+    void Tat();
+}
+
+interface IHenGio
+{
+    void HenGio(int phut);
+}
+
+class DenThongMinh : IBatTat
+{
+    private string ten;
+    public DenThongMinh(string ten) { this.ten = ten; }
+    public void Bat() => Console.WriteLine($"{ten}: bat");
+    public void Tat() => Console.WriteLine($"{ten}: tat");
+}
+
+class MayLanh : IBatTat, IHenGio
+{
+    private string ten;
+    public MayLanh(string ten) { this.ten = ten; }
+    public void Bat() => Console.WriteLine($"{ten}: bat");
+    public void Tat() => Console.WriteLine($"{ten}: tat");
+    public void HenGio(int phut) => Console.WriteLine($"{ten}: hen tat sau {phut} phut");
+}
+--- EX 12.20 | code | t12b | Hàm nhận interface | 2 | x
+TASK:
+Interface `ICoGia` có property `decimal Gia { get; }` và `string Ten { get; }`. Hai class rất khác nhau là `Sach` và `KhoaHoc` đều implement nó. Viết **một** hàm `static decimal TongTien(List<ICoGia> gio)` tính tổng giỏ hàng chứa cả sách lẫn khóa học.
+EXPECT:
+Sach Clean Code: 350000
+Khoa hoc C# co ban: 1200000
+Sach Refactoring: 420000
+Tong gio hang: 1970000
+HINT:
+Hàm chỉ cần biết đối tượng "có giá", không cần biết nó là sách hay khóa học.
+SOL:
+var gio = new List<ICoGia> { new Sach("Clean Code", 350000), new KhoaHoc("C# co ban", 1200000), new Sach("Refactoring", 420000) };
+foreach (var mon in gio) Console.WriteLine($"{mon.Ten}: {mon.Gia}");
+Console.WriteLine($"Tong gio hang: {TongTien(gio)}");
+
+static decimal TongTien(List<ICoGia> gio)
+{
+    decimal tong = 0;
+    foreach (var mon in gio) tong += mon.Gia;
+    return tong;
+}
+
+interface ICoGia
+{
+    string Ten { get; }
+    decimal Gia { get; }
+}
+
+class Sach : ICoGia
+{
+    public string Ten { get; }
+    public decimal Gia { get; }
+    public Sach(string ten, decimal gia) { Ten = $"Sach {ten}"; Gia = gia; }
+}
+
+class KhoaHoc : ICoGia
+{
+    public string Ten { get; }
+    public decimal Gia { get; }
+    public KhoaHoc(string ten, decimal gia) { Ten = $"Khoa hoc {ten}"; Gia = gia; }
+}
+--- EX 12.21 | quiz | t12b | abstract class và new | 2 | x
+Q:
+Với `abstract class Hinh` có method `abstract double DienTich();` và `class Vuong : Hinh` đã ghi đè `DienTich`, dòng nào báo lỗi?
+CODE:
+Hinh a = new Vuong();        // (1)
+Vuong b = new Vuong();       // (2)
+Hinh c = new Hinh();         // (3)
+List<Hinh> ds = new();       // (4)
+OPT: (1)
+OPT: (2)
+OPT: (3)
+OPT: (4)
+ANS: 3
+WHY:
+Không thể `new` một abstract class vì nó còn method chưa có thân. Biến kiểu `Hinh` vẫn chứa được đối tượng `Vuong` (dòng 1), và danh sách `List<Hinh>` hoàn toàn hợp lệ (dòng 4).
+--- EX 12.22 | code | t12b | Quy trình pha đồ uống | 3 | x
+TASK:
+Abstract class `DoUong` có method **thường** `Pha()` gồm 3 bước cố định: `Dun nuoc`, gọi abstract method `ThemNguyenLieu()`, rồi `Rot ra ly <Ten>`. Hai class con `CaPhe` và `TraSua` chỉ cài đặt `ThemNguyenLieu()` và `Ten`.
+EXPECT:
+Dun nuoc
+Cho ca phe vao phin
+Them sua dac
+Rot ra ly Ca phe sua
+---
+Dun nuoc
+Ngam tra 5 phut
+Them sua va tran chau
+Rot ra ly Tra sua
+---
+HINT:
+`Ten` cũng có thể là abstract property: `public abstract string Ten { get; }`.
+HINT:
+Mẫu này gọi là **template method**: class cha giữ khung quy trình, class con điền các bước riêng.
+SOL:
+DoUong[] ds = { new CaPhe(), new TraSua() };
+foreach (var d in ds)
+{
+    d.Pha();
+    Console.WriteLine("---");
+}
+
+abstract class DoUong
+{
+    public abstract string Ten { get; }
+    protected abstract void ThemNguyenLieu();
+
+    public void Pha()
+    {
+        Console.WriteLine("Dun nuoc");
+        ThemNguyenLieu();
+        Console.WriteLine($"Rot ra ly {Ten}");
+    }
+}
+
+class CaPhe : DoUong
+{
+    public override string Ten => "Ca phe sua";
+    protected override void ThemNguyenLieu()
+    {
+        Console.WriteLine("Cho ca phe vao phin");
+        Console.WriteLine("Them sua dac");
+    }
+}
+
+class TraSua : DoUong
+{
+    public override string Ten => "Tra sua";
+    protected override void ThemNguyenLieu()
+    {
+        Console.WriteLine("Ngam tra 5 phut");
+        Console.WriteLine("Them sua va tran chau");
+    }
+}
+--- EX 12.23 | code | t12b | Nhiều cách thanh toán | 3 | x
+TASK:
+Interface `IThanhToan` có `string Ten { get; }` và `decimal Phi(decimal soTien)`. Ba cách: `TienMat` (phí 0), `The` (phí 1.5%), `ViDienTu` (phí 2000 cố định, miễn phí từ 500 000 trở lên). Với đơn 400 000, in phí và tổng phải trả của từng cách, rồi in cách rẻ nhất.
+EXPECT:
+Tien mat: phi 0, tong 400000
+The tin dung: phi 6000, tong 406000
+Vi dien tu: phi 2000, tong 402000
+Re nhat: Tien mat
+HINT:
+Lưu các cách vào `List<IThanhToan>`. Tìm rẻ nhất bằng vòng lặp so sánh `Phi(don)`.
+HINT:
+In phí không có phần lẻ: `{phi:0}`.
+SOL:
+decimal don = 400000;
+var cach = new List<IThanhToan> { new TienMat(), new The(), new ViDienTu() };
+IThanhToan reNhat = cach[0];
+foreach (var c in cach)
+{
+    decimal phi = c.Phi(don);
+    Console.WriteLine($"{c.Ten}: phi {phi:0}, tong {don + phi:0}");
+    if (phi < reNhat.Phi(don)) reNhat = c;
+}
+Console.WriteLine($"Re nhat: {reNhat.Ten}");
+
+interface IThanhToan
+{
+    string Ten { get; }
+    decimal Phi(decimal soTien);
+}
+
+class TienMat : IThanhToan
+{
+    public string Ten => "Tien mat";
+    public decimal Phi(decimal soTien) => 0;
+}
+
+class The : IThanhToan
+{
+    public string Ten => "The tin dung";
+    public decimal Phi(decimal soTien) => soTien * 0.015m;
+}
+
+class ViDienTu : IThanhToan
+{
+    public string Ten => "Vi dien tu";
+    public decimal Phi(decimal soTien) => soTien >= 500000 ? 0 : 2000;
+}
