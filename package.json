@@ -1,0 +1,9 @@
+{
+  "name": "luyen-csharp",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard tu hoc C#. Web tinh; chi co api/sync.js chay tren Vercel Functions de dong bo tien do.",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
