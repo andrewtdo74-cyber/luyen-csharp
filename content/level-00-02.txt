@@ -60,6 +60,7 @@ Vào menu **Help → Manage Licenses...**, chọn **Non-Commercial use**, đăng
 Đây là chặn từ phía công ty, không phải lỗi của bạn. Hãy cài trên máy cá nhân. Dashboard vẫn mở được trên mọi máy; tiến độ chuyển qua lại bằng nút Xuất / Nhập ở tab Thống kê.
 :::
 --- LESSON s0c | Tạo project đầu tiên
+VIDEO: https://youtu.be/p-SSVywcxSc
 ## Mục tiêu
 Tạo một **project** — thư mục chứa chương trình của bạn — và tìm được file `Program.cs`, nơi bạn sẽ viết code.
 
