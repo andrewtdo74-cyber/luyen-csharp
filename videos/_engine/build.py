@@ -10,7 +10,7 @@ import html, json, os, re, shutil, subprocess, sys, unicodedata, importlib.util
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../videos
 HOME = os.path.dirname(ROOT)
 TEMPLATE = os.path.join(ROOT, "bai-1-3-ky-tu-dac-biet-trong-chuoi")
-FFPROBE = r"C:\Users\MSI\.claude\skills\motion-studio\node_modules\@ffprobe-installer\win32-x64\ffprobe.exe"
+FFPROBE = os.environ.get("FFPROBE") or os.path.expanduser(r"~\.claude\skills\motion-studio\node_modules\@ffprobe-installer\win32-x64\ffprobe.exe")
 
 # ---------------------------------------------------------------- utils
 def esc(s):
