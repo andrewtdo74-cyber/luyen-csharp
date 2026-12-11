@@ -1,0 +1,1865 @@
+=== LEVEL 13 | Exception & file |
+--- EX 13.13 | code | t13a | Cộng các số hợp lệ | 1 | x
+TASK:
+Mảng chuỗi lấy từ một form có cả dữ liệu sai. Dùng `int.Parse` trong `try/catch (FormatException)` để cộng các số hợp lệ, in ra giá trị nào bị bỏ qua.
+STARTER:
+string[] duLieu = { "12", "abc", "7", "3.5", "20" };
+EXPECT:
+Bo qua: abc
+Bo qua: 3.5
+Tong hop le: 39
+So gia tri loi: 2
+HINT:
+Đặt `try/catch` **bên trong** vòng lặp để một giá trị lỗi không làm dừng cả vòng.
+SOL:
+string[] duLieu = { "12", "abc", "7", "3.5", "20" };
+int tong = 0, loi = 0;
+foreach (string s in duLieu)
+{
+    try
+    {
+        tong += int.Parse(s);
+    }
+    catch (FormatException)
+    {
+        Console.WriteLine($"Bo qua: {s}");
+        loi++;
+    }
+}
+Console.WriteLine($"Tong hop le: {tong}");
+Console.WriteLine($"So gia tri loi: {loi}");
+--- EX 13.14 | code | t13a | Nhiều loại lỗi, nhiều catch | 2 | x
+TASK:
+Hàm `ChiaPhanTu(int viTri, int soChia)` trả về `mang[viTri] / soChia`. Gọi hàm với các cặp thử nghiệm, mỗi loại lỗi in một thông báo riêng bằng các `catch` khác nhau.
+STARTER:
+int[] mang = { 40, 25, 18 };
+int[,] thu = { { 0, 4 }, { 5, 2 }, { 1, 0 }, { 2, 3 } };
+EXPECT:
+mang[0] / 4 = 10
+mang[5] / 2: vi tri khong ton tai
+mang[1] / 0: khong chia duoc cho 0
+mang[2] / 3 = 6
+HINT:
+`catch (IndexOutOfRangeException)` và `catch (DivideByZeroException)` đặt liên tiếp sau cùng một `try`.
+SOL:
+int[] mang = { 40, 25, 18 };
+int[,] thu = { { 0, 4 }, { 5, 2 }, { 1, 0 }, { 2, 3 } };
+for (int i = 0; i < thu.GetLength(0); i++)
+{
+    int viTri = thu[i, 0], soChia = thu[i, 1];
+    try
+    {
+        int kq = mang[viTri] / soChia;
+        Console.WriteLine($"mang[{viTri}] / {soChia} = {kq}");
+    }
+    catch (IndexOutOfRangeException)
+    {
+        Console.WriteLine($"mang[{viTri}] / {soChia}: vi tri khong ton tai");
+    }
+    catch (DivideByZeroException)
+    {
+        Console.WriteLine($"mang[{viTri}] / {soChia}: khong chia duoc cho 0");
+    }
+}
+--- EX 13.15 | code | t13a | Máy tính có báo lỗi | 2 | x
+TASK:
+Nhập hai số nguyên rồi chia. Bắt `FormatException` (nhập chữ) và `DivideByZeroException` riêng. Dù thế nào, khối `finally` luôn in `Ket thuc phep tinh`.
+EXPECT:
+So bi chia: [[10]]
+So chia: [[0]]
+Loi: khong chia duoc cho 0
+Ket thuc phep tinh
+HINT:
+Đặt cả hai lệnh đọc số và phép chia trong cùng một `try`.
+SOL:
+try
+{
+    Console.Write("So bi chia: ");
+    int a = int.Parse(Console.ReadLine());
+    Console.Write("So chia: ");
+    int b = int.Parse(Console.ReadLine());
+    Console.WriteLine($"Ket qua: {a / b}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Loi: phai nhap so nguyen");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Loi: khong chia duoc cho 0");
+}
+finally
+{
+    Console.WriteLine("Ket thuc phep tinh");
+}
+--- EX 13.16 | read | t13a | Đọc code: finally và return | 3 | x
+Q:
+Chương trình in ra gì, theo đúng thứ tự?
+CODE:
+Console.WriteLine(Thu("5"));
+Console.WriteLine(Thu("x"));
+
+static int Thu(string s)
+{
+    try
+    {
+        return int.Parse(s);
+    }
+    catch (FormatException)
+    {
+        return -1;
+    }
+    finally
+    {
+        Console.WriteLine("finally");
+    }
+}
+OPT: 5 / -1
+OPT: 5 / finally / -1 / finally
+OPT: finally / 5 / finally / -1
+OPT: finally / 5 / -1
+ANS: 3
+WHY:
+`finally` chạy **trước khi** hàm thật sự trả giá trị về, kể cả khi đã gặp `return`. Vì vậy mỗi lần gọi `Thu` in "finally" trước, rồi `WriteLine` ở ngoài mới in kết quả 5 hoặc -1.
+--- EX 13.17 | code | t13b | Điểm phải từ 0 đến 10 | 1 | x
+TASK:
+Class `BaiThi` có property `Diem`; setter ném `ArgumentOutOfRangeException` khi điểm ngoài khoảng 0–10. Thử gán các điểm trong mảng và in kết quả.
+STARTER:
+double[] thu = { 8.5, 11, -2, 10 };
+EXPECT:
+Gan 8.5: OK
+Gan 11: loi - Diem phai tu 0 den 10
+Gan -2: loi - Diem phai tu 0 den 10
+Gan 10: OK
+Diem cuoi cung: 10
+HINT:
+`throw new ArgumentOutOfRangeException(nameof(Diem), "Diem phai tu 0 den 10");` — in lỗi bằng `ex.Message` sẽ có thêm tên tham số, nên ở đây tự in thông báo cố định.
+SOL:
+double[] thu = { 8.5, 11, -2, 10 };
+var bt = new BaiThi();
+foreach (double d in thu)
+{
+    try
+    {
+        bt.Diem = d;
+        Console.WriteLine($"Gan {d}: OK");
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+        Console.WriteLine($"Gan {d}: loi - Diem phai tu 0 den 10");
+    }
+}
+Console.WriteLine($"Diem cuoi cung: {bt.Diem}");
+
+class BaiThi
+{
+    private double diem;
+    public double Diem
+    {
+        get => diem;
+        set
+        {
+            if (value < 0 || value > 10) throw new ArgumentOutOfRangeException(nameof(Diem), "Diem phai tu 0 den 10");
+            diem = value;
+        }
+    }
+}
+--- EX 13.18 | code | t13b | Lỗi riêng: hết hàng | 2 | x
+TASK:
+Tạo `HetHangException` có thêm property `MaHang` và `ConLai`. Method `Kho.Xuat(ma, soLuong)` ném lỗi này khi không đủ hàng. Code chính bắt lỗi và in thông tin từ property của lỗi.
+EXPECT:
+Xuat SP01 x3: con 2
+Khong du SP01: can 5, chi con 2
+Xuat SP02 x1: con 9
+HINT:
+Constructor lỗi gọi `base(message)` rồi gán `MaHang`, `ConLai`.
+HINT:
+`catch (HetHangException ex) { Console.WriteLine($"Khong du {ex.MaHang}: ..."); }`
+SOL:
+var kho = new Kho();
+string[] ma = { "SP01", "SP01", "SP02" };
+int[] sl = { 3, 5, 1 };
+for (int i = 0; i < ma.Length; i++)
+{
+    try
+    {
+        int con = kho.Xuat(ma[i], sl[i]);
+        Console.WriteLine($"Xuat {ma[i]} x{sl[i]}: con {con}");
+    }
+    catch (HetHangException ex)
+    {
+        Console.WriteLine($"Khong du {ex.MaHang}: can {sl[i]}, chi con {ex.ConLai}");
+    }
+}
+
+class HetHangException : Exception
+{
+    public string MaHang { get; }
+    public int ConLai { get; }
+
+    public HetHangException(string maHang, int conLai) : base($"Het hang {maHang}")
+    {
+        MaHang = maHang;
+        ConLai = conLai;
+    }
+}
+
+class Kho
+{
+    private Dictionary<string, int> ton = new() { ["SP01"] = 5, ["SP02"] = 10 };
+
+    public int Xuat(string ma, int soLuong)
+    {
+        if (ton[ma] < soLuong) throw new HetHangException(ma, ton[ma]);
+        ton[ma] -= soLuong;
+        return ton[ma];
+    }
+}
+--- EX 13.19 | fix | t13b | Sửa lỗi: thứ tự các catch | 2 | x
+TASK:
+Rider báo lỗi ở `catch (ArgumentException ex)`: "A previous catch clause already catches all exceptions of this or a super type". Sửa để chương trình chạy và in đúng thông báo riêng.
+STARTER:
+try
+{
+    KiemTraTen("");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Loi khac: {ex.Message}");
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"Ten sai: {ex.Message}");
+}
+
+static void KiemTraTen(string ten)
+{
+    if (ten == "") throw new ArgumentException("ten khong duoc rong");
+    Console.WriteLine($"Ten hop le: {ten}");
+}
+EXPECT:
+Ten sai: ten khong duoc rong
+HINT:
+`ArgumentException` là một loại `Exception`. `catch` nào tổng quát hơn phải đứng **sau**.
+SOL:
+try
+{
+    KiemTraTen("");
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"Ten sai: {ex.Message}");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Loi khac: {ex.Message}");
+}
+
+static void KiemTraTen(string ten)
+{
+    if (ten == "") throw new ArgumentException("ten khong duoc rong");
+    Console.WriteLine($"Ten hop le: {ten}");
+}
+--- EX 13.20 | code | t13c | Lưu danh sách đi chợ | 1 | x
+TASK:
+Ghi mảng món cần mua ra file `di-cho.txt` (mỗi món một dòng), thêm một món bằng `AppendAllText`, rồi đọc lại và in có số thứ tự.
+STARTER:
+string[] mon = { "Rau muong", "Trung ga", "Ca hoi" };
+EXPECT:
+1. Rau muong
+2. Trung ga
+3. Ca hoi
+4. Nuoc mam
+HINT:
+`File.WriteAllLines("di-cho.txt", mon);` rồi `File.AppendAllText("di-cho.txt", "Nuoc mam\n");`
+SOL:
+string[] mon = { "Rau muong", "Trung ga", "Ca hoi" };
+File.WriteAllLines("di-cho.txt", mon);
+File.AppendAllText("di-cho.txt", "Nuoc mam\n");
+string[] doc = File.ReadAllLines("di-cho.txt");
+for (int i = 0; i < doc.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {doc[i]}");
+}
+--- EX 13.21 | code | t13c | Lọc dòng lỗi trong file log | 2 | x
+TASK:
+Code khởi đầu ghi sẵn file log. Đọc file, in các dòng chứa `ERROR` và thống kê số dòng mỗi mức (`INFO`, `WARN`, `ERROR`). Ghi các dòng lỗi ra file `loi.txt`, rồi in số dòng của file đó.
+STARTER:
+File.WriteAllLines("app.log", new[]
+{
+    "08:00 INFO Khoi dong",
+    "08:05 WARN Bo nho thap",
+    "08:07 ERROR Mat ket noi CSDL",
+    "08:10 INFO Thu ket noi lai",
+    "08:12 ERROR Het thoi gian cho",
+    "08:15 INFO Hoat dong binh thuong"
+});
+EXPECT:
+08:07 ERROR Mat ket noi CSDL
+08:12 ERROR Het thoi gian cho
+INFO: 3, WARN: 1, ERROR: 2
+loi.txt co 2 dong
+HINT:
+Mức của mỗi dòng là từ thứ hai: `dong.Split(' ')[1]`. Dùng `Dictionary<string, int>` hoặc 3 biến đếm.
+SOL:
+File.WriteAllLines("app.log", new[]
+{
+    "08:00 INFO Khoi dong",
+    "08:05 WARN Bo nho thap",
+    "08:07 ERROR Mat ket noi CSDL",
+    "08:10 INFO Thu ket noi lai",
+    "08:12 ERROR Het thoi gian cho",
+    "08:15 INFO Hoat dong binh thuong"
+});
+var dem = new Dictionary<string, int> { ["INFO"] = 0, ["WARN"] = 0, ["ERROR"] = 0 };
+var loi = new List<string>();
+foreach (string dong in File.ReadAllLines("app.log"))
+{
+    string muc = dong.Split(' ')[1];
+    dem[muc]++;
+    if (muc == "ERROR")
+    {
+        Console.WriteLine(dong);
+        loi.Add(dong);
+    }
+}
+Console.WriteLine($"INFO: {dem["INFO"]}, WARN: {dem["WARN"]}, ERROR: {dem["ERROR"]}");
+File.WriteAllLines("loi.txt", loi);
+Console.WriteLine($"loi.txt co {File.ReadAllLines("loi.txt").Length} dong");
+--- EX 13.22 | code | t13c | Từ file điểm ra file báo cáo | 3 | x
+TASK:
+File `diem.csv` có dạng `ten,diem1,diem2,diem3` (số thập phân dùng dấu chấm). Đọc file, tính điểm trung bình từng bạn (2 chữ số lẻ), ghi từng dòng `ten: tb` vào `bao-cao.txt` kèm dòng cuối là bạn cao nhất. Cuối cùng in nội dung `bao-cao.txt` ra màn hình.
+STARTER:
+File.WriteAllLines("diem.csv", new[] { "An,8,7.5,9", "Binh,6,6.5,7", "Chi,9.5,9,8.5" });
+EXPECT:
+An: 8.17
+Binh: 6.50
+Chi: 9.00
+Cao nhat: Chi
+HINT:
+Đọc số: `double.Parse(p[1], CultureInfo.InvariantCulture)` (cần `using System.Globalization;`). In 2 chữ số lẻ cũng nên dùng `tb.ToString("F2", CultureInfo.InvariantCulture)` để máy vùng Việt Nam không in dấu phẩy.
+HINT:
+Gom các dòng báo cáo vào `List<string>`, rồi `File.WriteAllLines` một lần. In lại bằng `File.ReadAllText`.
+SOL:
+using System.Globalization;
+
+File.WriteAllLines("diem.csv", new[] { "An,8,7.5,9", "Binh,6,6.5,7", "Chi,9.5,9,8.5" });
+var baoCao = new List<string>();
+string caoNhat = "";
+double max = -1;
+foreach (string dong in File.ReadAllLines("diem.csv"))
+{
+    string[] p = dong.Split(',');
+    double tong = 0;
+    for (int i = 1; i < p.Length; i++)
+    {
+        tong += double.Parse(p[i], CultureInfo.InvariantCulture);
+    }
+    double tb = tong / (p.Length - 1);
+    baoCao.Add($"{p[0]}: {tb.ToString("F2", CultureInfo.InvariantCulture)}");
+    if (tb > max)
+    {
+        max = tb;
+        caoNhat = p[0];
+    }
+}
+baoCao.Add($"Cao nhat: {caoNhat}");
+File.WriteAllLines("bao-cao.txt", baoCao);
+Console.Write(File.ReadAllText("bao-cao.txt"));
+--- EX 13.23 | code | t13d | Danh sách việc ra JSON | 1 | x
+TASK:
+Class `CongViec` có `Ten` (string) và `Xong` (bool). Tạo `List<CongViec>` 2 việc, đổi thành chuỗi JSON và in ra; sau đó đọc ngược chuỗi đó thành danh sách mới và in số việc chưa xong.
+EXPECT:
+[{"Ten":"Hoc C#","Xong":true},{"Ten":"Lam bai tap","Xong":false}]
+Chua xong: 1
+HINT:
+`JsonSerializer.Deserialize<List<CongViec>>(json)` trả về `List<CongViec>?` — dùng `!` hoặc `??` khi chắc chắn có dữ liệu.
+SOL:
+using System.Text.Json;
+
+var ds = new List<CongViec>
+{
+    new CongViec { Ten = "Hoc C#", Xong = true },
+    new CongViec { Ten = "Lam bai tap", Xong = false }
+};
+string json = JsonSerializer.Serialize(ds);
+Console.WriteLine(json);
+var docLai = JsonSerializer.Deserialize<List<CongViec>>(json) ?? new List<CongViec>();
+int chuaXong = 0;
+foreach (var cv in docLai)
+{
+    if (!cv.Xong) chuaXong++;
+}
+Console.WriteLine($"Chua xong: {chuaXong}");
+
+class CongViec
+{
+    public string Ten { get; set; } = "";
+    public bool Xong { get; set; }
+}
+--- EX 13.24 | code | t13d | File cài đặt JSON | 2 | x
+TASK:
+Class `CaiDat` có `CoChu` (int, mặc định 14), `CheDoToi` (bool), `NgonNgu` (string, mặc định `vi`). Lưu cài đặt mặc định ra `cai-dat.json`, đọc lại, bật chế độ tối và tăng cỡ chữ lên 2, lưu đè, rồi in nội dung file.
+EXPECT:
+Mac dinh: {"CoChu":14,"CheDoToi":false,"NgonNgu":"vi"}
+Sau khi sua: {"CoChu":16,"CheDoToi":true,"NgonNgu":"vi"}
+HINT:
+Quy trình: `Serialize` → `File.WriteAllText` → `File.ReadAllText` → `Deserialize` → sửa → lưu lại.
+SOL:
+using System.Text.Json;
+
+var macDinh = new CaiDat();
+File.WriteAllText("cai-dat.json", JsonSerializer.Serialize(macDinh));
+Console.WriteLine($"Mac dinh: {File.ReadAllText("cai-dat.json")}");
+var cd = JsonSerializer.Deserialize<CaiDat>(File.ReadAllText("cai-dat.json")) ?? new CaiDat();
+cd.CheDoToi = true;
+cd.CoChu += 2;
+File.WriteAllText("cai-dat.json", JsonSerializer.Serialize(cd));
+Console.WriteLine($"Sau khi sua: {File.ReadAllText("cai-dat.json")}");
+
+class CaiDat
+{
+    public int CoChu { get; set; } = 14;
+    public bool CheDoToi { get; set; }
+    public string NgonNgu { get; set; } = "vi";
+}
+--- EX 13.25 | code | t13d | Sổ ghi chú nhớ qua nhiều lần chạy | 3 | x
+TASK:
+Viết hàm `void ThemGhiChu(string noiDung)`: nếu `ghi-chu.json` có rồi thì nạp danh sách cũ, chưa có thì bắt đầu danh sách rỗng; thêm ghi chú mới (kèm số thứ tự `Id` tự tăng), lưu lại và in số ghi chú hiện có. Gọi hàm 3 lần để giả lập 3 lần chạy chương trình, rồi in toàn bộ ghi chú.
+STARTER:
+using System.Text.Json;
+
+if (File.Exists("ghi-chu.json")) File.Delete("ghi-chu.json");
+EXPECT:
+Da luu, hien co 1 ghi chu
+Da luu, hien co 2 ghi chu
+Da luu, hien co 3 ghi chu
+#1 Mua qua sinh nhat
+#2 Gui bao cao
+#3 Goi cho me
+HINT:
+`Id` mới = số ghi chú hiện có + 1.
+HINT:
+Viết thêm hàm `List<GhiChu> Nap()` dùng chung cho `ThemGhiChu` và phần in cuối chương trình.
+SOL:
+using System.Text.Json;
+
+if (File.Exists("ghi-chu.json")) File.Delete("ghi-chu.json");
+ThemGhiChu("Mua qua sinh nhat");
+ThemGhiChu("Gui bao cao");
+ThemGhiChu("Goi cho me");
+foreach (var g in Nap())
+{
+    Console.WriteLine($"#{g.Id} {g.NoiDung}");
+}
+
+static List<GhiChu> Nap()
+{
+    if (!File.Exists("ghi-chu.json")) return new List<GhiChu>();
+    return JsonSerializer.Deserialize<List<GhiChu>>(File.ReadAllText("ghi-chu.json")) ?? new List<GhiChu>();
+}
+
+static void ThemGhiChu(string noiDung)
+{
+    var ds = Nap();
+    ds.Add(new GhiChu { Id = ds.Count + 1, NoiDung = noiDung });
+    File.WriteAllText("ghi-chu.json", JsonSerializer.Serialize(ds));
+    Console.WriteLine($"Da luu, hien co {ds.Count} ghi chu");
+}
+
+class GhiChu
+{
+    public int Id { get; set; }
+    public string NoiDung { get; set; } = "";
+}
+
+=== LEVEL 14 | Delegate, lambda, LINQ |
+--- EX 14.15 | code | t14a | Func và Action đầu tiên | 1 | x
+TASK:
+Tạo `Func<int, int, int> nhan` trả về tích hai số và `Action<string, int> inKetQua` in theo mẫu. Dùng chúng cho 3 cặp số.
+EXPECT:
+3 x 4 = 12
+7 x 8 = 56
+12 x 12 = 144
+HINT:
+`Func<int, int, int> nhan = (a, b) => a * b;` — hai kiểu đầu là tham số, kiểu cuối là kết quả.
+SOL:
+Func<int, int, int> nhan = (a, b) => a * b;
+Action<string, int> inKetQua = (phepTinh, kq) => Console.WriteLine($"{phepTinh} = {kq}");
+int[,] cap = { { 3, 4 }, { 7, 8 }, { 12, 12 } };
+for (int i = 0; i < cap.GetLength(0); i++)
+{
+    int a = cap[i, 0], b = cap[i, 1];
+    inKetQua($"{a} x {b}", nhan(a, b));
+}
+--- EX 14.16 | code | t14a | Bảng phép tính bằng Dictionary | 2 | x
+TASK:
+Lưu 4 phép tính vào `Dictionary<string, Func<double, double, double>>` với khóa là ký hiệu `+ - * /`. Duyệt mảng biểu thức dạng `"a op b"`, tra phép tính theo ký hiệu và in kết quả; ký hiệu không có thì in `khong ho tro`.
+STARTER:
+string[] bieuThuc = { "6 + 4", "9 * 3", "7 / 2", "2 ^ 8" };
+EXPECT:
+6 + 4 = 10
+9 * 3 = 27
+7 / 2 = 3.5
+2 ^ 8: khong ho tro
+HINT:
+`var phep = new Dictionary<string, Func<double, double, double>> { ["+"] = (a, b) => a + b, ... };`
+HINT:
+Tách biểu thức: `string[] p = bt.Split(' ');` rồi `phep.TryGetValue(p[1], out var f)`.
+SOL:
+string[] bieuThuc = { "6 + 4", "9 * 3", "7 / 2", "2 ^ 8" };
+var phep = new Dictionary<string, Func<double, double, double>>
+{
+    ["+"] = (a, b) => a + b,
+    ["-"] = (a, b) => a - b,
+    ["*"] = (a, b) => a * b,
+    ["/"] = (a, b) => a / b
+};
+foreach (string bt in bieuThuc)
+{
+    string[] p = bt.Split(' ');
+    if (phep.TryGetValue(p[1], out var f))
+    {
+        Console.WriteLine($"{bt} = {f(double.Parse(p[0]), double.Parse(p[2]))}");
+    }
+    else
+    {
+        Console.WriteLine($"{bt}: khong ho tro");
+    }
+}
+--- EX 14.17 | code | t14a | Hàm tạo ra hàm | 3 | x
+TASK:
+Viết hàm `Func<double, double> TaoGiamGia(double phanTram)` trả về **một hàm** tính giá sau giảm. Tạo hai hàm giảm 10% và 25%, áp dụng cho cùng danh sách giá.
+STARTER:
+double[] gia = { 200000, 450000 };
+EXPECT:
+Giam 10%: 180000, 405000
+Giam 25%: 150000, 337500
+HINT:
+`return gia => gia * (100 - phanTram) / 100;` — lambda bên trong "nhớ" giá trị `phanTram` lúc được tạo.
+SOL:
+double[] gia = { 200000, 450000 };
+var giam10 = TaoGiamGia(10);
+var giam25 = TaoGiamGia(25);
+Console.WriteLine($"Giam 10%: {giam10(gia[0])}, {giam10(gia[1])}");
+Console.WriteLine($"Giam 25%: {giam25(gia[0])}, {giam25(gia[1])}");
+
+static Func<double, double> TaoGiamGia(double phanTram)
+{
+    return g => g * (100 - phanTram) / 100;
+}
+--- EX 14.18 | read | t14a | Đọc code: lambda nhớ biến | 3 | x
+Q:
+Chương trình in ra gì?
+CODE:
+int heSo = 2;
+Func<int, int> f = x => x * heSo;
+Console.Write(f(3) + " ");
+heSo = 10;
+Console.Write(f(3));
+OPT: 6 6
+OPT: 6 30
+OPT: 30 30
+OPT: Báo lỗi vì heSo bị đổi
+ANS: 2
+WHY:
+Lambda không chép giá trị `heSo` lúc tạo, mà **dùng chính biến đó** mỗi lần chạy. Lần gọi đầu `heSo` là 2 → 6; sau khi đổi thành 10, lần gọi sau ra 30.
+--- EX 14.19 | code | t14b | Lọc hàng còn kho, sắp theo giá | 1 | x
+TASK:
+Dùng LINQ lấy các sản phẩm **còn hàng** có giá dưới 500 000, sắp xếp giá tăng dần, in tên và giá.
+STARTER:
+var sp = new List<SanPham>
+{
+    new SanPham { Ten = "Chuot", Gia = 250000, Ton = 12 },
+    new SanPham { Ten = "Ban phim", Gia = 650000, Ton = 4 },
+    new SanPham { Ten = "Lot chuot", Gia = 90000, Ton = 0 },
+    new SanPham { Ten = "Tai nghe", Gia = 480000, Ton = 7 },
+    new SanPham { Ten = "Cap sac", Gia = 120000, Ton = 30 }
+};
+
+class SanPham
+{
+    public string Ten { get; set; } = "";
+    public decimal Gia { get; set; }
+    public int Ton { get; set; }
+}
+EXPECT:
+Cap sac: 120000
+Chuot: 250000
+Tai nghe: 480000
+HINT:
+`sp.Where(p => p.Ton > 0 && p.Gia < 500000).OrderBy(p => p.Gia)`
+SOL:
+var sp = new List<SanPham>
+{
+    new SanPham { Ten = "Chuot", Gia = 250000, Ton = 12 },
+    new SanPham { Ten = "Ban phim", Gia = 650000, Ton = 4 },
+    new SanPham { Ten = "Lot chuot", Gia = 90000, Ton = 0 },
+    new SanPham { Ten = "Tai nghe", Gia = 480000, Ton = 7 },
+    new SanPham { Ten = "Cap sac", Gia = 120000, Ton = 30 }
+};
+var ketQua = sp.Where(p => p.Ton > 0 && p.Gia < 500000).OrderBy(p => p.Gia);
+foreach (var p in ketQua)
+{
+    Console.WriteLine($"{p.Ten}: {p.Gia}");
+}
+
+class SanPham
+{
+    public string Ten { get; set; } = "";
+    public decimal Gia { get; set; }
+    public int Ton { get; set; }
+}
+--- EX 14.20 | code | t14b | Trả lời nhanh về lớp học | 2 | x
+TASK:
+Dùng LINQ trả lời 4 câu hỏi về danh sách điểm, mỗi câu **một dòng lệnh**: có ai dưới 5 không? tất cả có từ 3 trở lên không? có mấy bạn từ 8 trở lên? điểm trung bình (2 chữ số lẻ)?
+STARTER:
+var diem = new List<double> { 7.5, 4.5, 9, 8, 6.5, 8.5 };
+EXPECT:
+Co ban duoi 5: True
+Tat ca tu 3 tro len: True
+So ban tu 8 tro len: 3
+Trung binh: 7.33
+HINT:
+`Any`, `All` (giống `Any` nhưng hỏi "tất cả"), `Count(d => ...)`, `Average()`.
+SOL:
+var diem = new List<double> { 7.5, 4.5, 9, 8, 6.5, 8.5 };
+Console.WriteLine($"Co ban duoi 5: {diem.Any(d => d < 5)}");
+Console.WriteLine($"Tat ca tu 3 tro len: {diem.All(d => d >= 3)}");
+Console.WriteLine($"So ban tu 8 tro len: {diem.Count(d => d >= 8)}");
+Console.WriteLine($"Trung binh: {diem.Average():F2}");
+--- EX 14.21 | code | t14b | Tạo email từ họ tên | 2 | x
+TASK:
+Dùng `Select` biến danh sách họ tên thành email công ty: tên viết thường + chữ cái đầu của họ và tên đệm, đuôi `@congty.vn`. Ghép theo thứ tự: tên, rồi chữ đầu của họ, rồi chữ đầu tên đệm — ví dụ `Nguyen Van An` → `annv@congty.vn`. In danh sách đã sắp xếp.
+STARTER:
+var ten = new List<string> { "Nguyen Van An", "Tran Thi Binh", "Le Minh Chau" };
+EXPECT:
+annv@congty.vn
+binhtt@congty.vn
+chaulm@congty.vn
+HINT:
+Viết một hàm `static string TaoEmail(string hoTen)` rồi dùng `ten.Select(TaoEmail)` hoặc `ten.Select(t => TaoEmail(t))`.
+HINT:
+Trong hàm: `string[] p = hoTen.ToLower().Split(' ');` tên là `p[^1]` (phần tử cuối), chữ đầu các phần còn lại là `p[i][0]`.
+SOL:
+var ten = new List<string> { "Nguyen Van An", "Tran Thi Binh", "Le Minh Chau" };
+var email = ten.Select(TaoEmail).OrderBy(e => e).ToList();
+foreach (string e in email) Console.WriteLine(e);
+
+static string TaoEmail(string hoTen)
+{
+    string[] p = hoTen.ToLower().Split(' ');
+    string kq = p[p.Length - 1];
+    for (int i = 0; i < p.Length - 1; i++)
+    {
+        kq += p[i][0];
+    }
+    return kq + "@congty.vn";
+}
+--- EX 14.22 | fix | t14b | Sửa lỗi: trung bình của danh sách rỗng | 2 | x
+TASK:
+Khi không có đơn nào trên 1 000 000, `Average()` ném lỗi `Sequence contains no elements`. Sửa để in `Khong co don lon` thay vì sập, còn khi có đơn thì vẫn in trung bình.
+STARTER:
+var don = new List<decimal> { 250000, 480000, 730000 };
+var donLon = don.Where(d => d > 1000000).ToList();
+Console.WriteLine($"Trung binh don lon: {donLon.Average()}");
+Console.WriteLine($"Tong tat ca: {don.Sum()}");
+EXPECT:
+Khong co don lon
+Tong tat ca: 1460000
+HINT:
+Kiểm tra `donLon.Any()` (hoặc `Count > 0`) trước khi gọi `Average()`.
+SOL:
+var don = new List<decimal> { 250000, 480000, 730000 };
+var donLon = don.Where(d => d > 1000000).ToList();
+if (donLon.Any())
+{
+    Console.WriteLine($"Trung binh don lon: {donLon.Average()}");
+}
+else
+{
+    Console.WriteLine("Khong co don lon");
+}
+Console.WriteLine($"Tong tat ca: {don.Sum()}");
+--- EX 14.23 | code | t14b | Chia trang kết quả | 3 | x
+TASK:
+Hiển thị 11 bài viết, mỗi trang 4 bài. Viết hàm `List<string> LayTrang(List<string> ds, int trang, int moiTrang)` dùng `Skip` và `Take`. In tổng số trang rồi in từng trang.
+STARTER:
+var bai = Enumerable.Range(1, 11).Select(i => $"Bai {i}").ToList();
+EXPECT:
+Tong so trang: 3
+Trang 1: Bai 1, Bai 2, Bai 3, Bai 4
+Trang 2: Bai 5, Bai 6, Bai 7, Bai 8
+Trang 3: Bai 9, Bai 10, Bai 11
+HINT:
+`Skip((trang - 1) * moiTrang)` bỏ qua các bài của những trang trước, `Take(moiTrang)` lấy bài của trang này.
+HINT:
+Số trang làm tròn lên: `(ds.Count + moiTrang - 1) / moiTrang`.
+SOL:
+var bai = Enumerable.Range(1, 11).Select(i => $"Bai {i}").ToList();
+int moiTrang = 4;
+int soTrang = (bai.Count + moiTrang - 1) / moiTrang;
+Console.WriteLine($"Tong so trang: {soTrang}");
+for (int t = 1; t <= soTrang; t++)
+{
+    Console.WriteLine($"Trang {t}: {string.Join(", ", LayTrang(bai, t, moiTrang))}");
+}
+
+static List<string> LayTrang(List<string> ds, int trang, int moiTrang)
+{
+    return ds.Skip((trang - 1) * moiTrang).Take(moiTrang).ToList();
+}
+--- EX 14.24 | code | t14c | Doanh thu theo tháng | 2 | x
+TASK:
+Mỗi giao dịch có tháng và số tiền. Dùng `GroupBy` theo tháng, in tổng tiền và số giao dịch mỗi tháng (tháng tăng dần), rồi in tháng có doanh thu cao nhất.
+STARTER:
+var gd = new List<GiaoDich>
+{
+    new GiaoDich(1, 500), new GiaoDich(2, 300), new GiaoDich(1, 200),
+    new GiaoDich(3, 900), new GiaoDich(2, 450), new GiaoDich(3, 100)
+};
+
+class GiaoDich
+{
+    public int Thang { get; }
+    public int Tien { get; }
+    public GiaoDich(int thang, int tien) { Thang = thang; Tien = tien; }
+}
+EXPECT:
+Thang 1: 700 (2 giao dich)
+Thang 2: 750 (2 giao dich)
+Thang 3: 1000 (2 giao dich)
+Cao nhat: thang 3
+HINT:
+`gd.GroupBy(g => g.Thang).OrderBy(n => n.Key)`, mỗi nhóm dùng `n.Sum(g => g.Tien)` và `n.Count()`.
+HINT:
+Tháng cao nhất: `OrderByDescending(n => n.Sum(g => g.Tien)).First().Key`.
+SOL:
+var gd = new List<GiaoDich>
+{
+    new GiaoDich(1, 500), new GiaoDich(2, 300), new GiaoDich(1, 200),
+    new GiaoDich(3, 900), new GiaoDich(2, 450), new GiaoDich(3, 100)
+};
+var nhom = gd.GroupBy(g => g.Thang).OrderBy(n => n.Key).ToList();
+foreach (var n in nhom)
+{
+    Console.WriteLine($"Thang {n.Key}: {n.Sum(g => g.Tien)} ({n.Count()} giao dich)");
+}
+int thangMax = nhom.OrderByDescending(n => n.Sum(g => g.Tien)).First().Key;
+Console.WriteLine($"Cao nhat: thang {thangMax}");
+
+class GiaoDich
+{
+    public int Thang { get; }
+    public int Tien { get; }
+    public GiaoDich(int thang, int tien) { Thang = thang; Tien = tien; }
+}
+--- EX 14.25 | code | t14c | Nhóm từ theo độ dài | 2 | x
+TASK:
+Tách câu thành các từ (viết thường), nhóm theo **độ dài từ**. In các nhóm theo độ dài tăng dần, trong mỗi nhóm các từ không trùng và sắp xếp theo bảng chữ cái.
+STARTER:
+string cau = "Hoc lap trinh C# moi ngay se giup ban tien bo rat nhanh";
+EXPECT:
+2 ky tu: bo, c#, se
+3 ky tu: ban, hoc, lap, moi, rat
+4 ky tu: giup, ngay, tien
+5 ky tu: nhanh, trinh
+HINT:
+`cau.ToLower().Split(' ').GroupBy(t => t.Length).OrderBy(g => g.Key)`
+HINT:
+Trong mỗi nhóm: `g.Distinct().OrderBy(t => t)`.
+SOL:
+string cau = "Hoc lap trinh C# moi ngay se giup ban tien bo rat nhanh";
+var nhom = cau.ToLower().Split(' ').GroupBy(t => t.Length).OrderBy(g => g.Key);
+foreach (var g in nhom)
+{
+    Console.WriteLine($"{g.Key} ky tu: {string.Join(", ", g.Distinct().OrderBy(t => t))}");
+}
+--- EX 14.26 | read | t14c | Đọc code: Count chạy lúc nào? | 3 | x
+Q:
+Chương trình in ra gì?
+CODE:
+var so = new List<int> { 1, 5, 8 };
+var lon = so.Where(x => x > 3);
+var chot = lon.ToList();
+so.Add(10);
+so.Add(2);
+Console.WriteLine($"{lon.Count()} {chot.Count}");
+OPT: 2 2
+OPT: 3 2
+OPT: 3 3
+OPT: 4 2
+ANS: 2
+WHY:
+`lon` chỉ là **công thức**, chưa chạy. Khi gọi `lon.Count()`, công thức mới chạy trên danh sách lúc đó (1, 5, 8, 10, 2) → 3 số lớn hơn 3. `chot` đã được `ToList()` "chụp" từ trước khi thêm, nên vẫn chỉ có 2 phần tử.
+--- EX 14.27 | code | t14c | Báo cáo điểm theo lớp | 3 | x
+TASK:
+Gom học sinh theo lớp. Mỗi lớp in: sĩ số, điểm trung bình (1 chữ số lẻ), học sinh cao điểm nhất. Sắp xếp các lớp theo điểm trung bình **giảm dần**.
+STARTER:
+var hs = new List<HocSinh>
+{
+    new HocSinh("An", "10A", 8.0), new HocSinh("Binh", "10B", 6.5),
+    new HocSinh("Chi", "10A", 9.0), new HocSinh("Dung", "10C", 7.0),
+    new HocSinh("Giang", "10B", 9.5), new HocSinh("Hai", "10A", 7.0),
+    new HocSinh("Khoa", "10C", 8.0)
+};
+
+class HocSinh
+{
+    public string Ten { get; }
+    public string Lop { get; }
+    public double Diem { get; }
+    public HocSinh(string ten, string lop, double diem) { Ten = ten; Lop = lop; Diem = diem; }
+}
+EXPECT:
+10A: 3 hoc sinh, TB 8.0, gioi nhat Chi
+10B: 2 hoc sinh, TB 8.0, gioi nhat Giang
+10C: 2 hoc sinh, TB 7.5, gioi nhat Khoa
+HINT:
+`hs.GroupBy(h => h.Lop).OrderByDescending(g => g.Average(h => h.Diem)).ThenBy(g => g.Key)` — `ThenBy` xếp theo tên lớp khi trung bình bằng nhau.
+HINT:
+Học sinh cao nhất của nhóm: `g.OrderByDescending(h => h.Diem).First().Ten`.
+SOL:
+var hs = new List<HocSinh>
+{
+    new HocSinh("An", "10A", 8.0), new HocSinh("Binh", "10B", 6.5),
+    new HocSinh("Chi", "10A", 9.0), new HocSinh("Dung", "10C", 7.0),
+    new HocSinh("Giang", "10B", 9.5), new HocSinh("Hai", "10A", 7.0),
+    new HocSinh("Khoa", "10C", 8.0)
+};
+var lop = hs.GroupBy(h => h.Lop)
+    .OrderByDescending(g => g.Average(h => h.Diem))
+    .ThenBy(g => g.Key);
+foreach (var g in lop)
+{
+    string gioi = g.OrderByDescending(h => h.Diem).First().Ten;
+    Console.WriteLine($"{g.Key}: {g.Count()} hoc sinh, TB {g.Average(h => h.Diem):F1}, gioi nhat {gioi}");
+}
+
+class HocSinh
+{
+    public string Ten { get; }
+    public string Lop { get; }
+    public double Diem { get; }
+    public HocSinh(string ten, string lop, double diem) { Ten = ten; Lop = lop; Diem = diem; }
+}
+
+=== LEVEL 15 | Kiểu dữ liệu nâng cao |
+--- EX 15.11 | code | t15a | Mức độ ưu tiên công việc | 1 | x
+TASK:
+Tạo `enum UuTien { Thap, TrungBinh, Cao, KhanCap }`. Mỗi công việc có tên và mức ưu tiên. In danh sách sắp xếp từ ưu tiên **cao nhất** xuống, kèm số tương ứng của enum.
+STARTER:
+var viec = new List<(string Ten, UuTien Muc)>
+{
+    ("Tra loi email", UuTien.Thap),
+    ("Sua loi dang nhap", UuTien.KhanCap),
+    ("Viet bao cao", UuTien.TrungBinh),
+    ("Hop khach hang", UuTien.Cao)
+};
+
+enum UuTien { Thap, TrungBinh, Cao, KhanCap }
+EXPECT:
+[3] KhanCap: Sua loi dang nhap
+[2] Cao: Hop khach hang
+[1] TrungBinh: Viet bao cao
+[0] Thap: Tra loi email
+HINT:
+Enum so sánh được như số: `viec.OrderByDescending(v => v.Muc)`. Lấy số: `(int)v.Muc`.
+SOL:
+var viec = new List<(string Ten, UuTien Muc)>
+{
+    ("Tra loi email", UuTien.Thap),
+    ("Sua loi dang nhap", UuTien.KhanCap),
+    ("Viet bao cao", UuTien.TrungBinh),
+    ("Hop khach hang", UuTien.Cao)
+};
+foreach (var v in viec.OrderByDescending(v => v.Muc))
+{
+    Console.WriteLine($"[{(int)v.Muc}] {v.Muc}: {v.Ten}");
+}
+
+enum UuTien { Thap, TrungBinh, Cao, KhanCap }
+--- EX 15.12 | code | t15a | Đếm đơn theo trạng thái | 2 | x
+TASK:
+Dùng `Enum.GetValues<TrangThai>()` duyệt **mọi** trạng thái (kể cả trạng thái không có đơn nào) và in số đơn ở mỗi trạng thái. Sau đó chuyển mọi đơn `ChoXuLy` sang `DangGiao` và in lại số đơn đang giao.
+STARTER:
+var don = new List<TrangThai>
+{
+    TrangThai.ChoXuLy, TrangThai.DangGiao, TrangThai.ChoXuLy,
+    TrangThai.DaGiao, TrangThai.ChoXuLy, TrangThai.DaGiao
+};
+
+enum TrangThai { ChoXuLy, DangGiao, DaGiao, DaHuy }
+EXPECT:
+ChoXuLy: 3
+DangGiao: 1
+DaGiao: 2
+DaHuy: 0
+Sau khi xu ly, DangGiao: 4
+HINT:
+`foreach (var t in Enum.GetValues<TrangThai>()) Console.WriteLine($"{t}: {don.Count(d => d == t)}");`
+HINT:
+Sửa phần tử trong List cần vòng `for` theo chỉ số: `if (don[i] == TrangThai.ChoXuLy) don[i] = TrangThai.DangGiao;`
+SOL:
+var don = new List<TrangThai>
+{
+    TrangThai.ChoXuLy, TrangThai.DangGiao, TrangThai.ChoXuLy,
+    TrangThai.DaGiao, TrangThai.ChoXuLy, TrangThai.DaGiao
+};
+foreach (var t in Enum.GetValues<TrangThai>())
+{
+    Console.WriteLine($"{t}: {don.Count(d => d == t)}");
+}
+for (int i = 0; i < don.Count; i++)
+{
+    if (don[i] == TrangThai.ChoXuLy) don[i] = TrangThai.DangGiao;
+}
+Console.WriteLine($"Sau khi xu ly, DangGiao: {don.Count(d => d == TrangThai.DangGiao)}");
+
+enum TrangThai { ChoXuLy, DangGiao, DaGiao, DaHuy }
+--- EX 15.13 | code | t15a | Struct véc-tơ | 2 | x
+TASK:
+Tạo `struct VecTo` có `X`, `Y`, method `Cong(VecTo khac)` trả về véc-tơ mới và `double DoDai()`. Chứng minh struct là kiểu giá trị: gán `b = a`, sửa `b.X`, rồi in cả hai.
+EXPECT:
+a + b = (4, 6)
+Do dai cua (3, 4) = 5
+a = (1, 2), b = (99, 2)
+HINT:
+Ghi đè `ToString()` trong struct: `public override string ToString() => $"({X}, {Y})";`
+SOL:
+var a = new VecTo(1, 2);
+var b = new VecTo(3, 4);
+Console.WriteLine($"a + b = {a.Cong(b)}");
+Console.WriteLine($"Do dai cua {b} = {b.DoDai()}");
+b = a;
+b.X = 99;
+Console.WriteLine($"a = {a}, b = {b}");
+
+struct VecTo
+{
+    public int X;
+    public int Y;
+
+    public VecTo(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public VecTo Cong(VecTo khac) => new VecTo(X + khac.X, Y + khac.Y);
+    public double DoDai() => Math.Sqrt(X * X + Y * Y);
+    public override string ToString() => $"({X}, {Y})";
+}
+--- EX 15.14 | read | t15a | Đọc code: struct trong mảng | 3 | x
+Q:
+Chương trình in ra gì?
+CODE:
+var ds = new Diem[2];
+var tam = ds[0];
+tam.X = 5;
+ds[1].X = 7;
+Console.WriteLine($"{ds[0].X} {ds[1].X} {tam.X}");
+
+struct Diem { public int X; }
+OPT: 5 7 5
+OPT: 0 7 5
+OPT: 0 0 5
+OPT: Báo lỗi vì mảng chưa có phần tử
+ANS: 2
+WHY:
+Mảng struct được tạo sẵn các phần tử có giá trị mặc định (X = 0). `var tam = ds[0];` **sao chép** phần tử ra biến riêng, sửa `tam` không ảnh hưởng mảng. Còn `ds[1].X = 7` sửa trực tiếp phần tử trong mảng.
+--- EX 15.15 | code | t15b | Record và with | 1 | x
+TASK:
+Khai báo `record Ve(string Phim, string Ghe, decimal Gia);`. Tạo một vé, dùng `with` tạo vé thứ hai chỉ khác ghế, và vé thứ ba giống vé hai nhưng giá giảm còn 70 000. In cả ba và so sánh vé 1 với một vé tạo mới cùng dữ liệu.
+EXPECT:
+Ve { Phim = Dune, Ghe = F7, Gia = 90000 }
+Ve { Phim = Dune, Ghe = F8, Gia = 90000 }
+Ve { Phim = Dune, Ghe = F8, Gia = 70000 }
+Ve 1 bang ve moi cung du lieu: True
+HINT:
+`var v2 = v1 with { Ghe = "F8" };`
+SOL:
+var v1 = new Ve("Dune", "F7", 90000);
+var v2 = v1 with { Ghe = "F8" };
+var v3 = v2 with { Gia = 70000 };
+Console.WriteLine(v1);
+Console.WriteLine(v2);
+Console.WriteLine(v3);
+Console.WriteLine($"Ve 1 bang ve moi cung du lieu: {v1 == new Ve("Dune", "F7", 90000)}");
+
+record Ve(string Phim, string Ghe, decimal Gia);
+--- EX 15.16 | code | t15b | Loại trùng nhờ record | 2 | x
+TASK:
+Danh sách đăng ký có những dòng trùng hệt nhau. Vì record so sánh bằng giá trị, chỉ cần đưa vào `HashSet<DangKy>` là loại được trùng. In số đăng ký trước và sau, rồi in danh sách sau khi loại trùng theo thứ tự thêm vào.
+STARTER:
+var ds = new List<DangKy>
+{
+    new DangKy("An", "Python"), new DangKy("Binh", "C#"),
+    new DangKy("An", "Python"), new DangKy("An", "C#"),
+    new DangKy("Binh", "C#")
+};
+
+record DangKy(string Ten, string KhoaHoc);
+EXPECT:
+Truoc: 5, sau: 3
+An - Python
+Binh - C#
+An - C#
+HINT:
+Duyệt danh sách, `if (daCo.Add(dk)) ketQua.Add(dk);` — `HashSet.Add` trả về `false` khi phần tử đã có.
+SOL:
+var ds = new List<DangKy>
+{
+    new DangKy("An", "Python"), new DangKy("Binh", "C#"),
+    new DangKy("An", "Python"), new DangKy("An", "C#"),
+    new DangKy("Binh", "C#")
+};
+var daCo = new HashSet<DangKy>();
+var ketQua = new List<DangKy>();
+foreach (var dk in ds)
+{
+    if (daCo.Add(dk)) ketQua.Add(dk);
+}
+Console.WriteLine($"Truoc: {ds.Count}, sau: {ketQua.Count}");
+foreach (var dk in ketQua) Console.WriteLine($"{dk.Ten} - {dk.KhoaHoc}");
+
+record DangKy(string Ten, string KhoaHoc);
+--- EX 15.17 | code | t15b | Hoán đổi tổng quát | 2 | x
+TASK:
+Viết **một** hàm generic `void DoiCho<T>(ref T a, ref T b)` và dùng nó cho cả `int`, `string`, `double`.
+EXPECT:
+3 7 -> 7 3
+An Binh -> Binh An
+1.5 2.5 -> 2.5 1.5
+HINT:
+`T tam = a; a = b; b = tam;` — trình biên dịch tự suy ra `T` từ kiểu của biến truyền vào.
+SOL:
+int x = 3, y = 7;
+DoiCho(ref x, ref y);
+Console.WriteLine($"3 7 -> {x} {y}");
+string s1 = "An", s2 = "Binh";
+DoiCho(ref s1, ref s2);
+Console.WriteLine($"An Binh -> {s1} {s2}");
+double d1 = 1.5, d2 = 2.5;
+DoiCho(ref d1, ref d2);
+Console.WriteLine($"1.5 2.5 -> {d1} {d2}");
+
+static void DoiCho<T>(ref T a, ref T b)
+{
+    T tam = a;
+    a = b;
+    b = tam;
+}
+--- EX 15.18 | code | t15b | Tìm lớn nhất cho mọi kiểu | 2 | x
+TASK:
+Viết hàm generic `T LonNhat<T>(List<T> ds) where T : IComparable<T>` tự duyệt (không dùng `Max()`), dùng `CompareTo` để so sánh. Gọi cho danh sách số, chuỗi và ngày.
+EXPECT:
+So lon nhat: 42
+Chuoi lon nhat: xoai
+Ngay muon nhat: 2026-12-24
+HINT:
+`a.CompareTo(b) > 0` nghĩa là `a` lớn hơn `b`.
+HINT:
+In ngày: `{ngay:yyyy-MM-dd}`.
+SOL:
+Console.WriteLine($"So lon nhat: {LonNhat(new List<int> { 17, 42, 8, 30 })}");
+Console.WriteLine($"Chuoi lon nhat: {LonNhat(new List<string> { "cam", "xoai", "buoi" })}");
+var ngay = LonNhat(new List<DateTime> { new DateTime(2026, 3, 8), new DateTime(2026, 12, 24), new DateTime(2025, 1, 1) });
+Console.WriteLine($"Ngay muon nhat: {ngay:yyyy-MM-dd}");
+
+static T LonNhat<T>(List<T> ds) where T : IComparable<T>
+{
+    T max = ds[0];
+    foreach (T x in ds)
+    {
+        if (x.CompareTo(max) > 0) max = x;
+    }
+    return max;
+}
+--- EX 15.19 | code | t15b | Kết quả thành công hoặc lỗi | 3 | x
+TASK:
+Tạo class generic `KetQua<T>` có `ThanhCong` (bool), `GiaTri` (T) và `Loi` (string), cùng hai hàm tạo static `Ok(T giaTri)` và `That(string loi)`. Viết hàm `KetQua<int> DocTuoi(string s)` dùng `int.TryParse` và kiểm tra tuổi 0–150. In kết quả cho từng chuỗi thử.
+STARTER:
+string[] thu = { "25", "abc", "200" };
+EXPECT:
+"25": tuoi = 25
+"abc": loi - khong phai so
+"200": loi - tuoi ngoai khoang 0-150
+HINT:
+`public static KetQua<T> Ok(T giaTri) => new KetQua<T> { ThanhCong = true, GiaTri = giaTri };`
+HINT:
+Với `That`, `GiaTri` để mặc định: `default!`.
+SOL:
+string[] thu = { "25", "abc", "200" };
+foreach (string s in thu)
+{
+    var kq = DocTuoi(s);
+    Console.WriteLine(kq.ThanhCong ? $"\"{s}\": tuoi = {kq.GiaTri}" : $"\"{s}\": loi - {kq.Loi}");
+}
+
+static KetQua<int> DocTuoi(string s)
+{
+    if (!int.TryParse(s, out int t)) return KetQua<int>.That("khong phai so");
+    if (t < 0 || t > 150) return KetQua<int>.That("tuoi ngoai khoang 0-150");
+    return KetQua<int>.Ok(t);
+}
+
+class KetQua<T>
+{
+    public bool ThanhCong { get; private set; }
+    public T GiaTri { get; private set; } = default!;
+    public string Loi { get; private set; } = "";
+
+    public static KetQua<T> Ok(T giaTri) => new KetQua<T> { ThanhCong = true, GiaTri = giaTri };
+    public static KetQua<T> That(string loi) => new KetQua<T> { ThanhCong = false, Loi = loi };
+}
+--- EX 15.20 | code | t15c | Phân hạng khách hàng | 2 | x
+TASK:
+Dùng `switch` với **property pattern** phân hạng khách: điểm từ 1000 **và** trên 10 đơn → `Kim cuong`; điểm từ 1000 → `Vang`; trên 5 đơn → `Bac`; còn lại `Thanh vien`.
+STARTER:
+var khach = new List<Khach>
+{
+    new Khach("Lan", 1500, 12),
+    new Khach("Minh", 1200, 4),
+    new Khach("Huy", 300, 8),
+    new Khach("Nga", 100, 2)
+};
+
+record Khach(string Ten, int Diem, int SoDon);
+EXPECT:
+Lan: Kim cuong
+Minh: Vang
+Huy: Bac
+Nga: Thanh vien
+HINT:
+`k switch { { Diem: >= 1000, SoDon: > 10 } => "Kim cuong", { Diem: >= 1000 } => "Vang", ... }`
+SOL:
+var khach = new List<Khach>
+{
+    new Khach("Lan", 1500, 12),
+    new Khach("Minh", 1200, 4),
+    new Khach("Huy", 300, 8),
+    new Khach("Nga", 100, 2)
+};
+foreach (var k in khach)
+{
+    string hang = k switch
+    {
+        { Diem: >= 1000, SoDon: > 10 } => "Kim cuong",
+        { Diem: >= 1000 } => "Vang",
+        { SoDon: > 5 } => "Bac",
+        _ => "Thanh vien"
+    };
+    Console.WriteLine($"{k.Ten}: {hang}");
+}
+
+record Khach(string Ten, int Diem, int SoDon);
+--- EX 15.21 | code | t15c | Địa chỉ giao hàng có thể thiếu | 2 | x
+TASK:
+Đơn hàng có thể chưa có `DiaChi` (null), và địa chỉ có thể chưa có `GhiChu` (null). Dùng `?.` và `??` (không dùng `if`) in thành phố và ghi chú cho mỗi đơn; thiếu thì in `chua co`.
+STARTER:
+var don = new List<DonHang>
+{
+    new DonHang("DH1", new DiaChi("Ha Noi", "Giao gio hanh chinh")),
+    new DonHang("DH2", new DiaChi("Hue", null)),
+    new DonHang("DH3", null)
+};
+
+record DiaChi(string ThanhPho, string? GhiChu);
+record DonHang(string Ma, DiaChi? DiaChi);
+EXPECT:
+DH1: Ha Noi | Giao gio hanh chinh
+DH2: Hue | chua co
+DH3: chua co | chua co
+HINT:
+`d.DiaChi?.ThanhPho ?? "chua co"` và `d.DiaChi?.GhiChu ?? "chua co"`.
+SOL:
+var don = new List<DonHang>
+{
+    new DonHang("DH1", new DiaChi("Ha Noi", "Giao gio hanh chinh")),
+    new DonHang("DH2", new DiaChi("Hue", null)),
+    new DonHang("DH3", null)
+};
+foreach (var d in don)
+{
+    string tp = d.DiaChi?.ThanhPho ?? "chua co";
+    string gc = d.DiaChi?.GhiChu ?? "chua co";
+    Console.WriteLine($"{d.Ma}: {tp} | {gc}");
+}
+
+record DiaChi(string ThanhPho, string? GhiChu);
+record DonHang(string Ma, DiaChi? DiaChi);
+--- EX 15.22 | code | t15c | Bài chưa chấm điểm | 2 | x
+TASK:
+Mảng `int?[]` lưu điểm, `null` là bài chưa chấm. In từng bài (`chua cham` nếu null), số bài đã chấm và trung bình các bài đã chấm.
+STARTER:
+int?[] diem = { 8, null, 6, 9, null, 7 };
+EXPECT:
+Bai 1: 8
+Bai 2: chua cham
+Bai 3: 6
+Bai 4: 9
+Bai 5: chua cham
+Bai 6: 7
+Da cham: 4, trung binh: 7.5
+HINT:
+In: `diem[i]?.ToString() ?? "chua cham"`. Kiểm tra có giá trị: `d.HasValue` hoặc `d is int x`.
+HINT:
+LINQ `Average()` trên `int?` tự bỏ qua `null`.
+SOL:
+int?[] diem = { 8, null, 6, 9, null, 7 };
+for (int i = 0; i < diem.Length; i++)
+{
+    Console.WriteLine($"Bai {i + 1}: {diem[i]?.ToString() ?? "chua cham"}");
+}
+int daCham = diem.Count(d => d.HasValue);
+Console.WriteLine($"Da cham: {daCham}, trung binh: {diem.Average()}");
+--- EX 15.23 | code | t15c | Oẳn tù tì | 3 | x
+TASK:
+Tạo `enum Tay { Keo, Bua, Bao }`. Viết hàm `string KetQua(Tay a, Tay b)` dùng **switch trên cặp giá trị** `(a, b)` để trả về `Hoa`, `Nguoi 1 thang` hoặc `Nguoi 2 thang`. Chạy cho các ván trong mảng.
+STARTER:
+var van = new (Tay, Tay)[] { (Tay.Keo, Tay.Bao), (Tay.Bua, Tay.Bao), (Tay.Bao, Tay.Bao), (Tay.Bua, Tay.Keo) };
+
+enum Tay { Keo, Bua, Bao }
+EXPECT:
+Keo vs Bao: Nguoi 1 thang
+Bua vs Bao: Nguoi 2 thang
+Bao vs Bao: Hoa
+Bua vs Keo: Nguoi 1 thang
+HINT:
+`(a, b) switch { _ when a == b => "Hoa", (Tay.Keo, Tay.Bao) or (Tay.Bua, Tay.Keo) or (Tay.Bao, Tay.Bua) => "Nguoi 1 thang", _ => "Nguoi 2 thang" };`
+SOL:
+var van = new (Tay, Tay)[] { (Tay.Keo, Tay.Bao), (Tay.Bua, Tay.Bao), (Tay.Bao, Tay.Bao), (Tay.Bua, Tay.Keo) };
+foreach (var (a, b) in van)
+{
+    Console.WriteLine($"{a} vs {b}: {KetQua(a, b)}");
+}
+
+static string KetQua(Tay a, Tay b) => (a, b) switch
+{
+    _ when a == b => "Hoa",
+    (Tay.Keo, Tay.Bao) or (Tay.Bua, Tay.Keo) or (Tay.Bao, Tay.Bua) => "Nguoi 1 thang",
+    _ => "Nguoi 2 thang"
+};
+
+enum Tay { Keo, Bua, Bao }
+
+=== LEVEL 16 | Async & dự án tổng hợp |
+--- EX 16.10 | code | t16a | Hàm async trả về giá trị | 1 | x
+TASK:
+Viết `async Task<int> DemTuAsync(string cau)` giả lập xử lý chậm 200ms (`Task.Delay`) rồi trả về số từ. Gọi và in kết quả cho 2 câu bằng `await`.
+EXPECT:
+Dang dem...
+"Hoc C# moi ngay" co 4 tu
+"Async giup chuong trinh khong dung hinh" co 7 tu
+HINT:
+`int n = await DemTuAsync(cau);` — `await` lấy kết quả `int` ra khỏi `Task<int>`.
+SOL:
+Console.WriteLine("Dang dem...");
+string[] cau = { "Hoc C# moi ngay", "Async giup chuong trinh khong dung hinh" };
+foreach (string c in cau)
+{
+    int n = await DemTuAsync(c);
+    Console.WriteLine($"\"{c}\" co {n} tu");
+}
+
+static async Task<int> DemTuAsync(string cau)
+{
+    await Task.Delay(200);
+    return cau.Split(' ').Length;
+}
+--- EX 16.11 | code | t16a | Tuần tự hay song song? | 2 | x
+TASK:
+Hàm `TaiAsync(ten, ms)` giả lập tải file bằng `Task.Delay(ms)`. Đo thời gian tải 3 file (300, 300, 300 ms) theo hai cách: `await` lần lượt từng cái, và bắt đầu cả 3 rồi `Task.WhenAll`. In xem cách nào nhanh hơn (không in số mili giây vì mỗi máy mỗi khác).
+EXPECT:
+Tuan tu: xong 3 file
+Song song: xong 3 file
+Song song nhanh hon: True
+Song song duoi 600ms: True
+HINT:
+Đo thời gian: `var sw = System.Diagnostics.Stopwatch.StartNew();` ... `sw.ElapsedMilliseconds`.
+HINT:
+Song song: `await Task.WhenAll(TaiAsync("a", 300), TaiAsync("b", 300), TaiAsync("c", 300));`
+SOL:
+var sw = System.Diagnostics.Stopwatch.StartNew();
+await TaiAsync("a.pdf", 300);
+await TaiAsync("b.pdf", 300);
+await TaiAsync("c.pdf", 300);
+long tuanTu = sw.ElapsedMilliseconds;
+Console.WriteLine("Tuan tu: xong 3 file");
+sw.Restart();
+await Task.WhenAll(TaiAsync("a.pdf", 300), TaiAsync("b.pdf", 300), TaiAsync("c.pdf", 300));
+long songSong = sw.ElapsedMilliseconds;
+Console.WriteLine("Song song: xong 3 file");
+Console.WriteLine($"Song song nhanh hon: {songSong < tuanTu}");
+Console.WriteLine($"Song song duoi 600ms: {songSong < 600}");
+
+static async Task TaiAsync(string ten, int ms)
+{
+    await Task.Delay(ms);
+}
+--- EX 16.12 | code | t16a | Bắt lỗi trong hàm async | 2 | x
+TASK:
+`LayGiaAsync(ma)` chờ 100ms rồi trả về giá; mã không có thì ném `KeyNotFoundException`. Gọi cho từng mã với `try/catch` quanh `await`, in giá hoặc thông báo lỗi.
+STARTER:
+string[] ma = { "SP1", "SP9", "SP2" };
+EXPECT:
+SP1: 120000
+SP9: khong tim thay
+SP2: 85000
+HINT:
+Lỗi ném trong hàm `async` sẽ "bay ra" đúng chỗ `await`, nên `try/catch` bình thường bắt được.
+SOL:
+string[] ma = { "SP1", "SP9", "SP2" };
+foreach (string m in ma)
+{
+    try
+    {
+        decimal gia = await LayGiaAsync(m);
+        Console.WriteLine($"{m}: {gia}");
+    }
+    catch (KeyNotFoundException)
+    {
+        Console.WriteLine($"{m}: khong tim thay");
+    }
+}
+
+static async Task<decimal> LayGiaAsync(string ma)
+{
+    await Task.Delay(100);
+    var bang = new Dictionary<string, decimal> { ["SP1"] = 120000, ["SP2"] = 85000 };
+    if (!bang.ContainsKey(ma)) throw new KeyNotFoundException(ma);
+    return bang[ma];
+}
+--- EX 16.13 | read | t16a | Đọc code: hai việc chạy cùng lúc | 3 | x
+Q:
+Chương trình in 5 dòng theo thứ tự nào?
+CODE:
+var t1 = Lam("A", 300);
+var t2 = Lam("B", 100);
+await Task.WhenAll(t1, t2);
+Console.WriteLine("Xong");
+
+static async Task Lam(string ten, int ms)
+{
+    Console.WriteLine($"{ten} bat dau");
+    await Task.Delay(ms);
+    Console.WriteLine($"{ten} xong");
+}
+OPT: A bat dau, A xong, B bat dau, B xong, Xong
+OPT: A bat dau, B bat dau, A xong, B xong, Xong
+OPT: A bat dau, B bat dau, B xong, A xong, Xong
+OPT: B bat dau, B xong, A bat dau, A xong, Xong
+ANS: 3
+WHY:
+Gọi `Lam("A", 300)` chạy ngay tới `await` (in "A bat dau") rồi trả quyền lại; tiếp đó `Lam("B", 100)` in "B bat dau". Hai việc chờ **cùng lúc**: B chỉ chờ 100ms nên xong trước A. `WhenAll` đợi cả hai rồi mới in "Xong".
+--- EX 16.14 | code | t16a | So giá ba cửa hàng cùng lúc | 3 | x
+TASK:
+Ba cửa hàng trả lời giá với độ trễ khác nhau. Gọi cả ba **song song**, `Task.WhenAll` trả về mảng kết quả theo đúng thứ tự gọi. In giá từng nơi và nơi rẻ nhất.
+STARTER:
+var cuaHang = new List<(string Ten, decimal Gia, int TreMs)>
+{
+    ("Shop A", 18500000, 300),
+    ("Shop B", 17900000, 100),
+    ("Shop C", 18200000, 200)
+};
+EXPECT:
+Shop A: 18500000
+Shop B: 17900000
+Shop C: 18200000
+Re nhat: Shop B (17900000)
+HINT:
+`var tasks = cuaHang.Select(c => HoiGiaAsync(c.Ten, c.Gia, c.TreMs)).ToList();` rồi `var ketQua = await Task.WhenAll(tasks);`
+HINT:
+Cho `HoiGiaAsync` trả về `Task<(string Ten, decimal Gia)>` để giữ cả tên lẫn giá.
+SOL:
+var cuaHang = new List<(string Ten, decimal Gia, int TreMs)>
+{
+    ("Shop A", 18500000, 300),
+    ("Shop B", 17900000, 100),
+    ("Shop C", 18200000, 200)
+};
+var tasks = cuaHang.Select(c => HoiGiaAsync(c.Ten, c.Gia, c.TreMs)).ToList();
+var ketQua = await Task.WhenAll(tasks);
+foreach (var kq in ketQua) Console.WriteLine($"{kq.Ten}: {kq.Gia}");
+var re = ketQua.OrderBy(k => k.Gia).First();
+Console.WriteLine($"Re nhat: {re.Ten} ({re.Gia})");
+
+static async Task<(string Ten, decimal Gia)> HoiGiaAsync(string ten, decimal gia, int treMs)
+{
+    await Task.Delay(treMs);
+    return (ten, gia);
+}
+--- EX 16.15 | code | t16b | Cảnh báo nhiệt độ | 2 | x
+TASK:
+Class `CamBien` có `event Action<double>? QuaNong` và method `DocNhietDo(double t)`: in nhiệt độ, phát sự kiện khi `t > 35`. Đăng ký hai nơi nhận: một nơi in cảnh báo, một nơi bật quạt.
+EXPECT:
+Nhiet do: 30
+Nhiet do: 36.5
+CANH BAO: 36.5 do!
+Bat quat
+Nhiet do: 34
+Nhiet do: 38
+CANH BAO: 38 do!
+Bat quat
+HINT:
+Phát sự kiện kèm dữ liệu: `QuaNong?.Invoke(t);`. Đăng ký: `cb.QuaNong += t => Console.WriteLine($"CANH BAO: {t} do!");`
+SOL:
+var cb = new CamBien();
+cb.QuaNong += t => Console.WriteLine($"CANH BAO: {t} do!");
+cb.QuaNong += t => Console.WriteLine("Bat quat");
+double[] doc = { 30, 36.5, 34, 38 };
+foreach (double t in doc) cb.DocNhietDo(t);
+
+class CamBien
+{
+    public event Action<double>? QuaNong;
+
+    public void DocNhietDo(double t)
+    {
+        Console.WriteLine($"Nhiet do: {t}");
+        if (t > 35) QuaNong?.Invoke(t);
+    }
+}
+--- EX 16.16 | code | t16b | Hủy theo dõi | 2 | x
+TASK:
+Class `KenhVideo` phát sự kiện `CoVideoMoi` (kèm tên video). Hai người xem đăng ký bằng **method có tên** (không phải lambda). Sau video đầu, người thứ hai hủy đăng ký bằng `-=`; video sau chỉ người thứ nhất nhận.
+EXPECT:
+Dang video: Hoc LINQ
+Lan nhan thong bao: Hoc LINQ
+Minh nhan thong bao: Hoc LINQ
+Dang video: Hoc async
+Lan nhan thong bao: Hoc async
+HINT:
+Muốn `-=` đúng, phải hủy **chính** hàm đã `+=`. Lambda viết lại hai lần là hai hàm khác nhau, nên dùng method có tên: `kenh.CoVideoMoi += minh.NhanThongBao;`
+SOL:
+var kenh = new KenhVideo();
+var lan = new NguoiXem("Lan");
+var minh = new NguoiXem("Minh");
+kenh.CoVideoMoi += lan.NhanThongBao;
+kenh.CoVideoMoi += minh.NhanThongBao;
+kenh.Dang("Hoc LINQ");
+kenh.CoVideoMoi -= minh.NhanThongBao;
+kenh.Dang("Hoc async");
+
+class KenhVideo
+{
+    public event Action<string>? CoVideoMoi;
+
+    public void Dang(string ten)
+    {
+        Console.WriteLine($"Dang video: {ten}");
+        CoVideoMoi?.Invoke(ten);
+    }
+}
+
+class NguoiXem
+{
+    private string ten;
+    public NguoiXem(string ten) { this.ten = ten; }
+    public void NhanThongBao(string video) => Console.WriteLine($"{ten} nhan thong bao: {video}");
+}
+--- EX 16.17 | code | t16b | Kho hàng báo sắp hết | 2 | x
+TASK:
+Class `Kho` có `event Action<string, int>? SapHet`. Method `Xuat(ten, sl)` trừ kho; nếu tồn còn lại **dưới 5** thì phát sự kiện. Nơi nhận tự tạo đơn nhập thêm cho đủ 20 cái.
+EXPECT:
+Xuat 10 ao -> con 8
+Xuat 5 ao -> con 3
+Dat them 17 ao
+Xuat 2 mu -> con 10
+HINT:
+Nơi nhận: `kho.SapHet += (ten, con) => Console.WriteLine($"Dat them {20 - con} {ten}");`
+SOL:
+var kho = new Kho();
+kho.SapHet += (ten, con) => Console.WriteLine($"Dat them {20 - con} {ten}");
+kho.Xuat("ao", 10);
+kho.Xuat("ao", 5);
+kho.Xuat("mu", 2);
+
+class Kho
+{
+    private Dictionary<string, int> ton = new() { ["ao"] = 18, ["mu"] = 12 };
+    public event Action<string, int>? SapHet;
+
+    public void Xuat(string ten, int sl)
+    {
+        ton[ten] -= sl;
+        Console.WriteLine($"Xuat {sl} {ten} -> con {ton[ten]}");
+        if (ton[ten] < 5) SapHet?.Invoke(ten, ton[ten]);
+    }
+}
+--- EX 16.18 | code | t16b | Sự kiện theo mẫu chuẩn EventHandler | 3 | x
+TASK:
+Theo mẫu chuẩn .NET: class dữ liệu `DiemThayDoiArgs` (điểm cũ, điểm mới). Class `HocVien` có `event EventHandler<DiemThayDoiArgs>? DiemThayDoi`, property `Diem` phát sự kiện mỗi khi điểm **thật sự đổi**. Nơi nhận dùng `sender` để lấy tên học viên.
+EXPECT:
+An: 6 -> 8 (tang 2)
+An: 8 -> 5 (giam 3)
+Binh: 7 -> 9 (tang 2)
+HINT:
+Trong setter: `if (value == diem) return;` rồi lưu điểm cũ, gán mới, `DiemThayDoi?.Invoke(this, new DiemThayDoiArgs(cu, value));`
+HINT:
+Nơi nhận: `(sender, e) => { var hv = (HocVien)sender!; ... }`
+SOL:
+var an = new HocVien("An", 6);
+var binh = new HocVien("Binh", 7);
+EventHandler<DiemThayDoiArgs> xuLy = (sender, e) =>
+{
+    var hv = (HocVien)sender!;
+    int chenh = e.Moi - e.Cu;
+    string kieu = chenh > 0 ? $"tang {chenh}" : $"giam {-chenh}";
+    Console.WriteLine($"{hv.Ten}: {e.Cu} -> {e.Moi} ({kieu})");
+};
+an.DiemThayDoi += xuLy;
+binh.DiemThayDoi += xuLy;
+an.Diem = 8;
+an.Diem = 8;
+an.Diem = 5;
+binh.Diem = 9;
+
+class DiemThayDoiArgs : EventArgs
+{
+    public int Cu { get; }
+    public int Moi { get; }
+    public DiemThayDoiArgs(int cu, int moi) { Cu = cu; Moi = moi; }
+}
+
+class HocVien
+{
+    public string Ten { get; }
+    private int diem;
+    public event EventHandler<DiemThayDoiArgs>? DiemThayDoi;
+
+    public HocVien(string ten, int diem)
+    {
+        Ten = ten;
+        this.diem = diem;
+    }
+
+    public int Diem
+    {
+        get => diem;
+        set
+        {
+            if (value == diem) return;
+            int cu = diem;
+            diem = value;
+            DiemThayDoi?.Invoke(this, new DiemThayDoiArgs(cu, value));
+        }
+    }
+}
+--- EX 16.19 | project | t16c | Dự án nhỏ: Sổ chi tiêu | 3 | x
+TASK:
+Ghép kiến thức nhiều level thành một chương trình hoàn chỉnh:
+- `enum LoaiChi { AnUong, DiLai, GiaiTri }` và `record KhoanChi(string MoTa, LoaiChi Loai, decimal Tien)`.
+- Danh sách lệnh dạng `"mo ta;loai;tien"`. Lệnh sai (loại không có, tiền không phải số) thì in `Bo qua: <lenh>` và đi tiếp — dùng `Enum.TryParse` và `decimal.TryParse`.
+- Lưu các khoản hợp lệ ra `chi-tieu.json`, đọc lại, rồi dùng LINQ in tổng theo loại (tổng giảm dần) và khoản lớn nhất.
+STARTER:
+using System.Text.Json;
+
+string[] lenh =
+{
+    "Pho sang;AnUong;45000",
+    "Grab di lam;DiLai;62000",
+    "Xem phim;GiaiTri;90000",
+    "Mua sach;HocTap;120000",
+    "Com trua;AnUong;40000",
+    "Do xang;DiLai;abc",
+    "Tra sua;AnUong;35000"
+};
+
+enum LoaiChi { AnUong, DiLai, GiaiTri }
+record KhoanChi(string MoTa, LoaiChi Loai, decimal Tien);
+EXPECT:
+Bo qua: Mua sach;HocTap;120000
+Bo qua: Do xang;DiLai;abc
+Da luu 5 khoan
+AnUong: 120000
+GiaiTri: 90000
+DiLai: 62000
+Lon nhat: Xem phim (90000)
+HINT:
+`Enum.TryParse(p[1], out LoaiChi loai)` trả về `false` khi chuỗi không khớp tên nào trong enum.
+HINT:
+Record lưu/nạp JSON được luôn: `JsonSerializer.Deserialize<List<KhoanChi>>(...)`.
+SOL:
+using System.Text.Json;
+
+string[] lenh =
+{
+    "Pho sang;AnUong;45000",
+    "Grab di lam;DiLai;62000",
+    "Xem phim;GiaiTri;90000",
+    "Mua sach;HocTap;120000",
+    "Com trua;AnUong;40000",
+    "Do xang;DiLai;abc",
+    "Tra sua;AnUong;35000"
+};
+var ds = new List<KhoanChi>();
+foreach (string l in lenh)
+{
+    string[] p = l.Split(';');
+    if (p.Length != 3 || !Enum.TryParse(p[1], out LoaiChi loai) || !decimal.TryParse(p[2], out decimal tien))
+    {
+        Console.WriteLine($"Bo qua: {l}");
+        continue;
+    }
+    ds.Add(new KhoanChi(p[0], loai, tien));
+}
+File.WriteAllText("chi-tieu.json", JsonSerializer.Serialize(ds));
+var docLai = JsonSerializer.Deserialize<List<KhoanChi>>(File.ReadAllText("chi-tieu.json")) ?? new List<KhoanChi>();
+Console.WriteLine($"Da luu {docLai.Count} khoan");
+var theoLoai = docLai.GroupBy(k => k.Loai).OrderByDescending(g => g.Sum(k => k.Tien));
+foreach (var g in theoLoai)
+{
+    Console.WriteLine($"{g.Key}: {g.Sum(k => k.Tien)}");
+}
+var lon = docLai.OrderByDescending(k => k.Tien).First();
+Console.WriteLine($"Lon nhat: {lon.MoTa} ({lon.Tien})");
+
+enum LoaiChi { AnUong, DiLai, GiaiTri }
+record KhoanChi(string MoTa, LoaiChi Loai, decimal Tien);
+--- EX 16.20 | project | t16c | Dự án nhỏ: Máy ATM | 3 | x
+TASK:
+Mô phỏng máy ATM xử lý một chuỗi lệnh (số dư ban đầu 500 000):
+- Class `TaiKhoan` có `SoDu` (chỉ sửa được trong class), method `Nap(decimal)` và `Rut(decimal)`.
+- `Rut` ném `ArgumentException` khi số tiền không phải bội của 50 000, ném `SoDuKhongDuException` (lỗi tự tạo, có property `Can` và `Co`) khi không đủ tiền.
+- Sau khi rút, nếu số dư dưới 100 000 thì phát event `SoDuThap`.
+- Lệnh có dạng `"rut 200000"`, `"nap 50000"`, `"xem"`. Lệnh khác in `Lenh khong hop le`.
+STARTER:
+string[] lenh = { "xem", "rut 200000", "rut 120000", "rut 250000", "nap 50000", "rut 150000", "doi mat khau", "xem" };
+EXPECT:
+So du: 500000
+Rut 200000 -> con 300000
+Loi: 120000 khong phai boi cua 50000
+Canh bao: so du thap (50000)
+Rut 250000 -> con 50000
+Nap 50000 -> con 100000
+Loi: khong du tien (can 150000, co 100000)
+Lenh khong hop le
+So du: 100000
+HINT:
+Đây là bài tổng hợp: viết từng phần (class, lỗi riêng, event, vòng xử lý lệnh) và chạy thử sau mỗi phần.
+HINT:
+Xử lý lệnh bằng `switch` trên `p[0]` sau khi `Split(' ')`; đặt cả `switch` trong `try` với hai `catch` (`SoDuKhongDuException` trước, `ArgumentException` sau).
+SOL:
+string[] lenh = { "xem", "rut 200000", "rut 120000", "rut 250000", "nap 50000", "rut 150000", "doi mat khau", "xem" };
+var tk = new TaiKhoan(500000);
+tk.SoDuThap += soDu => Console.WriteLine($"Canh bao: so du thap ({soDu})");
+foreach (string l in lenh)
+{
+    string[] p = l.Split(' ');
+    try
+    {
+        switch (p[0])
+        {
+            case "xem" when p.Length == 1:
+                Console.WriteLine($"So du: {tk.SoDu}");
+                break;
+            case "rut" when p.Length == 2:
+                decimal r = decimal.Parse(p[1]);
+                tk.Rut(r);
+                Console.WriteLine($"Rut {r} -> con {tk.SoDu}");
+                break;
+            case "nap" when p.Length == 2:
+                decimal n = decimal.Parse(p[1]);
+                tk.Nap(n);
+                Console.WriteLine($"Nap {n} -> con {tk.SoDu}");
+                break;
+            default:
+                Console.WriteLine("Lenh khong hop le");
+                break;
+        }
+    }
+    catch (SoDuKhongDuException ex)
+    {
+        Console.WriteLine($"Loi: khong du tien (can {ex.Can}, co {ex.Co})");
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"Loi: {ex.Message}");
+    }
+}
+
+class SoDuKhongDuException : Exception
+{
+    public decimal Can { get; }
+    public decimal Co { get; }
+
+    public SoDuKhongDuException(decimal can, decimal co) : base("Khong du tien")
+    {
+        Can = can;
+        Co = co;
+    }
+}
+
+class TaiKhoan
+{
+    public decimal SoDu { get; private set; }
+    public event Action<decimal>? SoDuThap;
+
+    public TaiKhoan(decimal soDu)
+    {
+        SoDu = soDu;
+    }
+
+    public void Nap(decimal tien)
+    {
+        SoDu += tien;
+    }
+
+    public void Rut(decimal tien)
+    {
+        if (tien % 50000 != 0) throw new ArgumentException($"{tien} khong phai boi cua 50000");
+        if (tien > SoDu) throw new SoDuKhongDuException(tien, SoDu);
+        SoDu -= tien;
+        if (SoDu < 100000) SoDuThap?.Invoke(SoDu);
+    }
+}
+--- EX 16.21 | project | t16c | Dự án nhỏ: Sổ điểm lớp học | 3 | x
+TASK:
+Nhận dữ liệu điểm dạng `"ten:diem"` (số thập phân dùng dấu chấm) và lập bảng xếp hạng:
+- Dòng không đọc được số in `Dong loi: <dong>`; điểm ngoài 0–10 in `Diem ngoai khoang: <dong>`. Cả hai đều bỏ qua.
+- Gom điểm hợp lệ vào `Dictionary<string, List<double>>`.
+- Tạo `record XepHang(string Ten, double TrungBinh, int SoBai)` cho từng bạn, dùng LINQ sắp xếp trung bình giảm dần và in bảng xếp hạng (2 chữ số lẻ).
+- Dòng cuối: điểm trung bình của **mọi** bài hợp lệ.
+STARTER:
+using System.Globalization;
+
+string[] dong = { "An:8.5", "Binh:7", "An:9", "Chi:abc", "Binh:6.5", "Chi:10", "Dung:11" };
+EXPECT:
+Dong loi: Chi:abc
+Diem ngoai khoang: Dung:11
+1. Chi - 10.00 (1 bai)
+2. An - 8.75 (2 bai)
+3. Binh - 6.75 (2 bai)
+Trung binh ca lop: 8.20
+HINT:
+Đọc số an toàn: `double.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double d)`.
+HINT:
+Tạo danh sách xếp hạng: `so.Select(kv => new XepHang(kv.Key, kv.Value.Average(), kv.Value.Count)).OrderByDescending(x => x.TrungBinh)`. Trung bình cả lớp: `so.Values.SelectMany(v => v).Average()`.
+SOL:
+using System.Globalization;
+
+string[] dong = { "An:8.5", "Binh:7", "An:9", "Chi:abc", "Binh:6.5", "Chi:10", "Dung:11" };
+var so = new Dictionary<string, List<double>>();
+foreach (string d in dong)
+{
+    string[] p = d.Split(':');
+    if (p.Length != 2 || !double.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double diem))
+    {
+        Console.WriteLine($"Dong loi: {d}");
+        continue;
+    }
+    if (diem < 0 || diem > 10)
+    {
+        Console.WriteLine($"Diem ngoai khoang: {d}");
+        continue;
+    }
+    if (!so.ContainsKey(p[0])) so[p[0]] = new List<double>();
+    so[p[0]].Add(diem);
+}
+var bang = so.Select(kv => new XepHang(kv.Key, kv.Value.Average(), kv.Value.Count))
+    .OrderByDescending(x => x.TrungBinh)
+    .ToList();
+for (int i = 0; i < bang.Count; i++)
+{
+    var x = bang[i];
+    Console.WriteLine($"{i + 1}. {x.Ten} - {x.TrungBinh.ToString("F2", CultureInfo.InvariantCulture)} ({x.SoBai} bai)");
+}
+double tbLop = so.Values.SelectMany(v => v).Average();
+Console.WriteLine($"Trung binh ca lop: {tbLop.ToString("F2", CultureInfo.InvariantCulture)}");
+
+record XepHang(string Ten, double TrungBinh, int SoBai);
+--- EX 16.22 | project | t16c | Dự án nhỏ: Đặt phòng khách sạn | 3 | x
+TASK:
+Xây hệ thống đặt phòng nhỏ:
+- `enum LoaiPhong { Don, Doi, Suite }`; giá mỗi đêm lấy bằng switch expression: Don 500 000, Doi 800 000, Suite 2 000 000.
+- Class `Phong` có `So`, `Loai`, `DaDat`. Class `KhachSan` giữ danh sách phòng (101 Don, 102 Don, 201 Doi, 301 Suite).
+- `async Task<bool> DatAsync(LoaiPhong loai, int soDem)`: chờ 50ms giả lập xác nhận, tìm phòng trống **đầu tiên** đúng loại bằng LINQ; ở từ 3 đêm giảm 10%. Đặt được thì phát event `DaDat(phong, soDem, tien)` và trả `true`; hết phòng trả `false`.
+- Code chính xử lý lần lượt các yêu cầu, in `Het phong <loai>` khi thất bại, cuối cùng in tổng doanh thu.
+STARTER:
+var yeuCau = new (LoaiPhong Loai, int SoDem)[]
+{
+    (LoaiPhong.Don, 2), (LoaiPhong.Suite, 1), (LoaiPhong.Suite, 3),
+    (LoaiPhong.Doi, 3), (LoaiPhong.Don, 1), (LoaiPhong.Don, 1)
+};
+
+enum LoaiPhong { Don, Doi, Suite }
+EXPECT:
+Phong 101 (Don), 2 dem: 1000000
+Phong 301 (Suite), 1 dem: 2000000
+Het phong Suite
+Phong 201 (Doi), 3 dem: 2160000
+Phong 102 (Don), 1 dem: 500000
+Het phong Don
+Tong doanh thu: 5660000
+HINT:
+Tìm phòng: `phong.FirstOrDefault(p => p.Loai == loai && !p.DaDat)` — trả về `null` khi không còn phòng.
+HINT:
+Cộng doanh thu ngay trong nơi nhận event: `ks.DaDat += (p, dem, tien) => { doanhThu += tien; ... };`. In tiền không phần lẻ bằng `{tien:0}`.
+SOL:
+var yeuCau = new (LoaiPhong Loai, int SoDem)[]
+{
+    (LoaiPhong.Don, 2), (LoaiPhong.Suite, 1), (LoaiPhong.Suite, 3),
+    (LoaiPhong.Doi, 3), (LoaiPhong.Don, 1), (LoaiPhong.Don, 1)
+};
+var ks = new KhachSan();
+decimal doanhThu = 0;
+ks.DaDat += (p, dem, tien) =>
+{
+    doanhThu += tien;
+    Console.WriteLine($"Phong {p.So} ({p.Loai}), {dem} dem: {tien:0}");
+};
+foreach (var yc in yeuCau)
+{
+    bool ok = await ks.DatAsync(yc.Loai, yc.SoDem);
+    if (!ok) Console.WriteLine($"Het phong {yc.Loai}");
+}
+Console.WriteLine($"Tong doanh thu: {doanhThu:0}");
+
+enum LoaiPhong { Don, Doi, Suite }
+
+class Phong
+{
+    public int So { get; }
+    public LoaiPhong Loai { get; }
+    public bool DaDat { get; set; }
+
+    public Phong(int so, LoaiPhong loai)
+    {
+        So = so;
+        Loai = loai;
+    }
+}
+
+class KhachSan
+{
+    private List<Phong> phong = new()
+    {
+        new Phong(101, LoaiPhong.Don),
+        new Phong(102, LoaiPhong.Don),
+        new Phong(201, LoaiPhong.Doi),
+        new Phong(301, LoaiPhong.Suite)
+    };
+
+    public event Action<Phong, int, decimal>? DaDat;
+
+    private static decimal GiaDem(LoaiPhong loai) => loai switch
+    {
+        LoaiPhong.Don => 500000m,
+        LoaiPhong.Doi => 800000m,
+        _ => 2000000m
+    };
+
+    public async Task<bool> DatAsync(LoaiPhong loai, int soDem)
+    {
+        await Task.Delay(50);
+        var p = phong.FirstOrDefault(x => x.Loai == loai && !x.DaDat);
+        if (p == null) return false;
+        p.DaDat = true;
+        decimal tien = GiaDem(loai) * soDem;
+        if (soDem >= 3) tien *= 0.9m;
+        DaDat?.Invoke(p, soDem, tien);
+        return true;
+    }
+}
