@@ -674,6 +674,7 @@
    "id": "s0d",
    "title": "Chạy rồi thay đổi",
    "md": "## Mục tiêu\nChạy chương trình, sửa một dòng, chạy lại và thấy kết quả thay đổi theo đúng chỗ bạn sửa.\n\n## Chạy chương trình gốc\n1. Bấm nút **tam giác xanh (Run)** ở góc trên bên phải, hoặc phím tắt **Shift + F10**.\n2. Khung **Run** hiện ở dưới cùng, có dòng `Hello, World!`.\n\n## Sửa và chạy lại\n1. Trong `Program.cs`, đổi phần chữ trong nháy kép thành lời chào của bạn:\n```csharp\nConsole.WriteLine(\"Xin chao, toi la Andrew!\");\n```\n2. Bấm Run lần nữa. Khung Run giờ hiện câu mới.\n\nBạn vừa làm đúng quy trình sẽ lặp lại trong toàn khóa: **sửa code → chạy → so kết quả**.\n\n:::stuck Chạy xong vẫn thấy chữ cũ\nKiểm tra bạn đang sửa đúng `Program.cs` của project đang chạy (tên project ghi ở góc trên). Rider tự lưu file, nhưng bạn có thể bấm **Ctrl + S** cho chắc rồi Run lại.\n:::\n:::stuck Code bị gạch chân đỏ, không chạy được\nThường là thiếu một dấu. Đối chiếu từng ký tự: đủ cặp nháy kép `\" \"`, đủ cặp ngoặc `( )`, có dấu `;` ở cuối, chữ `Console` viết hoa chữ C.\n:::",
+   "video": "https://youtu.be/IjvG84VCF9o",
    "level": 0
   },
   {

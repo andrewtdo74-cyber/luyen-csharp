@@ -90,6 +90,7 @@ Rider chưa tìm thấy .NET SDK. Cài .NET SDK (bài trước), sau đó khởi
 Bấm **Alt + 1** để bật khung Explorer. Mở rộng thư mục project bằng cách bấm vào mũi tên bên cạnh tên.
 :::
 --- LESSON s0d | Chạy rồi thay đổi
+VIDEO: https://youtu.be/IjvG84VCF9o
 ## Mục tiêu
 Chạy chương trình, sửa một dòng, chạy lại và thấy kết quả thay đổi theo đúng chỗ bạn sửa.
 
