@@ -31,9 +31,10 @@ let S = load();
 let saveT = 0;
 function save(now) {
   clearTimeout(saveT);
-  const go = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOk = false; flash(); } };
+  const go = () => { syncTrack(); persist(); syncSchedule(); };
   if (now) go(); else saveT = setTimeout(go, 400);
 }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOk = false; flash(); } }
 function flash() {
   const f = $('#flash');
   if (!storageOk) { f.hidden = false; f.textContent = 'Trình duyệt này đang chặn bộ nhớ (ví dụ chế độ ẩn danh), nên tiến độ sẽ mất khi đóng trang. Hãy mở bằng cửa sổ thường, hoặc Xuất tiến độ ở tab Thống kê trước khi đóng.'; }
@@ -756,6 +757,7 @@ function renderStats() {
   const notes = Object.entries(S.ex).filter(([id, s]) => EX[id] && s.note && (s.note.seen || s.note.cause || s.note.check));
   $('#notes').innerHTML = notes.length ? notes.map(([id, s]) => `<div class="card" style="margin-bottom:8px"><a href="#${hashFor(id)}"><b>${esc(id)} · ${esc(EX[id]?.title || '')}</b></a><p style="margin:6px 0 0;font-size:15px"><b>Thấy:</b> ${esc(s.note.seen || '—')}<br><b>Nguyên nhân:</b> ${esc(s.note.cause || '—')}<br><b>Kiểm tra lại:</b> ${esc(s.note.check || '—')}</p></div>`).join('') : '<p class="muted">Chưa có ghi chú. Mỗi bài có ô "Sổ tay lỗi" ở cột trái.</p>';
   const tests = Object.entries(S.tests).flatMap(([m, T]) => (T.attempts || []).filter(a => a.submitted).map(a => ({ m, a })));
+  renderSync();
   $('#tests').innerHTML = tests.length ? `<div class="scroll"><table><thead><tr><th>Tháng</th><th>Ngày làm</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${tests.map(({ m, a }) => `<tr><td>${esc(m)}</td><td>${esc(a.date)}</td><td class="num">${a.score}/100</td><td>${a.passed ? '<span class="chip ok">Đạt</span>' : '<span class="chip bad">Chưa đạt</span>'}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">${esc(testStatus().msg)}</p>`;
 }
 
@@ -851,8 +853,14 @@ document.addEventListener('click', async ev => {
     if (b.id === 'btn-copy-export') return copyText(exportText(), 'Đã sao chép dữ liệu tiến độ');
     if (b.id === 'btn-paste-import') { $('#backup-box').innerHTML = `<label class="f" for="imp-txt">Dán dữ liệu đã xuất</label><textarea class="in mono" id="imp-txt" style="min-height:140px"></textarea><button class="btn small" data-import-txt style="margin-top:8px">Nhập</button>`; return; }
     if ('importTxt' in d) return importData($('#imp-txt').value);
-    if (b.id === 'btn-reset') { $('#backup-box').innerHTML = `<div class="confirm">Xóa toàn bộ tiến độ trên trình duyệt này? Không thể hoàn tác. Gõ <b>XOA</b> rồi bấm Xác nhận.<div class="row" style="margin-top:8px"><input class="in" id="reset-txt" style="max-width:140px"><button class="btn small" data-reset-yes style="background:var(--bad);border-color:var(--bad)">Xác nhận</button></div></div>`; return; }
-    if ('resetYes' in d) { if ($('#reset-txt').value.trim().toUpperCase() !== 'XOA') return toast('Gõ đúng chữ XOA để xác nhận'); S = blank(); save(true); toast('Đã xóa tiến độ'); location.hash = '#today'; route(); return; }
+    if ('syncNew' in d) return syncConnect(syncNewCode(), true);
+    if ('syncJoin' in d) return syncConnect($('#sync-code').value, false);
+    if ('syncNow' in d) return syncNow({ pull: true, force: true, ui: true });
+    if ('syncCopy' in d) return copyText(SY.code, 'Đã sao chép mã đồng bộ');
+    if ('syncShow' in d) { syncReveal = !syncReveal; return renderSync(); }
+    if ('syncOff' in d) { syncOff(); return renderSync(); }
+    if (b.id === 'btn-reset') { $('#backup-box').innerHTML = `<div class="confirm">Xóa toàn bộ tiến độ trên trình duyệt này${SY.code ? ' và trên mọi máy đang đồng bộ' : ''}? Không thể hoàn tác. Gõ <b>XOA</b> rồi bấm Xác nhận.<div class="row" style="margin-top:8px"><input class="in" id="reset-txt" style="max-width:140px"><button class="btn small" data-reset-yes style="background:var(--bad);border-color:var(--bad)">Xác nhận</button></div></div>`; return; }
+    if ('resetYes' in d) { if ($('#reset-txt').value.trim().toUpperCase() !== 'XOA') return toast('Gõ đúng chữ XOA để xác nhận'); S = blank(); syncMarkFresh(); save(true); toast('Đã xóa tiến độ'); location.hash = '#today'; route(); return; }
   }
   if ('testStart' in d) return startTest();
   if (d.tq != null) { const a = testStatus().attempt; a.ans[d.tq] = Number(d.tj); save(); $$(`[data-tq="${d.tq}"]`).forEach(x => x.style.cssText = Number(x.dataset.tj) === Number(d.tj) ? 'border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)' : ''); return; }
@@ -945,8 +953,190 @@ function exportText() { return JSON.stringify({ app: 'luyen-csharp', exportedAt:
 function importData(txt) {
   try {
     const j = JSON.parse(txt); if (j.app !== 'luyen-csharp' || !j.state) throw new Error('sai');
-    S = Object.assign(blank(), j.state); save(true); applyTheme(); toast('Đã nhập tiến độ'); $('#backup-box').innerHTML = ''; route();
+    S = Object.assign(blank(), j.state); syncMarkFresh(); save(true); applyTheme(); toast('Đã nhập tiến độ'); $('#backup-box').innerHTML = ''; route();
   } catch (e) { toast('Dữ liệu không hợp lệ — hãy dùng file xuất từ Luyện C#'); }
+}
+
+/* ---------- Dong bo giua cac may (api/sync.js + Vercel Blob) ----------
+   Moi muc nho (ex.<id>, lessons.<id>, days.<ngay>, log.<ngay>, tests.<thang>, settings...) co thoi diem sua trong S._mt.
+   Khi gop 2 ban: muc nao sua sau thi thang; log va unlocked thi hop lai; bai da tung xong khong bao gio bi ban "chua lam" de len.
+   "Xoa toan bo" / "Nhap file" dat S._resetAt: muc nao sua truoc moc do o may khac se bi bo. */
+const SYNC_KEY = 'luyen-csharp:sync';
+const SY = (() => { try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { return {}; } })();
+const syncKeep = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); } catch (e) { /* bo qua */ } };
+const SY_MAPS = ['ex', 'lessons', 'days', 'tests', 'log'];
+const SY_SCAL = ['settings', 'unlocked', 'learnLevel', 'hwFilter', 'notified'];
+function syncParts(st) {
+  const o = {};
+  for (const m of SY_MAPS) for (const k in (st[m] || {})) o[m + '.' + k] = JSON.stringify(st[m][k]);
+  for (const k of SY_SCAL) o[k] = JSON.stringify(st[k] ?? null);
+  return o;
+}
+let syncSnap = syncParts(S);
+function syncTrack() {
+  const now = syncParts(S), t = Date.now(), mt = (S._mt ||= {});
+  for (const k in now) if (now[k] !== syncSnap[k]) mt[k] = t;
+  syncSnap = now;
+}
+function syncMarkFresh() { // sau khi Xoa toan bo hoac Nhap file: ban nay thay the moi thu cu
+  const t = Date.now(); S._resetAt = t; S._mt = {};
+  for (const k in syncParts(S)) S._mt[k] = t;
+  syncSnap = syncParts(S);
+}
+const mtOf = (st, k) => (st._mt && st._mt[k]) || 0;
+function syncPick(m, a, b, ta, tb) {
+  if (m === 'ex') {
+    const fa = !!(a.firstDone || a.status === 'done'), fb = !!(b.firstDone || b.status === 'done');
+    if (fa !== fb) return fa ? a : b; // khong de mat bai da xong
+  }
+  if (m === 'days' && !!a.met !== !!b.met) return a.met ? a : b; // ngay da dat muc tieu van giu
+  if (m === 'lessons') return (b || '') < (a || '') ? b : a; // giu ngay hoc dau tien
+  if (ta || tb) return tb > ta ? b : a;
+  if (m === 'ex') return ((b.lastDone || '') > (a.lastDone || '') || (b.attempts || 0) > (a.attempts || 0) || (b.timeSec || 0) > (a.timeSec || 0)) ? b : a;
+  if (m === 'tests') return (b.attempts || []).length > (a.attempts || []).length ? b : a;
+  if (m === 'lessons') return (b || '') < (a || '') ? b : a;
+  return a;
+}
+function mergeStates(L, R) {
+  const rs = Math.max(L._resetAt || 0, R._resetAt || 0);
+  const alive = (st, k) => !rs || mtOf(st, k) >= rs;
+  const out = Object.assign(blank(), L, { _mt: {}, _resetAt: rs || undefined });
+  for (const m of SY_MAPS) {
+    const res = {}, a0 = L[m] || {}, b0 = R[m] || {};
+    for (const id of new Set([...Object.keys(a0), ...Object.keys(b0)])) {
+      const k = m + '.' + id, a = a0[id], b = b0[id], ta = mtOf(L, k), tb = mtOf(R, k);
+      const okA = a !== undefined && alive(L, k), okB = b !== undefined && alive(R, k);
+      if (!okA && !okB) continue;
+      let v;
+      if (!okB) v = a; else if (!okA) v = b;
+      else if (m === 'log') v = [...new Set([...a, ...b])];
+      else v = syncPick(m, a, b, ta, tb);
+      res[id] = v;
+      const t = Math.max(okA ? ta : 0, okB ? tb : 0); if (t) out._mt[k] = t;
+    }
+    out[m] = res;
+  }
+  for (const k of SY_SCAL) {
+    const ta = mtOf(L, k), tb = mtOf(R, k), okA = alive(L, k), okB = k in R && alive(R, k);
+    if (k === 'unlocked') out.unlocked = [...new Set([...(okA ? L.unlocked || [] : []), ...(okB ? R.unlocked || [] : [])])].sort((x, y) => x - y);
+    else out[k] = okB && (!okA || tb > ta) ? R[k] : L[k];
+    const t = Math.max(okA ? ta : 0, okB ? tb : 0); if (t) out._mt[k] = t;
+  }
+  if (!out._resetAt) delete out._resetAt;
+  return out;
+}
+function canon(v) { // chuoi JSON co thu tu khoa co dinh, de so sanh 2 ban
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().filter(k => v[k] !== undefined).map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+  return JSON.stringify(v ?? null);
+}
+const stHash = st => String(hashStr(canon(st)));
+function syncApply(m) { // dua ban da gop vao S, giu nguyen doi tuong bai tap dang mo
+  for (const sec of ['ex', 'tests', 'days']) for (const id in m[sec]) {
+    const cur = S[sec]?.[id], nv = m[sec][id];
+    if (cur && nv && cur !== nv && typeof cur === 'object') { const copy = JSON.parse(JSON.stringify(nv)); for (const k of Object.keys(cur)) delete cur[k]; Object.assign(cur, copy); m[sec][id] = cur; }
+  }
+  for (const k of Object.keys(S)) if (!(k in m)) delete S[k];
+  Object.assign(S, m);
+  syncSnap = syncParts(S);
+  persist();
+}
+let syncT = 0, syncBusy = null, syncLastPull = 0, syncReveal = false;
+const SYNC_DELAY = 15e3; // gom cac thay doi trong 15 giay thanh 1 lan luu len may chu
+function syncSchedule() { if (!SY.code) return; clearTimeout(syncT); syncT = setTimeout(() => syncNow(), SYNC_DELAY); }
+async function syncApi(method, body, keepalive) {
+  const r = await fetch('/api/sync', { method, cache: 'no-store', keepalive: !!keepalive,
+    headers: { 'x-sync-key': SY.code, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  let j = {}; try { j = await r.json(); } catch (e) { /* khong phai JSON */ }
+  return { status: r.status, j };
+}
+async function syncNow(o = {}) {
+  if (!SY.code) return false;
+  while (syncBusy) await syncBusy.catch(() => {});
+  clearTimeout(syncT); clearTimeout(saveT); syncTrack(); persist();
+  const run = (async () => {
+    let changed = false;
+    if (o.pull || !SY.etag) {
+      syncLastPull = Date.now();
+      const { status, j } = await syncApi('GET');
+      if (status !== 200) throw new Error(j.error || 'Máy chủ trả lỗi ' + status);
+      if (!j.state) { SY.etag = null; SY.pushed = null; }
+      else if (j.etag !== SY.etag) {
+        const before = stHash(S); syncApply(mergeStates(S, j.state));
+        changed = stHash(S) !== before; SY.etag = j.etag; SY.pushed = stHash(j.state);
+      }
+    }
+    for (let i = 0; i < 4; i++) {
+      const h = stHash(S);
+      if (h === SY.pushed) break;
+      const { status, j } = await syncApi('PUT', { state: S, base: SY.etag || null }, o.keepalive);
+      if (status === 200) { SY.etag = j.etag; SY.pushed = h; break; }
+      if (status === 409 && j.state) { // may khac vua luu: gop roi thu lai
+        const before = stHash(S); syncApply(mergeStates(S, j.state));
+        changed = changed || stHash(S) !== before; SY.etag = j.etag; SY.pushed = stHash(j.state); continue;
+      }
+      throw new Error(j.error || 'Máy chủ trả lỗi ' + status);
+    }
+    SY.at = new Date().toISOString(); SY.err = '';
+    return changed;
+  })();
+  syncBusy = run;
+  try {
+    const changed = await run;
+    syncKeep();
+    if (changed) { if (!W) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
+    else if (o.ui) toast('Đã đồng bộ');
+    return changed;
+  } catch (e) {
+    SY.err = navigator.onLine === false ? 'Đang mất mạng — tiến độ vẫn lưu trên máy này và sẽ tự đồng bộ khi có mạng.' : String(e.message || e);
+    syncKeep(); if (o.ui) toast('Chưa đồng bộ được');
+    return false;
+  } finally {
+    if (syncBusy === run) syncBusy = null;
+    if (location.hash === '#stats') renderSync();
+  }
+}
+function syncNewCode() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(16));
+  return [...r].map(x => A[x % 32]).join('');
+}
+const syncNorm = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const syncFmt = s => s.match(/.{1,4}/g).join('-');
+async function syncConnect(raw, fresh) {
+  const c = syncNorm(raw);
+  if (c.length < 12) return toast('Mã đồng bộ phải có ít nhất 12 chữ/số');
+  Object.assign(SY, { code: syncFmt(c), etag: null, pushed: null, at: '', err: '' }); syncKeep();
+  syncReveal = fresh; renderSync();
+  const ok = await syncNow({ pull: true, force: true });
+  if (SY.err) return toast('Chưa kết nối được — xem dòng báo lỗi');
+  toast(fresh ? 'Đã tạo mã. Nhập mã này ở máy kia để dùng chung tiến độ' : 'Đã kết nối — tiến độ hai máy đã được gộp');
+  return ok;
+}
+function syncOff() { Object.keys(SY).forEach(k => delete SY[k]); syncKeep(); clearTimeout(syncT); toast('Đã ngắt đồng bộ trên máy này'); }
+function renderSync() {
+  const box = $('#sync-box'); if (!box) return;
+  if (!SY.code) {
+    box.innerHTML = `<p class="muted" style="max-width:68ch;margin-top:0">Bật đồng bộ để mọi máy dùng chung một tiến độ: mở trang là tự tải bản mới nhất, làm bài xong tự lưu lên mạng. Không cần tài khoản — chỉ cần một <b>mã đồng bộ</b> bí mật.</p>
+      <div class="row"><button class="btn" data-sync-new>Tạo mã đồng bộ mới</button></div>
+      <label class="f" for="sync-code" style="margin-top:14px;display:block">Đã có mã ở máy khác? Nhập vào đây (tiến độ hai máy sẽ được gộp, không mất bài nào):</label>
+      <div class="row"><input class="in mono" id="sync-code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" style="max-width:280px"><button class="btn ghost" data-sync-join>Kết nối</button></div>`;
+    return;
+  }
+  const shown = syncReveal ? SY.code : SY.code.replace(/[A-Z0-9]/g, '•').replace(/^.{4}/, SY.code.slice(0, 4));
+  const when = SY.at ? new Date(SY.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
+  const st = SY.err ? `<div class="notice warn" style="margin:10px 0 0">${esc(SY.err)}</div>` : `<p class="muted" style="margin:8px 0 0">${syncBusy ? 'Đang đồng bộ…' : when ? 'Đã đồng bộ lúc ' + when + '.' : 'Chưa đồng bộ lần nào.'}</p>`;
+  box.innerHTML = `<p style="margin-top:0">Đang đồng bộ với mã <b class="mono">${esc(shown)}</b>. Nhập đúng mã này ở máy khác để dùng chung tiến độ. Giữ mã bí mật: ai có mã đều xem và sửa được tiến độ.</p>
+    <div class="row"><button class="btn small ghost" data-sync-show>${syncReveal ? 'Ẩn mã' : 'Hiện mã'}</button><button class="btn small ghost" data-sync-copy>Sao chép mã</button><button class="btn small" data-sync-now>Đồng bộ ngay</button><button class="btn small ghost" data-sync-off>Ngắt đồng bộ trên máy này</button></div>${st}`;
+}
+function syncStart() {
+  const pullIfStale = () => { if (SY.code && document.visibilityState === 'visible' && Date.now() - syncLastPull > 20e3) syncNow({ pull: true }); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { if (SY.code) { clearTimeout(saveT); syncTrack(); persist(); if (stHash(S) !== SY.pushed) syncNow({ keepalive: JSON.stringify(S).length < 60000 }); } }
+    else pullIfStale();
+  });
+  window.addEventListener('focus', pullIfStale);
+  window.addEventListener('online', () => { if (SY.code) syncNow({ pull: true }); });
+  if (SY.code) syncNow({ pull: true });
 }
 
 /* ---------- Khoi dong ---------- */
@@ -966,6 +1156,7 @@ async function boot() {
   if (S.learnLevel == null || !LV[S.learnLevel]) S.learnLevel = currentLevel();
   window.addEventListener('hashchange', route);
   route();
+  syncStart();
   setInterval(() => { tickCountdown(); checkReminder(); }, 30e3);
   checkReminder();
   // doi ngay luc nua dem khi tab van mo

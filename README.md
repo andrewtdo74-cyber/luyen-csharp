@@ -20,7 +20,14 @@ vercel.json                header cache
 2. Vercel → Add New Project → chọn repo → Framework Preset: **Other**, Build Command: để trống, Output Directory: để trống (gốc repo).
 3. Deploy. Mỗi lần push lên nhánh chính, Vercel tự deploy lại.
 
-Tiến độ học lưu trong `localStorage` của trình duyệt, không gửi lên server. Chuyển máy: tab Thống kê → Xuất / Nhập.
+Tiến độ học lưu trong `localStorage` của trình duyệt. Muốn dùng chung giữa các máy: tab Thống kê → **Đồng bộ giữa các máy** → tạo mã ở máy đầu, nhập cùng mã ở máy kia. Vẫn có Xuất / Nhập file để sao lưu.
+
+## Đồng bộ tiến độ
+
+- `api/sync.js` (Vercel Function) lưu một file JSON riêng tư trên **Vercel Blob** cho mỗi mã đồng bộ (tên file là SHA-256 của mã, không lưu mã gốc). Cần một Blob store **private** nối với project để có biến `BLOB_READ_WRITE_TOKEN`.
+- Trình duyệt tự tải bản mới nhất khi mở trang / quay lại tab, và tự lưu lên 15 giây sau lần sửa cuối (hoặc ngay khi rời tab). Mất mạng thì vẫn học bình thường, có mạng lại sẽ tự đồng bộ.
+- Gộp khi hai máy cùng sửa: mỗi mục (bài tập, bài học, ngày, kiểm tra, cài đặt) mang thời điểm sửa trong `S._mt`; mục sửa sau thắng, nhật ký và level đã mở thì hợp lại, bài đã từng xong không bị bản "chưa làm" đè. "Xóa toàn bộ" và "Nhập file" đặt `S._resetAt` để áp dụng cho mọi máy.
+- `package.json` chỉ khai báo `@vercel/blob` cho function; trang vẫn không cần build.
 
 ## Thêm hoặc sửa bài
 
