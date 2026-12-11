@@ -37,4 +37,4 @@ Video bài giảng Level 0 · Bài 4 "Chạy rồi thay đổi" của khóa Luy�
 ## Delivered (2026-12-11)
 
 - Render: `renders/bai-0-4-chay-roi-thay-doi.mp4` — 6:21, 1920×1080, 30 fps, có giọng, 17 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/IjvG84VCF9o
