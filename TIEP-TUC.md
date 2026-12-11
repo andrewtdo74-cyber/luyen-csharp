@@ -10,7 +10,7 @@
 | 0.3 | s0c | Đã render (6:55), đã gắn YouTube https://youtu.be/p-SSVywcxSc |
 | 0.4 | s0d | Đã render (6:21), đã gắn YouTube https://youtu.be/IjvG84VCF9o |
 | 0.5 | s0e | Đã render (6:28), đã gắn YouTube https://youtu.be/bhQS6p42PL0 |
-| 1.1 | t1a | Đã render (6:35), chưa đăng YouTube |
+| 1.1 | t1a | Đã render (6:36), đã gắn YouTube https://youtu.be/ArFCXHEPk_g |
 | còn lại | xem kich-ban/DANH-SACH-BAI.md | chưa làm |
 
 File MP4 không lên git (renders/). Render lại được bằng render.sh.

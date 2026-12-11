@@ -37,4 +37,4 @@ Video bài giảng Level 1 · Bài 1 "Console.WriteLine — in một dòng" củ
 ## Delivered (2026-12-11)
 
 - Render: `renders/bai-1-1-console-writeline-in-mot-dong.mp4` — 6:36, 1920×1080, 30 fps, có giọng, 18 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/ArFCXHEPk_g
