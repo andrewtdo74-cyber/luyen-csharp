@@ -1,0 +1,592 @@
+[
+{
+"text": "Có",
+"start": 0.147,
+"end": 0.314
+},
+{
+"text": "hai",
+"start": 0.314,
+"end": 0.55
+},
+{
+"text": "quy",
+"start": 0.55,
+"end": 0.856
+},
+{
+"text": "ước",
+"start": 0.856,
+"end": 1.064
+},
+{
+"text": "dùng",
+"start": 1.064,
+"end": 1.342
+},
+{
+"text": "cho",
+"start": 1.342,
+"end": 1.592
+},
+{
+"text": "cả",
+"start": 1.592,
+"end": 1.856
+},
+{
+"text": "khóa",
+"start": 1.856,
+"end": 2.119
+},
+{
+"text": "học",
+"start": 2.119,
+"end": 2.383
+},
+{
+"text": "Quy",
+"start": 4.023,
+"end": 4.232
+},
+{
+"text": "ước",
+"start": 4.232,
+"end": 4.44
+},
+{
+"text": "một",
+"start": 4.44,
+"end": 4.746
+},
+{
+"text": "mọi",
+"start": 5.051,
+"end": 5.273
+},
+{
+"text": "bài",
+"start": 5.273,
+"end": 5.468
+},
+{
+"text": "tập",
+"start": 5.468,
+"end": 5.718
+},
+{
+"text": "đều",
+"start": 5.718,
+"end": 5.94
+},
+{
+"text": "viết",
+"start": 5.94,
+"end": 6.204
+},
+{
+"text": "trong",
+"start": 6.204,
+"end": 6.398
+},
+{
+"text": "file",
+"start": 6.398,
+"end": 6.634
+},
+{
+"text": "Program",
+"start": 6.634,
+"end": 7.093
+},
+{
+"text": "chấm",
+"start": 7.093,
+"end": 7.315
+},
+{
+"text": "xi",
+"start": 7.315,
+"end": 7.565
+},
+{
+"text": "ét",
+"start": 7.565,
+"end": 7.829
+},
+{
+"text": "của",
+"start": 7.829,
+"end": 8.037
+},
+{
+"text": "pro",
+"start": 8.037,
+"end": 8.454
+},
+{
+"text": "dếch",
+"start": 8.454,
+"end": 8.69
+},
+{
+"text": "Học",
+"start": 8.69,
+"end": 8.884
+},
+{
+"text": "Xi",
+"start": 8.884,
+"end": 9.093
+},
+{
+"text": "Sáp",
+"start": 9.093,
+"end": 9.44
+},
+{
+"text": "Khi",
+"start": 10.404,
+"end": 10.515
+},
+{
+"text": "làm",
+"start": 10.515,
+"end": 10.779
+},
+{
+"text": "bài",
+"start": 10.779,
+"end": 10.973
+},
+{
+"text": "mới",
+"start": 10.973,
+"end": 11.432
+},
+{
+"text": "bạn",
+"start": 11.668,
+"end": 11.904
+},
+{
+"text": "xóa",
+"start": 11.904,
+"end": 12.182
+},
+{
+"text": "code",
+"start": 12.182,
+"end": 12.404
+},
+{
+"text": "cũ",
+"start": 12.404,
+"end": 12.598
+},
+{
+"text": "đi",
+"start": 12.598,
+"end": 12.876
+},
+{
+"text": "rồi",
+"start": 12.876,
+"end": 13.14
+},
+{
+"text": "viết",
+"start": 13.14,
+"end": 13.404
+},
+{
+"text": "code",
+"start": 13.404,
+"end": 13.612
+},
+{
+"text": "mới",
+"start": 13.612,
+"end": 14.001
+},
+{
+"text": "Nếu",
+"start": 14.959,
+"end": 15.168
+},
+{
+"text": "muốn",
+"start": 15.168,
+"end": 15.459
+},
+{
+"text": "giữ",
+"start": 15.459,
+"end": 15.668
+},
+{
+"text": "lại",
+"start": 15.668,
+"end": 15.932
+},
+{
+"text": "code",
+"start": 15.932,
+"end": 16.182
+},
+{
+"text": "cũ",
+"start": 16.182,
+"end": 16.612
+},
+{
+"text": "bạn",
+"start": 16.848,
+"end": 17.098
+},
+{
+"text": "có",
+"start": 17.098,
+"end": 17.237
+},
+{
+"text": "thể",
+"start": 17.237,
+"end": 17.473
+},
+{
+"text": "tạo",
+"start": 17.473,
+"end": 17.737
+},
+{
+"text": "một",
+"start": 17.737,
+"end": 17.973
+},
+{
+"text": "pro",
+"start": 17.973,
+"end": 18.362
+},
+{
+"text": "dếch",
+"start": 18.362,
+"end": 18.598
+},
+{
+"text": "mới",
+"start": 18.598,
+"end": 18.904
+},
+{
+"text": "cho",
+"start": 18.904,
+"end": 19.154
+},
+{
+"text": "bài",
+"start": 19.154,
+"end": 19.348
+},
+{
+"text": "đó",
+"start": 19.348,
+"end": 19.723
+},
+{
+"text": "Quy",
+"start": 21.353,
+"end": 21.562
+},
+{
+"text": "ước",
+"start": 21.562,
+"end": 21.77
+},
+{
+"text": "hai",
+"start": 21.77,
+"end": 22.228
+},
+{
+"text": "chạy",
+"start": 22.478,
+"end": 22.687
+},
+{
+"text": "đúng",
+"start": 22.687,
+"end": 22.923
+},
+{
+"text": "trong",
+"start": 22.923,
+"end": 23.173
+},
+{
+"text": "Rai",
+"start": 23.173,
+"end": 23.395
+},
+{
+"text": "đờ",
+"start": 23.395,
+"end": 23.631
+},
+{
+"text": "rồi",
+"start": 23.631,
+"end": 24.006
+},
+{
+"text": "bạn",
+"start": 24.256,
+"end": 24.492
+},
+{
+"text": "dán",
+"start": 24.492,
+"end": 24.728
+},
+{
+"text": "bản",
+"start": 24.728,
+"end": 24.992
+},
+{
+"text": "code",
+"start": 24.992,
+"end": 25.187
+},
+{
+"text": "vừa",
+"start": 25.187,
+"end": 25.409
+},
+{
+"text": "chạy",
+"start": 25.409,
+"end": 25.687
+},
+{
+"text": "vào",
+"start": 25.687,
+"end": 25.923
+},
+{
+"text": "dashboard",
+"start": 25.923,
+"end": 26.52
+},
+{
+"text": "để",
+"start": 26.52,
+"end": 26.742
+},
+{
+"text": "lưu",
+"start": 26.742,
+"end": 26.964
+},
+{
+"text": "lại",
+"start": 26.964,
+"end": 27.339
+},
+{
+"text": "Dashboard",
+"start": 28.303,
+"end": 28.859
+},
+{
+"text": "chỉ",
+"start": 28.859,
+"end": 29.053
+},
+{
+"text": "lưu",
+"start": 29.053,
+"end": 29.317
+},
+{
+"text": "những",
+"start": 29.317,
+"end": 29.539
+},
+{
+"text": "gì",
+"start": 29.539,
+"end": 29.748
+},
+{
+"text": "bạn",
+"start": 29.748,
+"end": 29.984
+},
+{
+"text": "dán",
+"start": 29.984,
+"end": 30.289
+},
+{
+"text": "hoặc",
+"start": 30.289,
+"end": 30.526
+},
+{
+"text": "gõ",
+"start": 30.526,
+"end": 30.776
+},
+{
+"text": "trên",
+"start": 30.776,
+"end": 31.012
+},
+{
+"text": "web",
+"start": 31.012,
+"end": 31.289
+},
+{
+"text": "nó",
+"start": 31.539,
+"end": 31.789
+},
+{
+"text": "không",
+"start": 31.789,
+"end": 32.039
+},
+{
+"text": "tự",
+"start": 32.039,
+"end": 32.248
+},
+{
+"text": "đọc",
+"start": 32.248,
+"end": 32.47
+},
+{
+"text": "được",
+"start": 32.47,
+"end": 32.651
+},
+{
+"text": "file",
+"start": 32.651,
+"end": 32.942
+},
+{
+"text": "trong",
+"start": 32.942,
+"end": 33.206
+},
+{
+"text": "Rai",
+"start": 33.206,
+"end": 33.414
+},
+{
+"text": "đờ",
+"start": 33.414,
+"end": 33.776
+},
+{
+"text": "Như",
+"start": 34.734,
+"end": 34.914
+},
+{
+"text": "vậy",
+"start": 34.914,
+"end": 35.317
+},
+{
+"text": "dù",
+"start": 35.581,
+"end": 35.789
+},
+{
+"text": "code",
+"start": 35.789,
+"end": 36.067
+},
+{
+"text": "trong",
+"start": 36.067,
+"end": 36.289
+},
+{
+"text": "Rai",
+"start": 36.289,
+"end": 36.498
+},
+{
+"text": "đờ",
+"start": 36.498,
+"end": 36.776
+},
+{
+"text": "bị",
+"start": 36.776,
+"end": 37.012
+},
+{
+"text": "thay",
+"start": 37.012,
+"end": 37.234
+},
+{
+"text": "bằng",
+"start": 37.234,
+"end": 37.47
+},
+{
+"text": "bài",
+"start": 37.47,
+"end": 37.651
+},
+{
+"text": "mới",
+"start": 37.651,
+"end": 38.109
+},
+{
+"text": "bài",
+"start": 38.345,
+"end": 38.567
+},
+{
+"text": "cũ",
+"start": 38.567,
+"end": 38.831
+},
+{
+"text": "vẫn",
+"start": 38.831,
+"end": 39.053
+},
+{
+"text": "được",
+"start": 39.053,
+"end": 39.276
+},
+{
+"text": "lưu",
+"start": 39.276,
+"end": 39.512
+},
+{
+"text": "trên",
+"start": 39.512,
+"end": 39.776
+},
+{
+"text": "dashboard",
+"start": 39.776,
+"end": 40.414
+}
+]

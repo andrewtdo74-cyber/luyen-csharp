@@ -1,0 +1,117 @@
+<!doctype html>
+<html
+  lang="vi"
+  data-composition-variables='[
+    {"id":"course_name","type":"string","label":"Tên khóa học","default":"Luyện C#"},
+    {"id":"lesson_label","type":"string","label":"Nhãn bài","default":"Level 0 · Bài 5"},
+    {"id":"lesson_title","type":"string","label":"Tiêu đề bài","default":"Đóng và tự mở lại project"},
+    {"id":"accent","type":"color","label":"Màu nhấn","default":"#ffe600"},
+    {"id":"exercise","type":"string","label":"Bài tập","default":"Bài 0.5 · Tự mở lại và sửa lần nữa"},
+    {"id":"homework","type":"string","label":"Bài về nhà","default":"Bài tập 0.5 trên dashboard"},
+    {"id":"next_lesson","type":"string","label":"Bài sau","default":"Console.WriteLine — in một dòng"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/theme.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+      #root > div[data-composition-src] { position: absolute; inset: 0; }
+
+      /* notebook page: ruled lines + one yellow margin rule */
+      #page { position: absolute; inset: 0; }
+      #page-rules { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 70px, var(--plane) 70px 72px); background-position: 0 2px; }
+      #page-margin { position: absolute; top: 0; bottom: 0; left: 96px; width: 4px; background: var(--accent); opacity: 0.75; }
+
+      /* chrome */
+      #chrome { position: absolute; inset: 0; pointer-events: none; }
+      #brand { position: absolute; left: 150px; top: 44px; display: flex; align-items: center; gap: 16px; font: 700 34px/1 var(--sans); color: var(--ink); background: var(--paper); padding: 6px 14px 6px 6px; border-radius: 12px; }
+      #brand-mark { width: 52px; height: 52px; border-radius: 11px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 700 22px var(--mono); }
+      #lesson { position: absolute; right: 110px; top: 58px; font: 700 22px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--paper); padding: 8px 12px; border-radius: 8px; }
+      #topline { position: absolute; left: 150px; right: 110px; top: 118px; height: 3px; background: var(--ink); }
+      #rail { position: absolute; left: 150px; right: 110px; bottom: 34px; height: 40px; display: flex; align-items: center; gap: 28px; }
+      #rail-label { flex: none; width: 330px; height: 40px; position: relative; font: 700 22px/40px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: var(--paper); }
+      #rail-label span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+      #rail-segs { flex: 1; display: flex; gap: 10px; align-items: center; }
+      #rail-segs i { flex: 1; display: block; height: 8px; border-radius: 4px; background: var(--plane2); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="388.0" data-width="1920" data-height="1080">
+      <div id="page" class="clip" data-start="0" data-duration="388.0" data-track-index="0">
+        <div id="page-rules"></div>
+        <div id="page-margin"></div>
+      </div>
+
+      <!-- 12 scenes, one sub-composition each -->
+      <div id="el-s01" data-composition-id="s01" data-composition-src="compositions/s01-mo-dau.html" data-start="0.0" data-duration="20.2" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s02" data-composition-id="s02" data-composition-src="compositions/s02-nhac-lai.html" data-start="20.2" data-duration="19.8" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s03" data-composition-id="s03" data-composition-src="compositions/s03-van-de.html" data-start="40.0" data-duration="22.6" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s04" data-composition-id="s04" data-composition-src="compositions/s04-dong-mo.html" data-start="62.6" data-duration="53.2" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s05" data-composition-id="s05" data-composition-src="compositions/s05-doan.html" data-start="115.8" data-duration="17.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s06" data-composition-id="s06" data-composition-src="compositions/s06-code-con.html" data-start="132.9" data-duration="30.4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s07" data-composition-id="s07" data-composition-src="compositions/s07-quy-uoc.html" data-start="163.3" data-duration="42.3" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s08" data-composition-id="s08" data-composition-src="compositions/s08-thu-doi.html" data-start="205.6" data-duration="24.4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s09" data-composition-id="s09" data-composition-src="compositions/s09-loi.html" data-start="230.0" data-duration="35.6" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s10" data-composition-id="s10" data-composition-src="compositions/s10-lam-mau.html" data-start="265.6" data-duration="71.9" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s11" data-composition-id="s11" data-composition-src="compositions/s11-bai-tap.html" data-start="337.5" data-duration="24.5" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-s12" data-composition-id="s12" data-composition-src="compositions/s12-tong-ket.html" data-start="362.0" data-duration="26.0" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <!-- narration: one file per scene -->
+      <audio id="vo-01" src="assets/voice/canh-01.mp3" data-start="0.0" data-duration="19.14" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-02" src="assets/voice/canh-02.mp3" data-start="20.2" data-duration="18.756" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-03" src="assets/voice/canh-03.mp3" data-start="40.0" data-duration="21.54" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-04" src="assets/voice/canh-04.mp3" data-start="62.6" data-duration="52.14" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-05" src="assets/voice/canh-05.mp3" data-start="115.8" data-duration="15.996" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-06" src="assets/voice/canh-06.mp3" data-start="132.9" data-duration="29.364" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-07" src="assets/voice/canh-07.mp3" data-start="163.3" data-duration="41.244" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-08" src="assets/voice/canh-08.mp3" data-start="205.6" data-duration="23.316" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-09" src="assets/voice/canh-09.mp3" data-start="230.0" data-duration="34.572" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-10" src="assets/voice/canh-10.mp3" data-start="265.6" data-duration="70.884" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-11" src="assets/voice/canh-11.mp3" data-start="337.5" data-duration="21.468" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-12" src="assets/voice/canh-12.mp3" data-start="362.0" data-duration="20.988" data-track-index="10" data-volume="1"></audio>
+
+      <!-- persistent chrome: brand, lesson label, progress rail -->
+      <div id="chrome" class="clip" data-start="0" data-duration="388.0" data-track-index="2">
+        <div id="chrome-in">
+          <div id="brand"><div id="brand-mark">C#</div><span data-var-text="course_name">Luyện C#</span></div>
+          <div id="lesson" data-var-text="lesson_label">Level 0 · Bài 5</div>
+          <div id="topline"></div>
+          <div id="rail">
+            <div id="rail-label"><span>01 / 12 · Mở đầu</span><span>02 / 12 · Nhắc lại</span><span>03 / 12 · Vấn đề</span><span>04 / 12 · Đóng & mở</span><span>05 / 12 · Đoán</span><span>06 / 12 · Code còn</span><span>07 / 12 · Quy ước</span><span>08 / 12 · Thử đổi</span><span>09 / 12 · Lỗi hay gặp</span><span>10 / 12 · Làm mẫu</span><span>11 / 12 · Bài tập</span><span>12 / 12 · Tổng kết</span></div>
+            <div id="rail-segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Scene starts (seconds) — keep in step with the slots above.
+      const STARTS = [0.0, 20.2, 40.0, 62.6, 115.8, 132.9, 163.3, 205.6, 230.0, 265.6, 337.5, 362.0];
+      const tl = gsap.timeline({ paused: true });
+      const labels = gsap.utils.toArray("#rail-label span");
+      const segs = gsap.utils.toArray("#rail-segs i");
+      tl.set(segs, { backgroundColor: "#d8d8d4", scaleY: 1 }, 0);
+      STARTS.forEach((t, i) => {
+        if (i > 0) tl.to(labels[i - 1], { opacity: 0, y: -12, duration: 0.3, ease: "power2.in" }, t - 0.05);
+        tl.fromTo(labels[i], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t + 0.2);
+        if (i > 0) tl.to(segs[i - 1], { backgroundColor: "#8a8a84", scaleY: 1, duration: 0.3 }, t);
+        tl.to(segs[i], { backgroundColor: "#141413", scaleY: 1.6, duration: 0.3 }, t);
+      });
+      // the brand arrives when scene 1's big logo has flown to the corner
+      tl.fromTo("#brand", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.6);
+      // closing: the whole chrome fades with the logo at the very end
+      tl.to("#chrome-in", { opacity: 0, duration: 1.2, ease: "power2.inOut" }, 386.5);
+      // scene 1 carries its own lesson label; the chrome one arrives with scene 2
+      tl.fromTo("#lesson", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 20.2);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
