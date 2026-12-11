@@ -1,4 +1,4 @@
-# Tiếp tục làm video bài giảng (cập nhật 2026-12-11)
+# Tiếp tục làm video bài giảng (cập nhật 2026-12-11, 17:20)
 
 ## Tiến độ
 | Bài | Mã | Trạng thái |
@@ -11,9 +11,14 @@
 | 0.4 | s0d | Đã render (6:21), đã gắn YouTube https://youtu.be/IjvG84VCF9o |
 | 0.5 | s0e | Đã render (6:28), đã gắn YouTube https://youtu.be/bhQS6p42PL0 |
 | 1.1 | t1a | Đã render (6:36), đã gắn YouTube https://youtu.be/ArFCXHEPk_g |
+| 2.1 | t2a | Spec đã viết (specs/t2a.py, đã chạy thử cue cảnh 1–7 khớp); giọng có cảnh 1–9, còn thiếu 10–12; chưa dựng |
 | còn lại | xem kich-ban/DANH-SACH-BAI.md | chưa làm |
 
 File MP4 không lên git (renders/). Render lại được bằng render.sh.
+
+## Làm tiếp bài 2.1 trên máy khác
+1. Tạo giọng cảnh còn thiếu: `python kich-ban/tao-giong.py --canh N "kich-ban/Level 02 - Bai hoc 1 - Bien chiec hop co ten/kich-ban.md" "kich-ban/Level 02 - Bai hoc 1 - Bien chiec hop co ten/voice"` với N = 10, 11, 12 (Edge TTS hay báo NoAudioReceived: cứ chạy lại).
+2. `python videos/_engine/build.py videos/_engine/specs/t2a.py`, rồi check, snapshot, render như các bước dưới.
 
 ## Cách làm một bài
 1. Giọng: `FFMPEG=<ffmpeg.exe> PYTHONIOENCODING=utf-8 python kich-ban/tao-giong.py "kich-ban/<thư mục>/kich-ban.md" "kich-ban/<thư mục>/voice"` (cần `pip install edge-tts`; tắt WARP nếu lỗi).
