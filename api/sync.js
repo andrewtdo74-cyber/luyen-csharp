@@ -1,7 +1,7 @@
 // Dong bo tien do giua cac may: luu 1 file JSON rieng tu tren Vercel Blob, khoa bang "ma dong bo".
 // GET  /api/sync            -> { state, etag }  (state = null neu chua co)
 // PUT  /api/sync {state, base} -> { etag }  hoac 409 { conflict, state, etag } neu may khac vua luu
-// Ma dong bo gui qua header x-sync-key; tren server chi luu ban bam SHA-256 cua ma.
+// Mac dinh dung kho chung sync/default.json; header x-sync-key (tuy chon, ban cu) chon kho rieng theo SHA-256 cua ma.
 import { get, put } from '@vercel/blob';
 import { createHash } from 'node:crypto';
 
@@ -12,6 +12,7 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
 
 function blobPath(req) {
   const key = (req.headers.get('x-sync-key') || '').trim();
+  if (!key) return 'sync/default.json'; // kho chung mac dinh (dashboard chi mot nguoi dung)
   if (!/^[A-Za-z0-9-]{12,64}$/.test(key)) return null;
   return 'sync/' + createHash('sha256').update('luyen-csharp:' + key).digest('hex') + '.json';
 }

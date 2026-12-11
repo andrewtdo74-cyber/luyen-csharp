@@ -853,13 +853,10 @@ document.addEventListener('click', async ev => {
     if (b.id === 'btn-copy-export') return copyText(exportText(), 'Đã sao chép dữ liệu tiến độ');
     if (b.id === 'btn-paste-import') { $('#backup-box').innerHTML = `<label class="f" for="imp-txt">Dán dữ liệu đã xuất</label><textarea class="in mono" id="imp-txt" style="min-height:140px"></textarea><button class="btn small" data-import-txt style="margin-top:8px">Nhập</button>`; return; }
     if ('importTxt' in d) return importData($('#imp-txt').value);
-    if ('syncNew' in d) return syncConnect(syncNewCode(), true);
-    if ('syncJoin' in d) return syncConnect($('#sync-code').value, false);
     if ('syncNow' in d) return syncNow({ pull: true, force: true, ui: true });
-    if ('syncCopy' in d) return copyText(SY.code, 'Đã sao chép mã đồng bộ');
-    if ('syncShow' in d) { syncReveal = !syncReveal; return renderSync(); }
-    if ('syncOff' in d) { syncOff(); return renderSync(); }
-    if (b.id === 'btn-reset') { $('#backup-box').innerHTML = `<div class="confirm">Xóa toàn bộ tiến độ trên trình duyệt này${SY.code ? ' và trên mọi máy đang đồng bộ' : ''}? Không thể hoàn tác. Gõ <b>XOA</b> rồi bấm Xác nhận.<div class="row" style="margin-top:8px"><input class="in" id="reset-txt" style="max-width:140px"><button class="btn small" data-reset-yes style="background:var(--bad);border-color:var(--bad)">Xác nhận</button></div></div>`; return; }
+    if ('syncOff' in d) { SY.off = true; syncKeep(); clearTimeout(syncT); toast('Đã tắt đồng bộ trên máy này'); return renderSync(); }
+    if ('syncOn' in d) { delete SY.off; SY.etag = null; SY.pushed = null; syncKeep(); renderSync(); return syncNow({ pull: true, force: true, ui: true }); }
+    if (b.id === 'btn-reset') { $('#backup-box').innerHTML = `<div class="confirm">Xóa toàn bộ tiến độ trên trình duyệt này${SY.off ? '' : ' và trên mọi máy đang đồng bộ'}? Không thể hoàn tác. Gõ <b>XOA</b> rồi bấm Xác nhận.<div class="row" style="margin-top:8px"><input class="in" id="reset-txt" style="max-width:140px"><button class="btn small" data-reset-yes style="background:var(--bad);border-color:var(--bad)">Xác nhận</button></div></div>`; return; }
     if ('resetYes' in d) { if ($('#reset-txt').value.trim().toUpperCase() !== 'XOA') return toast('Gõ đúng chữ XOA để xác nhận'); S = blank(); syncMarkFresh(); save(true); toast('Đã xóa tiến độ'); location.hash = '#today'; route(); return; }
   }
   if ('testStart' in d) return startTest();
@@ -1041,17 +1038,17 @@ function syncApply(m) { // dua ban da gop vao S, giu nguyen doi tuong bai tap da
   syncSnap = syncParts(S);
   persist();
 }
-let syncT = 0, syncBusy = null, syncLastPull = 0, syncReveal = false;
+let syncT = 0, syncBusy = null, syncLastPull = 0;
 const SYNC_DELAY = 15e3; // gom cac thay doi trong 15 giay thanh 1 lan luu len may chu
-function syncSchedule() { if (!SY.code) return; clearTimeout(syncT); syncT = setTimeout(() => syncNow(), SYNC_DELAY); }
-async function syncApi(method, body, keepalive) {
+function syncSchedule() { if (SY.off) return; clearTimeout(syncT); syncT = setTimeout(() => syncNow(), SYNC_DELAY); }
+async function syncApi(method, body, keepalive, code) {
   const r = await fetch('/api/sync', { method, cache: 'no-store', keepalive: !!keepalive,
-    headers: { 'x-sync-key': SY.code, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    headers: Object.assign({ 'content-type': 'application/json' }, code ? { 'x-sync-key': code } : {}), body: body ? JSON.stringify(body) : undefined });
   let j = {}; try { j = await r.json(); } catch (e) { /* khong phai JSON */ }
   return { status: r.status, j };
 }
 async function syncNow(o = {}) {
-  if (!SY.code) return false;
+  if (SY.off) return false;
   while (syncBusy) await syncBusy.catch(() => {});
   clearTimeout(syncT); clearTimeout(saveT); syncTrack(); persist();
   const run = (async () => {
@@ -1096,47 +1093,35 @@ async function syncNow(o = {}) {
     if (location.hash === '#stats') renderSync();
   }
 }
-function syncNewCode() {
-  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(16));
-  return [...r].map(x => A[x % 32]).join('');
+async function syncMigrateCode() { // ban truoc dung "ma dong bo": gop tien do cua ma cu vao kho chung roi bo ma
+  try {
+    const { status, j } = await syncApi('GET', null, false, SY.code);
+    if (status !== 200) return;
+    if (j.state) { syncApply(mergeStates(S, j.state)); if (!W) route(); }
+    delete SY.code; SY.etag = null; SY.pushed = null; syncKeep();
+  } catch (e) { /* mat mang: lan sau thu lai */ }
 }
-const syncNorm = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-const syncFmt = s => s.match(/.{1,4}/g).join('-');
-async function syncConnect(raw, fresh) {
-  const c = syncNorm(raw);
-  if (c.length < 12) return toast('Mã đồng bộ phải có ít nhất 12 chữ/số');
-  Object.assign(SY, { code: syncFmt(c), etag: null, pushed: null, at: '', err: '' }); syncKeep();
-  syncReveal = fresh; renderSync();
-  const ok = await syncNow({ pull: true, force: true });
-  if (SY.err) return toast('Chưa kết nối được — xem dòng báo lỗi');
-  toast(fresh ? 'Đã tạo mã. Nhập mã này ở máy kia để dùng chung tiến độ' : 'Đã kết nối — tiến độ hai máy đã được gộp');
-  return ok;
-}
-function syncOff() { Object.keys(SY).forEach(k => delete SY[k]); syncKeep(); clearTimeout(syncT); toast('Đã ngắt đồng bộ trên máy này'); }
 function renderSync() {
   const box = $('#sync-box'); if (!box) return;
-  if (!SY.code) {
-    box.innerHTML = `<p class="muted" style="max-width:68ch;margin-top:0">Bật đồng bộ để mọi máy dùng chung một tiến độ: mở trang là tự tải bản mới nhất, làm bài xong tự lưu lên mạng. Không cần tài khoản — chỉ cần một <b>mã đồng bộ</b> bí mật.</p>
-      <div class="row"><button class="btn" data-sync-new>Tạo mã đồng bộ mới</button></div>
-      <label class="f" for="sync-code" style="margin-top:14px;display:block">Đã có mã ở máy khác? Nhập vào đây (tiến độ hai máy sẽ được gộp, không mất bài nào):</label>
-      <div class="row"><input class="in mono" id="sync-code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" style="max-width:280px"><button class="btn ghost" data-sync-join>Kết nối</button></div>`;
+  if (SY.off) {
+    box.innerHTML = `<p class="muted" style="max-width:68ch;margin-top:0">Đồng bộ đang tắt trên máy này: tiến độ chỉ lưu trong trình duyệt này.</p><div class="row"><button class="btn small" data-sync-on>Bật lại đồng bộ</button></div>`;
     return;
   }
-  const shown = syncReveal ? SY.code : SY.code.replace(/[A-Z0-9]/g, '•').replace(/^.{4}/, SY.code.slice(0, 4));
   const when = SY.at ? new Date(SY.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
   const st = SY.err ? `<div class="notice warn" style="margin:10px 0 0">${esc(SY.err)}</div>` : `<p class="muted" style="margin:8px 0 0">${syncBusy ? 'Đang đồng bộ…' : when ? 'Đã đồng bộ lúc ' + when + '.' : 'Chưa đồng bộ lần nào.'}</p>`;
-  box.innerHTML = `<p style="margin-top:0">Đang đồng bộ với mã <b class="mono">${esc(shown)}</b>. Nhập đúng mã này ở máy khác để dùng chung tiến độ. Giữ mã bí mật: ai có mã đều xem và sửa được tiến độ.</p>
-    <div class="row"><button class="btn small ghost" data-sync-show>${syncReveal ? 'Ẩn mã' : 'Hiện mã'}</button><button class="btn small ghost" data-sync-copy>Sao chép mã</button><button class="btn small" data-sync-now>Đồng bộ ngay</button><button class="btn small ghost" data-sync-off>Ngắt đồng bộ trên máy này</button></div>${st}`;
+  box.innerHTML = `<p class="muted" style="max-width:68ch;margin-top:0">Tự động: mở trang trên máy nào cũng có đủ tiến độ. Trang tải bản mới nhất khi mở hoặc quay lại tab, và tự lưu lên mạng sau mỗi lần bạn làm bài. Mất mạng vẫn học bình thường, có mạng lại sẽ tự gộp.</p>
+    <div class="row"><button class="btn small" data-sync-now>Đồng bộ ngay</button><button class="btn small ghost" data-sync-off>Tắt đồng bộ trên máy này</button></div>${st}`;
 }
 function syncStart() {
-  const pullIfStale = () => { if (SY.code && document.visibilityState === 'visible' && Date.now() - syncLastPull > 20e3) syncNow({ pull: true }); };
+  const pullIfStale = () => { if (!SY.off && document.visibilityState === 'visible' && Date.now() - syncLastPull > 20e3) syncNow({ pull: true }); };
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { if (SY.code) { clearTimeout(saveT); syncTrack(); persist(); if (stHash(S) !== SY.pushed) syncNow({ keepalive: JSON.stringify(S).length < 60000 }); } }
+    if (document.visibilityState === 'hidden') { if (!SY.off) { clearTimeout(saveT); syncTrack(); persist(); if (stHash(S) !== SY.pushed) syncNow({ keepalive: JSON.stringify(S).length < 60000 }); } }
     else pullIfStale();
   });
   window.addEventListener('focus', pullIfStale);
-  window.addEventListener('online', () => { if (SY.code) syncNow({ pull: true }); });
-  if (SY.code) syncNow({ pull: true });
+  window.addEventListener('online', () => { if (!SY.off) syncNow({ pull: true }); });
+  if (SY.off) return;
+  (SY.code ? syncMigrateCode() : Promise.resolve()).then(() => syncNow({ pull: true }));
 }
 
 /* ---------- Khoi dong ---------- */
