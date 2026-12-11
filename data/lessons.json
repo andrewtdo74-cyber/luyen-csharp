@@ -681,6 +681,7 @@
    "id": "s0e",
    "title": "Đóng và tự mở lại project",
    "md": "## Mục tiêu\nLần sau mở máy, bạn tự tìm lại được chương trình của mình mà không cần ai chỉ.\n\n## Các bước\n1. Trong Rider, vào menu **File → Close Solution**. Rider quay về màn hình chào.\n2. Ở danh sách bên trái màn hình chào, bấm vào **HocCSharp** để mở lại.\n3. Mở `Program.cs`, đổi lời chào thêm một lần nữa, chạy lại.\n\n## Quy ước cho cả khóa\n- Mọi bài tập đều viết trong `Program.cs` của project `HocCSharp`. Làm bài mới thì **xóa code cũ** (hoặc tạo project mới nếu muốn giữ lại).\n- Chạy đúng trong Rider xong, **dán bản code vừa chạy vào dashboard** để lưu lại. Dashboard chỉ lưu phần bạn dán hoặc gõ trên web, không tự đọc được file trong Rider.\n\n:::stuck Không thấy HocCSharp trong danh sách\nBấm **Open** ở màn hình chào, tìm tới thư mục bạn đã chọn ở ô Location (ví dụ `D:\\HocCSharp`), chọn file `HocCSharp.sln` hoặc chính thư mục đó.\n:::",
+   "video": "https://youtu.be/bhQS6p42PL0",
    "level": 0
   },
   {

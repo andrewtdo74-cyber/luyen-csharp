@@ -114,6 +114,7 @@ Kiểm tra bạn đang sửa đúng `Program.cs` của project đang chạy (tê
 Thường là thiếu một dấu. Đối chiếu từng ký tự: đủ cặp nháy kép `" "`, đủ cặp ngoặc `( )`, có dấu `;` ở cuối, chữ `Console` viết hoa chữ C.
 :::
 --- LESSON s0e | Đóng và tự mở lại project
+VIDEO: https://youtu.be/bhQS6p42PL0
 ## Mục tiêu
 Lần sau mở máy, bạn tự tìm lại được chương trình của mình mà không cần ai chỉ.
 
