@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s07-template">
+      <style>
+        #s07 { position: absolute; inset: 0; }
+        
+#s07 .s-k { position: absolute; left: 150px; top: 160px; }
+#s07 .s-h { position: absolute; left: 150px; right: 110px; top: 196px; }
+#s07 .s-code { white-space: pre; }
+#s07 .s-code .ln { height: 1.55em; }
+#s07 .c-num { color: #2aacb8; }
+#s07 .s-tw { display: inline-block; overflow: hidden; white-space: pre; vertical-align: top; max-width: 3000px; }
+#s07 .s-row { display: flex; align-items: center; }
+#s07 .s-note { position: absolute; left: 150px; right: 110px; font: 600 34px/1.35 var(--sans); }
+#s07 .s-call { position: absolute; max-width: 820px; padding: 18px 24px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); font: 600 30px/1.3 var(--sans); color: var(--ink); }
+#s07 .s-keys { position: absolute; display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); white-space: nowrap; }
+#s07 .s-keys .plus { font: 700 30px var(--sans); }
+#s07 .s-keys .label { color: var(--ink); margin-left: 6px; }
+#s07 .s-out .row { height: auto; min-height: 76px; padding: 6px 0; }
+#s07 .s-out .tx { white-space: pre; }
+#s07 code, #s07 .m { font-family: var(--mono); font-weight: 700; }
+#s07 .y { background: var(--accent); border-radius: 5px; padding: 0 4px; }
+
+      </style>
+      <div id="s07" class="scene" data-composition-id="s07" data-width="1920" data-height="1080">
+        <div class="kicker s-k" id="s07-k"><span>Có nháy kép hay không · cách đặt tên</span></div>
+        <div class="win" id="s07-cw" style="position: absolute; left: 150px; top: 230px; width: 1660px; height: 250px"><div class="win-tabs"><div class="win-tab"><span class="ico">C#</span><span>Program.cs</span></div></div><div class="s-var" id="s07-v0" style="position: absolute; left: 0; right: 0; top: 58px"><div class="code s-code" style="font-size: 44px"><div class="ln" id="s07-v0-l0"><span class="bar"></span><span class="no">1</span><span class="s-tw" id="s07-v0-t0"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="t">soBan</span><span class="t">)</span><span class="t">;</span><span class="t">    </span><span class="c-com">// in 5</span></span></div><div class="ln" id="s07-v0-l1"><span class="bar"></span><span class="no">2</span><span class="s-tw" id="s07-v0-t1"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="c-str">"soBan"</span><span class="t">)</span><span class="t">;</span><span class="t">  </span><span class="c-com">// in chu soBan</span></span></div></div></div></div>
+        <div id="s07-ow" style="position: absolute; left: 150px; top: 520px; width: 1660px; height: 232px"><div id="s07-ov0" style="position: absolute; left: 0; right: 0; top: 0"><div class="console s-out" id="s07-ob0"><div class="console-bar"><span class="label">Kết quả</span></div><div class="console-rows"><div class="row" id="s07-ob0-o0"><span class="dn">Dòng 1</span><span class="tx" style="font-size: 48px"><span>5</span></span></div><div class="row" id="s07-ob0-o1"><span class="dn">Dòng 2</span><span class="tx" style="font-size: 48px"><span>soBan</span></span></div></div></div></div></div>
+        <div id="s07-q" style="position: absolute; left: 300px; top: 580px; width: 1510px; height: 172px; display: flex; align-items: center; justify-content: center; font: 700 150px/1 var(--sans); color: var(--plane2)"><span>?</span></div>
+        <div class="s-note" id="s07-n0" style="top: 792px"><p>✓ <code>soBan</code> <code>tenSach</code> &nbsp; ✗ <code>so ban</code> <code>2ban</code> <code>sốBản</code></p></div>
+        <div class="s-note" id="s07-n1" style="top: 792px"><p>Viết liền, chữ đầu thường; không dấu, không cách, <b>không bắt đầu bằng số</b>.</p></div>
+        <div class="s-note" id="s07-n2" style="top: 792px"><p>Tên nói rõ hộp chứa gì, đọc lại hiểu ngay.</p></div>
+      </div>
+      <script>
+        (function () {
+          const D = 39.3;
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from, d) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, rotationX: 0, duration: d || 0.45, ease: "power3.out" }, t);
+          const hide = (sel) => tl.fromTo(sel, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          const out = (sel, t, d) => tl.to(sel, { opacity: 0, duration: d || 0.3 }, t);
+          const hl = (sel, t) => tl.fromTo(sel, { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, t);
+          const ring = "0 0 0 6px #ffe600, 0 0 0 9px #141413";
+          const noRing = "0 0 0 0px #ffe600, 0 0 0 0px #141413";
+          const lit = (sel, t) => tl.fromTo(sel, { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,1)", color: "#141413", duration: 0.3 }, t);
+          const typeW = (sel, n, cw, t, d) => tl.fromTo(sel, { maxWidth: 0 }, { maxWidth: n * cw + 2, duration: d, ease: "steps(" + Math.max(1, n) + ")" }, t);
+          const zoom = (cam, s, ox, oy, t, d) => tl.to(cam, { scale: s, transformOrigin: ox + "px " + oy + "px", duration: d || 0.8, ease: "power3.inOut" }, t);
+          const press = (sel, t) => tl.fromTo(sel + " .key", { y: 0 }, { y: 6, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t);
+          fade("#s07-k", 0.10, { y: 12 }, 0.45);
+          fade("#s07-cw", 0.30, { x: -40 }, 0.45);
+          fade("#s07-ow", 0.50, { x: 40 }, 0.45);
+          hide("#s07-ob0-o0 .tx");
+          hide("#s07-ob0-o1 .tx");
+          tl.to("#s07-v0-l0", { opacity: 1, duration: 0.3 }, 3.96); tl.to("#s07-v0-l0 .bar", { opacity: 1, duration: 0.3 }, 3.96);
+          tl.to("#s07-v0-l1", { opacity: 0.35, duration: 0.3 }, 3.96); tl.to("#s07-v0-l1 .bar", { opacity: 0, duration: 0.3 }, 3.96);
+          out("#s07-q", 3.86);
+          tl.fromTo("#s07-ob0-o0 .tx", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 3.96);
+          tl.to("#s07-v0-l0", { opacity: 0.35, duration: 0.3 }, 10.35); tl.to("#s07-v0-l0 .bar", { opacity: 0, duration: 0.3 }, 10.35);
+          tl.to("#s07-v0-l1", { opacity: 1, duration: 0.3 }, 10.35); tl.to("#s07-v0-l1 .bar", { opacity: 1, duration: 0.3 }, 10.35);
+          tl.fromTo("#s07-ob0-o1 .tx", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 10.35);
+          tl.to("#s07-v0-l0", { opacity: 1, duration: 0.3 }, 19.23); tl.to("#s07-v0-l0 .bar", { opacity: 0, duration: 0.3 }, 19.23);
+          tl.to("#s07-v0-l1", { opacity: 1, duration: 0.3 }, 19.23); tl.to("#s07-v0-l1 .bar", { opacity: 0, duration: 0.3 }, 19.23);
+          fade("#s07-n0", 19.23, { y: 16 }, 0.45);
+          out("#s07-n0", 27.52);
+          fade("#s07-n1", 27.82, { y: 16 }, 0.45);
+          out("#s07-n1", 33.03);
+          fade("#s07-n2", 33.33, { y: 16 }, 0.45);
+          tl.to("#s07 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s07"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
