@@ -8,13 +8,14 @@
 | 0.1 | s0a | Đã render (7:08), đã gắn YouTube https://youtu.be/q4luUst1zl4 |
 | 0.2 | s0b | Đã render (7:53), đã gắn YouTube https://youtu.be/u-ZvTvPiI9A |
 | 0.3 | s0c | Đã render (6:55), đã gắn YouTube https://youtu.be/p-SSVywcxSc |
+| 0.4 | s0d | Đã render (6:21), chưa đăng YouTube |
 | còn lại | xem kich-ban/DANH-SACH-BAI.md | chưa làm |
 
 File MP4 không lên git (renders/). Render lại được bằng render.sh.
 
 ## Cách làm một bài
 1. Giọng: `FFMPEG=<ffmpeg.exe> PYTHONIOENCODING=utf-8 python kich-ban/tao-giong.py "kich-ban/<thư mục>/kich-ban.md" "kich-ban/<thư mục>/voice"` (cần `pip install edge-tts`; tắt WARP nếu lỗi).
-2. Viết spec `videos/_engine/specs/<mã>.py` (xem s0a/s0b/s0c làm mẫu; cue = cụm từ trong lời đọc đã đổi phát âm, xem words.json).
+2. Viết spec `videos/_engine/specs/<mã>.py` (xem s0a…s0d làm mẫu; khung Run nhiều kết quả: "runs" + step "run": k; cue = cụm từ trong lời đọc đã đổi phát âm, xem words.json).
 3. `python videos/_engine/build.py videos/_engine/specs/<mã>.py`
 4. `npx --yes hyperframes@0.8.181 check` và `snapshot` trong thư mục video, xem ảnh.
 5. `bash videos/_engine/render.sh <tên thư mục video>`

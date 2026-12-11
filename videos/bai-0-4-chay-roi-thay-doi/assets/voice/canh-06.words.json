@@ -1,0 +1,507 @@
+[
+{
+"text": "Đáp",
+"start": 0.147,
+"end": 0.342
+},
+{
+"text": "án",
+"start": 0.342,
+"end": 0.578
+},
+{
+"text": "là",
+"start": 0.578,
+"end": 0.814
+},
+{
+"text": "phần",
+"start": 0.814,
+"end": 1.078
+},
+{
+"text": "chữ",
+"start": 1.078,
+"end": 1.342
+},
+{
+"text": "nằm",
+"start": 1.342,
+"end": 1.647
+},
+{
+"text": "trong",
+"start": 1.647,
+"end": 1.897
+},
+{
+"text": "dấu",
+"start": 1.897,
+"end": 2.147
+},
+{
+"text": "nháy",
+"start": 2.147,
+"end": 2.397
+},
+{
+"text": "kép",
+"start": 2.397,
+"end": 2.717
+},
+{
+"text": "Con",
+"start": 3.694,
+"end": 3.889
+},
+{
+"text": "xôn",
+"start": 3.889,
+"end": 4.236
+},
+{
+"text": "và",
+"start": 4.236,
+"end": 4.486
+},
+{
+"text": "Rai",
+"start": 4.486,
+"end": 4.694
+},
+{
+"text": "lai",
+"start": 4.694,
+"end": 4.986
+},
+{
+"text": "là",
+"start": 4.986,
+"end": 5.25
+},
+{
+"text": "tên",
+"start": 5.25,
+"end": 5.514
+},
+{
+"text": "lệnh",
+"start": 5.514,
+"end": 5.917
+},
+{
+"text": "giữ",
+"start": 6.111,
+"end": 6.361
+},
+{
+"text": "nguyên",
+"start": 6.361,
+"end": 6.792
+},
+{
+"text": "Dấu",
+"start": 7.75,
+"end": 7.958
+},
+{
+"text": "ngoặc",
+"start": 7.958,
+"end": 8.292
+},
+{
+"text": "dấu",
+"start": 8.569,
+"end": 8.806
+},
+{
+"text": "nháy",
+"start": 8.806,
+"end": 9.042
+},
+{
+"text": "kép",
+"start": 9.042,
+"end": 9.347
+},
+{
+"text": "và",
+"start": 9.347,
+"end": 9.625
+},
+{
+"text": "dấu",
+"start": 9.625,
+"end": 9.847
+},
+{
+"text": "chấm",
+"start": 9.847,
+"end": 10.097
+},
+{
+"text": "phẩy",
+"start": 10.097,
+"end": 10.403
+},
+{
+"text": "cũng",
+"start": 10.403,
+"end": 10.681
+},
+{
+"text": "giữ",
+"start": 10.681,
+"end": 10.903
+},
+{
+"text": "nguyên",
+"start": 10.903,
+"end": 11.278
+},
+{
+"text": "Bạn",
+"start": 12.25,
+"end": 12.514
+},
+{
+"text": "chỉ",
+"start": 12.514,
+"end": 12.736
+},
+{
+"text": "thay",
+"start": 12.736,
+"end": 12.986
+},
+{
+"text": "phần",
+"start": 12.986,
+"end": 13.236
+},
+{
+"text": "chữ",
+"start": 13.236,
+"end": 13.583
+},
+{
+"text": "ở",
+"start": 13.583,
+"end": 13.792
+},
+{
+"text": "giữa",
+"start": 13.792,
+"end": 14.069
+},
+{
+"text": "hai",
+"start": 14.069,
+"end": 14.361
+},
+{
+"text": "dấu",
+"start": 14.361,
+"end": 14.597
+},
+{
+"text": "nháy",
+"start": 14.597,
+"end": 15.0
+},
+{
+"text": "Hãy",
+"start": 16.623,
+"end": 16.762
+},
+{
+"text": "nhìn",
+"start": 16.762,
+"end": 17.026
+},
+{
+"text": "kỹ",
+"start": 17.026,
+"end": 17.29
+},
+{
+"text": "hai",
+"start": 17.29,
+"end": 17.526
+},
+{
+"text": "dòng",
+"start": 17.526,
+"end": 17.762
+},
+{
+"text": "trước",
+"start": 17.762,
+"end": 18.04
+},
+{
+"text": "và",
+"start": 18.04,
+"end": 18.29
+},
+{
+"text": "sau",
+"start": 18.29,
+"end": 18.554
+},
+{
+"text": "khi",
+"start": 18.554,
+"end": 18.748
+},
+{
+"text": "sửa",
+"start": 18.748,
+"end": 19.221
+},
+{
+"text": "chỉ",
+"start": 19.443,
+"end": 19.623
+},
+{
+"text": "có",
+"start": 19.623,
+"end": 19.804
+},
+{
+"text": "đoạn",
+"start": 19.804,
+"end": 20.068
+},
+{
+"text": "giữa",
+"start": 20.068,
+"end": 20.276
+},
+{
+"text": "hai",
+"start": 20.276,
+"end": 20.512
+},
+{
+"text": "dấu",
+"start": 20.512,
+"end": 20.734
+},
+{
+"text": "nháy",
+"start": 20.734,
+"end": 20.971
+},
+{
+"text": "kép",
+"start": 20.971,
+"end": 21.248
+},
+{
+"text": "là",
+"start": 21.248,
+"end": 21.457
+},
+{
+"text": "khác",
+"start": 21.457,
+"end": 21.693
+},
+{
+"text": "nhau",
+"start": 21.693,
+"end": 22.082
+},
+{
+"text": "mọi",
+"start": 22.276,
+"end": 22.526
+},
+{
+"text": "thứ",
+"start": 22.526,
+"end": 22.762
+},
+{
+"text": "khác",
+"start": 22.762,
+"end": 23.04
+},
+{
+"text": "giống",
+"start": 23.04,
+"end": 23.276
+},
+{
+"text": "hệt",
+"start": 23.276,
+"end": 23.554
+},
+{
+"text": "Chạy",
+"start": 24.532,
+"end": 24.726
+},
+{
+"text": "lại",
+"start": 24.726,
+"end": 25.171
+},
+{
+"text": "khung",
+"start": 25.379,
+"end": 25.629
+},
+{
+"text": "Ran",
+"start": 25.629,
+"end": 25.851
+},
+{
+"text": "hiện",
+"start": 25.851,
+"end": 26.087
+},
+{
+"text": "đúng",
+"start": 26.087,
+"end": 26.296
+},
+{
+"text": "câu",
+"start": 26.296,
+"end": 26.504
+},
+{
+"text": "mới",
+"start": 26.504,
+"end": 26.948
+},
+{
+"text": "Xin",
+"start": 27.309,
+"end": 27.573
+},
+{
+"text": "chào",
+"start": 27.573,
+"end": 28.004
+},
+{
+"text": "tôi",
+"start": 28.198,
+"end": 28.407
+},
+{
+"text": "là",
+"start": 28.407,
+"end": 28.74
+},
+{
+"text": "En",
+"start": 28.74,
+"end": 29.018
+},
+{
+"text": "đru",
+"start": 29.018,
+"end": 29.532
+},
+{
+"text": "Nhớ",
+"start": 31.383,
+"end": 31.619
+},
+{
+"text": "là",
+"start": 31.619,
+"end": 31.897
+},
+{
+"text": "trong",
+"start": 31.897,
+"end": 32.175
+},
+{
+"text": "code",
+"start": 32.175,
+"end": 32.467
+},
+{
+"text": "mình",
+"start": 32.703,
+"end": 32.981
+},
+{
+"text": "viết",
+"start": 32.981,
+"end": 33.258
+},
+{
+"text": "không",
+"start": 33.258,
+"end": 33.508
+},
+{
+"text": "dấu",
+"start": 33.508,
+"end": 33.869
+},
+{
+"text": "Và",
+"start": 34.847,
+"end": 35.014
+},
+{
+"text": "bạn",
+"start": 35.014,
+"end": 35.278
+},
+{
+"text": "thay",
+"start": 35.278,
+"end": 35.514
+},
+{
+"text": "chữ",
+"start": 35.514,
+"end": 35.792
+},
+{
+"text": "En",
+"start": 35.792,
+"end": 36.083
+},
+{
+"text": "đru",
+"start": 36.083,
+"end": 36.5
+},
+{
+"text": "bằng",
+"start": 36.5,
+"end": 36.75
+},
+{
+"text": "tên",
+"start": 36.75,
+"end": 37.056
+},
+{
+"text": "của",
+"start": 37.056,
+"end": 37.25
+},
+{
+"text": "bạn",
+"start": 37.25,
+"end": 37.528
+},
+{
+"text": "nhé",
+"start": 37.528,
+"end": 37.833
+}
+]

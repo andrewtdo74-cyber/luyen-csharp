@@ -11,7 +11,7 @@ SZ=$(du -m "renders/$N.mp4" | cut -f1)
 M=$(python -c "d=float('$D');print('%d:%02d'%(d//60,round(d%60)))")
 cat >> BRIEF.md <<EOB
 
-## Delivered (2026-12-10)
+## Delivered ($(date +%F))
 
 - Render: \`renders/$N.mp4\` — $M, 1920×1080, 30 fps, có giọng, ${SZ} MB.
 - Chưa đăng YouTube.

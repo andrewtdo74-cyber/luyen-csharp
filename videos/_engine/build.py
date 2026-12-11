@@ -344,7 +344,7 @@ def t_code(sc, p, L):
             ln = st["line"]
             nv = len(variants[cur_v])
             for i in range(nv):
-                if ln is None or ln < 0:
+                if ln is None or (isinstance(ln, int) and ln < 0):
                     js.append('tl.to("#%s-v%d-l%d", { opacity: 1, duration: 0.3 }, %.2f); tl.to("#%s-v%d-l%d .bar", { opacity: 0, duration: 0.3 }, %.2f);' % (s, cur_v, i, t, s, cur_v, i, t))
                 else:
                     on = i == ln if isinstance(ln, int) else i in ln
@@ -418,7 +418,7 @@ def t_cards(sc, p, L):
     for i, c in enumerate(p["cards"]):
         ill = ""
         if c.get("code"):
-            ill = '<div class="ill dark">%s</div>' % "<br>".join(hl(l) for l in c["code"])
+            ill = '<div class="ill dark">%s</div>' % "".join("<div>%s</div>" % hl(l) for l in c["code"])
         elif c.get("paper"):
             ill = '<div class="ill paper">%s</div>' % "<br>".join('<span>%s</span>' % esc(l) for l in c["paper"])
         elif c.get("ill"):
@@ -535,6 +535,8 @@ def t_rider(sc, p, L):
     cwid = fs * 0.6
     lh = round(fs * 1.65, 1)
     run = p.get("run") or []
+    runs = p.get("runs") or [run]  # several Run results; step "run": k shows runs[k]
+    run = max(runs, key=len)
     sc.css.append(BASE_CSS.format(s=s))
     sc.css.append("""#%(s)s-step { position: absolute; left: 150px; right: 110px; top: 140px; height: 60px; }
 .%(s)s-st { position: absolute; left: 0; top: 0; height: 60px; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
@@ -563,7 +565,7 @@ def t_rider(sc, p, L):
 #%(s)s-out { position: absolute; left: 300px; right: 0; bottom: 0; height: %(rh)dpx; background: var(--ide-bg); border-top: 2px solid var(--ide-border); }
 #%(s)s-out .hd { height: 46px; background: var(--ide-chrome); display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 22px; }
 #%(s)s-out .hd b { color: #fff; }
-#%(s)s-out pre { margin: 0; padding: 12px 24px; font: 400 %(rf)dpx/1.4 var(--mono); color: var(--ide-text); }
+#%(s)s-out pre { position: absolute; left: 0; right: 0; top: 46px; margin: 0; padding: 12px 24px; font: 400 %(rf)dpx/1.4 var(--mono); color: var(--ide-text); }
 #%(s)s-sq { position: absolute; height: 8px; transform-origin: left center; }
 #%(s)s-box { position: absolute; border: 4px solid var(--accent); border-radius: 8px; }
 #%(s)s-mouse { position: absolute; left: 0; top: 0; width: 0; height: 0; }
@@ -590,9 +592,9 @@ def t_rider(sc, p, L):
 <div id="%(s)s-bar"><span class="proj"><i>HW</i><span>%(proj)s</span></span><span class="grow"></span><span id="%(s)s-cfg">%(proj)s</span><span id="%(s)s-runb"><svg viewBox="0 0 26 26" width="26" height="26"><path d="M6 3 L23 13 L6 23 Z" fill="#5fb865" /></svg></span></div>
 <div id="%(s)s-tree"><div class="hd"><span>Explorer</span></div>%(nodes)s</div>
 <div id="%(s)s-ed"><div id="%(s)s-tabs"><div class="t"><i>C#</i><span>%(file)s</span></div></div>%(codes)s%(sq)s<div id="%(s)s-box"></div></div>
-<div id="%(s)s-out"><div class="hd"><b>Run</b><span>%(proj)s</span></div><pre id="%(s)s-res">%(run)s</pre></div>
+<div id="%(s)s-out"><div class="hd"><b>Run</b><span>%(proj)s</span></div>%(run)s</div>
 <div id="%(s)s-mouse"><svg viewBox="0 0 36 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#fff" stroke="#141413" stroke-width="2.5" stroke-linejoin="round" /></svg><div id="%(s)s-rip"></div></div>
-</div></div>""" % dict(s=s, proj=p.get("project", "HelloWorld"), nodes=nodes, codes="".join(codes), sq=sq, file=p.get("file", "Program.cs"), run=esc("\n".join(run))))
+</div></div>""" % dict(s=s, proj=p.get("project", "HelloWorld"), nodes=nodes, codes="".join(codes), sq=sq, file=p.get("file", "Program.cs"), run="".join('<pre id="%s-res%s">%s</pre>' % (s, "" if j == 0 else j, esc("\n".join(r))) for j, r in enumerate(runs))))
     if p.get("preview"):
         sc.body.append('<div class="chip light" id="%s-prev"><span>%s</span></div>' % (s, p["preview"]))
     js = sc.js
@@ -602,6 +604,8 @@ def t_rider(sc, p, L):
     js.append('hide(["#%s-step .%s-st", "#%s-box", "#%s-mouse", "#%s-rip"]);' % (s, s, s, s, s))
     js.append('tl.fromTo("#%s-out", { y: 420 }, { y: 420, duration: 0.01 }, 0);' % s)
     js.append('tl.fromTo("#%s-sq", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 0);' % s)
+    for j in range(1, len(runs)):
+        js.append('hide("#%s-res%d");' % (s, j))
     for vk in range(len(variants)):
         if vk != p.get("start_v", 0):
             js.append('hide("#%s-v%d");' % (s, vk))
@@ -687,9 +691,13 @@ def t_rider(sc, p, L):
             js.append('tl.to("#%s-sq", { scaleX: 1, duration: 0.3 }, %.2f);' % (s, t))
         if st.get("fix"):
             js.append('tl.to("#%s-sq", { scaleX: 0, duration: 0.2 }, %.2f);' % (s, t))
-        if st.get("run"):
+        if st.get("run") is not None and st.get("run") is not False:
+            rk = 0 if st["run"] is True else st["run"]
             js.append('tl.to("#%s-out", { y: 0, duration: 0.5, ease: "power3.out" }, %.2f);' % (s, t + 0.3))
-            js.append('tl.fromTo("#%s-res", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, %.2f);' % (s, t + 0.6))
+            for j in range(len(runs)):
+                if j != rk:
+                    js.append('tl.to("#%s-res%s", { opacity: 0, duration: 0.01 }, %.2f);' % (s, "" if j == 0 else j, t + 0.3))
+            js.append('tl.fromTo("#%s-res%s", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, %.2f);' % (s, "" if rk == 0 else rk, t + 0.6))
             run_open = True
         if st.get("closerun") and run_open:
             js.append('tl.to("#%s-out", { y: 420, duration: 0.4, ease: "power2.in" }, %.2f);' % (s, t))

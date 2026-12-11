@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s10-template">
+      <style>
+        #s10 { position: absolute; inset: 0; }
+        
+#s10 .s-k { position: absolute; left: 150px; top: 160px; }
+#s10 .s-h { position: absolute; left: 150px; right: 110px; top: 196px; }
+#s10 .s-code { white-space: pre; }
+#s10 .s-code .ln { height: 1.55em; }
+#s10 .c-num { color: #2aacb8; }
+#s10 .s-tw { display: inline-block; overflow: hidden; white-space: pre; vertical-align: top; max-width: 3000px; }
+#s10 .s-row { display: flex; align-items: center; }
+#s10 .s-note { position: absolute; left: 150px; right: 110px; font: 600 34px/1.35 var(--sans); }
+#s10 .s-call { position: absolute; max-width: 820px; padding: 18px 24px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); font: 600 30px/1.3 var(--sans); color: var(--ink); }
+#s10 .s-keys { position: absolute; display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); white-space: nowrap; }
+#s10 .s-keys .plus { font: 700 30px var(--sans); }
+#s10 .s-keys .label { color: var(--ink); margin-left: 6px; }
+#s10 .s-out .row { height: auto; min-height: 76px; padding: 6px 0; }
+#s10 .s-out .tx { white-space: pre; }
+#s10 code, #s10 .m { font-family: var(--mono); font-weight: 700; }
+#s10 .y { background: var(--accent); border-radius: 5px; padding: 0 4px; }
+
+        #s10-step { position: absolute; left: 150px; right: 110px; top: 140px; height: 60px; }
+.s10-st { position: absolute; left: 0; top: 0; height: 60px; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
+.s10-st .chip { font: 700 26px var(--mono); letter-spacing: 0.06em; background: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
+.s10-st p { font: 700 34px var(--sans); }
+#s10-ide { position: absolute; left: 150px; right: 110px; top: 222px; height: 742px; background: var(--ide-bg); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(20, 20, 19, 0.22), 0 0 0 2px var(--ink); font-family: var(--sans); color: var(--ide-text); }
+#s10-cam { position: absolute; left: 0; top: 0; width: 1660px; height: 742px; }
+#s10-bar { position: absolute; left: 0; right: 0; top: 0; height: 56px; background: var(--ide-chrome); border-bottom: 1px solid var(--ide-border); display: flex; align-items: center; padding: 0 18px; gap: 22px; font-size: 22px; }
+#s10-bar .proj { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+#s10-bar .proj i { width: 26px; height: 26px; border-radius: 6px; background: #2b5fcc; color: #fff; font: 700 13px/26px var(--mono); text-align: center; font-style: normal; }
+#s10-bar .grow { flex: 1; }
+#s10-cfg { padding: 6px 14px; border-radius: 6px; background: #393b40; }
+#s10-runb { width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+#s10-tree { position: absolute; left: 0; top: 56px; bottom: 0; width: 300px; background: var(--ide-chrome); border-right: 1px solid var(--ide-border); padding: 14px 0; font-size: 22px; }
+#s10-tree .hd { padding: 4px 20px 16px; font-weight: 700; }
+.s10-node { height: 44px; display: flex; align-items: center; gap: 10px; white-space: nowrap; position: relative; isolation: isolate; }
+.s10-node .fi { width: 24px; height: 24px; border-radius: 5px; font: 700 11px/24px var(--mono); text-align: center; color: #fff; background: #6745c4; }
+.s10-node .sel { position: absolute; inset: 0; background: #2e436e; z-index: -1; opacity: 0; }
+#s10-ed { position: absolute; left: 300px; right: 0; top: 56px; bottom: 0; }
+#s10-tabs { height: 52px; background: var(--ide-chrome); border-bottom: 1px solid var(--ide-border); display: flex; align-items: flex-end; padding-left: 12px; }
+#s10-tabs .t { height: 52px; padding: 0 22px; display: flex; align-items: center; gap: 10px; font-size: 22px; background: var(--ide-bg); border-bottom: 3px solid var(--fn); }
+#s10-tabs .t i { width: 22px; height: 22px; border-radius: 5px; background: #6745c4; color: #fff; font: 700 10px/22px var(--mono); text-align: center; font-style: normal; }
+.s10-code { position: absolute; left: 0; right: 0; top: 52px; padding: 22px 0; font: 400 31px/51.1px var(--mono); }
+.s10-code .ln { height: 51.1px; display: flex; align-items: center; position: relative; }
+.s10-code .ln .no { width: 80px; flex: none; text-align: right; margin-right: 30px; font-size: 22px; color: #8c9098; }
+#s10-out { position: absolute; left: 300px; right: 0; bottom: 0; height: 142px; background: var(--ide-bg); border-top: 2px solid var(--ide-border); }
+#s10-out .hd { height: 46px; background: var(--ide-chrome); display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 22px; }
+#s10-out .hd b { color: #fff; }
+#s10-out pre { position: absolute; left: 0; right: 0; top: 46px; margin: 0; padding: 12px 24px; font: 400 30px/1.4 var(--mono); color: var(--ide-text); }
+#s10-sq { position: absolute; height: 8px; transform-origin: left center; }
+#s10-box { position: absolute; border: 4px solid var(--accent); border-radius: 8px; }
+#s10-mouse { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+#s10-mouse svg { position: absolute; left: -3px; top: -2px; width: 36px; height: 46px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); }
+#s10-rip { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; border: 5px solid var(--accent); }
+#s10-prev { position: absolute; right: 110px; top: 150px; }
+      </style>
+      <div id="s10" class="scene" data-composition-id="s10" data-width="1920" data-height="1080">
+        <div id="s10-step"><div class="s10-st" id="s10-s1"><span class="chip">Bước 1/6</span><p>Mở HocCSharp, mở Program.cs</p></div><div class="s10-st" id="s10-s2"><span class="chip">Bước 2/6</span><p>Bấm nút tam giác xanh</p></div><div class="s10-st" id="s10-s3"><span class="chip">Bước 3/6</span><p>Sửa phần trong nháy kép</p></div><div class="s10-st" id="s10-s4"><span class="chip">Bước 4/6</span><p>Ctrl + S để lưu, Shift + F10 để chạy</p></div><div class="s10-st" id="s10-s5"><span class="chip">Bước 5/6</span><p>Cố ý xóa dấu nháy kép đóng</p></div><div class="s10-st" id="s10-s6"><span class="chip">Bước 6/6</span><p>Gõ lại dấu nháy, chạy lại</p></div></div>
+        <div id="s10-ide"><div id="s10-cam">
+<div id="s10-bar"><span class="proj"><i>HW</i><span>HocCSharp</span></span><span class="grow"></span><span id="s10-cfg">HocCSharp</span><span id="s10-runb"><svg viewBox="0 0 26 26" width="26" height="26"><path d="M6 3 L23 13 L6 23 Z" fill="#5fb865" /></svg></span></div>
+<div id="s10-tree"><div class="hd"><span>Explorer</span></div><div class="s10-node" style="padding-left: 20px"><span>▾ HocCSharp</span></div><div class="s10-node" id="s10-f0" style="padding-left: 48px"><span class="sel"></span><span class="fi">C#</span><span>Program.cs</span></div></div>
+<div id="s10-ed"><div id="s10-tabs"><div class="t"><i>C#</i><span>Program.cs</span></div></div><div class="s10-code" id="s10-v0"><div class="ln"><span class="no">1</span><span class="s-tw" id="s10-v0-t0"><span class="c-com">// See https://aka.ms/new-console-template for more information</span></span></div><div class="ln"><span class="no">2</span><span class="s-tw" id="s10-v0-t1"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="c-str">"Hello, World!"</span><span class="t">)</span><span class="t">;</span></span></div></div><div class="s10-code" id="s10-v1"><div class="ln"><span class="no">1</span><span class="s-tw" id="s10-v1-t0"><span class="c-com">// See https://aka.ms/new-console-template for more information</span></span></div><div class="ln"><span class="no">2</span><span class="s-tw" id="s10-v1-t1"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="c-str">"Xin chao, toi la Andrew!"</span><span class="t">)</span><span class="t">;</span></span></div></div><div class="s10-code" id="s10-v2"><div class="ln"><span class="no">1</span><span class="s-tw" id="s10-v2-t0"><span class="c-com">// See https://aka.ms/new-console-template for more information</span></span></div><div class="ln"><span class="no">2</span><span class="s-tw" id="s10-v2-t1"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="c-str">"Xin chao, toi la Andrew!);</span></span></div></div><svg id="s10-sq" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 4 Q5 0 10 4 Q15 8 20 4 Q25 0 30 4 Q35 8 40 4 Q45 0 50 4 Q55 8 60 4 Q65 0 70 4 Q75 8 80 4 Q85 0 90 4 Q95 8 100 4 Q105 0 110 4 Q115 8 120 4 Q125 0 130 4 Q135 8 140 4 Q145 0 150 4 Q155 8 160 4 Q165 0 170 4 Q175 8 180 4 Q185 0 190 4 Q195 8 200 4" stroke="#f75464" stroke-width="2.5" fill="none" /></svg><div id="s10-box"></div></div>
+<div id="s10-out"><div class="hd"><b>Run</b><span>HocCSharp</span></div><pre id="s10-res">Hello, World!</pre><pre id="s10-res1">Xin chao, toi la Andrew!</pre></div>
+<div id="s10-mouse"><svg viewBox="0 0 36 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#fff" stroke="#141413" stroke-width="2.5" stroke-linejoin="round" /></svg><div id="s10-rip"></div></div>
+</div></div>
+        <div class="s-keys" id="s10-kk0" style="right: 150px; top: 800px"><span class="key">Ctrl</span><span class="plus">+</span><span class="key">S</span><span class="label">Lưu</span></div>
+        <div class="s-keys" id="s10-kk1" style="right: 150px; top: 800px"><span class="key">Shift</span><span class="plus">+</span><span class="key">F10</span><span class="label">Chạy</span></div>
+        <div class="s-call" id="s10-cc2" style="right: 150px; top: 800px"><span>Thiếu dấu <code>"</code> đóng: máy không biết câu chữ kết thúc ở đâu</span></div>
+      </div>
+      <script>
+        (function () {
+          const D = 76.5;
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from, d) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, rotationX: 0, duration: d || 0.45, ease: "power3.out" }, t);
+          const hide = (sel) => tl.fromTo(sel, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          const out = (sel, t, d) => tl.to(sel, { opacity: 0, duration: d || 0.3 }, t);
+          const hl = (sel, t) => tl.fromTo(sel, { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, t);
+          const ring = "0 0 0 6px #ffe600, 0 0 0 9px #141413";
+          const noRing = "0 0 0 0px #ffe600, 0 0 0 0px #141413";
+          const lit = (sel, t) => tl.fromTo(sel, { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,1)", color: "#141413", duration: 0.3 }, t);
+          const typeW = (sel, n, cw, t, d) => tl.fromTo(sel, { maxWidth: 0 }, { maxWidth: n * cw + 2, duration: d, ease: "steps(" + Math.max(1, n) + ")" }, t);
+          const zoom = (cam, s, ox, oy, t, d) => tl.to(cam, { scale: s, transformOrigin: ox + "px " + oy + "px", duration: d || 0.8, ease: "power3.inOut" }, t);
+          const press = (sel, t) => tl.fromTo(sel + " .key", { y: 0 }, { y: 6, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t);
+          fade("#s10-ide", 0.20, { y: 40 }, 0.45);
+          hide(["#s10-step .s10-st", "#s10-box", "#s10-mouse", "#s10-rip"]);
+          tl.fromTo("#s10-out", { y: 420 }, { y: 420, duration: 0.01 }, 0);
+          tl.fromTo("#s10-sq", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 0);
+          hide("#s10-res1");
+          hide("#s10-v1");
+          hide("#s10-v2");
+          fade("#s10-s1", 5.12, { y: 16 }, 0.45);
+          tl.to("#s10-f0 .sel", { opacity: 1, duration: 0.2 }, 5.12);
+          tl.fromTo("#s10-mouse", { opacity: 0, x: 30, y: 282 }, { opacity: 1, duration: 0.3 }, 4.22);
+          tl.to("#s10-mouse", { x: 150, y: 162, duration: 0.8, ease: "power2.inOut" }, 4.32);
+          tl.fromTo("#s10-rip", { opacity: 1, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.5, immediateRender: false }, 5.12);
+          zoom("#s10-cam", 1.50, 0, 60, 5.12);
+          out("#s10-s1", 10.89, 0.25);
+          fade("#s10-s2", 11.14, { y: 16 }, 0.45);
+          tl.to("#s10-mouse", { x: 1621, y: 28, duration: 0.8, ease: "power2.inOut" }, 10.34);
+          tl.fromTo("#s10-rip", { opacity: 1, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.5, immediateRender: false }, 11.14);
+          zoom("#s10-cam", 1, 0, 60, 11.14);
+          tl.to("#s10-out", { y: 0, duration: 0.5, ease: "power3.out" }, 14.65);
+          tl.to("#s10-res1", { opacity: 0, duration: 0.01 }, 14.65);
+          tl.fromTo("#s10-res", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 14.95);
+          out("#s10-s2", 23.03, 0.25);
+          fade("#s10-s3", 23.28, { y: 16 }, 0.45);
+          tl.to("#s10-mouse", { x: 763, y: 206, duration: 0.8, ease: "power2.inOut" }, 22.48);
+          tl.fromTo("#s10-rip", { opacity: 1, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.5, immediateRender: false }, 23.28);
+          zoom("#s10-cam", 1.60, 819, 206, 23.28);
+          tl.to("#s10-out", { y: 420, duration: 0.4, ease: "power2.in" }, 23.28);
+          out("#s10-v0", 28.99, 0.15);
+          tl.to("#s10-v1", { opacity: 1, duration: 0.01 }, 28.99);
+          typeW("#s10-v1-t1", 46, 18.60, 29.19, 3.00);
+          tl.set("#s10-box", { left: 436, top: 127, width: 499, height: 47 }, 34.35);
+          tl.to("#s10-box", { opacity: 1, duration: 0.3 }, 34.40);
+          tl.to("#s10-box", { opacity: 0, duration: 0.3 }, 38.35);
+          out("#s10-s3", 37.84, 0.25);
+          fade("#s10-s4", 38.09, { y: 16 }, 0.45);
+          zoom("#s10-cam", 1, 819, 206, 38.09);
+          fade("#s10-kk0", 38.09, { y: 16 }, 0.3);
+          press("#s10-kk0", 38.34);
+          out("#s10-kk0", 40.49);
+          fade("#s10-kk1", 41.02, { y: 16 }, 0.3);
+          press("#s10-kk1", 41.27);
+          out("#s10-kk1", 43.42);
+          tl.to("#s10-out", { y: 0, duration: 0.5, ease: "power3.out" }, 44.07);
+          tl.to("#s10-res", { opacity: 0, duration: 0.01 }, 44.07);
+          tl.fromTo("#s10-res1", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 44.37);
+          out("#s10-s4", 47.08, 0.25);
+          fade("#s10-s5", 47.33, { y: 16 }, 0.45);
+          out("#s10-v1", 47.33, 0.15);
+          tl.to("#s10-v2", { opacity: 1, duration: 0.2 }, 47.38);
+          zoom("#s10-cam", 1.60, 967, 206, 47.33);
+          tl.to("#s10-out", { y: 420, duration: 0.4, ease: "power2.in" }, 47.33);
+          tl.set("#s10-sq", { left: 444, top: 167, width: 520 }, 54.92);
+          tl.to("#s10-sq", { scaleX: 1, duration: 0.3 }, 54.92);
+          tl.to("#s10-mouse", { x: 1005, y: 206, duration: 0.8, ease: "power2.inOut" }, 58.30);
+          tl.fromTo("#s10-rip", { opacity: 1, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 0.5, immediateRender: false }, 59.10);
+          fade("#s10-cc2", 59.50, { y: 16 }, 0.45);
+          out("#s10-cc2", 63.10);
+          out("#s10-s5", 63.25, 0.25);
+          fade("#s10-s6", 63.50, { y: 16 }, 0.45);
+          out("#s10-v2", 63.50, 0.15);
+          tl.to("#s10-v1", { opacity: 1, duration: 0.2 }, 63.55);
+          tl.to("#s10-sq", { scaleX: 0, duration: 0.2 }, 63.50);
+          zoom("#s10-cam", 1, 967, 206, 68.03);
+          tl.to("#s10-out", { y: 0, duration: 0.5, ease: "power3.out" }, 68.33);
+          tl.to("#s10-res", { opacity: 0, duration: 0.01 }, 68.33);
+          tl.fromTo("#s10-res1", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 68.63);
+          tl.to("#s10 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s10"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
