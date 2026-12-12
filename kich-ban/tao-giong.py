@@ -96,19 +96,20 @@ def tao_im_lang(ff, giay, out):
     subprocess.run([ff, "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                     "anullsrc=r=24000:cl=mono", "-t", str(giay), "-q:a", "4", out], check=True)
 
-SO_LAN_THU = 12  # dich vu Edge TTS hay ngat ket noi theo tung dot: thu lai tung doan, cho lau dan
+SO_LAN_THU = 40  # dich vu Edge TTS hay ngat ket noi theo tung dot: thu lai tung doan, cho lau dan
 
 async def doc_co_thu_lai(edge_tts, text, giong, toc_do, out, meta):
     for lan in range(1, SO_LAN_THU + 1):
         try:
-            await edge_tts.Communicate(text, giong, rate=toc_do, boundary="WordBoundary").save(out, meta)
+            # gioi han thoi gian: co luc ket noi treo, khong bao loi
+            await asyncio.wait_for(edge_tts.Communicate(text, giong, rate=toc_do, boundary="WordBoundary").save(out, meta), 45 + len(text) / 10)
             if os.path.getsize(out) > 0:
                 return
         except Exception as e:
             if lan == SO_LAN_THU:
                 raise
             print(f"  thu lai lan {lan} ({type(e).__name__})", flush=True)
-        await asyncio.sleep(min(5 * lan, 30))
+        await asyncio.sleep(2 if lan < 15 else 15)  # loi ngau nhien: thu lai ngay la duoc
 
 def do_dai(ff, f):
     """Do dai file am thanh (giay), doc tu dong 'Duration:' cua ffmpeg."""

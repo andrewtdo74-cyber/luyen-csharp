@@ -8,3 +8,4 @@ renders/
 boards/stills/
 __pycache__/
 .tools/
+/videos/_engine/.render.lock/

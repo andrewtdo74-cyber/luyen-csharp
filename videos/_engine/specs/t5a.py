@@ -1,0 +1,44 @@
+# Level 5 · Bài 1 — if / else và toán tử so sánh (t5a)
+from helpers import *
+def br(cond, txt, kw="if"):
+    return ['%s (%s)' % (kw, cond) if cond else kw, '{', '    Console.WriteLine("%s");' % txt, '}']
+S = ['int score = 75;']
+IFE = S + br("score >= 80", "Gioi") + br("", "Chua gioi", "else")
+ALL = br("score >= 80", "Gioi") + br("score >= 65", "Kha", "else if") + br("", "Trung binh", "else")
+INP = ['Console.Write("Nhap diem: ");', 'int score = int.Parse(Console.ReadLine());']
+BAD = br("score = 80", "Gioi") + ALL[4:]
+OPS = [("==", "bằng", "x == 5 → true", "hai dấu bằng liền"), ("!=", "khác", "x != 5 → false", "dấu chấm than"), (">", "lớn hơn", "x > 3 → true", "lớn hơn nhỏ hơn"), ("<", "nhỏ hơn", "x < 3 → false", "nhỏ hơn thì"), (">=", "lớn hơn hoặc bằng", "x >= 5 → true", "lớn hơn hoặc bằng viết"), ("<=", "nhỏ hơn hoặc bằng", "x <= 4 → false", "nhỏ hơn hoặc bằng")]
+XL = center(grid(["Điểm", "In ra"], [["≥ 80", "Gioi"], ["≥ 65", "Kha"], ["còn lại", "Trung binh"]], [320, 380], 46),
+            col('<div class="card" id="q" style="padding:40px"><p class="big"><span>Điểm <span class="y">75</span> thì in gì?</span></p><p class="mid" style="margin-top:16px"><span>Chỉ được in đúng một chữ: <b>Kha</b></span></p></div>', '<p class="mid" id="q2" style="max-width:720px"><span>Mọi lệnh bạn biết đến giờ đều luôn chạy. Làm sao để máy <span class="y">chỉ chạy một dòng in</span>?</span></p>'), gap=90)
+SPEC = {
+    "dir": "bai-5-1-if-else-va-toan-tu-so-sanh", "script_dir": "Level 05 - Bai hoc 1 - if else va toan tu so sanh",
+    "lesson": {"label": "Level 5 · Bài 1", "title": "if / else và toán tử so sánh", "exercise": "Bài tập 5.1: Chẵn hay lẻ", "homework": "5.2 Xếp loại học lực (bắt buộc) · 5.3 · 5.4 · 5.7 · 5.8", "next": "switch và toán tử ba ngôi"},
+    "rail": ["Mở đầu", "Nhắc lại", "Vấn đề", "if / else", "So sánh", "else if", "Và, hoặc", "Thứ tự", "Lỗi hay gặp", "Làm mẫu", "Bài tập", "Tổng kết"],
+    "scenes": [
+        {"type": "title", "slug": "mo-dau", "goals": [("Cho chương trình tự quyết định", "tự quyết định"), ("So sánh hai giá trị", "nếu điều này đúng"), ("Kết hợp nhiều điều kiện", "ngược lại thì")]},
+        {"type": "code", "slug": "nhac-lai", "kicker": "Nhắc lại Level 4", "code": ['bool ok = int.TryParse("abc", out int n);', 'Console.WriteLine(ok);'], "output": ["False"], "layout": "stack", "labels": False,
+         "steps": [{"cue": "kiểu bool", "line": 0, "note": "<code>bool</code> chỉ có hai giá trị: <span class='y'>true</span> (đúng) và <span class='y'>false</span> (sai)"}, {"cue": "và false nếu không", "line": 1, "out": 1}, {"cue": "chương trình sẽ dùng", "line": -1, "note": "Hôm nay: dùng đúng/sai để chương trình <b>tự chọn việc cần làm</b>."}]},
+        {"type": "slides", "slug": "van-de", "kicker": "Đặt vấn đề · xếp loại", "steps": [{"t": 0.3, "html": XL, "reveal": [("#r0", "điểm từ 80"), ("#r1", "từ 65 trở lên"), ("#r2", "còn lại in"), ("#q", "với điểm 75"), ("#q2", "nhưng mọi lệnh")]}]},
+        {"type": "code", "slug": "if-else", "kicker": "Cấu trúc if / else", "code": IFE, "output": ["Chua gioi"], "split": 0.62, "labels": False,
+         "steps": [{"cue": "từ khóa if nghĩa", "line": 1, "note": "<code>if</code> = “nếu”, theo sau là <b>điều kiện</b> trong ngoặc tròn"}, {"cue": "điều kiện luôn cho", "note": "Điều kiện luôn ra <span class='y'>true</span> hoặc <span class='y'>false</span>"}, {"cue": "nếu điều kiện đúng", "line": [2, 3, 4], "note": "<b>Đúng</b> → chạy khối <code>{ }</code> ngay sau if"}, {"cue": "từ khóa else", "line": 5, "note": "<code>else</code> = “ngược lại”"},
+                   {"cue": "nếu điều kiện sai", "line": [6, 7, 8], "out": 1, "note": "<b>Sai</b> → bỏ qua khối if, chạy khối else"}, {"cue": "quan trọng", "line": -1, "note": "Chỉ <span class='y'>một trong hai khối</span> được chạy, không bao giờ cả hai."}, {"cue": "không có dấu chấm phẩy", "line": [1, 5], "note": "Không có <code>;</code> sau dòng if và dòng else."}]},
+        {"type": "rows", "slug": "so-sanh", "kicker": "Sáu toán tử so sánh · ví dụ với x = 5", "aw": 160, "head": ("Viết", "Nghĩa", "Ví dụ"), "rows": [{"a": a, "b": b, "c": c, "cue": q} for a, b, c, q in OPS], "note": ("<code>=</code> là gán · <code>==</code> mới là so sánh", "điểm hay nhầm")},
+        {"type": "guess", "slug": "else-if", "kicker": "else if · đoán trước", "code": S + ALL, "output": ["Kha"], "split": 0.6, "labels": False, "ask": ("", "bạn thử đoán"),
+         "steps": [{"cue": "bạn dùng else if", "line": 5}, {"cue": "bạn thử đoán", "line": -1}, {"cue": "điều kiện đầu", "line": 1, "dt": 0}, {"cue": "điều kiện thứ hai", "line": 5}, {"cue": "nên in Khá", "line": [5, 6, 7, 8], "out": 1}, {"cue": "bỏ qua toàn bộ", "line": [1, 2, 3, 4, 5, 6, 7, 8]}, {"cue": "nhánh else chỉ", "line": [9, 10, 11, 12]}]},
+        {"type": "rows", "slug": "ket-hop", "kicker": "Kết hợp điều kiện", "aw": 620, "af": 36, "bf": 34, "rows": [{"a": "age >= 18 && hasId", "b": "<b>&amp;&amp;</b> VÀ: đúng khi <span class='y'>cả hai vế đều đúng</span>", "cue": "hai dấu và liền"}, {"a": 'day == "Sat" || day == "Sun"', "b": "<b>||</b> HOẶC: chỉ cần <span class='y'>một vế đúng</span>. Phím phía trên Enter, bấm cùng Shift", "cue": "hai dấu gạch đứng"}, {"a": "!ok", "b": "<b>!</b> PHỦ ĐỊNH: đúng thành sai, sai thành đúng", "cue": "dấu chấm than đứng"}]},
+        {"type": "code", "slug": "thu-tu", "kicker": "Thử thay đổi · thứ tự else if", "code": ['int score = 95;', 'if (score >= 65) Console.WriteLine("Kha");', 'else if (score >= 80) Console.WriteLine("Gioi");', 'else Console.WriteLine("Trung binh");'], "output": ["Kha"], "layout": "stack", "labels": False,
+         "steps": [{"cue": "đặt điều kiện lớn hơn", "line": 1}, {"cue": "và cho score", "line": 0}, {"cue": "bạn đoán chương trình", "line": -1, "note": "Đoán: in gì?"}, {"cue": "nó in Khá", "out": 1, "line": 1, "note": "95 ≥ 65 đúng ngay từ đầu → in Kha và <b>dừng</b>."}, {"cue": "quy tắc", "line": -1, "note": "Đặt điều kiện <span class='y'>hẹp nhất, khắt khe nhất lên trước</span>."}, {"cue": "bạn cũng thấy", "note": "Khối một lệnh có thể bỏ <code>{ }</code>, nhưng mới học thì nên luôn viết."}]},
+        {"type": "cards", "slug": "loi", "kicker": "Trước khi làm bài", "heading": "Ba lỗi hay gặp", "cards": [
+            {"title": "Gạch đỏ trong if (x = 5)", "code": ["if (x = 5)"], "body": "Dùng <code>==</code> để so sánh.", "cue": "thứ nhất"},
+            {"title": "Khối if luôn chạy", "code": ["if (x > 5);", "{ ... }"], "body": "Thừa dấu <code>;</code> ngay sau <code>if ( ... )</code>.", "cue": "thứ hai"},
+            {"title": "Kết quả xếp loại sai", "code": ["if (d >= 65) ...", "else if (d >= 80) ..."], "body": "Thứ tự else if: điều kiện hẹp lên trước.", "cue": "thứ ba"}]},
+        {"type": "rider", "slug": "lam-mau", "project": "HocCSharp", "variants": [['int x = 10;', 'Console.WriteLine(x);'], [''], INP, INP + ['if (score >= 80)'], INP + ALL[:4], INP + ALL, INP + BAD],
+         "runs": [["Nhap diem: " + IN("90"), "Gioi"], ["Nhap diem: " + IN("75"), "Kha"], ["Nhap diem: " + IN("40"), "Trung binh"]],
+         "steps": start() + [T(2, "bước hai", 5, "Hỏi và đọc điểm"), T(3, "bước ba", 5, "Gõ if, điều kiện và khối lệnh"), {"cue": "gõ dấu ngoặc nhọn", "call": "Gõ <code>{</code>: Rider tự thêm <code>}</code> và canh lề", "chold": 4}, T(4, "bên trong viết", 3), T(5, "bước bốn", 10, "Thêm else if và else"), {"cue": "để ý Rider canh", "call": "Lệnh trong khối được thụt vào: nhìn rõ lệnh nào thuộc nhánh nào", "chold": 5},
+                   {"cue": "bước năm", "label": "Cố ý viết một dấu bằng: score = 80", "v": 6, "box": (2, 4, 14), "hold": 2.5, "zoom": (2, 8, 1.5)}, {"cue": "Rider gạch đỏ", "err": (2, 4, 14), "call": "Không thể chuyển <code>int</code> sang <code>bool</code>", "chold": 6}, {"cue": "mình sửa lại", "v": 5, "fix": True, "zoom": 0},
+                   {"cue": "bước sáu", "label": "Chạy ba lần: 90, 75, 40"}, run("gõ 90"), {"cue": "gõ 75", "run": 1}, {"cue": "gõ 40", "run": 2}]},
+        {"type": "exercise", "slug": "bai-tap", "expect": ["Nhap n: " + IN("7"), "7 la so le"], "expect_cue": "dashboard cho sẵn", "expect_label": "Kết quả mẫu", "reqs": [("Có sẵn hai dòng đọc số <code>n</code>", "cho sẵn hai dòng"), ("In <code>&lt;n&gt; la so chan</code> hoặc <code>&lt;n&gt; la so le</code>, tùy số người dùng nhập", "bạn viết tiếp")], "sol": "bài tập 5.1", "stop_cue": "bạn tạm dừng"},
+        {"type": "summary", "slug": "tong-ket", "aw": 560, "rows": [("if · else if · else", "Chọn một nhánh để chạy", "tóm lại"), ("== != > < >= <=", "<code>=</code> là gán, <code>==</code> là so sánh", "điều kiện dùng"), ("&&  ||  !", "VÀ · HOẶC · PHỦ ĐỊNH", "muốn kết hợp"), ("từ trên xuống", "Dừng ở nhánh đúng đầu tiên", "các nhánh được")],
+         "hw": [("Về nhà", "5.2 Xếp loại học lực (bắt buộc) · 5.3 Năm nhuận · 5.4 Số lớn nhất · 5.7 · 5.8", "bài về nhà của", "homework"), ("Bài sau", "switch và toán tử ba ngôi", "hẹn gặp bạn", "next_lesson")]},
+    ],
+}

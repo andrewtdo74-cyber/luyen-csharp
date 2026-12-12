@@ -16,11 +16,17 @@ FFPROBE = os.environ.get("FFPROBE") or os.path.expanduser(r"~\.claude\skills\mot
 def esc(s):
     return html.escape(s, quote=False)
 
+def escin(s):
+    """esc + keyboard input marked \x01...\x02 (helpers.IN) shown in green"""
+    return esc(s).replace("\x01", '<span class="kin">').replace("\x02", "</span>")
+
 def norm(w):
     w = unicodedata.normalize("NFC", w.lower())
     return re.sub(r"[^\w]", "", w)
 
 class Voice:
+    speak = None  # function text -> pronounced text (set per lesson by load_speak)
+
     def __init__(self, path):
         self.words = json.load(open(path, encoding="utf-8"))
         self.toks = [norm(w["text"]) for w in self.words]
@@ -40,6 +46,9 @@ class Voice:
                 t = round(self.words[i]["start"], 2)
                 self.cursor = self.words[i]["start"]
                 return t
+        spoken = self.speak(phrase) if self.speak else phrase  # cue written as in the script -> as pronounced
+        if spoken != phrase:
+            return self.at(spoken, after, required)
         if required:
             raise SystemExit("CUE NOT FOUND: %r after %.1f in %s" % (phrase, after, " ".join(self.toks)[:4000]))
         return None
@@ -55,6 +64,14 @@ class Voice:
             if g >= minlen and (best is None or g > best[1]):
                 best = (a["end"], g)
         return best
+
+def load_speak(script_dir):
+    """the pronunciation table of tao-giong.py + the lesson's own table"""
+    sp = importlib.util.spec_from_file_location("tao_giong", os.path.join(HOME, "kich-ban", "tao-giong.py"))
+    g = importlib.util.module_from_spec(sp); sp.loader.exec_module(g)
+    g.PHAT_AM_THEM = g.doc_phat_am_them(os.path.join(HOME, "kich-ban", script_dir, "kich-ban.md"))
+    Voice.speak = staticmethod(lambda t: " ".join(v for k, v in g.chia_manh(t) if k == "noi"))
+    return g
 
 def dur(path):
     out = subprocess.check_output([FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path])
@@ -183,6 +200,7 @@ BASE_CSS = """
 #{s} .s-out .row {{ height: auto; min-height: 76px; padding: 6px 0; }}
 #{s} .s-out .tx {{ white-space: pre; }}
 #{s} code, #{s} .m {{ font-family: var(--mono); font-weight: 700; }}
+#{s} .kin {{ color: #2e9e4f; font-weight: 700; }}
 #{s} .y {{ background: var(--accent); border-radius: 5px; padding: 0 4px; }}
 """
 
@@ -203,7 +221,7 @@ def console(lines, idp, fs=44, labels=True, title="Kết quả"):
     rows = []
     for i, ln in enumerate(lines):
         dn = '<span class="dn">Dòng %d</span>' % (i + 1) if labels else '<span class="dn" style="width: 40px"></span>'
-        rows.append('<div class="row" id="%s-o%d">%s<span class="tx" style="font-size: %dpx"><span>%s</span></span></div>' % (idp, i, dn, fs, esc(ln) if ln else " "))
+        rows.append('<div class="row" id="%s-o%d">%s<span class="tx" style="font-size: %dpx"><span>%s</span></span></div>' % (idp, i, dn, fs, escin(ln) if ln else " "))
     bar = '<div class="console-bar"><span class="label">%s</span></div>' % title if title else ""
     return '<div class="console s-out" id="%s">%s<div class="console-rows">%s</div></div>' % (idp, bar, "".join(rows))
 
@@ -268,6 +286,18 @@ def t_code(sc, p, L):
     allcode = [l for v in variants for l in v]
     fs = fit_font(allcode, cw, p.get("maxfs", 44))
     sc.css.append(BASE_CSS.format(s=s))
+    floor_y = 850 if any("note" in st or "call" in st for st in p.get("steps", [])) or p.get("ask") or sc.v.gap() else 960
+    top_y = 230 + (70 if p.get("heading") else 0)
+    rowsmax = max([len(o) for o in outs] + [0])
+    rowh = 76
+    if has_out and side == "side" and 64 + rowsmax * 76 > floor_y - top_y:
+        rowh = int((floor_y - top_y - 64) / rowsmax)
+    elif has_out and side != "side" and rowsmax > 3:
+        rowh = 60 if rowsmax <= 5 else 46
+    if rowh != 76:
+        sc.css.append("#%s .s-out .row { min-height: %dpx; padding: 0; }" % (s, rowh))
+    avail = floor_y - top_y - 114 - ((104 + rowsmax * rowh) if has_out and side != "side" else 0)
+    fs = min(fs, max(18, int(avail / (max(len(v) for v in variants) * 1.55))))
     sc.body.append('<div class="kicker s-k" id="%s-k"><span>%s</span></div>' % (s, p.get("kicker", "")))
     if p.get("heading"):
         sc.css.append("#%s-cw, #%s-ow { margin-top: 60px; }" % (s, s))
@@ -286,13 +316,14 @@ def t_code(sc, p, L):
     if has_out:
         alll = [l for o in outs for l in o]
         outfs = p.get("outfs") or out_font(alll, ow, labels)
+        outfs = min(outfs, int(rowh / 1.5))
         if oy is None:
             oy = cy + code_h + 40
         oh = []
         for k, o in enumerate(outs):
             oh.append('<div id="%s-ov%d" style="position: absolute; left: 0; right: 0; top: 0">%s</div>' % (s, k, console(o, "%s-ob%d" % (s, k), outfs, labels, p.get("outtitle", "Kết quả"))))
         maxrows = max(len(o) for o in outs)
-        oh_h = 64 + maxrows * max(76, outfs * 1.5 + 12)
+        oh_h = 64 + maxrows * (max(76, outfs * 1.5 + 12) if rowh == 76 else rowh)
         sc.body.append('<div id="%s-ow" style="position: absolute; left: %dpx; top: %dpx; width: %dpx; height: %dpx">%s</div>' % (s, ox, oy, ow, oh_h, "".join(oh)))
         if p.get("qmark", True):
             sc.body.append('<div id="%s-q" style="position: absolute; left: %dpx; top: %dpx; width: %dpx; height: %dpx; display: flex; align-items: center; justify-content: center; font: 700 %dpx/1 var(--sans); color: var(--plane2)"><span>?</span></div>' % (s, ox + 150, oy + 60, ow - 150, oh_h - 60, min(150, int(oh_h - 80))))
@@ -532,11 +563,27 @@ def t_rider(sc, p, L):
     allc = [l for v in variants for l in v]
     maxlen = max(vis_len(l) for l in allc)
     fs = int(max(22, min(34, (1660 - 300 - 140) / (maxlen * 0.6 + 1))))
-    cwid = fs * 0.6
-    lh = round(fs * 1.65, 1)
+    nl = max(len(v) for v in variants)
+    if nl > 10:
+        fs = max(16, min(fs, int(604 / (nl * 1.5))))
     run = p.get("run") or []
     runs = p.get("runs") or [run]  # several Run results; step "run": k shows runs[k]
     run = max(runs, key=len)
+    rf = 30 if len(run) <= 5 else 24 if len(run) <= 7 else 20
+    rhs = [round(46 + 30 + max(1, len(r)) * rf * 1.4) for r in runs]  # panel height of each result
+    rh = max(rhs)
+    ratio = 1.65 if nl <= 10 else 1.5
+    # shrink the code (down to 25px) so it stays readable above the open Run panel; what is left over scrolls
+    cv, fit = p.get("start_v", 0), 99
+    for st in p["steps"]:
+        cv = st.get("v", cv)
+        if st.get("run") is not None and st.get("run") is not False and cv is not None:
+            fit = min(fit, (604 - rhs[0 if st["run"] is True else st["run"]]) / (max(1, len(variants[cv])) * 1.5))
+    if fit < fs * ratio / 1.5:
+        ratio = 1.5
+        fs = min(fs, max(min(fs, 25), int(fit)))
+    cwid = fs * 0.6
+    lh = round(fs * ratio, 1)
     sc.css.append(BASE_CSS.format(s=s))
     sc.css.append("""#%(s)s-step { position: absolute; left: 150px; right: 110px; top: 140px; height: 60px; }
 .%(s)s-st { position: absolute; left: 0; top: 0; height: 60px; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
@@ -555,8 +602,8 @@ def t_rider(sc, p, L):
 .%(s)s-node { height: 44px; display: flex; align-items: center; gap: 10px; white-space: nowrap; position: relative; isolation: isolate; }
 .%(s)s-node .fi { width: 24px; height: 24px; border-radius: 5px; font: 700 11px/24px var(--mono); text-align: center; color: #fff; background: #6745c4; }
 .%(s)s-node .sel { position: absolute; inset: 0; background: #2e436e; z-index: -1; opacity: 0; }
-#%(s)s-ed { position: absolute; left: 300px; right: 0; top: 56px; bottom: 0; }
-#%(s)s-tabs { height: 52px; background: var(--ide-chrome); border-bottom: 1px solid var(--ide-border); display: flex; align-items: flex-end; padding-left: 12px; }
+#%(s)s-ed { position: absolute; left: 300px; right: 0; top: 56px; bottom: 0; overflow: hidden; }
+#%(s)s-tabs { position: relative; z-index: 2; height: 52px; background: var(--ide-chrome); border-bottom: 1px solid var(--ide-border); display: flex; align-items: flex-end; padding-left: 12px; }
 #%(s)s-tabs .t { height: 52px; padding: 0 22px; display: flex; align-items: center; gap: 10px; font-size: 22px; background: var(--ide-bg); border-bottom: 3px solid var(--fn); }
 #%(s)s-tabs .t i { width: 22px; height: 22px; border-radius: 5px; background: #6745c4; color: #fff; font: 700 10px/22px var(--mono); text-align: center; font-style: normal; }
 .%(s)s-code { position: absolute; left: 0; right: 0; top: 52px; padding: 22px 0; font: 400 %(fs)dpx/%(lh)spx var(--mono); }
@@ -571,7 +618,7 @@ def t_rider(sc, p, L):
 #%(s)s-mouse { position: absolute; left: 0; top: 0; width: 0; height: 0; }
 #%(s)s-mouse svg { position: absolute; left: -3px; top: -2px; width: 36px; height: 46px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); }
 #%(s)s-rip { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%%; border: 5px solid var(--accent); }
-#%(s)s-prev { position: absolute; right: 110px; top: 150px; }""" % dict(s=s, fs=fs, lh=lh, rh=min(360, 100 + len(run) * 42), rf=30 if len(run) <= 5 else 24))
+#%(s)s-prev { position: absolute; right: 110px; top: 150px; }""" % dict(s=s, fs=fs, lh=lh, rh=rh, rf=rf))
     labels = []
     k = 0
     for st in p["steps"]:
@@ -594,7 +641,8 @@ def t_rider(sc, p, L):
 <div id="%(s)s-ed"><div id="%(s)s-tabs"><div class="t"><i>C#</i><span>%(file)s</span></div></div>%(codes)s%(sq)s<div id="%(s)s-box"></div></div>
 <div id="%(s)s-out"><div class="hd"><b>Run</b><span>%(proj)s</span></div>%(run)s</div>
 <div id="%(s)s-mouse"><svg viewBox="0 0 36 46"><path d="M3 2 L3 36 L12 28 L18 42 L24 39 L18 26 L30 26 Z" fill="#fff" stroke="#141413" stroke-width="2.5" stroke-linejoin="round" /></svg><div id="%(s)s-rip"></div></div>
-</div></div>""" % dict(s=s, proj=p.get("project", "HelloWorld"), nodes=nodes, codes="".join(codes), sq=sq, file=p.get("file", "Program.cs"), run="".join('<pre id="%s-res%s">%s</pre>' % (s, "" if j == 0 else j, esc("\n".join(r))) for j, r in enumerate(runs))))
+</div></div>""" % dict(s=s, proj=p.get("project", "HelloWorld"), nodes=nodes, codes="".join(codes), sq=sq, file=p.get("file", "Program.cs"), run="".join('<pre id="%s-res%s">%s</pre>' % (s, "" if j == 0 else j, escin("\n".join(r))) for j, r in enumerate(runs))))
+    ide_i = len(sc.body) - 1
     if p.get("preview"):
         sc.body.append('<div class="chip light" id="%s-prev"><span>%s</span></div>' % (s, p["preview"]))
     js = sc.js
@@ -602,7 +650,7 @@ def t_rider(sc, p, L):
     if p.get("preview"):
         sc.fade("#%s-prev" % s, 0.6, "{}")
     js.append('hide(["#%s-step .%s-st", "#%s-box", "#%s-mouse", "#%s-rip"]);' % (s, s, s, s, s))
-    js.append('tl.fromTo("#%s-out", { y: 420 }, { y: 420, duration: 0.01 }, 0);' % s)
+    js.append('tl.fromTo("#%s-out", { y: %d }, { y: %d, duration: 0.01 }, 0);' % (s, rh + 20, rh + 20))
     js.append('tl.fromTo("#%s-sq", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 0);' % s)
     for j in range(1, len(runs)):
         js.append('hide("#%s-res%d");' % (s, j))
@@ -617,8 +665,9 @@ def t_rider(sc, p, L):
     zoomed = False
     callid = 0
     run_open = False
+    scroll = 0  # how far the code is scrolled up while the Run panel is open
     def pos(line, col):
-        return edx + col * cwid, edy + line * lh + lh / 2
+        return edx + col * cwid, edy + line * lh + lh / 2 - scroll
     mouse_at = None
     for st in p["steps"]:
         t = sc.at(st["cue"]) if isinstance(st.get("cue"), str) else st.get("t", 0)
@@ -630,6 +679,13 @@ def t_rider(sc, p, L):
             sc.fade("#%s-s%d" % (s, k), t, "{ y: 16 }")
         if st.get("select_file") is not None:
             js.append('tl.to("#%s-f%d .sel", { opacity: 1, duration: 0.2 }, %.2f);' % (s, st["select_file"], t))
+        was = scroll
+        if st.get("closerun") and run_open:
+            scroll = 0
+        if st.get("run") is not None and st.get("run") is not False:
+            scroll = max(0, round(len(variants[st.get("v", cur_v)]) * lh - (604 - rhs[0 if st["run"] is True else st["run"]])))
+        if scroll != was:
+            js.append('tl.to(".%s-code", { y: %d, duration: 0.4, ease: "power2.inOut" }, %.2f);' % (s, -scroll, t + (0.3 if scroll else 0)))
         if "v" in st and st["v"] != cur_v:
             if cur_v is not None:
                 js.append('out("#%s-v%d", %.2f, 0.15);' % (s, cur_v, t))
@@ -673,6 +729,13 @@ def t_rider(sc, p, L):
                     zx, zy, sc_ = 0, 60, z[1] if len(z) > 1 else 1.6
                 else:
                     zx, zy = pos(z[0], z[1]); sc_ = z[2] if len(z) > 2 else 1.7
+                    # keep the longest line inside the frame while zoomed
+                    right = edx + max(vis_len(l) for l in variants[st.get("v", cur_v)]) * cwid + 30
+                    sc_ = min(sc_, 1640 / (right - edx + 60))
+                    if sc_ < 1.08:
+                        sc_ = 1.0
+                    elif zx + (right - zx) * sc_ > 1650:
+                        zx = min(1660, (right * sc_ - 1650) / (sc_ - 1))
                 js.append('zoom("#%s-cam", %.2f, %d, %d, %.2f);' % (s, sc_, zx, zy, t))
                 zoomed = (zx, zy)
             else:
@@ -691,16 +754,24 @@ def t_rider(sc, p, L):
             js.append('tl.to("#%s-sq", { scaleX: 1, duration: 0.3 }, %.2f);' % (s, t))
         if st.get("fix"):
             js.append('tl.to("#%s-sq", { scaleX: 0, duration: 0.2 }, %.2f);' % (s, t))
+        if st.get("dot") is not None:  # breakpoint: red dot in the left margin of a line, for `hold` s
+            did = "%s-dot%d" % (s, callid); callid += 1
+            x, y = pos(st["dot"], 0)
+            codes_dot = '<i id="%s" style="position:absolute;left:%dpx;top:%dpx;width:26px;height:26px;border-radius:50%%;background:#e5484d;z-index:3"></i>' % (did, 300 + 8, y - 13)
+            sc.body[ide_i] = sc.body[ide_i].replace('<div id="%s-out">' % s, codes_dot + '<div id="%s-out">' % s, 1)
+            sc.fade("#" + did, t, "{ scale: 0.2 }", 0.25)
+            js.append('out("#%s", %.2f);' % (did, sc.at(st["dot_off"], t) if st.get("dot_off") else t + st.get("hold", 8)))
+            sc.v.cursor = min(sc.v.cursor, t)
         if st.get("run") is not None and st.get("run") is not False:
             rk = 0 if st["run"] is True else st["run"]
-            js.append('tl.to("#%s-out", { y: 0, duration: 0.5, ease: "power3.out" }, %.2f);' % (s, t + 0.3))
+            js.append('tl.to("#%s-out", { y: %d, duration: 0.5, ease: "power3.out" }, %.2f);' % (s, rh - rhs[rk], t + 0.3))
             for j in range(len(runs)):
                 if j != rk:
                     js.append('tl.to("#%s-res%s", { opacity: 0, duration: 0.01 }, %.2f);' % (s, "" if j == 0 else j, t + 0.3))
             js.append('tl.fromTo("#%s-res%s", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, %.2f);' % (s, "" if rk == 0 else rk, t + 0.6))
             run_open = True
         if st.get("closerun") and run_open:
-            js.append('tl.to("#%s-out", { y: 420, duration: 0.4, ease: "power2.in" }, %.2f);' % (s, t))
+            js.append('tl.to("#%s-out", { y: %d, duration: 0.4, ease: "power2.in" }, %.2f);' % (s, rh + 20, t))
             run_open = False
         if st.get("keys"):
             kid = "%s-kk%d" % (s, callid); callid += 1
@@ -799,12 +870,15 @@ def t_exercise(sc, p, L):
     if ex:
         if kind == "console":
             fsz = out_font(ex, 700, False, 60)
+            if len(ex) > 7:
+                rowh = int(560 / len(ex)); fsz = min(fsz, int(rowh / 1.45))
+                sc.css.append("#%s .s-out .row { min-height: %dpx; padding: 0; }" % (s, rowh))
             inner = console(ex, "%s-x" % s, fsz, False, None)
         else:
-            fsz = fit_font(ex, 700, 34)
+            fsz = min(fit_font(ex, 700, 34, 17), max(17, int(500 / (len(ex) * 1.55))))
             inner = '<div class="win" id="%s-x">%s</div>' % (s, code_block(sc, ex, "%s-xc" % s, fsz))
         sc.body.append('<div id="%s-right"><div class="label" id="%s-lbl" style="margin-bottom: 18px"><span>%s</span></div>%s</div>' % (s, s, p.get("expect_label", "Kết quả cần đạt" if kind == "console" else "Chương trình"), inner))
-    sc.body.append('<div id="%s-band"><div class="h2" id="%s-stop" style="flex: none"><span class="hl" id="%s-shl">Tạm dừng và tự làm</span></div><p id="%s-sol"><span>Lời giải: nút <b>Bài giải</b> của %s trên dashboard</span></p></div>' % (s, s, s, s, p["sol"]))
+    sc.body.append('<div id="%s-band"><div class="h2" id="%s-stop" style="flex: none"><span class="hl" id="%s-shl">%s</span></div><p id="%s-sol"><span>%s</span></p></div>' % (s, s, s, p.get("stop_text", "Tạm dừng và tự làm"), s, p.get("sol_text") or "Lời giải: nút <b>Bài giải</b> của %s trên dashboard" % p["sol"]))
     sc.fade("#%s-k" % s, 0.1, "{ y: 12 }")
     sc.fade("#%s-h" % s, 0.5, "{ y: 30 }")
     for i, r in enumerate(p["reqs"]):
@@ -873,6 +947,7 @@ def build(spec_path):
     S = m.SPEC
     L = S["lesson"]
     name = S["dir"]
+    load_speak(S["script_dir"])
     proj = os.path.join(ROOT, name)
     vdir = os.path.join(HOME, "kich-ban", S["script_dir"], "voice")
     os.makedirs(os.path.join(proj, "assets", "voice"), exist_ok=True)
