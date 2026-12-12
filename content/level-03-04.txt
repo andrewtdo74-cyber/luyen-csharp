@@ -1,5 +1,6 @@
 === LEVEL 3 | Toán tử & biểu thức | Tính toán số học, chia lấy dư, tăng giảm, thư viện Math
 --- THEORY t3a | Toán tử số học
+VIDEO: https://youtu.be/e1osn4t3gCA
 ```csharp
 int a = 17, b = 5;
 Console.WriteLine(a + b);   // 22

@@ -928,6 +928,7 @@
    "id": "t3a",
    "title": "Toán tử số học",
    "md": "```csharp\nint a = 17, b = 5;\nConsole.WriteLine(a + b);   // 22\nConsole.WriteLine(a - b);   // 12\nConsole.WriteLine(a * b);   // 85\nConsole.WriteLine(a / b);   // 3   <- chia 2 so nguyen thi bo phan le!\nConsole.WriteLine(a % b);   // 2   <- chia lay du\nConsole.WriteLine(17.0 / 5);  // 3.4\nConsole.WriteLine((double)a / b); // 3.4  (ep kieu)\n```\n## Bẫy kinh điển\n`int / int` luôn ra `int`. Muốn kết quả thực, ít nhất một vế phải là `double`.\n\n## Thứ tự ưu tiên\n`*` `/` `%` trước, `+` `-` sau. Dùng `( )` để rõ ràng: `(a + b) / 2`.\n\n## % rất hữu ích\n- `n % 2 == 0` → n chẵn\n- `n % 10` → chữ số cuối\n- `n / 10` → bỏ chữ số cuối",
+   "video": "https://youtu.be/e1osn4t3gCA",
    "level": 3
   },
   {
