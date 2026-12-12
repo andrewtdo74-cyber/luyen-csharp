@@ -935,6 +935,7 @@
    "id": "t3b",
    "title": "Gán kết hợp, ++/-- và Math",
    "md": "```csharp\nint x = 10;\nx += 5;   // x = x + 5  -> 15\nx -= 3;   // 12\nx *= 2;   // 24\nx /= 4;   // 6\nx++;      // 7  (tang 1)\nx--;      // 6  (giam 1)\n```\n**Thư viện Math**:\n```csharp\nMath.Sqrt(16)      // 4   can bac hai\nMath.Pow(2, 10)    // 1024 luy thua\nMath.Abs(-7)       // 7   tri tuyet doi\nMath.Round(3.456, 2) // 3.46\nMath.Max(3, 9)     // 9\nMath.Min(3, 9)     // 3\n```",
+   "video": "https://youtu.be/d7XP7c9pSXE",
    "level": 3
   },
   {

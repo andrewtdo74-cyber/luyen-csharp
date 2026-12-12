@@ -22,6 +22,7 @@ Console.WriteLine((double)a / b); // 3.4  (ep kieu)
 - `n % 10` → chữ số cuối
 - `n / 10` → bỏ chữ số cuối
 --- THEORY t3b | Gán kết hợp, ++/-- và Math
+VIDEO: https://youtu.be/d7XP7c9pSXE
 ```csharp
 int x = 10;
 x += 5;   // x = x + 5  -> 15
