@@ -1,4 +1,4 @@
-# Tiếp tục làm video bài giảng (cập nhật 2026-12-11, 17:20)
+# Tiếp tục làm video bài giảng (cập nhật 2026-12-12, 10:55)
 
 ## Tiến độ
 | Bài | Mã | Trạng thái |
@@ -12,7 +12,8 @@
 | 0.5 | s0e | Đã render (6:28), đã gắn YouTube https://youtu.be/bhQS6p42PL0 |
 | 1.1 | t1a | Đã render (6:36), đã gắn YouTube https://youtu.be/ArFCXHEPk_g |
 | 2.1 | t2a | Đã render (7:35), chưa gắn YouTube |
-| còn lại | xem kich-ban/DANH-SACH-BAI.md (tiếp theo: 2.2 t2b) | chưa làm |
+| 2.2 | t2b | Đã render (7:30), chưa gắn YouTube |
+| còn lại | xem kich-ban/DANH-SACH-BAI.md (tiếp theo: 3.1 t3a) | chưa làm |
 
 File MP4 không lên git (renders/). Render lại được bằng render.sh.
 
@@ -24,10 +25,17 @@ File MP4 không lên git (renders/). Render lại được bằng render.sh.
 5. `bash videos/_engine/render.sh <tên thư mục video>`
 6. Khi có link YouTube: thêm `VIDEO: <link>` dưới `--- LESSON <mã>` trong luyen-csharp/content/level-*.txt, chạy `python tools/build_lessons.py`, commit + push repo luyen-csharp.
 
+## Công cụ trong videos/_engine
+- `specs/`: đã có kịch bản dựng cho mọi bài tới 16.3; `helpers.py` là các khối dùng chung.
+- `python check_cues.py specs/<mã>.py`: kiểm tra mọi cue (chưa có giọng thì dùng thời gian giả).
+- `bash preview.sh <mã>`: dựng + check + ảnh xem trước trong `.snaps/`.
+- `bash rq.sh <thư mục video>`: render, tự xếp hàng nếu đang có bài khác render.
+- `python finish.py <mã> <m:ss> <mã bài sau>`: ghi TIEP-TUC.md, commit và push.
+
 ## Cài trên máy mới
 - motion-studio: chép thư mục `motion-studio/` vào `~/.claude/skills/motion-studio`, chạy `bash ~/.claude/skills/motion-studio/scripts/install.sh`, mở phiên Claude Code mới.
 - Python 3 + `pip install edge-tts`.
 - Clone thêm repo dashboard: https://github.com/andrewtdo74-cyber/luyen-csharp
 - FFPROBE trong build.py và render.sh nay tự lấy theo thư mục người dùng (~/.claude/skills/motion-studio/...), không cần sửa theo tên user; muốn dùng file khác thì đặt biến môi trường FFPROBE. render.sh tự tìm thư mục video cạnh _engine, chạy được bằng Git Bash.
 - ffmpeg cho tao-giong.py: `FFMPEG=~/.claude/skills/motion-studio/node_modules/ffmpeg-static/ffmpeg.exe`.
-- Cue trong spec phải viết theo phát âm đã đổi (ví dụ "pro dếch", "xô lu sần", "Rai đờ"), không viết chữ gốc.
+- Cue trong spec viết theo chữ gốc của kịch bản cũng được, build.py tự đổi phát âm.

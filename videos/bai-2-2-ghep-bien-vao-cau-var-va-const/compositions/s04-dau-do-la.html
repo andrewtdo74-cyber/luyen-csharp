@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s04-template">
+      <style>
+        #s04 { position: absolute; inset: 0; }
+        
+#s04 .s-k { position: absolute; left: 150px; top: 160px; }
+#s04 .s-h { position: absolute; left: 150px; right: 110px; top: 196px; }
+#s04 .s-code { white-space: pre; }
+#s04 .s-code .ln { height: 1.55em; }
+#s04 .c-num { color: #2aacb8; }
+#s04 .s-tw { display: inline-block; overflow: hidden; white-space: pre; vertical-align: top; max-width: 3000px; }
+#s04 .s-row { display: flex; align-items: center; }
+#s04 .s-note { position: absolute; left: 150px; right: 110px; font: 600 34px/1.35 var(--sans); }
+#s04 .s-call { position: absolute; max-width: 820px; padding: 18px 24px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); font: 600 30px/1.3 var(--sans); color: var(--ink); }
+#s04 .s-keys { position: absolute; display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); white-space: nowrap; }
+#s04 .s-keys .plus { font: 700 30px var(--sans); }
+#s04 .s-keys .label { color: var(--ink); margin-left: 6px; }
+#s04 .s-out .row { height: auto; min-height: 76px; padding: 6px 0; }
+#s04 .s-out .tx { white-space: pre; }
+#s04 code, #s04 .m { font-family: var(--mono); font-weight: 700; }
+#s04 .kin { color: #2e9e4f; font-weight: 700; }
+#s04 .y { background: var(--accent); border-radius: 5px; padding: 0 4px; }
+
+        #s04-panel { position: absolute; left: 150px; right: 110px; top: 230px; bottom: 130px; }
+.s04-p { position: absolute; inset: 0; }
+.s04-st { position: absolute; left: 150px; top: 210px; height: 60px; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
+.s04-st .chip { font: 700 26px var(--mono); letter-spacing: 0.06em; background: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
+.s04-st p { font: 700 34px var(--sans); }
+#s04 .card { padding: 26px 30px; }
+#s04 .big { font: 700 52px/1.2 var(--sans); }
+#s04 .mid { font: 600 36px/1.35 var(--sans); }
+#s04 .sm { font: 500 28px/1.35 var(--sans); color: var(--muted); }
+#s04 .flex { display: flex; gap: 40px; align-items: center; }
+#s04 .col { display: flex; flex-direction: column; gap: 20px; }
+#s04 .mock { background: #f3f3f3; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
+#s04 .mock .tb { height: 46px; background: #e1e1e1; border-bottom: 2px solid var(--ink); display: flex; align-items: center; gap: 10px; padding: 0 16px; font: 600 22px var(--sans); }
+#s04 .mock .tb i { width: 14px; height: 14px; border-radius: 50%; background: #c9c9c4; display: inline-block; }
+#s04 .mock .bd { padding: 26px 30px; font: 500 28px/1.4 var(--sans); }
+#s04 .btn { display: inline-flex; align-items: center; padding: 12px 26px; border-radius: 10px; background: #2f6fde; color: #fff; font: 700 26px var(--sans); }
+#s04 .btn.y { background: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
+#s04 .term { background: #0c0c0c; color: #e6e6e6; border-radius: 14px; padding: 22px 28px; font: 400 30px/1.5 var(--mono); white-space: pre; box-shadow: 0 0 0 2px var(--ink); }
+#s04 .arrow { font: 700 60px var(--sans); }
+      </style>
+      <div id="s04" class="scene" data-composition-id="s04" data-width="1920" data-height="1080">
+        <div class="kicker s-k" id="s04-k"><span>Dấu $ và ngoặc nhọn</span></div>
+        <div id="s04-panel"><div class="s04-p" id="s04-p0"><div class="col" style="gap:36px;"><div class="term" id="c" style="font-size:32px;background:var(--ide-bg);color:var(--ide-text)"><div id="c-0"><span class="c-kw">string</span><span class="t"> </span><span class="t">tenSach</span><span class="t"> </span><span class="t">=</span><span class="t"> </span><span class="c-str">"Clean Code"</span><span class="t">;</span></div><div id="c-1"><span class="c-kw">int</span><span class="t"> </span><span class="t">soBan</span><span class="t"> </span><span class="t">=</span><span class="t"> </span><span class="c-num">3</span><span class="t">;</span></div><div id="c-2"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="c-str">$"Sach: </span><span class="t">{tenSach}</span><span class="c-str"> - con </span><span class="t">{soBan}</span><span class="c-str"> ban"</span><span class="t">)</span><span class="t">;</span></div></div><div class="card" style="font:700 46px/1.8 var(--mono)"><span>Sach: </span><span id="o1" style="display:inline-block;min-width:330px;border:4px dashed var(--ink);border-radius:8px;text-align:center"><span id="f1" class="y">Clean Code</span></span><span> - con </span><span id="o2" style="display:inline-block;min-width:110px;border:4px dashed var(--ink);border-radius:8px;text-align:center"><span id="f2" class="y">3</span></span><span> ban</span></div><p class="mid" id="n1"><span><code class="m">$</code> trước dấu nháy mở: "tờ giấy này có ô trống cần điền". <code class="m">{tenSach}</code>: lấy giá trị từ hộp tenSach.</span></p><p class="mid" id="n2"><span>Tên tiếng Anh: <b>string interpolation</b>. Trong ngoặc nhọn viết được cả phép tính: <code class="m">{soBan * 2}</code></span></p></div></div></div>
+      </div>
+      <script>
+        (function () {
+          const D = 45.0;
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from, d) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, rotationX: 0, duration: d || 0.45, ease: "power3.out" }, t);
+          const hide = (sel) => tl.fromTo(sel, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          const out = (sel, t, d) => tl.to(sel, { opacity: 0, duration: d || 0.3 }, t);
+          const hl = (sel, t) => tl.fromTo(sel, { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, t);
+          const ring = "0 0 0 6px #ffe600, 0 0 0 9px #141413";
+          const noRing = "0 0 0 0px #ffe600, 0 0 0 0px #141413";
+          const lit = (sel, t) => tl.fromTo(sel, { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,1)", color: "#141413", duration: 0.3 }, t);
+          const typeW = (sel, n, cw, t, d) => tl.fromTo(sel, { maxWidth: 0 }, { maxWidth: n * cw + 2, duration: d, ease: "steps(" + Math.max(1, n) + ")" }, t);
+          const zoom = (cam, s, ox, oy, t, d) => tl.to(cam, { scale: s, transformOrigin: ox + "px " + oy + "px", duration: d || 0.8, ease: "power3.inOut" }, t);
+          const press = (sel, t) => tl.fromTo(sel + " .key", { y: 0 }, { y: 6, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t);
+          fade("#s04-k", 0.10, { y: 12 }, 0.45);
+          fade("#s04-p0", 0.35, { y: 30 }, 0.5);
+          fade("#s04-p0 #c-2", 0.69, { y: 14 }, 0.45);
+          fade("#s04-p0 #o1", 18.31, { y: 14 }, 0.45);
+          fade("#s04-p0 #o2", 19.28, { y: 14 }, 0.45);
+          fade("#s04-p0 #n1", 21.08, { y: 14 }, 0.45);
+          fade("#s04-p0 #f1", 28.01, { y: 14 }, 0.45);
+          fade("#s04-p0 #f2", 29.53, { y: 14 }, 0.45);
+          fade("#s04-p0 #n2", 33.46, { y: 14 }, 0.45);
+          tl.to("#s04 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
