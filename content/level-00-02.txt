@@ -509,6 +509,7 @@ Windows đặt vùng Việt Nam dùng dấu phẩy cho phần thập phân, nên
 1. Thêm dòng `Console.WriteLine("soBan");` và so với `Console.WriteLine(soBan);`.
 2. Thử `int x = 2.5;` — đọc lỗi Rider báo, rồi đổi kiểu thành `double`.
 --- LESSON t2b | Ghép biến vào câu, var và const
+VIDEO: https://youtu.be/dp57TF9fg_M
 ## Mục tiêu
 In câu có chứa giá trị biến, ví dụ `Sach: Clean Code - con 3 ban`.
 

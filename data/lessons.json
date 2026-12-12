@@ -921,6 +921,7 @@
    "id": "t2b",
    "title": "Ghép biến vào câu, var và const",
    "md": "## Mục tiêu\nIn câu có chứa giá trị biến, ví dụ `Sach: Clean Code - con 3 ban`.\n\n## Ví dụ\n```csharp\nstring tenSach = \"Clean Code\";\nint soBan = 3;\nConsole.WriteLine($\"Sach: {tenSach} - con {soBan} ban\");\n```\n:::reveal Xem kết quả\n```text\nSach: Clean Code - con 3 ban\n```\n:::\n\n## Giải thích\n- Đặt `$` ngay trước dấu nháy mở, rồi viết tên biến trong `{ }` — máy thay bằng giá trị của biến. Cách này gọi là **string interpolation**.\n- Trong `{ }` viết được cả phép tính: `{soBan * 2}`.\n- Cách cũ hơn là nối bằng dấu `+`: `\"Sach: \" + tenSach`. Hãy ưu tiên `$\"...\"` vì dễ đọc.\n\n**var** — để máy tự đoán kiểu từ giá trị:\n```csharp\nvar thanhPho = \"Ha Noi\";  // string\nvar soLuong = 10;         // int\n```\n**const** — hằng số, không được đổi sau khi tạo:\n```csharp\nconst double Pi = 3.14;\n// Pi = 3;  -> loi, khong chay duoc\n```\n\n## Thử thay đổi\n1. Xóa dấu `$` rồi chạy: chuyện gì xảy ra với `{tenSach}`?\n2. Đổi `soBan` thành 10 và chạy lại — câu in ra đổi theo mà không phải sửa dòng in.",
+   "video": "https://youtu.be/dp57TF9fg_M",
    "level": 2
   },
   {
