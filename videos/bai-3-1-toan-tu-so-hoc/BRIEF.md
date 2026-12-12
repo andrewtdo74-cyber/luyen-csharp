@@ -37,4 +37,4 @@ Video bài giảng Level 3 · Bài 1 "Toán tử số học" của khóa Luyện
 ## Delivered (2026-12-12)
 
 - Render: `renders/bai-3-1-toan-tu-so-hoc.mp4` — 7:23, 1920×1080, 30 fps, có giọng, 19 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/e1osn4t3gCA
