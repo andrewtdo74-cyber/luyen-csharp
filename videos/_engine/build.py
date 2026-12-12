@@ -21,7 +21,7 @@ def plain(h):
 
 def nb(h):
     """keep short <code> pieces on one line"""
-    return re.sub(r"(<code[^>]*>)([^<]{1,24})(</code>)", lambda m: m[1] + m[2].replace(" ", "\u00a0") + m[3], h)
+    return re.sub(r"(<code[^>]*>)([^<]{1,24})(</code>)", lambda m: (m[1] if "style=" in m[1] else m[1][:-1] + ' style="white-space: nowrap">') + m[2].replace(" ", "\u00a0") + m[3], h)
 
 def escin(s):
     """esc + keyboard input marked \x01...\x02 (helpers.IN) shown in green"""
@@ -282,7 +282,7 @@ def t_code(sc, p, L):
     s = sc.sid
     variants = p.get("variants") or [p["code"]]
     outs = p.get("outs") or ([p["output"]] if p.get("output") else [])
-    has_out = bool(outs)
+    has_out = any(outs)
     labels = p.get("labels", True)
     side = p.get("layout", "side")  # side | stack
     W = 1660
@@ -295,9 +295,9 @@ def t_code(sc, p, L):
     allcode = [l for v in variants for l in v]
     fs = fit_font(allcode, cw, p.get("maxfs", 44))
     sc.css.append(BASE_CSS.format(s=s))
-    floor_y = 850 if any("note" in st or "call" in st for st in p.get("steps", [])) or p.get("ask") or sc.v.gap() else 960
-    if floor_y == 850 and has_out and side != "side":
-        floor_y = 840  # keep a gap between the console and the note below it
+    floor_y = 885 if any("note" in st or "call" in st for st in p.get("steps", [])) or p.get("ask") or sc.v.gap() else 960
+    if p.get("type") == "guess":  # the question and the countdown sit under the code
+        floor_y = 860 if has_out and side == "side" else 845
     top_y = 230 + (70 if p.get("heading") else 0)
     rowsmax = max([len(o) for o in outs] + [0])
     rowh = 76
@@ -305,10 +305,21 @@ def t_code(sc, p, L):
         rowh = int((floor_y - top_y - 64) / rowsmax)
     elif has_out and side != "side" and rowsmax > 3:
         rowh = 60 if rowsmax <= 5 else 46
+    elif has_out and side != "side" and rowsmax > 1 and (p.get("type") == "guess" or max(len(v) for v in variants) > 8):
+        rowh = 60
     if rowh != 76:
         sc.css.append("#%s .s-out .row { min-height: %dpx; padding: 0; }" % (s, rowh))
     avail = floor_y - top_y - 114 - ((104 + rowsmax * (84 if rowh == 76 else rowh)) if has_out and side != "side" else 0)
-    fs = min(fs, max(18, int(avail / (max(len(v) for v in variants) * 1.55))))
+    most = max(len(v) for v in variants)
+    lh = 1.55 if fs * 1.55 * most <= avail else 1.4  # long code: tighter lines so the letters stay bigger
+    if lh != 1.55:
+        sc.css.append("#%s .s-code .ln { height: %sem; line-height: %s; }" % (s, lh, lh))
+    want = min(fs, 28)  # smallest size that still reads well on a phone
+    fs = min(fs, max(18, int(avail / (most * lh))))
+    view = most  # number of lines on screen; a longer listing scrolls to the highlighted line
+    if fs < want and p.get("type") != "guess":  # a guess needs the whole listing on screen
+        fs = want
+        view = min(most, int(avail / (fs * lh)))
     sc.body.append('<div class="kicker s-k" id="%s-k"><span>%s</span></div>' % (s, p.get("kicker", "")))
     if p.get("heading"):
         sc.css.append("#%s-cw, #%s-ow { margin-top: 60px; }" % (s, s))
@@ -318,9 +329,11 @@ def t_code(sc, p, L):
         oy = oy + 70 if oy else None
     vh = []
     for k, v in enumerate(variants):
-        vh.append('<div class="s-var" id="%s-v%d" style="position: absolute; left: 0; right: 0; top: %dpx">%s</div>' % (s, k, 58 if p.get("tab", True) else 0, code_block(sc, v, "%s-v%d" % (s, k), fs)))
-    lines_max = max(len(v) for v in variants)
-    code_h = int((58 if p.get("tab", True) else 0) + 56 + lines_max * fs * 1.55)
+        vh.append('<div class="s-var" id="%s-v%d" style="position: absolute; left: 0; right: 0; top: %dpx">%s</div>' % (s, k, 58 if p.get("tab", True) and view == most else 0, code_block(sc, v, "%s-v%d" % (s, k), fs)))
+    code_h = int((58 if p.get("tab", True) else 0) + 56 + view * fs * lh)
+    if view < most:
+        vh = ['<div style="position: absolute; left: 0; right: 0; top: %dpx; bottom: 0; overflow: hidden" data-layout-allow-overflow>%s</div>' % (58 if p.get("tab", True) else 0, "".join(vh))]
+    tops = {}
     tab = '<div class="win-tabs"><div class="win-tab"><span class="ico">C#</span><span>%s</span></div></div>' % p.get("file", "Program.cs") if p.get("tab", True) else ""
     sc.body.append('<div class="win" id="%s-cw" style="position: absolute; left: %dpx; top: %dpx; width: %dpx; height: %dpx">%s%s</div>' % (s, cx, cy, cw, code_h, tab, "".join(vh)))
     outfs = 0
@@ -339,6 +352,8 @@ def t_code(sc, p, L):
         if p.get("qmark", True):
             sc.body.append('<div id="%s-q" style="position: absolute; left: %dpx; top: %dpx; width: %dpx; height: %dpx; display: flex; align-items: center; justify-content: center; font: 700 %dpx/1 var(--sans); color: var(--plane2)"><span>?</span></div>' % (s, ox + 150, oy + 60, ow - 150, oh_h - 60, min(150, int(oh_h - 80))))
     bottom = max(cy + code_h, (oy + oh_h) if has_out else 0) + 40
+    sc.bottom = bottom
+    sc.side_out = has_out and side == "side"
     js = sc.js
     sc.fade("#%s-k" % s, 0.1, "{ y: 12 }")
     if p.get("heading"):
@@ -385,6 +400,16 @@ def t_code(sc, p, L):
         if "line" in st:
             ln = st["line"]
             nv = len(variants[cur_v])
+            hit = [ln] if isinstance(ln, int) else list(ln or [])
+            if nv > view and hit and min(hit) >= 0:
+                top = tops.get(cur_v, 0)
+                if max(hit) + 2 > top + view:
+                    top = min(nv - view, max(hit) + 2 - view)
+                if min(hit) - 1 < top:
+                    top = max(0, min(hit) - 1)
+                if top != tops.get(cur_v, 0):
+                    js.append('tl.to("#%s-v%d .s-code", { y: %.1f, duration: 0.5, ease: "power2.inOut" }, %.2f);' % (s, cur_v, -top * fs * lh, max(0.1, t - 0.2)))
+                tops[cur_v] = top
             for i in range(nv):
                 if ln is None or (isinstance(ln, int) and ln < 0):
                     js.append('tl.to("#%s-v%d-l%d", { opacity: 1, duration: 0.3 }, %.2f); tl.to("#%s-v%d-l%d .bar", { opacity: 0, duration: 0.3 }, %.2f);' % (s, cur_v, i, t, s, cur_v, i, t))
@@ -395,6 +420,8 @@ def t_code(sc, p, L):
             js.append('out("#%s-ov%d", %.2f);' % (s, cur_ov, t - 0.1))
             js.append('tl.to("#%s-ov%d", { opacity: 1, duration: 0.01 }, %.2f);' % (s, st["ov"], t))
             cur_ov = st["ov"]; shown = 0
+            if not outs[cur_ov]:
+                js.append('out("#%s-ow", %.2f);' % (s, t - 0.1))
         if "out" in st:
             n = st["out"] if st["out"] != "all" else len(outs[cur_ov])
             if shown == 0 and n > 0 and p.get("qmark", True):
@@ -414,7 +441,7 @@ def t_code(sc, p, L):
                 if "call" in st:
                     sc.body.append('<div class="s-call" id="%s" style="right: 150px; top: %dpx"><span>%s</span></div>' % (nid, min(bottom, 820), txt))
                 else:
-                    sc.body.append('<div class="s-note" id="%s" style="top: %dpx"><p>%s</p></div>' % (nid, min(bottom, 882), txt))
+                    sc.body.append('<div class="s-note" id="%s" style="top: %dpx"><p>%s</p></div>' % (nid, min(bottom, 925), txt))
                 sc.fade("#" + nid, t, "{ y: 16 }")
                 prev_note = "#" + nid
             else:
@@ -492,16 +519,17 @@ def t_rows(sc, p, L):
     """table-like rows: a (mono-ish cell) | b (text) [| c (small paper)]; one row per cue"""
     s = sc.sid
     n = len(p["rows"])
+    ccw = max([380] + [int(len(r["c"]) * 18.1) + 46 for r in p["rows"] if r.get("c")])
     rh = min(110, int((640 if p.get("heading") else 720) / max(n, 1)) - 14)
     sc.css.append(BASE_CSS.format(s=s))
     sc.css.append("""#%(s)s-tbl { position: absolute; left: 150px; right: 110px; top: %(top)dpx; }
 .%(s)s-row { display: flex; align-items: center; min-height: %(rh)dpx; margin-bottom: 14px; padding: 8px 30px; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; gap: 30px; }
 .%(s)s-a { flex: none; width: %(aw)dpx; font: 700 %(af)dpx/1.25 var(--%(afam)s); white-space: pre-wrap; }
 .%(s)s-b { flex: 1; font: 600 %(bf)dpx/1.3 var(--sans); }
-.%(s)s-c { flex: none; width: 380px; min-height: 64px; background: var(--console); border: 2px solid var(--line); border-radius: 10px; display: flex; align-items: center; padding: 6px 18px; font: 700 30px var(--mono); white-space: pre; }
+.%(s)s-c { flex: none; width: %(ccw)dpx; min-height: 64px; background: var(--console); border: 2px solid var(--line); border-radius: 10px; display: flex; align-items: center; padding: 6px 18px; font: 700 30px var(--mono); white-space: pre; }
 #%(s)s-hd { display: flex; padding: 0 30px 10px; gap: 30px; }
 #%(s)s-hd div { font: 700 22px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }""" % dict(
-        s=s, top=300 if p.get("heading") else 220, rh=rh, aw=p.get("aw", 420), af=p.get("af", 40 if n <= 5 else 32),
+        s=s, ccw=ccw, top=300 if p.get("heading") else 220, rh=rh, aw=p.get("aw", 420), af=p.get("af", 40 if n <= 5 else 32),
         afam="mono" if p.get("mono", True) else "sans", bf=p.get("bf", 36 if n <= 5 else 30)))
     sc.body.append('<div class="kicker s-k" id="%s-k"><span>%s</span></div>' % (s, p.get("kicker", "")))
     if p.get("heading"):
@@ -509,7 +537,7 @@ def t_rows(sc, p, L):
     rows = []
     if p.get("head"):
         hd = p["head"]
-        rows.append('<div id="%s-hd"><div style="width: %dpx">%s</div><div style="flex: 1">%s</div>%s</div>' % (s, p.get("aw", 420), hd[0], hd[1], '<div style="width: 380px">%s</div>' % hd[2] if len(hd) > 2 else ""))
+        rows.append('<div id="%s-hd"><div style="width: %dpx">%s</div><div style="flex: 1">%s</div>%s</div>' % (s, p.get("aw", 420), hd[0], hd[1], '<div style="width: %dpx">%s</div>' % (ccw, hd[2]) if len(hd) > 2 else ""))
     for i, r in enumerate(p["rows"]):
         c = '<div class="%s-c" id="%s-c%d"><span>%s</span></div>' % (s, s, i, esc(r["c"])) if r.get("c") is not None else ""
         a = r["a"] if r.get("a_html") else esc(r["a"])
@@ -551,14 +579,14 @@ def t_guess(sc, p, L):
         g = (sc.v.end(), tail)
     T0, glen = g[0] + 0.2, int(round(g[1] - 0.4))
     glen = max(2, min(glen, 9))
-    sc.css.append("""#%(s)s-cd { position: absolute; right: 110px; top: 800px; display: flex; align-items: center; gap: 26px; }
+    sc.css.append("""#%(s)s-cd { position: absolute; right: 110px; top: %(top)dpx; display: flex; align-items: center; gap: 26px; }
 #%(s)s-num { position: relative; width: 130px; height: 130px; }
 #%(s)s-num span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 80px var(--mono); }
-#%(s)s-svg { position: absolute; inset: 0; transform: rotate(-90deg); }""" % dict(s=s))
+#%(s)s-svg { position: absolute; inset: 0; transform: rotate(-90deg); }""" % dict(s=s, top=min(850, max(800, sc.bottom)) if not sc.side_out else 800))
     nums = "".join('<span id="%s-n%d">%d</span>' % (s, k, k) for k in range(glen, 0, -1))
     sc.body.append('<div id="%s-cd"><div id="%s-num"><svg id="%s-svg" viewBox="0 0 130 130"><circle cx="65" cy="65" r="56" stroke="#d8d8d4" stroke-width="10" fill="none" /><circle id="%s-arc" cx="65" cy="65" r="56" stroke="#141413" stroke-width="10" fill="none" stroke-dasharray="351.9" stroke-dashoffset="0" /></svg>%s</div><div class="label" style="font-size: 30px"><span>giây để đoán</span></div></div>' % (s, s, s, s, nums))
     if p.get("ask"):
-        sc.body.append('<div class="s-note" id="%s-ask" style="top: 800px; right: 640px"><p>%s</p></div>' % (s, p["ask"][0]))
+        sc.body.append('<div class="s-note" id="%s-ask" style="top: %dpx; right: 640px"><p>%s</p></div>' % (s, min(900, max(800, sc.bottom)), p["ask"][0]))
         sc.fade("#%s-ask" % s, sc.at(p["ask"][1], 0), "{ y: 16 }")
     sc.fade("#%s-cd" % s, T0 - 0.4, "{ y: 20 }")
     sc.js.append('tl.fromTo("#%s-arc", { strokeDashoffset: 0 }, { strokeDashoffset: 351.9, duration: %d, ease: "none" }, %.2f);' % (s, glen, T0))
@@ -687,9 +715,11 @@ def t_rider(sc, p, L):
     def pos(line, col):
         return edx + col * cwid, edy + line * lh + lh / 2 - scroll
     mouse_at = None
+    times = []
     for st in p["steps"]:
-        t = sc.at(st["cue"]) if isinstance(st.get("cue"), str) else st.get("t", 0)
-        t += st.get("dt", 0)
+        times.append((sc.at(st["cue"]) if isinstance(st.get("cue"), str) else st.get("t", 0)) + st.get("dt", 0))
+    for si, st in enumerate(p["steps"]):
+        t = times[si]
         if st.get("label"):
             k += 1
             if k > 1:
@@ -714,6 +744,14 @@ def t_rider(sc, p, L):
                 tt = t + 0.2
                 span = st.get("span", None)
                 total = sum(vis_len(l) for i, l in enumerate(variants[cur_v]) if not (i < len(prev) and prev[i] == l)) or 1
+                changed = sum(1 for i, l in enumerate(variants[cur_v]) if not (i < len(prev) and prev[i] == l))
+                # typing must be finished before the next thing that shows its result
+                nxt = [times[j] for j in range(si + 1, len(times)) if any(p["steps"][j].get(x) is not None for x in ("run", "err", "box", "v", "dot", "call"))]
+                if nxt:
+                    room = nxt[0] - tt - 0.1 * changed - 0.4
+                    if span is None:
+                        span = sum(min(3.5, vis_len(l) * 0.08) for i, l in enumerate(variants[cur_v]) if not (i < len(prev) and prev[i] == l))
+                    span = min(span, max(0.8, room))
                 for i, l in enumerate(variants[cur_v]):
                     if i < len(prev) and prev[i] == l:
                         continue
@@ -778,6 +816,7 @@ def t_rider(sc, p, L):
             codes_dot = '<i id="%s" style="position:absolute;left:%dpx;top:%dpx;width:26px;height:26px;border-radius:50%%;background:#e5484d;z-index:3"></i>' % (did, 300 + 8, y - 13)
             sc.body[ide_i] = sc.body[ide_i].replace('<div id="%s-out">' % s, codes_dot + '<div id="%s-out">' % s, 1)
             sc.fade("#" + did, t, "{ scale: 0.2 }", 0.25)
+            sc.v.cursor = t
             js.append('out("#%s", %.2f);' % (did, sc.at(st["dot_off"], t) if st.get("dot_off") else t + st.get("hold", 8)))
             sc.v.cursor = min(sc.v.cursor, t)
         if st.get("run") is not None and st.get("run") is not False:
@@ -1021,7 +1060,10 @@ def build(spec_path):
     audios = "\n".join('      <audio id="vo-%02d" src="assets/voice/canh-%02d.mp3" data-start="%s" data-duration="%s" data-track-index="10" data-volume="1"></audio>' % (i + 1, i + 1, starts[i], vos[i]) for i in range(len(files)))
     idx = re.sub(r'(      <audio id="vo-01".*?\n)(?:      <audio id="vo-\d\d".*?\n)+', audios + "\n", idx)
     rails = S["rail"]
-    spans = "".join("<span>%02d / 12 · %s</span>" % (i + 1, r) for i, r in enumerate(rails))
+    def rail_span(i, r):  # long names shrink so they never reach the progress bar
+        n = 10 + len(r)
+        return "<span%s>%02d / 12 · %s</span>" % (' style="font-size: %.1fpx"' % (22 * 22 / n) if n > 22 else "", i + 1, r)
+    spans = "".join(rail_span(i, r) for i, r in enumerate(rails))
     idx = re.sub(r'(<div id="rail-label">).*?(</div>)', r"\g<1>" + spans + r"\g<2>", idx, flags=re.S)
     idx = re.sub(r"const STARTS = \[.*?\];", "const STARTS = [" + ", ".join(str(x) for x in starts) + "];", idx)
     idx = re.sub(r'(tl\.fromTo\("#lesson", \{ opacity: 0 \}, \{ opacity: 1, duration: 0\.4 \}, )[\d.]+\)', r"\g<1>%s)" % starts[1], idx)

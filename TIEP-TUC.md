@@ -32,6 +32,16 @@ File MP4 không lên git (renders/). Render lại được bằng render.sh.
 - `bash preview.sh <mã>`: dựng + check + ảnh xem trước trong `.snaps/`.
 - `bash rq.sh <thư mục video>`: render, tự xếp hàng nếu đang có bài khác render.
 - `python finish.py <mã> <m:ss> <mã bài sau>`: ghi TIEP-TUC.md, commit và push.
+- `bash voice_all.sh 0 2` và `bash voice_all.sh 1 2` (hai cửa sổ chạy song song): tạo giọng cho mọi bài còn thiếu, cảnh có rồi thì bỏ qua.
+- `bash auto.sh <file duyệt> <mã> <mã> …`: làm lần lượt từng bài (chờ đủ 12 cảnh giọng và mã bài có trong file duyệt, rồi kiểm tra cue, dựng, render, commit, push). File duyệt: mỗi dòng một mã.
+
+## Đang dở lúc tắt máy (2026-12-12, khoảng 11:30)
+- Yêu cầu của người dùng: làm hết các bài còn lại, không cần chờ duyệt; xong bài nào báo bài đó.
+- Giọng: đủ tới bài 5.1; bài 5.2 và 6.1 mới có cảnh 01–08; từ 6.2 trở đi chưa có. Chạy `voice_all.sh` để làm tiếp.
+- Spec: có đủ tới 16.3, mọi cue đã kiểm tra OK bằng thời gian giả hoặc giọng thật.
+- build.py vừa sửa: code dài tự cuộn tới dòng đang giảng, cảnh đoán không che câu hỏi, nhãn dài dưới chân tự thu nhỏ, gõ code xong mới hiện kết quả. Riêng sửa đổi cuối (gõ code xong mới hiện kết quả) CHƯA xem thử trên hình.
+- Trước khi render mỗi bài từ 4.1: chạy `bash preview.sh <mã>` và xem ảnh trong `.snaps/`, nhất là cảnh 10. Bài 16.1, 16.2, 16.3 chưa xem bố cục lần nào.
+- Bài tiếp theo: 4.1 (t4a), dựng lại bằng build.py mới rồi render.
 
 ## Cài trên máy mới
 - motion-studio: chép thư mục `motion-studio/` vào `~/.claude/skills/motion-studio`, chạy `bash ~/.claude/skills/motion-studio/scripts/install.sh`, mở phiên Claude Code mới.
