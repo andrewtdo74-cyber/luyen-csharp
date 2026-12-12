@@ -37,4 +37,4 @@ Video bài giảng Level 2 · Bài 2 "Ghép biến vào câu, var và const" c�
 ## Delivered (2026-12-12)
 
 - Render: `renders/bai-2-2-ghep-bien-vao-cau-var-va-const.mp4` — 7:30, 1920×1080, 30 fps, có giọng, 20 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/dp57TF9fg_M
