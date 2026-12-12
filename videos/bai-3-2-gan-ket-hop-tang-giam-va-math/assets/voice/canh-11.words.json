@@ -1,0 +1,412 @@
+[
+{
+"text": "Giờ",
+"start": 0.133,
+"end": 0.411
+},
+{
+"text": "đến",
+"start": 0.411,
+"end": 0.703
+},
+{
+"text": "bài",
+"start": 0.703,
+"end": 0.953
+},
+{
+"text": "tập",
+"start": 0.953,
+"end": 1.217
+},
+{
+"text": "3.5",
+"start": 1.217,
+"end": 2.147
+},
+{
+"text": "Cho",
+"start": 3.111,
+"end": 3.278
+},
+{
+"text": "hai",
+"start": 3.278,
+"end": 3.5
+},
+{
+"text": "cạnh",
+"start": 3.5,
+"end": 3.75
+},
+{
+"text": "góc",
+"start": 3.75,
+"end": 3.931
+},
+{
+"text": "vuông",
+"start": 3.931,
+"end": 4.222
+},
+{
+"text": "của",
+"start": 4.222,
+"end": 4.417
+},
+{
+"text": "tam",
+"start": 4.417,
+"end": 4.667
+},
+{
+"text": "giác",
+"start": 4.667,
+"end": 4.861
+},
+{
+"text": "vuông",
+"start": 4.861,
+"end": 5.236
+},
+{
+"text": "a",
+"start": 5.5,
+"end": 5.708
+},
+{
+"text": "bằng",
+"start": 5.708,
+"end": 5.944
+},
+{
+"text": "3",
+"start": 5.944,
+"end": 6.264
+},
+{
+"text": "và",
+"start": 6.264,
+"end": 6.542
+},
+{
+"text": "b",
+"start": 6.542,
+"end": 6.778
+},
+{
+"text": "bằng",
+"start": 6.778,
+"end": 7.042
+},
+{
+"text": "4",
+"start": 7.042,
+"end": 7.375
+},
+{
+"text": "Cạnh",
+"start": 8.347,
+"end": 8.542
+},
+{
+"text": "huyền",
+"start": 8.542,
+"end": 8.778
+},
+{
+"text": "bằng",
+"start": 8.778,
+"end": 9.014
+},
+{
+"text": "căn",
+"start": 9.014,
+"end": 9.236
+},
+{
+"text": "bậc",
+"start": 9.236,
+"end": 9.417
+},
+{
+"text": "hai",
+"start": 9.417,
+"end": 9.708
+},
+{
+"text": "của",
+"start": 9.708,
+"end": 9.958
+},
+{
+"text": "a",
+"start": 9.958,
+"end": 10.181
+},
+{
+"text": "bình",
+"start": 10.181,
+"end": 10.444
+},
+{
+"text": "phương",
+"start": 10.444,
+"end": 10.708
+},
+{
+"text": "cộng",
+"start": 10.708,
+"end": 10.972
+},
+{
+"text": "b",
+"start": 10.972,
+"end": 11.181
+},
+{
+"text": "bình",
+"start": 11.181,
+"end": 11.417
+},
+{
+"text": "phương",
+"start": 11.417,
+"end": 11.806
+},
+{
+"text": "Bạn",
+"start": 12.778,
+"end": 12.986
+},
+{
+"text": "dùng",
+"start": 12.986,
+"end": 13.208
+},
+{
+"text": "Mát",
+"start": 13.208,
+"end": 13.431
+},
+{
+"text": "chấm",
+"start": 13.431,
+"end": 13.653
+},
+{
+"text": "Squa",
+"start": 13.653,
+"end": 14.0
+},
+{
+"text": "rút",
+"start": 14.0,
+"end": 14.25
+},
+{
+"text": "và",
+"start": 14.25,
+"end": 14.486
+},
+{
+"text": "Mát",
+"start": 14.486,
+"end": 14.722
+},
+{
+"text": "chấm",
+"start": 14.722,
+"end": 14.931
+},
+{
+"text": "Pao",
+"start": 14.931,
+"end": 15.222
+},
+{
+"text": "để",
+"start": 15.222,
+"end": 15.403
+},
+{
+"text": "tính",
+"start": 15.403,
+"end": 15.792
+},
+{
+"text": "rồi",
+"start": 16.083,
+"end": 16.333
+},
+{
+"text": "in",
+"start": 16.333,
+"end": 16.528
+},
+{
+"text": "ra",
+"start": 16.528,
+"end": 16.736
+},
+{
+"text": "đúng",
+"start": 16.736,
+"end": 16.958
+},
+{
+"text": "dòng",
+"start": 16.958,
+"end": 17.222
+},
+{
+"text": "Cạnh",
+"start": 17.347,
+"end": 17.597
+},
+{
+"text": "huyền",
+"start": 17.597,
+"end": 17.847
+},
+{
+"text": "bằng",
+"start": 17.847,
+"end": 18.056
+},
+{
+"text": "5",
+"start": 18.056,
+"end": 18.375
+},
+{
+"text": "Video",
+"start": 20.193,
+"end": 20.846
+},
+{
+"text": "không",
+"start": 20.846,
+"end": 21.138
+},
+{
+"text": "giải",
+"start": 21.138,
+"end": 21.402
+},
+{
+"text": "bài",
+"start": 21.402,
+"end": 21.652
+},
+{
+"text": "này",
+"start": 21.652,
+"end": 21.999
+},
+{
+"text": "Bạn",
+"start": 22.977,
+"end": 23.241
+},
+{
+"text": "tạm",
+"start": 23.241,
+"end": 23.518
+},
+{
+"text": "dừng",
+"start": 23.518,
+"end": 23.838
+},
+{
+"text": "và",
+"start": 23.838,
+"end": 24.102
+},
+{
+"text": "tự",
+"start": 24.102,
+"end": 24.366
+},
+{
+"text": "làm",
+"start": 24.366,
+"end": 24.782
+},
+{
+"text": "Cần",
+"start": 25.754,
+"end": 25.935
+},
+{
+"text": "xem",
+"start": 25.935,
+"end": 26.213
+},
+{
+"text": "lời",
+"start": 26.213,
+"end": 26.421
+},
+{
+"text": "giải",
+"start": 26.421,
+"end": 26.768
+},
+{
+"text": "thì",
+"start": 26.768,
+"end": 26.991
+},
+{
+"text": "bấm",
+"start": 26.991,
+"end": 27.199
+},
+{
+"text": "nút",
+"start": 27.199,
+"end": 27.449
+},
+{
+"text": "Bài",
+"start": 27.449,
+"end": 27.685
+},
+{
+"text": "giải",
+"start": 27.685,
+"end": 27.991
+},
+{
+"text": "bên",
+"start": 27.991,
+"end": 28.241
+},
+{
+"text": "cạnh",
+"start": 28.241,
+"end": 28.477
+},
+{
+"text": "bài",
+"start": 28.477,
+"end": 28.685
+},
+{
+"text": "tập",
+"start": 28.685,
+"end": 28.949
+},
+{
+"text": "trên",
+"start": 28.949,
+"end": 29.227
+},
+{
+"text": "dashboard",
+"start": 29.227,
+"end": 29.879
+}
+]
