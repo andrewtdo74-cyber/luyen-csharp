@@ -37,4 +37,4 @@ Video bài giảng Level 3 · Bài 2 "Gán kết hợp, ++/-- và Math" của kh
 ## Delivered (2026-12-12)
 
 - Render: `renders/bai-3-2-gan-ket-hop-tang-giam-va-math.mp4` — 6:56, 1920×1080, 30 fps, có giọng, 17 MB.
-- Chưa đăng YouTube.
+- YouTube: https://youtu.be/d7XP7c9pSXE
