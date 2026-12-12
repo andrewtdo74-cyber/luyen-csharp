@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s04-template">
+      <style>
+        #s04 { position: absolute; inset: 0; }
+        
+#s04 .s-k { position: absolute; left: 150px; top: 160px; }
+#s04 .s-h { position: absolute; left: 150px; right: 110px; top: 196px; }
+#s04 .s-code { white-space: pre; }
+#s04 .s-code .ln { height: 1.55em; }
+#s04 .c-num { color: #2aacb8; }
+#s04 .s-tw { display: inline-block; overflow: hidden; white-space: pre; vertical-align: top; max-width: 3000px; }
+#s04 .s-row { display: flex; align-items: center; }
+#s04 .s-note { position: absolute; left: 150px; right: 110px; font: 600 34px/1.35 var(--sans); }
+#s04 .s-call { position: absolute; max-width: 820px; padding: 18px 24px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); font: 600 30px/1.3 var(--sans); color: var(--ink); }
+#s04 .s-keys { position: absolute; display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 10px 10px 0 var(--ink); white-space: nowrap; }
+#s04 .s-keys .plus { font: 700 30px var(--sans); }
+#s04 .s-keys .label { color: var(--ink); margin-left: 6px; }
+#s04 .s-out .row { height: auto; min-height: 76px; padding: 6px 0; }
+#s04 .s-out .tx { white-space: pre; }
+#s04 code, #s04 .m { font-family: var(--mono); font-weight: 700; }
+#s04 .kin { color: #2e9e4f; font-weight: 700; }
+#s04 .y { background: var(--accent); border-radius: 5px; padding: 0 4px; }
+
+      </style>
+      <div id="s04" class="scene" data-composition-id="s04" data-width="1920" data-height="1080">
+        <div class="kicker s-k" id="s04-k"><span>Năm toán tử số học</span></div>
+        <div class="win" id="s04-cw" style="position: absolute; left: 150px; top: 230px; width: 1029px; height: 523px"><div class="win-tabs"><div class="win-tab"><span class="ico">C#</span><span>Program.cs</span></div></div><div class="s-var" id="s04-v0" style="position: absolute; left: 0; right: 0; top: 58px"><div class="code s-code" style="font-size: 44px"><div class="ln" id="s04-v0-l0"><span class="bar"></span><span class="no">1</span><span class="s-tw" id="s04-v0-t0"><span class="c-kw">int</span><span class="t"> </span><span class="t">a</span><span class="t"> </span><span class="t">=</span><span class="t"> </span><span class="c-num">17</span><span class="t">,</span><span class="t"> </span><span class="t">b</span><span class="t"> </span><span class="t">=</span><span class="t"> </span><span class="c-num">5</span><span class="t">;</span></span></div><div class="ln" id="s04-v0-l1"><span class="bar"></span><span class="no">2</span><span class="s-tw" id="s04-v0-t1"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="t">a</span><span class="t"> </span><span class="t">+</span><span class="t"> </span><span class="t">b</span><span class="t">)</span><span class="t">;</span></span></div><div class="ln" id="s04-v0-l2"><span class="bar"></span><span class="no">3</span><span class="s-tw" id="s04-v0-t2"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="t">a</span><span class="t"> </span><span class="t">-</span><span class="t"> </span><span class="t">b</span><span class="t">)</span><span class="t">;</span></span></div><div class="ln" id="s04-v0-l3"><span class="bar"></span><span class="no">4</span><span class="s-tw" id="s04-v0-t3"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="t">a</span><span class="t"> </span><span class="t">*</span><span class="t"> </span><span class="t">b</span><span class="t">)</span><span class="t">;</span></span></div><div class="ln" id="s04-v0-l4"><span class="bar"></span><span class="no">5</span><span class="s-tw" id="s04-v0-t4"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="t">a</span><span class="t"> </span><span class="t">/</span><span class="t"> </span><span class="t">b</span><span class="t">)</span><span class="t">;</span></span></div><div class="ln" id="s04-v0-l5"><span class="bar"></span><span class="no">6</span><span class="s-tw" id="s04-v0-t5"><span class="t">Console</span><span class="t">.</span><span class="c-fn">WriteLine</span><span class="t">(</span><span class="t">a</span><span class="t"> </span><span class="t">%</span><span class="t"> </span><span class="t">b</span><span class="t">)</span><span class="t">;</span></span></div></div></div></div>
+        <div id="s04-ow" style="position: absolute; left: 1229px; top: 230px; width: 581px; height: 484px"><div id="s04-ov0" style="position: absolute; left: 0; right: 0; top: 0"><div class="console s-out" id="s04-ob0"><div class="console-bar"><span class="label">Kết quả</span></div><div class="console-rows"><div class="row" id="s04-ob0-o0"><span class="dn" style="width: 40px"></span><span class="tx" style="font-size: 48px"><span>22</span></span></div><div class="row" id="s04-ob0-o1"><span class="dn" style="width: 40px"></span><span class="tx" style="font-size: 48px"><span>12</span></span></div><div class="row" id="s04-ob0-o2"><span class="dn" style="width: 40px"></span><span class="tx" style="font-size: 48px"><span>85</span></span></div><div class="row" id="s04-ob0-o3"><span class="dn" style="width: 40px"></span><span class="tx" style="font-size: 48px"><span>3</span></span></div><div class="row" id="s04-ob0-o4"><span class="dn" style="width: 40px"></span><span class="tx" style="font-size: 48px"><span>2</span></span></div></div></div></div></div>
+        <div id="s04-q" style="position: absolute; left: 1379px; top: 290px; width: 431px; height: 424px; display: flex; align-items: center; justify-content: center; font: 700 150px/1 var(--sans); color: var(--plane2)"><span>?</span></div>
+        <div class="s-note" id="s04-n0" style="top: 793px"><p>Nhân dùng dấu sao <code>*</code></p></div>
+        <div class="s-note" id="s04-n1" style="top: 793px"><p>Chia dùng gạch chéo <code>/</code></p></div>
+        <div class="s-note" id="s04-n2" style="top: 793px"><p><code>%</code> không phải phần trăm, mà là <span class='y'>chia lấy dư</span></p></div>
+        <div class="s-note" id="s04-n3" style="top: 793px"><p>17 chia 5 được 3, <span class='y'>dư 2</span></p></div>
+        <div class="s-note" id="s04-n4" style="top: 793px"><p>Nhiều biến cùng kiểu trên một dòng, cách nhau bằng dấu phẩy.</p></div>
+        <div class="s-note" id="s04-n5" style="top: 793px"><p>Chia kẹo: <code>a / b</code> = mỗi bạn <b>3</b> cái · <code>a % b</code> = dư <b>2</b> cái</p></div>
+      </div>
+      <script>
+        (function () {
+          const D = 54.2;
+          const tl = gsap.timeline({ paused: true });
+          const fade = (sel, t, from, d) => tl.fromTo(sel, Object.assign({ opacity: 0 }, from || {}), { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, rotationX: 0, duration: d || 0.45, ease: "power3.out" }, t);
+          const hide = (sel) => tl.fromTo(sel, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          const out = (sel, t, d) => tl.to(sel, { opacity: 0, duration: d || 0.3 }, t);
+          const hl = (sel, t) => tl.fromTo(sel, { "--hl": 0 }, { "--hl": 1, duration: 0.5, ease: "power2.inOut" }, t);
+          const ring = "0 0 0 6px #ffe600, 0 0 0 9px #141413";
+          const noRing = "0 0 0 0px #ffe600, 0 0 0 0px #141413";
+          const lit = (sel, t) => tl.fromTo(sel, { backgroundColor: "rgba(255,230,0,0)" }, { backgroundColor: "rgba(255,230,0,1)", color: "#141413", duration: 0.3 }, t);
+          const typeW = (sel, n, cw, t, d) => tl.fromTo(sel, { maxWidth: 0 }, { maxWidth: n * cw + 2, duration: d, ease: "steps(" + Math.max(1, n) + ")" }, t);
+          const zoom = (cam, s, ox, oy, t, d) => tl.to(cam, { scale: s, transformOrigin: ox + "px " + oy + "px", duration: d || 0.8, ease: "power3.inOut" }, t);
+          const press = (sel, t) => tl.fromTo(sel + " .key", { y: 0 }, { y: 6, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t);
+          fade("#s04-k", 0.10, { y: 12 }, 0.45);
+          fade("#s04-cw", 0.30, { x: -40 }, 0.45);
+          fade("#s04-ow", 0.50, { x: 40 }, 0.45);
+          hide("#s04-ob0-o0 .tx");
+          hide("#s04-ob0-o1 .tx");
+          hide("#s04-ob0-o2 .tx");
+          hide("#s04-ob0-o3 .tx");
+          hide("#s04-ob0-o4 .tx");
+          tl.to("#s04-v0-l0", { opacity: 0.35, duration: 0.3 }, 3.65); tl.to("#s04-v0-l0 .bar", { opacity: 0, duration: 0.3 }, 3.65);
+          tl.to("#s04-v0-l1", { opacity: 1, duration: 0.3 }, 3.65); tl.to("#s04-v0-l1 .bar", { opacity: 1, duration: 0.3 }, 3.65);
+          tl.to("#s04-v0-l2", { opacity: 0.35, duration: 0.3 }, 3.65); tl.to("#s04-v0-l2 .bar", { opacity: 0, duration: 0.3 }, 3.65);
+          tl.to("#s04-v0-l3", { opacity: 0.35, duration: 0.3 }, 3.65); tl.to("#s04-v0-l3 .bar", { opacity: 0, duration: 0.3 }, 3.65);
+          tl.to("#s04-v0-l4", { opacity: 0.35, duration: 0.3 }, 3.65); tl.to("#s04-v0-l4 .bar", { opacity: 0, duration: 0.3 }, 3.65);
+          tl.to("#s04-v0-l5", { opacity: 0.35, duration: 0.3 }, 3.65); tl.to("#s04-v0-l5 .bar", { opacity: 0, duration: 0.3 }, 3.65);
+          out("#s04-q", 3.55);
+          tl.fromTo("#s04-ob0-o0 .tx", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 3.65);
+          tl.to("#s04-v0-l0", { opacity: 0.35, duration: 0.3 }, 4.54); tl.to("#s04-v0-l0 .bar", { opacity: 0, duration: 0.3 }, 4.54);
+          tl.to("#s04-v0-l1", { opacity: 0.35, duration: 0.3 }, 4.54); tl.to("#s04-v0-l1 .bar", { opacity: 0, duration: 0.3 }, 4.54);
+          tl.to("#s04-v0-l2", { opacity: 1, duration: 0.3 }, 4.54); tl.to("#s04-v0-l2 .bar", { opacity: 1, duration: 0.3 }, 4.54);
+          tl.to("#s04-v0-l3", { opacity: 0.35, duration: 0.3 }, 4.54); tl.to("#s04-v0-l3 .bar", { opacity: 0, duration: 0.3 }, 4.54);
+          tl.to("#s04-v0-l4", { opacity: 0.35, duration: 0.3 }, 4.54); tl.to("#s04-v0-l4 .bar", { opacity: 0, duration: 0.3 }, 4.54);
+          tl.to("#s04-v0-l5", { opacity: 0.35, duration: 0.3 }, 4.54); tl.to("#s04-v0-l5 .bar", { opacity: 0, duration: 0.3 }, 4.54);
+          tl.fromTo("#s04-ob0-o1 .tx", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 4.54);
+          tl.to("#s04-v0-l0", { opacity: 0.35, duration: 0.3 }, 7.32); tl.to("#s04-v0-l0 .bar", { opacity: 0, duration: 0.3 }, 7.32);
+          tl.to("#s04-v0-l1", { opacity: 0.35, duration: 0.3 }, 7.32); tl.to("#s04-v0-l1 .bar", { opacity: 0, duration: 0.3 }, 7.32);
+          tl.to("#s04-v0-l2", { opacity: 0.35, duration: 0.3 }, 7.32); tl.to("#s04-v0-l2 .bar", { opacity: 0, duration: 0.3 }, 7.32);
+          tl.to("#s04-v0-l3", { opacity: 1, duration: 0.3 }, 7.32); tl.to("#s04-v0-l3 .bar", { opacity: 1, duration: 0.3 }, 7.32);
+          tl.to("#s04-v0-l4", { opacity: 0.35, duration: 0.3 }, 7.32); tl.to("#s04-v0-l4 .bar", { opacity: 0, duration: 0.3 }, 7.32);
+          tl.to("#s04-v0-l5", { opacity: 0.35, duration: 0.3 }, 7.32); tl.to("#s04-v0-l5 .bar", { opacity: 0, duration: 0.3 }, 7.32);
+          tl.fromTo("#s04-ob0-o2 .tx", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 7.32);
+          fade("#s04-n0", 7.32, { y: 16 }, 0.45);
+          tl.to("#s04-v0-l0", { opacity: 0.35, duration: 0.3 }, 12.04); tl.to("#s04-v0-l0 .bar", { opacity: 0, duration: 0.3 }, 12.04);
+          tl.to("#s04-v0-l1", { opacity: 0.35, duration: 0.3 }, 12.04); tl.to("#s04-v0-l1 .bar", { opacity: 0, duration: 0.3 }, 12.04);
+          tl.to("#s04-v0-l2", { opacity: 0.35, duration: 0.3 }, 12.04); tl.to("#s04-v0-l2 .bar", { opacity: 0, duration: 0.3 }, 12.04);
+          tl.to("#s04-v0-l3", { opacity: 0.35, duration: 0.3 }, 12.04); tl.to("#s04-v0-l3 .bar", { opacity: 0, duration: 0.3 }, 12.04);
+          tl.to("#s04-v0-l4", { opacity: 1, duration: 0.3 }, 12.04); tl.to("#s04-v0-l4 .bar", { opacity: 1, duration: 0.3 }, 12.04);
+          tl.to("#s04-v0-l5", { opacity: 0.35, duration: 0.3 }, 12.04); tl.to("#s04-v0-l5 .bar", { opacity: 0, duration: 0.3 }, 12.04);
+          tl.fromTo("#s04-ob0-o3 .tx", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 12.04);
+          out("#s04-n0", 11.74);
+          fade("#s04-n1", 12.04, { y: 16 }, 0.45);
+          tl.to("#s04-v0-l0", { opacity: 0.35, duration: 0.3 }, 18.19); tl.to("#s04-v0-l0 .bar", { opacity: 0, duration: 0.3 }, 18.19);
+          tl.to("#s04-v0-l1", { opacity: 0.35, duration: 0.3 }, 18.19); tl.to("#s04-v0-l1 .bar", { opacity: 0, duration: 0.3 }, 18.19);
+          tl.to("#s04-v0-l2", { opacity: 0.35, duration: 0.3 }, 18.19); tl.to("#s04-v0-l2 .bar", { opacity: 0, duration: 0.3 }, 18.19);
+          tl.to("#s04-v0-l3", { opacity: 0.35, duration: 0.3 }, 18.19); tl.to("#s04-v0-l3 .bar", { opacity: 0, duration: 0.3 }, 18.19);
+          tl.to("#s04-v0-l4", { opacity: 0.35, duration: 0.3 }, 18.19); tl.to("#s04-v0-l4 .bar", { opacity: 0, duration: 0.3 }, 18.19);
+          tl.to("#s04-v0-l5", { opacity: 1, duration: 0.3 }, 18.19); tl.to("#s04-v0-l5 .bar", { opacity: 1, duration: 0.3 }, 18.19);
+          out("#s04-n1", 17.89);
+          fade("#s04-n2", 18.19, { y: 16 }, 0.45);
+          tl.fromTo("#s04-ob0-o4 .tx", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 31.15);
+          out("#s04-n2", 30.85);
+          fade("#s04-n3", 31.15, { y: 16 }, 0.45);
+          tl.to("#s04-v0-l0", { opacity: 1, duration: 0.3 }, 33.96); tl.to("#s04-v0-l0 .bar", { opacity: 1, duration: 0.3 }, 33.96);
+          tl.to("#s04-v0-l1", { opacity: 0.35, duration: 0.3 }, 33.96); tl.to("#s04-v0-l1 .bar", { opacity: 0, duration: 0.3 }, 33.96);
+          tl.to("#s04-v0-l2", { opacity: 0.35, duration: 0.3 }, 33.96); tl.to("#s04-v0-l2 .bar", { opacity: 0, duration: 0.3 }, 33.96);
+          tl.to("#s04-v0-l3", { opacity: 0.35, duration: 0.3 }, 33.96); tl.to("#s04-v0-l3 .bar", { opacity: 0, duration: 0.3 }, 33.96);
+          tl.to("#s04-v0-l4", { opacity: 0.35, duration: 0.3 }, 33.96); tl.to("#s04-v0-l4 .bar", { opacity: 0, duration: 0.3 }, 33.96);
+          tl.to("#s04-v0-l5", { opacity: 0.35, duration: 0.3 }, 33.96); tl.to("#s04-v0-l5 .bar", { opacity: 0, duration: 0.3 }, 33.96);
+          out("#s04-n3", 33.66);
+          fade("#s04-n4", 33.96, { y: 16 }, 0.45);
+          tl.to("#s04-v0-l0", { opacity: 0.35, duration: 0.3 }, 45.45); tl.to("#s04-v0-l0 .bar", { opacity: 0, duration: 0.3 }, 45.45);
+          tl.to("#s04-v0-l1", { opacity: 0.35, duration: 0.3 }, 45.45); tl.to("#s04-v0-l1 .bar", { opacity: 0, duration: 0.3 }, 45.45);
+          tl.to("#s04-v0-l2", { opacity: 0.35, duration: 0.3 }, 45.45); tl.to("#s04-v0-l2 .bar", { opacity: 0, duration: 0.3 }, 45.45);
+          tl.to("#s04-v0-l3", { opacity: 0.35, duration: 0.3 }, 45.45); tl.to("#s04-v0-l3 .bar", { opacity: 0, duration: 0.3 }, 45.45);
+          tl.to("#s04-v0-l4", { opacity: 1, duration: 0.3 }, 45.45); tl.to("#s04-v0-l4 .bar", { opacity: 1, duration: 0.3 }, 45.45);
+          tl.to("#s04-v0-l5", { opacity: 1, duration: 0.3 }, 45.45); tl.to("#s04-v0-l5 .bar", { opacity: 1, duration: 0.3 }, 45.45);
+          out("#s04-n4", 45.15);
+          fade("#s04-n5", 45.45, { y: 16 }, 0.45);
+          tl.to("#s04 > *", { opacity: 0, duration: 0.4, ease: "power2.in" }, D - 0.45);
+          window.__timelines["s04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

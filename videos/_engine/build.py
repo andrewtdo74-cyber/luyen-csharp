@@ -16,6 +16,13 @@ FFPROBE = os.environ.get("FFPROBE") or os.path.expanduser(r"~\.claude\skills\mot
 def esc(s):
     return html.escape(s, quote=False)
 
+def plain(h):
+    return html.unescape(re.sub(r"<[^>]+>", "", h))
+
+def nb(h):
+    """keep short <code> pieces on one line"""
+    return re.sub(r"(<code[^>]*>)([^<]{1,24})(</code>)", lambda m: m[1] + m[2].replace(" ", "\u00a0") + m[3], h)
+
 def escin(s):
     """esc + keyboard input marked \x01...\x02 (helpers.IN) shown in green"""
     return esc(s).replace("\x01", '<span class="kin">').replace("\x02", "</span>")
@@ -185,6 +192,7 @@ class Scene:
 
 # ---- shared pieces --------------------------------------------------------
 BASE_CSS = """
+#{s}, #{s} * {{ font-variant-ligatures: none !important; }}
 #{s} .s-k {{ position: absolute; left: 150px; top: 160px; }}
 #{s} .s-h {{ position: absolute; left: 150px; right: 110px; top: 196px; }}
 #{s} .s-code {{ white-space: pre; }}
@@ -238,12 +246,13 @@ def t_title(sc, p, L):
 #s01-right { position: absolute; left: 1040px; right: 110px; top: 300px; }
 .s01-goal { position: relative; display: flex; gap: 28px; align-items: center; padding: 26px 0; }
 .s01-goal .rule { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); transform-origin: left center; }
+.s01-goal code { font-family: var(--mono); font-size: 0.94em; }
 .s01-goal p { font-weight: 600; font-size: 36px; line-height: 1.25; }
 #s01-endrule { height: 3px; background: var(--ink); transform-origin: left center; }
 #s01-logo { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; }
 #s01-logo-row { display: flex; align-items: center; gap: 34px; font: 700 120px/1 var(--sans); }
 #s01-logo-mark { width: 170px; height: 170px; border-radius: 34px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 700 72px var(--mono); }
-#s01-extra { margin-top: 26px; }""" % (116 if len(L["title"]) <= 26 else 92))
+#s01-extra { margin-top: 26px; }""" % min(116 if len(L["title"]) <= 26 else 92, int(850 / (0.5 * max(len(w) for w in L["title"].split())))))
     goals = "".join('<div class="s01-goal" id="s01-g%d"><i class="rule"></i><div class="num y" style="padding:0">%d</div><p>%s</p></div>' % (i, i + 1, g[0]) for i, g in enumerate(p["goals"]))
     extra = '<div id="s01-extra" class="chip light"><span>%s</span></div>' % p["extra"][0] if p.get("extra") else ""
     sc.body.append("""<div id="s01-logo"><div id="s01-logo-row"><div id="s01-logo-mark">C#</div><span data-var-text="course_name">Luyện C#</span></div></div>
@@ -287,6 +296,8 @@ def t_code(sc, p, L):
     fs = fit_font(allcode, cw, p.get("maxfs", 44))
     sc.css.append(BASE_CSS.format(s=s))
     floor_y = 850 if any("note" in st or "call" in st for st in p.get("steps", [])) or p.get("ask") or sc.v.gap() else 960
+    if floor_y == 850 and has_out and side != "side":
+        floor_y = 840  # keep a gap between the console and the note below it
     top_y = 230 + (70 if p.get("heading") else 0)
     rowsmax = max([len(o) for o in outs] + [0])
     rowh = 76
@@ -296,7 +307,7 @@ def t_code(sc, p, L):
         rowh = 60 if rowsmax <= 5 else 46
     if rowh != 76:
         sc.css.append("#%s .s-out .row { min-height: %dpx; padding: 0; }" % (s, rowh))
-    avail = floor_y - top_y - 114 - ((104 + rowsmax * rowh) if has_out and side != "side" else 0)
+    avail = floor_y - top_y - 114 - ((104 + rowsmax * (84 if rowh == 76 else rowh)) if has_out and side != "side" else 0)
     fs = min(fs, max(18, int(avail / (max(len(v) for v in variants) * 1.55))))
     sc.body.append('<div class="kicker s-k" id="%s-k"><span>%s</span></div>' % (s, p.get("kicker", "")))
     if p.get("heading"):
@@ -403,7 +414,7 @@ def t_code(sc, p, L):
                 if "call" in st:
                     sc.body.append('<div class="s-call" id="%s" style="right: 150px; top: %dpx"><span>%s</span></div>' % (nid, min(bottom, 820), txt))
                 else:
-                    sc.body.append('<div class="s-note" id="%s" style="top: %dpx"><p>%s</p></div>' % (nid, min(bottom, 860), txt))
+                    sc.body.append('<div class="s-note" id="%s" style="top: %dpx"><p>%s</p></div>' % (nid, min(bottom, 882), txt))
                 sc.fade("#" + nid, t, "{ y: 16 }")
                 prev_note = "#" + nid
             else:
@@ -446,15 +457,18 @@ def t_cards(sc, p, L):
     if p.get("heading"):
         sc.body.append('<div class="h2 s-h" id="%s-h"><span>%s</span></div>' % (s, p["heading"]))
     cards = []
+    inner = (1660 - 40 * (n - 1)) / n - 60 - 44 - 8  # room for one code line in a card
     for i, c in enumerate(p["cards"]):
         ill = ""
+        longest = max([vis_len(l) for l in c.get("code") or c.get("paper") or [""]] + [1])
+        cfs = max(17, min(26 if n <= 3 else 22, int(inner / (longest * 0.602))))
         if c.get("code"):
-            ill = '<div class="ill dark">%s</div>' % "".join("<div>%s</div>" % hl(l) for l in c["code"])
+            ill = '<div class="ill dark" style="font-size: %dpx">%s</div>' % (cfs, "".join("<div>%s</div>" % hl(l) for l in c["code"]))
         elif c.get("paper"):
-            ill = '<div class="ill paper">%s</div>' % "<br>".join('<span>%s</span>' % esc(l) for l in c["paper"])
+            ill = '<div class="ill paper" style="font-size: %dpx">%s</div>' % (cfs, "<br>".join('<span>%s</span>' % esc(l) for l in c["paper"]))
         elif c.get("ill"):
             ill = '<div class="ill paper" style="font-family: var(--sans)">%s</div>' % c["ill"]
-        body = '<div class="body2" id="%s-b%d"><div class="kicker"><span>%s</span></div><p>%s</p></div>' % (s, i, c.get("bk", "Thực ra" if p.get("flip") else "Kiểm tra"), c["body"]) if c.get("body") else ""
+        body = '<div class="body2" id="%s-b%d"><div class="kicker"><span>%s</span></div><p>%s</p></div>' % (s, i, c.get("bk", "Thực ra" if p.get("flip") else "Kiểm tra"), nb(c["body"])) if c.get("body") else ""
         num = '<span class="num">%d</span>' % (i + 1) if p.get("numbers", True) else ""
         cards.append('<div class="%s-card card" id="%s-c%d"><div class="top">%s<h3>%s</h3></div>%s%s</div>' % (s, s, i, num, c["title"], ill, body))
     sc.body.append('<div id="%s-cards">%s</div>' % (s, "".join(cards)))
@@ -553,6 +567,10 @@ def t_guess(sc, p, L):
         if i > 0:
             sc.js.append('tl.to("#%s-n%d", { opacity: 1, duration: 0.01 }, %.2f);' % (s, k, T0 + i))
         sc.js.append('tl.to("#%s-n%d", { opacity: 0, duration: 0.01 }, %.2f);' % (s, k, T0 + i + 1))
+    if sc.D > T0 + glen + 2:  # explanation continues in the same scene: take the countdown away
+        sc.js.append('tl.to("#%s-cd", { opacity: 0, duration: 0.4 }, %.2f);' % (s, T0 + glen + 0.3))
+        if p.get("ask"):
+            sc.js.append('tl.to("#%s-ask", { opacity: 0, duration: 0.4 }, %.2f);' % (s, T0 + glen + 0.3))
     sc.js.append('tl.to("#%s .c-str", { opacity: 0.55, duration: 0.5, yoyo: true, repeat: %d, ease: "sine.inOut" }, %.2f);' % (s, glen * 2 - 1, T0))
 
 def t_rider(sc, p, L):
@@ -857,7 +875,7 @@ def t_exercise(sc, p, L):
     kind = p.get("kind", "console")
     sc.css.append("""#%(s)s-left { position: absolute; left: 150px; top: 170px; width: %(lw)dpx; }
 .%(s)s-req { position: relative; display: flex; gap: 26px; align-items: center; padding: 24px 0; }
-.%(s)s-req:first-of-type { margin-top: 30px; }
+.h1 + .%(s)s-req { margin-top: 26px; }
 .%(s)s-req .rule { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); transform-origin: left center; }
 .%(s)s-req p { font: 600 %(rf)dpx/1.35 var(--sans); }
 #%(s)s-end { height: 3px; background: var(--ink); transform-origin: left center; }
@@ -865,7 +883,7 @@ def t_exercise(sc, p, L):
 #%(s)s-band { position: absolute; left: 150px; right: 110px; top: 830px; display: flex; align-items: center; gap: 40px; }
 #%(s)s-sol { font: 600 30px/1.3 var(--sans); color: var(--muted); }
 #%(s)s-sol b { color: var(--ink); }""" % dict(s=s, lw=880 if ex else 1500, rx=1110, rf=p.get("rf", 34)))
-    reqs = "".join('<div class="%s-req" id="%s-r%d"><i class="rule"></i><span class="num y" style="padding: 0">%d</span><p>%s</p></div>' % (s, s, i, i + 1, r[0]) for i, r in enumerate(p["reqs"]))
+    reqs = "".join('<div class="%s-req" id="%s-r%d"><i class="rule"></i><span class="num y" style="padding: 0">%d</span><p>%s</p></div>' % (s, s, i, i + 1, nb(r[0])) for i, r in enumerate(p["reqs"]))
     sc.body.append('<div id="%s-left"><div class="kicker" id="%s-k"><span>%s</span></div><div class="h1" id="%s-h" data-var-text="exercise" style="margin-top: 14px; font-size: %dpx">%s</div>%s<div id="%s-end"></div></div>' % (s, s, p.get("kicker", "Bài tập"), s, 64 if len(L["exercise"]) < 30 else 52, L["exercise"], reqs, s))
     if ex:
         if kind == "console":
@@ -898,6 +916,12 @@ def t_exercise(sc, p, L):
 def t_summary(sc, p, L):
     s = sc.sid
     n = len(p["rows"])
+    cw, af, bf = 1240 if p.get("badge") else 1660, 44 if n <= 4 else 36, 36 if n <= 4 else 32
+    la, lb = max(len(r[0] or "") for r in p["rows"]), max(len(plain(r[1])) for r in p["rows"])
+    room = cw - 80 - 32 - min(lb * bf * 0.54, cw * 0.48)  # the key column never wraps
+    while af > 28 and la * af * 0.602 + 14 > room:
+        af -= 1
+    aw = max(min(p.get("aw", 300), int(room)), int(la * af * 0.602 + 16))
     sc.css.append(BASE_CSS.format(s=s))
     sc.css.append("""#%(s)s-card { position: absolute; left: 150px; width: %(cw)dpx; top: 230px; padding: 10px 40px; box-shadow: 14px 14px 0 var(--ink); }
 .%(s)s-row { display: flex; align-items: center; gap: 32px; padding: %(pad)dpx 0; }
@@ -913,9 +937,9 @@ def t_summary(sc, p, L):
 .%(s)s-line .kicker { flex: none; width: 210px; }
 .%(s)s-line p { font: 600 30px var(--sans); }
 .%(s)s-line.note p { font: 500 26px var(--sans); color: var(--muted); }""" % dict(
-        s=s, cw=1240 if p.get("badge") else 1660, pad=16 if n <= 4 else 10, aw=p.get("aw", 300), af=44 if n <= 4 else 36, bf=36 if n <= 4 else 32,
+        s=s, cw=cw, pad=16 if n <= 4 else 10, aw=aw, af=af, bf=bf,
         hwt=1006 - 46 * len(p.get("hw", [])) - 30))
-    rows = "".join('<div class="%s-row" id="%s-r%d"><div class="%s-a"><span>%s</span></div><p>%s</p></div>' % (s, s, i, s, esc(r[0]) if r[0] else "•", r[1]) for i, r in enumerate(p["rows"]))
+    rows = "".join('<div class="%s-row" id="%s-r%d"><div class="%s-a"><span>%s</span></div><p>%s</p></div>' % (s, s, i, s, esc(r[0]) if r[0] else "•", nb(r[1])) for i, r in enumerate(p["rows"]))
     sc.body.append('<div class="kicker s-k" id="%s-k"><span>%s</span></div>' % (s, p.get("kicker", "Tóm lại")))
     sc.body.append('<div id="%s-card" class="card">%s</div>' % (s, rows))
     if p.get("badge"):

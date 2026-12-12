@@ -1,4 +1,4 @@
-# Tiếp tục làm video bài giảng (cập nhật 2026-12-12, 10:55)
+# Tiếp tục làm video bài giảng (cập nhật 2026-12-12, 11:08)
 
 ## Tiến độ
 | Bài | Mã | Trạng thái |
@@ -13,7 +13,8 @@
 | 1.1 | t1a | Đã render (6:36), đã gắn YouTube https://youtu.be/ArFCXHEPk_g |
 | 2.1 | t2a | Đã render (7:35), chưa gắn YouTube |
 | 2.2 | t2b | Đã render (7:30), chưa gắn YouTube |
-| còn lại | xem kich-ban/DANH-SACH-BAI.md (tiếp theo: 3.1 t3a) | chưa làm |
+| 3.1 | t3a | Đã render (7:23), chưa gắn YouTube |
+| còn lại | xem kich-ban/DANH-SACH-BAI.md (tiếp theo: 3.2 t3b) | chưa làm |
 
 File MP4 không lên git (renders/). Render lại được bằng render.sh.
 

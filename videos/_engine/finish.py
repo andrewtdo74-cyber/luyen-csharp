@@ -1,13 +1,7 @@
 # -*- coding: utf-8 -*-
 """After a render: add the lesson to TIEP-TUC.md, commit and push video-src.
 usage: python finish.py <code> <m:ss> [next code]"""
-import importlib.util, os, re, subprocess, sys, datetime
-sys.stdout.reconfigure(encoding="utf-8")
-E = os.path.dirname(os.path.abspath(__file__)); H = os.path.dirname(os.path.dirname(E)); sys.path.insert(0, E)
-def spec(c):
-    s = importlib.util.spec_from_file_location("s", os.path.join(E, "specs", c + ".py")); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m.SPEC
-def num(S):
-    return ".".join(re.match(r"bai-(\d+)-(\d+)", S["dir"]).groups())
+from finish_info import *
 code, dur = sys.argv[1:3]
 nxt = sys.argv[3] if len(sys.argv) > 3 else None
 S = spec(code); p = os.path.join(H, "TIEP-TUC.md")

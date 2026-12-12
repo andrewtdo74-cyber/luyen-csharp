@@ -75,7 +75,7 @@ def table2(m, id="m", w=130, fs=56, hl_=(), idx=True):
     """2D array drawn as a grid, cell id = #idRC; row/column numbers around"""
     out = []
     if idx:
-        out.append('<div class="flex" style="gap:0">%s</div>' % "".join('<div style="width:%dpx;text-align:center;font:700 30px var(--mono);color:var(--muted)"><span>%s</span></div>' % (60 if c < 0 else w, "" if c < 0 else c) for c in range(-1, len(m[0]))))
+        out.append('<div class="flex" id="%shd" style="gap:0">%s</div>' % (id, "".join('<div style="width:%dpx;text-align:center;font:700 30px var(--mono);color:var(--muted)"><span>%s</span></div>' % (60 if c < 0 else w, "" if c < 0 else c) for c in range(-1, len(m[0])))))
     for r, row in enumerate(m):
         out.append('<div class="flex" style="gap:0" id="%sr%d">%s%s</div>' % (id, r, '<div style="width:60px;font:700 30px var(--mono);color:var(--muted)"><span>%d</span></div>' % r if idx else "", "".join(
             '<div id="%s%d%d" style="width:%dpx;height:%dpx;border:4px solid var(--ink);margin:-2px;background:%s;display:flex;align-items:center;justify-content:center;font:700 %dpx var(--mono)"><span>%s</span></div>' % (id, r, c, w, int(w * .85), "var(--accent)" if (r, c) in hl_ else "var(--paper)", fs, v) for c, v in enumerate(row))))
