@@ -166,7 +166,7 @@ a.lvi:hover{border-color:var(--accent)}
         <div class="card gcard"><h2 id="lv-title">Tiến độ level</h2><span class="s" id="lv-sub"></span><div id="lv-gauge"></div><b id="lv-text"></b><div class="bar" hidden><i id="lv-bar"></i></div></div>
       </div>
       <div class="next" id="next-card"></div>
-      <div><h2 class="h" style="margin-bottom:12px">Việc của hôm nay</h2><div class="list" id="plan"></div></div>
+      <div><h2 class="h" style="margin-bottom:12px">Việc của hôm nay</h2><div id="plan-note"></div><div class="list" id="plan"></div><p id="week-report-link" hidden style="margin:10px 0 0;font-size:14px"><a href="#stats">Xem báo cáo tuần ở trang Thống kê →</a></p></div>
       <div id="drills"></div>
     </div>
     <div class="dash-side">
@@ -235,7 +235,10 @@ td.num{text-align:right;white-space:nowrap}
   <div class="pagehead"><div><h1>Thống kê</h1><p class="muted">Toàn bộ quá trình học trên dashboard</p></div></div>
   <div class="kpis" id="kpis"></div>
   <div class="sec"><h2>Đang kẹt</h2><div id="stuck-now"></div></div>
+  <div class="sec"><h2>Báo cáo tuần</h2><div id="week-report"></div></div>
   <div class="sec"><h2>Số lần so sai</h2><div id="wrong-log"></div></div>
+  <div class="sec"><h2>Lỗi hay mắc (gom theo loại)</h2><div id="err-book"></div></div>
+  <div class="sec"><h2>Giờ học hiệu quả</h2><div id="best-hour"></div></div>
   <div class="dash-row" style="margin-top:20px"><div class="card"><div class="card-h"><h2>Cách bạn hoàn thành bài</h2><span class="chip">Bài về nhà và bài luyện</span></div><div id="howdone"></div></div><div class="card"><div class="card-h"><h2>12 tuần gần nhất</h2></div><div class="heat" id="heat"></div><p class="muted" style="font-size:13px;margin:10px 0 0">Mỗi ô là một ngày; càng đậm càng làm nhiều bài. Viền cam là hôm nay.</p></div></div>
   <div class="sec"><h2>Kỹ năng theo level</h2><div id="mastery"></div></div>
   <div class="two">
@@ -376,6 +379,7 @@ textarea.in{min-height:64px;resize:vertical}
 </style>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="box"><div class="mh"><h2 id="modal-title" style="font-size:20px"></h2><button class="iconbtn" id="modal-close" aria-label="Đóng">✕</button></div><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
+<script src="ke-hoach.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
