@@ -823,7 +823,7 @@ function renderStats() {
   const secs = Object.values(S.ex).reduce((s, x) => s + (x.timeSec || 0), 0) + Object.values(S.lt || {}).reduce((s, x) => s + (x.sec || 0), 0);
   const si = streakInfo();
   $('#kpis').innerHTML = [[done.length + Object.keys(S.lessons).length, 'bài học và bài tập đã xong'], [hwDone.length ? Math.round(indep / hwDone.length * 100) + '%' : '—', 'bài về nhà tự làm, không trợ giúp'], [si.best, 'chuỗi ngày dài nhất'], [`${Math.floor(secs / 3600)}g ${pad(Math.floor(secs % 3600 / 60))}p`, 'thời gian học thật']].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
-  renderStuckNow();
+  renderStuckNow(); renderWrong();
   // heatmap 12 tuan, bat dau thu Hai
   const t = today(), dow = (new Date().getDay() + 6) % 7, start = addDays(t, -dow - 77);
   const cells = []; for (let i = 0; i < 84; i++) { const d = addDays(start, i); const n = (S.log[d] || []).filter(x => !x.startsWith('g:')).length + (S.log[d] || []).filter(x => x.startsWith('g:')).length * .5; const l = d > t ? -1 : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3; cells.push(`<i ${l >= 0 ? `data-l="${l}"` : 'style="opacity:.25"'} class="${d === t ? 't' : ''}" title="${d}: ${Math.round(n)} việc"></i>`); }
@@ -878,6 +878,24 @@ function renderStuckNow() {
   box.innerHTML = (stuck.length ? timeTable(stuck, true) : '<p class="muted" style="margin:0">Hiện không có bài nào đang kẹt.</p>')
     + `<p class="muted" style="font-size:13px;margin:10px 0 0">${rule}</p>`
     + (top.length ? `<details class="xtra"><summary>Tốn thời gian nhất (cả bài đã xong, tính tới lúc xong) · ${top.length} bài</summary>${timeTable(top, false)}</details>` : '');
+}
+
+function renderWrong() { // so lan bam So/So lai ma ket qua sai (khong tinh o trong, khong tinh so lai cung output). Khong tru diem.
+  const box = $('#wrong-log'); if (!box) return;
+  const byDay = {}, rows = [];
+  for (const [id, st] of Object.entries(S.ex)) if (EX[id] && st.wd) {
+    for (const [d, n] of Object.entries(st.wd)) (byDay[d] ||= []).push([id, n]);
+    rows.push([id, st.wrong || 0]);
+  }
+  const t = today(), dd = s => parseD(s).toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' });
+  const lnk = id => `<a href="#${hashFor(id)}">${esc(id)} · ${esc(EX[id].title)}</a>`;
+  const sum = a => a.reduce((x, [, n]) => x + n, 0);
+  const tl = (byDay[t] || []).sort((a, b) => b[1] - a[1]);
+  const days = Object.keys(byDay).sort().reverse().slice(0, 14);
+  box.innerHTML = (tl.length ? `<p style="margin:0 0 8px"><b>Hôm nay sai ${sum(tl)} lần</b> ở ${tl.length} bài.</p><div class="scroll"><table><thead><tr><th>Bài</th><th class="num">Số lần sai hôm nay</th><th class="num">Tổng số lần sai</th><th>Trạng thái</th></tr></thead><tbody>${tl.map(([id, n]) => `<tr><td>${lnk(id)}</td><td class="num">${n}</td><td class="num">${S.ex[id].wrong || n}</td><td>${S.ex[id].status === 'done' ? '<span class="chip ok">Đã xong</span>' : '<span class="chip">Chưa xong</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted" style="margin:0">Hôm nay chưa so sai lần nào.</p>')
+    + (days.length ? `<details class="xtra"><summary>Theo ngày (14 ngày gần nhất có sai)</summary><div class="scroll"><table><thead><tr><th>Ngày</th><th class="num">Số lần sai</th><th>Bài (số lần)</th></tr></thead><tbody>${days.map(d => `<tr><td>${dd(d)}</td><td class="num">${sum(byDay[d])}</td><td>${byDay[d].sort((a, b) => b[1] - a[1]).map(([id, n]) => `${lnk(id)} (${n})`).join(', ')}</td></tr>`).join('')}</tbody></table></div></details>` : '')
+    + (rows.length ? `<details class="xtra"><summary>Theo bài (tổng số lần sai)</summary><div class="scroll"><table><thead><tr><th>Bài</th><th class="num">Tổng số lần sai</th></tr></thead><tbody>${rows.sort((a, b) => b[1] - a[1]).slice(0, 30).map(([id, n]) => `<tr><td>${lnk(id)}</td><td class="num">${n}</td></tr>`).join('')}</tbody></table></div></details>` : '')
+    + '<p class="muted" style="font-size:13px;margin:10px 0 0">Mỗi lần bấm So / So lại mà kết quả chưa đúng được tính 1 lần sai (ô output trống hoặc so lại y nguyên output cũ thì không tính). Sai không bị trừ điểm, chỉ mở lời giải mới bị trừ.</p>';
 }
 
 /* ---------- CAI DAT, NHAC NHO ---------- */
@@ -1052,7 +1070,7 @@ document.addEventListener('click', async ev => {
   if ('copyCode' in d) return copyText($('#code').value, 'Đã sao chép code');
   if ('resetCode' in d) { st.code = e.starter || ''; save(); return renderEx(); }
   if ('compare' in d && !$('#out').value.trim()) { W.cmp = null; W.cmpEmpty = true; renderEx(); $('#out')?.focus(); return; }
-  if ('compare' in d) { W.cmpEmpty = false; st.out = $('#out').value; const prevOut = W.cmp ? W.cmpOut : null; W.cmp = compareOut(st.out, e.expect); W.cmp.same = prevOut != null && prevOut === st.out; W.cmpOut = st.out; W.cmp.n = (W.cmpN = (W.cmpN || 0) + 1); W.cmp.at = new Date().toLocaleTimeString('vi-VN'); W.cmp.code = W.review ? st.reviewCode : st.code; W.cmpStale = false; if (st.status !== 'done') st.status = 'doing'; st.attempts = (st.attempts || 0) + (W.cmp.ok ? 0 : 1); save(); return renderEx(); }
+  if ('compare' in d) { W.cmpEmpty = false; st.out = $('#out').value; const prevOut = W.cmp ? W.cmpOut : null; W.cmp = compareOut(st.out, e.expect); W.cmp.same = prevOut != null && prevOut === st.out; W.cmpOut = st.out; W.cmp.n = (W.cmpN = (W.cmpN || 0) + 1); W.cmp.at = new Date().toLocaleTimeString('vi-VN'); W.cmp.code = W.review ? st.reviewCode : st.code; W.cmpStale = false; if (st.status !== 'done') st.status = 'doing'; st.attempts = (st.attempts || 0) + (W.cmp.ok ? 0 : 1); if (!W.cmp.ok && !W.cmp.same) { st.wrong = (st.wrong || 0) + 1; const wd = (st.wd ||= {}); wd[today()] = (wd[today()] || 0) + 1; } save(); return renderEx(); }
   if ('clearOut' in d) { st.out = ''; save(); renderEx(); $('#out')?.focus(); return; }
   if ('finish' in d) { if (W.review && W.cmp && !W.cmp.ok) W.reviewWrong = true; return finishEx(e); }
   if ('taskDone' in d) return finishEx(e);
@@ -1159,7 +1177,7 @@ function syncPick(m, a, b, ta, tb) {
   if (m === 'days' && !!a.met !== !!b.met) return a.met ? a : b; // ngay da dat muc tieu van giu
   if (m === 'lessons') return (b || '') < (a || '') ? b : a; // giu ngay hoc dau tien
   if (ta || tb) return tb > ta ? b : a;
-  if (m === 'ex') return ((b.lastDone || '') > (a.lastDone || '') || (b.attempts || 0) > (a.attempts || 0) || (b.timeSec || 0) > (a.timeSec || 0)) ? b : a;
+  if (m === 'ex') return ((b.lastDone || '') > (a.lastDone || '') || (b.attempts || 0) > (a.attempts || 0) || (b.timeSec || 0) > (a.timeSec || 0) || (b.wrong || 0) > (a.wrong || 0)) ? b : a;
   if (m === 'tests') return (b.attempts || []).length > (a.attempts || []).length ? b : a;
   if (m === 'lt') return (b.sec || 0) > (a.sec || 0) ? b : a;
   if (m === 'lessons') return (b || '') < (a || '') ? b : a;
