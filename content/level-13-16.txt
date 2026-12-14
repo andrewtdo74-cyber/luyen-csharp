@@ -138,20 +138,70 @@ Với việc nhập số, `int.TryParse` (Level 4) gọn hơn `try/catch`. `try/
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Đặt catch (Exception) lên trước
-```csharp
-catch (Exception) { ... }
-catch (FormatException) { ... }
-```
+:::doi catch chung đứng trước catch riêng
+try
+{
+    int n = int.Parse("abc");
+}
+[[catch (Exception)]] { Console.WriteLine("Loi chung"); }
+catch (FormatException) { Console.WriteLine("Sai dang so"); }
+LOI: A previous catch clause already catches all exceptions of this or of a super type
+---
+try
+{
+    int n = int.Parse("abc");
+}
+catch (FormatException) { Console.WriteLine("Sai dang so"); }
+[[catch (Exception)]] { Console.WriteLine("Loi chung"); }
+KQ: Sai dang so
+:::
 → **CS0160**: *A previous catch clause already catches all exceptions of this or of a super type* ("một catch phía trên đã bắt hết loại này rồi"). Đưa `catch` chung xuống cuối.
 
 ### 2. Bắt lỗi rồi im lặng
-```csharp
-catch (Exception) { }
-```
+:::doi Bắt lỗi rồi im lặng
+int tuoi = 0;
+try
+{
+    tuoi = int.Parse("hai muoi");
+}
+catch (Exception) { [[ ]] }
+Console.WriteLine($"Tuoi: {tuoi}");
+KQ: Tuoi: 0
+---
+int tuoi = 0;
+try
+{
+    tuoi = int.Parse("hai muoi");
+}
+catch (Exception) { [[Console.WriteLine("Tuoi phai la so!");]] }
+Console.WriteLine($"Tuoi: {tuoi}");
+KQ: Tuoi phai la so!
+KQ: Tuoi: 0
+:::
 Lỗi bị "nuốt", chương trình chạy tiếp với dữ liệu sai mà không ai biết. Ít nhất hãy in ra thông báo.
 
 ### 3. Dùng biến khai báo trong try ở ngoài try
+:::doi Dùng biến khai báo trong try
+try
+{
+    [[int n]] = int.Parse("5");
+}
+catch (FormatException) { Console.WriteLine("Sai dang so"); }
+Console.WriteLine(n);
+LOI: The name 'n' does not exist in the current context
+---
+[[int n = 0;]]
+try
+{
+    [[n]] = int.Parse("5");
+}
+catch (FormatException) { Console.WriteLine("Sai dang so"); }
+Console.WriteLine(n);
+KQ: 5
+:::
 `int n` khai báo **trong** `try` thì ra ngoài không dùng được (**CS0103**: *The name 'n' does not exist in the current context*). Khai báo trước `try` nếu cần dùng sau.
 
 ### 4. Bọc quá nhiều code
@@ -319,13 +369,74 @@ class Account
 Lợi ích của lỗi riêng: nơi gọi có thể `catch` **đúng** lỗi này và xử lý riêng (ví dụ gợi ý nạp tiền), tách biệt với các lỗi khác.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Viết throw mà quên new
+:::doi throw mà quên new
+try { KiemTra(-1); }
+catch (ArgumentException ex) { Console.WriteLine(ex.Message); }
+
+static void KiemTra(int tuoi)
+{
+    if (tuoi < 0) throw [[ ]]ArgumentException("Tuoi khong the am");
+}
+LOI: Non-invocable member 'ArgumentException' cannot be used like a method.
+---
+try { KiemTra(-1); }
+catch (ArgumentException ex) { Console.WriteLine(ex.Message); }
+
+static void KiemTra(int tuoi)
+{
+    if (tuoi < 0) throw [[new]] ArgumentException("Tuoi khong the am");
+}
+KQ: Tuoi khong the am
+:::
 `throw ArgumentException("...");` → lỗi. Phải **tạo** object lỗi: `throw new ArgumentException("...");`.
 
 ### 2. Ném lỗi nhưng không ai bắt
+:::doi Ném lỗi nhưng không ai bắt
+[[KiemTra(-1);]]
+Console.WriteLine("Chuong trinh chay tiep");
+
+static void KiemTra(int tuoi)
+{
+    if (tuoi < 0) throw new ArgumentException("Tuoi khong the am");
+}
+NGOAILE: ArgumentException: Tuoi khong the am
+---
+[[try { KiemTra(-1); }]]
+[[catch (ArgumentException ex) { Console.WriteLine("Loi: " + ex.Message); }]]
+Console.WriteLine("Chuong trinh chay tiep");
+
+static void KiemTra(int tuoi)
+{
+    if (tuoi < 0) throw new ArgumentException("Tuoi khong the am");
+}
+KQ: Loi: Tuoi khong the am
+KQ: Chuong trinh chay tiep
+:::
 Chương trình sập với `Unhandled exception. System.ArgumentException: Tuoi khong the am`. Đó không hẳn là sai: lỗi đã báo đúng chỗ. Nhưng ở nơi gọi, nếu muốn chương trình chạy tiếp thì bọc `try/catch`.
 
 ### 3. Quên : base(message)
+:::doi Class lỗi riêng quên : base(message)
+try { throw new TuoiAmException("Tuoi khong the am"); }
+catch (TuoiAmException ex) { Console.WriteLine(ex.Message); }
+
+class TuoiAmException : Exception
+{
+    public TuoiAmException(string message)[[ ]] { }
+}
+KQ: Exception of type 'TuoiAmException' was thrown.
+---
+try { throw new TuoiAmException("Tuoi khong the am"); }
+catch (TuoiAmException ex) { Console.WriteLine(ex.Message); }
+
+class TuoiAmException : Exception
+{
+    public TuoiAmException(string message) [[: base(message)]] { }
+}
+KQ: Tuoi khong the am
+:::
 Class lỗi riêng không chuyển `message` lên cha thì `ex.Message` chỉ là câu mặc định tiếng Anh, mất lời nhắn của bạn.
 
 ### 4. Dùng exception thay cho if bình thường
@@ -496,13 +607,51 @@ double.TryParse("8.5", NumberStyles.Float, CultureInfo.InvariantCulture, out dou
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Dùng WriteAllText khi muốn ghi thêm
+:::doi WriteAllText xóa mất dữ liệu cũ
+@@ File.Delete("viec.txt");
+File.WriteAllText("viec.txt", "Mua sua\n");
+File.[[WriteAllText]]("viec.txt", "Giat do\n");
+Console.Write(File.ReadAllText("viec.txt"));
+KQ: Giat do
+---
+@@ File.Delete("viec.txt");
+File.WriteAllText("viec.txt", "Mua sua\n");
+File.[[AppendAllText]]("viec.txt", "Giat do\n");
+Console.Write(File.ReadAllText("viec.txt"));
+KQ: Mua sua
+KQ: Giat do
+:::
 Mỗi lần ghi lại mất dữ liệu cũ. Muốn giữ thì dùng `AppendAllText`, hoặc đọc hết vào List, thêm, rồi ghi lại cả List.
 
 ### 2. Đọc file chưa tồn tại
+:::doi Đọc file chưa có (lần chạy đầu tiên)
+@@ File.Delete("viec.txt");
+string noiDung = File.ReadAllText("viec.txt");
+Console.WriteLine(noiDung);
+NGOAILE: FileNotFoundException
+---
+@@ File.Delete("viec.txt");
+[[if (File.Exists("viec.txt"))]]
+    Console.WriteLine(File.ReadAllText("viec.txt"));
+[[else]]
+    [[Console.WriteLine("Chua co file, bat dau danh sach moi");]]
+KQ: Chua co file, bat dau danh sach moi
+:::
 `FileNotFoundException`. Luôn kiểm tra `File.Exists` ở lần chạy đầu tiên.
 
 ### 3. Dấu \ trong đường dẫn Windows
+:::doi Dấu \ trong đường dẫn Windows
+string duong = "D:[[\n]]ew[[\d]]ata.txt";
+Console.WriteLine(duong);
+LOI: Unrecognized escape sequence
+---
+string duong = [[@]]"D:\new\data.txt";
+Console.WriteLine(duong);
+KQ: D:\new\data.txt
+:::
 `"D:\new\data.txt"` bị hiểu `\n` là xuống dòng (Level 1). Viết `@"D:\new\data.txt"` hoặc `"D:\\new\\data.txt"`.
 
 ### 4. Không tìm thấy file vừa tạo
@@ -657,16 +806,86 @@ Vì vậy class muốn lưu JSON nên viết toàn bằng **auto-property** `{ g
 Chữ tiếng Việt có dấu sẽ được ghi dạng mã, ví dụ `"Ánh"` thành `"Ánh"`. Khi Deserialize lại thì vẫn ra đúng `"Ánh"`, bạn không cần lo.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên using System.Text.Json
+:::doi Thiếu using System.Text.Json
+[[ ]]
+string json = JsonSerializer.Serialize(new Contact());
+Console.WriteLine(json);
+
+class Contact { public string Ten { get; set; } = "An"; }
+LOI: The name 'JsonSerializer' does not exist in the current context
+---
+[[using System.Text.Json;]]
+string json = JsonSerializer.Serialize(new Contact());
+Console.WriteLine(json);
+
+class Contact { public string Ten { get; set; } = "An"; }
+KQ: {"Ten":"An"}
+:::
 `JsonSerializer` bị gạch đỏ: **CS0103**: *The name 'JsonSerializer' does not exist in the current context*. Thêm `using` ở đầu file, hoặc **Alt + Enter** để Rider tự thêm.
 
 ### 2. Property thiếu set, hoặc là field
+:::doi Dùng field thay cho property
+@@ using System.Text.Json;
+string json = JsonSerializer.Serialize(new Contact());
+Console.WriteLine(json);
+
+class Contact { public string Ten[[ = "An";]] }
+KQ: {}
+---
+@@ using System.Text.Json;
+string json = JsonSerializer.Serialize(new Contact());
+Console.WriteLine(json);
+
+class Contact { public string Ten [[{ get; set; }]] = "An"; }
+KQ: {"Ten":"An"}
+:::
 Lưu thì có, nhưng nạp lại thì giá trị trống, hoặc không lưu gì cả. Dùng `{ get; set; }`.
 
 ### 3. JSON hỏng
+:::doi File JSON bị sửa hỏng (thiếu dấu ngoặc kép)
+@@ using System.Text.Json;
+string json = "{ \"Ten\": An }";
+var c = JsonSerializer.Deserialize<Contact>(json);
+Console.WriteLine(c.Ten);
+
+class Contact { public string Ten { get; set; } = ""; }
+NGOAILE: JsonException
+---
+@@ using System.Text.Json;
+string json = "{ \"Ten\": An }";
+[[try]]
+{
+    var c = JsonSerializer.Deserialize<Contact>(json);
+    Console.WriteLine(c.Ten);
+}
+[[catch (JsonException)]] { Console.WriteLine("File JSON bi hong"); }
+
+class Contact { public string Ten { get; set; } = ""; }
+KQ: File JSON bi hong
+:::
 Sửa tay file `.json` mà quên dấu phẩy hay ngoặc → khi Deserialize: `JsonException: ... is an invalid start of a value` hoặc tương tự. Bọc phần đọc trong `try/catch (JsonException)`.
 
 ### 4. Deserialize sai kiểu
+:::doi File là danh sách nhưng đọc thành một object
+@@ using System.Text.Json;
+string json = "[{\"Ten\":\"An\"},{\"Ten\":\"Binh\"}]";
+var ds = JsonSerializer.Deserialize<[[Contact]]>(json);
+Console.WriteLine(ds.Ten);
+
+class Contact { public string Ten { get; set; } = ""; }
+NGOAILE: JsonException
+---
+@@ using System.Text.Json;
+string json = "[{\"Ten\":\"An\"},{\"Ten\":\"Binh\"}]";
+var ds = JsonSerializer.Deserialize<[[List<Contact>]]>(json);
+Console.WriteLine(ds.Count);
+
+class Contact { public string Ten { get; set; } = ""; }
+KQ: 2
+:::
 File chứa danh sách `[ ... ]` nhưng gọi `Deserialize<Contact>` (một object) → `JsonException`. Kiểu trong `< >` phải khớp với nội dung file.
 
 ## Tóm tắt bài học
@@ -1156,16 +1375,56 @@ nums.ForEach(n => Console.Write(n + ";"));   // 5;8;
 Đọc `n => n > 3` là "với mỗi `n`, điều kiện là `n > 3`". Bài sau (LINQ) dùng kiểu viết này liên tục.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Kiểu trả về không khớp
+:::doi Kết quả int cất vào string
+Func<int, int> f = x => x * 2;
+[[string]] z = f(2);
+Console.WriteLine(z);
+LOI: Cannot implicitly convert type 'int' to 'string'
+---
+Func<int, int> f = x => x * 2;
+[[int]] z = f(2);
+Console.WriteLine(z);
+KQ: 4
+:::
 `Func<int, int> f = x => x * 2; string z = f(2);` → **CS0029**: *Cannot implicitly convert type 'int' to 'string'*. Hàm trả `int`, không gán vào `string` được.
 
 ### 2. Nhầm thứ tự trong Func
+:::doi Muốn "nhận int, trả bool"
+Func<[[bool, int]]> laChan = x => x % 2 == 0;
+Console.WriteLine(laChan(4));
+LOI: Operator '%' cannot be applied to operands of type 'bool' and 'int'
+---
+Func<[[int, bool]]> laChan = x => x % 2 == 0;
+Console.WriteLine(laChan(4));
+KQ: True
+:::
 `Func<bool, int>` là "nhận bool, trả int", **không phải** "nhận int, trả bool". Nhớ: kiểu **cuối cùng** là kiểu trả về.
 
 ### 3. Dùng Action cho hàm có kết quả
+:::doi Action cho hàm có kết quả
+[[Action]] a = () => 5;
+Console.WriteLine(a());
+LOI: Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement
+---
+[[Func<int>]] a = () => 5;
+Console.WriteLine(a());
+KQ: 5
+:::
 `Action a = () => 5;` → **CS0201**: *Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement* ("5 đứng một mình không phải là một lệnh"). Có kết quả thì dùng `Func<int>`.
 
 ### 4. Quên ngoặc khi có 2 tham số
+:::doi Hai tham số không có ngoặc
+Func<int, int, int> cong = [[a, b]] => a + b;
+Console.WriteLine(cong(2, 3));
+LOI: Syntax error, ',' expected
+---
+Func<int, int, int> cong = [[(a, b)]] => a + b;
+Console.WriteLine(cong(2, 3));
+KQ: 5
+:::
 `a, b => a + b` sai. Viết `(a, b) => a + b`.
 
 ## Tóm tắt bài học
@@ -1342,23 +1601,76 @@ class Product
 | `ToList()` | chốt kết quả thành List | |
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. First không tìm thấy
+:::doi First không tìm thấy
+var scores = new List<int> { 7, 9, 4 };
+Console.WriteLine(scores.[[First]](s => s > 100));
+NGOAILE: InvalidOperationException: Sequence contains no matching element
+---
+var scores = new List<int> { 7, 9, 4 };
+Console.WriteLine(scores.[[FirstOrDefault]](s => s > 100));
+KQ: 0
+:::
 `scores.First(s => s > 100)` → khi chạy:
-```text
-System.InvalidOperationException: Sequence contains no matching element
-```
 "Dãy không có phần tử nào thỏa". Dùng `FirstOrDefault`, hoặc kiểm tra trước bằng `Any`.
 
 ### 2. Average/Max trên danh sách rỗng
+:::doi Average trên danh sách rỗng
+var scores = new List<int>();
+Console.WriteLine(scores.Average());
+NGOAILE: InvalidOperationException: Sequence contains no elements
+---
+var scores = new List<int>();
+[[if (scores.Any())]]
+    Console.WriteLine(scores.Average());
+[[else]]
+    [[Console.WriteLine("Chua co diem nao");]]
+KQ: Chua co diem nao
+:::
 `new List<int>().Average()` → `InvalidOperationException: Sequence contains no elements` ("dãy rỗng"). Kiểm tra `Any()` hoặc `Count > 0` trước.
 
 ### 3. Quên ToList rồi gọi Add
+:::doi Gọi Add trên kết quả LINQ
+var scores = new List<int> { 7, 9, 4 };
+var h = scores.Where(s => s > 5)[[ ]];
+h.Add(3);
+Console.WriteLine(string.Join(" ", h));
+LOI: 'IEnumerable<int>' does not contain a definition for 'Add'
+---
+var scores = new List<int> { 7, 9, 4 };
+var h = scores.Where(s => s > 5)[[.ToList()]];
+h.Add(3);
+Console.WriteLine(string.Join(" ", h));
+KQ: 7 9 3
+:::
 `var h = scores.Where(...); h.Add(3);` → **CS1061**: *'IEnumerable<int>' does not contain a definition for 'Add'*. Kết quả LINQ chưa phải List; thêm `.ToList()`.
 
 ### 4. In thẳng kết quả LINQ
+:::doi In thẳng kết quả LINQ
+var scores = new List<int> { 7, 9, 4 };
+Console.WriteLine([[scores.Where(s => s > 5)]]);
+KQ: System.Linq.Enumerable+WhereListIterator`1[System.Int32]
+---
+var scores = new List<int> { 7, 9, 4 };
+Console.WriteLine([[string.Join(" ", scores.Where(s => s > 5))]]);
+KQ: 7 9
+:::
 `Console.WriteLine(scores.Where(s => s > 5));` in ra một dòng khó hiểu kiểu `System.Linq...`. Dùng `string.Join(" ", ...)`.
 
 ### 5. Nghĩ LINQ sửa danh sách gốc
+:::doi Tưởng OrderBy sắp xếp danh sách gốc
+var scores = new List<int> { 7, 9, 4 };
+[[scores.OrderBy(s => s);]]
+Console.WriteLine(string.Join(" ", scores));
+KQ: 7 9 4
+---
+var scores = new List<int> { 7, 9, 4 };
+[[scores = scores.OrderBy(s => s).ToList();]]
+Console.WriteLine(string.Join(" ", scores));
+KQ: 4 7 9
+:::
 `scores.OrderBy(s => s)` **không** sắp xếp `scores`, nó tạo kết quả **mới**. (Khác với `scores.Sort()` ở Level 10.)
 
 ## Tóm tắt bài học
@@ -1488,17 +1800,54 @@ Console.WriteLine(string.Join(" ", snap));    // ?
 Quy tắc đơn giản cho người mới: **gán kết quả LINQ vào biến thì thêm `.ToList()`**.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Tưởng g là một phần tử
+:::doi In thẳng cả nhóm g
+var words = new List<string> { "an", "em", "nha" };
+foreach (var g in words.GroupBy(w => w.Length))
+    Console.WriteLine([[g]]);
+KQ: System.Linq.Grouping`2[System.Int32,System.String]
+KQ: System.Linq.Grouping`2[System.Int32,System.String]
+---
+var words = new List<string> { "an", "em", "nha" };
+foreach (var g in words.GroupBy(w => w.Length))
+    Console.WriteLine([[$"{g.Key} chu: {string.Join(", ", g)}"]]);
+KQ: 2 chu: an, em
+KQ: 3 chu: nha
+:::
 `g` là **cả nhóm**. In `Console.WriteLine(g)` ra dòng khó hiểu. Dùng `g.Key`, `g.Count()`, hoặc `string.Join(", ", g)`.
 
 ### 2. Kết quả "tự thay đổi"
+:::doi Kết quả "tự thay đổi" (thực thi trễ)
+var list = new List<int> { 1, 2, 3 };
+var q = list.Where(x => x > 1)[[ ]];
+list.Add(5);
+Console.WriteLine(string.Join(" ", q));
+KQ: 2 3 5
+---
+var list = new List<int> { 1, 2, 3 };
+var q = list.Where(x => x > 1)[[.ToList()]];
+list.Add(5);
+Console.WriteLine(string.Join(" ", q));
+KQ: 2 3
+:::
 Gán `var q = list.Where(...)`, sửa `list`, rồi bất ngờ vì `q` khác đi. Đó là thực thi trễ. Thêm `.ToList()` nếu muốn giữ nguyên.
 
 ### 3. Sửa danh sách trong lúc duyệt kết quả LINQ chưa chốt
-```csharp
-foreach (var x in list.Where(x => x > 1))
+:::doi Thêm vào list khi đang duyệt kết quả LINQ
+var list = new List<int> { 1, 2, 3 };
+foreach (var x in list.Where(y => y > 1)[[ ]])
     list.Add(x);
-```
+Console.WriteLine(string.Join(" ", list));
+NGOAILE: InvalidOperationException: Collection was modified
+---
+var list = new List<int> { 1, 2, 3 };
+foreach (var x in list.Where(y => y > 1)[[.ToList()]])
+    list.Add(x);
+Console.WriteLine(string.Join(" ", list));
+KQ: 1 2 3 2 3
+:::
 → `InvalidOperationException: Collection was modified` (giống Level 10). Viết `list.Where(...).ToList()` để duyệt trên bản chụp.
 
 ## Tóm tắt bài học
@@ -1960,16 +2309,79 @@ Console.WriteLine(c.X);   // 9
 Khi nào dùng struct? Cho dữ liệu **nhỏ, đơn giản**, như tọa độ (X, Y), màu (R, G, B). Còn lại (và khi không chắc) cứ dùng `class`.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Gán số trực tiếp cho enum
+:::doi Gán số thẳng cho enum
+OrderStatus o = [[1]];
+Console.WriteLine(o);
+
+enum OrderStatus { Pending, Shipping, Done }
+LOI: Cannot implicitly convert type 'int' to 'OrderStatus'
+---
+OrderStatus o = [[OrderStatus.Shipping]];
+Console.WriteLine(o);
+
+enum OrderStatus { Pending, Shipping, Done }
+KQ: Shipping
+:::
 `OrderStatus o = 1;` → **CS0266**: *Cannot implicitly convert type 'int' to 'OrderStatus'. An explicit conversion exists (are you missing a cast?)*. Viết `OrderStatus.Shipping`, hoặc ép kiểu `(OrderStatus)1`.
 
 ### 2. Tưởng sửa struct bản sao sẽ đổi bản gốc
+:::doi Gán b = a rồi sửa b
+NHAN: struct (b là bản riêng) | class (a và b là một)
+var a = new Diem { X = 1 };
+var b = a;
+b.X = 5;
+Console.WriteLine(a.X);
+
+[[struct]] Diem { public int X; }
+KQ: 1
+---
+var a = new Diem { X = 1 };
+var b = a;
+b.X = 5;
+Console.WriteLine(a.X);
+
+[[class]] Diem { public int X; }
+KQ: 5
+:::
 Như ví dụ `a`, `b` ở trên. Với struct, `b = a` tạo bản riêng.
 
 ### 3. Tưởng gán class tạo object mới
+:::doi Tưởng gán class là tạo object mới
+var c = new Meo { Ten = "Mun" };
+var d = [[c]];
+d.Ten = "Bong";
+Console.WriteLine(c.Ten);
+
+class Meo { public string Ten = ""; }
+KQ: Bong
+---
+var c = new Meo { Ten = "Mun" };
+var d = [[new Meo { Ten = c.Ten }]];
+d.Ten = "Bong";
+Console.WriteLine(c.Ten);
+
+class Meo { public string Ten = ""; }
+KQ: Mun
+:::
 `var d = c;` không tạo object mới. Muốn bản riêng phải `new` rồi chép từng giá trị.
 
 ### 4. Dùng enum mà vẫn so với chuỗi
+:::doi So enum với chuỗi
+OrderStatus s = OrderStatus.Shipping;
+if (s == [["Shipping"]]) Console.WriteLine("Dang giao");
+
+enum OrderStatus { Pending, Shipping, Done }
+LOI: Operator '==' cannot be applied to operands of type 'OrderStatus' and 'string'
+---
+OrderStatus s = OrderStatus.Shipping;
+if (s == [[OrderStatus.Shipping]]) Console.WriteLine("Dang giao");
+
+enum OrderStatus { Pending, Shipping, Done }
+KQ: Dang giao
+:::
 `s == "Shipping"` → **CS0019**: *Operator '==' cannot be applied to operands of type 'OrderStatus' and 'string'* ("không so sánh enum với chuỗi được"). So với `OrderStatus.Shipping`.
 
 ## Tóm tắt bài học
@@ -2121,13 +2533,62 @@ Console.WriteLine(Max(new[] { "an", "chi", "binh" })); // chi
 - `int`, `double`, `string` đều có sẵn `IComparable`.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Gán property của record
+:::doi Gán property của record
+var p = new Product("But", 5);
+[[p.Price = 1;]]
+Console.WriteLine(p);
+
+record Product(string Name, decimal Price);
+LOI: Init-only property or indexer 'Product.Price' can only be assigned in an object initializer
+---
+var p = new Product("But", 5);
+[[var p2 = p with { Price = 1 };]]
+Console.WriteLine(p2);
+
+record Product(string Name, decimal Price);
+KQ: Product { Name = But, Price = 1 }
+:::
 `p.Price = 1;` → **CS8852**: *Init-only property or indexer 'Product.Price' can only be assigned in an object initializer…* ("chỉ gán được lúc tạo"). Dùng `p with { Price = 1 }`.
 
 ### 2. Dùng phép toán với T
+:::doi So sánh hai giá trị kiểu T
+Console.WriteLine(Lon(3, 7));
+
+static T Lon<T>(T a, T b)[[ ]]
+{
+    return [[a > b]] ? a : b;
+}
+LOI: Operator '>' cannot be applied to operands of type 'T' and 'T'
+---
+Console.WriteLine(Lon(3, 7));
+
+static T Lon<T>(T a, T b) [[where T : IComparable<T>]]
+{
+    return [[a.CompareTo(b) > 0]] ? a : b;
+}
+KQ: 7
+:::
 `a + b`, `a > b` với `T` → lỗi CS0019. Thêm `where` phù hợp, hoặc dùng method của interface.
 
 ### 3. Tưởng == so sánh dữ liệu với class
+:::doi == với class và với record
+Console.WriteLine(new Diem(1, 2) == new Diem(1, 2));
+
+[[class]] Diem
+{
+    public int X, Y;
+    public Diem(int x, int y) { X = x; Y = y; }
+}
+KQ: False
+---
+Console.WriteLine(new Diem(1, 2) == new Diem(1, 2));
+
+[[record]] Diem(int X, int Y);
+KQ: True
+:::
 Hai object `class` cùng dữ liệu vẫn `==` ra `False`. Muốn so dữ liệu thì dùng `record`.
 
 ## Tóm tắt bài học
@@ -2277,20 +2738,86 @@ string ship = order switch
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Gọi thẳng property trên biến có thể null
+:::doi Gọi .Length trên biến có thể null
+string? nickname = null;
+Console.WriteLine(nickname[[.]]Length);
+VANG: Dereference of a possibly null reference
+NGOAILE: NullReferenceException
+---
+string? nickname = null;
+Console.WriteLine(nickname[[?.]]Length [[?? 0]]);
+KQ: 0
+:::
 `nickname.Length` với `string? nickname` → Rider cảnh báo **CS8602**: *Dereference of a possibly null reference* ("dùng một thứ có thể null"). Khi chạy mà đúng là null thì sập `NullReferenceException`. Dùng `?.` và `??`, hoặc kiểm tra `if (nickname is not null)`.
 
 ### 2. Thứ tự nhánh switch sai
+:::doi Điều kiện lỏng đứng trên
+int diem = 95;
+string xl = diem switch
+{
+    [[>= 80 => "Gioi",]]
+    >= 90 => "Xuat sac",
+    _ => "Kha"
+};
+Console.WriteLine(xl);
+LOI: The pattern is unreachable. It has already been handled by a previous arm of the switch expression
+---
+int diem = 95;
+string xl = diem switch
+{
+    >= 90 => "Xuat sac",
+    [[>= 80 => "Gioi",]]
+    _ => "Kha"
+};
+Console.WriteLine(xl);
+KQ: Xuat sac
+:::
 ```csharp
 >= 80 => "Gioi",
 >= 90 => "Xuat sac",   // khong bao gio toi duoc
 ```
-Điểm 95 cũng rơi vào `>= 80` trước. Đặt điều kiện **chặt hơn lên trên**. (Rider thường báo nhánh dưới là thừa.)
+Điểm 95 cũng rơi vào `>= 80` trước. Đặt điều kiện **chặt hơn lên trên**. (Rider báo đỏ `The pattern is unreachable`: "nhánh này không bao giờ tới được".)
 
 ### 3. Quên nhánh _
+:::doi Thiếu nhánh _
+int diem = 30;
+string xl = diem switch
+{
+    >= 90 => "Xuat sac",
+    >= 50 => "Dat"[[ ]]
+};
+Console.WriteLine(xl);
+VANG: The switch expression does not handle all possible values
+NGOAILE: SwitchExpressionException
+---
+int diem = 30;
+string xl = diem switch
+{
+    >= 90 => "Xuat sac",
+    >= 50 => "Dat",
+    [[_ => "Chua dat"]]
+};
+Console.WriteLine(xl);
+KQ: Chua dat
+:::
 Thiếu `_ =>` thì Rider cảnh báo **CS8509** (switch chưa phủ hết trường hợp), và nếu giá trị không khớp nhánh nào thì chương trình sập khi chạy.
 
 ### 4. Lạm dụng dấu !
+:::doi Dấu ! khi biến thật sự là null
+string? nickname = null;
+Console.WriteLine(nickname[[!]].Length);
+NGOAILE: NullReferenceException
+---
+string? nickname = null;
+[[if (nickname is not null)]]
+    Console.WriteLine(nickname.Length);
+[[else]]
+    [[Console.WriteLine("Chua co biet danh");]]
+KQ: Chua co biet danh
+:::
 `nickname!.Length` bảo Rider "tin tôi, không null đâu". Nếu thực tế là null thì vẫn sập. Chỉ dùng `!` khi **chắc chắn**.
 
 ## Tóm tắt bài học
@@ -2645,20 +3172,94 @@ Cả hai bắt đầu gần như cùng lúc. Bánh mì (200ms) xong trước cà
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Dùng await trong hàm không có async
+:::doi await trong hàm không có async
+Console.WriteLine(Get());
+
+static [[int]] Get()
+{
+    await Task.Delay(100);
+    return 5;
+}
+LOI: The 'await' operator can only be used within an async method
+---
+Console.WriteLine([[await]] GetAsync());
+
+static [[async Task<int>]] GetAsync()
+{
+    await Task.Delay(100);
+    return 5;
+}
+KQ: 5
+:::
 → **CS4033**: *The 'await' operator can only be used within an async method* ("await chỉ dùng trong hàm async"). Thêm `async` và đổi kiểu trả về thành `Task`.
 
 ### 2. Quên await, dùng Task như kết quả
-```csharp
-var x = GetAsync();   // x la Task<int>, chua phai so
+:::doi Dùng Task như con số
+var x = [[GetAsync()]];
 int n = x + 1;
-```
+Console.WriteLine(n);
+
+static async Task<int> GetAsync() { await Task.Delay(100); return 5; }
+LOI: Operator '+' cannot be applied to operands of type 'Task<int>' and 'int'
+---
+int n = [[await GetAsync()]] + 1;
+Console.WriteLine(n);
+
+static async Task<int> GetAsync() { await Task.Delay(100); return 5; }
+KQ: 6
+:::
 → **CS0019**: *Operator '+' cannot be applied to operands of type 'Task<int>' and 'int'*. Viết `int n = await GetAsync() + 1;`.
 
 ### 3. Hàm async mà không có await
+:::doi Hàm async mà không có await
+Console.WriteLine(await TinhAsync());
+
+static async Task<int> TinhAsync()
+{
+    [[ ]]
+    return 5;
+}
+VANG: This async method lacks 'await' operators and will run synchronously
+KQ: 5
+---
+Console.WriteLine(await TinhAsync());
+
+static async Task<int> TinhAsync()
+{
+    [[await Task.Delay(100);]]
+    return 5;
+}
+KQ: 5
+:::
 Rider cảnh báo **CS1998**: *This async method lacks 'await' operators and will run synchronously* ("hàm async này không chờ gì cả"). Bỏ `async` hoặc thêm `await` cho đúng chỗ.
 
 ### 4. Quên chờ, chương trình kết thúc sớm
+:::doi Quên chờ, chương trình kết thúc sớm
+Console.WriteLine("1");
+[[WorkAsync();]]
+
+static async Task WorkAsync()
+{
+    await Task.Delay(300);
+    Console.WriteLine("4");
+}
+VANG: Because this call is not awaited
+KQ: 1
+---
+Console.WriteLine("1");
+[[await]] WorkAsync();
+
+static async Task WorkAsync()
+{
+    await Task.Delay(300);
+    Console.WriteLine("4");
+}
+KQ: 1
+KQ: 4
+:::
 Gọi `WorkAsync();` mà không `await` ở cuối code chính → chương trình có thể kết thúc trước khi in `4`.
 
 ### 5. await từng việc khi có thể chạy cùng lúc
@@ -2810,16 +3411,113 @@ class NhietKe
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Phát event từ bên ngoài class
+:::doi Phát event từ bên ngoài class
+var door = new Door();
+door.Opened += () => Console.WriteLine("Den bat");
+[[door.Opened();]]
+
+class Door
+{
+    public event Action? Opened;
+    public void Open() { Console.WriteLine("Cua mo"); Opened?.Invoke(); }
+}
+LOI: The event 'Door.Opened' can only appear on the left hand side of += or -=
+---
+var door = new Door();
+door.Opened += () => Console.WriteLine("Den bat");
+[[door.Open();]]
+
+class Door
+{
+    public event Action? Opened;
+    public void Open() { Console.WriteLine("Cua mo"); Opened?.Invoke(); }
+}
+KQ: Cua mo
+KQ: Den bat
+:::
 `door.Opened();` (ở code chính) → **CS0070**: *The event 'Door.Opened' can only appear on the left hand side of += or -= (except when used from within the type 'Door')* ("bên ngoài chỉ được += hoặc -="). Chỉ class `Door` mới được phát. Bên ngoài gọi `door.Open()`.
 
 ### 2. Dùng = thay cho +=
+:::doi Dùng = thay cho +=
+var door = new Door();
+door.Opened [[=]] () => Console.WriteLine("Den bat");
+door.Open();
+
+class Door
+{
+    public event Action? Opened;
+    public void Open() { Console.WriteLine("Cua mo"); Opened?.Invoke(); }
+}
+LOI: The event 'Door.Opened' can only appear on the left hand side of += or -=
+---
+var door = new Door();
+door.Opened [[+=]] () => Console.WriteLine("Den bat");
+door.Open();
+
+class Door
+{
+    public event Action? Opened;
+    public void Open() { Console.WriteLine("Cua mo"); Opened?.Invoke(); }
+}
+KQ: Cua mo
+KQ: Den bat
+:::
 `door.Opened = ...` cũng bị CS0070. Event chỉ cho **thêm** hoặc **bớt** người nghe, không cho gán đè (tránh xóa mất người nghe khác).
 
 ### 3. Quên ?. khi phát
+:::doi Phát event khi chưa ai đăng ký
+new Door().Open();
+
+class Door
+{
+    public event Action? Opened;
+    public void Open() { Console.WriteLine("Cua mo"); Opened[[.]]Invoke(); }
+}
+KQ: Cua mo
+NGOAILE: NullReferenceException
+---
+new Door().Open();
+
+class Door
+{
+    public event Action? Opened;
+    public void Open() { Console.WriteLine("Cua mo"); Opened[[?.]]Invoke(); }
+}
+KQ: Cua mo
+:::
 `Opened.Invoke();` khi chưa ai đăng ký → `NullReferenceException`. Luôn viết `Opened?.Invoke()`.
 
 ### 4. Hủy bằng lambda viết lại
+:::doi Hủy bằng một lambda viết lại
+var door = new Door();
+door.Opened += () => Console.WriteLine("Den bat");
+door.Opened -= [[() => Console.WriteLine("Den bat")]];
+door.Open();
+
+class Door
+{
+    public event Action? Opened;
+    public void Open() { Console.WriteLine("Cua mo"); Opened?.Invoke(); }
+}
+KQ: Cua mo
+KQ: Den bat
+---
+var door = new Door();
+[[Action batDen = () => Console.WriteLine("Den bat");]]
+door.Opened += [[batDen]];
+door.Opened -= [[batDen]];
+door.Open();
+
+class Door
+{
+    public event Action? Opened;
+    public void Open() { Console.WriteLine("Cua mo"); Opened?.Invoke(); }
+}
+KQ: Cua mo
+:::
 `door.Opened -= () => Console.WriteLine("Den bat");` **không** hủy được, vì đó là một lambda **mới**, khác lambda lúc đăng ký. Phải lưu vào biến như phần 4.
 
 ## Tóm tắt bài học
@@ -2993,13 +3691,45 @@ Với mỗi chức năng, chuẩn bị **3 tình huống**:
 Chạy đủ cả 3 và đối chiếu với kết quả mẫu của bài tập. Sau đó **thoát, chạy lại**, chọn xem sách để chắc chắn dữ liệu đã được lưu.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên break trong case
+:::doi Quên break trong case
+string chon = "1";
+switch (chon)
+{
+    case "1": Console.WriteLine("Them viec");[[ ]]
+    case "0": Console.WriteLine("Tam biet"); break;
+}
+LOI: Control cannot fall through from one case label ('case "1":') to another
+---
+string chon = "1";
+switch (chon)
+{
+    case "1": Console.WriteLine("Them viec"); [[break;]]
+    case "0": Console.WriteLine("Tam biet"); break;
+}
+KQ: Them viec
+:::
 → **CS0163**: *Control cannot fall through from one case label ('case "1":') to another* (Level 5). Mỗi `case` kết thúc bằng `break;`.
 
 ### 2. Dữ liệu không được lưu
 Thoát bằng nút **Stop** đỏ của Rider thay vì chọn `0` → dòng lưu file không chạy. Luôn thoát bằng menu. (Hoặc lưu ngay sau mỗi lần thêm/sửa.)
 
 ### 3. Lần chạy đầu bị lỗi đọc file
+:::doi Đọc file ở lần chạy đầu tiên
+@@ File.Delete("danhba.txt");
+var ds = File.ReadAllLines("danhba.txt").ToList();
+Console.WriteLine($"Co {ds.Count} lien he");
+NGOAILE: FileNotFoundException
+---
+@@ File.Delete("danhba.txt");
+var ds = [[File.Exists("danhba.txt")]]
+    ? File.ReadAllLines("danhba.txt").ToList()
+    : [[new List<string>()]];
+Console.WriteLine($"Co {ds.Count} lien he");
+KQ: Co 0 lien he
+:::
 Chưa có file mà gọi `File.ReadAllLines` → `FileNotFoundException`. Luôn kiểm tra `File.Exists` như hàm `Load()`.
 
 ### 4. Viết hết rồi mới chạy

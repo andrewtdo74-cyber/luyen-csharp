@@ -68,7 +68,7 @@ def check(job):
     want = [x.rstrip() for x in d["kq"] if not x.startswith("...")]
     if d["lap"]:  # doc du so dong can so roi dung chuong trinh
         p = subprocess.Popen(["dotnet", os.path.join(wd, "bin/Debug/net8.0/p.dll")], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                             stderr=subprocess.DEVNULL, text=True, env=ENV)
+                             stderr=subprocess.DEVNULL, text=True, env=ENV, cwd=wd)
         p.stdin.write("\n".join(d["inp"]) + "\n"); p.stdin.flush()
         got = [p.stdout.readline().rstrip() for _ in want]
         try: p.wait(timeout=3); bad.append("mong doi chay mai nhung da dung")
@@ -77,7 +77,7 @@ def check(job):
         return tag, bad
     try:
         p = subprocess.run(["dotnet", os.path.join(wd, "bin/Debug/net8.0/p.dll")], input="\n".join(d["inp"]) + "\n",
-                           capture_output=True, text=True, timeout=4, env=ENV)
+                           capture_output=True, text=True, timeout=4, env=ENV, cwd=wd)
         out, err, timed = p.stdout, p.stderr, False
     except subprocess.TimeoutExpired as e:
         out = (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""); err = ""; timed = True
