@@ -343,8 +343,9 @@ function renderToday() {
   $('#today-banner').innerHTML = t.available ? `<div class="notice row" style="justify-content:space-between"><span><b>Kiểm tra tháng ${esc(t.label)}</b> — ${esc(t.msg)}</span><a class="btn small" href="#test">${t.attempt ? 'Xem kết quả' : 'Bắt đầu'}</a></div>` : '';
   const na = nextAction(), sel = $('#next-card');
   const started = Object.keys(S.ex).length || Object.keys(S.lessons).length;
-  if (!na) sel.innerHTML = `<span class="lbl">Hôm nay</span><h1>Đã làm hết bài hiện có</h1><p>Hãy ôn lại các bài có trợ giúp ở tab Thống kê, hoặc nhắn Claude để thêm bài cho mục bạn thấy còn yếu.</p>`;
-  else sel.innerHTML = `<span class="lbl">${na.bonus ? 'Đã đạt mục tiêu · học thêm nếu còn sức' : started ? 'Việc tiếp theo' : 'Bắt đầu từ đây'}</span><h1>${esc(na.title)}</h1><p>${esc(na.tag)} · ${esc(na.sub)}</p><a class="btn" href="${na.href}">${na.bonus ? 'Học thêm' : started ? 'Tiếp tục' : 'Bắt đầu học'}</a>`;
+  const ic = '<span class="nx-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></span>';
+  if (!na) sel.innerHTML = `${ic}<div><span class="lbl">Hôm nay</span><b>Đã làm hết bài hiện có</b><span class="sub">Hãy ôn lại các bài có trợ giúp ở tab Thống kê, hoặc nhắn Claude để thêm bài cho mục bạn thấy còn yếu.</span></div>`;
+  else sel.innerHTML = `${ic}<div><span class="lbl">${na.bonus ? 'Đã đạt mục tiêu · học thêm nếu còn sức' : started ? 'Việc tiếp theo' : 'Bắt đầu từ đây'}</span><b>${esc(na.title)}</b><span class="sub">${esc(na.tag)} · ${esc(na.sub)}</span></div><a class="btn" href="${na.href}">${na.bonus ? 'Học thêm' : started ? 'Tiếp tục' : 'Bắt đầu học'}</a>`;
   const g = effGoal(day), done = doneToday();
   const fg = $('#ring-fg'); fg.style.strokeDashoffset = 314.16 * (1 - Math.min(1, done / g));
   $('#ring-num').innerHTML = `${done}<small>/ ${g} bài</small>`;
@@ -353,11 +354,31 @@ function renderToday() {
   tickCountdown();
   // tuan
   const wk = []; const base0 = new Date(); const dow = (base0.getDay() + 6) % 7;
-  for (let i = 0; i < 7; i++) { const x = addDays(today(), i - dow); const met = S.days[x]?.met; wk.push(`<span class="${met ? 'on' : ''}" title="${x}">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][i]}</span>`); }
+  const DN = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], wkDays = [];
+  for (let i = 0; i < 7; i++) { const x = addDays(today(), i - dow); wkDays.push(x); const met = S.days[x]?.met; wk.push(`<span class="${met ? 'on' : ''} ${x === today() ? 'today' : ''}" title="${x}${met ? ' · đạt mục tiêu' : ''}">${DN[i]}<b>${Number(x.slice(8))}</b></span>`); }
   $('#week').innerHTML = wk.join('');
+  $('#cal-title').textContent = `Tháng ${d.getMonth() + 1}, ${d.getFullYear()}`;
+  const si = streakInfo();
+  $('#cal-streak').innerHTML = `Chuỗi <b style="color:var(--ink)">${si.cur} ngày</b> liên tiếp · ô xanh là ngày đạt mục tiêu`;
+  // tong quan
+  const exs = Object.values(S.ex), lvs = D.levels.filter(L => !L.upcoming);
+  const kp = [[exs.filter(x => x.status === 'doing').length, 'Bài đang làm dở'], [exs.filter(x => x.status === 'done').length + Object.keys(S.lessons).length, 'Bài học và bài tập đã xong'], [`${lvs.filter(L => levelComplete(L.n)).length}/${lvs.length}`, 'Level hoàn thành'], [reviewsDue(today()).length, 'Bài ôn tập đến hạn']];
+  $('#ov-kpis').innerHTML = kp.map(([b, t]) => `<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join('');
+  // bieu do tuan
+  const cnt = wkDays.map(x => (S.log[x] || []).filter(y => !y.startsWith('g:')).length), mx = Math.max(4, ...cnt);
+  const metN = wkDays.filter(x => S.days[x]?.met).length, tot = cnt.reduce((a, b) => a + b, 0);
+  $('#wk-chart').innerHTML = `<div class="bars" role="img" aria-label="Số việc đã làm mỗi ngày trong tuần: ${cnt.map((c, i) => DN[i] + ' ' + c).join(', ')}">${cnt.map((c, i) => `<div class="${wkDays[i] === today() ? 'now' : ''}" title="${wkDays[i]}: ${c} việc"><span class="tr"><i style="height:${Math.round(c / mx * 100)}%"></i></span><span>${DN[i]}</span></div>`).join('')}</div>
+    <div class="wkst"><div><span>Việc trong tuần</span><b>${tot}</b></div><div><span>Ngày đạt mục tiêu</span><b>${metN}/7</b></div><div><span>Chuỗi hiện tại</span><b>${si.cur} ngày</b></div></div>`;
   const cl = currentLevel(), L = LV[cl];
-  $('#lv-text').textContent = `Đang ở Level ${cl} · ${L.name} — ${Math.round(levelPct(cl) * 100)}%`;
-  $('#lv-bar').style.width = Math.round(levelPct(cl) * 100) + '%';
+  const pc = Math.round(levelPct(cl) * 100), arc = 219.9;
+  $('#lv-title').textContent = `Tiến độ Level ${cl}`;
+  $('#lv-sub').textContent = L.name;
+  $('#lv-gauge').innerHTML = `<svg viewBox="0 0 180 120" role="img" aria-label="Level ${cl} hoàn thành ${pc}%"><path d="M20 105 A70 70 0 0 1 160 105" fill="none" stroke="var(--plane2)" stroke-width="14" stroke-linecap="round"/><path d="M20 105 A70 70 0 0 1 160 105" fill="none" stroke="var(--c-teal)" stroke-width="14" stroke-linecap="round" stroke-opacity="${pc ? 1 : 0}" stroke-dasharray="${(arc * pc / 100).toFixed(1)} ${arc}"/><text x="90" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="var(--ink)">${pc}%</text></svg>`;
+  $('#lv-text').textContent = pc >= 100 ? 'Đã hoàn thành level này' : 'Làm tiếp bài học và bài về nhà để lên level';
+  $('#lv-bar').style.width = pc + '%';
+  // danh sach cap do: level hien tai va 2 level ke tiep
+  $('#lv-list').innerHTML = lvs.filter(x => x.n >= cl).slice(0, 3).map(x => { const open = levelUnlocked(x.n), p = Math.round(levelPct(x.n) * 100);
+    return `<a class="lvi ${x.n === cl ? 'cur' : levelComplete(x.n) ? 'full' : ''}" href="#learn" data-level="${x.n}"><span class="n">${pad(x.n)}</span><span><span class="t">${esc(x.name)}</span><span class="s">${open ? p + '% hoàn thành' : 'Chưa mở'}</span></span></a>`; }).join('');
   $('#plan').innerHTML = day.plan.length ? day.plan.map(it => { const p = planLabel(it), dn = itemDone(it); return `<a class="item ${dn ? 'done' : ''}" href="${p.href}"><span class="tag">${esc(p.tag)}</span><span><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.sub)}</span></span><span class="chip ${dn ? 'ok' : ''}">${dn ? 'Xong' : 'Chưa làm'}</span></a>`; }).join('')
     : `<p class="muted">Chưa có việc nào mở được.</p>`;
   drillSection();
@@ -375,9 +396,11 @@ function tickCountdown() {
 /* ---------- HOC ---------- */
 function renderLearn() {
   const sel = S.learnLevel ?? currentLevel();
+  const lvs = D.levels.filter(L => !L.upcoming), allL = lvs.flatMap(L => L.lessons), hwAll = D.exercises.filter(e => isHW(e) && !e.extra);
+  $('#learn-kpis').innerHTML = [[`${lvs.filter(L => levelComplete(L.n)).length}/${lvs.length}`, 'Level hoàn thành'], [`Level ${currentLevel()}`, LV[currentLevel()].name], [`${allL.filter(lessonDone).length}/${allL.length}`, 'Bài học đã xong'], [`${hwAll.filter(e => exDone(e.id)).length}/${hwAll.length}`, 'Bài về nhà đã làm']].map(([b, t]) => `<div class="kpi"><b>${b}</b><span>${esc(t)}</span></div>`).join('');
   $('#ladder').innerHTML = D.levels.map(L => {
     const pc = L.upcoming ? 'Sắp có' : levelUnlocked(L.n) ? `${Math.round(levelPct(L.n) * 100)}% hoàn thành` : 'Chưa mở';
-    return `<button class="rung ${!L.upcoming && levelUnlocked(L.n) ? '' : 'lock'} ${levelComplete(L.n) ? 'full' : ''}" aria-pressed="${L.n === sel}" data-level="${L.n}"><span class="n">${L.n}</span><span><span class="nm">${esc(L.name)}</span><br><span class="pc">${pc}</span></span></button>`;
+    return `<button class="rung ${!L.upcoming && levelUnlocked(L.n) ? '' : 'lock'} ${levelComplete(L.n) ? 'full' : ''}" aria-pressed="${L.n === sel}" data-level="${L.n}"><span class="n">${L.n}</span><span><span class="nm">${esc(L.name)}</span><br><span class="pc">${pc}</span>${!L.upcoming && levelUnlocked(L.n) ? `<span class="bar" style="display:block"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></span>` : ''}</span></button>`;
   }).join('');
   const L = LV[sel];
   if (L.upcoming) { $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted">${esc(L.goal)}</p></div></div><div class="notice">Level này đang được soạn và sẽ xuất hiện ở bản cập nhật sau.</div>`; return; }
@@ -756,6 +779,10 @@ function renderStats() {
   const t = today(), dow = (new Date().getDay() + 6) % 7, start = addDays(t, -dow - 77);
   const cells = []; for (let i = 0; i < 84; i++) { const d = addDays(start, i); const n = (S.log[d] || []).filter(x => !x.startsWith('g:')).length + (S.log[d] || []).filter(x => x.startsWith('g:')).length * .5; const l = d > t ? -1 : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3; cells.push(`<i ${l >= 0 ? `data-l="${l}"` : 'style="opacity:.25"'} class="${d === t ? 't' : ''}" title="${d}: ${Math.round(n)} việc"></i>`); }
   $('#heat').innerHTML = cells.join('');
+  const w8 = []; for (let k = 7; k >= 0; k--) { let n = 0; for (let j = 0; j < 7; j++) { const d = addDays(t, -dow - k * 7 + j); if (d <= t) n += (S.log[d] || []).filter(x => !x.startsWith('g:')).length; } w8.push(n); }
+  const m8 = Math.max(4, ...w8);
+  $('#wk8').innerHTML = w8.map((n, i) => `<div class="${i === 7 ? 'now' : ''}" title="${n} việc"><span style="font-size:12px;font-weight:600;color:var(--ink)">${n}</span><span class="tr" style="width:22px"><i style="height:${Math.round(n / m8 * 100)}%"></i></span><span>${i === 7 ? 'Tuần này' : `-${7 - i}t`}</span></div>`).join('');
+  $('#wk8').setAttribute('role', 'img'); $('#wk8').setAttribute('aria-label', 'Số việc đã làm 8 tuần gần nhất: ' + w8.join(', '));
   $('#mastery').innerHTML = `<div class="scroll"><table><thead><tr><th>Level</th><th class="num">Bài học</th><th class="num">Về nhà: tự làm</th><th class="num">Có trợ giúp</th><th>Nhiệm vụ bắt buộc</th></tr></thead><tbody>${D.levels.filter(L => !L.upcoming).map(L => {
     const hw = levelEx(L.n).filter(isHW), k = keyOf(L.n);
     const ind = hw.filter(e => S.ex[e.id]?.status === 'done' && S.ex[e.id].mode === 'independent').length;
@@ -768,7 +795,6 @@ function renderStats() {
   const notes = Object.entries(S.ex).filter(([id, s]) => EX[id] && s.note && (s.note.seen || s.note.cause || s.note.check));
   $('#notes').innerHTML = notes.length ? notes.map(([id, s]) => `<div class="card" style="margin-bottom:8px"><a href="#${hashFor(id)}"><b>${esc(id)} · ${esc(EX[id]?.title || '')}</b></a><p style="margin:6px 0 0;font-size:15px"><b>Thấy:</b> ${esc(s.note.seen || '—')}<br><b>Nguyên nhân:</b> ${esc(s.note.cause || '—')}<br><b>Kiểm tra lại:</b> ${esc(s.note.check || '—')}</p></div>`).join('') : '<p class="muted">Chưa có ghi chú. Mỗi bài có ô "Sổ tay lỗi" ở cột trái.</p>';
   const tests = Object.entries(S.tests).flatMap(([m, T]) => (T.attempts || []).filter(a => a.submitted).map(a => ({ m, a })));
-  renderSync();
   $('#tests').innerHTML = tests.length ? `<div class="scroll"><table><thead><tr><th>Tháng</th><th>Ngày làm</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${tests.map(({ m, a }) => `<tr><td>${esc(m)}</td><td>${esc(a.date)}</td><td class="num">${a.score}/100</td><td>${a.passed ? '<span class="chip ok">Đạt</span>' : '<span class="chip bad">Chưa đạt</span>'}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">${esc(testStatus().msg)}</p>`;
 }
 
@@ -807,7 +833,7 @@ function checkReminder() {
 }
 
 /* ---------- Dieu huong ---------- */
-const VIEWS = ['today', 'learn', 'homework', 'stats', 'lesson', 'ex', 'test'];
+const VIEWS = ['today', 'learn', 'homework', 'stats', 'settings', 'lesson', 'ex', 'test'];
 function route() {
   stopTimer();
   const h = (location.hash || '#today').slice(1);
@@ -824,6 +850,7 @@ function route() {
   if (view === 'learn') renderLearn();
   if (view === 'homework') renderHomework();
   if (view === 'stats') renderStats();
+  if (view === 'settings') { $('#settings-form').innerHTML = settingsHTML(); renderSync(); }
   if (view === 'lesson') renderLesson(h.slice(7));
   if (view === 'ex') { openEx(idFromHash(h)); startTimer(); }
   if (view === 'test') renderTest();
@@ -855,7 +882,7 @@ document.addEventListener('click', async ev => {
   if (d.theory) { const l = LS[d.theory]; return modal(l.title, `<div class="md">${md(l.md)}</div>`); }
   if (b.id === 'modal-close' || b.id === 'modal-close2') return closeModal();
   if (d.sol) { const back = location.hash; showSolution(d.sol, !!d.solForce); if (!W && location.hash === back) { const h = back.slice(1); if (h === 'homework') renderHomework(); else if (h === 'today' || h === '') renderToday(); else if (h.startsWith('lesson-')) renderLesson(h.slice(7)); else if (h === 'stats') renderStats(); } return; }
-  if (b.id === 'btn-settings') { modal('Cài đặt', settingsHTML()); return; }
+  if (b.id === 'btn-settings') { location.hash = '#settings'; return; }
   if ('ics' in d) { if (!download('luyen-csharp.ics', icsText(), 'text/calendar')) toast('Không tải được ở chế độ xem này — dùng "Sao chép nội dung .ics"'); return; }
   if ('icsCopy' in d) return copyText(icsText(), 'Đã sao chép nội dung file lịch');
   if ('drillMore' in d) return moreDrill();
