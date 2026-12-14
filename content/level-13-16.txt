@@ -1052,46 +1052,174 @@ class Contact
 
 === LEVEL 14 | Delegate, lambda, LINQ | Truyền hàm như dữ liệu và xử lý danh sách ngắn gọn bằng LINQ
 --- LESSON t14a | Func, Action và lambda
-## Mục tiêu
-Lưu một hàm vào biến và truyền hàm vào hàm khác — nền tảng của LINQ.
+## Bạn sẽ học được gì
+- Một **hàm** cũng có thể cất vào **biến**, giống như số hay chuỗi.
+- **Lambda**: cách viết hàm siêu gọn, không cần tên: `x => x * 2`.
+- `Func<...>`: kiểu của biến chứa hàm **có trả về**.
+- `Action<...>`: kiểu của biến chứa hàm **không trả về**.
+- Truyền hàm vào hàm khác, nền tảng của LINQ (bài sau).
 
-## Ví dụ
+:::note Bạn cần biết trước
+Viết hàm, tham số, `return` (Level 9). `List<T>` (Level 10).
+:::
+
+## 1. Hàm cũng là "dữ liệu"
+Đến giờ, biến chứa **giá trị**: `int x = 5;`, `string s = "An";`. C# còn cho phép biến chứa **một hành động**.
+
+Ví von: tờ giấy ghi **công thức** "nhân đôi". Bạn cầm tờ giấy đưa cho người khác, họ làm theo công thức với số của họ. Tờ giấy đó chính là "biến chứa hàm".
+
+## 2. Lambda: hàm viết gọn
+```csharp
+x => x * 2
+```
+Đọc là "**x thành x nhân 2**". Bên trái `=>` là tham số, bên phải là kết quả. Không cần `static`, không cần tên, không cần `return`.
+
+So với hàm thường ở Level 9:
+```csharp
+static int DoubleIt(int x) { return x * 2; }   // ham thuong
+x => x * 2                                      // lambda, cung y nghia
+```
+
+Các dạng lambda:
+| Viết | Nghĩa |
+|---|---|
+| `x => x * 2` | 1 tham số |
+| `(a, b) => a + b` | 2 tham số, cần ngoặc |
+| `() => "xin chao"` | không tham số |
+| `x => { int y = x * x; return y + 1; }` | nhiều lệnh: dùng `{ }` và `return` |
+
+*Lambda* là tên một chữ cái Hy Lạp (λ), dân lập trình dùng để gọi "hàm không tên".
+
+## 3. Func: biến chứa hàm có trả về
+```csharp
+Func<int, int> doubleIt = x => x * 2;
+Console.WriteLine(doubleIt(5));   // 10
+```
+Đọc `Func<int, int>`: "**hàm nhận một int, trả về một int**". Quy tắc: các kiểu trong `< >` là **tham số trước**, **kiểu trả về đứng cuối cùng**.
+
+:::fig Hình 1. Cách đọc Func: kiểu cuối cùng luôn là kiểu trả về
+<svg viewBox="0 0 560 128" role="img" aria-label="Func int int bool: hai tham số int, trả về bool" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t14a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="40" font-size="18" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Func&lt;</text><text x="85" y="40" font-size="18" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >int, int,</text><text x="193" y="40" font-size="18" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >bool</text><text x="241" y="40" font-size="18" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >&gt;</text><path d="M85 50 H180" stroke="var(--c-teal)" stroke-width="2" fill="none"/><path d="M193 50 H238" stroke="var(--c-orange)" stroke-width="2" fill="none"/><text x="132" y="74" font-size="12.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >tham số vào</text><text x="216" y="74" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >trả về</text><text x="300" y="32" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >= (a, b) => a &gt; b</text><text x="300" y="60" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >nhận 2 int, trả bool</text><text x="20" y="112" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700"  >Kiểu CUỐI CÙNG trong &lt; &gt; luôn là kiểu trả về.</text></svg>
+:::
+
+| Kiểu | Nghĩa | Ví dụ |
+|---|---|---|
+| `Func<int, int>` | nhận int, trả int | `x => x * 2` |
+| `Func<int, bool>` | nhận int, trả bool | `n => n % 2 == 0` |
+| `Func<int, int, int>` | nhận 2 int, trả int | `(a, b) => a + b` |
+| `Func<string>` | không nhận gì, trả string | `() => "xin chao"` |
+
+Gọi biến chứa hàm **giống gọi hàm**: tên biến + ngoặc + đối số: `doubleIt(5)`.
+
+## 4. Action: biến chứa hàm không trả về
+```csharp
+Action<string> hello = name => Console.WriteLine($"Chao {name}");
+hello("Binh");   // Chao Binh
+```
+`Action` dành cho hàm kiểu `void`: chỉ **làm việc**, không trả gì. `Action<string>` là "nhận một string, không trả về". `Action` (không có `< >`) là không nhận gì.
+
+| | `Func` | `Action` |
+|---|---|---|
+| Có trả về? | **có** (kiểu cuối trong `< >`) | không |
+| Giống hàm | `int`, `bool`, `string`… | `void` |
+
+## 5. Truyền hàm vào hàm
+Đây là chỗ lambda thật sự hữu ích:
+```csharp
+Console.WriteLine(Apply(doubleIt, 7));       // 14
+Console.WriteLine(Apply(x => x + 100, 7));   // 107
+
+static int Apply(Func<int, int> f, int value) => f(value);
+```
+Hàm `Apply` nhận **một hàm** `f` và **một số** `value`, rồi chạy `f(value)`. Nó không biết `f` làm gì; ai gọi thì người đó "cắm" hành động vào.
+
+:::fig Hình 2. Apply nhận một hàm như một món đồ, rồi dùng nó
+<svg viewBox="0 0 580 210" role="img" aria-label="Apply nhận lambda x cộng 100 và số 7, chạy f của 7 cho ra 107" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t14a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="26" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Apply(x => x + 100, 7)</text><rect x="15.0" y="60.0" width="150" height="40" rx="20.0" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="1.8" /><text x="90" y="85" font-size="13" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >x => x + 100</text><text x="90" y="120" font-size="12" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >hàm (f)</text><rect x="60.0" y="142.0" width="60" height="36" rx="18.0" fill="var(--bg)" stroke="var(--c-teal)" stroke-width="1.8" /><text x="90" y="165" font-size="14" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7</text><text x="90" y="194" font-size="12" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >số (value)</text><path d="M168 84L250 110" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t14a2)"/><path d="M124 156L250 130" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t14a2)"/><rect x="254" y="90" width="170" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="339" y="114" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Apply</text><text x="339" y="136" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >f(value)</text><path d="M428 120L490 120" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t14a2)"/><rect x="495.0" y="100.0" width="70" height="40" rx="20.0" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="1.8" /><text x="530" y="125" font-size="14" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >107</text></svg>
+:::
+
+**Đoán trước:**
+```csharp
+static int DoTwice(Func<int, int> f, int v) => f(f(v));
+Console.WriteLine(DoTwice(x => x + 3, 1));
+```
+:::reveal Xem kết quả
+`7`. `f(1)` là 4, rồi `f(4)` là 7.
+:::
+
+## 6. Bạn sẽ gặp lambda ở khắp nơi
+Nhiều hàm có sẵn nhận lambda để biết "làm gì" hoặc "lọc theo điều kiện nào":
+```csharp
+var nums = new List<int> { 5, 2, 8, 1 };
+Console.WriteLine(nums.Count(n => n > 3));   // 2  (dem so lon hon 3)
+nums.RemoveAll(n => n < 3);                  // xoa cac so nho hon 3 -> 5 8
+nums.ForEach(n => Console.Write(n + ";"));   // 5;8;
+```
+Đọc `n => n > 3` là "với mỗi `n`, điều kiện là `n > 3`". Bài sau (LINQ) dùng kiểu viết này liên tục.
+
+## Lỗi hay gặp
+### 1. Kiểu trả về không khớp
+`Func<int, int> f = x => x * 2; string z = f(2);` → **CS0029**: *Cannot implicitly convert type 'int' to 'string'*. Hàm trả `int`, không gán vào `string` được.
+
+### 2. Nhầm thứ tự trong Func
+`Func<bool, int>` là "nhận bool, trả int", **không phải** "nhận int, trả bool". Nhớ: kiểu **cuối cùng** là kiểu trả về.
+
+### 3. Dùng Action cho hàm có kết quả
+`Action a = () => 5;` → **CS0201**: *Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement* ("5 đứng một mình không phải là một lệnh"). Có kết quả thì dùng `Func<int>`.
+
+### 4. Quên ngoặc khi có 2 tham số
+`a, b => a + b` sai. Viết `(a, b) => a + b`.
+
+## Tóm tắt bài học
 ```csharp
 Func<int, int> doubleIt = x => x * 2;
 Action<string> hello = name => Console.WriteLine($"Chao {name}");
 
-Console.WriteLine(doubleIt(5));
-hello("Binh");
-Console.WriteLine(Apply(doubleIt, 7));
-Console.WriteLine(Apply(x => x + 100, 7));
+Console.WriteLine(doubleIt(5));          // 10
+hello("Binh");                           // Chao Binh
+Console.WriteLine(Apply(doubleIt, 7));   // 14
+Console.WriteLine(Apply(x => x + 100, 7)); // 107
 
 static int Apply(Func<int, int> f, int value) => f(value);
 ```
-**Đoán trước** 4 dòng in ra.
+- **Lambda** `x => ...`: hàm viết gọn không tên. Nhiều tham số: `(a, b) => a + b`.
+- `Func<vào, …, ra>`: có trả về (kiểu cuối). `Action<vào>`: không trả về.
+- Truyền hàm vào hàm để "cắm" hành vi khác nhau.
 
-:::reveal Xem kết quả
-```text
-10
-Chao Binh
-14
-107
-```
+## Tự kiểm tra
+:::reveal Câu 1. Viết lambda và kiểu Func cho hàm "nhận 2 số double, trả về số lớn hơn".
+`Func<double, double, double> lon = (a, b) => a > b ? a : b;`
 :::
 
-## Giải thích
-- **Lambda** là hàm viết gọn không cần tên: `x => x * 2` đọc là "x thành x nhân 2". Nhiều tham số: `(a, b) => a + b`.
-- `Func<vao, ra>`: biến chứa hàm **có trả về**. `Func<int, int>` nhận int, trả int; `Func<int, int, bool>` nhận 2 int, trả bool.
-- `Action<vao>`: biến chứa hàm **không trả về** (void).
-- Hàm nhận `Func` làm tham số thì ai gọi cũng có thể "cắm" hành vi khác vào — giống `Apply` ở trên.
---- LESSON t14b | LINQ — lọc, biến đổi, sắp xếp, thống kê
-## Mục tiêu
-Thay các vòng lặp lọc/tính toán quen thuộc bằng một chuỗi lệnh ngắn, dễ đọc.
+:::reveal Câu 2. Func<string, int> dai = s => s.Length; thì dai("Rider") bằng mấy?
+`5`.
+:::
 
-## Ví dụ: cùng một việc, hai cách
+:::reveal Câu 3. Biến chứa hàm in một dòng chữ ra màn hình thì dùng Func hay Action?
+`Action<string>`, vì không trả về gì.
+:::
+
+## Thử thay đổi
+1. Viết `Func<int, bool> laSoChan` và in kết quả cho 4 và 7.
+2. Gọi `Apply` với lambda bình phương `x => x * x`.
+3. Dùng `nums.RemoveAll(...)` để xóa mọi số chẵn khỏi một List.
+--- LESSON t14b | LINQ — lọc, biến đổi, sắp xếp, thống kê
+## Bạn sẽ học được gì
+- **LINQ** là gì và vì sao nó giúp code ngắn, dễ đọc.
+- Lọc bằng `Where`, biến đổi bằng `Select`.
+- Sắp xếp bằng `OrderBy`, `OrderByDescending`, `ThenBy`.
+- Tìm và hỏi: `First`, `FirstOrDefault`, `Any`, `All`.
+- Thống kê: `Count`, `Sum`, `Average`, `Max`, `Min`.
+- Nối nhiều lệnh thành một "dây chuyền".
+
+:::note Bạn cần biết trước
+`List<T>` (Level 10), class và property (Level 11), lambda `x => ...` (bài trước).
+:::
+
+## 1. Cùng một việc, hai cách
+Lọc ra các điểm từ 7 trở lên:
 ```csharp
 var scores = new List<int> { 7, 9, 4, 10, 6 };
 
-// Cach 1: vong lap
+// Cach 1: vong lap (da hoc)
 var high1 = new List<int>();
 foreach (int s in scores)
     if (s >= 7) high1.Add(s);
@@ -1099,17 +1227,109 @@ foreach (int s in scores)
 // Cach 2: LINQ
 var high2 = scores.Where(s => s >= 7).ToList();
 
-Console.WriteLine(string.Join(" ", high1));
-Console.WriteLine(string.Join(" ", high2));
+Console.WriteLine(string.Join(" ", high1));   // 7 9 10
+Console.WriteLine(string.Join(" ", high2));   // 7 9 10
 ```
-:::reveal Xem kết quả
-```text
-7 9 10
-7 9 10
+Cách 2 chỉ **một dòng**, và đọc gần như tiếng nói: "**scores, lấy những s mà s >= 7, chuyển thành List**".
+
+**LINQ** (đọc "link", *Language Integrated Query* = truy vấn tích hợp trong ngôn ngữ) là bộ lệnh có sẵn để lọc, sắp xếp, tính toán trên danh sách. Mỗi lệnh nhận một **lambda** để biết lọc theo gì, sắp theo gì.
+
+LINQ dùng được với mảng, `List`, và mọi "danh sách" khác. Project .NET mới đã tự `using System.Linq`, bạn không phải thêm.
+
+## 2. Where: lọc
+```csharp
+scores.Where(s => s >= 7)        // 7 9 10
+scores.Where(s => s % 2 == 0)    // 4 10 6
 ```
+*where* = "nơi mà". Lambda trả về `true` thì **giữ**, `false` thì **bỏ**.
+
+## 3. Select: biến đổi từng phần tử
+```csharp
+scores.Select(s => s * 10)       // 70 90 40 100 60
+```
+*select* = chọn ra. Mỗi phần tử đi qua lambda và **biến thành** giá trị mới. Số lượng phần tử giữ nguyên.
+
+:::fig Hình 1. Where giữ lại một số phần tử; Select biến đổi tất cả
+<svg viewBox="0 0 560 192" role="img" aria-label="Where giữ 7, 9, 10; Select biến 7 9 4 10 6 thành 70 90 40 100 60" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t14b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="22" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="700" font-family="var(--mono)" >scores</text><rect x="20" y="30" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="41.0" y="53" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7</text><rect x="70" y="30" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="91.0" y="53" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >9</text><rect x="120" y="30" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="141.0" y="53" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><rect x="170" y="30" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="191.0" y="53" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >10</text><rect x="220" y="30" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="241.0" y="53" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >6</text><text x="300" y="22" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >.Where(s => s &gt;= 7)</text><rect x="300" y="30" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="321.0" y="53" font-size="14" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7</text><rect x="350" y="30" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="371.0" y="53" font-size="14" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >9</text><rect x="400" y="30" width="42" height="34" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1.4" /><text x="421.0" y="53" font-size="14" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><rect x="450" y="30" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="471.0" y="53" font-size="14" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >10</text><rect x="500" y="30" width="42" height="34" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1.4" /><text x="521.0" y="53" font-size="14" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >6</text><text x="300" y="84" font-size="12.5" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >→ 7 9 10 (4 và 6 bị bỏ)</text><text x="300" y="116" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >.Select(s => s * 10)</text><rect x="300" y="124" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="321.0" y="147" font-size="14" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >70</text><rect x="350" y="124" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="371.0" y="147" font-size="14" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >90</text><rect x="400" y="124" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="421.0" y="147" font-size="14" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >40</text><rect x="450" y="124" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="471.0" y="147" font-size="14" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >100</text><rect x="500" y="124" width="42" height="34" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="521.0" y="147" font-size="14" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >60</text><text x="300" y="178" font-size="12.5" fill="var(--c-orange)" text-anchor="start" font-weight="700"  >→ đủ 5 phần tử, mỗi cái đã đổi</text><path d="M268 47L296 47" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t14b1)"/><path d="M150 66 C150 140 240 141 296 141" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t14b1)"/></svg>
 :::
 
-## Các lệnh hay dùng
+## 4. Sắp xếp
+```csharp
+scores.OrderBy(s => s)             // 4 6 7 9 10   (tang dan)
+scores.OrderByDescending(s => s)   // 10 9 7 6 4   (giam dan)
+```
+Lambda cho biết "**sắp theo cái gì**". Với số đơn giản thì `s => s` (theo chính nó). Với object thì theo một property, ví dụ `p => p.Price`.
+
+`ThenBy` sắp **phụ** khi giá trị chính bằng nhau (giống xếp lớp theo điểm, bằng điểm thì theo tên).
+
+## 5. Tìm và hỏi
+```csharp
+scores.First(s => s > 8)            // 9   (phan tu dau tien thoa)
+scores.FirstOrDefault(s => s > 100) // 0   (khong co -> gia tri mac dinh)
+scores.Any(s => s < 5)              // True  (co it nhat mot?)
+scores.All(s => s > 0)              // True  (tat ca deu thoa?)
+```
+- `FirstOrDefault`: không tìm thấy thì trả **giá trị mặc định** (0 với số, `null` với object) thay vì báo lỗi.
+- `Any` = "có cái nào không?", `All` = "tất cả đều vậy không?".
+
+## 6. Thống kê
+```csharp
+scores.Count()     // 5
+scores.Sum()       // 36
+scores.Average()   // 7.2
+scores.Max()       // 10
+scores.Min()       // 4
+scores.Count(s => s >= 7)   // 3 (dem co dieu kien)
+```
+
+## 7. Dây chuyền: nối nhiều lệnh
+Mỗi lệnh LINQ trả về một danh sách mới, nên có thể **nối tiếp**:
+```csharp
+var top = scores.Where(s => s >= 7)
+                .OrderByDescending(s => s)
+                .ToList();
+Console.WriteLine(string.Join(" ", top));   // 10 9 7
+```
+Đọc từ trên xuống như một **dây chuyền sản xuất**: lọc → sắp xếp → đóng gói thành List.
+
+:::fig Hình 2. Dữ liệu chảy qua từng công đoạn của dây chuyền
+<svg viewBox="0 0 660 120" role="img" aria-label="Dây chuyền: scores qua Where còn 7 9 10, qua OrderByDescending thành 10 9 7, ToList chốt lại" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t14b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="16" y="30" width="140" height="70" rx="10" fill="var(--plane)" stroke="var(--muted)" stroke-width="1.5" /><text x="86" y="56" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >scores</text><text x="86" y="84" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7 9 4 10 6</text><path d="M158 65L174 65" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t14b2)"/><rect x="176" y="30" width="140" height="70" rx="10" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="246" y="56" font-size="12" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Where(s &gt;= 7)</text><text x="246" y="84" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7 9 10</text><path d="M318 65L334 65" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t14b2)"/><rect x="336" y="30" width="140" height="70" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.5" /><text x="406" y="56" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >OrderByDescending</text><text x="406" y="84" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >10 9 7</text><path d="M478 65L494 65" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t14b2)"/><rect x="496" y="30" width="140" height="70" rx="10" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="1.5" /><text x="566" y="56" font-size="12" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >ToList()</text><text x="566" y="84" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >List: 10 9 7</text></svg>
+:::
+
+`ToList()` ở cuối "**chốt**" kết quả thành một `List` thật. Bài sau giải thích vì sao nên chốt.
+
+## 8. LINQ với danh sách object
+Đây là lúc LINQ mạnh nhất:
+```csharp
+var products = new List<Product>
+{
+    new Product { Name = "But",  Price = 5000,  Category = "VPP" },
+    new Product { Name = "Vo",   Price = 12000, Category = "VPP" },
+    new Product { Name = "Banh", Price = 8000,  Category = "An" },
+    new Product { Name = "Keo",  Price = 5000,  Category = "An" }
+};
+
+// re nhat truoc, bang gia thi theo ten
+foreach (var p in products.OrderBy(p => p.Price).ThenBy(p => p.Name))
+    Console.Write(p.Name + " ");                    // But Keo Banh Vo
+
+// tong gia cac mon duoi 10000
+Console.WriteLine(products.Where(p => p.Price < 10000).Sum(p => p.Price));   // 18000
+
+// ten (viet hoa) cac mon an
+var tenMonAn = products.Where(p => p.Category == "An").Select(p => p.Name.ToUpper());
+Console.WriteLine(string.Join(", ", tenMonAn));    // BANH, KEO
+
+class Product
+{
+    public string Name { get; set; } = "";
+    public int Price { get; set; }
+    public string Category { get; set; } = "";
+}
+```
+`Sum(p => p.Price)`: "cộng **giá** của mỗi sản phẩm". Lambda chỉ ra cộng cái gì.
+
+## 9. Bảng tra cứu
 | Lệnh | Làm gì | Ví dụ |
 |---|---|---|
 | `Where` | lọc | `.Where(s => s >= 7)` |
@@ -1117,25 +1337,90 @@ Console.WriteLine(string.Join(" ", high2));
 | `OrderBy` / `OrderByDescending` | sắp xếp | `.OrderBy(p => p.Price)` |
 | `ThenBy` | sắp xếp phụ khi bằng nhau | `.ThenBy(p => p.Name)` |
 | `First` / `FirstOrDefault` | phần tử đầu (thỏa điều kiện) | `.First(s => s > 8)` |
-| `Any` | có phần tử nào thỏa không | `.Any(s => s < 5)` |
+| `Any` / `All` | có cái nào / tất cả thỏa không | `.Any(s => s < 5)` |
 | `Count`, `Sum`, `Average`, `Max`, `Min` | thống kê | `.Sum(o => o.Amount)` |
 | `ToList()` | chốt kết quả thành List | |
 
-:::stuck Lỗi "Sequence contains no matching element"
-`First` không tìm thấy phần tử nào thỏa điều kiện thì ném lỗi. Kiểm tra trước bằng `Any`, hoặc lọc bằng `Where(...).ToList()` rồi xem `Count`.
+## Lỗi hay gặp
+### 1. First không tìm thấy
+`scores.First(s => s > 100)` → khi chạy:
+```text
+System.InvalidOperationException: Sequence contains no matching element
+```
+"Dãy không có phần tử nào thỏa". Dùng `FirstOrDefault`, hoặc kiểm tra trước bằng `Any`.
+
+### 2. Average/Max trên danh sách rỗng
+`new List<int>().Average()` → `InvalidOperationException: Sequence contains no elements` ("dãy rỗng"). Kiểm tra `Any()` hoặc `Count > 0` trước.
+
+### 3. Quên ToList rồi gọi Add
+`var h = scores.Where(...); h.Add(3);` → **CS1061**: *'IEnumerable<int>' does not contain a definition for 'Add'*. Kết quả LINQ chưa phải List; thêm `.ToList()`.
+
+### 4. In thẳng kết quả LINQ
+`Console.WriteLine(scores.Where(s => s > 5));` in ra một dòng khó hiểu kiểu `System.Linq...`. Dùng `string.Join(" ", ...)`.
+
+### 5. Nghĩ LINQ sửa danh sách gốc
+`scores.OrderBy(s => s)` **không** sắp xếp `scores`, nó tạo kết quả **mới**. (Khác với `scores.Sort()` ở Level 10.)
+
+## Tóm tắt bài học
+```csharp
+var scores = new List<int> { 7, 9, 4, 10, 6 };
+var high = scores.Where(s => s >= 7)          // loc
+                 .OrderByDescending(s => s)   // sap xep
+                 .ToList();                   // chot
+var x10  = scores.Select(s => s * 10);        // bien doi
+bool coDiemKem = scores.Any(s => s < 5);
+double tb = scores.Average();
+```
+- Mỗi lệnh LINQ nhận lambda cho biết lọc/sắp/tính theo gì.
+- Nối được thành dây chuyền. Không sửa danh sách gốc.
+
+## Tự kiểm tra
+:::reveal Câu 1. new List<int> { 3, 8, 5, 1 }.Where(x => x > 2).Select(x => x * 2) cho ra gì?
+Lọc còn `3, 8, 5`, nhân đôi: `6, 16, 10`.
+:::
+
+:::reveal Câu 2. Lấy tên sản phẩm đắt nhất?
+`products.OrderByDescending(p => p.Price).First().Name` → `"Vo"`.
+:::
+
+:::reveal Câu 3. Kiểm tra có sản phẩm nào giá 0 không?
+`products.Any(p => p.Price == 0)`.
 :::
 
 ## Thử thay đổi
-Thêm `.OrderByDescending(s => s)` trước `.ToList()` — thứ tự in thay đổi thế nào?
+1. Thêm `.OrderByDescending(s => s)` trước `.ToList()` ở ví dụ đầu, xem thứ tự in thay đổi thế nào.
+2. Với danh sách `products`, in tên các món thuộc `"VPP"` xếp theo giá giảm dần.
+3. Tính giá trung bình của các món `"An"`.
 --- LESSON t14c | GroupBy và thực thi trễ
-## Mục tiêu
-Gom nhóm dữ liệu (ví dụ sản phẩm theo danh mục) và hiểu khi nào LINQ thực sự chạy.
+## Bạn sẽ học được gì
+- `GroupBy`: chia danh sách thành các **nhóm** theo một tiêu chí.
+- Mỗi nhóm có `Key` (nhãn nhóm) và chính nó là một danh sách.
+- Thống kê theo nhóm: đếm, cộng, lớn nhất của từng nhóm.
+- **Thực thi trễ**: LINQ chỉ là "công thức", chưa chạy ngay.
+- Khi nào cần `.ToList()` để "chụp" kết quả.
 
-## Ví dụ
+:::note Bạn cần biết trước
+LINQ `Where`, `Select`, `OrderBy`, `Count`, `Sum` (bài trước).
+:::
+
+## 1. GroupBy: chia nhóm
+Giống **phân loại đồ giặt**: đồ trắng một rổ, đồ màu một rổ, đồ len một rổ. Mỗi rổ có **nhãn** và chứa nhiều món.
 ```csharp
 var words = new List<string> { "an", "anh", "binh", "bao", "chi" };
-var groups = words.GroupBy(w => w[0]).OrderBy(g => g.Key);
-foreach (var g in groups)
+var groups = words.GroupBy(w => w[0]);   // nhom theo chu cai dau
+```
+`w => w[0]` nói "**nhóm theo ký tự đầu tiên**". Các từ cùng ký tự đầu vào cùng một nhóm.
+
+:::fig Hình 1. GroupBy chia từ theo chữ cái đầu thành 3 nhóm
+<svg viewBox="0 0 560 246" role="img" aria-label="GroupBy chia an, anh vào nhóm a; binh, bao vào nhóm b; chi vào nhóm c" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t14c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="24" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >words.GroupBy(w => w[0])</text><rect x="20.0" y="39.0" width="80" height="30" rx="15.0" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.8" /><text x="60" y="59" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >"an"</text><rect x="20.0" y="77.0" width="80" height="30" rx="15.0" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.8" /><text x="60" y="97" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >"anh"</text><rect x="20.0" y="115.0" width="80" height="30" rx="15.0" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.8" /><text x="60" y="135" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >"binh"</text><rect x="20.0" y="153.0" width="80" height="30" rx="15.0" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.8" /><text x="60" y="173" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >"bao"</text><rect x="20.0" y="191.0" width="80" height="30" rx="15.0" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.8" /><text x="60" y="211" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >"chi"</text><rect x="240" y="44" width="300" height="52" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="256" y="66" font-size="12.5" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Key = 'a'</text><text x="256" y="86" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >an, anh   (Count = 2)</text><rect x="240" y="108" width="300" height="52" rx="8" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.5" /><text x="256" y="130" font-size="12.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Key = 'b'</text><text x="256" y="150" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >binh, bao   (Count = 2)</text><rect x="240" y="172" width="300" height="52" rx="8" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="1.5" /><text x="256" y="194" font-size="12.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Key = 'c'</text><text x="256" y="214" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >chi   (Count = 1)</text><path d="M104 69 L236 70" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t14c1)" stroke-dasharray="5 4"/><path d="M104 107 L236 70" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t14c1)" stroke-dasharray="5 4"/><path d="M104 145 L236 134" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t14c1)" stroke-dasharray="5 4"/><path d="M104 183 L236 134" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t14c1)" stroke-dasharray="5 4"/><path d="M104 221 L236 198" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t14c1)" stroke-dasharray="5 4"/></svg>
+:::
+
+## 2. Dùng các nhóm
+Mỗi nhóm `g` có:
+- `g.Key`: **nhãn** của nhóm (ở đây là ký tự `'a'`, `'b'`, `'c'`).
+- Bản thân `g` là **một danh sách** các phần tử trong nhóm: dùng được `foreach`, `Count()`, `Sum()`, `string.Join`…
+```csharp
+foreach (var g in groups.OrderBy(g => g.Key))
     Console.WriteLine($"{g.Key}: {g.Count()} tu - {string.Join(", ", g)}");
 ```
 :::reveal Xem kết quả
@@ -1146,10 +1431,104 @@ c: 1 tu - chi
 ```
 :::
 
-## Giải thích
-- `GroupBy(khoa)` chia danh sách thành các nhóm; mỗi nhóm có `Key` và bản thân nó là một danh sách để `Count()`, `Sum()`...
-- **Thực thi trễ**: `Where`, `Select`, `OrderBy`, `GroupBy` chỉ là *công thức*. Công thức chỉ chạy khi bạn duyệt `foreach`, gọi `Count()`, `ToList()`... Nếu danh sách gốc thay đổi trước đó, kết quả sẽ phản ánh thay đổi.
-- Muốn "chụp" kết quả tại một thời điểm: gọi `.ToList()` ngay.
+## 3. Thống kê theo nhóm
+Với danh sách sản phẩm (class `Product` như bài trước):
+```csharp
+foreach (var g in products.GroupBy(p => p.Category))
+{
+    Console.WriteLine($"{g.Key}: {g.Count()} sp, tong {g.Sum(p => p.Price)}, max {g.Max(p => p.Price)}");
+}
+```
+:::reveal Xem kết quả
+```text
+VPP: 2 sp, tong 17000, max 12000
+An: 2 sp, tong 13000, max 8000
+```
+:::
+
+Đây là việc rất hay gặp: báo cáo doanh thu **theo tháng**, số học sinh **theo lớp**, chi tiêu **theo loại**. Không có GroupBy, bạn phải tự dùng `Dictionary` đếm như Level 10.
+
+## 4. Thực thi trễ: LINQ là "công thức"
+Một điều bất ngờ: dòng
+```csharp
+var q = list.Where(x => x > 1);
+```
+**chưa lọc gì cả**. Nó chỉ ghi lại **công thức** "lọc những x > 1". Công thức chỉ **thực sự chạy** khi bạn cần kết quả: duyệt `foreach`, gọi `Count()`, `Sum()`, `ToList()`, `string.Join`…
+
+Ví von: bạn đưa **thực đơn** cho nhà bếp. Món chưa được nấu cho tới khi bạn **gọi món**. Nếu trong lúc đó tủ lạnh có thêm nguyên liệu, món nấu ra sẽ dùng nguyên liệu mới.
+
+Thử xem:
+```csharp
+var list = new List<int> { 1, 2, 3 };
+var q    = list.Where(x => x > 1);            // cong thuc
+var snap = list.Where(x => x > 1).ToList();   // chay ngay, chup ket qua
+
+list.Add(10);                                 // doi danh sach goc
+
+Console.WriteLine(string.Join(" ", q));       // ?
+Console.WriteLine(string.Join(" ", snap));    // ?
+```
+:::reveal Xem kết quả
+```text
+2 3 10
+2 3
+```
+`q` chạy **lúc in**, khi `list` đã có thêm 10, nên thấy 10. `snap` đã chạy **ngay lúc tạo** (nhờ `ToList()`), nên giữ kết quả cũ.
+:::
+
+:::fig Hình 2. q chạy lúc dùng; snap đã chạy lúc ToList()
+<svg viewBox="0 0 600 222" role="img" aria-label="q là công thức chạy lúc in nên thấy 10; snap đã chạy lúc ToList nên vẫn là 2 3" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t14c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><circle cx="30" cy="34" r="13" fill="var(--accent)"/><text x="30" y="39" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >1</text><text x="56" y="40" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >var q = list.Where(...)</text><text x="330" y="40" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="700"  >chỉ ghi công thức</text><circle cx="30" cy="78" r="13" fill="var(--accent)"/><text x="30" y="83" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >2</text><text x="56" y="84" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >var snap = ....ToList()</text><text x="330" y="84" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="700"  >CHẠY ngay → [2, 3]</text><circle cx="30" cy="122" r="13" fill="var(--accent)"/><text x="30" y="127" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >3</text><text x="56" y="128" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >list.Add(10)</text><text x="330" y="128" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700"  >list = 1, 2, 3, 10</text><circle cx="30" cy="166" r="13" fill="var(--accent)"/><text x="30" y="171" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >4</text><text x="56" y="172" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >in q</text><text x="330" y="172" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >giờ mới CHẠY → 2 3 10</text><text x="56" y="206" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="700"  >snap vẫn là 2 3 (đã chụp từ bước 2)</text></svg>
+:::
+
+## 5. Khi nào cần ToList()?
+- Muốn **chụp** kết quả tại một thời điểm, không bị ảnh hưởng nếu danh sách gốc đổi sau đó.
+- Sẽ dùng kết quả **nhiều lần**: không `ToList()` thì mỗi lần dùng, công thức lại chạy lại từ đầu.
+- Cần các thao tác của List như `Add`, `Remove`, chỉ số `[i]`.
+
+Quy tắc đơn giản cho người mới: **gán kết quả LINQ vào biến thì thêm `.ToList()`**.
+
+## Lỗi hay gặp
+### 1. Tưởng g là một phần tử
+`g` là **cả nhóm**. In `Console.WriteLine(g)` ra dòng khó hiểu. Dùng `g.Key`, `g.Count()`, hoặc `string.Join(", ", g)`.
+
+### 2. Kết quả "tự thay đổi"
+Gán `var q = list.Where(...)`, sửa `list`, rồi bất ngờ vì `q` khác đi. Đó là thực thi trễ. Thêm `.ToList()` nếu muốn giữ nguyên.
+
+### 3. Sửa danh sách trong lúc duyệt kết quả LINQ chưa chốt
+```csharp
+foreach (var x in list.Where(x => x > 1))
+    list.Add(x);
+```
+→ `InvalidOperationException: Collection was modified` (giống Level 10). Viết `list.Where(...).ToList()` để duyệt trên bản chụp.
+
+## Tóm tắt bài học
+```csharp
+var words = new List<string> { "an", "anh", "binh", "bao", "chi" };
+var groups = words.GroupBy(w => w[0]).OrderBy(g => g.Key);
+foreach (var g in groups)
+    Console.WriteLine($"{g.Key}: {g.Count()} tu - {string.Join(", ", g)}");
+```
+- `GroupBy(khóa)` chia thành các nhóm; mỗi nhóm có `Key` và là một danh sách.
+- **Thực thi trễ**: `Where`, `Select`, `OrderBy`, `GroupBy` chỉ là công thức, chạy khi duyệt hoặc gọi `Count()`, `ToList()`…
+- Muốn "chụp" kết quả: gọi `.ToList()` ngay.
+
+## Tự kiểm tra
+:::reveal Câu 1. new[] { 1, 2, 3, 4, 5, 6 }.GroupBy(x => x % 3) có mấy nhóm? Nhóm Key = 0 gồm những số nào?
+3 nhóm (Key 1, 2, 0). Nhóm `0` gồm `3, 6`.
+:::
+
+:::reveal Câu 2. Đếm số học sinh mỗi lớp từ List<HocSinh> có property Lop?
+`foreach (var g in ds.GroupBy(h => h.Lop)) Console.WriteLine($"{g.Key}: {g.Count()}");`
+:::
+
+:::reveal Câu 3. var a = list.Select(x => x * 2); list.Clear(); a.Count() bằng mấy?
+`0`. `a` chỉ là công thức, chạy lúc gọi `Count()` khi `list` đã rỗng.
+:::
+
+## Thử thay đổi
+1. Nhóm `words` theo **độ dài** từ (`w => w.Length`) và in ra.
+2. Với `products`, in tên sản phẩm rẻ nhất của từng nhóm (gợi ý: `g.OrderBy(p => p.Price).First().Name`).
+3. Chạy ví dụ thực thi trễ, rồi đổi `q` thành có `.ToList()` để thấy dòng in đầu không còn số 10.
 --- EX 14.1 | quiz | t14a | Lambda cơ bản | 1 | g
 Q:
 In ra gì?
