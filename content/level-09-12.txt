@@ -1685,7 +1685,149 @@ WHY:
 
 === LEVEL 12 | OOP nâng cao | Kế thừa, override, abstract, interface, đa hình
 --- THEORY t12a | Kế thừa và đa hình
-Class con **kế thừa** mọi thành phần public/protected của class cha.
+## Bạn sẽ học được gì
+- **Kế thừa** (inheritance): class con nhận lại mọi thứ của class cha, rồi thêm cái riêng.
+- Viết class con bằng dấu `:` và gọi constructor cha bằng `base(...)`.
+- `virtual` và `override`: cho class con **làm lại** một hành động theo kiểu riêng.
+- **Đa hình** (polymorphism): cùng một lời gọi, mỗi object làm theo cách của nó.
+
+:::note Bạn cần biết trước
+Class, constructor, property, `public`/`private`/`protected` (Level 11).
+:::
+
+## 1. Vấn đề: code lặp lại
+Bạn viết class `Dog` và `Cat`. Con nào cũng có `Name`, cũng biết `Eat()`. Viết hai lần là lặp code, sửa một chỗ phải nhớ sửa chỗ kia.
+
+Nhận xét: chó **là một** động vật, mèo **là một** động vật. Vậy gom phần chung vào class `Animal` (động vật), rồi cho `Dog` và `Cat` **kế thừa** từ nó, giống con cái thừa hưởng đặc điểm của bố mẹ.
+
+:::fig Hình 1. Dog và Cat kế thừa Name, Eat() từ Animal và có thêm phần riêng
+<svg viewBox="0 0 600 250" role="img" aria-label="Animal là cha có Name, Eat, Speak; Dog và Cat kế thừa, Dog có thêm Fetch, cả hai override Speak" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t12a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="210" y="14" width="180" height="100" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="300.0" y="36" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Animal</text><path d="M210 44 H390" stroke="var(--accent)" stroke-width="1" fill="none"/><text x="222" y="64" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >Name</text><text x="222" y="86" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >Eat()</text><text x="222" y="108" font-size="12.5" fill="var(--accent)" text-anchor="start" font-weight="400" font-family="var(--mono)" >virtual Speak()</text><rect x="40" y="160" width="200" height="78" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="2" /><text x="140.0" y="182" font-size="14" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Dog : Animal</text><path d="M40 190 H240" stroke="var(--c-teal)" stroke-width="1" fill="none"/><text x="52" y="210" font-size="12.5" fill="var(--c-teal)" text-anchor="start" font-weight="400" font-family="var(--mono)" >+ Fetch()</text><text x="52" y="232" font-size="12.5" fill="var(--c-orange)" text-anchor="start" font-weight="400" font-family="var(--mono)" >override Speak()</text><rect x="360" y="160" width="200" height="56" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="2" /><text x="460.0" y="182" font-size="14" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Cat : Animal</text><path d="M360 190 H560" stroke="var(--c-teal)" stroke-width="1" fill="none"/><text x="372" y="210" font-size="12.5" fill="var(--c-orange)" text-anchor="start" font-weight="400" font-family="var(--mono)" >override Speak()</text><path d="M140 158 L270 118" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12a1)"/><path d="M460 158 L330 118" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12a1)"/><text x="300" y="148" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="700"  >kế thừa (là một)</text></svg>
+:::
+
+- `Animal` gọi là **class cha** (base class, lớp cơ sở).
+- `Dog`, `Cat` gọi là **class con** (derived class, lớp dẫn xuất).
+- Mẹo kiểm tra: nói được câu "**X là một Y**" thì X có thể kế thừa Y.
+
+## 2. Viết class con
+```csharp
+class Animal
+{
+    public string Name { get; }
+    public Animal(string name) { Name = name; }
+    public void Eat() => Console.WriteLine($"{Name} dang an");
+}
+
+class Dog : Animal
+{
+    public Dog(string name) : base(name) { }
+    public void Fetch() => Console.WriteLine($"{Name} nhat bong");
+}
+```
+- `class Dog : Animal`: dấu hai chấm đọc là "**kế thừa từ**".
+- `Dog` **tự động có** `Name` và `Eat()`, không cần viết lại.
+- `Dog` có thêm `Fetch()` (nhặt bóng) mà `Animal` không có.
+
+```csharp
+var d = new Dog("Ki");
+d.Eat();     // Ki dang an    (thua huong tu Animal)
+d.Fetch();   // Ki nhat bong  (cua rieng Dog)
+```
+
+### base(...): gọi constructor của cha
+`Animal` cần một `name` khi tạo. Constructor của `Dog` phải **chuyển** tên đó lên cho cha:
+```csharp
+public Dog(string name) : base(name) { }
+```
+Đọc là: "khi tạo Dog, **trước tiên** gọi constructor của cha với `name`". *base* = nền, tức class cha. Thân `{ }` để trống vì `Dog` không cần làm gì thêm.
+
+## 3. virtual và override: làm lại theo cách riêng
+Con vật nào cũng kêu, nhưng mỗi con kêu một kiểu. Ở class cha, đánh dấu hành động là `virtual` (cho phép con làm lại):
+```csharp
+class Animal
+{
+    // ...
+    public virtual void Speak() => Console.WriteLine($"{Name}: ...");
+}
+```
+Ở class con, dùng `override` (ghi đè) để viết phiên bản riêng:
+```csharp
+class Dog : Animal
+{
+    public Dog(string name) : base(name) { }
+    public override void Speak() => Console.WriteLine($"{Name}: Gau gau!");
+}
+
+class Cat : Animal
+{
+    public Cat(string name) : base(name) { }
+    public override void Speak() => Console.WriteLine($"{Name}: Meo meo!");
+}
+```
+| Từ khóa | Đặt ở | Nghĩa |
+|---|---|---|
+| `virtual` | class **cha** | "cho phép con làm lại hành động này" |
+| `override` | class **con** | "con làm lại theo cách của con" |
+| `base` | class **con** | "của cha": `base(...)` gọi constructor cha, `base.Speak()` gọi bản của cha |
+
+Class con nào **không** override thì dùng bản của cha.
+
+## 4. Đa hình: một lời gọi, nhiều cách làm
+Vì `Dog` **là một** `Animal`, bạn có thể cất chó, mèo vào **cùng một** mảng `Animal[]`:
+```csharp
+Animal[] zoo = { new Dog("Lu"), new Cat("Mun"), new Animal("Ga") };
+foreach (Animal a in zoo)
+    a.Speak();
+```
+:::reveal Xem kết quả
+```text
+Lu: Gau gau!
+Mun: Meo meo!
+Ga: ...
+```
+:::
+
+Cùng một dòng `a.Speak()`, nhưng mỗi object kêu theo **kiểu thật** của nó. Đó là **đa hình** (*poly* = nhiều, *morph* = hình dạng).
+
+:::fig Hình 2. Cùng lời gọi a.Speak(), mỗi object trả lời theo cách riêng
+<svg viewBox="0 0 620 196" role="img" aria-label="Cùng lời gọi a.Speak: Dog in Gau gau, Cat in Meo meo, Animal in ba chấm" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t12a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="20" y="70" width="150" height="50" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="95" y="100" font-size="15" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >a.Speak()</text><path d="M174 95 L250 40" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12a2)"/><rect x="254" y="20" width="140" height="40" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="324" y="45" font-size="12.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Dog "Lu"</text><path d="M398 40L438 40" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t12a2)"/><text x="446" y="45" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Lu: Gau gau!</text><path d="M174 95 L250 98" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12a2)"/><rect x="254" y="78" width="140" height="40" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="324" y="103" font-size="12.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Cat "Mun"</text><path d="M398 98L438 98" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t12a2)"/><text x="446" y="103" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Mun: Meo meo!</text><path d="M174 95 L250 156" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12a2)"/><rect x="254" y="136" width="140" height="40" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="324" y="161" font-size="12.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Animal "Ga"</text><path d="M398 156L438 156" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t12a2)"/><text x="446" y="161" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Ga: ...</text></svg>
+:::
+
+Ví von: giáo viên nói "**cả lớp hát đi**". Mỗi bạn hát một bài khác nhau. Giáo viên không cần biết từng bạn hát gì, chỉ cần ra một lệnh.
+
+Lợi ích: thêm loài mới (`Bird`) chỉ cần viết class mới có `override Speak()`. Vòng `foreach` ở trên **không phải sửa** gì.
+
+:::reveal Đoán trước: Animal x = new Dog("Bo"); x.Speak(); in ra gì?
+`Bo: Gau gau!`. Biến `x` khai báo kiểu `Animal`, nhưng object thật là `Dog`, nên chạy bản của `Dog`.
+:::
+
+### Biến kiểu cha chỉ thấy những gì cha có
+```csharp
+Animal x = new Dog("Bo");
+x.Speak();   // duoc
+x.Fetch();   // LOI: Animal khong co Fetch
+```
+Biến `x` được xem như một `Animal` "chung chung", nên chỉ gọi được thứ `Animal` có. Muốn kiểm tra object thật là gì: `x is Dog` cho `True`.
+
+## 5. protected
+Bài trước có nhắc `protected`: thành phần chỉ dùng được **trong class đó và các class con**. Người ngoài không thấy, nhưng con cái thì dùng được. Hợp với dữ liệu "nội bộ gia đình".
+
+## Lỗi hay gặp
+### 1. Quên base(...) khi cha cần tham số
+`public Cat(string n) { }` (không có `: base(n)`) → **CS7036**: *There is no argument given that corresponds to the required parameter 'n' of 'Animal.Animal(string)'* ("chưa đưa tham số cho constructor của cha").
+
+### 2. override mà cha không có virtual
+→ **CS0506**: *cannot override inherited member 'Animal.Speak()' because it is not marked virtual, abstract, or override* ("không ghi đè được vì cha không đánh dấu virtual"). Thêm `virtual` ở cha.
+
+### 3. Quên override ở con
+Viết `public void Speak()` (thiếu `override`) trong `Dog`: Rider cảnh báo, và khi gọi qua biến `Animal` thì vẫn chạy **bản của cha** (`Lu: ...`). Đa hình không hoạt động.
+
+### 4. Gọi method riêng của con qua biến kiểu cha
+`x.Fetch()` với `Animal x` → **CS1061**: *'Animal' does not contain a definition for 'Fetch'*.
+
+### 5. Kế thừa hai class
+`class X : Animal, Shape` → **CS1721**: *Class 'X' cannot have multiple base classes*. C# chỉ cho **một** class cha. (Muốn nhiều "khả năng" thì dùng interface, bài sau.)
+
+## Tóm tắt bài học
 ```csharp
 Animal[] zoo = { new Dog("Lu"), new Cat("Mun") };
 foreach (Animal a in zoo) a.Speak();   // da hinh
@@ -1711,12 +1853,173 @@ class Cat : Animal
     public override void Speak() => Console.WriteLine($"{Name}: Meo meo!");
 }
 ```
-- `virtual`: cho phép class con ghi đè
-- `override`: ghi đè
-- `base`: tham chiếu class cha
-- **Đa hình**: cùng lời gọi `a.Speak()`, hành vi khác nhau tùy đối tượng thật
+- `virtual`: cho phép class con ghi đè. `override`: ghi đè. `base`: class cha.
+- **Đa hình**: cùng lời gọi `a.Speak()`, hành vi khác nhau tùy object thật.
+
+## Tự kiểm tra
+:::reveal Câu 1. "Ô tô là một phương tiện", "Ô tô có một động cơ". Câu nào hợp với kế thừa?
+Câu đầu ("là một"): `class Car : Vehicle`. Câu sau ("có một") thì `Car` nên có một **property** kiểu `Engine`.
+:::
+
+:::reveal Câu 2. Cat override Speak() và trong đó gọi base.Speak() trước. new Cat("Mun").Speak() in gì?
+Hai dòng: `Mun: ...` (bản của cha) rồi `Mun: Meo meo!`.
+:::
+
+:::reveal Câu 3. Thêm class Bird : Animal không override Speak(). new Bird("Chim").Speak() in gì?
+`Chim: ...`, dùng bản của cha.
+:::
+
+## Thử thay đổi trong Rider
+1. Thêm class `Bird` có `override Speak()` in `"Chip chip"`, cho vào mảng `zoo`.
+2. Tạo class cha `NhanVien` có `virtual decimal TinhLuong()`, và class con `QuanLy` override để cộng thêm phụ cấp.
+3. Xóa chữ `override` trong `Dog` và chạy lại để thấy đa hình mất tác dụng.
 --- THEORY t12b | Abstract class và interface
-**abstract class**: không `new` được, có thể chứa method chưa cài đặt mà class con **bắt buộc** override.
+## Bạn sẽ học được gì
+- **Abstract class** (lớp trừu tượng): class cha "chưa hoàn chỉnh", không tạo object trực tiếp được.
+- **Abstract method**: hành động mà mọi class con **bắt buộc** phải tự viết.
+- **Interface** (giao diện): một bản "hợp đồng" về khả năng.
+- Một class implement **nhiều** interface.
+- Khi nào chọn abstract class, khi nào chọn interface.
+
+:::note Bạn cần biết trước
+Kế thừa, `virtual`/`override`, đa hình (bài trước).
+:::
+
+## 1. Abstract class: khuôn chưa hoàn chỉnh
+Nghĩ về "**hình học**". Bạn vẽ được một hình tròn, một hình chữ nhật. Nhưng "một hình" chung chung thì vẽ thế nào? Diện tích bao nhiêu? Không trả lời được.
+
+`Shape` (hình) là một **khái niệm chung**, chỉ để làm cha cho `Circle`, `Rect`. Ta đánh dấu nó là `abstract` (trừu tượng):
+```csharp
+abstract class Shape
+{
+    public abstract double Area();       // khong co than ham
+    public void Print() => Console.WriteLine($"{GetType().Name}: {Area():F2}");
+}
+```
+- `abstract class Shape`: **không** `new Shape()` được.
+- `public abstract double Area();`: hành động **chỉ có tên, không có thân** (kết thúc bằng dấu `;`). Nghĩa là: "mọi hình đều phải tính được diện tích, nhưng tính thế nào thì **class con tự lo**".
+- `Print()` là method bình thường, có thân, các class con **dùng chung**. `GetType().Name` cho ra tên class thật của object (`Circle`, `Rect`).
+
+## 2. Class con bắt buộc hoàn thiện
+```csharp
+class Circle : Shape
+{
+    public double R { get; init; }
+    public override double Area() => Math.PI * R * R;
+}
+
+class Rect : Shape
+{
+    public double W { get; init; }
+    public double H { get; init; }
+    public override double Area() => W * H;
+}
+```
+Mỗi con **phải** `override Area()`. Quên là Rider báo lỗi ngay.
+
+`init` giống `set`, nhưng chỉ cho gán **lúc tạo object** (trong `{ R = 1 }`), sau đó thì khóa lại.
+
+```csharp
+Shape[] s = { new Circle { R = 1 }, new Rect { W = 2, H = 3 } };
+foreach (var sh in s)
+    sh.Print();
+```
+:::reveal Xem kết quả
+```text
+Circle: 3.14
+Rect: 6.00
+```
+Đây lại là **đa hình**: `Print()` gọi `Area()`, và mỗi hình tính theo công thức của nó.
+:::
+
+:::fig Hình 1. Shape là khuôn trừu tượng; Circle và Rect phải tự viết Area()
+<svg viewBox="0 0 600 230" role="img" aria-label="Shape abstract có Area chưa có thân và Print dùng chung; Circle và Rect tự viết Area" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t12b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="200" y="14" width="200" height="96" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><text x="300" y="36" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >abstract class Shape</text><text x="216" y="64" font-size="12.5" fill="var(--c-red)" text-anchor="start" font-weight="700" font-family="var(--mono)" >abstract Area();</text><text x="216" y="88" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >Print() { ... }</text><text x="420" y="64" font-size="12" fill="var(--c-red)" text-anchor="start" font-weight="700"  >← chưa có thân</text><text x="420" y="88" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400"  >← dùng chung</text><path d="M150 152 L300 114" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12b1)"/><rect x="60" y="156" width="180" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="150" y="178" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Circle</text><text x="150" y="202" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Area() = π × R × R</text><path d="M450 152 L300 114" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12b1)"/><rect x="360" y="156" width="180" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="450" y="178" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Rect</text><text x="450" y="202" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Area() = W × H</text></svg>
+:::
+
+| | `virtual` | `abstract` |
+|---|---|---|
+| Cha có thân hàm? | **có** (bản mặc định) | **không** |
+| Con phải override? | không bắt buộc | **bắt buộc** |
+| Class chứa nó | class thường | phải là `abstract class` |
+
+## 3. Interface: hợp đồng về khả năng
+Đôi khi những thứ **không cùng họ** lại có chung một **khả năng**. Hóa đơn, tiền lương, tiền thuê nhà đều **trả tiền được**, nhưng chúng không phải "cùng một loại" gì cả.
+
+**Interface** là một **bản hợp đồng**: "ai ký hợp đồng này thì **cam kết** có những hành động sau".
+```csharp
+interface IPayable
+{
+    decimal GetAmount();     // chi ghi ten, khong co than
+}
+
+interface IPrintable
+{
+    void Print();
+}
+```
+- Quy ước: tên interface bắt đầu bằng chữ **I** (`IPayable` = "có thể trả tiền", `IPrintable` = "có thể in").
+- Trong interface chỉ **liệt kê** hành động, không viết thân, không cần chữ `public`.
+
+Class "ký hợp đồng" (gọi là **implement**, hiện thực) bằng dấu `:`, và phải viết **đủ** mọi hành động:
+```csharp
+class Invoice : IPayable, IPrintable
+{
+    public decimal GetAmount() => 1000m;
+    public void Print() => Console.WriteLine("Hoa don");
+}
+
+class Salary : IPayable
+{
+    public decimal GetAmount() => 500m;
+}
+```
+Một class chỉ có **một** cha, nhưng ký được **nhiều** hợp đồng: `Invoice` vừa trả tiền được, vừa in được.
+
+:::fig Hình 2. Interface là hợp đồng; nhiều class khác nhau cùng ký
+<svg viewBox="0 0 660 200" role="img" aria-label="Invoice, Salary, Rent cùng implement IPayable nên đều có GetAmount" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t12b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="220" y="14" width="180" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--c-orange)" stroke-width="2" /><text x="310" y="38" font-size="13" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >interface IPayable</text><text x="310" y="60" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >GetAmount()</text><path d="M115 128 L310 78" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12b2)" stroke-dasharray="5 4"/><rect x="30" y="132" width="170" height="52" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="115" y="154" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Invoice</text><text x="115" y="174" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >GetAmount() → 1000</text><path d="M310 128 L310 78" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12b2)" stroke-dasharray="5 4"/><rect x="225" y="132" width="170" height="52" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="310" y="154" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Salary</text><text x="310" y="174" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >GetAmount() → 500</text><path d="M505 128 L310 78" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t12b2)" stroke-dasharray="5 4"/><rect x="420" y="132" width="170" height="52" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="505" y="154" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Rent</text><text x="505" y="174" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >GetAmount() → ...</text><text x="414" y="48" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="700"  >← các class ký hợp đồng (implement)</text></svg>
+:::
+
+### Dùng interface làm kiểu
+```csharp
+var items = new List<IPayable> { new Invoice(), new Salary() };
+decimal tong = 0;
+foreach (var i in items)
+    tong += i.GetAmount();
+Console.WriteLine(tong);   // 1500
+```
+Danh sách này chứa "**bất cứ thứ gì trả tiền được**". Vòng lặp không cần biết đó là hóa đơn hay lương, chỉ cần biết nó có `GetAmount()`.
+
+Ví von: ổ cắm điện là một "interface". Quạt, tủ lạnh, sạc điện thoại khác nhau hoàn toàn, nhưng cùng cắm được vì cùng theo **chuẩn phích cắm**.
+
+## 4. Chọn cái nào?
+| | Abstract class | Interface |
+|---|---|---|
+| Quan hệ | "**là một**" (Circle là một Shape) | "**làm được**" (Invoice trả tiền được) |
+| Có code dùng chung? | có (như `Print()`) | thường không |
+| Có field, constructor? | có | không |
+| Một class dùng được mấy cái? | **một** | **nhiều** |
+
+Gợi ý:
+- Các class **cùng họ** và **dùng chung code** → abstract class.
+- Chỉ cần **khả năng** chung giữa những thứ khác họ → interface.
+
+## Lỗi hay gặp
+### 1. new một abstract class
+`new Shape()` → **CS0144**: *Cannot create an instance of the abstract type or interface 'Shape'* ("không tạo object từ kiểu trừu tượng hoặc interface").
+
+### 2. Class con quên override method abstract
+→ **CS0534**: *'Sq' does not implement inherited abstract member 'Shape.Area()'* ("chưa viết Area() mà cha yêu cầu"). Đặt con trỏ vào tên class, nhấn **Alt + Enter** → *Implement missing members*, Rider tự tạo khung.
+
+### 3. Implement interface mà thiếu hành động
+→ **CS0535**: *'Inv' does not implement interface member 'IP.Print()'* ("chưa thực hiện Print() trong hợp đồng"). Cũng dùng **Alt + Enter**.
+
+### 4. Quên public khi implement
+Trong class, method thực hiện interface phải là `public`. Quên thì Rider cũng báo chưa implement.
+
+### 5. Viết thân hàm cho abstract method
+`public abstract double Area() { ... }` → lỗi. Abstract method chỉ có dòng khai báo, kết thúc bằng `;`.
+
+## Tóm tắt bài học
 ```csharp
 abstract class Shape
 {
@@ -1729,7 +2032,6 @@ class Circle : Shape
     public override double Area() => Math.PI * R * R;
 }
 ```
-**interface**: một "hợp đồng" — class cam kết có các thành phần này. Một class có thể implement **nhiều** interface.
 ```csharp
 interface IPayable
 {
@@ -1745,9 +2047,26 @@ class Invoice : IPayable, IPrintable
     public void Print() => Console.WriteLine("Hoa don");
 }
 ```
-## Chọn cái nào?
-- Các class có **quan hệ "là một"** và dùng chung code → abstract class
-- Chỉ cần **khả năng** chung (có thể trả tiền, có thể in…) → interface
+- Quan hệ **"là một"** và dùng chung code → abstract class.
+- Chỉ cần **khả năng** chung → interface.
+
+## Tự kiểm tra
+:::reveal Câu 1. Có viết được Shape s = new Circle { R = 2 }; không?
+Được. Không `new Shape()` được, nhưng biến kiểu `Shape` trỏ tới một `Circle` thì được (đa hình).
+:::
+
+:::reveal Câu 2. Class Dog : Animal, IComparable, IPrintable có hợp lệ không?
+Hợp lệ: **một** class cha (`Animal`) đứng đầu, sau đó là **nhiều** interface.
+:::
+
+:::reveal Câu 3. Muốn mọi loại nhân viên đều phải có TinhLuong() riêng, và dùng chung method InPhieuLuong(), chọn gì?
+`abstract class NhanVien` với `public abstract decimal TinhLuong();` và method thường `InPhieuLuong()`.
+:::
+
+## Thử thay đổi trong Rider
+1. Thêm `class Triangle : Shape` (đáy và chiều cao), cho vào mảng `s`, chạy lại.
+2. Tạo interface `IDrawable` có `void Draw()`, cho `Circle` và `Rect` implement, mỗi hình in một dòng mô tả.
+3. Xóa method `Area()` trong `Rect` rồi dùng **Alt + Enter** để Rider tự tạo lại khung.
 --- EX 12.1 | code | t12a | Nhân viên và quản lý | 2
 TASK:
 Class `Employee` (Name, BaseSalary) có `virtual decimal GetSalary()` trả về lương cơ bản. Class `Manager : Employee` thêm `Bonus` và override `GetSalary()` = lương cơ bản + thưởng. In lương của cả hai.
