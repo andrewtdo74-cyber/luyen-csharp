@@ -779,10 +779,18 @@ function renderStats() {
   const t = today(), dow = (new Date().getDay() + 6) % 7, start = addDays(t, -dow - 77);
   const cells = []; for (let i = 0; i < 84; i++) { const d = addDays(start, i); const n = (S.log[d] || []).filter(x => !x.startsWith('g:')).length + (S.log[d] || []).filter(x => x.startsWith('g:')).length * .5; const l = d > t ? -1 : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3; cells.push(`<i ${l >= 0 ? `data-l="${l}"` : 'style="opacity:.25"'} class="${d === t ? 't' : ''}" title="${d}: ${Math.round(n)} việc"></i>`); }
   $('#heat').innerHTML = cells.join('');
-  const w8 = []; for (let k = 7; k >= 0; k--) { let n = 0; for (let j = 0; j < 7; j++) { const d = addDays(t, -dow - k * 7 + j); if (d <= t) n += (S.log[d] || []).filter(x => !x.startsWith('g:')).length; } w8.push(n); }
-  const m8 = Math.max(4, ...w8);
-  $('#wk8').innerHTML = w8.map((n, i) => `<div class="${i === 7 ? 'now' : ''}" title="${n} việc"><span style="font-size:12px;font-weight:600;color:var(--ink)">${n}</span><span class="tr" style="width:22px"><i style="height:${Math.round(n / m8 * 100)}%"></i></span><span>${i === 7 ? 'Tuần này' : `-${7 - i}t`}</span></div>`).join('');
-  $('#wk8').setAttribute('role', 'img'); $('#wk8').setAttribute('aria-label', 'Số việc đã làm 8 tuần gần nhất: ' + w8.join(', '));
+  // cach hoan thanh bai (bai ve nha + bai luyen; bai co huong dan khong tinh)
+  const cm = { independent: 0, helped: 0, solution: 0 };
+  for (const x of Object.values(S.ex)) if (x.status === 'done' && x.mode in cm) cm[x.mode]++;
+  const ctot = cm.independent + cm.helped + cm.solution, CM = [['independent', 'Tự làm, không trợ giúp', 'var(--c-teal)'], ['helped', 'Có dùng gợi ý hoặc bài giảng', 'var(--accent)'], ['solution', 'Phải xem lời giải', 'var(--c-red)']];
+  if (!ctot) $('#howdone').innerHTML = '<p class="muted" style="margin:0">Chưa có bài về nhà nào xong. Làm xong bài đầu tiên, biểu đồ sẽ hiện ở đây.</p>';
+  else {
+    const C = 2 * Math.PI * 50; let off = 0;
+    const segs = CM.map(([k, , c]) => { const len = cm[k] / ctot * C, seg = cm[k] ? `<circle cx="60" cy="60" r="50" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>` : ''; off += len; return seg; }).join('');
+    const pct = k => Math.round(cm[k] / ctot * 100);
+    $('#howdone').innerHTML = `<div class="howdone"><div class="ring" role="img" aria-label="${CM.map(([k, t]) => `${t}: ${cm[k]} bài`).join(', ')}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--plane2)" stroke-width="16"/>${segs}</svg><div class="num">${pct('independent')}%<small>tự làm</small></div></div>
+      <div class="hd-legend">${CM.map(([k, t, c]) => `<div><i style="background:${c}"></i><span>${t}</span><b>${cm[k]}</b><small>${pct(k)}%</small></div>`).join('')}<p class="muted" style="margin:4px 0 0;font-size:13px">Tổng ${ctot} bài đã xong, không tính bài có hướng dẫn trong bài học.</p></div></div>`;
+  }
   $('#mastery').innerHTML = `<div class="scroll"><table><thead><tr><th>Level</th><th class="num">Bài học</th><th class="num">Về nhà: tự làm</th><th class="num">Có trợ giúp</th><th>Nhiệm vụ bắt buộc</th></tr></thead><tbody>${D.levels.filter(L => !L.upcoming).map(L => {
     const hw = levelEx(L.n).filter(isHW), k = keyOf(L.n);
     const ind = hw.filter(e => S.ex[e.id]?.status === 'done' && S.ex[e.id].mode === 'independent').length;
