@@ -520,17 +520,25 @@ function renderHomework() {
 let W = null; // phien lam bai hien tai
 function compareOut(actual, expect) {
   const clean = s => s.replace(/\r/g, '').split('\n').map(x => x.replace(/\s+$/, ''));
-  let act = clean(actual).filter(x => !/^Process finished with exit code/i.test(x));
+  // Dan nhieu lan chay (khung Run cu chua xoa, hoac dan noi tiep vao o) -> chi lay lan chay CUOI CUNG.
+  const segs = [[]]; for (const x of clean(actual)) { if (/^Process finished with exit code/i.test(x)) segs.push([]); else segs[segs.length - 1].push(x); }
+  const runs = segs.filter(g => g.some(x => x.trim()));
+  let act = runs.length ? runs[runs.length - 1] : [];
+  while (act.length && !act[0]) act.shift();
   if (act.length && /\.(exe|dll)\b/i.test(act[0])) act.shift();
+  // Rider in dong duong dan .exe o dau moi lan chay: neu con dong .exe o giua thi cung chi lay phan sau dong .exe cuoi.
+  const lastExe = act.findLastIndex(x => /^\S.*\.(exe|dll)\s*$/i.test(x) && /[\\/]/.test(x));
+  if (lastExe >= 0) act = act.slice(lastExe + 1);
+  const multi = runs.length > 1 || lastExe >= 0;
   const exp = clean(expect.replace(/\[\[(.*?)\]\]/g, '$1'));
   const trim = a => { while (a.length && !a[a.length - 1]) a.pop(); while (a.length && !a[0]) a.shift(); return a; };
   trim(act); trim(exp);
   const loose = s => s.replace(/(\d)[.,](?=\d)/g, '$1#').replace(/\s+%/g, '%');
   const diff = f => { for (let i = 0; i < Math.max(act.length, exp.length); i++) if (f(act[i] ?? '') !== f(exp[i] ?? '')) return i; return -1; };
   const strict = diff(x => x);
-  if (strict < 0) return { ok: true };
-  if (diff(loose) < 0) return { ok: true, loose: true };
-  return { ok: false, line: strict, exp: exp[strict] ?? '(hết, không còn dòng nào)', act: act[strict] ?? '(hết, không còn dòng nào)' };
+  if (strict < 0) return { ok: true, multi };
+  if (diff(loose) < 0) return { ok: true, loose: true, multi };
+  return { ok: false, multi, line: strict, exp: exp[strict] ?? '(hết, không còn dòng nào)', act: act[strict] ?? '(hết, không còn dòng nào)' };
 }
 function claudePrompt(e, mode) {
   const st = exS(e.id), code = (W?.review ? st.reviewCode : st.code) || '';
@@ -656,8 +664,8 @@ function workPanel(e, st, hw) {
   <p class="muted" style="margin:0 0 8px;font-size:14px">Viết và chạy trong Rider, rồi dán bản vừa chạy vào đây để lưu. Ô này chỉ lưu những gì bạn dán hoặc gõ trên web.</p>
   <textarea class="code" id="code" spellcheck="false" aria-label="Code C#">${esc(codeVal || '')}</textarea>
   <div class="row" style="margin-top:8px"><button class="btn small ghost" data-copy-code>Sao chép code sang Rider</button>${e.starter && !W.review ? '<button class="btn small ghost" data-reset-code>Đặt lại code ban đầu</button>' : ''}<span class="muted" style="font-size:13px" id="saved-at">${st.savedAt ? 'Đã lưu ' + esc(st.savedAt) : ''}</span></div></div>`);
-  if (e.pasteCheck) out.push(`<div class="panel"><h3>So kết quả</h3><p class="muted" style="margin:0 0 8px;font-size:14px">Chạy trong Rider, chọn toàn bộ chữ trong khung Run (Ctrl+A, Ctrl+C) rồi dán vào đây.</p><textarea class="code out" id="out" spellcheck="false" aria-label="Output khi chạy">${esc(st.out || '')}</textarea><button class="btn small" data-compare style="margin-top:8px">So với kết quả cần đạt</button><div id="cmp">${W.cmp ? cmpHTML(W.cmp) : ''}</div></div>`);
-  const finishable = ran || W.cmp?.ok;
+  if (e.pasteCheck) out.push(`<div class="panel"><h3>So kết quả</h3><p class="muted" style="margin:0 0 8px;font-size:14px">Chạy trong Rider, chọn toàn bộ chữ trong khung Run (Ctrl+A, Ctrl+C) rồi dán vào đây.</p><textarea class="code out" id="out" spellcheck="false" aria-label="Output khi chạy">${esc(st.out || '')}</textarea><div class="row" style="margin-top:8px"><button class="btn small" data-compare>${W.cmp ? 'So lại' : 'So với kết quả cần đạt'}</button>${st.out ? '<button class="btn small ghost" data-clear-out>Xóa ô output</button>' : ''}</div><div id="cmp">${W.cmp ? cmpHTML(W.cmp, W.cmpStale) : ''}</div></div>`);
+  const finishable = ran || (W.cmp?.ok && !W.cmpStale);
   out.push(`<div class="panel"><h3>Nộp bài</h3>
   <label class="check"><input type="checkbox" id="ran" ${ran ? 'checked' : ''}><span>Tôi đã chạy chương trình trong Rider và kết quả <b>giống</b> phần "Kết quả cần đạt".</span></label>
   <div class="row"><button class="btn ghost small" data-claude>Gửi Claude chấm</button><label class="check" style="padding:0"><input type="checkbox" id="claude-ok" ${st.claude ? 'checked' : ''}><span style="font-size:14px">Claude đã chấm: ĐẠT</span></label></div>
@@ -665,9 +673,12 @@ function workPanel(e, st, hw) {
   <button class="btn accent" data-finish ${finishable && (st.status !== 'done' || W.review) ? '' : 'disabled'}>${W.review ? 'Hoàn thành lượt ôn' : st.status === 'done' ? 'Đã hoàn thành' : 'Hoàn thành bài'}</button></div>`);
   return out.join('');
 }
-function cmpHTML(c) {
-  if (c.ok) return `<div class="res ok"><b>Khớp với kết quả cần đạt.</b>${c.loose ? ' (Chỉ khác dấu thập phân/phân cách hàng nghìn do cài đặt vùng của máy.)' : ''}</div>`;
-  return `<div class="res bad"><b>Khác ở dòng ${c.line + 1}.</b><pre>Cần:   ${esc(c.exp)}\nĐang có: ${esc(c.act)}</pre><span class="muted" style="font-size:14px">Kiểm tra lệnh in ra dòng này: khoảng trắng, dấu câu, chữ hoa/thường, hoặc phép tính trước đó.</span></div>`;
+function cmpHTML(c, stale) {
+  const meta = `<div class="muted" style="font-size:13px;margin-top:6px">Lần so thứ ${c.n || 1} · ${esc(c.at || '')}${c.multi ? ' · ô có nhiều lần chạy, chỉ so lần chạy cuối cùng' : ''}</div>`
+    + (stale ? '<div class="muted" style="font-size:13px;margin-top:4px"><b>Đã sửa sau lần so này</b> — chạy lại trong Rider, dán output mới rồi bấm <b>So lại</b>.</div>' : '');
+  const st = stale ? ' style="opacity:.55"' : '';
+  if (c.ok) return `<div class="res ok"${st}><b>Khớp với kết quả cần đạt.</b>${c.loose ? ' (Chỉ khác dấu thập phân/phân cách hàng nghìn do cài đặt vùng của máy.)' : ''}${meta}</div>`;
+  return `<div class="res bad"${st}><b>Khác ở dòng ${c.line + 1}.</b><pre>Cần:   ${esc(c.exp)}\nĐang có: ${esc(c.act)}</pre><span class="muted" style="font-size:14px">Kiểm tra lệnh in ra dòng này: khoảng trắng, dấu câu, chữ hoa/thường, hoặc phép tính trước đó.</span>${c.same ? '<div class="muted" style="font-size:13px;margin-top:6px"><b>Output trong ô giống hệt lần so trước.</b> Sửa code xong cần chạy lại trong Rider rồi dán output mới vào ô (ô web không tự chạy code).</div>' : ''}${meta}</div>`;
 }
 function finishEx(e, extra = {}) {
   const st = exS(e.id); const hw = scored(e);
@@ -1040,7 +1051,8 @@ document.addEventListener('click', async ev => {
   if ('claude' in d) return copyText(claudePrompt(e), 'Đã sao chép — dán vào chat Claude để được chấm');
   if ('copyCode' in d) return copyText($('#code').value, 'Đã sao chép code');
   if ('resetCode' in d) { st.code = e.starter || ''; save(); return renderEx(); }
-  if ('compare' in d) { st.out = $('#out').value; W.cmp = compareOut(st.out, e.expect); if (st.status !== 'done') st.status = 'doing'; st.attempts = (st.attempts || 0) + (W.cmp.ok ? 0 : 1); save(); return renderEx(); }
+  if ('compare' in d) { st.out = $('#out').value; const prevOut = W.cmp ? W.cmpOut : null; W.cmp = compareOut(st.out, e.expect); W.cmp.same = prevOut != null && prevOut === st.out; W.cmpOut = st.out; W.cmp.n = (W.cmpN = (W.cmpN || 0) + 1); W.cmp.at = new Date().toLocaleTimeString('vi-VN'); W.cmp.code = W.review ? st.reviewCode : st.code; W.cmpStale = false; if (st.status !== 'done') st.status = 'doing'; st.attempts = (st.attempts || 0) + (W.cmp.ok ? 0 : 1); save(); return renderEx(); }
+  if ('clearOut' in d) { st.out = ''; save(); renderEx(); $('#out')?.focus(); return; }
   if ('finish' in d) { if (W.review && W.cmp && !W.cmp.ok) W.reviewWrong = true; return finishEx(e); }
   if ('taskDone' in d) return finishEx(e);
 });
@@ -1062,15 +1074,24 @@ document.addEventListener('input', ev => {
   const t = ev.target;
   if (W && t.id === 'code') { const st = exS(W.id); if (W.review) st.reviewCode = t.value; else st.code = t.value; if (st.status === 'new') st.status = 'doing'; st.savedAt = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); const s = $('#saved-at'); if (s) s.textContent = 'Đã lưu ' + st.savedAt; save(); }
   if (W && t.id === 'out') { exS(W.id).out = t.value; save(); }
+  if (W && W.cmp && !W.cmpStale && (t.id === 'out' || t.id === 'code')) { W.cmpStale = true; const c = $('#cmp'); if (c) c.innerHTML = cmpHTML(W.cmp, true); const f = $('[data-finish]'); const st = exS(W.id); if (f && !(W.review ? W.ran : st.ran)) f.disabled = true; }
   if (W && t.dataset.note) { const st = exS(W.id); (st.note ||= {})[t.dataset.note] = t.value; save(); }
   if (t.dataset.tcode) { const a = testStatus().attempt; a.codeText[t.dataset.tcode] = t.value; save(); }
   if (t.id === 'set-name') { S.settings.name = t.value; save(); }
   if (t.classList.contains('doi-r')) { const f = t.closest('.doi'), v = +t.value, e = v <= 3 ? 'l' : v >= 97 ? 'r' : '';
     f.style.setProperty('--p', v + '%'); f.dataset.edge = e; f.querySelector('.doi-knob').textContent = e === 'l' ? '\u203a' : e === 'r' ? '\u2039' : '\u2039\u203a'; }
 });
+// O output: dan vao luon THAY toan bo noi dung cu (tranh dan noi tiep sau output lan truoc roi so mai van sai).
+document.addEventListener('paste', ev => {
+  const t = ev.target; if (!W || t.id !== 'out' || !t.value.trim()) return;
+  if (t.selectionStart === 0 && t.selectionEnd === t.value.length) return;
+  const txt = ev.clipboardData?.getData('text'); if (txt == null || txt === '') return;
+  ev.preventDefault(); t.value = txt; t.selectionStart = t.selectionEnd = txt.length;
+  t.dispatchEvent(new Event('input', { bubbles: true }));
+});
 document.addEventListener('change', async ev => {
   const t = ev.target;
-  if (W && t.id === 'ran') { const st = exS(W.id); if (W.review) W.ran = t.checked; else st.ran = t.checked; save(); const f = $('[data-finish]'); if (f) f.disabled = !((t.checked || W.cmp?.ok) && (st.status !== 'done' || W.review)); return; }
+  if (W && t.id === 'ran') { const st = exS(W.id); if (W.review) W.ran = t.checked; else st.ran = t.checked; save(); const f = $('[data-finish]'); if (f) f.disabled = !((t.checked || (W.cmp?.ok && !W.cmpStale)) && (st.status !== 'done' || W.review)); return; }
   if (W && t.id === 'claude-ok') { exS(W.id).claude = t.checked; save(); return; }
   if (W && t.dataset.step != null) { const st = exS(W.id); (st.steps ||= [])[Number(t.dataset.step)] = t.checked; if (st.status === 'new') st.status = 'doing'; save(); const f = $('[data-task-done]'); if (f) f.disabled = !(EX[W.id].steps.every((_, i) => st.steps[i]) && st.status !== 'done'); return; }
   if (t.dataset.tscore) { const a = testStatus().attempt; a.codeScore[t.dataset.tscore] = t.value; save(); return; }
