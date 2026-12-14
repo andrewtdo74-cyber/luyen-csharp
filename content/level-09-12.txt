@@ -1466,23 +1466,129 @@ Không ghi gì thì mặc định là `private`.
 Quy tắc thường dùng: **dữ liệu để private**, **hành động để public**. Người ngoài không được tự ý sửa `age` thành -5; muốn đổi phải qua method như `SinhNhat()`. Ý tưởng này gọi là **đóng gói**, bài sau học kỹ.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Truy cập field private từ ngoài
+:::doi Đọc field private từ ngoài class
+var p = new Person("An");
+Console.WriteLine(p.[[name]]);
+
+class Person
+{
+    private string name;
+    public Person(string n) { name = n; }
+    public string GetName() { return name; }
+}
+LOI: 'Person.name' is inaccessible due to its protection level
+---
+var p = new Person("An");
+Console.WriteLine(p.[[GetName()]]);
+
+class Person
+{
+    private string name;
+    public Person(string n) { name = n; }
+    public string GetName() { return name; }
+}
+KQ: An
+:::
 `Console.WriteLine(p.name);` → **CS0122**: *'Person.name' is inaccessible due to its protection level* ("không truy cập được vì mức bảo vệ"). Hoặc thêm method/property public, hoặc (tạm thời) đổi thành `public`.
 
 ### 2. new mà thiếu đối số cho constructor
+:::doi new thiếu đối số cho constructor
+var p = new Person([[ ]]);
+Console.WriteLine(p.Age);
+
+class Person
+{
+    public string Name; public int Age;
+    public Person(string name, int age) { Name = name; Age = age; }
+}
+LOI: There is no argument given that corresponds to the required parameter 'name'
+---
+var p = new Person([["An", 20]]);
+Console.WriteLine(p.Age);
+
+class Person
+{
+    public string Name; public int Age;
+    public Person(string name, int age) { Name = name; Age = age; }
+}
+KQ: 20
+:::
 `new Person()` khi constructor cần `(string name, int age)` → **CS7036**: *There is no argument given that corresponds to the required parameter 'name'*. Truyền đủ: `new Person("An", 20)`.
 
 ### 3. Viết kiểu trả về cho constructor
+:::doi Constructor có kiểu trả về void
+var p = new Person("An");
+Console.WriteLine(p.Name);
+
+class Person
+{
+    public string Name = "";
+    public [[void]] Person(string n) { Name = n; }
+}
+LOI: 'Person': member names cannot be the same as their enclosing type
+---
+var p = new Person("An");
+Console.WriteLine(p.Name);
+
+class Person
+{
+    public string Name = "";
+    public Person(string n) { Name = n; }
+}
+KQ: An
+:::
 `public void Person(...)` thì nó không còn là constructor mà thành method thường. Constructor **không** có kiểu trả về.
 
 ### 4. Quên this khi tham số trùng tên
+:::doi Quên this khi tham số trùng tên field
+var p = new Person("An");
+p.Introduce();
+
+class Person
+{
+    private string name = "";
+    public Person(string name) { [[name = name;]] }
+    public void Introduce() { Console.WriteLine($"Toi la {name}"); }
+}
+VANG: Assignment made to same variable
+KQ: Toi la
+---
+var p = new Person("An");
+p.Introduce();
+
+class Person
+{
+    private string name = "";
+    public Person(string name) { [[this.name = name;]] }
+    public void Introduce() { Console.WriteLine($"Toi la {name}"); }
+}
+KQ: Toi la An
+:::
 Viết `name = name;` thì chỉ gán tham số cho chính nó, field vẫn rỗng. Rider sẽ gạch dưới cảnh báo. Viết `this.name = name;`.
 
 ### 5. Dùng object chưa new
-```csharp
-Person x = null;
+:::doi Dùng object chưa new
+Person x = [[null]];
 x.Introduce();
-```
+
+class Person
+{
+    public void Introduce() { Console.WriteLine("Xin chao"); }
+}
+NGOAILE: NullReferenceException: Object reference not set to an instance of an object.
+---
+Person x = [[new Person()]];
+x.Introduce();
+
+class Person
+{
+    public void Introduce() { Console.WriteLine("Xin chao"); }
+}
+KQ: Xin chao
+:::
 Khi chạy: `NullReferenceException: Object reference not set to an instance of an object.` ("Biến chưa trỏ tới object nào"). Chưa `new` thì chưa có căn hộ, không thể bảo nó làm gì.
 
 ## Tóm tắt bài học
@@ -1645,23 +1751,112 @@ Ví von: trong lớp học, **tên** và **vở** là của từng học sinh (f
 - Các hàm `static` bạn viết ở Level 9 cũng vậy: không cần object để gọi.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Gán property chỉ đọc
+:::doi Gán property chỉ đọc
+var sp = new Product(1);
+[[sp.Id = 5;]]
+Console.WriteLine(sp.Id);
+
+class Product
+{
+    public int Id { get; }
+    public Product(int id) { Id = id; }
+}
+LOI: Property or indexer 'Product.Id' cannot be assigned to -- it is read only
+---
+var sp = new Product([[5]]);
+Console.WriteLine(sp.Id);
+
+class Product
+{
+    public int Id { get; }
+    public Product(int id) { Id = id; }
+}
+KQ: 5
+:::
 `sp.Id = 5;` → **CS0200**: *Property or indexer 'Product.Id' cannot be assigned to -- it is read only* ("chỉ đọc, không gán được"). Gán trong constructor thôi.
 
 ### 2. Gọi static qua object
+:::doi Đọc static qua object
+var sp = new Product();
+Console.WriteLine([[sp]].Total);
+
+class Product
+{
+    public static int Total;
+    public Product() { Total++; }
+}
+LOI: Member 'Product.Total' cannot be accessed with an instance reference
+---
+var sp = new Product();
+Console.WriteLine([[Product]].Total);
+
+class Product
+{
+    public static int Total;
+    public Product() { Total++; }
+}
+KQ: 1
+:::
 `sp.Total` → **CS0176**: *Member 'Product.Total' cannot be accessed with an instance reference; qualify it with a type name instead* ("không truy cập qua object, hãy dùng tên class"). Viết `Product.Total`.
 
 ### 3. Property tự gọi chính nó
-```csharp
-public decimal Price
+:::doi Property tự gọi chính nó
+var sp = new Product();
+sp.Price = 10;
+Console.WriteLine(sp.Price);
+
+class Product
 {
-    get => Price;      // sai: goi lai chinh Price
-    set => Price = value;
+    private decimal price;
+    public decimal Price
+    {
+        get => [[Price]];
+        set => [[Price]] = value;
+    }
 }
-```
+NGOAILE: Stack overflow.
+---
+var sp = new Product();
+sp.Price = 10;
+Console.WriteLine(sp.Price);
+
+class Product
+{
+    private decimal price;
+    public decimal Price
+    {
+        get => [[price]];
+        set => [[price]] = value;
+    }
+}
+KQ: 10
+:::
 Chạy là sập `Stack overflow.` (đọc Price lại đọc Price… mãi). Trong `get`/`set` phải dùng **field** viết thường `price`.
 
 ### 4. Cảnh báo CS8618 với string
+:::doi Property string không có giá trị ban đầu
+var sp = new Product();
+Console.WriteLine("Ten: " + sp.Name);
+
+class Product
+{
+    public string Name { get; set; }[[ ]]
+}
+VANG: Non-nullable property 'Name' must contain a non-null value when exiting constructor
+KQ: Ten:
+---
+var sp = new Product();
+Console.WriteLine("Ten: " + sp.Name);
+
+class Product
+{
+    public string Name { get; set; } [[= "";]]
+}
+KQ: Ten:
+:::
 Viết `public string Name { get; set; }` không có giá trị ban đầu, Rider gạch vàng: *Non-nullable property 'Name' must contain a non-null value when exiting constructor*. Chỉ là cảnh báo, chương trình vẫn chạy; thêm `= "";` là hết.
 
 ## Tóm tắt bài học
@@ -2043,19 +2238,141 @@ Biến `x` được xem như một `Animal` "chung chung", nên chỉ gọi đư
 Bài trước có nhắc `protected`: thành phần chỉ dùng được **trong class đó và các class con**. Người ngoài không thấy, nhưng con cái thì dùng được. Hợp với dữ liệu "nội bộ gia đình".
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên base(...) khi cha cần tham số
+:::doi Quên base(...) khi cha cần tham số
+var c = new Cat("Mun");
+Console.WriteLine(c.Name);
+
+class Animal
+{
+    public string Name;
+    public Animal(string n) { Name = n; }
+}
+class Cat : Animal
+{
+    public Cat(string n)[[ ]] { }
+}
+LOI: There is no argument given that corresponds to the required parameter 'n' of 'Animal.Animal(string)'
+---
+var c = new Cat("Mun");
+Console.WriteLine(c.Name);
+
+class Animal
+{
+    public string Name;
+    public Animal(string n) { Name = n; }
+}
+class Cat : Animal
+{
+    public Cat(string n) [[: base(n)]] { }
+}
+KQ: Mun
+:::
 `public Cat(string n) { }` (không có `: base(n)`) → **CS7036**: *There is no argument given that corresponds to the required parameter 'n' of 'Animal.Animal(string)'* ("chưa đưa tham số cho constructor của cha").
 
 ### 2. override mà cha không có virtual
+:::doi override mà cha không có virtual
+Animal x = new Dog();
+x.Speak();
+
+class Animal
+{
+    public[[ ]] void Speak() { Console.WriteLine("(tieng keu chung)"); }
+}
+class Dog : Animal
+{
+    public override void Speak() { Console.WriteLine("Gau gau"); }
+}
+LOI: cannot override inherited member 'Animal.Speak()' because it is not marked virtual, abstract, or override
+---
+Animal x = new Dog();
+x.Speak();
+
+class Animal
+{
+    public [[virtual]] void Speak() { Console.WriteLine("(tieng keu chung)"); }
+}
+class Dog : Animal
+{
+    public override void Speak() { Console.WriteLine("Gau gau"); }
+}
+KQ: Gau gau
+:::
 → **CS0506**: *cannot override inherited member 'Animal.Speak()' because it is not marked virtual, abstract, or override* ("không ghi đè được vì cha không đánh dấu virtual"). Thêm `virtual` ở cha.
 
 ### 3. Quên override ở con
+:::doi Con quên chữ override
+Animal x = new Dog();
+x.Speak();
+
+class Animal
+{
+    public virtual void Speak() { Console.WriteLine("(tieng keu chung)"); }
+}
+class Dog : Animal
+{
+    public[[ ]] void Speak() { Console.WriteLine("Gau gau"); }
+}
+VANG: 'Dog.Speak()' hides inherited member 'Animal.Speak()'
+KQ: (tieng keu chung)
+---
+Animal x = new Dog();
+x.Speak();
+
+class Animal
+{
+    public virtual void Speak() { Console.WriteLine("(tieng keu chung)"); }
+}
+class Dog : Animal
+{
+    public [[override]] void Speak() { Console.WriteLine("Gau gau"); }
+}
+KQ: Gau gau
+:::
 Viết `public void Speak()` (thiếu `override`) trong `Dog`: Rider cảnh báo, và khi gọi qua biến `Animal` thì vẫn chạy **bản của cha** (`Lu: ...`). Đa hình không hoạt động.
 
 ### 4. Gọi method riêng của con qua biến kiểu cha
+:::doi Gọi method của con qua biến kiểu cha
+[[Animal]] x = new Dog();
+x.Fetch();
+
+class Animal { }
+class Dog : Animal
+{
+    public void Fetch() { Console.WriteLine("Cho chay di nhat bong"); }
+}
+LOI: 'Animal' does not contain a definition for 'Fetch'
+---
+[[Dog]] x = new Dog();
+x.Fetch();
+
+class Animal { }
+class Dog : Animal
+{
+    public void Fetch() { Console.WriteLine("Cho chay di nhat bong"); }
+}
+KQ: Cho chay di nhat bong
+:::
 `x.Fetch()` với `Animal x` → **CS1061**: *'Animal' does not contain a definition for 'Fetch'*.
 
 ### 5. Kế thừa hai class
+:::doi Kế thừa hai class
+Console.WriteLine(new X().Name);
+
+class Animal { public string Name = "X"; }
+class Shape { }
+class X : Animal, [[Shape]] { }
+LOI: Class 'X' cannot have multiple base classes: 'Animal' and 'Shape'
+---
+Console.WriteLine(new X().Name);
+
+class Animal { public string Name = "X"; }
+interface [[IShape]] { }
+class X : Animal, [[IShape]] { }
+KQ: X
+:::
 `class X : Animal, Shape` → **CS1721**: *Class 'X' cannot have multiple base classes*. C# chỉ cho **một** class cha. (Muốn nhiều "khả năng" thì dùng interface, bài sau.)
 
 ## Tóm tắt bài học
@@ -2235,19 +2552,130 @@ Gợi ý:
 - Chỉ cần **khả năng** chung giữa những thứ khác họ → interface.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. new một abstract class
+:::doi new một abstract class
+Shape s = new [[Shape()]];
+Console.WriteLine(s.Area());
+
+abstract class Shape { public abstract double Area(); }
+class Sq : Shape
+{
+    public double Side;
+    public Sq(double a) { Side = a; }
+    public override double Area() { return Side * Side; }
+}
+LOI: Cannot create an instance of the abstract type or interface 'Shape'
+---
+Shape s = new [[Sq(2)]];
+Console.WriteLine(s.Area());
+
+abstract class Shape { public abstract double Area(); }
+class Sq : Shape
+{
+    public double Side;
+    public Sq(double a) { Side = a; }
+    public override double Area() { return Side * Side; }
+}
+KQ: 4
+:::
 `new Shape()` → **CS0144**: *Cannot create an instance of the abstract type or interface 'Shape'* ("không tạo object từ kiểu trừu tượng hoặc interface").
 
 ### 2. Class con quên override method abstract
+:::doi Con quên viết method abstract
+Shape s = new Sq(3);
+Console.WriteLine(s.Area());
+
+abstract class Shape { public abstract double Area(); }
+class [[Sq]] : Shape
+{
+    public double Side;
+    public Sq(double a) { Side = a; }
+}
+LOI: 'Sq' does not implement inherited abstract member 'Shape.Area()'
+---
+Shape s = new Sq(3);
+Console.WriteLine(s.Area());
+
+abstract class Shape { public abstract double Area(); }
+class Sq : Shape
+{
+    public double Side;
+    public Sq(double a) { Side = a; }
+    [[public override double Area() { return Side * Side; }]]
+}
+KQ: 9
+:::
 → **CS0534**: *'Sq' does not implement inherited abstract member 'Shape.Area()'* ("chưa viết Area() mà cha yêu cầu"). Đặt con trỏ vào tên class, nhấn **Alt + Enter** → *Implement missing members*, Rider tự tạo khung.
 
 ### 3. Implement interface mà thiếu hành động
+:::doi Class thiếu hành động của interface
+IP x = new Inv();
+x.Print();
+
+interface IP { void Print(); }
+class [[Inv]] : IP
+{
+}
+LOI: 'Inv' does not implement interface member 'IP.Print()'
+---
+IP x = new Inv();
+x.Print();
+
+interface IP { void Print(); }
+class Inv : IP
+{
+    [[public void Print() { Console.WriteLine("In hoa don"); }]]
+}
+KQ: In hoa don
+:::
 → **CS0535**: *'Inv' does not implement interface member 'IP.Print()'* ("chưa thực hiện Print() trong hợp đồng"). Cũng dùng **Alt + Enter**.
 
 ### 4. Quên public khi implement
+:::doi Quên public khi implement
+IP x = new Inv();
+x.Print();
+
+interface IP { void Print(); }
+class Inv : IP
+{
+    [[void]] Print() { Console.WriteLine("In hoa don"); }
+}
+LOI: 'Inv' does not implement interface member 'IP.Print()'
+---
+IP x = new Inv();
+x.Print();
+
+interface IP { void Print(); }
+class Inv : IP
+{
+    [[public]] void Print() { Console.WriteLine("In hoa don"); }
+}
+KQ: In hoa don
+:::
 Trong class, method thực hiện interface phải là `public`. Quên thì Rider cũng báo chưa implement.
 
 ### 5. Viết thân hàm cho abstract method
+:::doi Abstract method có thân hàm
+Console.WriteLine(new Sq().Area());
+
+abstract class Shape
+{
+    public abstract double Area() [[{ return 0; }]]
+}
+class Sq : Shape { public override double Area() { return 4; } }
+LOI: 'Shape.Area()' cannot declare a body because it is marked abstract
+---
+Console.WriteLine(new Sq().Area());
+
+abstract class Shape
+{
+    public abstract double Area()[[;]]
+}
+class Sq : Shape { public override double Area() { return 4; } }
+KQ: 4
+:::
 `public abstract double Area() { ... }` → lỗi. Abstract method chỉ có dòng khai báo, kết thúc bằng `;`.
 
 ## Tóm tắt bài học
