@@ -666,7 +666,60 @@ WHY:
 
 === LEVEL 4 | Nhập dữ liệu & ép kiểu | Đọc dữ liệu người dùng, chuyển chuỗi thành số, định dạng output
 --- THEORY t4a | Console.ReadLine và Parse
-`Console.ReadLine()` luôn trả về **string**. Muốn tính toán phải chuyển sang số.
+## Bạn sẽ học được gì
+- Cho người dùng **gõ dữ liệu** vào chương trình bằng `Console.ReadLine()`.
+- Hiểu vì sao dữ liệu gõ vào luôn là **chữ**, và cách đổi sang số bằng `int.Parse`, `double.Parse`.
+- Đổi qua lại giữa các kiểu: ép kiểu `(int)`, `Convert.ToInt32`, `ToString()`.
+
+:::note Bạn cần biết trước
+`Console.Write` (in không xuống dòng, Level 1), biến và kiểu (Level 2), phép tính (Level 3).
+:::
+
+## 1. Chương trình biết hỏi
+Đến giờ, mọi giá trị đều viết sẵn trong code. Muốn đổi tên hay tuổi, bạn phải sửa code rồi chạy lại. Chương trình thật thì **hỏi** người dùng và dùng câu trả lời. Lệnh để đọc câu trả lời là:
+```csharp
+string ten = Console.ReadLine();
+```
+`ReadLine` nghĩa là "đọc một dòng". Khi máy chạy tới lệnh này, chương trình **dừng lại chờ** người dùng gõ chữ và nhấn **Enter**. Chữ vừa gõ được cất vào biến `ten`.
+
+Thường ta in câu hỏi bằng `Write` ngay trước, để người dùng gõ trên cùng dòng với câu hỏi:
+```csharp
+Console.Write("Nhap ten: ");
+string ten = Console.ReadLine();
+Console.WriteLine($"Chao {ten}!");
+```
+:::fig Hình 1. Ba bước khi chương trình hỏi và đọc câu trả lời
+<svg viewBox="0 0 760 196" role="img" aria-label="Write in câu hỏi; ReadLine dừng chương trình chờ người dùng gõ; nhấn Enter thì chữ An được cất vào biến ten" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t4a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="125" y="22" font-size="13.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >① Write in câu hỏi</text><rect x="10" y="34" width="230" height="92" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="10" y="34" width="230" height="28" rx="10" fill="#262a33"/><rect x="10" y="52" width="230" height="10" fill="#262a33"/><text x="24" y="53" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="24" y="84" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Nhap&#160;ten:&#160;</text><rect x="114.0" y="69" width="3" height="19" fill="#ffd43b"/><path d="M242 80L258 80" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t4a1)"/><text x="375" y="22" font-size="13.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >② ReadLine: chờ bạn gõ</text><rect x="260" y="34" width="230" height="92" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="260" y="34" width="230" height="28" rx="10" fill="#262a33"/><rect x="260" y="52" width="230" height="10" fill="#262a33"/><text x="274" y="53" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="274" y="84" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Nhap&#160;ten:&#160;</text><text x="364.0" y="84" font-size="15" fill="#7fd3c4" text-anchor="start" font-weight="500" font-family="var(--mono)" >An</text><rect x="382.0" y="69" width="3" height="19" fill="#ffd43b"/><text x="375" y="112" font-size="11.5" fill="#aab1bd" text-anchor="middle" font-weight="400"  >chương trình đứng chờ…</text><path d="M492 80L508 80" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t4a1)"/><text x="625" y="22" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >③ Enter: chữ vào biến</text><rect x="510" y="34" width="230" height="92" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="510" y="34" width="230" height="28" rx="10" fill="#262a33"/><rect x="510" y="52" width="230" height="10" fill="#262a33"/><text x="524" y="53" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="524" y="84" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Nhap&#160;ten:&#160;</text><text x="614.0" y="84" font-size="15" fill="#7fd3c4" text-anchor="start" font-weight="500" font-family="var(--mono)" >An</text><rect x="524" y="93" width="3" height="19" fill="#ffd43b"/><text x="20" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >string</text><text x="70.4" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >&#160;</text><text x="78.80000000000001" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >ten</text><text x="104.00000000000001" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >&#160;</text><text x="112.40000000000002" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >=</text><text x="120.80000000000003" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >&#160;</text><text x="129.20000000000002" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="188.0" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="196.4" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >ReadLine</text><text x="263.6" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="272.0" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="280.4" y="164" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><path d="M330 160L420 160" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t4a1)"/><rect x="445.0" y="135.0" width="110" height="50" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="453.0" y="123.0" width="44" height="22" rx="6" fill="var(--ink)"/><text x="475.0" y="139.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >ten</text><text x="500" y="170.48" font-size="18" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >"An"</text><text x="570" y="166" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >kiểu string</text></svg>
+:::
+
+:::reveal Chạy thử: nếu bạn gõ An rồi Enter
+```text
+Nhap ten: An
+Chao An!
+```
+Chữ `An` ở dòng 1 là chữ **bạn gõ**, không phải chương trình in ra.
+:::
+
+:::note Gõ ở đâu trong Rider?
+Khi chương trình đang chờ, bấm chuột vào **khung Run** (ở dưới cùng), gõ câu trả lời rồi nhấn **Enter**. Nếu chương trình "chạy mãi không xong", rất có thể nó đang chờ bạn gõ.
+:::
+
+## 2. ReadLine luôn trả lại chữ
+Dù bạn gõ `25`, thứ `ReadLine` đưa lại vẫn là **chuỗi** `"25"`: hai ký tự `2` và `5`, giống chữ viết trên giấy. Máy chưa coi nó là con số, nên chưa tính toán được.
+
+Muốn tính, phải **đổi chuỗi sang số** bằng `int.Parse` (số nguyên) hoặc `double.Parse` (số có phần lẻ). "Parse" nghĩa là "đọc hiểu":
+```csharp
+Console.Write("Nhap tuoi: ");
+int tuoi = int.Parse(Console.ReadLine());
+Console.WriteLine($"Nam sau ban {tuoi + 1} tuoi");
+```
+:::fig Hình 2. Chuỗi "25" và số 25 khác nhau thế nào
+<svg viewBox="0 0 760 130" role="img" aria-label="int.Parse đổi chuỗi 25 thành số 25; cộng 1 vào chuỗi thì ra 251, cộng 1 vào số thì ra 26" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t4a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="25.0" y="33.0" width="110" height="54" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="33.0" y="21.0" width="64" height="22" rx="6" fill="var(--ink)"/><text x="65.0" y="37.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >chuoi</text><text x="80" y="71.2" font-size="20" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >"25"</text><text x="80" y="112" font-size="12" fill="var(--c-teal)" text-anchor="middle" font-weight="400"  >string: hai ký tự 2 và 5</text><path d="M145 60L255 60" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t4a2)"/><text x="200" y="48" font-size="13" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >int.Parse(...)</text><rect x="265.0" y="33.0" width="110" height="54" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="273.0" y="21.0" width="34" height="22" rx="6" fill="var(--ink)"/><text x="290.0" y="37.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >so</text><text x="320" y="71.2" font-size="20" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >25</text><text x="320" y="112" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="400"  >int: con số 25</text><rect x="430" y="22" width="320" height="96" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="446" y="50" font-size="15" fill="var(--c-red)" text-anchor="start" font-weight="700" font-family="var(--mono)" >chuoi + 1  →  "251"</text><text x="446" y="72" font-size="12" fill="var(--c-red)" text-anchor="start" font-weight="400"  >chữ + số = nối chữ</text><text x="446" y="98" font-size="15" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >so + 1     →  26</text></svg>
+:::
+
+Đọc dòng `int tuoi = int.Parse(Console.ReadLine());` từ **trong ra ngoài**: `Console.ReadLine()` chạy trước, lấy chữ người dùng gõ; `int.Parse(...)` đổi chữ đó thành số; cuối cùng số được cất vào `tuoi`.
+
+Ví dụ đầy đủ:
 ```csharp
 Console.Write("Nhap ten: ");
 string name = Console.ReadLine();
@@ -679,15 +732,106 @@ double h = double.Parse(Console.ReadLine());
 
 Console.WriteLine($"Chao {name}, nam sau ban {age + 1} tuoi");
 ```
-## Ép kiểu
+
+:::warn Máy Windows tiếng Việt: gõ số lẻ bằng dấu phẩy
+Trên máy đặt vùng Việt Nam, `double.Parse` hiểu **dấu phẩy** là dấu thập phân. Gõ `1,72` sẽ ra 1.72 đúng ý. Còn gõ `1.72` thì máy hiểu dấu chấm là phân cách hàng nghìn, ra **172**! Khi chạy chương trình trên máy bạn, hãy gõ số lẻ bằng dấu phẩy. (Trong **code** thì vẫn luôn viết dấu chấm: `1.72`.)
+:::
+
+:::tip Rider gạch vàng dưới Console.ReadLine()?
+Rider có thể gạch chân vàng và nói "Possible null reference" (có thể không có giá trị). Đây chỉ là **cảnh báo**, không phải lỗi, chương trình vẫn chạy. Bạn có thể bỏ qua ở giai đoạn này.
+:::
+
+## 3. Ép kiểu và đổi kiểu
+Đôi khi bạn có số `double` mà cần `int`, hoặc có số mà cần chuỗi. Có vài cách đổi:
+
+:::fig Hình 3. Các cách đổi kiểu hay dùng
+<svg viewBox="0 0 760 196" role="img" aria-label="Ép kiểu: (int)9.8 bằng 9; Convert.ToInt32(9.8) bằng 10; ToString đổi số thành chuỗi; int.Parse đổi chuỗi thành số" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t4a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="740" height="38" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="35" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >(int)9.8</text><text x="300" y="35" font-size="14.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >→  9</text><text x="410" y="35" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="600"  >cắt bỏ phần lẻ (không làm tròn)</text><rect x="10" y="56" width="740" height="38" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="81" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Convert.ToInt32(9.8)</text><text x="300" y="81" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >→  10</text><text x="410" y="81" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="600"  >làm tròn về số nguyên gần nhất</text><rect x="10" y="102" width="740" height="38" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="127" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >9.8.ToString()</text><text x="300" y="127" font-size="14.5" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >→  "9.8"</text><text x="410" y="127" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="600"  >đổi số thành chuỗi</text><rect x="10" y="148" width="740" height="38" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="173" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >int.Parse("9")</text><text x="300" y="173" font-size="14.5" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >→  9</text><text x="410" y="173" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="600"  >đổi chuỗi thành số</text></svg>
+:::
+
 ```csharp
 double d = 9.8;
-int i = (int)d;          // 9  (cat bo phan le, ep kieu tuong minh)
-int j = Convert.ToInt32(d); // 10 (lam tron)
-string s = i.ToString(); // "9"
+int i = (int)d;               // 9   (cat bo phan le)
+int j = Convert.ToInt32(d);   // 10  (lam tron)
+string s = i.ToString();      // "9" (so thanh chuoi)
 ```
+- **`(int)`** đặt trước giá trị gọi là **ép kiểu**: "tôi biết sẽ mất phần lẻ, cứ đổi đi". Nó **cắt** phần lẻ, không làm tròn: `(int)9.8` = `9`.
+- **`Convert.ToInt32`** đổi và **làm tròn**: `Convert.ToInt32(9.8)` = `10`.
+- **`.ToString()`** đổi bất kỳ giá trị nào thành chuỗi.
+- **`int.Parse`** làm chiều ngược lại: chuỗi thành số.
+
+Tại sao `int x = 9.8;` báo lỗi mà `double y = 9;` thì không? Vì cất `9` vào hộp `double` không mất gì (thành `9.0`), máy tự làm. Còn cất `9.8` vào hộp `int` sẽ **mất** phần `.8`, nên máy bắt bạn tự viết `(int)` để chắc là bạn biết điều đó.
+
+## Lỗi hay gặp
+### 1. Cộng thẳng chữ vừa đọc
+```csharp
+string s = Console.ReadLine();   // go 25
+Console.WriteLine(s + 1);        // 251, khong phai 26
+```
+Chuỗi + số là **nối**. Phải `int.Parse` trước rồi mới cộng.
+
+### 2. Cất thẳng ReadLine vào biến int
+`int tuoi = Console.ReadLine();` → Rider báo `Cannot implicitly convert type 'string' to 'int'`. Thêm `int.Parse( ... )` bao ngoài.
+
+### 3. Người dùng gõ chữ khi cần số
+Gõ `hai muoi` hoặc `2.5` khi chương trình dùng `int.Parse` → chương trình **dừng** và báo `FormatException: The input string '...' was not in a correct format.` ("chuỗi không đúng dạng số"). Bài sau (TryParse) sẽ dạy cách chống lỗi này.
+
+### 4. Gõ số lẻ bằng dấu chấm trên máy tiếng Việt
+Gõ `1.72` → ra `172`. Gõ `1,72`. (Xem khung cảnh báo ở phần 2.)
+
+### 5. Quên dấu `()` cuối ReadLine
+`Console.ReadLine;` là sai. Phải có cặp ngoặc rỗng: `Console.ReadLine()`.
+
+## Tóm tắt bài học
+```csharp
+Console.Write("Nhap so: ");
+string chu = Console.ReadLine();        // luon la chuoi
+int so = int.Parse(chu);                // chuoi -> int
+double thuc = double.Parse("2,5");      // chuoi -> double (may tieng Viet dung dau phay)
+int catBo = (int)9.8;                   // 9
+int lamTron = Convert.ToInt32(9.8);     // 10
+string lai = so.ToString();             // so -> chuoi
+```
+- `ReadLine` dừng chờ người dùng gõ + Enter, và luôn trả lại **chuỗi**.
+- Muốn tính toán thì `Parse` trước.
+- `(int)` cắt bỏ, `Convert.ToInt32` làm tròn.
+
+## Tự kiểm tra
+:::reveal Câu 1. Người dùng gõ 7. string s = Console.ReadLine(); Console.WriteLine(s + s); in ra gì?
+`77`. Hai chuỗi nối với nhau. Muốn ra 14 thì `int.Parse(s) + int.Parse(s)`.
+:::
+
+:::reveal Câu 2. (int)3.99 và Convert.ToInt32(3.99) bằng bao nhiêu?
+`3` và `4`.
+:::
+
+:::reveal Câu 3. Viết 2 dòng hỏi "Nhap can nang: " và đọc vào biến double canNang.
+```csharp
+Console.Write("Nhap can nang: ");
+double canNang = double.Parse(Console.ReadLine());
+```
+:::
+
+## Thử thay đổi trong Rider
+1. Gõ ví dụ đầy đủ ở phần 2, chạy và trả lời 3 câu hỏi trong khung Run.
+2. Chạy lại, khi hỏi tuổi thì gõ `abc`: đọc thông báo lỗi, rồi chạy lại cho đúng.
+3. Khi hỏi chiều cao, thử gõ `1.72` rồi `1,72`, in `h` ra để thấy khác nhau.
 --- THEORY t4b | TryParse và định dạng số
-`int.Parse("abc")` sẽ làm chương trình **dừng vì lỗi** (crash). `int.TryParse` an toàn hơn: nó **thử** chuyển, trả về `true` nếu được, `false` nếu không, và không bao giờ crash.
+## Bạn sẽ học được gì
+- Đọc số người dùng gõ mà **không làm chương trình sập** khi họ gõ sai, bằng `int.TryParse`.
+- In số đẹp: giữ 2 chữ số lẻ, có dấu phân cách hàng nghìn, phần trăm, căn lề cột.
+
+:::note Bạn cần biết trước
+`Console.ReadLine()` và `int.Parse` (bài trước), kiểu `bool` (Level 2).
+:::
+
+## 1. Vấn đề: Parse làm sập chương trình
+Ở bài trước, nếu người dùng gõ `abc` khi chương trình chờ một con số, `int.Parse("abc")` sẽ làm chương trình **dừng vì lỗi** (gọi là **crash**): hiện thông báo đỏ, các dòng phía sau không chạy nữa. Người dùng thật gõ sai rất thường xuyên, nên ta cần cách an toàn hơn.
+
+## 2. TryParse: thử đổi, không được thì báo
+`int.TryParse` có nghĩa "**thử** đọc hiểu". Nó làm hai việc cùng lúc:
+- Trả lại `true` (được) hoặc `false` (không được).
+- Nếu được, cất con số vào một biến bạn đưa cho nó. Nếu không được, biến đó nhận `0`.
+
 ```csharp
 bool ok1 = int.TryParse("12", out int a);
 Console.WriteLine($"{ok1} {a}");   // True 12
@@ -695,11 +839,30 @@ Console.WriteLine($"{ok1} {a}");   // True 12
 bool ok2 = int.TryParse("abc", out int b);
 Console.WriteLine($"{ok2} {b}");   // False 0
 ```
-Ở Level 5 (rẽ nhánh) bạn sẽ dùng kết quả `true/false` này để chương trình tự chọn: tính tiếp hay báo lỗi.
+:::fig Hình 1. Parse và TryParse khi gặp chữ "abc"
+<svg viewBox="0 0 760 216" role="img" aria-label="Parse gặp chữ abc thì chương trình dừng vì lỗi; TryParse thì trả về false và số 0, chương trình chạy tiếp" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t4b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="380" y="22" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Người dùng gõ "abc" thay vì một con số</text><rect x="10" y="36" width="360" height="170" rx="10" fill="var(--plane)" stroke="var(--c-red)" stroke-width="1.6" /><text x="190" y="62" font-size="15" fill="var(--c-red)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >int.Parse("abc")</text><rect x="30" y="76" width="320" height="64" rx="8" fill="#14161b"/><text x="42" y="100" font-size="13" fill="#ff8a80" text-anchor="start" font-weight="500" font-family="var(--mono)" >Unhandled&#160;exception.</text><text x="42" y="122" font-size="13" fill="#ff8a80" text-anchor="start" font-weight="500" font-family="var(--mono)" >FormatException:&#160;...</text><text x="190" y="168" font-size="13.5" fill="var(--c-red)" text-anchor="middle" font-weight="700"  >chương trình DỪNG (crash)</text><text x="190" y="190" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400"  >các dòng phía sau không chạy nữa</text><rect x="390" y="36" width="360" height="170" rx="10" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.6" /><text x="570" y="62" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >int.TryParse("abc", out int so)</text><rect x="455.0" y="88.0" width="90" height="48" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="463.0" y="76.0" width="34" height="22" rx="6" fill="var(--ink)"/><text x="480.0" y="92.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >ok</text><text x="500" y="121.76" font-size="16" fill="var(--c-red)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >false</text><rect x="595.0" y="88.0" width="90" height="48" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="603.0" y="76.0" width="34" height="22" rx="6" fill="var(--ink)"/><text x="620.0" y="92.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >so</text><text x="640" y="122.48" font-size="18" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >0</text><text x="570" y="168" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >không crash, chỉ báo "không được"</text><text x="570" y="190" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400"  >chương trình chạy tiếp bình thường</text></svg>
+:::
 
-## Định dạng khi in
-Cách hiển thị số phụ thuộc cài đặt vùng (Region) của Windows: máy đặt vùng Việt Nam sẽ in `1.234.568` và `3,5` thay cho `1,234,568` và `3.5`. Cả hai đều đúng; khi so kết quả, dashboard bỏ qua khác biệt này.
+### Đọc từng phần của dòng TryParse
+`bool ok1 = int.TryParse("12", out int a);`
+- `"12"`: chuỗi cần đổi (thường là `Console.ReadLine()`).
+- `out int a`: tạo luôn biến `a` kiểu `int` để **nhận** con số. Chữ `out` nghĩa là "biến này để TryParse ghi kết quả ra". Bạn chỉ cần nhớ mẫu `out int tenBien`.
+- `bool ok1`: cất câu trả lời `true` / `false`.
 
+Dùng với dữ liệu người dùng gõ:
+```csharp
+Console.Write("Nhap tuoi: ");
+bool hopLe = int.TryParse(Console.ReadLine(), out int tuoi);
+Console.WriteLine($"Hop le: {hopLe}, tuoi = {tuoi}");
+```
+Gõ `25` → `Hop le: True, tuoi = 25`. Gõ `abc` → `Hop le: False, tuoi = 0`, và chương trình **vẫn chạy tiếp**.
+
+Ở Level 5 (rẽ nhánh) bạn sẽ dùng `true` / `false` này để chương trình tự chọn: hợp lệ thì tính tiếp, không hợp lệ thì báo "Ban nhap sai".
+
+Với số lẻ, dùng `double.TryParse(..., out double x)` y như vậy.
+
+## 3. Định dạng số khi in
+Kết quả như `28.274333882308138` khó đọc. Trong chuỗi `$"..."`, sau tên biến bạn có thể thêm **dấu hai chấm và mã định dạng** để bảo máy in thế nào:
 ```csharp
 double p = 1234567.891;
 Console.WriteLine($"{p:F2}");    // 1234567.89  (2 chu so le)
@@ -708,6 +871,80 @@ Console.WriteLine($"{0.256:P1}");// 25.6% (tuy may: 25,6 %)
 Console.WriteLine($"[{42,5}]");  // [   42]  can phai 5 o
 Console.WriteLine($"[{42,-5}]"); // [42   ]  can trai
 ```
+:::fig Hình 2. Các mã định dạng hay dùng
+<svg viewBox="0 0 760 250" role="img" aria-label="Các kiểu định dạng số: F2 hai chữ số lẻ, N0 phân cách hàng nghìn, P1 phần trăm, dấu phẩy 5 căn phải, dấu phẩy âm 5 căn trái" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t4b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="22" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >double p = 1234567.891;</text><rect x="10" y="36" width="740" height="34" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="59" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >{p:F2}</text><text x="170" y="59" font-size="14" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><rect x="196" y="41" width="150" height="24" rx="5" fill="#14161b"/><text x="206" y="59" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >1234567.89</text><text x="364" y="59" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >F2: giữ 2 chữ số sau dấu chấm</text><rect x="10" y="78" width="740" height="34" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="101" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >{p:N0}</text><text x="170" y="101" font-size="14" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><rect x="196" y="83" width="150" height="24" rx="5" fill="#14161b"/><text x="206" y="101" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >1,234,568</text><text x="364" y="101" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >N0: có dấu phân cách hàng nghìn, 0 chữ số lẻ</text><rect x="10" y="120" width="740" height="34" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="143" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >{0.256:P1}</text><text x="170" y="143" font-size="14" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><rect x="196" y="125" width="150" height="24" rx="5" fill="#14161b"/><text x="206" y="143" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >25.6%</text><text x="364" y="143" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >P1: phần trăm, 1 chữ số lẻ</text><rect x="10" y="162" width="740" height="34" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="185" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >[{42,5}]</text><text x="170" y="185" font-size="14" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><rect x="196" y="167" width="150" height="24" rx="5" fill="#14161b"/><text x="206" y="185" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >[&#160;&#160;&#160;42]</text><text x="364" y="185" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >,5: chiếm 5 ô, căn phải</text><rect x="10" y="204" width="740" height="34" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="26" y="227" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >[{42,-5}]</text><text x="170" y="227" font-size="14" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><rect x="196" y="209" width="150" height="24" rx="5" fill="#14161b"/><text x="206" y="227" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >[42&#160;&#160;&#160;]</text><text x="364" y="227" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >,-5: chiếm 5 ô, căn trái</text></svg>
+:::
+
+| Mã | Ý nghĩa | Ví dụ |
+|---|---|---|
+| `F` + số | số chữ số sau dấu thập phân (có làm tròn) | `{12.3456:F1}` → `12.3` |
+| `N` + số | như F, thêm dấu phân cách hàng nghìn | `{1500000:N0}` → `1,500,000` |
+| `P` + số | nhân 100 và thêm dấu % | `{0.5:P0}` → `50%` |
+| `D` + số | số nguyên, thêm số 0 phía trước cho đủ độ dài | `{3:D2}` → `03` |
+| `,` + số | chiếm đủ số ô, căn phải (số âm: căn trái) | `{42,5}` → `   42` |
+
+Định dạng **chỉ đổi cách in**, giá trị trong biến vẫn giữ nguyên đầy đủ.
+
+:::note Máy tiếng Việt in khác một chút
+Cách hiển thị số phụ thuộc cài đặt vùng (Region) của Windows: máy đặt vùng Việt Nam sẽ in `1.234.568` và `3,5` thay cho `1,234,568` và `3.5`. Cả hai đều đúng; khi so kết quả, dashboard bỏ qua khác biệt này.
+:::
+
+### Căn cột cho bảng
+`{giaTri,8}` giúp các cột thẳng hàng dù số dài ngắn khác nhau:
+```csharp
+Console.WriteLine($"{"Mon",-10}{"Gia",8}");
+Console.WriteLine($"{"Pho",-10}{45000,8}");
+Console.WriteLine($"{"Banh mi",-10}{20000,8}");
+```
+:::reveal Xem kết quả
+```text
+Mon            Gia
+Pho          45000
+Banh mi      20000
+```
+Tên món chiếm 10 ô căn trái, giá chiếm 8 ô căn phải.
+:::
+
+## Lỗi hay gặp
+### 1. Quên chữ `out`
+`int.TryParse(s, int so)` → Rider báo lỗi. Phải là `out int so`.
+
+### 2. Dùng số sau TryParse mà không xem kết quả true/false
+Nếu người dùng gõ sai, biến nhận `0`. Chương trình không sập nhưng có thể tính ra kết quả vô nghĩa. Level 5 sẽ dạy cách kiểm tra `true` / `false` trước khi dùng.
+
+### 3. Viết mã định dạng ngoài ngoặc nhọn
+`$"{p}:F2"` in ra `1234567.891:F2`. Mã phải nằm **trong** `{ }`, ngay sau tên biến: `$"{p:F2}"`.
+
+### 4. Quên dấu `$`
+`"{p:F2}"` không có `$` thì in nguyên chữ `{p:F2}`.
+
+## Tóm tắt bài học
+```csharp
+bool ok = int.TryParse(Console.ReadLine(), out int so);  // khong crash
+double x = 3.14159;
+Console.WriteLine($"{x:F2}");      // 3.14
+Console.WriteLine($"{1500000:N0}"); // 1,500,000
+Console.WriteLine($"{0.5:P0}");     // 50%
+Console.WriteLine($"[{7,4}]");      // [   7]
+```
+
+## Tự kiểm tra
+:::reveal Câu 1. int.TryParse("3.5", out int n) trả lại gì, n bằng mấy?
+`false`, `n = 0`. `"3.5"` không phải số nguyên.
+:::
+
+:::reveal Câu 2. In double gia = 12.5; thành 12.50 thế nào?
+`Console.WriteLine($"{gia:F2}");`
+:::
+
+:::reveal Câu 3. {0.075:P1} in ra gì?
+`7.5%` (tùy cài đặt máy có thể là `7.5 %` hoặc `7,5%`).
+:::
+
+## Thử thay đổi trong Rider
+1. Viết chương trình hỏi tuổi bằng `TryParse`, chạy và thử gõ `abc`, `25`, `2.5`.
+2. In `Math.PI` với `F0`, `F2`, `F5` để thấy số chữ số thay đổi.
+3. In bảng 3 món ăn và giá, căn cột bằng `,-10` và `,8`.
 --- EX 4.1 | code | t4a | Chào hỏi | 1
 TASK:
 Hỏi tên người dùng rồi in ra `Xin chao, <ten>!`.
