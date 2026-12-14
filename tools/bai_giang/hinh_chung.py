@@ -94,3 +94,23 @@ def cursor_at(x, y):
 
 def con_text(x, y, s, size=15, color=None):
     return t(x, y, s.replace(" ", "&#160;").replace("<", "&lt;"), size, color or CON_INK, "start", 500, True)
+
+
+def diamond(cx, cy, w, h, text, color=None, fill=None, size=13.5):
+    color = color or INK
+    fill = fill or BG
+    p = f"M{cx} {cy - h / 2}L{cx + w / 2} {cy}L{cx} {cy + h / 2}L{cx - w / 2} {cy}z"
+    return f'<path d="{p}" fill="{fill}" stroke="{color}" stroke-width="1.8"/>' + t(cx, cy + 5, text, size, color, weight=700, mono=True)
+
+
+def pill(cx, cy, w, h, text, color=None, fill=None, size=14, mono=True):
+    color = color or INK
+    fill = fill or BG
+    return rect(cx - w / 2, cy - h / 2, w, h, fill, color, rx=h / 2, sw=1.8) + t(cx, cy + 5, text, size, color, weight=700, mono=mono)
+
+
+def path(d, color=None, mid=None, w=2, dash=False):
+    color = color or MUT
+    mk = f' marker-end="url(#{mid})"' if mid else ""
+    da = ' stroke-dasharray="5 4"' if dash else ""
+    return f'<path d="{d}" stroke="{color}" stroke-width="{w}" fill="none"{mk}{da}/>'
