@@ -1063,7 +1063,8 @@ document.addEventListener('input', ev => {
   if (W && t.dataset.note) { const st = exS(W.id); (st.note ||= {})[t.dataset.note] = t.value; save(); }
   if (t.dataset.tcode) { const a = testStatus().attempt; a.codeText[t.dataset.tcode] = t.value; save(); }
   if (t.id === 'set-name') { S.settings.name = t.value; save(); }
-  if (t.classList.contains('doi-r')) t.closest('.doi').style.setProperty('--p', t.value + '%');
+  if (t.classList.contains('doi-r')) { const f = t.closest('.doi'), v = +t.value, e = v <= 3 ? 'l' : v >= 97 ? 'r' : '';
+    f.style.setProperty('--p', v + '%'); f.dataset.edge = e; f.querySelector('.doi-knob').textContent = e === 'l' ? '\u203a' : e === 'r' ? '\u2039' : '\u2039\u203a'; }
 });
 document.addEventListener('change', async ev => {
   const t = ev.target;
