@@ -647,10 +647,32 @@ Chữ `l` trong `Writeline` phải viết hoa: `WriteLine`. C# phân biệt ch�
 5. Đặt con trỏ vào một dòng, bấm **Ctrl + /** hai lần: lần đầu dòng bị tắt, lần sau bật lại.
 --- LESSON t1b | Write và WriteLine — cùng dòng hay xuống dòng
 VIDEO: https://youtu.be/QU64H9HovLs
-## Mục tiêu
-Chủ động in hai đoạn chữ trên **cùng một dòng** hoặc trên **hai dòng**.
+## Bạn sẽ học được gì
+- Biết lệnh `Console.Write` khác `Console.WriteLine` ở đâu.
+- Chủ động in hai đoạn chữ trên **cùng một dòng** hoặc trên **hai dòng**.
+- Tự tìm ra lỗi khi chữ bị dính nhau hoặc rơi xuống sai dòng.
 
-## Ví dụ
+:::note Bạn cần biết trước
+Lệnh `Console.WriteLine("...")` ở bài trước: in chữ trong nháy kép rồi xuống dòng.
+:::
+
+## 1. "Vị trí viết": chỗ chữ tiếp theo sẽ hiện ra
+Hãy hình dung màn hình kết quả là một trang giấy, và có một cây bút đang chờ ở một chỗ trên trang. Mỗi lần in, chữ được viết **tại chỗ cây bút đang đứng**. Chỗ đó gọi là **vị trí viết** (trong Word, nó là cái vạch nhấp nháy khi bạn gõ chữ).
+
+Hai lệnh in chỉ khác nhau ở chỗ: in xong, cây bút **đứng ở đâu**.
+
+:::fig Hình 1. Write giữ cây bút ở cùng dòng, WriteLine đưa cây bút xuống dòng mới
+<svg viewBox="0 0 760 256" role="img" aria-label="So sánh Write và WriteLine: sau Write vị trí viết đứng ngay sau chữ; sau WriteLine vị trí viết xuống đầu dòng mới" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t1b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="360" height="210" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="190" y="38" font-size="17" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Write</text><text x="30" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="86.69999999999999" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="94.79999999999998" y="70" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Write</text><text x="135.29999999999998" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="143.39999999999998" y="70" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Xin&#160;"</text><text x="191.99999999999997" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="200.09999999999997" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><rect x="30" y="88" width="320" height="92" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="30" y="88" width="320" height="28" rx="10" fill="#262a33"/><rect x="30" y="106" width="320" height="10" fill="#262a33"/><text x="44" y="107" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="46" y="140" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Xin&#160;</text><rect x="82.0" y="125" width="3" height="19" fill="#ffd43b"/><text x="190" y="204" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >in chữ, vị trí viết ĐỨNG YÊN ngay sau chữ</text><rect x="390" y="10" width="360" height="210" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="570" y="38" font-size="17" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >WriteLine</text><text x="410" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="466.7" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="474.8" y="70" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="547.7" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="555.8000000000001" y="70" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Xin&#160;"</text><text x="604.4000000000001" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="612.5000000000001" y="70" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><rect x="410" y="88" width="320" height="92" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="410" y="88" width="320" height="28" rx="10" fill="#262a33"/><rect x="410" y="106" width="320" height="10" fill="#262a33"/><text x="424" y="107" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="426" y="140" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Xin&#160;</text><rect x="426" y="149" width="3" height="19" fill="#ffd43b"/><text x="570" y="204" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >in chữ, rồi vị trí viết XUỐNG đầu dòng mới</text><text x="380" y="244" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Vạch vàng = chỗ chữ TIẾP THEO sẽ được in ra.</text></svg>
+:::
+
+| Lệnh | In chữ | Sau khi in, vị trí viết ở đâu? |
+|---|---|---|
+| `Console.Write("...")` | có | **ngay sau chữ vừa in**, cùng dòng |
+| `Console.WriteLine("...")` | có | **đầu dòng mới** (giống nhấn Enter) |
+
+Mẹo nhớ tên: `WriteLine` có thêm chữ **Line** (dòng), nghĩa là "viết xong thì sang dòng". `Write` không có chữ Line, nên không sang dòng.
+
+## 2. Ví dụ từng bước
 ```csharp
 Console.Write("Xin ");
 Console.WriteLine("chao");
@@ -665,25 +687,136 @@ An
 ```
 :::
 
-## Giải thích
-- `Write` in chữ rồi **giữ vị trí viết ngay sau chữ vừa in** — chữ tiếp theo sẽ nối vào cùng dòng.
-- `WriteLine` in chữ rồi **chuyển vị trí viết sang dòng kế tiếp**.
-- Khoảng trắng sau chữ `Xin` (trong `"Xin "`) giúp hai từ cách nhau. Thiếu nó sẽ thành `Xinchao`.
+:::fig Hình 2. Theo dõi vị trí viết (vạch vàng) sau từng dòng code
+<svg viewBox="0 0 760 194" role="img" aria-label="Từng bước: sau Write Xin vị trí viết ở cùng dòng; WriteLine chao nối vào và xuống dòng; WriteLine An in ở dòng hai" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t1b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="125" y="24" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Sau dòng 1</text><text x="14" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="63.56" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="70.64" y="48" font-size="11.8" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Write</text><text x="106.03999999999999" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="113.11999999999999" y="48" font-size="11.8" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Xin&#160;"</text><text x="155.6" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="162.68" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><rect x="10" y="62" width="230" height="120" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="10" y="62" width="230" height="28" rx="10" fill="#262a33"/><rect x="10" y="80" width="230" height="10" fill="#262a33"/><text x="24" y="81" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="26" y="112" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Xin&#160;</text><rect x="62.0" y="97" width="3" height="19" fill="#ffd43b"/><path d="M242 122L258 122" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t1b2)"/><text x="375" y="24" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Sau dòng 2</text><text x="264" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="313.56" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="320.64" y="48" font-size="11.8" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="384.36" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="391.44" y="48" font-size="11.8" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"chao"</text><text x="433.92" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="441.0" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><rect x="260" y="62" width="230" height="120" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="260" y="62" width="230" height="28" rx="10" fill="#262a33"/><rect x="260" y="80" width="230" height="10" fill="#262a33"/><text x="274" y="81" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="276" y="112" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Xin&#160;chao</text><rect x="276.0" y="123" width="3" height="19" fill="#ffd43b"/><path d="M492 122L508 122" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t1b2)"/><text x="625" y="24" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Sau dòng 3</text><text x="514" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="563.56" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="570.64" y="48" font-size="11.8" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="634.36" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="641.44" y="48" font-size="11.8" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"An"</text><text x="669.7600000000001" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="676.8400000000001" y="48" font-size="11.8" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><rect x="510" y="62" width="230" height="120" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="510" y="62" width="230" height="28" rx="10" fill="#262a33"/><rect x="510" y="80" width="230" height="10" fill="#262a33"/><text x="524" y="81" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="526" y="112" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Xin&#160;chao</text><text x="526" y="138" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >An</text><rect x="526.0" y="149" width="3" height="19" fill="#ffd43b"/></svg>
+:::
 
-## Thử thay đổi
-1. Đổi riêng lệnh đầu từ `Write` thành `WriteLine`. Đoán vị trí của chữ `chao` rồi chạy lại.
-2. Khôi phục lệnh cũ, xóa khoảng trắng sau `Xin`, xem hai từ ghép lại thế nào.
+1. `Write("Xin ")` in `Xin ` và **giữ** vị trí viết ngay sau đó, trên dòng 1.
+2. `WriteLine("chao")` in `chao` **nối tiếp** vào dòng 1, thành `Xin chao`, rồi đưa vị trí viết xuống dòng 2.
+3. `WriteLine("An")` in `An` ở dòng 2, rồi xuống dòng 3.
 
-## Nếu kết quả khác mong đợi
-- Hai từ dính nhau → kiểm tra khoảng trắng **bên trong** nháy kép.
-- Một chữ rơi xuống dòng sau → kiểm tra lệnh **ngay trước** nó là `Write` hay `WriteLine`.
-- Rider báo lỗi trước khi chạy → đối chiếu cặp nháy, cặp ngoặc và dấu `;`.
+Quy tắc ngắn gọn: muốn biết một chữ nằm ở dòng nào, hãy nhìn **lệnh ngay trước nó**. Lệnh trước là `Write` thì chữ nối vào cùng dòng. Lệnh trước là `WriteLine` thì chữ bắt đầu ở dòng mới.
+
+## 3. Dấu cách nằm trong nháy kép
+`Write` không tự thêm dấu cách. Muốn hai từ cách nhau, **bạn** phải đặt dấu cách **bên trong** dấu nháy:
+
+:::fig Hình 3. Một dấu cách nhỏ quyết định hai từ có dính nhau hay không
+<svg viewBox="0 0 760 202" role="img" aria-label="Có dấu cách trong chuỗi Xin thì in Xin chao; thiếu dấu cách thì in Xinchao" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t1b3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="740" height="88" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="28" y="44" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="84.69999999999999" y="44" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="92.79999999999998" y="44" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Write</text><text x="133.29999999999998" y="44" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="141.39999999999998" y="44" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Xin&#160;"</text><text x="189.99999999999997" y="44" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="198.09999999999997" y="44" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="28" y="72" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="84.69999999999999" y="72" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="92.79999999999998" y="72" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="165.7" y="72" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="173.79999999999998" y="72" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"chao"</text><text x="222.39999999999998" y="72" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="230.49999999999997" y="72" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><path d="M300 54L340 54" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t1b3)"/><rect x="350" y="32" width="150" height="40" rx="8" fill="#14161b"/><text x="366" y="58" font-size="16" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Xin&#160;chao</text><text x="520" y="58" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >có dấu cách → hai từ tách nhau</text><rect x="10" y="110" width="740" height="88" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="28" y="144" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="84.69999999999999" y="144" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="92.79999999999998" y="144" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Write</text><text x="133.29999999999998" y="144" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="141.39999999999998" y="144" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Xin"</text><text x="181.89999999999998" y="144" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="189.99999999999997" y="144" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="28" y="172" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="84.69999999999999" y="172" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="92.79999999999998" y="172" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="165.7" y="172" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="173.79999999999998" y="172" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"chao"</text><text x="222.39999999999998" y="172" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="230.49999999999997" y="172" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><path d="M300 154L340 154" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t1b3)"/><rect x="350" y="132" width="150" height="40" rx="8" fill="#14161b"/><text x="366" y="158" font-size="16" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Xinchao</text><text x="520" y="158" font-size="13" fill="var(--c-red)" text-anchor="start" font-weight="700"  >thiếu dấu cách → hai từ dính nhau</text><rect x="173.79999999999998" y="27" width="8.1" height="22" rx="3" fill="none" stroke="var(--c-teal)" stroke-width="2"/></svg>
+:::
+
+Dấu cách đặt ở cuối `"Xin "` hay ở đầu `" chao"` đều được. Dấu cách nằm **ngoài** dấu nháy (ví dụ `Console.Write("Xin") ;`) không có tác dụng gì, vì máy chỉ in phần trong nháy.
+
+## 4. Khi nào dùng Write?
+`Write` có ích khi bạn muốn ghép nhiều mẩu chữ thành **một dòng**, ví dụ in nhãn trước rồi in nội dung sau:
+```csharp
+Console.Write("Ho ten: ");
+Console.WriteLine("Andrew");
+Console.Write("Nghe nghiep: ");
+Console.WriteLine("Bien tap vien");
+```
+:::reveal Xem kết quả
+```text
+Ho ten: Andrew
+Nghe nghiep: Bien tap vien
+```
+:::
+
+Ở Level 4, bạn sẽ dùng đúng kiểu này để hỏi người dùng: `Console.Write("Nhap ten: ");` rồi người dùng gõ tên ngay trên cùng dòng đó.
+
+:::warn Dòng cuối cùng nên dùng WriteLine
+Nếu lệnh in cuối cùng của chương trình là `Write`, dòng chữ cuối sẽ không có "Enter". Thứ gì in ra sau đó (ví dụ dòng nhắc lệnh khi chạy trong Terminal) sẽ dính ngay sau chữ của bạn. Thói quen tốt: dòng cuối dùng `WriteLine`.
+:::
+
+## Lỗi hay gặp
+### 1. Hai từ dính nhau
+`Xinchao` thay vì `Xin chao` → thiếu dấu cách **bên trong** nháy kép. Thêm dấu cách vào cuối `"Xin "`.
+
+### 2. Một chữ rơi xuống dòng sau
+Muốn `Xin chao` cùng dòng mà lại ra hai dòng → lệnh **ngay trước** chữ `chao` đang là `WriteLine`. Đổi nó thành `Write`.
+
+### 3. Hai dòng bị dính thành một
+Muốn hai dòng mà lại thành một dòng → lệnh trước đang là `Write`. Đổi thành `WriteLine`.
+
+### 4. Viết sai tên lệnh
+`Console.write(...)` hoặc `Console.Writeline(...)` → Rider gạch đỏ, báo `'Console' does not contain a definition for ...` ("Console không có lệnh nào tên như vậy"). Viết đúng chữ hoa: `Write`, `WriteLine`.
+
+:::key Mẹo kiểm tra
+Đọc code từ trên xuống, và sau mỗi dòng tự hỏi: "vạch vàng đang ở đâu?". Kẻ ra giấy giống Hình 2 nếu cần. Đây là cách người lập trình đọc code.
+:::
+
+## Tóm tắt bài học
+| Viết | Kết quả |
+|---|---|
+| `Console.Write("abc");` | in `abc`, vị trí viết ở ngay sau, **cùng dòng** |
+| `Console.WriteLine("abc");` | in `abc`, rồi **xuống dòng** |
+| `Console.WriteLine();` | chỉ xuống dòng (in dòng trống nếu đang ở đầu dòng) |
+
+- Dấu cách giữa các từ phải nằm **trong** nháy kép.
+- Chữ nằm ở dòng nào: nhìn lệnh **ngay trước** nó.
+
+## Tự kiểm tra
+:::reveal Câu 1. Đoạn code Console.Write("A"); Console.Write("B"); Console.WriteLine("C"); in ra gì?
+```text
+ABC
+```
+Cả ba chữ cùng một dòng, dính nhau vì không có dấu cách.
+:::
+
+:::reveal Câu 2. Đoạn code Console.WriteLine("A"); Console.Write("B"); Console.WriteLine("C"); in ra gì?
+```text
+A
+BC
+```
+Sau `WriteLine("A")` vị trí viết xuống dòng 2. `B` và `C` nối nhau trên dòng 2.
+:::
+
+:::reveal Câu 3. Muốn in "Diem: 9" bằng hai lệnh, lệnh đầu in "Diem:", lệnh sau in "9". Viết thế nào?
+```csharp
+Console.Write("Diem: ");
+Console.WriteLine("9");
+```
+Nhớ dấu cách sau dấu hai chấm, nằm trong nháy kép.
+:::
+
+## Thử thay đổi trong Rider
+1. Gõ ví dụ ở phần 2. Đổi riêng lệnh đầu từ `Write` thành `WriteLine`. Đoán vị trí của chữ `chao` rồi chạy lại.
+2. Khôi phục lệnh cũ, xóa dấu cách sau `Xin`, xem hai từ ghép lại thế nào.
+3. Viết 3 lệnh `Write` liên tiếp in `1`, `2`, `3` có dấu cách xen giữa, sao cho kết quả là `1 2 3` trên một dòng.
 --- LESSON t1c | Ký tự đặc biệt trong chuỗi
 VIDEO: https://youtu.be/Oapcil9wY5E
-## Mục tiêu
-In được những ký tự không gõ thẳng vào chuỗi: xuống dòng, tab, dấu nháy kép, dấu `\`.
+## Bạn sẽ học được gì
+- In được những ký tự không gõ thẳng vào chuỗi được: xuống dòng, tab, dấu nháy kép, dấu `\`.
+- In nhiều dòng chỉ bằng **một** lệnh.
+- Tránh bẫy khi in đường dẫn thư mục Windows như `D:\HocCSharp`.
 
-## Ví dụ
+:::note Từ mới: chuỗi
+Phần chữ nằm giữa hai dấu nháy kép, như `"Xin chao"`, gọi là **chuỗi** (tiếng Anh: string). Từ bài này trở đi chúng ta dùng từ "chuỗi" cho gọn.
+:::
+
+## 1. Vấn đề: có những thứ không gõ thẳng vào chuỗi được
+Thử nghĩ xem, làm sao in ra câu: `Anh ay noi "Hello"`? Nếu viết:
+```csharp
+Console.WriteLine("Anh ay noi "Hello"");
+```
+máy sẽ hiểu dấu nháy trước chữ `Hello` là **dấu nháy đóng chuỗi**, nên chuỗi chỉ còn `"Anh ay noi "`, phần sau thành lộn xộn và Rider báo lỗi đỏ.
+
+Tương tự, bạn không thể nhấn Enter ở giữa chuỗi để xuống dòng. Vì vậy C# có một cách viết riêng cho những ký tự "khó" này.
+
+## 2. Dấu `\`: "ký tự ngay sau tôi là ký tự đặc biệt"
+Trong chuỗi, dấu gạch ngược `\` (phím ngay trên phím Enter) là một **tín hiệu**: nó báo cho máy biết ký tự đứng ngay sau nó có nghĩa đặc biệt. Cặp hai ký tự này gọi là **escape sequence** (tạm dịch: ký tự thoát).
+
+| Viết trong chuỗi | In ra | Nhớ bằng |
+|---|---|---|
+| `\n` | xuống dòng | **n**ew line (dòng mới) |
+| `\t` | một khoảng tab (nhảy cột) | **t**ab |
+| `\"` | dấu nháy kép `"` | nháy này là chữ, không phải đóng chuỗi |
+| `\\` | một dấu `\` | gạch ngược của gạch ngược |
+
+:::fig Hình 1. Hai ký tự \ và n gộp lại thành MỘT lệnh xuống dòng
+<svg viewBox="0 0 760 176" role="img" aria-label="Chuỗi Dong 1 dấu gạch ngược n Dong 2: hai ký tự gạch ngược và n gộp thành một lệnh xuống dòng, nên in ra hai dòng" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t1c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="30" y="40" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="101.39999999999999" y="40" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="111.6" y="40" font-size="17" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="203.39999999999998" y="40" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="213.59999999999997" y="40" font-size="17" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Dong&#160;1\nDong&#160;2"</text><text x="376.79999999999995" y="40" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="386.99999999999994" y="40" font-size="17" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="30" y="76" font-size="13.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >Máy đọc chuỗi trong nháy, từng ký tự một:</text><rect x="30" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="35" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >D</text><rect x="53.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="58.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >o</text><rect x="76.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="81.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >n</text><rect x="99.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="104.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >g</text><rect x="122.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="127.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >&#160;</text><rect x="145.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="150.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >1</text><rect x="168.0" y="99" width="28.0" height="29" rx="5" fill="var(--accent-soft)" stroke="var(--c-orange)" stroke-width="2" /><text x="173.0" y="120" font-size="15" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >\n</text><rect x="200.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="205.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >D</text><rect x="223.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="228.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >o</text><rect x="246.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="251.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >n</text><rect x="269.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="274.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >g</text><rect x="292.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="297.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >&#160;</text><rect x="315.0" y="99" width="19.0" height="29" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1" /><text x="320.0" y="120" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >2</text><text x="182.0" y="156" font-size="13" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >\ + n = MỘT lệnh "xuống dòng"</text><path d="M354.0 112L398.0 112" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t1c1)"/><rect x="404.0" y="62" width="170" height="100" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="404.0" y="62" width="170" height="28" rx="10" fill="#262a33"/><rect x="404.0" y="80" width="170" height="10" fill="#262a33"/><text x="418.0" y="81" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả</text><text x="420.0" y="112" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Dong&#160;1</text><text x="420.0" y="138" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Dong&#160;2</text></svg>
+:::
+
+Ví dụ đầy đủ:
 ```csharp
 Console.WriteLine("Dong 1\nDong 2");
 Console.WriteLine("Ten:\tAndrew");
@@ -694,27 +827,84 @@ Console.WriteLine("C:\\Users\\Andrew");
 ```text
 Dong 1
 Dong 2
-Ten:	Andrew
+Ten:    Andrew
 Anh ay noi "Hello"
 C:\Users\Andrew
 ```
 :::
 
-## Giải thích
-Dấu `\` trong chuỗi báo cho máy biết "ký tự ngay sau là ký tự đặc biệt". Cặp này gọi là **escape sequence**.
+## 3. `\n`: nhiều dòng trong một lệnh
+`\n` có tác dụng giống hệt nhấn Enter. Đặt nó ở đâu trong chuỗi, máy xuống dòng ở đó:
+```csharp
+Console.WriteLine("A\nB\nC");
+```
+in ra 3 dòng `A`, `B`, `C`. Muốn có dòng trống ở giữa thì đặt hai `\n` liền nhau: `"Mot\n\nHai"`.
 
-| Viết trong chuỗi | In ra |
+Không có dấu cách nào quanh `\n`. Viết `"A \n B"` thì dòng `A ` có thừa một dấu cách ở cuối, và dòng ` B` bị thụt vào một ô.
+
+## 4. `\t`: nhảy tới cột kế tiếp
+`\t` không phải "một số dấu cách cố định". Nó đưa vị trí viết nhảy tới **mốc cột kế tiếp**. Trong cửa sổ kết quả, các mốc thường cách nhau 8 ô. Nhờ vậy những dòng có nhãn ngắn dài khác nhau vẫn thẳng cột:
+
+:::fig Hình 2. Tab nhảy tới mốc kế tiếp (0, 8, 16...), nên các cột thẳng hàng
+<svg viewBox="0 0 760 258" role="img" aria-label="Ký tự tab nhảy tới mốc 8, 16 kế tiếp nên các cột thẳng hàng; chữ Nghe nghiep dài hơn 8 ký tự nên nhảy tới mốc 16" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t1c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="30" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="78.8" y="30" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="87.2" y="30" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="162.8" y="30" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="171.20000000000002" y="30" font-size="14" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Ten:\tAn"</text><text x="255.20000000000002" y="30" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="263.6" y="30" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="20" y="56" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="78.8" y="56" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="87.2" y="56" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="162.8" y="56" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="171.20000000000002" y="56" font-size="14" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Tuoi:\t25"</text><text x="263.6" y="56" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="272.0" y="56" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="20" y="82" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="78.8" y="82" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="87.2" y="82" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="162.8" y="82" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="171.20000000000002" y="82" font-size="14" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Nghe&#160;nghiep:\tBien&#160;tap"</text><text x="372.8" y="82" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="381.2" y="82" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><rect x="10" y="98" width="740" height="150" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="10" y="98" width="740" height="28" rx="10" fill="#262a33"/><rect x="10" y="116" width="740" height="10" fill="#262a33"/><text x="24" y="117" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả (các vạch mờ là mốc tab, cứ 8 ô một mốc)</text><path d="M28 132L28 236" stroke="#ffd43b" stroke-opacity=".35" stroke-dasharray="4 4"/><text x="31.0" y="244" font-size="10" fill="#8a93a3" text-anchor="start" font-weight="400" font-family="var(--mono)" >0</text><path d="M105 132L105 236" stroke="#ffd43b" stroke-opacity=".35" stroke-dasharray="4 4"/><text x="107.8" y="244" font-size="10" fill="#8a93a3" text-anchor="start" font-weight="400" font-family="var(--mono)" >8</text><path d="M182 132L182 236" stroke="#ffd43b" stroke-opacity=".35" stroke-dasharray="4 4"/><text x="184.6" y="244" font-size="10" fill="#8a93a3" text-anchor="start" font-weight="400" font-family="var(--mono)" >16</text><path d="M258 132L258 236" stroke="#ffd43b" stroke-opacity=".35" stroke-dasharray="4 4"/><text x="261.4" y="244" font-size="10" fill="#8a93a3" text-anchor="start" font-weight="400" font-family="var(--mono)" >24</text><path d="M335 132L335 236" stroke="#ffd43b" stroke-opacity=".35" stroke-dasharray="4 4"/><text x="338.2" y="244" font-size="10" fill="#8a93a3" text-anchor="start" font-weight="400" font-family="var(--mono)" >32</text><text x="28" y="150" font-size="16" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Ten:</text><path d="M69 145L101 145" stroke="var(--c-orange)" stroke-width="2" marker-end="url(#mk-t1c2)"/><text x="104.8" y="150" font-size="16" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >An</text><text x="28" y="180" font-size="16" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Tuoi:</text><path d="M79 175L101 175" stroke="var(--c-orange)" stroke-width="2" marker-end="url(#mk-t1c2)"/><text x="104.8" y="180" font-size="16" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >25</text><text x="28" y="210" font-size="16" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Nghe&#160;nghiep:</text><path d="M146 205L178 205" stroke="var(--c-orange)" stroke-width="2" marker-end="url(#mk-t1c2)"/><text x="181.6" y="210" font-size="16" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Bien&#160;tap</text></svg>
+:::
+
+Nhãn dài hơn 8 ký tự (như `Nghe nghiep:`) sẽ nhảy tới mốc 16, làm cột bị lệch. Khi đó bạn có thể dùng hai `\t` cho các dòng ngắn, hoặc rút ngắn nhãn.
+
+## 5. In dấu `\` và đường dẫn thư mục
+Vì `\` là tín hiệu đặc biệt, muốn in chính nó bạn phải viết **hai lần**: `\\`. Đây là bẫy rất hay gặp khi in đường dẫn Windows:
+
+:::fig Hình 3. Bẫy đường dẫn: \n và \t bị hiểu nhầm
+<svg viewBox="0 0 760 210" role="img" aria-label="Bẫy đường dẫn: D:\new\tai lieu bị hiểu thành xuống dòng và tab; sửa bằng hai dấu gạch ngược hoặc chuỗi có @" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t1c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="740" height="100" rx="10" fill="var(--plane)" stroke="var(--c-red)" stroke-width="1.6" /><text x="30" y="38" font-size="13.5" fill="var(--c-red)" text-anchor="start" font-weight="700"  >Muốn in đường dẫn D:\new\tai lieu nhưng viết:</text><text x="30" y="70" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="93.0" y="70" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="102.0" y="70" font-size="15" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="183.0" y="70" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="192.0" y="70" font-size="15" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"D:\new\tai&#160;lieu"</text><text x="345.0" y="70" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="354.0" y="70" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="30" y="98" font-size="12.5" fill="var(--c-orange)" text-anchor="start" font-weight="700"  >máy hiểu \n là xuống dòng, \t là tab</text><path d="M560 66L600 66" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t1c3)"/><rect x="610" y="34" width="128" height="62" rx="8" fill="#14161b"/><text x="622" y="58" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >D:</text><text x="622" y="82" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >ew&#160;&#160;&#160;ai&#160;lieu</text><rect x="10" y="124" width="740" height="76" rx="10" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.6" /><text x="30" y="150" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >Sửa: gấp đôi dấu \, hoặc đặt @ trước chuỗi</text><text x="30" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="86.69999999999999" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="94.79999999999998" y="180" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="167.7" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="175.79999999999998" y="180" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"D:\\new\\tai&#160;lieu"</text><text x="329.7" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="337.8" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="390" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="446.7" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="454.8" y="180" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="527.7" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="535.8000000000001" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >@</text><text x="543.9000000000001" y="180" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"D:\new\tai&#160;lieu"</text><text x="681.6000000000001" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="689.7000000000002" y="180" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text></svg>
+:::
+
+Có hai cách sửa:
+- Gấp đôi mọi dấu `\`: `"D:\\new\\tai lieu"`.
+- Đặt `@` ngay trước dấu nháy mở: `@"D:\new\tai lieu"`. Với chuỗi có `@`, máy **tắt** tín hiệu `\`, in mọi thứ y nguyên. Cách này gọn hơn cho đường dẫn.
+
+:::warn Chuỗi @ không dùng được \n, \t
+Trong chuỗi có `@`, `\n` chỉ là hai ký tự `\` và `n` bình thường. Muốn in dấu nháy kép trong chuỗi `@`, viết hai dấu nháy liền nhau: `@"Anh ay noi ""Hello"""`.
+:::
+
+## Lỗi hay gặp
+### 1. Dấu nháy bên trong chuỗi không có `\`
+`Console.WriteLine("Anh ay noi "Hello"");` → Rider gạch đỏ (thường báo `Syntax error, ',' expected`). Sửa: `\"Hello\"`.
+
+### 2. Một dấu `\` đứng trước chữ không đặc biệt
+`Console.WriteLine("C:\Users\Andrew");` → Rider báo `Unrecognized escape sequence` ("ký tự thoát không hợp lệ"), vì `\U` không phải ký tự đặc biệt nào. Sửa: `\\` hoặc dùng `@`.
+
+### 3. Chạy được nhưng kết quả lạ
+`"D:\new\tai lieu"` không báo lỗi, nhưng in ra hai dòng lộn xộn (Hình 3), vì `\n` và `\t` tình cờ là ký tự đặc biệt thật. Thấy đường dẫn in ra bị mất chữ hoặc xuống dòng bất thường, hãy kiểm tra dấu `\`.
+
+### 4. Gõ nhầm dấu `/` thay vì `\`
+`/n` không phải xuống dòng. Máy in đúng hai ký tự `/n`. Ký tự đặc biệt luôn dùng gạch **ngược** `\` (phím trên Enter).
+
+## Tóm tắt bài học
+| Viết | In ra |
 |---|---|
 | `\n` | xuống dòng |
-| `\t` | một khoảng tab |
-| `\"` | dấu nháy kép `"` |
-| `\\` | một dấu `\` |
+| `\t` | tab, nhảy tới mốc cột kế tiếp |
+| `\"` | `"` |
+| `\\` | `\` |
+| `@"C:\thu muc"` | in y nguyên, `\` không còn đặc biệt |
 
-Cách khác cho đường dẫn: đặt `@` trước chuỗi thì `\` được in nguyên: `@"C:\Users\Andrew"`.
+## Tự kiểm tra
+:::reveal Câu 1. Console.WriteLine("1\n2\n3"); in ra mấy dòng?
+**3 dòng**: `1`, `2`, `3`.
+:::
 
-## Thử thay đổi
-1. Bỏ một dấu `\` trong `"C:\\Users"` rồi chạy — đọc lỗi hoặc kết quả lạ, sau đó sửa lại.
+:::reveal Câu 2. Viết lệnh in ra đúng dòng: Cau "Xin chao" co 8 ky tu
+`Console.WriteLine("Cau \"Xin chao\" co 8 ky tu");`
+:::
+
+:::reveal Câu 3. Hai cách in đường dẫn E:\Hoc CSharp\bai1 là gì?
+`Console.WriteLine("E:\\Hoc CSharp\\bai1");` hoặc `Console.WriteLine(@"E:\Hoc CSharp\bai1");`
+:::
+
+## Thử thay đổi trong Rider
+1. Bỏ một dấu `\` trong `"C:\\Users"` rồi chạy: đọc lỗi Rider báo, sau đó sửa lại.
 2. Dùng một lệnh `WriteLine` duy nhất để in 3 dòng `A`, `B`, `C`.
+3. In bảng 3 dòng `Ten`, `Tuoi`, `Que` cùng giá trị, dùng `\t` cho thẳng cột.
 --- EX 1.1 | code | t1a | Xin chào C# | 1 | g
 TASK:
 In ra màn hình đúng một dòng: `Hello, C#!`

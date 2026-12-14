@@ -85,3 +85,12 @@ def terminal(x, y, w, h, rows, title="Terminal"):
         col = "#7fd3c4" if r.startswith(">") else CON_INK
         s += t(x + 16, y + 52 + i * 22, r.replace(">", "&gt;").replace(" ", "&#160;"), 14, col, "start", 500, True)
     return s
+
+
+def cursor_at(x, y):
+    """Vach vang vi tri viet trong console (y = baseline dong chu)."""
+    return f'<rect x="{x}" y="{y - 15}" width="3" height="19" fill="#ffd43b"/>'
+
+
+def con_text(x, y, s, size=15, color=None):
+    return t(x, y, s.replace(" ", "&#160;").replace("<", "&lt;"), size, color or CON_INK, "start", 500, True)
