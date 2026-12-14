@@ -1124,7 +1124,137 @@ Undo hoàn tác thao tác **gần nhất trước** — đúng kiểu LIFO của
 
 === LEVEL 11 | OOP cơ bản | Lớp, đối tượng, constructor, property, đóng gói, static
 --- THEORY t11a | Class, object và constructor
-**Class** là bản thiết kế, **object** là sản phẩm tạo ra từ bản thiết kế đó.
+## Bạn sẽ học được gì
+- **Class** (lớp) và **object** (đối tượng) là gì, khác nhau thế nào.
+- Viết một class có **dữ liệu** (field) và **hành động** (method).
+- Tạo đối tượng bằng `new` và **constructor** (hàm khởi tạo).
+- Từ khóa `this`, `public`, `private`.
+
+:::note Bạn cần biết trước
+Biến và kiểu dữ liệu (Level 2), viết hàm (Level 9). Bài này mở đầu phần **lập trình hướng đối tượng** (OOP, *Object-Oriented Programming*), cách tổ chức chương trình mà hầu hết phần mềm C# dùng.
+:::
+
+## 1. Bản thiết kế và sản phẩm
+Một công ty xây nhà có **một bản thiết kế** căn hộ mẫu. Từ bản đó họ xây **nhiều căn hộ thật**. Căn nào cũng có phòng khách, phòng ngủ… nhưng mỗi căn có chủ riêng, màu sơn riêng.
+
+- **Class** = bản thiết kế. Nó mô tả một thứ **có những thông tin gì** và **làm được gì**.
+- **Object** = căn hộ thật xây từ bản thiết kế. Mỗi object có **dữ liệu riêng** của nó.
+
+:::fig Hình 1. Một class Person, nhiều object với dữ liệu khác nhau
+<svg viewBox="0 0 600 210" role="img" aria-label="Class Person là bản thiết kế; ba object p, q, r có tên và tuổi riêng" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t11a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="20" y="40" width="180" height="130" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><text x="110" y="28" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >class Person (bản thiết kế)</text><text x="40" y="74" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >name: ?</text><text x="40" y="102" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >age: ?</text><text x="40" y="130" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >Introduce()</text><path d="M204 105 L340 46" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t11a1)"/><rect x="344" y="20" width="220" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="360" y="42" font-size="12" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >object p</text><text x="360" y="62" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >name="An", age=20</text><path d="M204 105 L340 108" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t11a1)"/><rect x="344" y="82" width="220" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="360" y="104" font-size="12" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >object q</text><text x="360" y="124" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >name="Binh", age=25</text><path d="M204 105 L340 170" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#mk-t11a1)"/><rect x="344" y="144" width="220" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="360" y="166" font-size="12" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >object r</text><text x="360" y="186" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >name="Chi", age=31</text></svg>
+:::
+
+Bạn đã dùng object rồi: `new List<string>()` tạo ra một object từ class `List`. Bây giờ bạn sẽ **tự viết** class.
+
+## 2. Viết class đầu tiên
+```csharp
+class Person
+{
+    // du lieu (field)
+    private string name;
+    private int age;
+
+    // constructor: chay khi new
+    public Person(string name, int age)
+    {
+        this.name = name;
+        this.age = age;
+    }
+
+    // hanh dong (method)
+    public void Introduce()
+    {
+        Console.WriteLine($"Toi la {name}, {age} tuoi");
+    }
+}
+```
+Class gồm ba phần:
+
+**Field (trường dữ liệu)**: những biến thuộc về mỗi object. Mỗi người có `name` và `age` của riêng mình.
+
+**Constructor (hàm khởi tạo)**: một hàm đặc biệt, **cùng tên với class**, **không có kiểu trả về** (không có cả `void`). Nó chạy **đúng một lần** khi object được tạo, dùng để điền dữ liệu ban đầu.
+
+**Method (phương thức)**: hành động object làm được. Bên trong method dùng thẳng `name`, `age` của chính object đó.
+
+Ở project top-level, class viết **ở cuối** `Program.cs`, sau code chính và sau các hàm. (Khi project lớn hơn, mỗi class thường nằm trong một file riêng, ví dụ `Person.cs`.)
+
+## 3. Tạo object và dùng nó
+```csharp
+var p = new Person("An", 20);
+var q = new Person("Binh", 25);
+p.Introduce();   // Toi la An, 20 tuoi
+q.Introduce();   // Toi la Binh, 25 tuoi
+```
+- `new Person("An", 20)`: "xây một người mới theo bản thiết kế `Person`", gọi constructor với `name = "An"`, `age = 20`.
+- `p.Introduce()`: "bảo object `p` tự giới thiệu". Dấu chấm nghĩa là "của": phương thức `Introduce` **của** `p`.
+
+`p` và `q` là hai object **độc lập**. Sửa tuổi của `p` không ảnh hưởng `q`.
+
+:::fig Hình 2. new gọi constructor, điền dữ liệu vào object mới
+<svg viewBox="0 0 560 160" role="img" aria-label="new Person An 20 gọi constructor, điền name An và age 20 vào object mới p" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t11a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="26" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >var p = new Person("An", 20);</text><rect x="20" y="50" width="230" height="96" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.5" /><text x="135" y="72" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >constructor</text><text x="36" y="98" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >this.name = name;</text><text x="36" y="122" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400" font-family="var(--mono)" >this.age  = age;</text><path d="M256 98L330 98" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t11a2)"/><text x="293" y="86" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >điền</text><rect x="336" y="50" width="200" height="96" rx="10" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="2" /><text x="436" y="72" font-size="12.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >object mới → p</text><text x="356" y="100" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >name = "An"</text><text x="356" y="126" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >age  = 20</text></svg>
+:::
+
+## 4. this: "chính tôi"
+Trong constructor, tham số tên `name` trùng với field `name`. Để phân biệt, viết `this.name`:
+```csharp
+this.name = name;
+```
+- `this.name`: field `name` **của object này** (*this* = cái này).
+- `name` (đứng một mình): tham số vừa truyền vào.
+
+Đọc là: "lấy `name` được truyền vào, cất vào `name` **của tôi**".
+
+## 5. Method thay đổi dữ liệu của object
+```csharp
+public void SinhNhat()
+{
+    age++;
+}
+```
+```csharp
+p.SinhNhat();
+p.Introduce();   // Toi la An, 21 tuoi
+```
+Method dùng được và sửa được field của chính object gọi nó.
+
+:::reveal Đoán trước: var p2 = p; p2.SinhNhat(); rồi p.Introduce() in gì?
+`Toi la An, 22 tuoi`. `var p2 = p;` **không** tạo người mới, chỉ là thêm một **cái tên** nữa trỏ tới **cùng một** object. Sửa qua `p2` cũng là sửa `p`. (Chỉ `new` mới tạo object mới.)
+:::
+
+## 6. public và private
+Trước mỗi field và method có chữ quy định **ai được dùng**:
+
+| Từ khóa | Ai dùng được | Ví von |
+|---|---|---|
+| `public` | mọi nơi, kể cả code bên ngoài class | quầy lễ tân, ai cũng vào được |
+| `private` | chỉ code **bên trong** class đó | phòng riêng, chỉ chủ nhà vào |
+| `protected` | class đó và class con (Level 12) | phòng gia đình |
+
+Không ghi gì thì mặc định là `private`.
+
+Quy tắc thường dùng: **dữ liệu để private**, **hành động để public**. Người ngoài không được tự ý sửa `age` thành -5; muốn đổi phải qua method như `SinhNhat()`. Ý tưởng này gọi là **đóng gói**, bài sau học kỹ.
+
+## Lỗi hay gặp
+### 1. Truy cập field private từ ngoài
+`Console.WriteLine(p.name);` → **CS0122**: *'Person.name' is inaccessible due to its protection level* ("không truy cập được vì mức bảo vệ"). Hoặc thêm method/property public, hoặc (tạm thời) đổi thành `public`.
+
+### 2. new mà thiếu đối số cho constructor
+`new Person()` khi constructor cần `(string name, int age)` → **CS7036**: *There is no argument given that corresponds to the required parameter 'name'*. Truyền đủ: `new Person("An", 20)`.
+
+### 3. Viết kiểu trả về cho constructor
+`public void Person(...)` thì nó không còn là constructor mà thành method thường. Constructor **không** có kiểu trả về.
+
+### 4. Quên this khi tham số trùng tên
+Viết `name = name;` thì chỉ gán tham số cho chính nó, field vẫn rỗng. Rider sẽ gạch dưới cảnh báo. Viết `this.name = name;`.
+
+### 5. Dùng object chưa new
+```csharp
+Person x = null;
+x.Introduce();
+```
+Khi chạy: `NullReferenceException: Object reference not set to an instance of an object.` ("Biến chưa trỏ tới object nào"). Chưa `new` thì chưa có căn hộ, không thể bảo nó làm gì.
+
+## Tóm tắt bài học
 ```csharp
 var p = new Person("An", 20);
 p.Introduce();
@@ -1149,16 +1279,165 @@ class Person
     }
 }
 ```
-## Phạm vi truy cập
-- `public`: ai cũng dùng được
-- `private`: chỉ dùng trong class (mặc định)
-- `protected`: class đó và class con
+- Class = bản thiết kế. Object = sản phẩm tạo bằng `new`.
+- Constructor: cùng tên class, không kiểu trả về, chạy khi `new`.
+- `public`: ai cũng dùng; `private` (mặc định): chỉ trong class.
+
+## Tự kiểm tra
+:::reveal Câu 1. Trong var c = new Cat("Mun");, đâu là class, đâu là object?
+`Cat` là class. `c` là (biến trỏ tới) object vừa tạo.
+:::
+
+:::reveal Câu 2. Constructor của class Book trông thế nào nếu nhận tên sách?
+`public Book(string title) { this.title = title; }`
+:::
+
+:::reveal Câu 3. Tạo 3 object Person rồi gọi SinhNhat() trên object thứ nhất. Tuổi các object kia có đổi không?
+Không. Mỗi object có dữ liệu riêng.
+:::
+
+## Thử thay đổi trong Rider
+1. Viết class `Cat` có field `name`, constructor, và method `Meo()` in `"<ten>: meo meo"`.
+2. Thêm vào `Person` method `bool LaNguoiLon()` trả về `age >= 18`.
+3. Tạo một `List<Person>` 3 người và dùng `foreach` gọi `Introduce()` cho từng người.
 --- THEORY t11b | Property, đóng gói và static
-**Property** thay cho field public, cho phép kiểm soát đọc/ghi:
+## Bạn sẽ học được gì
+- **Đóng gói**: vì sao không để người ngoài sửa thẳng dữ liệu của object.
+- **Property** với `get` và `set`: cửa ra vào có người gác cho dữ liệu.
+- Auto-property, property chỉ đọc, property tính toán.
+- Tạo object nhanh bằng `{ Name = ..., Price = ... }`.
+- `static`: thứ thuộc về **class**, dùng chung cho mọi object.
+
+:::note Bạn cần biết trước
+Class, object, constructor, `public`/`private` (bài trước).
+:::
+
+## 1. Vì sao cần đóng gói?
+Giả sử field `price` để `public`:
+```csharp
+sp.price = -5000;   // ai cung sua duoc, ke ca gia am!
+```
+Không có gì ngăn được giá trị sai. **Đóng gói** (encapsulation) là: giấu dữ liệu (`private`), chỉ cho đọc/ghi qua một **cửa có người gác**, người gác kiểm tra trước khi cho vào.
+
+Cái cửa đó trong C# là **property** (thuộc tính).
+
+:::fig Hình 1. Property như người gác cổng: kiểm tra giá trị trước khi cất vào field
+<svg viewBox="0 0 600 190" role="img" aria-label="Gán 5000 qua property Price được cất vào field price; gán -1 bị báo lỗi" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t11b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="24" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="700"  >bên ngoài</text><text x="20" y="62" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >sp.Price = 5000;</text><text x="20" y="122" font-size="13.5" fill="var(--c-red)" text-anchor="start" font-weight="700" font-family="var(--mono)" >sp.Price = -1;</text><path d="M150 58L236 78" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t11b1)"/><path d="M140 118L236 98" stroke="var(--c-red)" stroke-width="2" fill="none" marker-end="url(#mk-t11b1)"/><rect x="240" y="44" width="150" height="84" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="315" y="68" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Price (set)</text><text x="315" y="92" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >value < 0 ?</text><text x="315" y="112" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >người gác</text><path d="M394 80L470 80" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t11b1)"/><text x="432" y="70" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >hợp lệ</text><rect x="474" y="50" width="110" height="60" rx="8" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="529" y="74" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >private</text><text x="529" y="96" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >price</text><path d="M315 132 V158" stroke="var(--c-red)" stroke-width="2" fill="none" marker-end="url(#mk-t11b1)"/><text x="315" y="176" font-size="12.5" fill="var(--c-red)" text-anchor="middle" font-weight="700"  >âm → báo lỗi, không cất</text></svg>
+:::
+
+## 2. Property đầy đủ: get và set
 ```csharp
 class Product
 {
-    public string Name { get; set; }        // auto-property
+    private decimal price;          // field giau ben trong
+
+    public decimal Price            // property: cua ra vao
+    {
+        get => price;               // doc: dua gia tri ra
+        set
+        {
+            if (value < 0) throw new ArgumentException("Gia am!");
+            price = value;          // ghi: kiem tra roi moi cat
+        }
+    }
+}
+```
+- `get` (lấy): chạy khi **đọc** `sp.Price`.
+- `set` (đặt): chạy khi **gán** `sp.Price = ...`. Giá trị đang được gán có tên sẵn là `value`.
+- `throw new ArgumentException("Gia am!")`: **báo lỗi** và dừng lại, giá trị sai không được cất. (Cách bắt lỗi này bạn học ở Level 13.)
+
+Bên ngoài dùng property **giống hệt** một biến:
+```csharp
+sp.Price = 5000;              // chay set
+Console.WriteLine(sp.Price);  // chay get -> 5000
+sp.Price = -1;                // set bao loi: ArgumentException: Gia am!
+```
+Quy ước: field viết thường (`price`), property viết hoa chữ đầu (`Price`).
+
+`decimal` là kiểu số dùng cho **tiền**, chính xác hơn `double`. Số decimal viết kèm chữ `m`, ví dụ `1.1m`.
+
+## 3. Auto-property: viết gọn
+Khi chưa cần kiểm tra gì, chỉ cần một dòng:
+```csharp
+public string Name { get; set; } = "";
+```
+C# tự tạo field ẩn phía sau. `= ""` là giá trị ban đầu (chuỗi rỗng), tránh để chuỗi bị `null`. Sau này cần thêm kiểm tra thì đổi sang dạng đầy đủ, code bên ngoài không phải sửa gì.
+
+:::tip Property hay field public?
+Trong C#, dữ liệu mà bên ngoài cần dùng thì **luôn viết thành property**, kể cả auto-property. Field để `private`.
+:::
+
+## 4. Property chỉ đọc và property tính toán
+**Chỉ đọc**: bỏ `set`. Chỉ gán được trong constructor:
+```csharp
+public int Id { get; }
+
+public Product(int id) { Id = id; }
+```
+Sau khi tạo, `sp.Id = 5;` sẽ bị báo lỗi. Hợp với thứ không bao giờ đổi, như mã sản phẩm.
+
+**Tính toán**: không lưu gì, mỗi lần đọc thì tính lại:
+```csharp
+public decimal PriceWithVat => Price * 1.1m;
+```
+Giá đổi thì `PriceWithVat` tự đổi theo.
+
+## 5. Khởi tạo nhanh với { }
+```csharp
+var sp = new Product(1) { Name = "But", Price = 5000 };
+Console.WriteLine($"{sp.Id} {sp.Name} {sp.Price} {sp.PriceWithVat}");
+// 1 But 5000 5500.0
+```
+Sau `new Product(1)`, cặp `{ ... }` gán luôn các property có `set`. Gọn hơn viết từng dòng `sp.Name = ...`.
+
+## 6. static: thuộc về class, không thuộc object nào
+Mỗi object có field **riêng**. Nhưng đôi khi cần một thứ **dùng chung**, ví dụ đếm đã tạo bao nhiêu object.
+```csharp
+class Counter
+{
+    public static int Total = 0;     // dung chung
+    public Counter() { Total++; }    // moi lan new thi tang
+}
+
+new Counter();
+new Counter();
+Console.WriteLine(Counter.Total);    // 2
+```
+Ví von: trong lớp học, **tên** và **vở** là của từng học sinh (field thường). **Cái bảng đen** thì cả lớp dùng chung (static). Ai viết lên bảng, mọi người đều thấy.
+
+:::fig Hình 2. Field thường: mỗi object một bản. Field static: một bản chung
+<svg viewBox="0 0 640 200" role="img" aria-label="Mỗi object có Ten riêng; Total static chỉ có một bản chung cho mọi object" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t11b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="124" height="60" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="82" y="52" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >object 1</text><text x="82" y="76" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Ten = "An"</text><path d="M82 92 L230 130" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t11b2)" stroke-dasharray="5 4"/><rect x="160" y="30" width="124" height="60" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="222" y="52" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >object 2</text><text x="222" y="76" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Ten = "Binh"</text><path d="M222 92 L230 130" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t11b2)" stroke-dasharray="5 4"/><rect x="300" y="30" width="124" height="60" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="362" y="52" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >object 3</text><text x="362" y="76" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Ten = "Chi"</text><path d="M362 92 L230 130" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t11b2)" stroke-dasharray="5 4"/><rect x="150" y="134" width="160" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--c-orange)" stroke-width="2" /><text x="230" y="156" font-size="13.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >static Total = 3</text><text x="230" y="174" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >một bản dùng chung</text><text x="450" y="160" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >gọi: Counter.Total</text></svg>
+:::
+
+- Gọi thứ `static` qua **tên class**: `Counter.Total`, không qua object.
+- Bạn đã dùng nhiều thứ static: `Console.WriteLine`, `Math.Max`, `int.Parse`. Không cần `new Console()` nào cả.
+- Các hàm `static` bạn viết ở Level 9 cũng vậy: không cần object để gọi.
+
+## Lỗi hay gặp
+### 1. Gán property chỉ đọc
+`sp.Id = 5;` → **CS0200**: *Property or indexer 'Product.Id' cannot be assigned to -- it is read only* ("chỉ đọc, không gán được"). Gán trong constructor thôi.
+
+### 2. Gọi static qua object
+`sp.Total` → **CS0176**: *Member 'Product.Total' cannot be accessed with an instance reference; qualify it with a type name instead* ("không truy cập qua object, hãy dùng tên class"). Viết `Product.Total`.
+
+### 3. Property tự gọi chính nó
+```csharp
+public decimal Price
+{
+    get => Price;      // sai: goi lai chinh Price
+    set => Price = value;
+}
+```
+Chạy là sập `Stack overflow.` (đọc Price lại đọc Price… mãi). Trong `get`/`set` phải dùng **field** viết thường `price`.
+
+### 4. Cảnh báo CS8618 với string
+Viết `public string Name { get; set; }` không có giá trị ban đầu, Rider gạch vàng: *Non-nullable property 'Name' must contain a non-null value when exiting constructor*. Chỉ là cảnh báo, chương trình vẫn chạy; thêm `= "";` là hết.
+
+## Tóm tắt bài học
+```csharp
+class Product
+{
+    public string Name { get; set; } = "";  // auto-property
     public int Id { get; }                  // chi doc
     private decimal price;
     public decimal Price
@@ -1175,9 +1454,8 @@ class Product
     public Product(int id) { Id = id; }
 }
 
-var p = new Product(1) { Name = "But", Price = 5000 };  // object initializer
+var p = new Product(1) { Name = "But", Price = 5000 };  // khoi tao nhanh
 ```
-**static** thuộc về class, không thuộc từng đối tượng:
 ```csharp
 class Counter
 {
@@ -1187,6 +1465,24 @@ class Counter
 new Counter(); new Counter();
 Console.WriteLine(Counter.Total); // 2
 ```
+
+## Tự kiểm tra
+:::reveal Câu 1. Trong set, tên của giá trị đang được gán là gì?
+`value`.
+:::
+
+:::reveal Câu 2. Muốn property Age không nhận số âm và không lớn hơn 150, viết set thế nào?
+`set { if (value < 0 || value > 150) throw new ArgumentException("Tuoi sai"); age = value; }`
+:::
+
+:::reveal Câu 3. Tạo 5 object Counter. Counter.Total bằng mấy? Mỗi object có Total riêng không?
+`5`. Không, `Total` là static nên chỉ có **một** bản dùng chung.
+:::
+
+## Thử thay đổi trong Rider
+1. Viết class `HocSinh` với auto-property `Ten`, property `Diem` chỉ nhận 0–10, và property tính toán `XepLoai` (≥ 8 "Gioi", ≥ 5 "Kha", còn lại "Yeu").
+2. Thêm field static `SoLuong` đếm số học sinh đã tạo.
+3. Cố tình gán `Diem = 12` để thấy lỗi.
 --- EX 11.1 | code | t11a | Lớp hình chữ nhật | 1
 TASK:
 Tạo class `Rectangle` có 2 field `width`, `height`, constructor nhận 2 giá trị, và 2 method `Area()`, `Perimeter()`. Tạo đối tượng 5x3 và in kết quả.
