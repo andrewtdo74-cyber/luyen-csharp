@@ -288,8 +288,8 @@ function doiHTML(lines, cap) {
       + `</div>`;
   };
   return `<figure class="doi" style="--p:50%"><div class="doi-box">${side(sides[0], 0)}${side(sides[1], 1)}`
-    + `<div class="doi-bar" aria-hidden="true"><span>&#8249;&#8250;</span></div>`
-    + `<input type="range" class="doi-r" min="4" max="96" value="50" aria-label="Kéo sang trái để xem bản ${esc(lab[1])}, sang phải để xem bản ${esc(lab[0])}"></div>`
+    + `<div class="doi-bar" aria-hidden="true"></div><span class="doi-knob" aria-hidden="true">&#8249;&#8250;</span>`
+    + `<input type="range" class="doi-r" min="0" max="100" step="0.5" value="50" aria-label="Kéo sang trái để xem bản ${esc(lab[1])}, sang phải để xem bản ${esc(lab[0])}"></div>`
     + `<figcaption>${cap ? inline(cap) + ' · ' : ''}Kéo thanh giữa qua lại để so sánh</figcaption></figure>`;
 }
 function md(src) {
