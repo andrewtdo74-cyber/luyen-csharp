@@ -1,1 +1,17 @@
-{"plans": {}}
+{
+ "plans": {
+  "2026-12-15": {
+   "at": "2026-12-14T16:33:25.118Z",
+   "plan": [
+    {
+     "t": "lesson",
+     "id": "t1a",
+     "why": "Bài mới hôm nay"
+    }
+   ],
+   "ghichu": [],
+   "note": "Hôm nay (14/12) chưa có hoạt động mới; phần Mở đầu (5 bài s0a–s0e) đã xong gọn từ 12/12, không có lỗi hay bài kẹt. Ngày mai bắt đầu bài mới t1a: Console.WriteLine.",
+   "vanDe": []
+  }
+ }
+}
