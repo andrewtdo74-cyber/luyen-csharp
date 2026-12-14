@@ -9,7 +9,7 @@ Học xong bài này, bạn sẽ:
 - Nhận ra và tự sửa 8 lỗi mà người mới hay gặp nhất với các lệnh này.
 
 :::note Bạn cần biết trước
-Biến và các kiểu `int`, `double`, `string` (bài 2.1), in biến bằng `$"...{bien}..."` (bài 2.2), các phép `+ - * / %` và bẫy chia hai số nguyên (bài 3.1). Nếu chưa chắc phần nào, mở lại bài đó trước khi đọc tiếp.
+Biến `int`, `double` và cách in biến bằng `$"...{bien}..."` (Level 2); các phép `+ - * / %` và bẫy chia hai số nguyên (bài "Toán tử số học" ngay trước bài này).
 :::
 
 ## Phần 1. Dấu `=` là "gán", không phải "bằng"
@@ -17,7 +17,7 @@ Trong toán, viết `x = x + 5` là vô lý: không có số nào bằng chính 
 
 Trong C#, `=` là một **lệnh gán**. Nó ra lệnh cho máy: "tính xong vế phải trước, rồi cất kết quả vào biến ở vế trái". Nên đọc dòng `x = x + 5;` thành tiếng là: **"x nhận giá trị x cộng 5"**.
 
-Nhớ lại ở bài 2.1, biến giống một **chiếc hộp có tên**. Hình dưới cho thấy máy làm gì khi gặp `x = x + 5;` lúc hộp `x` đang chứa 10:
+Nhớ lại ở Level 2, biến giống một **chiếc hộp có tên**. Hình dưới cho thấy máy làm gì khi gặp `x = x + 5;` lúc hộp `x` đang chứa 10:
 
 :::fig Hình 1. Ba bước máy chạy lệnh x = x + 5;
 {{assign}}
@@ -86,7 +86,7 @@ Console.WriteLine(x);
 | 6 | `x++;` | `6 + 1` | `7` |
 | 7 | `x--;` | `7 - 1` | `6` |
 
-Chương trình in ra `6`. Kỹ thuật **kẻ bảng theo dấu biến** này (bạn đã gặp ở bài 2.1) là cách chắc chắn nhất để đọc code có nhiều phép gán. Bài tập trắc nghiệm "Theo dấu biến" bên dưới dùng đúng kỹ năng này.
+Chương trình in ra `6`. Kỹ thuật **kẻ bảng theo dấu biến** này (bạn đã gặp ở Level 2) là cách chắc chắn nhất để đọc code có nhiều phép gán. Bài tập trắc nghiệm "Theo dấu biến" bên dưới dùng đúng kỹ năng này.
 
 ### Ví dụ thực tế: ví tiền
 ```csharp
@@ -115,7 +115,7 @@ Console.WriteLine(loiChao);   // Xin chao, An!
 Chuỗi chỉ dùng được `+=`. Các dấu `-=`, `*=`, `/=` không dùng được cho `string`: Rider sẽ báo lỗi đỏ ngay.
 
 :::warn Bẫy: /= với biến int vẫn bỏ phần lẻ
-`x /= 4` chính là `x = x / 4`, nên bẫy chia hai số nguyên ở bài 3.1 vẫn còn nguyên.
+`x /= 4` chính là `x = x / 4`, nên bẫy chia hai số nguyên ở bài trước vẫn còn nguyên.
 ```csharp
 int soKeo = 7;
 soKeo /= 2;
@@ -164,7 +164,7 @@ Hãy luôn đặt `x++;` hoặc `x--;` trên **một dòng riêng**. Đừng nh�
 :::
 
 ## Phần 4. Thư viện Math: hộp công cụ toán có sẵn
-Bàn phím không có nút √, và C# cũng không có dấu riêng cho lũy thừa. Thay vào đó, .NET có sẵn **lớp `Math`**: một "hộp công cụ" chứa rất nhiều phương thức tính toán. Bạn không cần cài thêm gì, cũng không cần viết thêm dòng `using` nào: project console tạo bằng Rider đã dùng được `Math` ngay.
+Bàn phím không có nút √, và C# cũng không có dấu riêng cho lũy thừa. Thay vào đó, C# có sẵn `Math`: một "hộp công cụ toán" chứa các công cụ tính căn, lũy thừa, làm tròn… Bạn không cần cài thêm gì, cũng không cần viết thêm dòng `using` nào: project console tạo bằng Rider đã dùng được `Math` ngay.
 
 ### Cách đọc một lệnh gọi Math
 :::fig Hình 4. Các phần của lệnh Math.Sqrt(16)
@@ -173,9 +173,9 @@ Bàn phím không có nút √, và C# cũng không có dấu riêng cho lũy th
 
 - `Math`: tên hộp công cụ. Luôn viết hoa chữ **M**.
 - `.` (dấu chấm): nghĩa là "lấy trong hộp ra công cụ…".
-- `Sqrt`: tên công cụ, gọi là **phương thức** (method). Viết hoa chữ cái đầu. `Sqrt` là viết tắt của "square root", nghĩa là căn bậc hai.
-- `(16)`: dữ liệu đưa vào, gọi là **đối số** (argument). Có công cụ cần 1 đối số, có công cụ cần 2, khi đó cách nhau bằng dấu phẩy: `Math.Pow(2, 10)`.
-- Công cụ chạy xong sẽ **trả về** (return) một kết quả, ở đây là `4`. Bạn phải **dùng** kết quả đó: in ra, hoặc cất vào biến.
+- `Sqrt`: tên công cụ. Viết hoa chữ cái đầu. `Sqrt` là viết tắt của "square root", nghĩa là căn bậc hai. (Trong sách, công cụ kiểu này gọi là **phương thức**, Level 9 sẽ học kỹ.)
+- `(16)`: số đưa vào cho công cụ tính. Có công cụ cần 1 số, có công cụ cần 2 số, khi đó cách nhau bằng dấu phẩy: `Math.Pow(2, 10)`.
+- Công cụ tính xong sẽ **trả lại** một kết quả, ở đây là `4`. Bạn phải **dùng** kết quả đó: in ra, hoặc cất vào biến.
 
 ```csharp
 double canHai = Math.Sqrt(16);              // cat vao bien
@@ -195,7 +195,7 @@ Khi gõ `Math.` trong Rider, một danh sách gợi ý hiện ra với tất c�
 | `Math.Max(a, b)` | số lớn hơn trong hai số | `Math.Max(3, 9)` | `9` | giống kiểu của a, b |
 | `Math.Min(a, b)` | số nhỏ hơn trong hai số | `Math.Min(3, 9)` | `3` | giống kiểu của a, b |
 
-Cột **Kiểu kết quả** rất quan trọng: `Sqrt`, `Pow`, `Round` luôn trả về `double`, nên phải cất vào biến `double` (xem lỗi số 3).
+Cột **Kiểu kết quả** rất quan trọng: `Sqrt`, `Pow`, `Round` luôn trả lại kết quả kiểu `double`, nên phải cất vào biến `double` (xem lỗi số 3).
 
 ### Math.Sqrt: căn bậc hai
 Căn bậc hai của 16 là 4, vì `4 × 4 = 16`.
@@ -279,7 +279,7 @@ Console.WriteLine(Math.Min(3, 9));   // 3
 - Ứng dụng hay: **chặn giới hạn**. `diem = Math.Min(diem, 100);` đảm bảo điểm không vượt quá 100. `tien = Math.Max(tien, 0);` đảm bảo tiền không bị âm.
 
 ### Lồng nhiều lệnh Math: ví dụ diện tích hình tròn
-Kết quả của một lệnh `Math` có thể làm đối số cho lệnh khác. Khi đó máy chạy **từ trong ra ngoài**: cặp ngoặc trong cùng chạy trước, giống như phép tính có ngoặc trong toán.
+Kết quả của một lệnh `Math` có thể làm số đưa vào cho lệnh khác. Khi đó máy chạy **từ trong ra ngoài**: cặp ngoặc trong cùng chạy trước, giống như phép tính có ngoặc trong toán.
 ```csharp
 double r = 3;
 double dienTich = Math.Round(Math.PI * Math.Pow(r, 2), 2);
@@ -299,7 +299,7 @@ Console.WriteLine($"Dien tich = {dienTich}");
 ```
 
 :::tip Máy in 28,27 thay vì 28.27?
-Như đã nói ở bài 2.1, Windows đặt vùng Việt Nam dùng dấu phẩy cho phần thập phân, nên kết quả có thể in ra `28,27`. Không phải lỗi. Trong code, bạn vẫn luôn viết số thập phân bằng dấu chấm: `3.456`.
+Như đã nói ở Level 2, Windows đặt vùng Việt Nam dùng dấu phẩy cho phần thập phân, nên kết quả có thể in ra `28,27`. Không phải lỗi. Trong code, bạn vẫn luôn viết số thập phân bằng dấu chấm: `3.456`.
 :::
 
 ## Lỗi hay gặp
@@ -335,7 +335,7 @@ int nhietDo = -5;
 Math.Abs(nhietDo);          // tinh xong roi vut di
 Console.WriteLine(nhietDo); // van la -5
 ```
-`Math.Abs` **không** sửa biến của bạn, nó chỉ trả về một giá trị mới. Rider sẽ gạch chân để cảnh báo kết quả không được dùng. Sửa: `nhietDo = Math.Abs(nhietDo);`.
+`Math.Abs` **không** sửa biến của bạn, nó chỉ trả lại một giá trị mới. Rider sẽ gạch chân để cảnh báo kết quả không được dùng. Sửa: `nhietDo = Math.Abs(nhietDo);`.
 
 ### 6. Bất ngờ vì `Math.Round(2.5)` ra `2`
 Xem lại phần bẫy làm tròn ở trên. Dùng `MidpointRounding.AwayFromZero` nếu cần làm tròn kiểu ở trường.
@@ -385,7 +385,7 @@ Tự trả lời ra giấy trước, rồi mới mở đáp án.
 :::
 
 :::reveal Câu 3. Dòng `int canh = Math.Sqrt(25);` có lỗi gì? Sửa thế nào?
-`Math.Sqrt` trả về `double`, không cất thẳng vào `int` được (lỗi `Cannot implicitly convert type 'double' to 'int'`). Sửa thành `double canh = Math.Sqrt(25);`, in ra `5`.
+`Math.Sqrt` trả lại kết quả kiểu `double`, không cất thẳng vào `int` được (lỗi `Cannot implicitly convert type 'double' to 'int'`). Sửa thành `double canh = Math.Sqrt(25);`, in ra `5`.
 :::
 
 :::reveal Câu 4. `Math.Round(4.5)` và `Math.Round(5.5)` ra bao nhiêu?

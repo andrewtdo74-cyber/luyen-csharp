@@ -77,8 +77,8 @@ def fig_anatomy():
     m = "mk-ana"
     fs, cw = 36, 36 * CW
     x0, y0 = 70, 84
-    toks = [("Math", INK, "hộp công cụ (lớp)", 0), (".", MUT, "dấu chấm: lấy ra", 1),
-            ("Sqrt", AC, "tên công cụ (phương thức)", 2), ("(16)", TEAL, "đầu vào: đối số", 1)]
+    toks = [("Math", INK, "hộp công cụ toán", 0), (".", MUT, "dấu chấm: lấy ra", 1),
+            ("Sqrt", AC, "tên công cụ", 2), ("(16)", TEAL, "số đưa vào", 1)]
     b = ""
     cx = x0
     for s, c, lab, row in toks:
@@ -91,7 +91,7 @@ def fig_anatomy():
         b += t(mid, ly, lab, 13, c, weight=600)
         cx += w
     b += arrow(cx + 16, y0 - 12, cx + 96, y0 - 12, m)
-    b += t(cx + 56, y0 - 24, "trả về", 12, MUT)
+    b += t(cx + 56, y0 - 24, "trả lại", 12, MUT)
     rx = cx + 104
     b += f'<rect x="{rx}" y="{y0 - 44}" width="74" height="60" rx="10" fill="{BG}" stroke="{AC}" stroke-width="2"/>'
     b += t(rx + 37, y0 - 3, "4", 30, AC, weight=700, mono=True)

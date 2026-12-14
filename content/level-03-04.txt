@@ -1,6 +1,29 @@
 === LEVEL 3 | Toán tử & biểu thức | Tính toán số học, chia lấy dư, tăng giảm, thư viện Math
 --- THEORY t3a | Toán tử số học
 VIDEO: https://youtu.be/e1osn4t3gCA
+## Bạn sẽ học được gì
+- Dùng 5 phép tính `+ - * / %` trong C#.
+- Hiểu vì sao `17 / 5` ra `3` chứ không phải `3.4`, và cách lấy kết quả có phần lẻ.
+- Biết máy tính phép nào trước, phép nào sau.
+- Dùng `%` (chia lấy dư) để kiểm tra số chẵn lẻ và tách chữ số.
+
+:::note Bạn cần biết trước
+Biến `int`, `double` và cách in biến bằng `$"...{bien}..."` (Level 2).
+:::
+
+## 1. Năm phép tính cơ bản
+**Toán tử** là ký hiệu phép tính. C# có 5 toán tử số học:
+
+| Toán tử | Phép tính | Ví dụ | Kết quả |
+|---|---|---|---|
+| `+` | cộng | `17 + 5` | `22` |
+| `-` | trừ | `17 - 5` | `12` |
+| `*` | nhân (dấu sao, **Shift + 8**) | `17 * 5` | `85` |
+| `/` | chia | `17 / 5` | `3` (!) |
+| `%` | chia lấy dư (**Shift + 5**) | `17 % 5` | `2` |
+
+Trên máy tính không dùng dấu `×` và `÷` như trong vở. Nhân là `*`, chia là `/`.
+
 ```csharp
 int a = 17, b = 5;
 Console.WriteLine(a + b);   // 22
@@ -8,19 +31,138 @@ Console.WriteLine(a - b);   // 12
 Console.WriteLine(a * b);   // 85
 Console.WriteLine(a / b);   // 3   <- chia 2 so nguyen thi bo phan le!
 Console.WriteLine(a % b);   // 2   <- chia lay du
-Console.WriteLine(17.0 / 5);  // 3.4
-Console.WriteLine((double)a / b); // 3.4  (ep kieu)
 ```
-## Bẫy kinh điển
-`int / int` luôn ra `int`. Muốn kết quả thực, ít nhất một vế phải là `double`.
+Dòng đầu `int a = 17, b = 5;` tạo hai biến cùng kiểu trên một dòng, cách nhau bằng dấu phẩy. Nó giống hệt viết `int a = 17;` và `int b = 5;` trên hai dòng.
 
-## Thứ tự ưu tiên
-`*` `/` `%` trước, `+` `-` sau. Dùng `( )` để rõ ràng: `(a + b) / 2`.
+## 2. Phép chia `/` và chia lấy dư `%`
+Đây là chỗ người mới hay bất ngờ nhất. Khi **cả hai số đều là số nguyên** (`int`), phép chia `/` cho ra số nguyên: phần lẻ bị **bỏ đi** (không làm tròn).
 
-## % rất hữu ích
-- `n % 2 == 0` → n chẵn
-- `n % 10` → chữ số cuối
-- `n / 10` → bỏ chữ số cuối
+Hãy nghĩ tới việc chia kẹo: kẹo không cắt đôi được.
+
+:::fig Hình 1. 17 / 5 và 17 % 5 qua ví dụ chia kẹo
+<svg viewBox="0 0 760 220" role="img" aria-label="17 viên kẹo chia cho 5 bạn: mỗi bạn 3 viên là 17 / 5 = 3, còn dư 2 viên là 17 % 5 = 2" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t3a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="380" y="24" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="700"  >17 viên kẹo chia đều cho 5 bạn</text><rect x="30" y="44" width="104" height="96" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.6" /><text x="82" y="64" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="700"  >bạn 1</text><circle cx="54" cy="104" r="11" fill="var(--accent)"/><circle cx="82" cy="104" r="11" fill="var(--accent)"/><circle cx="110" cy="104" r="11" fill="var(--accent)"/><rect x="150" y="44" width="104" height="96" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.6" /><text x="202" y="64" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="700"  >bạn 2</text><circle cx="174" cy="104" r="11" fill="var(--accent)"/><circle cx="202" cy="104" r="11" fill="var(--accent)"/><circle cx="230" cy="104" r="11" fill="var(--accent)"/><rect x="270" y="44" width="104" height="96" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.6" /><text x="322" y="64" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="700"  >bạn 3</text><circle cx="294" cy="104" r="11" fill="var(--accent)"/><circle cx="322" cy="104" r="11" fill="var(--accent)"/><circle cx="350" cy="104" r="11" fill="var(--accent)"/><rect x="390" y="44" width="104" height="96" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.6" /><text x="442" y="64" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="700"  >bạn 4</text><circle cx="414" cy="104" r="11" fill="var(--accent)"/><circle cx="442" cy="104" r="11" fill="var(--accent)"/><circle cx="470" cy="104" r="11" fill="var(--accent)"/><rect x="510" y="44" width="104" height="96" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.6" /><text x="562" y="64" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="700"  >bạn 5</text><circle cx="534" cy="104" r="11" fill="var(--accent)"/><circle cx="562" cy="104" r="11" fill="var(--accent)"/><circle cx="590" cy="104" r="11" fill="var(--accent)"/><rect x="640" y="44" width="104" height="96" rx="10" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="1.6" /><text x="692" y="64" font-size="12" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >còn dư</text><circle cx="676" cy="104" r="11" fill="var(--c-orange)"/><circle cx="706" cy="104" r="11" fill="var(--c-orange)"/><text x="260" y="176" font-size="16" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >17 / 5 = 3   (mỗi bạn được 3)</text><text x="600" y="176" font-size="16" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >17 % 5 = 2   (dư 2)</text><text x="380" y="206" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Với hai số nguyên, / cho phần chia được, % cho phần dư. Không có kẹo nào bị cắt đôi.</text></svg>
+:::
+
+- `17 / 5` = `3`: mỗi bạn được 3 viên.
+- `17 % 5` = `2`: còn dư 2 viên. `%` đọc là "chia lấy dư" (tiếng Anh: modulo).
+
+Thêm vài ví dụ để quen: `10 / 3` = `3`, `10 % 3` = `1`; `20 / 4` = `5`, `20 % 4` = `0` (chia hết thì dư 0); `4 / 7` = `0`, `4 % 7` = `4` (số bị chia nhỏ hơn thì chia được 0, dư chính nó).
+
+## 3. Muốn kết quả có phần lẻ
+Chỉ cần **ít nhất một** trong hai số là `double`, kết quả sẽ là `double`:
+```csharp
+Console.WriteLine(17.0 / 5);          // 3.4  (17.0 la double)
+Console.WriteLine((double)17 / 5);    // 3.4  (doi 17 thanh double)
+
+int tong = 17, soNguoi = 5;
+double trungBinh = (double)tong / soNguoi;
+Console.WriteLine(trungBinh);         // 3.4
+```
+`(double)` đặt trước một giá trị nghĩa là "**đổi giá trị này sang kiểu double**". Cách viết này gọi là **ép kiểu** (bạn sẽ học kỹ ở Level 4).
+
+:::fig Hình 2. Bốn cách viết, chỉ hai cách cho ra 3.5
+<svg viewBox="0 0 760 214" role="img" aria-label="Bẫy chia số nguyên: 7/2 bằng 3; 7.0/2 và (double)7/2 bằng 3.5; (double)(7/2) vẫn bằng 3" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t3a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="12" width="740" height="42" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="28" y="39" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >7 / 2</text><text x="250" y="39" font-size="16" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><text x="280" y="39" font-size="16" fill="var(--c-red)" text-anchor="start" font-weight="700" font-family="var(--mono)" >3</text><text x="350" y="39" font-size="13" fill="var(--c-red)" text-anchor="start" font-weight="700"  >int / int → int, bỏ phần lẻ</text><rect x="10" y="62" width="740" height="42" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="28" y="89" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >7.0 / 2</text><text x="250" y="89" font-size="16" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><text x="280" y="89" font-size="16" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >3.5</text><text x="350" y="89" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >có một số double → kết quả double</text><rect x="10" y="112" width="740" height="42" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="28" y="139" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >(double)7 / 2</text><text x="250" y="139" font-size="16" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><text x="280" y="139" font-size="16" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >3.5</text><text x="350" y="139" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >đổi 7 thành double TRƯỚC khi chia</text><rect x="10" y="162" width="740" height="42" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="28" y="189" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >(double)(7 / 2)</text><text x="250" y="189" font-size="16" fill="var(--muted)" text-anchor="start" font-weight="400"  >→</text><text x="280" y="189" font-size="16" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >3</text><text x="350" y="189" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="700"  >chia xong (=3) rồi mới đổi: quá muộn</text></svg>
+:::
+
+:::warn Bẫy kinh điển: cất vào double vẫn chưa đủ
+```csharp
+int tong = 7, soNguoi = 2;
+double tb = tong / soNguoi;
+Console.WriteLine(tb);   // 3, khong phai 3.5
+```
+Máy tính `tong / soNguoi` trước (hai `int` → `3`), **rồi** mới cất `3` vào hộp `double`. Lúc cất vào thì phần lẻ đã mất rồi. Phải đổi kiểu **trước khi chia**: `(double)tong / soNguoi`.
+:::
+
+## 4. Thứ tự tính
+Giống như trong toán ở trường: `*`, `/`, `%` làm **trước**, `+`, `-` làm **sau**. Các phép cùng mức thì làm từ **trái sang phải**. Ngoặc `( )` làm trước tất cả.
+
+:::fig Hình 3. Ngoặc thay đổi thứ tự tính
+<svg viewBox="0 0 760 200" role="img" aria-label="Thứ tự tính: 2 + 3 * 4 tính 3 * 4 trước được 14; (2 + 3) * 4 tính trong ngoặc trước được 20" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t3a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="360" height="180" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="190" y="42" font-size="22" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >2 + 3 * 4</text><circle cx="40" cy="84" r="13" fill="var(--accent)"/><text x="40" y="89" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >1</text><text x="64" y="90" font-size="16" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >3 * 4  →  12</text><circle cx="40" cy="126" r="13" fill="var(--accent)"/><text x="40" y="131" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >2</text><text x="64" y="132" font-size="16" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >2 + 12  →  14</text><text x="190" y="172" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="600"  >* làm trước +</text><rect x="390" y="10" width="360" height="180" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="570" y="42" font-size="22" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >(2 + 3) * 4</text><circle cx="420" cy="84" r="13" fill="var(--c-teal)"/><text x="420" y="89" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >1</text><text x="444" y="90" font-size="16" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >(2 + 3)  →  5</text><circle cx="420" cy="126" r="13" fill="var(--c-teal)"/><text x="420" y="131" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >2</text><text x="444" y="132" font-size="16" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >5 * 4  →  20</text><text x="570" y="172" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="600"  >( ) làm trước hết</text></svg>
+:::
+
+Ví dụ hay gặp: tính trung bình hai số. `a + b / 2` là **sai** (máy chia `b` cho 2 trước rồi mới cộng `a`). Đúng phải là `(a + b) / 2`.
+
+Mẹo: khi không chắc, **cứ thêm ngoặc**. Ngoặc thừa không làm sai gì cả, mà còn giúp người đọc dễ hiểu.
+
+## 5. Ba cách dùng `%` rất hữu ích
+### Kiểm tra chẵn lẻ
+Số chẵn chia 2 dư 0, số lẻ chia 2 dư 1:
+- `8 % 2` = `0` → 8 chẵn.
+- `7 % 2` = `1` → 7 lẻ.
+
+Ở Level 5 bạn sẽ viết `if (n % 2 == 0)` để chương trình tự quyết định "chẵn thì làm gì, lẻ thì làm gì".
+
+### Tách chữ số
+:::fig Hình 4. % 10 lấy chữ số cuối, / 10 bỏ chữ số cuối
+<svg viewBox="0 0 760 234" role="img" aria-label="472 % 10 bằng 2 là chữ số cuối; 472 / 10 bằng 47 là bỏ chữ số cuối" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t3a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="130" y="28" font-size="16" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >n = 472</text><rect x="60" y="44" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4" /><text x="81" y="79" font-size="24" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><rect x="108" y="44" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4" /><text x="129" y="79" font-size="24" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7</text><rect x="156" y="44" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="2" /><text x="177" y="79" font-size="24" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >2</text><path d="M214 70L262 70" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t3a3)"/><text x="238" y="60" font-size="13" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >% 10</text><rect x="272" y="44" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="2" /><text x="293" y="79" font-size="24" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >2</text><text x="380" y="76" font-size="13" fill="var(--c-orange)" text-anchor="start" font-weight="700"  >chữ số cuối (hàng đơn vị)</text><rect x="60" y="134" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4" /><text x="81" y="169" font-size="24" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><rect x="108" y="134" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4" /><text x="129" y="169" font-size="24" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7</text><rect x="156" y="134" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="2" /><text x="177" y="169" font-size="24" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >2</text><path d="M150 128L196 194" stroke="var(--c-red)" stroke-width="3"/><path d="M214 160L262 160" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t3a3)"/><text x="238" y="150" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >/ 10</text><rect x="272" y="134" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4" /><text x="293" y="169" font-size="24" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><rect x="320" y="134" width="42" height="52" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4" /><text x="341" y="169" font-size="24" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7</text><text x="380" y="166" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700"  >bỏ chữ số cuối</text><text x="380" y="220" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Kết hợp: 472 / 10 % 10 = 47 % 10 = 7 (chữ số hàng chục)</text></svg>
+:::
+
+- `n % 10` → chữ số **cuối** (hàng đơn vị). `472 % 10` = `2`.
+- `n / 10` → **bỏ** chữ số cuối. `472 / 10` = `47`.
+- Ghép lại: `n / 10 % 10` → chữ số hàng chục. `472 / 10 % 10` = `47 % 10` = `7`.
+- `n / 100` → chữ số hàng trăm (với số có 3 chữ số). `472 / 100` = `4`.
+
+### Đổi đơn vị
+```csharp
+int tongPhut = 135;
+int gio = tongPhut / 60;    // 2
+int phut = tongPhut % 60;   // 15
+Console.WriteLine($"{gio} gio {phut} phut");   // 2 gio 15 phut
+```
+Chia lấy phần nguyên ra đơn vị lớn, chia lấy dư ra phần còn lại.
+
+## Lỗi hay gặp
+### 1. Quên rằng int / int bỏ phần lẻ
+`7 / 2` ra `3`. Cần `3.5` thì dùng `7.0 / 2` hoặc `(double)a / b`.
+
+### 2. Ép kiểu sau khi chia
+`(double)(7 / 2)` vẫn ra `3`, vì phép chia trong ngoặc làm trước. Đặt `(double)` ngay trước **một số**, không phải trước cả phép chia.
+
+### 3. Quên ngoặc khi tính trung bình
+`a + b / 2` khác `(a + b) / 2`. Luôn đặt ngoặc quanh phần cần cộng trước.
+
+### 4. Chia cho 0
+```csharp
+int a = 0;
+Console.WriteLine(5 / a);
+```
+Chương trình **dừng giữa chừng** và báo `DivideByZeroException: Attempted to divide by zero.` ("chia cho 0"). Nếu viết thẳng `5 / 0`, Rider báo đỏ ngay: `Division by constant zero`. Trước khi chia, phải chắc số chia khác 0 (Level 5 dạy cách kiểm tra).
+
+### 5. Dùng dấu `x` hoặc `:` thay `*` và `/`
+`3 x 4` hay `8 : 2` không phải phép tính trong C#, Rider sẽ báo lỗi đỏ. Nhân là `*`, chia là `/`.
+
+## Tóm tắt bài học
+| Viết | Kết quả | Ghi nhớ |
+|---|---|---|
+| `17 / 5` | `3` | int / int → bỏ phần lẻ |
+| `17 % 5` | `2` | phần dư |
+| `17.0 / 5` | `3.4` | có double → kết quả double |
+| `(double)a / b` | có phần lẻ | ép kiểu **trước** khi chia |
+| `2 + 3 * 4` | `14` | `* / %` trước, `+ -` sau |
+| `n % 2 == 0` | | n chẵn |
+| `n % 10`, `n / 10` | | chữ số cuối, bỏ chữ số cuối |
+
+## Tự kiểm tra
+:::reveal Câu 1. 23 / 4 và 23 % 4 bằng bao nhiêu?
+`5` và `3` (vì 4 × 5 = 20, dư 3).
+:::
+
+:::reveal Câu 2. 10 - 2 * 3 + 1 bằng bao nhiêu?
+`5`. Nhân trước: `2 * 3` = 6. Rồi từ trái sang phải: `10 - 6` = 4, `4 + 1` = 5.
+:::
+
+:::reveal Câu 3. Có int diem = 17, soBai = 2. Viết dòng tính điểm trung bình có phần lẻ.
+`double tb = (double)diem / soBai;` → `8.5`.
+:::
+
+:::reveal Câu 4. Lấy chữ số hàng chục của 5832 thế nào?
+`5832 / 10 % 10` = `583 % 10` = `3`.
+:::
+
+## Thử thay đổi trong Rider
+1. Gõ đoạn code ở phần 1, đổi `a` thành `20` và `b` thành `6`, đoán trước kết quả 5 dòng rồi chạy.
+2. Viết `double tb = 7 / 2;` rồi in ra. Sửa để ra `3.5`.
+3. In `135` phút thành `2 gio 15 phut`, rồi thử với `200` phút.
 --- THEORY t3b | Gán kết hợp, ++/-- và Math
 VIDEO: https://youtu.be/d7XP7c9pSXE
 ## Bạn sẽ học được gì
@@ -32,7 +174,7 @@ Học xong bài này, bạn sẽ:
 - Nhận ra và tự sửa 8 lỗi mà người mới hay gặp nhất với các lệnh này.
 
 :::note Bạn cần biết trước
-Biến và các kiểu `int`, `double`, `string` (bài 2.1), in biến bằng `$"...{bien}..."` (bài 2.2), các phép `+ - * / %` và bẫy chia hai số nguyên (bài 3.1). Nếu chưa chắc phần nào, mở lại bài đó trước khi đọc tiếp.
+Biến `int`, `double` và cách in biến bằng `$"...{bien}..."` (Level 2); các phép `+ - * / %` và bẫy chia hai số nguyên (bài "Toán tử số học" ngay trước bài này).
 :::
 
 ## Phần 1. Dấu `=` là "gán", không phải "bằng"
@@ -40,7 +182,7 @@ Trong toán, viết `x = x + 5` là vô lý: không có số nào bằng chính 
 
 Trong C#, `=` là một **lệnh gán**. Nó ra lệnh cho máy: "tính xong vế phải trước, rồi cất kết quả vào biến ở vế trái". Nên đọc dòng `x = x + 5;` thành tiếng là: **"x nhận giá trị x cộng 5"**.
 
-Nhớ lại ở bài 2.1, biến giống một **chiếc hộp có tên**. Hình dưới cho thấy máy làm gì khi gặp `x = x + 5;` lúc hộp `x` đang chứa 10:
+Nhớ lại ở Level 2, biến giống một **chiếc hộp có tên**. Hình dưới cho thấy máy làm gì khi gặp `x = x + 5;` lúc hộp `x` đang chứa 10:
 
 :::fig Hình 1. Ba bước máy chạy lệnh x = x + 5;
 <svg viewBox="0 0 720 270" role="img" aria-label="Ba bước máy chạy lệnh x = x + 5: đọc x bằng 10, tính 10 + 5 bằng 15, cất 15 vào x và xóa giá trị cũ" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-asg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="258.0" y="44" font-size="34" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >x</text><text x="278.4" y="44" font-size="34" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >&#160;=&#160;</text><text x="339.59999999999997" y="44" font-size="34" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >x&#160;+&#160;5</text><text x="441.59999999999997" y="44" font-size="34" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >;</text><text x="268.2" y="74" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="400"  >③ cất vào đây</text><text x="390.6" y="74" font-size="13" fill="var(--c-teal)" text-anchor="middle" font-weight="400"  >① đọc x  ② tính</text><rect x="20" y="96" width="200" height="160" rx="12" fill="var(--plane)" stroke="var(--line)"/><text x="120" y="122" font-size="15" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >① Đọc giá trị cũ</text><rect x="260" y="96" width="200" height="160" rx="12" fill="var(--plane)" stroke="var(--line)"/><text x="360" y="122" font-size="15" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >② Tính vế phải</text><rect x="500" y="96" width="200" height="160" rx="12" fill="var(--plane)" stroke="var(--line)"/><text x="600" y="122" font-size="15" fill="var(--accent)" text-anchor="middle" font-weight="700"  >③ Cất kết quả vào x</text><rect x="72.0" y="164.0" width="96" height="64" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="80.0" y="152.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="92.0" y="168.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >x</text><text x="120" y="209.36" font-size="26" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >10</text><text x="360" y="192" font-size="26" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >10 + 5</text><text x="360" y="228" font-size="26" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >= 15</text><rect x="552.0" y="164.0" width="96" height="64" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="560.0" y="152.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="572.0" y="168.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >x</text><text x="600" y="209.36" font-size="26" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >15</text><g opacity=".7"><text x="675" y="168" font-size="16" fill="var(--c-red)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >10</text><path d="M664 163L686 163" stroke="var(--c-red)" stroke-width="2"/></g><text x="675" y="186" font-size="11" fill="var(--c-red)" text-anchor="middle" font-weight="400"  >bị ghi đè</text><path d="M222 176L258 176" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-asg)"/><path d="M462 176L498 176" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-asg)"/></svg>
@@ -109,7 +251,7 @@ Console.WriteLine(x);
 | 6 | `x++;` | `6 + 1` | `7` |
 | 7 | `x--;` | `7 - 1` | `6` |
 
-Chương trình in ra `6`. Kỹ thuật **kẻ bảng theo dấu biến** này (bạn đã gặp ở bài 2.1) là cách chắc chắn nhất để đọc code có nhiều phép gán. Bài tập trắc nghiệm "Theo dấu biến" bên dưới dùng đúng kỹ năng này.
+Chương trình in ra `6`. Kỹ thuật **kẻ bảng theo dấu biến** này (bạn đã gặp ở Level 2) là cách chắc chắn nhất để đọc code có nhiều phép gán. Bài tập trắc nghiệm "Theo dấu biến" bên dưới dùng đúng kỹ năng này.
 
 ### Ví dụ thực tế: ví tiền
 ```csharp
@@ -138,7 +280,7 @@ Console.WriteLine(loiChao);   // Xin chao, An!
 Chuỗi chỉ dùng được `+=`. Các dấu `-=`, `*=`, `/=` không dùng được cho `string`: Rider sẽ báo lỗi đỏ ngay.
 
 :::warn Bẫy: /= với biến int vẫn bỏ phần lẻ
-`x /= 4` chính là `x = x / 4`, nên bẫy chia hai số nguyên ở bài 3.1 vẫn còn nguyên.
+`x /= 4` chính là `x = x / 4`, nên bẫy chia hai số nguyên ở bài trước vẫn còn nguyên.
 ```csharp
 int soKeo = 7;
 soKeo /= 2;
@@ -187,18 +329,18 @@ Hãy luôn đặt `x++;` hoặc `x--;` trên **một dòng riêng**. Đừng nh�
 :::
 
 ## Phần 4. Thư viện Math: hộp công cụ toán có sẵn
-Bàn phím không có nút √, và C# cũng không có dấu riêng cho lũy thừa. Thay vào đó, .NET có sẵn **lớp `Math`**: một "hộp công cụ" chứa rất nhiều phương thức tính toán. Bạn không cần cài thêm gì, cũng không cần viết thêm dòng `using` nào: project console tạo bằng Rider đã dùng được `Math` ngay.
+Bàn phím không có nút √, và C# cũng không có dấu riêng cho lũy thừa. Thay vào đó, C# có sẵn `Math`: một "hộp công cụ toán" chứa các công cụ tính căn, lũy thừa, làm tròn… Bạn không cần cài thêm gì, cũng không cần viết thêm dòng `using` nào: project console tạo bằng Rider đã dùng được `Math` ngay.
 
 ### Cách đọc một lệnh gọi Math
 :::fig Hình 4. Các phần của lệnh Math.Sqrt(16)
-<svg viewBox="0 0 560 258" role="img" aria-label="Giải phẫu lệnh Math.Sqrt(16): Math là lớp, dấu chấm, Sqrt là phương thức, 16 là đối số, kết quả trả về là 4" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="70" y="84" font-size="36" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Math</text><path d="M72 96L72 104L154.39999999999998 104L154.39999999999998 96" stroke="var(--ink)" stroke-width="2" fill="none"/><path d="M113.19999999999999 104L113.19999999999999 134" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="113.19999999999999" y="150" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600"  >hộp công cụ (lớp)</text><text x="156.39999999999998" y="84" font-size="36" fill="var(--muted)" text-anchor="start" font-weight="700" font-family="var(--mono)" >.</text><path d="M158.39999999999998 96L158.39999999999998 104L175.99999999999997 104L175.99999999999997 96" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M167.2 104L167.2 180" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="167.2" y="196" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="600"  >dấu chấm: lấy ra</text><text x="177.99999999999997" y="84" font-size="36" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Sqrt</text><path d="M179.99999999999997 96L179.99999999999997 104L262.4 104L262.4 96" stroke="var(--accent)" stroke-width="2" fill="none"/><path d="M221.19999999999996 104L221.19999999999996 226" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="221.19999999999996" y="242" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="600"  >tên công cụ (phương thức)</text><text x="264.4" y="84" font-size="36" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >(16)</text><path d="M266.4 96L266.4 104L348.79999999999995 104L348.79999999999995 96" stroke="var(--c-teal)" stroke-width="2" fill="none"/><path d="M307.59999999999997 104L307.59999999999997 180" stroke="var(--c-teal)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="307.59999999999997" y="196" font-size="13" fill="var(--c-teal)" text-anchor="middle" font-weight="600"  >đầu vào: đối số</text><path d="M366.79999999999995 72L446.79999999999995 72" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-ana)"/><text x="406.79999999999995" y="60" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400"  >trả về</text><rect x="454.79999999999995" y="40" width="74" height="60" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/><text x="491.79999999999995" y="81" font-size="30" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><text x="491.79999999999995" y="124" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="600"  >kết quả</text><text x="491.79999999999995" y="142" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >(double)</text></svg>
+<svg viewBox="0 0 560 258" role="img" aria-label="Giải phẫu lệnh Math.Sqrt(16): Math là lớp, dấu chấm, Sqrt là phương thức, 16 là đối số, kết quả trả về là 4" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="70" y="84" font-size="36" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Math</text><path d="M72 96L72 104L154.39999999999998 104L154.39999999999998 96" stroke="var(--ink)" stroke-width="2" fill="none"/><path d="M113.19999999999999 104L113.19999999999999 134" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="113.19999999999999" y="150" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600"  >hộp công cụ toán</text><text x="156.39999999999998" y="84" font-size="36" fill="var(--muted)" text-anchor="start" font-weight="700" font-family="var(--mono)" >.</text><path d="M158.39999999999998 96L158.39999999999998 104L175.99999999999997 104L175.99999999999997 96" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M167.2 104L167.2 180" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="167.2" y="196" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="600"  >dấu chấm: lấy ra</text><text x="177.99999999999997" y="84" font-size="36" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Sqrt</text><path d="M179.99999999999997 96L179.99999999999997 104L262.4 104L262.4 96" stroke="var(--accent)" stroke-width="2" fill="none"/><path d="M221.19999999999996 104L221.19999999999996 226" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="221.19999999999996" y="242" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="600"  >tên công cụ</text><text x="264.4" y="84" font-size="36" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >(16)</text><path d="M266.4 96L266.4 104L348.79999999999995 104L348.79999999999995 96" stroke="var(--c-teal)" stroke-width="2" fill="none"/><path d="M307.59999999999997 104L307.59999999999997 180" stroke="var(--c-teal)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="307.59999999999997" y="196" font-size="13" fill="var(--c-teal)" text-anchor="middle" font-weight="600"  >số đưa vào</text><path d="M366.79999999999995 72L446.79999999999995 72" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-ana)"/><text x="406.79999999999995" y="60" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400"  >trả lại</text><rect x="454.79999999999995" y="40" width="74" height="60" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/><text x="491.79999999999995" y="81" font-size="30" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><text x="491.79999999999995" y="124" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="600"  >kết quả</text><text x="491.79999999999995" y="142" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >(double)</text></svg>
 :::
 
 - `Math`: tên hộp công cụ. Luôn viết hoa chữ **M**.
 - `.` (dấu chấm): nghĩa là "lấy trong hộp ra công cụ…".
-- `Sqrt`: tên công cụ, gọi là **phương thức** (method). Viết hoa chữ cái đầu. `Sqrt` là viết tắt của "square root", nghĩa là căn bậc hai.
-- `(16)`: dữ liệu đưa vào, gọi là **đối số** (argument). Có công cụ cần 1 đối số, có công cụ cần 2, khi đó cách nhau bằng dấu phẩy: `Math.Pow(2, 10)`.
-- Công cụ chạy xong sẽ **trả về** (return) một kết quả, ở đây là `4`. Bạn phải **dùng** kết quả đó: in ra, hoặc cất vào biến.
+- `Sqrt`: tên công cụ. Viết hoa chữ cái đầu. `Sqrt` là viết tắt của "square root", nghĩa là căn bậc hai. (Trong sách, công cụ kiểu này gọi là **phương thức**, Level 9 sẽ học kỹ.)
+- `(16)`: số đưa vào cho công cụ tính. Có công cụ cần 1 số, có công cụ cần 2 số, khi đó cách nhau bằng dấu phẩy: `Math.Pow(2, 10)`.
+- Công cụ tính xong sẽ **trả lại** một kết quả, ở đây là `4`. Bạn phải **dùng** kết quả đó: in ra, hoặc cất vào biến.
 
 ```csharp
 double canHai = Math.Sqrt(16);              // cat vao bien
@@ -218,7 +360,7 @@ Khi gõ `Math.` trong Rider, một danh sách gợi ý hiện ra với tất c�
 | `Math.Max(a, b)` | số lớn hơn trong hai số | `Math.Max(3, 9)` | `9` | giống kiểu của a, b |
 | `Math.Min(a, b)` | số nhỏ hơn trong hai số | `Math.Min(3, 9)` | `3` | giống kiểu của a, b |
 
-Cột **Kiểu kết quả** rất quan trọng: `Sqrt`, `Pow`, `Round` luôn trả về `double`, nên phải cất vào biến `double` (xem lỗi số 3).
+Cột **Kiểu kết quả** rất quan trọng: `Sqrt`, `Pow`, `Round` luôn trả lại kết quả kiểu `double`, nên phải cất vào biến `double` (xem lỗi số 3).
 
 ### Math.Sqrt: căn bậc hai
 Căn bậc hai của 16 là 4, vì `4 × 4 = 16`.
@@ -302,7 +444,7 @@ Console.WriteLine(Math.Min(3, 9));   // 3
 - Ứng dụng hay: **chặn giới hạn**. `diem = Math.Min(diem, 100);` đảm bảo điểm không vượt quá 100. `tien = Math.Max(tien, 0);` đảm bảo tiền không bị âm.
 
 ### Lồng nhiều lệnh Math: ví dụ diện tích hình tròn
-Kết quả của một lệnh `Math` có thể làm đối số cho lệnh khác. Khi đó máy chạy **từ trong ra ngoài**: cặp ngoặc trong cùng chạy trước, giống như phép tính có ngoặc trong toán.
+Kết quả của một lệnh `Math` có thể làm số đưa vào cho lệnh khác. Khi đó máy chạy **từ trong ra ngoài**: cặp ngoặc trong cùng chạy trước, giống như phép tính có ngoặc trong toán.
 ```csharp
 double r = 3;
 double dienTich = Math.Round(Math.PI * Math.Pow(r, 2), 2);
@@ -322,7 +464,7 @@ Console.WriteLine($"Dien tich = {dienTich}");
 ```
 
 :::tip Máy in 28,27 thay vì 28.27?
-Như đã nói ở bài 2.1, Windows đặt vùng Việt Nam dùng dấu phẩy cho phần thập phân, nên kết quả có thể in ra `28,27`. Không phải lỗi. Trong code, bạn vẫn luôn viết số thập phân bằng dấu chấm: `3.456`.
+Như đã nói ở Level 2, Windows đặt vùng Việt Nam dùng dấu phẩy cho phần thập phân, nên kết quả có thể in ra `28,27`. Không phải lỗi. Trong code, bạn vẫn luôn viết số thập phân bằng dấu chấm: `3.456`.
 :::
 
 ## Lỗi hay gặp
@@ -358,7 +500,7 @@ int nhietDo = -5;
 Math.Abs(nhietDo);          // tinh xong roi vut di
 Console.WriteLine(nhietDo); // van la -5
 ```
-`Math.Abs` **không** sửa biến của bạn, nó chỉ trả về một giá trị mới. Rider sẽ gạch chân để cảnh báo kết quả không được dùng. Sửa: `nhietDo = Math.Abs(nhietDo);`.
+`Math.Abs` **không** sửa biến của bạn, nó chỉ trả lại một giá trị mới. Rider sẽ gạch chân để cảnh báo kết quả không được dùng. Sửa: `nhietDo = Math.Abs(nhietDo);`.
 
 ### 6. Bất ngờ vì `Math.Round(2.5)` ra `2`
 Xem lại phần bẫy làm tròn ở trên. Dùng `MidpointRounding.AwayFromZero` nếu cần làm tròn kiểu ở trường.
@@ -408,7 +550,7 @@ Tự trả lời ra giấy trước, rồi mới mở đáp án.
 :::
 
 :::reveal Câu 3. Dòng `int canh = Math.Sqrt(25);` có lỗi gì? Sửa thế nào?
-`Math.Sqrt` trả về `double`, không cất thẳng vào `int` được (lỗi `Cannot implicitly convert type 'double' to 'int'`). Sửa thành `double canh = Math.Sqrt(25);`, in ra `5`.
+`Math.Sqrt` trả lại kết quả kiểu `double`, không cất thẳng vào `int` được (lỗi `Cannot implicitly convert type 'double' to 'int'`). Sửa thành `double canh = Math.Sqrt(25);`, in ra `5`.
 :::
 
 :::reveal Câu 4. `Math.Round(4.5)` và `Math.Round(5.5)` ra bao nhiêu?
