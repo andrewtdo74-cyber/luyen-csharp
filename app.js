@@ -336,6 +336,7 @@ function nextAction() {
 function renderToday() {
   const day = ensureDay(); refreshMet();
   const d = new Date();
+  $('#hello').textContent = `Chào ${S.settings.name?.trim() || 'bạn'}`;
   $('#h-today').textContent = d.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
   // banner kiem tra thang
   const t = testStatus();
@@ -390,7 +391,7 @@ function renderLearn() {
     const l = LS[lid], g = exOf(lid, 'guided'), h = exOf(lid, 'homework').filter(e => !e.extra), hx = exOf(lid, 'homework').filter(e => e.extra);
     const st = lessonDone(lid) ? ['Đã học', 'ok'] : g.some(e => exDone(e.id)) ? ['Đang học', 'warn'] : ['Chưa học', ''];
     const hd = h.filter(e => exDone(e.id)).length;
-    return `<a class="item ${lessonDone(lid) ? '' : ''}" href="#lesson-${lid}"><span class="tag">Bài ${i + 1}</span><span><span class="t">${esc(l.title)}</span><br><span class="s">${g.length} bài có hướng dẫn${h.length ? ` · về nhà ${hd}/${h.length}` : ''}${hx.length ? ` · ${hx.length} bài luyện thêm` : ''}</span></span><span class="chip ${st[1]}">${st[0]}</span></a>`;
+    return `<a class="item ${lessonDone(lid) ? '' : ''}" href="#lesson-${lid}"><span class="tag">Bài ${i + 1}</span><span><span class="t">${esc(l.title)}</span><br><span class="s">${g.length} bài có hướng dẫn${h.length ? ` · về nhà ${hd}/${h.length}` : ''}${hx.length ? ` · ${hx.length} bài luyện thêm` : ''}${l.video ? ' · có video' : ''}</span></span><span class="chip ${st[1]}">${st[0]}</span></a>`;
   }).join('');
   const keyLine = k ? `<div class="card" style="margin-top:16px"><span class="chip key">Nhiệm vụ bắt buộc</span> <b>${esc(k.id)} · ${esc(k.title)}</b><p class="muted" style="margin:6px 0 0">Tự làm bài này (không mở trợ giúp) để mở Level ${L.n + 1}. ${exDone(k.id) ? (S.ex[k.id].mode === 'independent' ? 'Đã đạt.' : 'Bạn đã làm nhưng có dùng trợ giúp — làm lại khi đến lượt ôn để đạt.') : ''}</p></div>` : '';
   $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted" style="margin:6px 0 0">${esc(L.goal)}</p></div><div style="min-width:180px"><div class="bar"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></div><span class="muted" style="font-size:13px">${Math.round(levelPct(L.n) * 100)}% hoàn thành</span></div></div>${lock}<div class="list">${rows}</div>${keyLine}${linksHTML(L)}`;
@@ -404,7 +405,7 @@ function linksHTML(L) {
 /* ---------- BAI HOC ---------- */
 // Video bài giảng: link YouTube (watch, youtu.be, shorts, embed) hoặc file .mp4/.webm
 function videoHTML(url) {
-  if (!url) return '';
+  if (!url) return `<div class="novid"><b>Bài này chưa có video</b><span>Đọc bài giảng dạng chữ bên dưới. Video sẽ được thêm sau.</span></div>`;
   const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
   if (m) return `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Video bài giảng" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
   if (/\.(mp4|webm)(\?.*)?$/i.test(url)) return `<div class="vid"><video src="${esc(url)}" controls preload="metadata"></video></div>`;
@@ -510,6 +511,7 @@ function renderEx() {
   L.push(`<a class="crumb" href="${back}">← ${e.part === 'guided' ? esc(LS[e.lesson].title) : isDrill(e) ? 'Hôm nay' : 'Bài về nhà'}</a>`);
   L.push(`<div class="ws-top"><span class="tag">${esc(e.id)}</span><h1>${esc(e.title)}</h1>${badge}${e.key ? '<span class="chip key">Nhiệm vụ bắt buộc</span>' : ''}<span class="chip">${TYPE[e.type]} · ${stars(e.difficulty)}</span><span class="timer" id="ex-timer" title="Thời gian đã làm bài này">${fmtT(st.timeSec)}</span>${e.type !== 'task' ? `<button class="btn small ghost" data-sol="${esc(e.id)}">Bài giải</button>` : ''}</div>`);
   if (dn) L.push(doneBox(e, st));
+  const head = L.splice(0).join('');
   L.push('<div class="ws"><div>');
   // cot trai: de bai
   if (e.type === 'quiz' || e.type === 'read') {
@@ -523,7 +525,16 @@ function renderEx() {
   L.push('</div><div>');
   L.push(workPanel(e, st, hw));
   L.push('</div></div>');
-  v.innerHTML = L.join('');
+  // video bai giang nam trong khung rieng, khong ve lai khi mo goi y / so ket qua nen video dang phat khong bi dung.
+  // Chi hien o bai co huong dan: o bai ve nha, mo bai giang tinh la tro giup (tru diem).
+  if (!$('#ex-body', v)) v.innerHTML = '<div id="ex-head"></div><div id="ex-vhost"></div><div id="ex-body"></div>';
+  $('#ex-head', v).innerHTML = head;
+  const vkey = e.part === 'guided' && !W.review ? e.lesson : '', host = $('#ex-vhost', v);
+  if (host.dataset.key !== vkey) {
+    host.dataset.key = vkey;
+    host.innerHTML = vkey ? `<details class="panel exvid" ${LS[vkey].video ? 'open' : ''}><summary>Video bài giảng · ${esc(LS[vkey].title)}${LS[vkey].video ? '' : ' · chưa có'}</summary>${videoHTML(LS[vkey].video)}</details>` : '';
+  }
+  $('#ex-body', v).innerHTML = L.join('');
 }
 function fmtT(s) { s = Math.floor(s || 0); return `${Math.floor(s / 60)}:${pad(s % 60)}`; }
 function doneBox(e, st) {
@@ -718,7 +729,7 @@ function renderTest() {
   if (left() <= 0) { submitTest(a); renderTest(); return; }
   const q = a.quiz.map((id, i) => { const e = EX[id]; return `<div class="panel"><h3>Câu ${i + 1}</h3><div class="md">${md(e.question)}</div>${e.code ? codeBlock(e.code, 'csharp') : ''}<div class="opts">${e.options.map((o, j) => `<button class="opt" style="${a.ans[id] === j ? 'border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)' : ''}" data-tq="${id}" data-tj="${j}">${esc(o)}</button>`).join('')}</div></div>`; }).join('');
   const c = a.code.map((id, i) => { const e = EX[id]; return `<div class="panel"><h3>Bài code ${i + 1} · ${stars(e.difficulty)}</h3><div class="md">${md(e.task)}</div>${e.starter ? codeBlock(e.starter, 'csharp') : ''}<div class="expect">${expectHTML(e.expect)}</div><label class="f" for="tc-${i}">Code bạn đã chạy (dán vào để lưu)</label><textarea class="code" style="min-height:160px" id="tc-${i}" data-tcode="${id}">${esc(a.codeText[id] || '')}</textarea><label class="f" for="ts-${i}">Tự chấm (hoặc theo Claude)</label><select class="in" id="ts-${i}" data-tscore="${id}"><option value="">Chưa chấm</option><option value="20" ${a.codeScore[id] == 20 ? 'selected' : ''}>Đúng hoàn toàn (20)</option><option value="10" ${a.codeScore[id] == 10 ? 'selected' : ''}>Đúng một phần (10)</option><option value="0" ${a.codeScore[id] === '0' ? 'selected' : ''}>Sai / chưa làm (0)</option></select><button class="btn small ghost" style="margin-top:8px" data-tclaude="${id}">Gửi Claude chấm</button></div>`; }).join('');
-  v.innerHTML = `<div class="ws-top" style="position:sticky;top:66px;background:var(--bg);z-index:5;padding:8px 0"><h1>Kiểm tra tháng ${esc(t.label)}</h1><span class="timer" id="test-left" style="font-size:18px;color:var(--ink)"></span><button class="btn accent" data-test-submit>Nộp bài</button></div><div id="test-confirm"></div><h2 style="font-size:20px;margin:10px 0">Trắc nghiệm</h2>${q}<h2 style="font-size:20px;margin:22px 0 10px">Bài code</h2>${c}`;
+  v.innerHTML = `<div class="ws-top" style="position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 0"><h1>Kiểm tra tháng ${esc(t.label)}</h1><span class="timer" id="test-left" style="font-size:18px;color:var(--ink)"></span><button class="btn accent" data-test-submit>Nộp bài</button></div><div id="test-confirm"></div><h2 style="font-size:20px;margin:10px 0">Trắc nghiệm</h2>${q}<h2 style="font-size:20px;margin:22px 0 10px">Bài code</h2>${c}`;
   const tick = () => { const l = left(); const el = $('#test-left'); if (!el) { clearInterval(testTimer); return; } el.textContent = `Còn ${Math.floor(l / 6e4)}:${pad(Math.floor(l % 6e4 / 1e3))}`; if (l <= 0) { clearInterval(testTimer); submitTest(a); renderTest(); toast('Hết giờ — đã tự nộp bài'); } };
   tick(); testTimer = setInterval(tick, 1000);
 }
@@ -805,6 +816,7 @@ function route() {
   else if (h.startsWith('lesson-')) view = 'lesson';
   else if (h.startsWith('ex-')) view = 'ex';
   for (const v of VIEWS) $('#v-' + v).hidden = v !== view;
+  if (view !== 'ex') { const vh = $('#ex-vhost'); if (vh) { vh.innerHTML = ''; delete vh.dataset.key; } } // dung video khi roi trang lam bai
   $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
   const navKey = view === 'lesson' ? 'learn' : view === 'ex' ? (EX[idFromHash(h)]?.part === 'guided' ? 'learn' : isDrill(EX[idFromHash(h)]) ? 'today' : 'homework') : view === 'test' ? 'today' : view;
   const nv = $(`[data-nav="${navKey}"]`); if (nv) nv.setAttribute('aria-current', 'page');
