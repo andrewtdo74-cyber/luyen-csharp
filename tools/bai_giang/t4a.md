@@ -95,23 +95,77 @@ string s = i.ToString();      // "9" (so thanh chuoi)
 Tại sao `int x = 9.8;` báo lỗi mà `double y = 9;` thì không? Vì cất `9` vào hộp `double` không mất gì (thành `9.0`), máy tự làm. Còn cất `9.8` vào hộp `int` sẽ **mất** phần `.8`, nên máy bắt bạn tự viết `(int)` để chắc là bạn biết điều đó.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Cộng thẳng chữ vừa đọc
-```csharp
-string s = Console.ReadLine();   // go 25
-Console.WriteLine(s + 1);        // 251, khong phai 26
-```
+:::doi Cộng chữ với số
+NHAN: Sai (gõ 25) | Đúng (gõ 25)
+string s = Console.ReadLine();
+Console.WriteLine([[s]] + 1);
+@@IN: 25
+KQ: 251
+---
+string s = Console.ReadLine();
+Console.WriteLine([[int.Parse(s)]] + 1);
+@@IN: 25
+KQ: 26
+:::
 Chuỗi + số là **nối**. Phải `int.Parse` trước rồi mới cộng.
 
 ### 2. Cất thẳng ReadLine vào biến int
+:::doi ReadLine cất thẳng vào int
+int tuoi = [[Console.ReadLine()]];
+Console.WriteLine(tuoi);
+LOI: Cannot implicitly convert type 'string' to 'int'
+---
+int tuoi = [[int.Parse(]]Console.ReadLine()[[)]];
+Console.WriteLine(tuoi);
+@@IN: 25
+KQ: 25
+:::
 `int tuoi = Console.ReadLine();` → Rider báo `Cannot implicitly convert type 'string' to 'int'`. Thêm `int.Parse( ... )` bao ngoài.
 
 ### 3. Người dùng gõ chữ khi cần số
+:::doi Gõ chữ khi máy chờ số
+NHAN: Gõ "hai muoi" | Gõ "20"
+int tuoi = int.Parse(Console.ReadLine());
+Console.WriteLine(tuoi + 1);
+@@IN: hai muoi
+NGOAILE: FormatException: The input string 'hai muoi' was not in a correct format.
+---
+int tuoi = int.Parse(Console.ReadLine());
+Console.WriteLine(tuoi + 1);
+@@IN: 20
+KQ: 21
+:::
 Gõ `hai muoi` hoặc `2.5` khi chương trình dùng `int.Parse` → chương trình **dừng** và báo `FormatException: The input string '...' was not in a correct format.` ("chuỗi không đúng dạng số"). Bài sau (TryParse) sẽ dạy cách chống lỗi này.
 
 ### 4. Gõ số lẻ bằng dấu chấm trên máy tiếng Việt
+:::doi Số lẻ gõ bằng dấu chấm (máy tiếng Việt)
+NHAN: Gõ 1.72 | Gõ 1,72
+double h = double.Parse(Console.ReadLine());
+Console.WriteLine(h);
+@@IN: 1.72
+KQ: 172
+---
+double h = double.Parse(Console.ReadLine());
+Console.WriteLine(h);
+@@IN: 1,72
+KQ: 1,72
+:::
 Gõ `1.72` → ra `172`. Gõ `1,72`. (Xem khung cảnh báo ở phần 2.)
 
 ### 5. Quên dấu `()` cuối ReadLine
+:::doi Thiếu () sau ReadLine
+string ten = Console.ReadLine[[;]]
+Console.WriteLine(ten);
+LOI: Cannot convert method group 'ReadLine' to non-delegate type 'string'
+---
+string ten = Console.ReadLine[[()]];
+Console.WriteLine(ten);
+@@IN: Andrew
+KQ: Andrew
+:::
 `Console.ReadLine;` là sai. Phải có cặp ngoặc rỗng: `Console.ReadLine()`.
 
 ## Tóm tắt bài học

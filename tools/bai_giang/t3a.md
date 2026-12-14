@@ -111,23 +111,65 @@ Console.WriteLine($"{gio} gio {phut} phut");   // 2 gio 15 phut
 Chia lấy phần nguyên ra đơn vị lớn, chia lấy dư ra phần còn lại.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên rằng int / int bỏ phần lẻ
+:::doi int chia int
+Console.WriteLine([[7]] / 2);
+KQ: 3
+---
+Console.WriteLine([[7.0]] / 2);
+KQ: 3,5
+:::
 `7 / 2` ra `3`. Cần `3.5` thì dùng `7.0 / 2` hoặc `(double)a / b`.
 
 ### 2. Ép kiểu sau khi chia
+:::doi Ép kiểu sau khi đã chia
+int a = 7, b = 2;
+double tb = [[(double)(a / b)]];
+Console.WriteLine(tb);
+KQ: 3
+---
+int a = 7, b = 2;
+double tb = [[(double)a]] / b;
+Console.WriteLine(tb);
+KQ: 3,5
+:::
 `(double)(7 / 2)` vẫn ra `3`, vì phép chia trong ngoặc làm trước. Đặt `(double)` ngay trước **một số**, không phải trước cả phép chia.
 
 ### 3. Quên ngoặc khi tính trung bình
+:::doi Trung bình cộng thiếu ngoặc
+int a = 4, b = 6;
+Console.WriteLine([[a + b]] / 2);
+KQ: 7
+---
+int a = 4, b = 6;
+Console.WriteLine([[(a + b)]] / 2);
+KQ: 5
+:::
 `a + b / 2` khác `(a + b) / 2`. Luôn đặt ngoặc quanh phần cần cộng trước.
 
 ### 4. Chia cho 0
-```csharp
-int a = 0;
+:::doi Số chia bằng 0
+NHAN: Sai | Số chia khác 0
+int a = [[0]];
 Console.WriteLine(5 / a);
-```
+NGOAILE: DivideByZeroException: Attempted to divide by zero.
+---
+int a = [[2]];
+Console.WriteLine(5 / a);
+KQ: 2
+:::
 Chương trình **dừng giữa chừng** và báo `DivideByZeroException: Attempted to divide by zero.` ("chia cho 0"). Nếu viết thẳng `5 / 0`, Rider báo đỏ ngay: `Division by constant zero`. Trước khi chia, phải chắc số chia khác 0 (Level 5 dạy cách kiểm tra).
 
 ### 5. Dùng dấu `x` hoặc `:` thay `*` và `/`
+:::doi Dấu x thay cho dấu *
+Console.WriteLine(3 [[x]] 4);
+LOI: Syntax error, ',' expected
+---
+Console.WriteLine(3 [[*]] 4);
+KQ: 12
+:::
 `3 x 4` hay `8 : 2` không phải phép tính trong C#, Rider sẽ báo lỗi đỏ. Nhân là `*`, chia là `/`.
 
 ## Tóm tắt bài học

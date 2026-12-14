@@ -92,19 +92,66 @@ const int SoNgayTrongTuan = 7;
 Dùng `const` cho những giá trị biết chắc không đổi: số ngày trong tuần, giá vé cố định, số π. Tên hằng số thường viết hoa chữ đầu mỗi từ: `Pi`, `SoNgayTrongTuan`.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên dấu `$`
+:::doi Thiếu dấu $
+string tenSach = "Clean Code";
+Console.WriteLine([["]]Sach: {tenSach}");
+KQ: Sach: {tenSach}
+---
+string tenSach = "Clean Code";
+Console.WriteLine([[$]]"Sach: {tenSach}");
+KQ: Sach: Clean Code
+:::
 `Console.WriteLine("Sach: {tenSach}");` → không báo lỗi, nhưng in ra đúng chữ `Sach: {tenSach}`. Thêm `$` trước dấu nháy mở.
 
 ### 2. Đặt `$` sai chỗ
+:::doi $ nằm bên trong dấu nháy
+string tenSach = "Clean Code";
+Console.WriteLine("[[$]]Sach: {tenSach}");
+KQ: $Sach: {tenSach}
+---
+string tenSach = "Clean Code";
+Console.WriteLine([[$]]"Sach: {tenSach}");
+KQ: Sach: Clean Code
+:::
 `$` phải đứng **sát** dấu nháy mở: `$"..."`. Viết `"$..."` thì `$` chỉ là một ký tự bình thường trong chuỗi, máy in ra dấu `$` và không thay biến.
 
 ### 3. Dùng ngoặc tròn thay ngoặc nhọn
+:::doi Ngoặc tròn thay vì ngoặc nhọn
+string tenSach = "Clean Code";
+Console.WriteLine($"Sach: [[(]]tenSach[[)]]");
+KQ: Sach: (tenSach)
+---
+string tenSach = "Clean Code";
+Console.WriteLine($"Sach: [[{]]tenSach[[}]]");
+KQ: Sach: Clean Code
+:::
 `$"Sach: (tenSach)"` in ra `Sach: (tenSach)`. Biến phải nằm trong ngoặc **nhọn** `{ }`.
 
 ### 4. Quên dấu cách khi nối bằng `+`
+:::doi Thiếu dấu cách trong chuỗi
+string tenSach = "Clean Code";
+Console.WriteLine("Sach:[[]]" + tenSach);
+KQ: Sach:Clean Code
+---
+string tenSach = "Clean Code";
+Console.WriteLine("Sach:[[ ]]" + tenSach);
+KQ: Sach: Clean Code
+:::
 `"Sach:" + tenSach` in ra `Sach:Clean Code` (dính nhau). Dấu cách phải nằm trong chuỗi: `"Sach: " + tenSach`.
 
 ### 5. Gõ sai tên biến trong `{ }`
+:::doi Sai chữ hoa trong ngoặc nhọn
+string tenSach = "Clean Code";
+Console.WriteLine($"{[[tensach]]}");
+LOI: The name 'tensach' does not exist in the current context
+---
+string tenSach = "Clean Code";
+Console.WriteLine($"{[[tenSach]]}");
+KQ: Clean Code
+:::
 `$"{tensach}"` (chữ s thường) → Rider gạch đỏ: `The name 'tensach' does not exist...`. Tên trong `{ }` phải viết đúng y như lúc tạo biến.
 
 ## Tóm tắt bài học

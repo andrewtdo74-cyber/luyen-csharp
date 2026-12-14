@@ -303,23 +303,44 @@ Như đã nói ở Level 2, Windows đặt vùng Việt Nam dùng dấu phẩy c
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 Đọc kỹ phần này: phần lớn lỗi của người mới với bài này nằm ở đây.
 
 ### 1. Viết `=+` thay vì `+=`: không báo lỗi nhưng sai kết quả
-```csharp
+:::doi =+ và +=
 int x = 10;
-x =+ 5;      // may hieu la: x = +5
-Console.WriteLine(x);   // 5, khong phai 15
-```
+x [[=+]] 5;
+Console.WriteLine(x);
+KQ: 5
+---
+int x = 10;
+x [[+=]] 5;
+Console.WriteLine(x);
+KQ: 15
+:::
 `=+ 5` được hiểu là "gán số dương 5". Rider không gạch đỏ, nên lỗi này rất khó thấy. Sửa: `x += 5;`.
 
 ### 2. Dùng `^` để tính lũy thừa
+:::doi ^ không phải lũy thừa
+Console.WriteLine(2 [[^]] 3);
+KQ: 1
+---
+Console.WriteLine([[Math.Pow(2, 3)]]);
+KQ: 8
+:::
 `Console.WriteLine(2 ^ 3);` in ra `1`, không phải `8`. Sửa: `Math.Pow(2, 3)`.
 
 ### 3. Cất kết quả `double` vào biến `int`
-```csharp
-int p = Math.Pow(2, 3);   // loi do
-```
+:::doi Kết quả Math.Pow cất vào int
+[[int]] p = Math.Pow(2, 3);
+Console.WriteLine(p);
+LOI: Cannot implicitly convert type 'double' to 'int'
+---
+[[double]] p = Math.Pow(2, 3);
+Console.WriteLine(p);
+KQ: 8
+:::
 Rider báo: `Cannot implicitly convert type 'double' to 'int'`. Nghĩa là: "không tự đổi được kiểu `double` sang `int`" (vì đổi sẽ mất phần lẻ, máy không dám tự làm). Có hai cách sửa:
 - Khai báo biến là `double`: `double p = Math.Pow(2, 3);` (nên dùng).
 - Hoặc ép kiểu, nếu chắc chắn chỉ cần phần nguyên: `int p = (int)Math.Pow(2, 3);`.
@@ -327,27 +348,65 @@ Rider báo: `Cannot implicitly convert type 'double' to 'int'`. Nghĩa là: "kh�
 Lỗi y hệt xảy ra với `int x = 5; x += 2.5;` vì kết quả `7.5` không cất được vào hộp `int`.
 
 ### 4. Viết thường `math` hoặc `sqrt`
+:::doi math viết thường
+Console.WriteLine([[math.sqrt]](16));
+LOI: The name 'math' does not exist in the current context
+---
+Console.WriteLine([[Math.Sqrt]](16));
+KQ: 4
+:::
 `math.sqrt(16)` báo lỗi `The name 'math' does not exist in the current context` ("không có cái tên 'math' ở đây"). C# phân biệt chữ hoa và chữ thường: phải là `Math.Sqrt`.
 
 ### 5. Gọi Math nhưng quên dùng kết quả
-```csharp
+:::doi Tính xong nhưng không cất kết quả
 int nhietDo = -5;
-Math.Abs(nhietDo);          // tinh xong roi vut di
-Console.WriteLine(nhietDo); // van la -5
-```
+[[Math.Abs(nhietDo);]]
+Console.WriteLine(nhietDo);
+KQ: -5
+---
+int nhietDo = -5;
+[[nhietDo =]] Math.Abs(nhietDo);
+Console.WriteLine(nhietDo);
+KQ: 5
+:::
 `Math.Abs` **không** sửa biến của bạn, nó chỉ trả lại một giá trị mới. Rider sẽ gạch chân để cảnh báo kết quả không được dùng. Sửa: `nhietDo = Math.Abs(nhietDo);`.
 
 ### 6. Bất ngờ vì `Math.Round(2.5)` ra `2`
+:::doi Làm tròn 2.5
+Console.WriteLine(Math.Round(2.5));
+KQ: 2
+---
+Console.WriteLine(Math.Round(2.5[[, MidpointRounding.AwayFromZero]]));
+KQ: 3
+:::
 Xem lại phần bẫy làm tròn ở trên. Dùng `MidpointRounding.AwayFromZero` nếu cần làm tròn kiểu ở trường.
 
 ### 7. `/=` với biến `int` làm mất phần lẻ
+:::doi /= với biến int
+[[int]] x = 7;
+x /= 2;
+Console.WriteLine(x);
+KQ: 3
+---
+[[double]] x = 7;
+x /= 2;
+Console.WriteLine(x);
+KQ: 3,5
+:::
 `int x = 7; x /= 2;` cho `3`. Cần phần lẻ thì dùng biến `double`.
 
 ### 8. Dùng `++` hoặc `+=` với biến chưa có giá trị
-```csharp
+:::doi ++ với biến chưa có giá trị
 int dem;
-dem++;   // loi do
-```
+[[dem]]++;
+Console.WriteLine(dem);
+LOI: Use of unassigned local variable 'dem'
+---
+int dem[[ = 0]];
+dem++;
+Console.WriteLine(dem);
+KQ: 1
+:::
 Rider báo: `Use of unassigned local variable 'dem'` ("dùng biến chưa được gán giá trị"). Hộp `dem` đang trống, máy không biết cộng 1 vào cái gì. Sửa: `int dem = 0;`.
 
 ## Tóm tắt bài học

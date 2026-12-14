@@ -264,20 +264,21 @@ function inline(s) {
 function cells(row) { return row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|')); }
 const CALLOUT = { note: 'Ghi nhớ', warn: 'Cẩn thận', key: 'Quan trọng' }; // khoi luon mo (khong gap)
 /* Khung keo so sanh ":::doi Chu thich" — cac dong truoc '---' la ben Sai, sau '---' la ben Dung.
-   Dong 'NHAN: Truoc | Sau' doi nhan; 'LOI: ...' (do, khong chay), 'VANG: ...' (canh bao vang), 'KQ: ...' (ket qua chay, nhieu dong KQ = nhieu dong in ra);
+   Dong 'NHAN: Truoc | Sau' doi nhan; dong '@@...' chi dung khi chay thu; 'NGOAILE: ...' loi khi chay (exception); 'LOI: ...' (do, khong chay), 'VANG: ...' (canh bao vang), 'KQ: ...' (ket qua chay, nhieu dong KQ = nhieu dong in ra);
    con lai la code C#, phan boc [[...]] duoc gach do (ben Sai) hoac to xanh (ben Dung). */
 function doiHTML(lines, cap) {
   let lab = ['Sai', 'Đúng']; const sides = [[], []]; let k = 0;
   for (const l of lines) { let m;
     if (l.trim() === '---') { k = 1; continue; }
     if ((m = l.match(/^NHAN:\s*(.*?)\s*\|\s*(.*)$/))) { lab = [m[1], m[2]]; continue; }
+    if (/^@@/.test(l)) continue; // dong chi de chay thu (tools/verify_doi.py), khong hien
     sides[k].push(l); }
   const codeLine = (l, cls) => l.split(/\[\[|\]\]/).map((seg, j) => j % 2 ? `<mark class="${cls}">${hl(seg, 'csharp')}</mark>` : hl(seg, 'csharp')).join('');
   const side = (L, i) => {
-    const code = [], loi = [], vang = [], kq = [];
+    const code = [], loi = [], vang = [], kq = [], nl = [];
     for (const l of L) { let m;
       if ((m = l.match(/^LOI:\s?(.*)$/))) loi.push(m[1]); else if ((m = l.match(/^VANG:\s?(.*)$/))) vang.push(m[1]);
-      else if ((m = l.match(/^KQ:\s?(.*)$/))) kq.push(m[1]); else code.push(l); }
+      else if ((m = l.match(/^KQ:\s?(.*)$/))) kq.push(m[1]); else if ((m = l.match(/^NGOAILE:\s?(.*)$/))) nl.push(m[1]); else code.push(l); }
     while (code.length && !code[code.length - 1].trim()) code.pop();
     const cls = i ? 'fix' : 'bug';
     return `<div class="doi-s doi-${i ? 'b' : 'a'}"><span class="doi-tag">${i ? '✓' : '✗'} ${esc(lab[i])}</span>`
@@ -285,6 +286,7 @@ function doiHTML(lines, cap) {
       + loi.map(t => `<div class="doi-msg bad"><b>Rider báo lỗi</b><code>${esc(t)}</code><small>Chương trình không chạy được</small></div>`).join('')
       + vang.map(t => `<div class="doi-msg warn"><b>Rider cảnh báo (gạch vàng)</b><code>${esc(t)}</code></div>`).join('')
       + (kq.length ? `<div class="doi-msg out"><b>Kết quả chạy</b><pre>${kq.map(esc).join('\n')}</pre></div>` : '')
+      + nl.map(t => `<div class="doi-msg bad"><b>Chương trình dừng giữa chừng (lỗi khi chạy)</b><code>${esc(t)}</code></div>`).join('')
       + `</div>`;
   };
   return `<figure class="doi" style="--p:50%"><div class="doi-box">${side(sides[0], 0)}${side(sides[1], 1)}`

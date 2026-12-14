@@ -109,32 +109,77 @@ Windows đặt vùng Việt Nam dùng dấu phẩy cho phần thập phân, nên
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Cất sai loại dữ liệu vào hộp
-```csharp
-int x = 2.5;          // sai: int khong chua so le
-string s = 5;         // sai: so khong phai chuoi
-char c = "A";         // sai: char dung nhay don 'A'
-```
+:::doi Số lẻ cất vào hộp int
+int x = [[2.5]];
+Console.WriteLine(x);
+LOI: Cannot implicitly convert type 'double' to 'int'
+---
+[[double]] x = 2.5;
+Console.WriteLine(x);
+KQ: 2,5
+:::
+:::doi Ký tự dùng nhầm nháy kép
+char c = [["A"]];
+Console.WriteLine(c);
+LOI: Cannot implicitly convert type 'string' to 'char'
+---
+char c = [['A']];
+Console.WriteLine(c);
+KQ: A
+:::
 Rider báo `Cannot implicitly convert type 'double' to 'int'` (hay `'int' to 'string'`...): "không tự đổi được loại này sang loại kia". Sửa: chọn đúng kiểu (`double x = 2.5;`), hoặc đúng dấu nháy (`string s = "5";`, `char c = 'A';`).
 
 ### 2. Dùng biến chưa tạo, hoặc gõ sai tên
-```csharp
+:::doi Gõ sai chữ hoa trong tên biến
 int Tuoi = 25;
-Console.WriteLine(tuoi);   // sai: t thuong
-```
+Console.WriteLine([[tuoi]]);
+LOI: The name 'tuoi' does not exist in the current context
+---
+int Tuoi = 25;
+Console.WriteLine([[Tuoi]]);
+KQ: 25
+:::
 Rider báo `The name 'tuoi' does not exist in the current context`: "không có biến nào tên 'tuoi'". Kiểm tra lại chính tả và chữ hoa thường.
 
 ### 3. Tạo cùng một biến hai lần
-```csharp
+:::doi Tạo biến a lần thứ hai
 int a = 1;
-int a = 2;     // sai
-```
+[[int]] a = 2;
+Console.WriteLine(a);
+LOI: named 'a' is already defined
+---
+int a = 1;
+[[a = 2;]]
+Console.WriteLine(a);
+KQ: 2
+:::
 Rider báo `A local variable ... named 'a' is already defined`: "biến 'a' đã có rồi". Lần sau chỉ cần `a = 2;` (bỏ `int`).
 
 ### 4. Dùng biến chưa có giá trị
+:::doi Biến chưa có giá trị
+int dem;
+Console.WriteLine([[dem]]);
+LOI: Use of unassigned local variable 'dem'
+---
+int dem[[ = 0]];
+Console.WriteLine(dem);
+KQ: 0
+:::
 `int dem;` rồi `Console.WriteLine(dem);` → `Use of unassigned local variable 'dem'`: "dùng biến chưa được gán giá trị". Luôn cho biến một giá trị ban đầu: `int dem = 0;`.
 
 ### 5. Quên chữ m khi dùng decimal
+:::doi Thiếu chữ m sau số decimal
+decimal tien = [[9.99]];
+Console.WriteLine(tien);
+LOI: use an 'M' suffix
+---
+decimal tien = 9.99[[m]];
+Console.WriteLine(tien);
+KQ: 9,99
+:::
 `decimal tien = 9.99;` → Rider báo lỗi và gợi ý `use an 'M' suffix`. Sửa: `9.99m`.
 
 ## Tóm tắt bài học

@@ -89,16 +89,58 @@ Tên món chiếm 10 ô căn trái, giá chiếm 8 ô căn phải.
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên chữ `out`
+:::doi Thiếu chữ out
+string s = "25";
+int.TryParse(s, [[int so]]);
+Console.WriteLine(so);
+LOI: Invalid expression term 'int'
+---
+string s = "25";
+int.TryParse(s, [[out]] int so);
+Console.WriteLine(so);
+KQ: 25
+:::
 `int.TryParse(s, int so)` → Rider báo lỗi. Phải là `out int so`.
 
 ### 2. Dùng số sau TryParse mà không xem kết quả true/false
+:::doi Không xem TryParse báo true hay false
+string s = "abc";
+int.TryParse(s, out int so);
+Console.WriteLine(so * 2);
+KQ: 0
+---
+string s = "abc";
+[[bool ok =]] int.TryParse(s, out int so);
+Console.WriteLine($"Doc duoc so khong? {ok}");
+KQ: Doc duoc so khong? False
+:::
 Nếu người dùng gõ sai, biến nhận `0`. Chương trình không sập nhưng có thể tính ra kết quả vô nghĩa. Level 5 sẽ dạy cách kiểm tra `true` / `false` trước khi dùng.
 
 ### 3. Viết mã định dạng ngoài ngoặc nhọn
+:::doi Mã định dạng nằm ngoài ngoặc nhọn
+double p = 1234567.891;
+Console.WriteLine($"{p}[[:F2]]");
+KQ: 1234567,891:F2
+---
+double p = 1234567.891;
+Console.WriteLine($"{p[[:F2]]}");
+KQ: 1234567,89
+:::
 `$"{p}:F2"` in ra `1234567.891:F2`. Mã phải nằm **trong** `{ }`, ngay sau tên biến: `$"{p:F2}"`.
 
 ### 4. Quên dấu `$`
+:::doi Thiếu dấu $
+double p = 1234567.891;
+Console.WriteLine([["]]{p:F2}");
+KQ: {p:F2}
+---
+double p = 1234567.891;
+Console.WriteLine([[$]]"{p:F2}");
+KQ: 1234567,89
+:::
 `"{p:F2}"` không có `$` thì in nguyên chữ `{p:F2}`.
 
 ## Tóm tắt bài học
