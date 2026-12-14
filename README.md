@@ -66,6 +66,12 @@ python3 tools/build_lessons.py
 python3 tools/verify_solutions.py        # cần .NET SDK 8+
 ```
 
+## Bài giảng chi tiết (có hình)
+- Bài giảng đã viết lại đầy đủ nằm ở `tools/bai_giang/<id>.md` (toàn bộ khối `--- LESSON ...`). Một dòng chỉ gồm `{{ten}}` là chỗ chèn hình SVG.
+- Hình vẽ bằng Python trong `tools/bai_giang/figs_<id>.py` (`FIGS = dict(...)`), hàm dùng chung ở `hinh_chung.py`. Màu dùng biến CSS (`var(--ink)`, `var(--accent)`...) nên tự theo nền sáng/tối.
+- Sửa xong chạy `python3 tools/build_bai_giang.py [id]` (ghép vào `content/*.txt`) rồi `python3 tools/build_lessons.py`. Với bài đã có file trong `tools/bai_giang/`, đừng sửa tay phần bài giảng trong `content/`.
+- Cú pháp thêm trong bài giảng: `:::fig Chú thích` (hình), `:::note` / `:::warn` / `:::key Tiêu đề` (khối luôn mở).
+
 ## Quy tắc chấm
 
 - Phần **Học**: gợi ý, bài giảng, lời giải mở tự do.
