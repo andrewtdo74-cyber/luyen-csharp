@@ -59,3 +59,29 @@ def code_line(x, y, s, size=15):
         out += t(cx, y, tok.replace(" ", "&#160;").replace("<", "&lt;"), size, col, "start", 500, True)
         cx += len(tok) * size * CW
     return out
+
+
+def rect(x, y, w, h, fill=None, stroke=None, rx=10, sw=1.4, extra=""):
+    fill = fill or BG
+    stroke = stroke or LINE
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>'
+
+
+def lines(x, y, rows, size=14, color=INK, anchor="start", weight=400, mono=False, gap=None):
+    """Nhieu dong chu, rows la list chuoi."""
+    gap = gap or size * 1.45
+    return "".join(t(x, y + i * gap, r, size, color, anchor, weight, mono) for i, r in enumerate(rows))
+
+
+def num(cx, cy, n, color=None):
+    """Vong tron danh so."""
+    color = color or AC
+    return f'<circle cx="{cx}" cy="{cy}" r="13" fill="{color}"/>' + t(cx, cy + 5, str(n), 14, BG, weight=700)
+
+
+def terminal(x, y, w, h, rows, title="Terminal"):
+    s = console(x, y, w, h, title)
+    for i, r in enumerate(rows):
+        col = "#7fd3c4" if r.startswith(">") else CON_INK
+        s += t(x + 16, y + 52 + i * 22, r.replace(">", "&gt;").replace(" ", "&#160;"), 14, col, "start", 500, True)
+    return s

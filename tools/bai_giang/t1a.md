@@ -98,7 +98,7 @@ Hai điều cần nhớ từ ví dụ này:
 {{cursor}}
 :::
 
-Vì vậy, dù chữ dài hay ngắn, mỗi lệnh `WriteLine` đều cho ra **một dòng riêng**. Ở bài sau (1.2) bạn sẽ học lệnh `Write`: in chữ mà **không** xuống dòng.
+Vì vậy, dù chữ dài hay ngắn, mỗi lệnh `WriteLine` đều cho ra **một dòng riêng**. Ở bài sau ("Write và WriteLine") bạn sẽ học lệnh `Write`: in chữ mà **không** xuống dòng.
 
 ## 5. Chữ trong nháy kép được in y nguyên
 Máy không "hiểu" chữ bạn đặt trong nháy kép. Nó chỉ chép y nguyên từng ký tự ra màn hình, kể cả khoảng trắng.
@@ -212,7 +212,7 @@ Rider báo: `) expected`, nghĩa là "đáng lẽ phải có dấu `)` ở đây
 Tự trả lời trước, rồi mới mở đáp án.
 
 :::reveal Câu 1. Muốn in 3 dòng chữ, cần ít nhất mấy lệnh Console.WriteLine?
-**3 lệnh**, mỗi lệnh in một dòng. (Ở bài 1.3 bạn sẽ học cách in nhiều dòng bằng một lệnh, nhưng lúc này cứ một lệnh một dòng.)
+**3 lệnh**, mỗi lệnh in một dòng. (Ở bài "Ký tự đặc biệt trong chuỗi" bạn sẽ học cách in nhiều dòng bằng một lệnh, nhưng lúc này cứ một lệnh một dòng.)
 :::
 
 :::reveal Câu 2. Lệnh `Console.WriteLine("Toi ten la An");` in ra gì?

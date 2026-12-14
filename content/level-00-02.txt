@@ -1,12 +1,26 @@
 === LEVEL 0 | Bắt đầu ở đây | Cài công cụ, tạo và chạy chương trình C# đầu tiên, tự mở lại được
 --- LESSON s0a | Chương trình là gì?
 VIDEO: https://youtu.be/q4luUst1zl4
-## Mục tiêu
-Hiểu "chương trình" và "chạy chương trình" nghĩa là gì trước khi gõ dòng code đầu tiên.
+## Bạn sẽ học được gì
+Bài này chưa cần gõ code. Đọc xong, bạn sẽ:
+- Hiểu **chương trình** là gì và **chạy chương trình** nghĩa là gì.
+- Biết máy tính đọc chương trình theo thứ tự nào.
+- Nhìn một dòng code C# đơn giản và đoán được nó làm gì.
 
-## Chương trình = danh sách chỉ dẫn
-Chương trình là các **chỉ dẫn** viết cho máy tính. **Chạy** chương trình là yêu cầu máy thực hiện lần lượt các chỉ dẫn đó, từ trên xuống dưới.
+## 1. Chương trình = danh sách việc cần làm
+Bạn đã từng đọc một công thức nấu ăn: "Bước 1 đun nước, bước 2 cho trà vào ấm…". Người nấu làm lần lượt từng bước, từ trên xuống.
 
+**Chương trình** cũng vậy: là một danh sách **chỉ dẫn** (việc cần làm) bạn viết ra cho máy tính. **Chạy chương trình** là ra lệnh cho máy bắt đầu làm theo danh sách đó, từng dòng, **từ trên xuống dưới**.
+
+:::fig Hình 1. Công thức nấu ăn và chương trình giống nhau ở chỗ nào
+<svg viewBox="0 0 760 262" role="img" aria-label="So sánh công thức pha trà với chương trình: cả hai là danh sách việc làm lần lượt từ trên xuống" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="330" height="210" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="175" y="40" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Công thức pha trà (cho người)</text><text x="34" y="76" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >1. Đun sôi nước</text><text x="34" y="108" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >2. Cho trà vào ấm</text><text x="34" y="140" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >3. Rót nước sôi vào ấm</text><text x="34" y="172" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >4. Chờ 3 phút rồi rót ra ly</text><rect x="420" y="10" width="330" height="210" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="585" y="40" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Chương trình (cho máy tính)</text><text x="440" y="80" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="498.8" y="80" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="507.2" y="80" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="582.8" y="80" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="591.1999999999999" y="80" font-size="14" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Mot"</text><text x="633.1999999999999" y="80" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="641.5999999999999" y="80" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="440" y="112" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="498.8" y="112" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="507.2" y="112" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="582.8" y="112" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="591.1999999999999" y="112" font-size="14" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Hai"</text><text x="633.1999999999999" y="112" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="641.5999999999999" y="112" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="440" y="144" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="498.8" y="144" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="507.2" y="144" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="582.8" y="144" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="591.1999999999999" y="144" font-size="14" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Ba"</text><text x="624.8" y="144" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="633.1999999999999" y="144" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="585" y="196" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >mỗi dòng là một việc máy phải làm</text><path d="M350 115L410 115" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0a1)"/><text x="380" y="104" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400"  >giống</text><text x="380" y="248" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Cả hai đều là danh sách việc, làm lần lượt TỪ TRÊN XUỐNG. Khác nhau ở chỗ: máy làm ĐÚNG Y CHỮ, không tự đoán ý bạn.</text></svg>
+:::
+
+Điểm khác lớn nhất: người nấu ăn có thể tự hiểu "cho ít đường" là bao nhiêu. Máy tính thì **không tự đoán**. Nó làm **đúng y từng chữ** bạn viết. Viết sai một ký tự, máy sẽ báo lỗi hoặc làm sai. Vì vậy học lập trình phần lớn là học cách viết **chính xác**.
+
+**Lập trình** (hay "viết code") là việc viết ra những chỉ dẫn đó. **Code** là chữ bạn viết. **C#** (đọc là "xi sáp") là **ngôn ngữ lập trình** chúng ta dùng, giống như tiếng Anh hay tiếng Việt là ngôn ngữ của người.
+
+## 2. Một chương trình C# thật
 Bên dưới là một chương trình C# gồm 2 chỉ dẫn:
 ```csharp
 Console.WriteLine("Xin chao!");
@@ -17,68 +31,172 @@ Khi chạy, máy in ra màn hình:
 Xin chao!
 Toi dang hoc C#
 ```
-## Đọc từng phần
+Máy làm dòng 1 trước (in `Xin chao!`), rồi mới làm dòng 2 (in `Toi dang hoc C#`). Nếu đổi chỗ hai dòng code, thứ tự hai dòng chữ in ra cũng đổi theo.
+
+### Đọc từng phần
 - `Console` là cửa sổ chữ, nơi chương trình hiện kết quả.
-- `WriteLine` nghĩa là "viết ra một dòng".
+- `WriteLine` nghĩa là "viết ra một dòng" ("write" = viết, "line" = dòng).
 - Phần nằm giữa hai dấu nháy kép `"..."` là chữ sẽ được in ra, máy in y nguyên.
 - Dấu `;` đánh dấu hết một chỉ dẫn, giống dấu chấm cuối câu.
+
+Bạn chưa cần nhớ hết những phần này. Bài đầu tiên của Level 1 sẽ giải thích kỹ từng phần, và bạn sẽ tự gõ nó.
+
+## 3. Từ lúc viết code đến lúc thấy kết quả
+Máy tính không hiểu trực tiếp chữ `Console.WriteLine`. Bên trong máy chỉ hiểu những lệnh rất nhỏ. Vì vậy cần một bộ công cụ **dịch** code C# sang thứ máy hiểu. Bộ công cụ đó tên là **.NET** (đọc là "đót nét"), bạn sẽ cài ở bài sau.
+
+:::fig Hình 2. Chuyện gì xảy ra khi bạn bấm Run
+<svg viewBox="0 0 760 186" role="img" aria-label="Bốn bước: bạn viết code, .NET dịch code, máy chạy, kết quả hiện ra" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="30" width="170" height="110" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" /><circle cx="34" cy="56" r="13" fill="var(--accent)"/><text x="34" y="61" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >1</text><text x="54" y="61" font-size="15" fill="var(--accent)" text-anchor="start" font-weight="700"  >Bạn viết code</text><text x="95" y="94" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >trong Rider, bằng C#</text><path d="M182 85L198 85" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0a2)"/><rect x="200" y="30" width="170" height="110" rx="10" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="2" /><circle cx="224" cy="56" r="13" fill="var(--c-orange)"/><text x="224" y="61" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >2</text><text x="244" y="61" font-size="15" fill="var(--c-orange)" text-anchor="start" font-weight="700"  >Máy dịch code</text><text x="285" y="94" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >.NET đọc và dịch sang</text><text x="285" y="112" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >ngôn ngữ máy hiểu</text><path d="M372 85L388 85" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0a2)"/><rect x="390" y="30" width="170" height="110" rx="10" fill="var(--bg)" stroke="var(--c-teal)" stroke-width="2" /><circle cx="414" cy="56" r="13" fill="var(--c-teal)"/><text x="414" y="61" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >3</text><text x="434" y="61" font-size="15" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >Máy chạy</text><text x="475" y="94" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >làm lần lượt từng việc</text><path d="M562 85L578 85" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0a2)"/><rect x="580" y="30" width="170" height="110" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2" /><circle cx="604" cy="56" r="13" fill="var(--ink)"/><text x="604" y="61" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >4</text><text x="624" y="61" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="700"  >Kết quả</text><text x="665" y="94" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >chữ hiện ra ở</text><text x="665" y="112" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >khung Run</text><text x="380" y="172" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Bấm nút Run là Rider tự làm bước 2, 3, 4 cho bạn, chỉ trong vài giây.</text></svg>
+:::
+
+Bạn chỉ cần làm bước 1 (viết code) và bấm nút **Run**. Các bước còn lại Rider và .NET tự làm.
+
+:::note Ba từ sẽ gặp suốt khóa học
+- **Code**: chữ bạn viết ra cho máy.
+- **Chạy** (run): bảo máy làm theo code.
+- **Kết quả** (output): những gì chương trình in ra màn hình.
+:::
 
 :::tip Vì sao trong code không có dấu tiếng Việt?
 C# in được tiếng Việt có dấu, nhưng cửa sổ console trên Windows đôi khi hiện sai ký tự. Để tránh rối khi mới học, mọi chữ trong code của khóa này đều viết không dấu.
 :::
+
+## Tóm tắt bài học
+- **Chương trình** là danh sách chỉ dẫn cho máy tính. **Chạy** là bảo máy làm theo.
+- Máy làm lần lượt **từ trên xuống**, và làm **đúng y chữ**, không tự đoán.
+- **.NET** dịch code C# cho máy hiểu. **Rider** là nơi bạn viết và chạy code.
+
+## Tự kiểm tra
+:::reveal Câu 1. Máy tính làm các dòng code theo thứ tự nào?
+Lần lượt **từ trên xuống dưới**, mỗi lần một dòng.
+:::
+
+:::reveal Câu 2. Chương trình có 2 dòng: in "B" rồi in "A". Kết quả hiện ra thế nào?
+```text
+B
+A
+```
+Dòng in "B" đứng trước nên chạy trước.
+:::
+
+:::reveal Câu 3. Vì sao viết code phải chính xác từng ký tự?
+Vì máy tính không tự đoán ý bạn. Nó làm đúng y chữ bạn viết, sai một ký tự là báo lỗi hoặc ra kết quả sai.
+:::
 --- LESSON s0b | Cài công cụ trên Windows
 VIDEO: https://youtu.be/u-ZvTvPiI9A
-## Mục tiêu
-Cài xong 2 thứ: **.NET SDK** (bộ công cụ để biên dịch và chạy C#) và **JetBrains Rider** (nơi viết và chạy chương trình). Làm một lần duy nhất, mất khoảng 20–30 phút.
+## Bạn sẽ học được gì
+Cài xong 2 thứ trên máy Windows của bạn, làm một lần duy nhất, mất khoảng 20–30 phút:
+- **.NET SDK**: bộ công cụ dịch và chạy code C#.
+- **JetBrains Rider**: chương trình để viết code và bấm chạy.
 
-## Bước 1. Cài .NET SDK
+Và tự kiểm tra được là đã cài đúng.
+
+## 1. Vì sao cần hai thứ?
+:::fig Hình 1. Hai công cụ và việc của từng cái
+<svg viewBox="0 0 760 240" role="img" aria-label=".NET SDK là động cơ dịch và chạy code, Rider là bàn làm việc để viết code; cần cài cả hai" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="350" height="190" rx="10" fill="var(--plane)" stroke="var(--accent)" stroke-width="2" /><text x="185" y="44" font-size="18" fill="var(--accent)" text-anchor="middle" font-weight="700"  >① .NET SDK</text><text x="185" y="70" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="400"  >"động cơ" — dịch và chạy code C#</text><text x="30" y="104" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >• Không có giao diện, chạy ngầm</text><text x="30" y="130" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >• Cài một lần, xong để đó</text><text x="30" y="156" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >• Kiểm tra bằng lệnh dotnet --version</text><rect x="400" y="10" width="350" height="190" rx="10" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="2" /><text x="575" y="44" font-size="18" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >② JetBrains Rider</text><text x="575" y="70" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="400"  >"bàn làm việc" — nơi gõ code và bấm Run</text><text x="420" y="104" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >• Cửa sổ bạn mở mỗi ngày để học</text><text x="420" y="130" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >• Gạch đỏ chỗ code sai, gợi ý khi gõ</text><text x="420" y="156" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="400"  >• Gọi .NET giúp bạn khi bấm Run</text><path d="M398 150L362 150" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0b1)"/><text x="380" y="140" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400"  >gọi</text><text x="380" y="226" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Cần cài CẢ HAI. Thiếu .NET thì Rider không chạy được code; thiếu Rider thì không có chỗ viết code.</text></svg>
+:::
+
+Hãy hình dung: .NET là **động cơ** của chiếc xe, còn Rider là **buồng lái**. Bạn ngồi trong buồng lái (Rider), bấm nút (Run), và động cơ (.NET) làm phần việc nặng. Thiếu một trong hai thì xe không chạy.
+
+**SDK** là viết tắt của "Software Development Kit", nghĩa là "bộ công cụ để làm phần mềm". Bạn cần đúng bản **SDK**, không phải bản "Runtime" (Runtime chỉ để chạy phần mềm người khác làm sẵn, không dịch được code của bạn).
+
+## 2. Bước 1: cài .NET SDK
 1. Mở trình duyệt, vào trang **dotnet.microsoft.com/download**.
-2. Chọn bản **.NET 10 (Long Term Support)**, bấm nút tải **SDK** cho Windows x64.
-3. Mở file vừa tải, bấm **Install**, chờ xong rồi bấm **Close**.
+2. Chọn bản **.NET 10 (Long Term Support)**, bấm nút tải **SDK** cho Windows x64. ("Long Term Support" nghĩa là bản được hỗ trợ lâu dài, ổn định nhất. "x64" là loại máy Windows phổ biến hiện nay.)
+3. Mở file vừa tải (thường nằm trong thư mục **Downloads**), bấm **Install**, chờ xong rồi bấm **Close**.
 
-## Bước 2. Kiểm tra .NET đã cài đúng
-1. Bấm phím **Windows**, gõ `terminal` (hoặc `cmd`), mở ứng dụng hiện ra.
-2. Gõ lệnh sau rồi Enter:
+:::note Máy hỏi "Do you want to allow this app to make changes?"
+Đây là Windows hỏi bạn có cho phép cài phần mềm không. Bấm **Yes**.
+:::
+
+## 3. Bước 2: kiểm tra .NET đã cài đúng
+Để kiểm tra, bạn dùng **Terminal**: một cửa sổ chữ, nơi bạn gõ lệnh cho máy thay vì bấm chuột.
+1. Bấm phím **Windows** (phím có hình cửa sổ), gõ `terminal` (hoặc `cmd`), mở ứng dụng hiện ra.
+2. Gõ lệnh sau rồi nhấn **Enter**:
 ```text
 dotnet --version
 ```
-3. Nếu thấy một con số bắt đầu bằng **10.** (ví dụ `10.0.403`) là đã thành công.
+3. Nếu thấy một con số bắt đầu bằng **10.** là đã thành công.
 
-:::stuck Gõ lệnh xong báo "dotnet is not recognized"
-Đóng cửa sổ terminal rồi mở lại (máy cần mở lại để nhận lệnh mới). Vẫn lỗi thì khởi động lại máy tính. Vẫn lỗi nữa thì cài lại .NET SDK ở Bước 1 — chú ý tải đúng **SDK**, không phải "Runtime".
+:::fig Hình 2. Terminal sau khi gõ lệnh kiểm tra
+<svg viewBox="0 0 780 140" role="img" aria-label="Cửa sổ Terminal: gõ dotnet --version, máy trả lời một con số bắt đầu bằng 10" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="500" height="120" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="10" y="10" width="500" height="28" rx="10" fill="#262a33"/><rect x="10" y="28" width="500" height="10" fill="#262a33"/><text x="24" y="29" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Terminal</text><text x="26" y="62" font-size="14" fill="#7fd3c4" text-anchor="start" font-weight="500" font-family="var(--mono)" >&gt;&#160;dotnet&#160;--version</text><text x="26" y="84" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >10.0.100</text><text x="530" y="66" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >← bạn gõ dòng này rồi Enter</text><text x="530" y="90" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700"  >← máy trả lời: số bắt đầu bằng 10.</text><text x="530" y="110" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400"  >   (số phía sau có thể khác, không sao)</text></svg>
 :::
 
-## Bước 3. Cài Rider
+Chú ý gõ đúng: `dotnet`, một dấu cách, rồi **hai** dấu gạch ngang `--` liền nhau, rồi `version`.
+
+:::stuck Gõ lệnh xong báo "dotnet is not recognized"
+Đóng cửa sổ terminal rồi mở lại (máy cần mở lại để nhận lệnh mới). Vẫn lỗi thì khởi động lại máy tính. Vẫn lỗi nữa thì cài lại .NET SDK ở Bước 1, chú ý tải đúng **SDK**, không phải "Runtime".
+:::
+
+## 4. Bước 3: cài Rider
 1. Vào trang **jetbrains.com/rider/download**, tải bản cho Windows.
 2. Mở file vừa tải, bấm **Next** liên tục rồi **Install**, giữ nguyên các lựa chọn mặc định.
 3. Mở Rider lần đầu. Ở hộp thoại bản quyền, chọn **Non-Commercial Use** (miễn phí khi dùng để học), đăng nhập hoặc tạo tài khoản JetBrains, đồng ý điều khoản.
+
+Lần đầu mở, Rider có thể hỏi bạn chọn giao diện sáng/tối, phím tắt, hoặc cài thêm plugin. Cứ giữ mặc định và bấm tiếp, sau này đổi được.
 
 :::stuck Rider đòi mua bản quyền / chỉ có dùng thử 30 ngày
 Vào menu **Help → Manage Licenses...**, chọn **Non-Commercial use**, đăng nhập tài khoản JetBrains. Bản miễn phí này dành cho học tập và dự án cá nhân, không dùng cho công việc kiếm tiền.
 :::
 :::stuck Máy công ty không cho cài phần mềm
-Đây là chặn từ phía công ty, không phải lỗi của bạn. Hãy cài trên máy cá nhân. Dashboard vẫn mở được trên mọi máy; tiến độ chuyển qua lại bằng nút Xuất / Nhập ở tab Thống kê.
+Đây là chặn từ phía công ty, không phải lỗi của bạn. Hãy cài trên máy cá nhân. Dashboard vẫn mở được trên mọi máy, và tiến độ học tự đồng bộ giữa các máy.
+:::
+
+## Tóm tắt bài học
+| Công cụ | Để làm gì | Kiểm tra |
+|---|---|---|
+| .NET SDK 10 | dịch và chạy code C# | gõ `dotnet --version` trong Terminal, thấy số `10.` |
+| Rider | viết code, bấm Run | mở được Rider, đã chọn Non-Commercial Use |
+
+## Tự kiểm tra
+:::reveal Câu 1. Cài .NET SDK rồi, còn cần Rider không? Vì sao?
+Cần. .NET chỉ là "động cơ" chạy ngầm, không có chỗ để gõ code. Rider là nơi bạn viết code và bấm Run.
+:::
+
+:::reveal Câu 2. Trang tải .NET có cả "SDK" và "Runtime". Chọn cái nào?
+**SDK**. Runtime chỉ chạy được phần mềm làm sẵn, không dịch được code bạn viết.
 :::
 --- LESSON s0c | Tạo project đầu tiên
 VIDEO: https://youtu.be/p-SSVywcxSc
-## Mục tiêu
-Tạo một **project** — thư mục chứa chương trình của bạn — và tìm được file `Program.cs`, nơi bạn sẽ viết code.
+## Bạn sẽ học được gì
+- Tạo một **project**: thư mục chứa chương trình của bạn.
+- Hiểu Solution, Project, file `Program.cs` là gì và lồng vào nhau thế nào.
+- Tìm và mở được file `Program.cs`, nơi bạn sẽ viết code suốt khóa học.
 
-## Các bước trong Rider
-1. Ở màn hình chào của Rider, bấm **New Solution**.
-2. Cột bên trái, chọn mẫu **Console** (đôi khi ghi là *Console Application*). "Console" là chương trình chạy trong cửa sổ chữ — đúng loại chúng ta học.
-3. Ô **Solution name**: gõ `HocCSharp`. Ô **Location**: để mặc định hoặc chọn thư mục dễ nhớ, ví dụ `D:\HocCSharp`.
-4. Ô **Framework**: chọn **net10.0**.
+## 1. Project là gì?
+Một chương trình không chỉ có code, mà còn có vài file cài đặt đi kèm. Rider gom tất cả vào một thư mục gọi là **project** (dự án). Nhiều project có thể gom vào một **solution** (giải pháp), giống như nhiều ngăn kéo trong một tủ hồ sơ.
+
+Trong khóa này bạn chỉ cần **một** solution chứa **một** project, cùng tên `HocCSharp`. File quan trọng nhất là `Program.cs`: đuôi `.cs` nghĩa là file chứa code C#.
+
+:::fig Hình 1. Solution chứa Project, Project chứa Program.cs
+<svg viewBox="0 0 760 274" role="img" aria-label="Solution chứa Project, Project chứa file Program.cs; khung Explorer hiện cây thư mục, bấm đúp Program.cs để mở" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="420" height="230" rx="10" fill="var(--plane)" stroke="var(--ink)" stroke-width="1.4" /><text x="26" y="36" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="700"  >Solution: HocCSharp</text><text x="26" y="54" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400"  >(cả "tủ hồ sơ", có thể chứa nhiều project)</text><rect x="40" y="70" width="370" height="150" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" /><text x="56" y="94" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="700"  >Project: HocCSharp</text><text x="56" y="112" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400"  >(một chương trình, một "ngăn kéo")</text><rect x="70" y="128" width="150" height="74" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" /><text x="145" y="160" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Program.cs</text><text x="145" y="182" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="400"  >bạn viết code ở đây</text><rect x="236" y="128" width="158" height="74" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="315" y="160" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >HocCSharp.csproj</text><text x="315" y="182" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >cài đặt, không cần mở</text><rect x="460" y="10" width="290" height="230" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4" /><text x="476" y="36" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="600"  >Explorer (Alt + 1)</text><text x="480" y="72" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600"  >▾&#160;HocCSharp</text><text x="500" y="102" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600"  >▾&#160;HocCSharp</text><text x="520" y="132" font-size="13.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >&#160;&#160;Dependencies</text><text x="520" y="162" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="700"  >&#160;&#160;Program.cs</text><rect x="510" y="143" width="124" height="27" rx="6" fill="none" stroke="var(--accent)" stroke-width="2" /><text x="605" y="208" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >bấm đúp để mở</text><text x="380" y="262" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Trái: cách các phần lồng vào nhau.  Phải: cách Rider hiện chúng trong khung Explorer.</text></svg>
+:::
+
+## 2. Các bước tạo project trong Rider
+:::fig Hình 2. Hộp thoại New Solution, các số ứng với các bước bên dưới
+<svg viewBox="0 0 760 320" role="img" aria-label="Hộp thoại New Solution: chọn mẫu Console, đặt tên HocCSharp, chọn thư mục, chọn net10.0, bấm Create" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="740" height="300" rx="10" fill="var(--plane)" stroke="var(--ink)" stroke-width="1.4" /><text x="30" y="36" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="600"  >New Solution  (hình minh họa đơn giản, giao diện thật có thể khác chút ít)</text><rect x="26" y="52" width="170" height="240" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.4" /><rect x="34" y="60" width="154" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" /><text x="46" y="80" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="700"  >Console</text><text x="46" y="112" font-size="13.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >Class Library</text><text x="46" y="144" font-size="13.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >ASP.NET Core Web</text><text x="46" y="176" font-size="13.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >Unit Test</text><circle cx="206" cy="60" r="13" fill="var(--c-orange)"/><text x="206" y="65" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >1</text><text x="236" y="80" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="600"  >Solution name</text><rect x="236" y="88" width="380" height="30" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2" /><text x="248" y="109" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >HocCSharp</text><circle cx="636" cy="103" r="13" fill="var(--c-orange)"/><text x="636" y="108" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >2</text><text x="236" y="136" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="600"  >Location</text><rect x="236" y="144" width="380" height="30" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2" /><text x="248" y="165" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >D:\HocCSharp</text><circle cx="636" cy="159" r="13" fill="var(--c-orange)"/><text x="636" y="164" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >3</text><text x="236" y="192" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="600"  >Framework</text><rect x="236" y="200" width="380" height="30" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2" /><text x="248" y="221" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >net10.0</text><circle cx="636" cy="215" r="13" fill="var(--c-orange)"/><text x="636" y="220" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >4</text><rect x="620" y="256" width="110" height="36" rx="8" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4" /><text x="675" y="280" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >Create</text><circle cx="604" cy="274" r="13" fill="var(--c-orange)"/><text x="604" y="279" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >5</text></svg>
+:::
+
+Ở màn hình chào của Rider (màn hình hiện ra khi chưa mở project nào), bấm **New Solution**, rồi:
+1. Cột bên trái, chọn mẫu **Console** (đôi khi ghi là "Console Application"). "Console" là chương trình chạy trong cửa sổ chữ, đúng loại chúng ta học.
+2. Ô **Solution name**: gõ `HocCSharp`. Đây là tên solution, Rider tự đặt tên project giống vậy.
+3. Ô **Location**: để mặc định hoặc chọn thư mục dễ nhớ, ví dụ `D:\HocCSharp`. **Ghi lại** thư mục này ra giấy, bài cuối của Level 0 sẽ cần.
+4. Ô **Framework**: chọn **net10.0** (bản .NET bạn đã cài ở bài trước).
 5. Bấm **Create**. Chờ Rider tạo xong (lần đầu có thể mất 1–2 phút).
 
-## Tìm Program.cs
+:::tip Tên project
+Tên nên viết liền, không dấu, không khoảng trắng, ví dụ `HocCSharp`. Tên có dấu hoặc khoảng trắng đôi khi gây lỗi khó hiểu về sau.
+:::
+
+## 3. Tìm và mở Program.cs
 Bên trái là khung **Explorer** hiện cây thư mục. Mở `HocCSharp` → bấm đúp vào `Program.cs`. Bạn sẽ thấy khoảng 2 dòng:
 ```csharp
 // See https://aka.ms/new-console-template for more information
 Console.WriteLine("Hello, World!");
 ```
 - Dòng bắt đầu bằng `//` là **chú thích**: ghi chú cho người đọc, máy bỏ qua. Bạn có thể xóa dòng này.
-- Dòng thứ hai là chỉ dẫn in chữ — **giữ lại**, chúng ta sẽ sửa nó ở bài sau.
+- Dòng thứ hai là chỉ dẫn in chữ `Hello, World!` ("Xin chào, thế giới!"). **Giữ lại**, chúng ta sẽ chạy và sửa nó ở bài sau.
+
+"Hello, World!" là chương trình truyền thống mà hầu như ai học lập trình cũng viết đầu tiên.
 
 :::stuck Không thấy mẫu Console
 Kiểm tra lại đã cài .NET SDK chưa (bài trước, Bước 2). Nếu đã cài, đóng Rider và mở lại. Trong danh sách mẫu, mẫu Console có thể nằm trong nhóm **.NET / .NET Core**.
@@ -89,46 +207,154 @@ Rider chưa tìm thấy .NET SDK. Cài .NET SDK (bài trước), sau đó khởi
 :::stuck Không thấy khung Explorer / không tìm thấy Program.cs
 Bấm **Alt + 1** để bật khung Explorer. Mở rộng thư mục project bằng cách bấm vào mũi tên bên cạnh tên.
 :::
+
+## Tóm tắt bài học
+| Từ | Nghĩa |
+|---|---|
+| Solution | "tủ hồ sơ" chứa một hay nhiều project |
+| Project | một chương trình, gồm code và file cài đặt |
+| `Program.cs` | file code C# của chương trình, nơi bạn viết code |
+| `//` | chú thích, máy bỏ qua |
+
+## Tự kiểm tra
+:::reveal Câu 1. Bạn sẽ gõ code vào file nào?
+`Program.cs`, nằm trong project `HocCSharp`.
+:::
+
+:::reveal Câu 2. Không thấy cây thư mục bên trái thì bấm phím gì?
+**Alt + 1** để bật khung Explorer.
+:::
 --- LESSON s0d | Chạy rồi thay đổi
 VIDEO: https://youtu.be/IjvG84VCF9o
-## Mục tiêu
-Chạy chương trình, sửa một dòng, chạy lại và thấy kết quả thay đổi theo đúng chỗ bạn sửa.
+## Bạn sẽ học được gì
+- Chạy chương trình trong Rider và biết nhìn kết quả ở đâu.
+- Sửa một dòng, chạy lại và thấy kết quả thay đổi theo đúng chỗ bạn sửa.
+- Làm quen với vòng lặp **sửa → chạy → so kết quả**, cách bạn sẽ học suốt khóa này.
 
-## Chạy chương trình gốc
+## 1. Chạy chương trình gốc
+Mở project `HocCSharp`, mở `Program.cs` (bài trước). File đang có dòng:
+```csharp
+Console.WriteLine("Hello, World!");
+```
 1. Bấm nút **tam giác xanh (Run)** ở góc trên bên phải, hoặc phím tắt **Shift + F10**.
-2. Khung **Run** hiện ở dưới cùng, có dòng `Hello, World!`.
+2. Chờ vài giây. Khung **Run** hiện ở dưới cùng, có dòng `Hello, World!`.
 
-## Sửa và chạy lại
+Lần chạy đầu tiên có thể lâu hơn một chút vì .NET phải dịch toàn bộ project. Những lần sau sẽ nhanh hơn.
+
+:::note Trong khung Run có thêm vài dòng lạ?
+Ngoài `Hello, World!`, khung Run có thể hiện đường dẫn tới file chương trình, hoặc dòng `Process finished with exit code 0.` ("chương trình đã chạy xong, không có lỗi"). Đó là Rider báo thêm thông tin, không phải chữ chương trình của bạn in ra. Bạn chỉ cần nhìn những dòng do `Console.WriteLine` in ra.
+:::
+
+## 2. Sửa và chạy lại
 1. Trong `Program.cs`, đổi phần chữ trong nháy kép thành lời chào của bạn:
 ```csharp
 Console.WriteLine("Xin chao, toi la Andrew!");
 ```
 2. Bấm Run lần nữa. Khung Run giờ hiện câu mới.
 
-Bạn vừa làm đúng quy trình sẽ lặp lại trong toàn khóa: **sửa code → chạy → so kết quả**.
+:::fig Hình 1. Đổi chữ trong nháy kép, kết quả đổi theo
+<svg viewBox="0 0 760 240" role="img" aria-label="Trước khi sửa chương trình in Hello, World!; sau khi đổi chữ trong nháy kép, chương trình in câu mới" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="185" y="22" font-size="14" fill="var(--muted)" text-anchor="middle" font-weight="700"  >TRƯỚC khi sửa</text><text x="575" y="22" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700"  >SAU khi sửa</text><rect x="10" y="34" width="360" height="70" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/><rect x="10" y="34" width="360" height="28" rx="10" fill="var(--plane)"/><rect x="10" y="52" width="360" height="10" fill="var(--plane)"/><path d="M10 62L370 62" stroke="var(--line)"/><text x="24" y="53" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="600"  >Program.cs</text><text x="22" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="69.46000000000001" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="76.24000000000001" y="84" font-size="11.3" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="137.26" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="144.04" y="84" font-size="11.3" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Hello,&#160;World!"</text><text x="245.74" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="252.52" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><rect x="10" y="124" width="360" height="74" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="10" y="124" width="360" height="28" rx="10" fill="#262a33"/><rect x="10" y="142" width="360" height="10" fill="#262a33"/><text x="24" y="143" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả (khung Run)</text><text x="26" y="182" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Hello, World!</text><path d="M190 106L190 122" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0d2)"/><rect x="400" y="34" width="360" height="70" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/><rect x="400" y="34" width="360" height="28" rx="10" fill="var(--plane)"/><rect x="400" y="52" width="360" height="10" fill="var(--plane)"/><path d="M400 62L760 62" stroke="var(--line)"/><text x="414" y="53" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="600"  >Program.cs</text><text x="412" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="459.46" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="466.23999999999995" y="84" font-size="11.3" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="527.26" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="534.04" y="84" font-size="11.3" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Xin&#160;chao,&#160;toi&#160;la&#160;Andrew!"</text><text x="710.3199999999999" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="717.0999999999999" y="84" font-size="11.3" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><rect x="400" y="124" width="360" height="74" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="400" y="124" width="360" height="28" rx="10" fill="#262a33"/><rect x="400" y="142" width="360" height="10" fill="#262a33"/><text x="414" y="143" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Kết quả (khung Run)</text><text x="416" y="182" font-size="14" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Xin chao, toi la Andrew!</text><path d="M580 106L580 122" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0d2)"/><path d="M372 110L398 110" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0d2)"/><text x="380" y="226" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Chỉ đổi phần chữ trong nháy kép → chỉ dòng chữ in ra thay đổi theo.</text></svg>
+:::
+
+Bạn chỉ đổi phần chữ **bên trong** dấu nháy kép, giữ nguyên `Console.WriteLine(`, hai dấu nháy, `)` và `;`. Đây là cách sửa an toàn nhất khi mới học: mỗi lần chỉ đổi **một chỗ nhỏ**, chạy lại, rồi mới đổi tiếp.
+
+## 3. Vòng lặp sửa → chạy → so kết quả
+:::fig Hình 2. Cách bạn sẽ học trong toàn khóa
+<svg viewBox="0 0 760 270" role="img" aria-label="Vòng lặp học lập trình: sửa code, bấm Run, so kết quả, rồi lặp lại" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="306.0" y="24.0" width="148" height="48" rx="24" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" /><text x="380.0" y="54.0" font-size="15" fill="var(--accent)" text-anchor="middle" font-weight="700"  >① Sửa code</text><rect x="385.6743371481684" y="162.0" width="148" height="48" rx="24" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="2" /><text x="459.6743371481684" y="192.0" font-size="15" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >② Bấm Run</text><rect x="226.32566285183162" y="162.0" width="148" height="48" rx="24" fill="var(--bg)" stroke="var(--c-teal)" stroke-width="2" /><text x="300.3256628518316" y="192.0" font-size="15" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >③ So kết quả</text><path d="M428 56A97 97 0 0 1 477 140" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0d1)"/><path d="M428 224A97 97 0 0 1 332 224" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0d1)"/><path d="M283 140A97 97 0 0 1 332 56" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0d1)"/><text x="380" y="145" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="600"  >lặp lại</text><text x="20" y="60.0" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="400"  >Sửa code: đổi một chỗ nhỏ</text><text x="20" y="78.85" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="400"  >trong Program.cs.</text><text x="560" y="210.0" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="400"  >So kết quả: khung Run có</text><text x="560" y="228.85" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="400"  >hiện đúng như bạn muốn?</text><text x="560" y="247.7" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="400"  >Chưa đúng thì quay lại ①.</text></svg>
+:::
+
+Người lập trình giỏi cũng làm đúng như vậy: sửa một chút, chạy, nhìn kết quả, rồi sửa tiếp. Đừng viết thật nhiều rồi mới chạy một lần, vì khi có lỗi bạn sẽ không biết lỗi nằm ở đâu.
 
 :::stuck Chạy xong vẫn thấy chữ cũ
 Kiểm tra bạn đang sửa đúng `Program.cs` của project đang chạy (tên project ghi ở góc trên). Rider tự lưu file, nhưng bạn có thể bấm **Ctrl + S** cho chắc rồi Run lại.
 :::
 :::stuck Code bị gạch chân đỏ, không chạy được
-Thường là thiếu một dấu. Đối chiếu từng ký tự: đủ cặp nháy kép `" "`, đủ cặp ngoặc `( )`, có dấu `;` ở cuối, chữ `Console` viết hoa chữ C.
+Thường là thiếu một dấu. Đối chiếu từng ký tự: đủ cặp nháy kép `" "`, đủ cặp ngoặc `( )`, có dấu `;` ở cuối, chữ `Console` viết hoa chữ C. Bài đầu tiên của Level 1 có danh sách đầy đủ các lỗi hay gặp.
+:::
+:::stuck Bấm Run nhưng không thấy khung Run
+Khung Run có thể đang bị thu nhỏ hoặc bị đóng. Vào menu **View → Tool Windows → Run** để mở lại.
+:::
+
+## Tóm tắt bài học
+| Việc | Cách làm |
+|---|---|
+| Chạy chương trình | nút tam giác xanh, hoặc **Shift + F10** |
+| Xem kết quả | khung **Run** ở dưới cùng (mất thì vào **View → Tool Windows → Run**) |
+| Lưu file | Rider tự lưu, hoặc **Ctrl + S** |
+
+- Mỗi lần chỉ sửa một chỗ nhỏ, chạy lại, so kết quả.
+
+## Tự kiểm tra
+:::reveal Câu 1. Phím tắt để chạy chương trình trong Rider là gì?
+**Shift + F10**.
+:::
+
+:::reveal Câu 2. Muốn chương trình in "Chao buoi sang", bạn sửa phần nào của dòng Console.WriteLine("Hello, World!");?
+Chỉ sửa phần chữ giữa hai dấu nháy kép: `Console.WriteLine("Chao buoi sang");`.
 :::
 --- LESSON s0e | Đóng và tự mở lại project
 VIDEO: https://youtu.be/bhQS6p42PL0
-## Mục tiêu
-Lần sau mở máy, bạn tự tìm lại được chương trình của mình mà không cần ai chỉ.
+## Bạn sẽ học được gì
+- Đóng project đúng cách và tự mở lại được vào lần sau, không cần ai chỉ.
+- Biết project nằm ở đâu trên ổ đĩa.
+- Nắm quy trình làm một bài tập: từ đọc đề tới lưu bài trên dashboard.
 
-## Các bước
+## 1. Đóng và mở lại trong Rider
 1. Trong Rider, vào menu **File → Close Solution**. Rider quay về màn hình chào.
 2. Ở danh sách bên trái màn hình chào, bấm vào **HocCSharp** để mở lại.
 3. Mở `Program.cs`, đổi lời chào thêm một lần nữa, chạy lại.
 
-## Quy ước cho cả khóa
+:::fig Hình 1. Màn hình chào của Rider
+<svg viewBox="0 0 760 250" role="img" aria-label="Màn hình chào của Rider: danh sách project gần đây có HocCSharp, bấm vào để mở; hoặc bấm Open để tìm thư mục" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="740" height="230" rx="10" fill="var(--plane)" stroke="var(--ink)" stroke-width="1.4" /><text x="30" y="38" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="600"  >Welcome to JetBrains Rider  (hình minh họa đơn giản)</text><rect x="26" y="52" width="260" height="172" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.4" /><text x="40" y="76" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="600"  >Gần đây (Recent)</text><rect x="34" y="88" width="244" height="46" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" /><text x="48" y="108" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700"  >HocCSharp</text><text x="48" y="125" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" font-family="var(--mono)" >D:\HocCSharp</text><text x="48" y="160" font-size="13.5" fill="var(--muted)" text-anchor="start" font-weight="500"  >ProjectCu</text><circle cx="300" cy="111" r="13" fill="var(--c-orange)"/><text x="300" y="116" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700"  >1</text><rect x="330" y="60" width="128" height="36" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2" /><text x="394" y="83" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600"  >New Solution</text><rect x="470" y="60" width="128" height="36" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" /><text x="534" y="83" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="600"  >Open</text><rect x="610" y="60" width="128" height="36" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2" /><text x="674" y="83" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600"  >Get from VCS</text><text x="330" y="128.0" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400"  >① Thấy HocCSharp trong danh sách: bấm vào là mở.</text><text x="330" y="164.0" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="400"  >Không thấy? Bấm Open, tìm tới thư mục đã chọn ở ô Location</text><text x="330" y="182.85" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="400"  >(ví dụ D:\HocCSharp), chọn file HocCSharp.sln rồi bấm OK.</text></svg>
+:::
+
+Bạn cũng có thể tắt hẳn Rider (nút X góc trên bên phải). Lần sau mở Rider, nó thường tự mở lại project bạn dùng gần nhất. Nếu không, bạn sẽ thấy màn hình chào như hình trên.
+
+:::stuck Không thấy HocCSharp trong danh sách
+Bấm **Open** ở màn hình chào, tìm tới thư mục bạn đã chọn ở ô Location khi tạo project (ví dụ `D:\HocCSharp`), chọn file `HocCSharp.sln` hoặc chính thư mục đó.
+:::
+
+## 2. Project nằm ở đâu trên ổ đĩa?
+Project chỉ là một thư mục bình thường. Mở **File Explorer** của Windows (phím **Windows + E**), đi tới thư mục ở ô Location, bạn sẽ thấy:
+
+:::fig Hình 2. Thư mục project trên ổ đĩa
+<svg viewBox="0 0 760 262" role="img" aria-label="Cấu trúc thư mục trên ổ đĩa: HocCSharp.sln, thư mục HocCSharp chứa Program.cs, file csproj, thư mục bin và obj" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0e2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="420" height="220" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4" /><text x="26" y="36" font-size="13" fill="var(--muted)" text-anchor="start" font-weight="600"  >Trên ổ đĩa (File Explorer của Windows)</text><text x="30" y="66" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700"  >📁 D:\HocCSharp</text><text x="54" y="93" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="700"  >📄 HocCSharp.sln</text><text x="450" y="93" font-size="12.5" fill="var(--accent)" text-anchor="start" font-weight="600"  >← file solution, mở bằng Rider</text><text x="54" y="120" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600"  >📁 HocCSharp</text><text x="78" y="147" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="700"  >📄 Program.cs</text><text x="450" y="147" font-size="12.5" fill="var(--accent)" text-anchor="start" font-weight="600"  >← code của bạn</text><text x="78" y="174" font-size="13.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >📄 HocCSharp.csproj</text><text x="78" y="201" font-size="13.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >📁 bin, obj</text><text x="450" y="201" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="600"  >← Rider tự tạo khi chạy</text><text x="380" y="250" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Đừng xóa hay đổi tên các file này bằng tay. Mọi việc làm trong Rider là đủ.</text></svg>
+:::
+
+- `HocCSharp.sln`: file solution. Bấm đúp vào nó cũng mở được project bằng Rider. (Rider bản mới có thể tạo file đuôi `.slnx` thay cho `.sln`, dùng y như nhau.)
+- `Program.cs`: file code của bạn.
+- `bin` và `obj`: Rider tự tạo khi chạy chương trình. Không cần mở, không cần xóa.
+
+## 3. Quy ước cho cả khóa
 - Mọi bài tập đều viết trong `Program.cs` của project `HocCSharp`. Làm bài mới thì **xóa code cũ** (hoặc tạo project mới nếu muốn giữ lại).
 - Chạy đúng trong Rider xong, **dán bản code vừa chạy vào dashboard** để lưu lại. Dashboard chỉ lưu phần bạn dán hoặc gõ trên web, không tự đọc được file trong Rider.
 
-:::stuck Không thấy HocCSharp trong danh sách
-Bấm **Open** ở màn hình chào, tìm tới thư mục bạn đã chọn ở ô Location (ví dụ `D:\HocCSharp`), chọn file `HocCSharp.sln` hoặc chính thư mục đó.
+:::fig Hình 3. Quy trình làm một bài tập
+<svg viewBox="0 0 760 112" role="img" aria-label="Quy trình làm bài: đọc đề trên dashboard, viết và chạy trong Rider, sao chép code, dán vào dashboard" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-s0e3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="20" width="170" height="80" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2" /><text x="95" y="54" font-size="14.5" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Đọc đề</text><text x="95" y="78" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >trên dashboard</text><path d="M182 60L198 60" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0e3)"/><rect x="200" y="20" width="170" height="80" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" /><text x="285" y="54" font-size="14.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >Viết + chạy</text><text x="285" y="78" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >trong Rider</text><path d="M372 60L388 60" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0e3)"/><rect x="390" y="20" width="170" height="80" rx="10" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="2" /><text x="475" y="54" font-size="14.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >Sao chép code</text><text x="475" y="78" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Ctrl + A, Ctrl + C</text><path d="M562 60L578 60" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-s0e3)"/><rect x="580" y="20" width="170" height="80" rx="10" fill="var(--bg)" stroke="var(--c-teal)" stroke-width="2" /><text x="665" y="54" font-size="14.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >Dán vào dashboard</text><text x="665" y="78" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >Ctrl + V, lưu bài</text></svg>
+:::
+
+:::tip Phím tắt sao chép toàn bộ code
+Trong `Program.cs`, bấm **Ctrl + A** (chọn hết), rồi **Ctrl + C** (sao chép). Sang dashboard, bấm vào ô code rồi **Ctrl + V** (dán).
+:::
+
+:::tip Muốn giữ lại code bài cũ?
+Trước khi xóa, bạn có thể biến code cũ thành chú thích: chọn các dòng đó rồi bấm **Ctrl + /**. Máy sẽ bỏ qua chúng. Nhưng file sẽ dài dần, nên cách gọn nhất vẫn là xóa: code của bạn đã được lưu trên dashboard rồi.
+:::
+
+## Tóm tắt bài học
+| Việc | Cách làm |
+|---|---|
+| Đóng project | **File → Close Solution** |
+| Mở lại | bấm **HocCSharp** ở màn hình chào, hoặc **Open** rồi tìm thư mục |
+| Lưu bài lên dashboard | **Ctrl + A**, **Ctrl + C** trong Rider, rồi **Ctrl + V** trên dashboard |
+
+## Tự kiểm tra
+:::reveal Câu 1. Màn hình chào không có HocCSharp. Bạn làm gì?
+Bấm **Open**, tìm tới thư mục đã chọn khi tạo project (ví dụ `D:\HocCSharp`), chọn file `HocCSharp.sln`.
+:::
+
+:::reveal Câu 2. Viết xong và chạy đúng trong Rider rồi, dashboard có tự biết không?
+Không. Bạn phải sao chép code và dán vào ô code trên dashboard.
 :::
 --- EX 0.1 | quiz | s0a | Chạy chương trình là gì? | 1 | g
 Q:
@@ -281,7 +507,7 @@ Hai điều cần nhớ từ ví dụ này:
 <svg viewBox="0 0 760 204" role="img" aria-label="Vị trí viết trong cửa sổ kết quả: sau mỗi lệnh WriteLine, vị trí viết nhảy xuống đầu dòng tiếp theo" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-cur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="30" width="230" height="130" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="10" y="30" width="230" height="28" rx="10" fill="#262a33"/><rect x="10" y="48" width="230" height="10" fill="#262a33"/><text x="24" y="49" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Trước khi chạy</text><rect x="26" y="65" width="3" height="19" fill="#ffd43b"/><path d="M242 96L258 96" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-cur)"/><rect x="260" y="30" width="230" height="130" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="260" y="30" width="230" height="28" rx="10" fill="#262a33"/><rect x="260" y="48" width="230" height="10" fill="#262a33"/><text x="274" y="49" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Sau lệnh 1</text><text x="276" y="80" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Mot</text><rect x="276" y="91" width="3" height="19" fill="#ffd43b"/><path d="M492 96L508 96" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-cur)"/><rect x="510" y="30" width="230" height="130" rx="10" fill="#14161b" stroke="var(--line)"/><rect x="510" y="30" width="230" height="28" rx="10" fill="#262a33"/><rect x="510" y="48" width="230" height="10" fill="#262a33"/><text x="524" y="49" font-size="12.5" fill="#aab1bd" text-anchor="start" font-weight="600"  >Sau lệnh 2</text><text x="526" y="80" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Mot</text><text x="526" y="106" font-size="15" fill="#e8eaed" text-anchor="start" font-weight="500" font-family="var(--mono)" >Hai</text><rect x="526" y="117" width="3" height="19" fill="#ffd43b"/><text x="380" y="18" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Vạch vàng là "vị trí viết": chữ tiếp theo sẽ hiện ở đó</text><text x="380" y="190" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="400"  >WriteLine = gõ chữ, rồi nhấn Enter. Vạch vàng luôn nhảy xuống đầu dòng mới.</text></svg>
 :::
 
-Vì vậy, dù chữ dài hay ngắn, mỗi lệnh `WriteLine` đều cho ra **một dòng riêng**. Ở bài sau (1.2) bạn sẽ học lệnh `Write`: in chữ mà **không** xuống dòng.
+Vì vậy, dù chữ dài hay ngắn, mỗi lệnh `WriteLine` đều cho ra **một dòng riêng**. Ở bài sau ("Write và WriteLine") bạn sẽ học lệnh `Write`: in chữ mà **không** xuống dòng.
 
 ## 5. Chữ trong nháy kép được in y nguyên
 Máy không "hiểu" chữ bạn đặt trong nháy kép. Nó chỉ chép y nguyên từng ký tự ra màn hình, kể cả khoảng trắng.
@@ -395,7 +621,7 @@ Rider báo: `) expected`, nghĩa là "đáng lẽ phải có dấu `)` ở đây
 Tự trả lời trước, rồi mới mở đáp án.
 
 :::reveal Câu 1. Muốn in 3 dòng chữ, cần ít nhất mấy lệnh Console.WriteLine?
-**3 lệnh**, mỗi lệnh in một dòng. (Ở bài 1.3 bạn sẽ học cách in nhiều dòng bằng một lệnh, nhưng lúc này cứ một lệnh một dòng.)
+**3 lệnh**, mỗi lệnh in một dòng. (Ở bài "Ký tự đặc biệt trong chuỗi" bạn sẽ học cách in nhiều dòng bằng một lệnh, nhưng lúc này cứ một lệnh một dòng.)
 :::
 
 :::reveal Câu 2. Lệnh `Console.WriteLine("Toi ten la An");` in ra gì?
