@@ -2512,10 +2512,159 @@ Console.WriteLine($"Do dai ghi chu: {note?.Length ?? 0}");
 
 === LEVEL 16 | Async & dự án tổng hợp | Hiểu bất đồng bộ, event, và hoàn thiện dự án quản lý thư viện
 --- LESSON t16a | async / await và Task
-## Mục tiêu
-Viết code chờ việc chậm (đọc file, tải mạng) mà không "đứng hình", và chạy nhiều việc chờ song song.
+## Bạn sẽ học được gì
+- Vì sao chương trình cần "chờ" mà không "đứng hình".
+- `Task`: một việc **sẽ xong trong tương lai**.
+- `async` và `await`: viết code chờ việc chậm mà vẫn đọc từ trên xuống như bình thường.
+- `Task<T>`: việc chậm có **trả về kết quả**.
+- `Task.WhenAll`: cho nhiều việc chờ **chạy cùng lúc** để xong nhanh hơn.
 
-## Ví dụ
+:::note Bạn cần biết trước
+Viết hàm, kiểu trả về (Level 9), generics `<T>` (Level 15), đọc file (Level 13).
+:::
+
+## 1. Việc chậm và việc "chờ"
+Có những việc mất thời gian mà máy tính **không phải tính toán gì**, chỉ **ngồi chờ**: tải trang web, đọc file lớn, gọi tới máy chủ.
+
+Ví von: bạn **nấu cơm** bằng nồi cơm điện mất 20 phút.
+- Cách "đứng chờ": đứng nhìn nồi cơm 20 phút, không làm gì khác.
+- Cách "bất đồng bộ" (asynchronous): bấm nút nấu, **trong lúc chờ** thì đi rửa rau, chiên trứng. Nồi kêu "tách" thì quay lại.
+
+`async`/`await` là cách viết code theo kiểu thứ hai.
+
+## 2. Task: lời hẹn "sẽ xong"
+`Task` (nhiệm vụ) là một object đại diện cho **một việc đang làm, sẽ xong sau**. Giống **phiếu hẹn** lấy đồ ở tiệm giặt: bạn chưa có đồ, nhưng có tờ phiếu, lúc nào đồ xong thì đổi phiếu lấy đồ.
+- `Task`: việc không trả kết quả (giống `void`).
+- `Task<string>`: việc **sẽ trả về** một chuỗi. `Task<int>`: sẽ trả về một số.
+
+`Task.Delay(100)` là một việc "chờ 100 mili-giây" có sẵn, dùng để **giả lập** việc chậm khi học.
+
+## 3. async và await
+```csharp
+static async Task WorkAsync()
+{
+    Console.WriteLine("2");
+    await Task.Delay(100);   // cho 100ms, khong khoa chuong trinh
+    Console.WriteLine("4");
+}
+```
+- `async` đặt trước kiểu trả về: "hàm này có chờ bên trong". Chỉ hàm `async` mới được dùng `await`.
+- Kiểu trả về là `Task` (thay cho `void`) hoặc `Task<T>` (thay cho `T`).
+- `await` (chờ): "**chờ việc này xong rồi làm tiếp dòng sau**", nhưng trong lúc chờ, chỗ khác vẫn chạy được.
+- Quy ước: tên hàm async kết thúc bằng `Async`.
+
+Trong `Program.cs`, code chính dùng `await` trực tiếp được.
+
+## 4. Đoán thứ tự
+```csharp
+Console.WriteLine("1");
+var t = WorkAsync();       // bat dau viec, nhan "phieu hen" t
+Console.WriteLine("3");
+await t;                   // cho viec xong
+Console.WriteLine("5");
+```
+**Đoán trước:** thứ tự 5 con số?
+:::reveal Xem kết quả
+```text
+1
+2
+3
+4
+5
+```
+:::
+
+:::fig Hình 1. WorkAsync chạy tới await thì nhường lại; code chính in 3 rồi mới chờ
+<svg viewBox="0 0 560 250" role="img" aria-label="Thứ tự: code chính in 1, WorkAsync in 2 rồi nhường lại, code chính in 3 rồi chờ, WorkAsync in 4, code chính in 5" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t16a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="120" y="22" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="700"  >code chính</text><text x="430" y="22" font-size="13" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >WorkAsync()</text><rect x="60" y="40" width="140" height="26" rx="6" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.4" /><text x="130" y="58" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >in 1</text><path d="M130 66 L430 74" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t16a1)"/><rect x="360" y="74" width="140" height="26" rx="6" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="1.4" /><text x="430" y="92" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >in 2</text><path d="M430 100 L130 108" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t16a1)"/><rect x="60" y="108" width="140" height="26" rx="6" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.4" /><text x="130" y="126" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >in 3</text><path d="M130 134 L430 142" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t16a1)"/><rect x="360" y="142" width="140" height="26" rx="6" fill="var(--plane)" stroke="var(--muted)" stroke-width="1.4" /><text x="430" y="160" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="700"  >… chờ 100ms …</text><path d="M430 168 L430 176" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t16a1)"/><rect x="360" y="176" width="140" height="26" rx="6" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="1.4" /><text x="430" y="194" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >in 4</text><path d="M430 202 L130 210" stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#mk-t16a1)"/><rect x="60" y="210" width="140" height="26" rx="6" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.4" /><text x="130" y="228" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >in 5</text><text x="220" y="128" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >← await: nhường lại</text><text x="220" y="200" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >await t: chờ →</text></svg>
+:::
+
+Từng bước:
+1. In `1`.
+2. Gọi `WorkAsync()`: hàm chạy ngay, in `2`, gặp `await Task.Delay` thì **nhường lại** cho nơi gọi, kèm phiếu hẹn `t`.
+3. Code chính chạy tiếp, in `3`.
+4. `await t`: code chính chờ. Hết 100ms, `WorkAsync` chạy tiếp, in `4`, xong.
+5. In `5`.
+
+## 5. Task<T>: chờ và nhận kết quả
+```csharp
+string s = await GetNameAsync();
+Console.WriteLine(s);   // An
+
+static async Task<string> GetNameAsync()
+{
+    await Task.Delay(50);   // gia lap tai du lieu
+    return "An";
+}
+```
+Hàm khai báo trả `Task<string>`, nhưng bên trong chỉ cần `return "An";`. `await` "mở phiếu hẹn" và đưa cho bạn chuỗi `"An"`.
+
+Thư viện .NET có sẵn nhiều hàm async, ví dụ đọc ghi file:
+```csharp
+await File.WriteAllTextAsync("x.txt", "abc");
+string noiDung = await File.ReadAllTextAsync("x.txt");
+```
+
+## 6. WhenAll: chờ nhiều việc cùng lúc
+Pha cà phê mất 3 phút, nướng bánh mì mất 2 phút. Làm **lần lượt** mất 5 phút; làm **cùng lúc** chỉ mất 3 phút.
+```csharp
+// lan luot: ~600ms
+await Task.Delay(300);
+await Task.Delay(300);
+
+// cung luc: ~300ms
+await Task.WhenAll(Task.Delay(300), Task.Delay(300));
+```
+Ví dụ có kết quả:
+```csharp
+var a = MakeAsync("Ca phe", 300);
+var b = MakeAsync("Banh mi", 200);
+string[] xong = await Task.WhenAll(a, b);
+Console.WriteLine(string.Join(", ", xong));
+
+static async Task<string> MakeAsync(string ten, int ms)
+{
+    Console.WriteLine($"Bat dau {ten}");
+    await Task.Delay(ms);
+    Console.WriteLine($"Xong {ten}");
+    return ten;
+}
+```
+:::reveal Xem kết quả
+```text
+Bat dau Ca phe
+Bat dau Banh mi
+Xong Banh mi
+Xong Ca phe
+Ca phe, Banh mi
+```
+Cả hai bắt đầu gần như cùng lúc. Bánh mì (200ms) xong trước cà phê (300ms). Tổng thời gian khoảng 300ms. `WhenAll` trả về mảng kết quả **theo thứ tự bạn đưa vào**, không theo thứ tự xong.
+:::
+
+:::fig Hình 2. Lần lượt thì cộng dồn thời gian; WhenAll chỉ mất bằng việc lâu nhất
+<svg viewBox="0 0 600 180" role="img" aria-label="Làm lần lượt mất khoảng 500ms; WhenAll làm cùng lúc chỉ khoảng 300ms" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t16a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="22" font-size="13" fill="var(--c-red)" text-anchor="start" font-weight="700"  >Lần lượt (await từng cái)</text><rect x="20" y="32" width="270.0" height="26" rx="4" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="1.4" /><text x="155.0" y="50" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Ca phe 300</text><rect x="290.0" y="32" width="180.0" height="26" rx="4" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="380.0" y="50" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Banh mi 200</text><text x="480.0" y="50" font-size="12.5" fill="var(--c-red)" text-anchor="start" font-weight="700"  >≈ 500ms</text><text x="20" y="96" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >Cùng lúc (Task.WhenAll)</text><rect x="20" y="106" width="270.0" height="26" rx="4" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="1.4" /><text x="155.0" y="124" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Ca phe 300</text><rect x="20" y="138" width="180.0" height="26" rx="4" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="110.0" y="156" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Banh mi 200</text><text x="300.0" y="124" font-size="12.5" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >≈ 300ms (bằng việc lâu nhất)</text></svg>
+:::
+
+## Lỗi hay gặp
+### 1. Dùng await trong hàm không có async
+→ **CS4033**: *The 'await' operator can only be used within an async method* ("await chỉ dùng trong hàm async"). Thêm `async` và đổi kiểu trả về thành `Task`.
+
+### 2. Quên await, dùng Task như kết quả
+```csharp
+var x = GetAsync();   // x la Task<int>, chua phai so
+int n = x + 1;
+```
+→ **CS0019**: *Operator '+' cannot be applied to operands of type 'Task<int>' and 'int'*. Viết `int n = await GetAsync() + 1;`.
+
+### 3. Hàm async mà không có await
+Rider cảnh báo **CS1998**: *This async method lacks 'await' operators and will run synchronously* ("hàm async này không chờ gì cả"). Bỏ `async` hoặc thêm `await` cho đúng chỗ.
+
+### 4. Quên chờ, chương trình kết thúc sớm
+Gọi `WorkAsync();` mà không `await` ở cuối code chính → chương trình có thể kết thúc trước khi in `4`.
+
+### 5. await từng việc khi có thể chạy cùng lúc
+Các việc độc lập nhau thì tạo hết Task trước rồi `await Task.WhenAll(...)`, nhanh hơn nhiều.
+
+## Tóm tắt bài học
 ```csharp
 Console.WriteLine("1");
 var t = WorkAsync();
@@ -2530,30 +2679,150 @@ static async Task WorkAsync()
     Console.WriteLine("4");
 }
 ```
-**Đoán trước:** thứ tự 5 con số.
+- `Task` = việc sẽ xong trong tương lai. `Task<string>` = việc sẽ trả về một chuỗi.
+- Hàm có `async` mới dùng được `await`. Tên kết thúc bằng `Async`.
+- `await` = "chờ việc này xong rồi làm tiếp", không khóa cả chương trình.
+- `Task.WhenAll(t1, t2, t3)` chờ nhiều việc **chạy cùng lúc**.
 
-:::reveal Xem kết quả
-```text
-1
-2
-3
-4
-5
-```
-`WorkAsync` chạy ngay tới `await` đầu tiên (in 2), rồi trả quyền về cho code gọi (in 3). Khi `await t`, chương trình chờ nó xong (in 4) mới in 5.
+## Tự kiểm tra
+:::reveal Câu 1. Hàm async trả về một số nguyên thì khai báo kiểu trả về là gì?
+`Task<int>`.
 :::
 
-## Giải thích
-- `Task` = một việc sẽ xong trong tương lai. `Task<string>` = việc sẽ trả về một chuỗi.
-- Hàm có `async` mới dùng được `await` bên trong. Quy ước đặt tên kết thúc bằng `Async`.
-- `await` = "chờ việc này xong rồi làm tiếp", nhưng không khóa cả chương trình.
-- `Task.Delay(ms)` giả lập việc chậm. `Task.WhenAll(t1, t2, t3)` chờ nhiều việc **chạy cùng lúc**.
-- Trong `Program.cs` dùng `await` trực tiếp được ở code chính.
---- LESSON t16b | event — báo cho nơi khác biết "có chuyện xảy ra"
-## Mục tiêu
-Cho một class phát thông báo (event), còn nơi khác tự quyết định làm gì khi nhận được.
+:::reveal Câu 2. Ba việc mất 1s, 2s, 3s. await lần lượt mất bao lâu? Dùng WhenAll mất bao lâu?
+Lần lượt khoảng 6s. `WhenAll` khoảng 3s (bằng việc lâu nhất).
+:::
 
-## Ví dụ
+:::reveal Câu 3. Bỏ dòng await t; ở ví dụ phần 4 (giữ dòng in 5). Có chắc in ra 4 không?
+Không chắc. Code chính in `5` rồi có thể kết thúc trước khi `WorkAsync` kịp in `4`.
+:::
+
+## Thử thay đổi
+1. Đổi `Task.Delay(100)` trong `WorkAsync` thành `Task.Delay(2000)` để thấy chương trình chờ 2 giây trước khi in 4.
+2. Thêm món thứ ba "Trung" 400ms vào `WhenAll`. Tổng thời gian còn khoảng bao nhiêu?
+3. Dùng `System.Diagnostics.Stopwatch` đo thời gian chạy lần lượt và chạy cùng lúc.
+--- LESSON t16b | event — báo cho nơi khác biết "có chuyện xảy ra"
+## Bạn sẽ học được gì
+- **Event** (sự kiện) là gì: một class "phát thông báo", nơi khác "nghe" và tự quyết làm gì.
+- Khai báo event, **đăng ký** nghe bằng `+=`, **hủy** bằng `-=`.
+- Phát event bằng `?.Invoke()`.
+- Event có kèm dữ liệu: mẫu chuẩn `EventHandler<T>`.
+
+:::note Bạn cần biết trước
+`Action` và lambda (Level 14), `?.` (Level 15), class và property (Level 11).
+:::
+
+## 1. Vấn đề: class phải biết quá nhiều
+Một cái cửa thông minh. Khi mở cửa: bật đèn, rung chuông, camera ghi hình. Nếu viết thẳng vào `Door`:
+```csharp
+public void Open()
+{
+    den.Bat();
+    chuong.Reo();
+    camera.Ghi();   // them thiet bi moi lai phai sua Door
+}
+```
+`Door` phải biết hết mọi thiết bị. Thêm thiết bị mới là phải sửa `Door`.
+
+Cách tốt hơn: cửa chỉ cần **hô to** "**Tôi vừa mở!**". Ai quan tâm thì **đăng ký nghe** và tự làm việc của mình.
+
+Ví von: **chuông báo giờ ra chơi**. Nhà trường chỉ bấm chuông. Học sinh nghe thì ra sân, căng-tin nghe thì mở bán, bảo vệ nghe thì mở cổng. Chuông không cần biết ai đang nghe.
+
+## 2. Khai báo và phát event
+```csharp
+class Door
+{
+    public event Action? Opened;       // khai bao su kien
+
+    public void Open()
+    {
+        Console.WriteLine("Cua mo");
+        Opened?.Invoke();              // phat su kien: "toi vua mo!"
+    }
+}
+```
+- `event Action? Opened`: một sự kiện tên `Opened` (đã mở). Kiểu `Action` (Level 14) nghĩa là người nghe là một **hàm không trả về**.
+- Dấu `?` sau `Action`: có thể chưa ai đăng ký (null).
+- `Opened?.Invoke()`: *invoke* = kích hoạt. "**Nếu có người nghe** thì gọi tất cả họ". Dấu `?.` (Level 15) giúp không lỗi khi chưa ai đăng ký.
+
+## 3. Đăng ký nghe bằng +=
+```csharp
+var door = new Door();
+door.Opened += () => Console.WriteLine("Den bat");
+door.Opened += () => Console.WriteLine("Chuong reo");
+door.Open();
+```
+:::reveal Xem kết quả
+```text
+Cua mo
+Den bat
+Chuong reo
+```
+:::
+
+- `+=` đọc là "**thêm** người nghe". Mỗi người nghe là một lambda (hoặc một hàm).
+- Có thể đăng ký **nhiều** người nghe; khi phát, họ được gọi **theo thứ tự đăng ký**.
+- Thêm camera? Chỉ cần thêm một dòng `door.Opened += ...`. Class `Door` **không phải sửa gì**.
+
+:::fig Hình 1. Door phát event Opened; mọi người nghe đã đăng ký đều được gọi
+<svg viewBox="0 0 620 204" role="img" aria-label="Door phát Opened; đèn, chuông và camera đã đăng ký đều được gọi" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t16b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="20" y="60" width="160" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="100" y="86" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Door</text><text x="100" y="110" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Opened?.Invoke()</text><path d="M184 95L336 40" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t16b1)"/><rect x="340" y="20" width="170" height="40" rx="8" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="425" y="45" font-size="13" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >Den bat</text><path d="M184 95L336 94" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t16b1)"/><rect x="340" y="74" width="170" height="40" rx="8" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="1.5" /><text x="425" y="99" font-size="13" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >Chuong reo</text><path d="M184 95L336 148" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t16b1)"/><rect x="340" y="128" width="170" height="40" rx="8" fill="var(--plane)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="425" y="153" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700"  >Camera ghi</text><text x="520" y="130" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >← thêm sau</text><text x="520" y="146" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >chỉ cần +=</text><text x="250" y="190" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="700"  >Door không cần biết ai đang nghe</text></svg>
+:::
+
+## 4. Hủy đăng ký bằng -=
+Muốn hủy, cần **giữ lại** hàm đã đăng ký trong một biến:
+```csharp
+Action den = () => Console.WriteLine("Den bat");
+door.Opened += den;
+door.Opened += () => Console.WriteLine("Chuong reo");
+door.Open();          // Cua mo, Den bat, Chuong reo
+
+door.Opened -= den;   // den khong nghe nua
+door.Open();          // Cua mo, Chuong reo
+```
+Một cửa mới chưa ai đăng ký: `new Door().Open();` chỉ in `Cua mo`, không lỗi (nhờ `?.`).
+
+## 5. Event kèm dữ liệu: EventHandler<T>
+Thường người nghe cần biết **thêm thông tin**: nhiệt độ là mấy, ai vừa đăng nhập… Mẫu chuẩn của .NET là `EventHandler<T>`, với `T` là kiểu dữ liệu gửi kèm:
+```csharp
+var nk = new NhietKe();
+nk.QuaNong += (sender, t) => Console.WriteLine($"Canh bao: {t} do!");
+nk.CapNhat(30);   // (khong in gi)
+nk.CapNhat(37);   // Canh bao: 37 do!
+
+class NhietKe
+{
+    public double NhietDo { get; private set; }
+    public event EventHandler<double>? QuaNong;
+
+    public void CapNhat(double t)
+    {
+        NhietDo = t;
+        if (t > 35)
+            QuaNong?.Invoke(this, t);   // gui kem: ai phat, nhiet do
+    }
+}
+```
+- Người nghe nhận **hai** tham số: `sender` (ai phát, ở đây là cái nhiệt kế) và dữ liệu (`t`, nhiệt độ).
+- Khi phát: `Invoke(this, t)`. `this` là chính object đang phát (Level 11).
+
+:::fig Hình 2. Event kèm dữ liệu: người nghe nhận cả "ai phát" và "dữ liệu"
+<svg viewBox="0 0 620 120" role="img" aria-label="NhietKe phát QuaNong kèm chính nó và nhiệt độ 37; người nghe in cảnh báo" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t16b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="20" y="30" width="200" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="120" y="54" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >NhietKe</text><text x="120" y="80" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >Invoke(this, t)</text><path d="M224 65L334 65" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t16b2)"/><text x="279" y="52" font-size="11.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >sender + 37</text><rect x="338" y="30" width="260" height="70" rx="10" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.5" /><text x="468" y="54" font-size="12.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >(sender, t) =></text><text x="468" y="80" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >"Canh bao: 37 do!"</text></svg>
+:::
+
+## Lỗi hay gặp
+### 1. Phát event từ bên ngoài class
+`door.Opened();` (ở code chính) → **CS0070**: *The event 'Door.Opened' can only appear on the left hand side of += or -= (except when used from within the type 'Door')* ("bên ngoài chỉ được += hoặc -="). Chỉ class `Door` mới được phát. Bên ngoài gọi `door.Open()`.
+
+### 2. Dùng = thay cho +=
+`door.Opened = ...` cũng bị CS0070. Event chỉ cho **thêm** hoặc **bớt** người nghe, không cho gán đè (tránh xóa mất người nghe khác).
+
+### 3. Quên ?. khi phát
+`Opened.Invoke();` khi chưa ai đăng ký → `NullReferenceException`. Luôn viết `Opened?.Invoke()`.
+
+### 4. Hủy bằng lambda viết lại
+`door.Opened -= () => Console.WriteLine("Den bat");` **không** hủy được, vì đó là một lambda **mới**, khác lambda lúc đăng ký. Phải lưu vào biến như phần 4.
+
+## Tóm tắt bài học
 ```csharp
 var door = new Door();
 door.Opened += () => Console.WriteLine("Den bat");
@@ -2570,24 +2839,42 @@ class Door
     }
 }
 ```
-:::reveal Xem kết quả
-```text
-Cua mo
-Den bat
-Chuong reo
-```
-:::
-
-## Giải thích
 - `public event Action? Opened;` khai báo sự kiện. Bên ngoài đăng ký bằng `+=`, hủy bằng `-=`.
 - `Opened?.Invoke()` phát sự kiện; dấu `?` để không lỗi khi chưa ai đăng ký.
-- Mẫu chuẩn của .NET: `EventHandler<T>` với chữ ký `(object? sender, T data)`.
-- Event giúp class không cần biết ai đang lắng nghe — cùng một `Door` có thể nối với đèn, chuông, camera.
---- LESSON t16c | Dự án tổng hợp: quản lý thư viện
-## Mục tiêu
-Ghép mọi thứ đã học thành một chương trình hoàn chỉnh, tự chạy được và lưu được dữ liệu.
+- Mẫu chuẩn của .NET: `EventHandler<T>` với người nghe dạng `(sender, data) => ...`.
+- Event giúp class không cần biết ai đang lắng nghe.
 
-## Bản đồ kiến thức trong dự án
+## Tự kiểm tra
+:::reveal Câu 1. Đăng ký 3 người nghe rồi gọi door.Open() 2 lần. Có tổng cộng bao nhiêu dòng in từ người nghe?
+3 × 2 = 6 dòng (chưa kể 2 dòng "Cua mo").
+:::
+
+:::reveal Câu 2. Muốn event gửi kèm nhiệt độ kiểu double, khai báo thế nào?
+`public event EventHandler<double>? NhietDoDoi;` và phát bằng `NhietDoDoi?.Invoke(this, nhietDo);`.
+:::
+
+:::reveal Câu 3. Vì sao bên ngoài không được gọi door.Opened()?
+Để chỉ chính `Door` quyết định khi nào "cửa mở". Bên ngoài chỉ được đăng ký/hủy nghe.
+:::
+
+## Thử thay đổi
+1. Thêm event `Closed` cho `Door` và method `Close()`, đăng ký người nghe in "Den tat".
+2. Cho `NhietKe` thêm event `QuaLanh` khi nhiệt độ dưới 10.
+3. Tạo class `Timer` đơn giản: vòng lặp đếm 1–5, mỗi lần phát event `Tick` kèm số đếm.
+--- LESSON t16c | Dự án tổng hợp: quản lý thư viện
+## Bạn sẽ học được gì
+- Cách **ghép** mọi thứ đã học thành một chương trình hoàn chỉnh.
+- Cách chia một chương trình lớn thành **các bước nhỏ**, làm tới đâu chạy thử tới đó.
+- Bộ khung chuẩn của chương trình có **menu**: vòng lặp, `switch`, các hàm, lưu file.
+- Cách tự kiểm tra chương trình bằng **3 loại tình huống**.
+
+:::note Bạn cần biết trước
+Gần như mọi thứ từ Level 4 tới Level 14. Bảng ở phần 1 cho biết phần nào dùng kiến thức nào, quên thì mở lại bài đó.
+:::
+
+## 1. Bản đồ kiến thức trong dự án
+Dự án là một chương trình **quản lý thư viện** chạy trong khung Run: xem sách, thêm sách, mượn sách, tìm sách, và nhớ dữ liệu cho lần chạy sau.
+
 | Phần | Kiến thức | Level |
 |---|---|---|
 | Menu lặp đến khi thoát | `while`, `switch` | 5–6 |
@@ -2598,14 +2885,148 @@ Ghép mọi thứ đã học thành một chương trình hoàn chỉnh, tự ch
 | Lưu và nạp | `File`, kiểm tra tồn tại | 13 |
 | Chia nhỏ | hàm `LoadBooks`, `SaveBooks`, `ShowBooks` | 9 |
 
-## Cách làm một chương trình lớn
+:::fig Hình 1. Các phần của chương trình và dữ liệu chảy giữa chúng
+<svg viewBox="0 0 660 212" role="img" aria-label="File thư viện được nạp vào List Book; các chức năng xem, thêm, mượn, tìm làm việc trên List; thoát thì lưu lại" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t16c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="20" y="70" width="130" height="56" rx="8" fill="var(--plane)" stroke="var(--muted)" stroke-width="1.4" /><text x="85" y="94" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >thu-vien.txt</text><text x="85" y="114" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="400"  >file (Level 13)</text><rect x="230" y="60" width="170" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="315" y="86" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >List&lt;Book&gt;</text><text x="315" y="108" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="400"  >dữ liệu trong RAM</text><text x="315" y="124" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="400"  >(Level 10, 11)</text><path d="M152 86L226 86" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t16c1)"/><text x="189" y="76" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Load</text><path d="M226 112L152 112" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t16c1)"/><text x="189" y="130" font-size="11.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Save</text><rect x="470" y="14" width="170" height="34" rx="6" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="555" y="36" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Xem (ToString)</text><path d="M404 98 L466 31" stroke="var(--muted)" stroke-width="1" fill="none" marker-end="url(#mk-t16c1)"/><rect x="470" y="58" width="170" height="34" rx="6" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="555" y="80" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Thêm (Ask)</text><path d="M404 98 L466 75" stroke="var(--muted)" stroke-width="1" fill="none" marker-end="url(#mk-t16c1)"/><rect x="470" y="102" width="170" height="34" rx="6" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="555" y="124" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Mượn (FirstOrDefault)</text><path d="M404 98 L466 119" stroke="var(--muted)" stroke-width="1" fill="none" marker-end="url(#mk-t16c1)"/><rect x="470" y="146" width="170" height="34" rx="6" fill="var(--plane)" stroke="var(--c-teal)" stroke-width="1.4" /><text x="555" y="168" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700"  >Tìm (Where)</text><path d="M404 98 L466 163" stroke="var(--muted)" stroke-width="1" fill="none" marker-end="url(#mk-t16c1)"/><text x="555" y="200" font-size="12" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >menu: while + switch</text></svg>
+:::
+
+## 2. Bộ khung chương trình có menu
+Mọi chương trình kiểu "menu" đều có cùng hình dạng. Dưới đây là bộ khung cho một **danh sách việc cần làm** (không phải thư viện, để bạn tự làm phần thư viện). Hãy đọc kỹ từng phần:
+```csharp
+const string FilePath = "viec.txt";
+List<string> viec = Load();                 // 1. nap du lieu
+
+while (true)                                // 2. vong lap menu
+{
+    Console.WriteLine();
+    Console.WriteLine("1. Xem  2. Them  3. Xoa  0. Thoat");
+    Console.Write("Chon: ");
+    string chon = Console.ReadLine() ?? "";
+    if (chon == "0") break;                 // thoat vong lap
+
+    switch (chon)                           // 3. moi lua chon goi mot ham
+    {
+        case "1": Show(viec); break;
+        case "2": viec.Add(Ask("Viec moi: ")); break;
+        case "3": Console.WriteLine("(chua lam)"); break;
+        default: Console.WriteLine("Lua chon khong hop le"); break;
+    }
+}
+File.WriteAllLines(FilePath, viec);         // 4. luu truoc khi thoat
+Console.WriteLine("Da luu. Tam biet!");
+
+static List<string> Load() =>
+    File.Exists(FilePath) ? File.ReadAllLines(FilePath).ToList() : new List<string>();
+
+static void Show(List<string> viec)
+{
+    if (viec.Count == 0) { Console.WriteLine("Chua co viec nao."); return; }
+    for (int i = 0; i < viec.Count; i++)
+        Console.WriteLine($"{i + 1}. {viec[i]}");
+}
+
+static string Ask(string prompt)            // hoi den khi nhap khac rong
+{
+    while (true)
+    {
+        Console.Write(prompt);
+        string s = (Console.ReadLine() ?? "").Trim();
+        if (s != "") return s;
+        Console.WriteLine("Khong duoc de trong!");
+    }
+}
+```
+Những điểm đáng học:
+- `const string FilePath`: *const* = hằng số, giá trị không bao giờ đổi. Đặt tên file một chỗ, mọi hàm dùng chung.
+- `while (true)` + `break`: lặp **mãi** cho tới khi người dùng chọn `0`.
+- Mỗi `case` chỉ **gọi một hàm**. `switch` ngắn gọn, mỗi chức năng nằm gọn trong hàm của nó.
+- Chức năng chưa làm thì tạm in `(chua lam)`. Chương trình **luôn chạy được**.
+- `Ask(...)`: một hàm nhập dùng lại khắp nơi, tự hỏi lại nếu bỏ trống.
+- Lưu **sau** vòng lặp, tức là lúc thoát.
+
+:::fig Hình 2. Luồng chạy: nạp → vòng lặp menu → lưu khi thoát
+<svg viewBox="0 0 520 230" role="img" aria-label="Chương trình nạp dữ liệu, lặp menu gọi các hàm, chọn 0 thì thoát vòng lặp và lưu" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t16c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="20.0" y="22.0" width="120" height="36" rx="18.0" fill="var(--bg)" stroke="var(--c-teal)" stroke-width="1.8" /><text x="80" y="45" font-size="13" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Load()</text><path d="M80 60L80 90" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t16c2)"/><rect x="20" y="94" width="240" height="50" rx="8" fill="var(--plane)" stroke="var(--accent)" stroke-width="1.5" /><text x="140" y="116" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700"  >in menu, đọc lựa chọn</text><text x="140" y="134" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >switch → gọi hàm</text><path d="M260 120 C330 120 330 60 270 60 C230 60 200 80 200 92" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#mk-t16c2)"/><text x="345" y="86" font-size="12" fill="var(--accent)" text-anchor="start" font-weight="700"  >chọn 1–4: lặp lại</text><path d="M140 146L140 182" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t16c2)"/><text x="150" y="170" font-size="12" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >chọn "0" → break</text><rect x="60.0" y="184.0" width="160" height="36" rx="18.0" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="1.8" /><text x="140" y="207" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Save() + Tạm biệt</text></svg>
+:::
+
+## 3. Từ bộ khung tới thư viện
+Với thư viện, bạn thay `List<string>` bằng `List<Book>`. Class `Book` cần:
+- `Title` (tên sách), `Author` (tác giả): chỉ đọc, gán trong constructor.
+- `IsBorrowed` (đang được mượn): đọc và sửa được.
+- `ToString()` được **override** (Level 12) để in một cuốn sách gọn gàng bằng `Console.WriteLine(book)`.
+
+```csharp
+class Book
+{
+    public string Title { get; }
+    public string Author { get; }
+    public bool IsBorrowed { get; set; }
+    public Book(string title, string author) { Title = title; Author = author; }
+    public override string ToString() => $"{Title} - {Author}";
+}
+```
+Để lưu một `Book` vào file văn bản, ghi mỗi cuốn một dòng dạng `Ten;TacGia;1` (1 là đang mượn, 0 là còn), khi đọc thì `Split(';')`. Hoặc dùng JSON như Level 13, gọn hơn.
+
+Tìm sách theo tên không phân biệt hoa thường (Level 8, 14):
+```csharp
+Book? b = books.FirstOrDefault(x => x.Title.Equals(ten, StringComparison.OrdinalIgnoreCase));
+if (b is null) Console.WriteLine("Khong tim thay sach.");
+```
+
+## 4. Cách làm một chương trình lớn
 1. Viết **khung menu** trước, mỗi lựa chọn chỉ in "chưa làm". Chạy được rồi mới làm tiếp.
-2. Làm từng chức năng một, chạy thử ngay sau mỗi chức năng.
-3. Thử cả trường hợp xấu: lựa chọn ngoài menu, tên sách không có, sách đã được mượn.
+2. Làm **từng chức năng một**, chạy thử ngay sau mỗi chức năng. Đừng viết hết rồi mới chạy: lỗi sẽ chồng lên nhau, rất khó tìm.
+3. Thử cả trường hợp xấu: lựa chọn ngoài menu, tên sách không có, sách đã được mượn, bỏ trống khi nhập.
 4. Cuối cùng mới thêm lưu file; kiểm tra bằng cách thoát rồi chạy lại.
 
-## Cách tự kiểm tra bài cuối
-Với mỗi chức năng, chuẩn bị 3 tình huống: **thành công**, **trường hợp đặc biệt** (đã mượn, chưa mượn), **không tìm thấy**. Chạy đủ cả 3 và đối chiếu với kết quả mẫu.
+:::tip Khi bị kẹt
+Đọc kỹ thông báo lỗi (các bài trước đã dịch những lỗi hay gặp). Nếu chương trình chạy mà kết quả sai, thêm vài dòng `Console.WriteLine` tạm thời để in giá trị biến ở giữa chừng, xem nó sai từ chỗ nào.
+:::
+
+## 5. Cách tự kiểm tra bài cuối
+Với mỗi chức năng, chuẩn bị **3 tình huống**:
+
+| Loại | Ví dụ với chức năng "mượn sách" |
+|---|---|
+| **thành công** | mượn một cuốn đang còn → "Muon thanh cong" |
+| **trường hợp đặc biệt** | mượn một cuốn đã có người mượn → báo đang được mượn |
+| **không tìm thấy** | gõ tên sách không có → "Khong tim thay sach" |
+
+Chạy đủ cả 3 và đối chiếu với kết quả mẫu của bài tập. Sau đó **thoát, chạy lại**, chọn xem sách để chắc chắn dữ liệu đã được lưu.
+
+## Lỗi hay gặp
+### 1. Quên break trong case
+→ **CS0163**: *Control cannot fall through from one case label ('case "1":') to another* (Level 5). Mỗi `case` kết thúc bằng `break;`.
+
+### 2. Dữ liệu không được lưu
+Thoát bằng nút **Stop** đỏ của Rider thay vì chọn `0` → dòng lưu file không chạy. Luôn thoát bằng menu. (Hoặc lưu ngay sau mỗi lần thêm/sửa.)
+
+### 3. Lần chạy đầu bị lỗi đọc file
+Chưa có file mà gọi `File.ReadAllLines` → `FileNotFoundException`. Luôn kiểm tra `File.Exists` như hàm `Load()`.
+
+### 4. Viết hết rồi mới chạy
+Hàng chục lỗi đỏ cùng lúc. Quay lại cách làm ở phần 4: từng bước nhỏ.
+
+## Tóm tắt bài học
+- Chương trình menu = **nạp dữ liệu** → **`while (true)` + `switch`** gọi các hàm → **lưu khi thoát**.
+- Mỗi chức năng một hàm; hàm `Ask` dùng chung để nhập an toàn.
+- Làm từng bước, chạy thử liên tục, kiểm tra 3 loại tình huống.
+
+## Tự kiểm tra
+:::reveal Câu 1. Vì sao nên viết khung menu với các chức năng "(chua lam)" trước?
+Để chương trình luôn chạy được; mỗi lần thêm một chức năng chỉ cần kiểm tra phần mới.
+:::
+
+:::reveal Câu 2. Nếu muốn dữ liệu không mất khi chương trình bị tắt ngang, nên lưu lúc nào?
+Lưu ngay sau mỗi thao tác thêm/sửa/xóa, thay vì chỉ lưu lúc thoát.
+:::
+
+:::reveal Câu 3. Kể 3 tình huống để kiểm tra chức năng "trả sách".
+Trả một cuốn đang được mượn (thành công); trả một cuốn chưa ai mượn (đặc biệt); trả một cuốn không có trong thư viện (không tìm thấy).
+:::
+
+## Thử thay đổi
+1. Chép bộ khung danh sách việc vào Rider, chạy thử, rồi tự làm chức năng `3. Xoa` (hỏi số thứ tự, dùng `RemoveAt`).
+2. Thêm chức năng `4. Tim` dùng LINQ `Where` + `Contains`.
+3. Bắt tay làm bài tập dự án thư viện của level này, theo đúng 4 bước ở phần 4.
 --- EX 16.1 | code | t16a | Pha cà phê bất đồng bộ | 2 | g
 TASK:
 Viết hai hàm `async`: `BoilWaterAsync()` chờ 300 ms rồi trả `Nuoc da soi`, `BrewAsync()` chờ 200 ms rồi trả `Da pha xong`. Code chính lần lượt `await` từng hàm và in kết quả.
