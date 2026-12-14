@@ -145,51 +145,70 @@ Chú thích có hai công dụng:
 - **Tắt tạm** một dòng code mà không cần xóa. Trong Rider, đặt con trỏ vào dòng đó rồi bấm **Ctrl + /** để bật hoặc tắt chú thích nhanh.
 
 ## Lỗi hay gặp
-Rider gạch chân **đỏ** dưới chỗ sai, và chương trình **không chạy được** cho tới khi bạn sửa xong. Rê chuột lên chỗ gạch đỏ để đọc thông báo. Thông báo bằng tiếng Anh, phần dưới đây dịch giúp bạn những lỗi hay gặp nhất.
+Rider gạch chân **đỏ** dưới chỗ sai, và chương trình **không chạy được** cho tới khi bạn sửa xong. Rê chuột lên chỗ gạch đỏ để đọc thông báo. Thông báo bằng tiếng Anh, phần dưới đây dịch giúp bạn những lỗi hay gặp nhất. Mỗi lỗi có một khung so sánh: **kéo thanh ở giữa** qua lại để xem bản sai (bên trái) và bản đã sửa (bên phải).
 
 ### 1. Quên dấu `;` ở cuối
-```csharp
-Console.WriteLine("Xin chao")     // sai: thieu ;
-Console.WriteLine("Xin chao");    // dung
-```
+:::doi Quên dấu ; ở cuối lệnh
+Console.WriteLine("Xin chao")[[ ]]
+LOI: ; expected
+---
+Console.WriteLine("Xin chao")[[;]]
+KQ: Xin chao
+:::
 Rider báo: `; expected`, nghĩa là "đáng lẽ phải có dấu `;` ở đây".
 
 ### 2. Viết sai chữ hoa, chữ thường
 C# **phân biệt chữ hoa và chữ thường**. Với máy, `console` và `Console` là hai tên khác nhau.
-```csharp
-console.WriteLine("Xin chao");    // sai: c viet thuong
-Console.writeline("Xin chao");    // sai: w va l viet thuong
-Console.WriteLine("Xin chao");    // dung
-```
+:::doi console viết thường
+[[console]].WriteLine("Xin chao");
+LOI: The name 'console' does not exist in the current context
+---
+[[Console]].WriteLine("Xin chao");
+KQ: Xin chao
+:::
 - `console` viết thường, Rider báo: `The name 'console' does not exist in the current context`, nghĩa là "không có cái tên nào là 'console' cả".
-- `writeline` viết thường, Rider báo: `'Console' does not contain a definition for 'writeline'`, nghĩa là "Console không có lệnh nào tên 'writeline'".
+- `writeline` viết thường (ví dụ `Console.writeline(...)`), Rider báo: `'Console' does not contain a definition for 'writeline'`, nghĩa là "Console không có lệnh nào tên 'writeline'".
 
 Chữ **bên trong** nháy kép thì hoa hay thường đều được, máy in đúng như bạn viết.
 
 ### 3. Thiếu dấu nháy đóng
-```csharp
-Console.WriteLine("Xin chao);     // sai: thieu " truoc dau )
-Console.WriteLine("Xin chao");    // dung
-```
-Rider báo: `Newline in constant`, nghĩa là "chữ trong nháy bị kéo tới hết dòng mà chưa thấy nháy đóng". Lỗi này thường kéo theo vài lỗi khác cùng lúc. Sửa xong dấu nháy thì các lỗi kia cũng tự hết.
+:::doi Thiếu dấu nháy đóng
+Console.WriteLine("Xin chao[[);]]
+LOI: Newline in constant
+---
+Console.WriteLine("Xin chao[["]]);
+KQ: Xin chao
+:::
+Rider báo: `Newline in constant`, nghĩa là "chữ trong nháy bị kéo tới hết dòng mà chưa thấy nháy đóng". Lỗi này thường kéo theo vài lỗi khác cùng lúc (như `; expected`, `) expected`). Sửa xong dấu nháy thì các lỗi kia cũng tự hết.
 
 ### 4. Quên dấu nháy kép
-```csharp
-Console.WriteLine(Xin chao);      // sai: chu khong co nhay
-```
-Không có nháy kép, máy tưởng `Xin` và `chao` là tên của thứ gì đó trong code, nên báo lỗi. Chữ muốn in ra phải nằm trong `" "`.
+:::doi Chữ không nằm trong nháy kép
+Console.WriteLine([[Xin chao]]);
+LOI: Syntax error, ',' expected
+---
+Console.WriteLine([["Xin chao"]]);
+KQ: Xin chao
+:::
+Không có nháy kép, máy tưởng `Xin` và `chao` là tên của thứ gì đó trong code, nên báo lỗi (thường là `Syntax error, ',' expected`). Chữ muốn in ra phải nằm trong `" "`.
 
 ### 5. Dấu nháy cong (khi sao chép từ Word, Zalo, Messenger)
-```csharp
-Console.WriteLine(“Xin chao”);    // sai: nhay cong
-Console.WriteLine("Xin chao");    // dung: nhay thang
-```
+:::doi Nháy cong và nháy thẳng
+Console.WriteLine([[“]]Xin chao[[”]]);
+LOI: Unexpected character '“'
+---
+Console.WriteLine([["]]Xin chao[["]]);
+KQ: Xin chao
+:::
 Nhìn rất giống nhau, nhưng `“ ”` là dấu nháy **cong** của văn bản thường, còn code cần dấu nháy **thẳng** `" "`. Rider báo: `Unexpected character '“'`, nghĩa là "gặp một ký tự lạ". Cách sửa: xóa hai dấu nháy đó và tự gõ lại bằng bàn phím.
 
 ### 6. Thiếu dấu đóng ngoặc
-```csharp
-Console.WriteLine("Xin chao";     // sai: thieu )
-```
+:::doi Thiếu dấu đóng ngoặc
+Console.WriteLine("Xin chao"[[;]]
+LOI: ) expected
+---
+Console.WriteLine("Xin chao"[[)]];
+KQ: Xin chao
+:::
 Rider báo: `) expected`, nghĩa là "đáng lẽ phải có dấu `)` ở đây".
 
 :::key Mẹo kiểm tra khi Rider báo đỏ

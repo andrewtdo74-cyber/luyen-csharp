@@ -83,16 +83,48 @@ Trong chuỗi có `@`, `\n` chỉ là hai ký tự `\` và `n` bình thường. 
 :::
 
 ## Lỗi hay gặp
+Kéo thanh ở giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Dấu nháy bên trong chuỗi không có `\`
+:::doi Nháy kép bên trong chuỗi
+Console.WriteLine("Anh ay noi [["]]Hello[["]]");
+LOI: Syntax error, ',' expected
+---
+Console.WriteLine("Anh ay noi [[\"]]Hello[[\"]]");
+KQ: Anh ay noi "Hello"
+:::
 `Console.WriteLine("Anh ay noi "Hello"");` → Rider gạch đỏ (thường báo `Syntax error, ',' expected`). Sửa: `\"Hello\"`.
 
 ### 2. Một dấu `\` đứng trước chữ không đặc biệt
+:::doi Dấu \ trong đường dẫn
+Console.WriteLine("C:[[\U]]sers\Andrew");
+LOI: Unrecognized escape sequence
+---
+Console.WriteLine([[@]]"C:\Users\Andrew");
+KQ: C:\Users\Andrew
+:::
 `Console.WriteLine("C:\Users\Andrew");` → Rider báo `Unrecognized escape sequence` ("ký tự thoát không hợp lệ"), vì `\U` không phải ký tự đặc biệt nào. Sửa: `\\` hoặc dùng `@`.
 
 ### 3. Chạy được nhưng kết quả lạ
+:::doi \n và \t tình cờ là ký tự đặc biệt
+Console.WriteLine("D:[[\n]]ew[[\t]]ai lieu");
+KQ: D:
+KQ: ew	ai lieu
+---
+Console.WriteLine([[@]]"D:\new\tai lieu");
+KQ: D:\new\tai lieu
+:::
 `"D:\new\tai lieu"` không báo lỗi, nhưng in ra hai dòng lộn xộn (Hình 3), vì `\n` và `\t` tình cờ là ký tự đặc biệt thật. Thấy đường dẫn in ra bị mất chữ hoặc xuống dòng bất thường, hãy kiểm tra dấu `\`.
 
 ### 4. Gõ nhầm dấu `/` thay vì `\`
+:::doi Gạch xuôi / và gạch ngược \
+Console.Write("Dong 1[[/n]]Dong 2");
+KQ: Dong 1/nDong 2
+---
+Console.Write("Dong 1[[\n]]Dong 2");
+KQ: Dong 1
+KQ: Dong 2
+:::
 `/n` không phải xuống dòng. Máy in đúng hai ký tự `/n`. Ký tự đặc biệt luôn dùng gạch **ngược** `\` (phím trên Enter).
 
 ## Tóm tắt bài học

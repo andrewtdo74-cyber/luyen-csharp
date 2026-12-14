@@ -263,6 +263,35 @@ function inline(s) {
 }
 function cells(row) { return row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|')); }
 const CALLOUT = { note: 'Ghi nhớ', warn: 'Cẩn thận', key: 'Quan trọng' }; // khoi luon mo (khong gap)
+/* Khung keo so sanh ":::doi Chu thich" — cac dong truoc '---' la ben Sai, sau '---' la ben Dung.
+   Dong 'NHAN: Truoc | Sau' doi nhan; 'LOI: ...' (do, khong chay), 'VANG: ...' (canh bao vang), 'KQ: ...' (ket qua chay, nhieu dong KQ = nhieu dong in ra);
+   con lai la code C#, phan boc [[...]] duoc gach do (ben Sai) hoac to xanh (ben Dung). */
+function doiHTML(lines, cap) {
+  let lab = ['Sai', 'Đúng']; const sides = [[], []]; let k = 0;
+  for (const l of lines) { let m;
+    if (l.trim() === '---') { k = 1; continue; }
+    if ((m = l.match(/^NHAN:\s*(.*?)\s*\|\s*(.*)$/))) { lab = [m[1], m[2]]; continue; }
+    sides[k].push(l); }
+  const codeLine = (l, cls) => l.split(/\[\[|\]\]/).map((seg, j) => j % 2 ? `<mark class="${cls}">${hl(seg, 'csharp')}</mark>` : hl(seg, 'csharp')).join('');
+  const side = (L, i) => {
+    const code = [], loi = [], vang = [], kq = [];
+    for (const l of L) { let m;
+      if ((m = l.match(/^LOI:\s?(.*)$/))) loi.push(m[1]); else if ((m = l.match(/^VANG:\s?(.*)$/))) vang.push(m[1]);
+      else if ((m = l.match(/^KQ:\s?(.*)$/))) kq.push(m[1]); else code.push(l); }
+    while (code.length && !code[code.length - 1].trim()) code.pop();
+    const cls = i ? 'fix' : 'bug';
+    return `<div class="doi-s doi-${i ? 'b' : 'a'}"><span class="doi-tag">${i ? '✓' : '✗'} ${esc(lab[i])}</span>`
+      + `<pre class="doi-code"><code>${code.map(l => codeLine(l, cls)).join('\n')}</code></pre>`
+      + loi.map(t => `<div class="doi-msg bad"><b>Rider báo lỗi</b><code>${esc(t)}</code><small>Chương trình không chạy được</small></div>`).join('')
+      + vang.map(t => `<div class="doi-msg warn"><b>Rider cảnh báo (gạch vàng)</b><code>${esc(t)}</code></div>`).join('')
+      + (kq.length ? `<div class="doi-msg out"><b>Kết quả chạy</b><pre>${kq.map(esc).join('\n')}</pre></div>` : '')
+      + `</div>`;
+  };
+  return `<figure class="doi" style="--p:50%"><div class="doi-box">${side(sides[0], 0)}${side(sides[1], 1)}`
+    + `<div class="doi-bar" aria-hidden="true"><span>&#8249;&#8250;</span></div>`
+    + `<input type="range" class="doi-r" min="4" max="96" value="50" aria-label="Kéo sang trái để xem bản ${esc(lab[1])}, sang phải để xem bản ${esc(lab[0])}"></div>`
+    + `<figcaption>${cap ? inline(cap) + ' · ' : ''}Kéo thanh giữa qua lại để so sánh</figcaption></figure>`;
+}
 function md(src) {
   const L = (src || '').split('\n'); const out = []; let i = 0;
   while (i < L.length) {
@@ -270,6 +299,7 @@ function md(src) {
     if (/^```/.test(l)) { const lang = l.slice(3).trim(); const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push(codeBlock(b.join('\n'), lang)); continue; }
     if ((m = l.match(/^:::(\w+)\s*(.*)$/))) { const b = []; i++; while (i < L.length && L[i].trim() !== ':::') b.push(L[i++]); i++;
       if (m[1] === 'fig') { out.push(`<figure class="fig">${b.join('\n')}${m[2] ? `<figcaption>${inline(m[2])}</figcaption>` : ''}</figure>`); continue; } // hinh SVG viet san trong content
+      if (m[1] === 'doi') { out.push(doiHTML(b, m[2])); continue; } // khung keo so sanh Sai / Dung
       if (CALLOUT[m[1]]) { out.push(`<div class="call ${m[1]}"><b class="call-t">${inline(m[2] || CALLOUT[m[1]])}</b>${md(b.join('\n'))}</div>`); continue; }
       out.push(`<details class="${esc(m[1])}"><summary>${inline(m[2])}</summary><div>${md(b.join('\n'))}</div></details>`); continue; }
     if ((m = l.match(/^(#{2,3})\s+(.*)/))) { const h = m[1].length; out.push(`<h${h}>${inline(m[2])}</h${h}>`); i++; continue; }
@@ -1033,6 +1063,7 @@ document.addEventListener('input', ev => {
   if (W && t.dataset.note) { const st = exS(W.id); (st.note ||= {})[t.dataset.note] = t.value; save(); }
   if (t.dataset.tcode) { const a = testStatus().attempt; a.codeText[t.dataset.tcode] = t.value; save(); }
   if (t.id === 'set-name') { S.settings.name = t.value; save(); }
+  if (t.classList.contains('doi-r')) t.closest('.doi').style.setProperty('--p', t.value + '%');
 });
 document.addEventListener('change', async ev => {
   const t = ev.target;

@@ -81,16 +81,54 @@ Nếu lệnh in cuối cùng của chương trình là `Write`, dòng chữ cu�
 :::
 
 ## Lỗi hay gặp
+Ba lỗi đầu **không** làm Rider báo đỏ: chương trình vẫn chạy, chỉ có kết quả không như ý. Kéo thanh ở giữa mỗi khung để so kết quả của bản sai và bản đã sửa.
+
 ### 1. Hai từ dính nhau
+:::doi Thiếu dấu cách bên trong nháy kép
+Console.Write("Xin[[]]");
+Console.WriteLine("chao");
+KQ: Xinchao
+---
+Console.Write("Xin[[ ]]");
+Console.WriteLine("chao");
+KQ: Xin chao
+:::
 `Xinchao` thay vì `Xin chao` → thiếu dấu cách **bên trong** nháy kép. Thêm dấu cách vào cuối `"Xin "`.
 
 ### 2. Một chữ rơi xuống dòng sau
+:::doi WriteLine ngay trước chữ chao
+Console.[[WriteLine]]("Xin ");
+Console.WriteLine("chao");
+KQ: Xin
+KQ: chao
+---
+Console.[[Write]]("Xin ");
+Console.WriteLine("chao");
+KQ: Xin chao
+:::
 Muốn `Xin chao` cùng dòng mà lại ra hai dòng → lệnh **ngay trước** chữ `chao` đang là `WriteLine`. Đổi nó thành `Write`.
 
 ### 3. Hai dòng bị dính thành một
+:::doi Write ở dòng đầu
+Console.[[Write]]("Dong 1");
+Console.WriteLine("Dong 2");
+KQ: Dong 1Dong 2
+---
+Console.[[WriteLine]]("Dong 1");
+Console.WriteLine("Dong 2");
+KQ: Dong 1
+KQ: Dong 2
+:::
 Muốn hai dòng mà lại thành một dòng → lệnh trước đang là `Write`. Đổi thành `WriteLine`.
 
 ### 4. Viết sai tên lệnh
+:::doi Writeline viết sai chữ hoa
+Console.[[Writeline]]("Xin chao");
+LOI: 'Console' does not contain a definition for 'Writeline'
+---
+Console.[[WriteLine]]("Xin chao");
+KQ: Xin chao
+:::
 `Console.write(...)` hoặc `Console.Writeline(...)` → Rider gạch đỏ, báo `'Console' does not contain a definition for ...` ("Console không có lệnh nào tên như vậy"). Viết đúng chữ hoa: `Write`, `WriteLine`.
 
 :::key Mẹo kiểm tra

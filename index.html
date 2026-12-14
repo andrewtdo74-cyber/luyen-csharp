@@ -285,6 +285,32 @@ td.num{text-align:right;white-space:nowrap}
 .md details>div{padding:0 14px 12px}
 .md details.stuck>summary::before{content:"Tôi đang kẹt · ";color:var(--warn)}
 .md details.tip>summary::before{content:"Mẹo · ";color:var(--muted)}
+/* khung keo so sanh Sai / Dung (:::doi) */
+.md .doi{margin:16px 0}
+.doi-box{position:relative;display:grid;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;user-select:none;-webkit-user-select:none}
+.doi-s{grid-area:1/1;padding:38px 16px 14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.doi-a{background:color-mix(in srgb,var(--bad) 6%,var(--code-bg))}
+.doi-b{background:color-mix(in srgb,var(--ok) 7%,var(--code-bg));clip-path:inset(0 0 0 var(--p))}
+.doi-tag{position:absolute;top:10px;font:700 12.5px var(--mono);padding:3px 9px;border-radius:99px;letter-spacing:.02em}
+.doi-a .doi-tag{left:10px;color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.doi-b .doi-tag{right:10px;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.doi-code{margin:0;font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.doi mark{background:none;color:inherit;padding:0 1px;border-radius:3px}
+.doi mark.bug{text-decoration:underline wavy var(--bad);text-decoration-thickness:1.5px;text-underline-offset:4px;background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.doi mark.fix{background:color-mix(in srgb,var(--ok) 22%,transparent);outline:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.doi-msg{border-radius:8px;padding:8px 12px;font-size:13.5px;border-left:3px solid;background:var(--bg)}
+.doi-msg b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.doi-msg code{font:13.5px var(--mono);overflow-wrap:anywhere}.doi-msg small{display:block;color:var(--muted);margin-top:2px}
+.doi-msg pre{margin:0;font:13.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.doi-msg.bad{border-color:var(--bad)}.doi-msg.bad b{color:var(--bad)}
+.doi-msg.warn{border-color:var(--warn)}.doi-msg.warn b{color:var(--warn)}
+.doi-msg.out{border-color:var(--ink)}.doi-msg.out b{color:var(--muted)}
+.doi-bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--accent);pointer-events:none}
+.doi-bar span{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 18px/1 system-ui;box-shadow:0 2px 8px rgb(0 0 0/.25)}
+.doi-r{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.doi-r::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:40px}.doi-r::-moz-range-thumb{width:2px;height:40px;border:0}
+.doi-box:has(.doi-r:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.doi figcaption{margin-top:6px;font-size:13.5px;color:var(--muted);text-align:center}
 .cb{position:relative;margin:12px 0}
 .cb pre{background:var(--code-bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:0;font-size:14px;line-height:1.55;tab-size:4}
 .cb .cp{position:absolute;top:6px;right:6px;font-size:12.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);min-height:32px}
