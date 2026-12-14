@@ -133,30 +133,88 @@ int k = Array.IndexOf(nums, 4);   // -1 (khong co so 4)
 - `Array.IndexOf` trả về chỉ số tìm thấy **đầu tiên**, hoặc `-1` nếu không có.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Vượt chỉ số
-```csharp
+:::doi Vòng lặp chạy tới i <= Length
 int[] nums = { 5, 8, 7, 9 };
-Console.WriteLine(nums[4]);
-```
+for (int i = 0; i [[<=]] nums.Length; i++)
+{
+    Console.WriteLine(nums[i]);
+}
+KQ: 5
+KQ: 8
+KQ: 7
+KQ: 9
+NGOAILE: IndexOutOfRangeException: Index was outside the bounds of the array.
+---
+int[] nums = { 5, 8, 7, 9 };
+for (int i = 0; i [[<]] nums.Length; i++)
+{
+    Console.WriteLine(nums[i]);
+}
+KQ: 5
+KQ: 8
+KQ: 7
+KQ: 9
+:::
 Rider **không** báo đỏ, nhưng khi chạy chương trình dừng với:
-```text
-Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
-```
 Dịch: "Chỉ số nằm ngoài phạm vi mảng". Mảng 4 ngăn chỉ có ngăn 0 tới 3. Lỗi này hay xảy ra khi viết `i <= nums.Length` thay vì `i < nums.Length`.
 
 ### 2. In mảng bằng WriteLine trực tiếp
-```csharp
-Console.WriteLine(nums);
-```
+:::doi In thẳng cả mảng
+int[] nums = { 5, 8, 7, 9 };
+Console.WriteLine([[nums]]);
+KQ: System.Int32[]
+---
+int[] nums = { 5, 8, 7, 9 };
+Console.WriteLine([[string.Join(" ", nums)]]);
+KQ: 5 8 7 9
+:::
 In ra `System.Int32[]` chứ không phải các số. `WriteLine` không tự liệt kê mảng. Dùng `string.Join(" ", nums)` hoặc vòng lặp.
 
 ### 3. Tạo mảng bằng new mà quên số ngăn
+:::doi new mà không có số ngăn
+int[] a = new int⟦[]⟧;
+Console.WriteLine(a.Length);
+LOI: Array creation must have array size or array initializer
+---
+int[] a = new int⟦[5]⟧;
+Console.WriteLine(a.Length);
+KQ: 5
+:::
 `int[] a = new int[];` → lỗi **CS1586**: *Array creation must have array size or array initializer* ("Tạo mảng phải có kích thước hoặc danh sách giá trị"). Viết `new int[5]`.
 
 ### 4. Gán biến trong foreach
+:::doi Gán biến của foreach
+int[] nums = { 1, 2, 3 };
+foreach (int x in nums)
+{
+    [[x = 0;]]
+}
+Console.WriteLine(string.Join(" ", nums));
+LOI: Cannot assign to 'x' because it is a 'foreach iteration variable'
+---
+int[] nums = { 1, 2, 3 };
+[[for (int i = 0; i < nums.Length; i++)]]
+{
+    [[nums⟧⟦[i] = 0;]]
+}
+Console.WriteLine(string.Join(" ", nums));
+KQ: 0 0 0
+:::
 `foreach (int x in nums) x = 0;` → lỗi **CS1656**: *Cannot assign to 'x' because it is a 'foreach iteration variable'* ("Không gán được cho x vì nó là biến duyệt của foreach"). Dùng `for`.
 
 ### 5. Viết Length()
+:::doi Length có ngoặc ()
+int[] nums = { 5, 8, 7, 9 };
+Console.WriteLine(nums.Length[[()]]);
+LOI: Non-invocable member 'Array.Length' cannot be used like a method.
+---
+int[] nums = { 5, 8, 7, 9 };
+Console.WriteLine(nums.Length);
+KQ: 4
+:::
 `nums.Length()` → lỗi. `Length` không có ngoặc.
 
 ## Tóm tắt bài học

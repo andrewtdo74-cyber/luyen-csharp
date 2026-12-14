@@ -119,26 +119,69 @@ bool giong = string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 *ignore case* = bỏ qua hoa thường. Cách đơn giản hơn: `a.ToLower() == b.ToLower()`.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Gọi phương thức mà không gán lại
+:::doi Trim() mà không gán lại
+string ten = "   An   ";
+[[ten.Trim();]]
+Console.WriteLine($"({ten})");
+KQ: (   An   )
+---
+string ten = "   An   ";
+[[ten = ]]ten.Trim();
+Console.WriteLine($"({ten})");
+KQ: (An)
+:::
 `ten.Trim();` rồi in `ten` → vẫn còn khoảng trắng. Phải viết `ten = ten.Trim();`.
 
 ### 2. Sửa một ký tự bằng s[0] = ...
-```csharp
-s[0] = 'X';
-```
+:::doi Sửa một ký tự của chuỗi
+string s = "abc";
+[[s⟧⟦[0] = 'X';]]
+Console.WriteLine(s);
+LOI: Property or indexer 'string.this[int]' cannot be assigned to -- it is read only
+---
+string s = "abc";
+[[s = "X" + s.Substring(1);]]
+Console.WriteLine(s);
+KQ: Xbc
+:::
 Rider báo **CS0200**: *Property or indexer 'string.this[int]' cannot be assigned to — it is read only* ("chỉ đọc, không gán được"). Chuỗi bất biến. Muốn đổi, tạo chuỗi mới, ví dụ `s = "X" + s.Substring(1);`.
 
 ### 3. Substring vượt quá độ dài
+:::doi Substring lấy quá độ dài
+Console.WriteLine("abc".Substring(1, [[5]]));
+NGOAILE: ArgumentOutOfRangeException: Index and length must refer to a location within the string.
+---
+Console.WriteLine("abc".Substring(1, [[2]]));
+KQ: bc
+:::
 `"abc".Substring(1, 5)` → khi chạy báo:
-```text
-System.ArgumentOutOfRangeException: Index and length must refer to a location within the string.
-```
 Dịch: "Vị trí và độ dài phải nằm trong chuỗi". Từ vị trí 1 chỉ còn 2 ký tự, không lấy được 5.
 
 ### 4. Nhầm nháy đơn và nháy kép
+:::doi char dùng nháy kép
+char c = [["a"]];
+Console.WriteLine(c);
+LOI: Cannot implicitly convert type 'string' to 'char'
+---
+char c = [['a']];
+Console.WriteLine(c);
+KQ: a
+:::
 `char c = "a";` → **CS0029**: *Cannot implicitly convert type 'string' to 'char'*. Một ký tự `char` dùng `'a'`, chuỗi dùng `"a"`.
 
 ### 5. Quên ngoặc ()
+:::doi Quên () sau ToUpper
+string s = "abc";
+Console.WriteLine(s.ToUpper[[ ]]);
+LOI: Argument 1: cannot convert from 'method group' to 'bool'
+---
+string s = "abc";
+Console.WriteLine(s.ToUpper[[()]]);
+KQ: ABC
+:::
 `s.ToUpper` không có `()` thì chưa "bấm nút", Rider báo lỗi. Riêng `Length` **không** có ngoặc.
 
 ## Tóm tắt bài học

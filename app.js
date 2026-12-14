@@ -265,7 +265,7 @@ function cells(row) { return row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|
 const CALLOUT = { note: 'Ghi nhớ', warn: 'Cẩn thận', key: 'Quan trọng' }; // khoi luon mo (khong gap)
 /* Khung keo so sanh ":::doi Chu thich" — cac dong truoc '---' la ben Sai, sau '---' la ben Dung.
    Dong 'NHAN: Truoc | Sau' doi nhan; dong '@@...' chi dung khi chay thu; 'NGOAILE: ...' loi khi chay (exception); 'LOI: ...' (do, khong chay), 'VANG: ...' (canh bao vang), 'KQ: ...' (ket qua chay, nhieu dong KQ = nhieu dong in ra);
-   con lai la code C#, phan boc [[...]] duoc gach do (ben Sai) hoac to xanh (ben Dung). */
+   con lai la code C#, phan boc [[...]] (hoac ⟦...⟧ khi code co dau ngoac vuong) duoc gach do (ben Sai) hoac to xanh (ben Dung). */
 function doiHTML(lines, cap) {
   let lab = ['Sai', 'Đúng']; const sides = [[], []]; let k = 0;
   for (const l of lines) { let m;
@@ -273,7 +273,7 @@ function doiHTML(lines, cap) {
     if ((m = l.match(/^NHAN:\s*(.*?)\s*\|\s*(.*)$/))) { lab = [m[1], m[2]]; continue; }
     if (/^@@/.test(l)) continue; // dong chi de chay thu (tools/verify_doi.py), khong hien
     sides[k].push(l); }
-  const codeLine = (l, cls) => l.split(/\[\[|\]\]/).map((seg, j) => j % 2 ? `<mark class="${cls}">${hl(seg, 'csharp')}</mark>` : hl(seg, 'csharp')).join('');
+  const codeLine = (l, cls) => l.split(/\[\[|\]\]|⟦|⟧/).map((seg, j) => j % 2 ? `<mark class="${cls}">${hl(seg, 'csharp')}</mark>` : hl(seg, 'csharp')).join('');
   const side = (L, i) => {
     const code = [], loi = [], vang = [], kq = [], nl = [];
     for (const l of L) { let m;

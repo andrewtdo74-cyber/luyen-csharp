@@ -4,7 +4,7 @@
 Moi ben (Sai / Dung) duoc bien dich rieng:
   - dong code (bo dau [[ ]]) + dong '@@ ...' (dat TRUOC code, khong hien tren web) + dong '@@> ...' (dat SAU code, vd khai bao class)
   - '@@IN: ...' : mot dong nhap tu ban phim (stdin)
-  - '@@LAP'     : chuong trinh chay mai khong dung; KQ chi so phan dau (dong '...' bo qua)
+  - '@@LAP'     : chuong trinh chay mai khong dung; KQ chi so phan dau. Dong KQ bat dau bang '...' chi de hien, khong so
 Kiem tra: LOI: phai nam trong loi bien dich; khong co LOI thi phai bien dich duoc;
 VANG: phai nam trong canh bao; KQ: dung tung dong ket qua; NGOAILE: phai co trong thong bao loi khi chay.
 Ket qua chay theo vung Viet Nam (vi-VN) giong may Andrew: 3.5 in ra 3,5.
@@ -45,7 +45,7 @@ def parse(side):
         if l.strip() == "@@LAP": d["lap"] = True; continue
         if l.startswith("@@>"): d["post"].append(l[3:].removeprefix(" ")); continue
         if l.startswith("@@"): d["pre"].append(l[2:].removeprefix(" ")); continue
-        d["code"].append(l.replace("[[", "").replace("]]", ""))
+        d["code"].append(l.replace("[[", "").replace("]]", "").replace("⟦", "").replace("⟧", ""))
     return d
 
 
@@ -54,8 +54,8 @@ def check(job):
     src = "\n".join(d["pre"] + d["code"] + d["post"]) + "\n"
     open(os.path.join(wd, "Program.cs"), "w", encoding="utf-8").write(src)
     r = subprocess.run(["dotnet", "build", "-nologo", "-v", "q", "-clp:NoSummary"], cwd=wd, capture_output=True, text=True)
-    errs = sorted(set(re.findall(r"error (CS\d+: [^\[]+?)\s*\[", r.stdout)))
-    warns = sorted(set(re.findall(r"warning (CS\d+: [^\[]+?)\s*\[", r.stdout)))
+    errs = sorted(set(re.findall(r"error (CS\d+: .+?) \[/", r.stdout)))
+    warns = sorted(set(re.findall(r"warning (CS\d+: .+?) \[/", r.stdout)))
     bad = []
     tag = f"{lid} «{cap}» ben {'Sai' if idx == 0 else 'Dung'}"
     if d["loi"]:
@@ -65,18 +65,25 @@ def check(job):
     if errs: return tag, [f"khong bien dich duoc: {errs}"]
     for t in d["vang"]:
         if not any(t in w for w in warns): bad.append(f"thieu canh bao '{t}', co: {warns}")
+    want = [x.rstrip() for x in d["kq"] if not x.startswith("...")]
+    if d["lap"]:  # doc du so dong can so roi dung chuong trinh
+        p = subprocess.Popen(["dotnet", os.path.join(wd, "bin/Debug/net8.0/p.dll")], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                             stderr=subprocess.DEVNULL, text=True, env=ENV)
+        p.stdin.write("\n".join(d["inp"]) + "\n"); p.stdin.flush()
+        got = [p.stdout.readline().rstrip() for _ in want]
+        try: p.wait(timeout=3); bad.append("mong doi chay mai nhung da dung")
+        except subprocess.TimeoutExpired: p.kill()
+        if got != want: bad.append(f"KQ khac:\n   mong doi {want}\n   thuc te  {got}")
+        return tag, bad
     try:
         p = subprocess.run(["dotnet", os.path.join(wd, "bin/Debug/net8.0/p.dll")], input="\n".join(d["inp"]) + "\n",
                            capture_output=True, text=True, timeout=4, env=ENV)
         out, err, timed = p.stdout, p.stderr, False
     except subprocess.TimeoutExpired as e:
         out = (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""); err = ""; timed = True
-    if d["lap"] != timed: bad.append("mong doi chay mai" if d["lap"] else "chay qua lau")
+    if timed: bad.append("chay qua lau")
     got = [x.rstrip() for x in out.rstrip("\n").split("\n")] if out.strip() else []
-    want = [x.rstrip() for x in d["kq"]]
-    if d["lap"]:
-        want = [w for w in want if w != "..."]; got = got[:len(want)]
-    if d["kq"] and got != want: bad.append(f"KQ khac:\n   mong doi {want}\n   thuc te  {got}")
+    if got != want: bad.append(f"KQ khac:\n   mong doi {want}\n   thuc te  {got}")
     for t in d["nl"]:
         if t not in err: bad.append(f"thieu ngoai le '{t}', stderr: {err[:200]}")
     if not d["nl"] and err.strip() and not timed: bad.append(f"loi khi chay: {err[:200]}")

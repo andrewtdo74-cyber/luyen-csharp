@@ -114,16 +114,99 @@ Console.WriteLine(tong);   // 21
 ```
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Viết m[1][2]
+:::doi Viết m[1][2] cho mảng hai chiều
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+Console.WriteLine(m⟦[1][2]⟧);
+LOI: Wrong number of indices inside []; expected 2
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+Console.WriteLine(m⟦[1, 2]⟧);
+KQ: 6
+:::
 `m[1][2]` là cách viết của loại mảng khác. Với `int[,]` thì Rider báo **CS0022**: *Wrong number of indices inside []; expected 2* ("Sai số lượng chỉ số trong [], cần 2"). Viết `m[1, 2]`.
 
 ### 2. Đảo hàng và cột
+:::doi Đảo hàng và cột
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+        Console.Write(m⟦[c, r]⟧ + " ");
+    Console.WriteLine();
+}
+KQ: 1 4
+NGOAILE: IndexOutOfRangeException: Index was outside the bounds of the array.
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+        Console.Write(m⟦[r, c]⟧ + " ");
+    Console.WriteLine();
+}
+KQ: 1 2 3
+KQ: 4 5 6
+:::
 Viết `m[c, r]` thay vì `m[r, c]` → kết quả sai hoặc vượt chỉ số. Nhớ: **hàng trước, cột sau**.
 
 ### 3. Nhầm GetLength(0) và GetLength(1)
+:::doi Nhầm GetLength(0) và GetLength(1)
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength([[1]]); r++)
+{
+    for (int c = 0; c < m.GetLength([[0]]); c++)
+        Console.Write(m[r, c] + " ");
+    Console.WriteLine();
+}
+KQ: 1 2
+KQ: 4 5
+NGOAILE: IndexOutOfRangeException: Index was outside the bounds of the array.
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength([[0]]); r++)
+{
+    for (int c = 0; c < m.GetLength([[1]]); c++)
+        Console.Write(m[r, c] + " ");
+    Console.WriteLine();
+}
+KQ: 1 2 3
+KQ: 4 5 6
+:::
 Vòng hàng phải dừng ở `GetLength(0)`, vòng cột dừng ở `GetLength(1)`. Bảng vuông (3×3) thì nhầm cũng không lộ, bảng chữ nhật thì sẽ báo `IndexOutOfRangeException` khi chạy.
 
 ### 4. Đặt WriteLine() sai chỗ
+:::doi WriteLine() nằm trong vòng cột
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+    {
+        Console.Write(m[r, c] + " ");
+        [[Console.WriteLine();]]
+    }
+}
+KQ: 1
+KQ: 2
+KQ: 3
+KQ: 4
+KQ: 5
+KQ: 6
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+    {
+        Console.Write(m[r, c] + " ");
+    }
+    [[Console.WriteLine();]]
+}
+KQ: 1 2 3
+KQ: 4 5 6
+:::
 Giống Level 6: `Console.WriteLine();` nằm **sau** vòng cột, **trong** vòng hàng.
 
 ## Tóm tắt bài học

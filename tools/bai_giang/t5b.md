@@ -90,17 +90,64 @@ Console.WriteLine($"{n} la so {(n % 2 == 0 ? "chan" : "le")}");
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên `break`
-```csharp
-case 1: Console.WriteLine("Thu Hai");   // thieu break
-case 2: Console.WriteLine("Thu Ba"); break;
-```
+:::doi Thiếu break
+int thu = 1;
+switch (thu)
+{
+    case 1: Console.WriteLine("Thu Hai");[[ ]]
+    case 2: Console.WriteLine("Thu Ba"); break;
+}
+LOI: Control cannot fall through from one case label ('case 1:') to another
+---
+int thu = 1;
+switch (thu)
+{
+    case 1: Console.WriteLine("Thu Hai"); [[break;]]
+    case 2: Console.WriteLine("Thu Ba"); break;
+}
+KQ: Thu Hai
+:::
 Rider báo `Control cannot fall through from one case label ('case 1:') to another` ("không được trôi từ case này sang case khác"). Thêm `break;`.
 
 ### 2. Thiếu default / `_`
+:::doi Switch expression thiếu _
+int thu = 9;
+string ten = thu switch
+{
+    1 => "Thu Hai",
+    2 => "Thu Ba"[[ ]]
+};
+Console.WriteLine(ten);
+VANG: The switch expression does not handle all possible values
+NGOAILE: SwitchExpressionException
+---
+int thu = 9;
+string ten = thu switch
+{
+    1 => "Thu Hai",
+    2 => "Thu Ba",
+    [[_ => "Khong ro"]]
+};
+Console.WriteLine(ten);
+KQ: Khong ro
+:::
 Câu lệnh `switch` không có `default` vẫn chạy, chỉ là giá trị không khớp sẽ không làm gì. Còn switch expression thiếu `_` thì Rider cảnh báo "không xử lý hết mọi giá trị", và nếu gặp giá trị lạ chương trình sẽ dừng vì lỗi. Luôn thêm `_ => ...`.
 
 ### 3. Hai giá trị khác kiểu trong `? :`
+:::doi Hai giá trị khác kiểu trong ? :
+int x = 3;
+string k = x > 2 ? "lon" : [[0]];
+Console.WriteLine(k);
+LOI: Cannot implicitly convert type 'int' to 'string'
+---
+int x = 3;
+string k = x > 2 ? "lon" : [["nho"]];
+Console.WriteLine(k);
+KQ: lon
+:::
 `string k = x > 2 ? "lon" : 0;` báo lỗi, vì một bên là chuỗi, một bên là số. Hai giá trị phải cùng kiểu: `"lon" : "nho"`.
 
 ### 4. Dùng switch cho khoảng giá trị

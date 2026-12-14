@@ -102,24 +102,108 @@ Trong vòng lặp lồng, `break` đặt ở vòng trong chỉ thoát **vòng tr
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Đặt WriteLine() nhầm chỗ
+:::doi WriteLine() nằm ngoài cả hai vòng
+for (int row = 1; row <= 3; row++)
+{
+    for (int col = 1; col <= 3; col++)
+    {
+        Console.Write("*");
+    }
+}
+[[Console.WriteLine();]]
+KQ: *********
+---
+for (int row = 1; row <= 3; row++)
+{
+    for (int col = 1; col <= 3; col++)
+    {
+        Console.Write("*");
+    }
+    [[Console.WriteLine();]]
+}
+KQ: ***
+KQ: ***
+KQ: ***
+:::
 Đặt `Console.WriteLine();` **bên trong** vòng trong thì mỗi dấu `*` nằm một dòng. Đặt **ngoài cả hai** vòng thì mọi dấu `*` nằm trên một dòng. Nó phải nằm sau vòng trong, trong vòng ngoài.
 
 ### 2. Dùng cùng tên biến cho hai vòng
+:::doi Hai vòng lặp cùng tên biến i
+for (int i = 1; i <= 2; i++)
+{
+    for (int [[i]] = 1; [[i]] <= 3; [[i]]++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+LOI: A local or parameter named 'i' cannot be declared in this scope
+---
+for (int i = 1; i <= 2; i++)
+{
+    for (int [[j]] = 1; [[j]] <= 3; [[j]]++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+KQ: ***
+KQ: ***
+:::
 `for (int i...)` lồng trong `for (int i...)` → Rider báo lỗi vì `i` đã có. Đặt tên khác: `row` / `col`, hoặc `i` / `j`.
 
 ### 3. Nhầm break với continue
+:::doi Muốn bỏ qua số 3 nhưng dùng break
+for (int i = 1; i <= 6; i++)
+{
+    if (i == 3) [[break]];
+    Console.Write(i + " ");
+}
+KQ: 1 2
+---
+for (int i = 1; i <= 6; i++)
+{
+    if (i == 3) [[continue]];
+    Console.Write(i + " ");
+}
+KQ: 1 2 4 5 6
+:::
 Muốn bỏ qua một số nhưng dùng `break` → vòng lặp dừng luôn, các số sau không được xét. Kiểm tra lại: "dừng hẳn" hay "bỏ lượt này"?
 
 ### 4. continue trong while làm vòng lặp vô tận
-```csharp
+:::doi continue nhảy qua i++
 int i = 0;
-while (i < 10)
+while (i < 7)
 {
-    if (i == 5) continue;   // nhay ve dau, bo qua i++ ben duoi
-    i++;
+    if (i == 5) continue;
+    Console.WriteLine(i);
+    [[i++;]]
 }
-```
+@@LAP
+KQ: 0
+KQ: 1
+KQ: 2
+KQ: 3
+KQ: 4
+KQ: ... (treo ở i = 5, không bao giờ dừng)
+---
+int i = 0;
+while (i < 7)
+{
+    [[i++;]]
+    if (i == 5) continue;
+    Console.WriteLine(i);
+}
+KQ: 1
+KQ: 2
+KQ: 3
+KQ: 4
+KQ: 6
+KQ: 7
+:::
 Khi `i = 5`, `continue` nhảy về đầu mà **chưa** chạy `i++`, nên `i` mãi là 5. Với `while`, hãy đặt lệnh thay đổi biến **trước** `continue`.
 
 ## Tóm tắt bài học

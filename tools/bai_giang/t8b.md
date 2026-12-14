@@ -113,16 +113,60 @@ Ghép vài lần: dùng `+` hoặc `$"..."` cho dễ đọc. Ghép **trong vòng
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Dùng nháy kép cho char
+:::doi Nháy kép cho char
+char dau = [["x"]];
+Console.WriteLine(dau);
+LOI: Cannot implicitly convert type 'string' to 'char'
+---
+char dau = [['x']];
+Console.WriteLine(dau);
+KQ: x
+:::
 `char c = "a";` → **CS0029**: *Cannot implicitly convert type 'string' to 'char'* ("không tự đổi string sang char được"). Dùng `'a'`.
 
 ### 2. Quên using System.Text
+:::doi Thiếu using System.Text
+[[ ]]
+var sb = new StringBuilder();
+sb.Append("Xin chao");
+Console.WriteLine(sb);
+LOI: The type or namespace name 'StringBuilder' could not be found
+---
+[[using System.Text;]]
+var sb = new StringBuilder();
+sb.Append("Xin chao");
+Console.WriteLine(sb);
+KQ: Xin chao
+:::
 Rider gạch đỏ `StringBuilder` và báo **CS0246**: *The type or namespace name 'StringBuilder' could not be found* ("không tìm thấy kiểu StringBuilder"). Thêm `using System.Text;` ở đầu file, hoặc đặt con trỏ vào chữ đỏ, nhấn **Alt + Enter** để Rider tự thêm.
 
 ### 3. In StringBuilder quên ToString khi cần string
+:::doi Cất StringBuilder vào biến string
+@@ using System.Text;
+var sb = new StringBuilder("abc");
+string r = [[sb]];
+Console.WriteLine(r);
+LOI: Cannot implicitly convert type 'System.Text.StringBuilder' to 'string'
+---
+@@ using System.Text;
+var sb = new StringBuilder("abc");
+string r = [[sb.ToString()]];
+Console.WriteLine(r);
+KQ: abc
+:::
 `string r = sb;` → lỗi **CS0029**. Viết `string r = sb.ToString();`. (In thẳng `Console.WriteLine(sb)` thì vẫn được.)
 
 ### 4. Cộng char ra số
+:::doi Cộng hai char
+Console.WriteLine([['b' + 'c']]);
+KQ: 197
+---
+Console.WriteLine([["" +]] 'b' + 'c');
+KQ: bc
+:::
 `'b' + 'c'` là **197** (98 + 99), không phải `"bc"`. Muốn ghép thành chữ, có ít nhất một bên là string: `"" + 'b' + 'c'`.
 
 ## Tóm tắt bài học

@@ -110,25 +110,103 @@ Dấu `&&` gõ bằng **Shift + 7** hai lần. Dấu `||` là phím `\` (trên p
 Kiểm tra một số nằm **trong khoảng**: `x >= 1 && x <= 10`. Không viết được `1 <= x <= 10` như trong toán.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Viết `=` thay cho `==`
+:::doi = (gán) thay cho == (so sánh)
+int x = 5;
+if (x [[=]] 5)
+{
+    Console.WriteLine("Bang 5");
+}
+LOI: Cannot implicitly convert type 'int' to 'bool'
+---
+int x = 5;
+if (x [[==]] 5)
+{
+    Console.WriteLine("Bang 5");
+}
+KQ: Bang 5
+:::
 `if (x = 5)` → Rider báo `Cannot implicitly convert type 'int' to 'bool'`: điều kiện phải là câu hỏi đúng/sai, mà `x = 5` là lệnh gán. Sửa: `if (x == 5)`.
 
 ### 2. Đặt dấu `;` ngay sau `if (...)`
-```csharp
-if (x > 5);          // sai: dau ; ket thuc if o day
+:::doi Dấu ; ngay sau if (...)
+int x = 2;
+if (x > 5)[[;]]
 {
-    Console.WriteLine("Lon");   // dong nay LUON chay
+    Console.WriteLine("Lon");
 }
-```
+Console.WriteLine("Xong");
+VANG: Possible mistaken empty statement
+KQ: Lon
+KQ: Xong
+---
+int x = 2;
+if (x > 5)
+{
+    Console.WriteLine("Lon");
+}
+Console.WriteLine("Xong");
+KQ: Xong
+:::
 Dấu `;` làm `if` kết thúc ngay, khối `{ }` phía sau thành khối thường, luôn chạy. Rider chỉ gạch vàng cảnh báo `Possible mistaken empty statement`. Không bao giờ đặt `;` sau `if (...)`.
 
 ### 3. Viết khoảng như trong toán
+:::doi Viết khoảng như trong toán
+int x = 5;
+if ([[1 < x < 10]])
+{
+    Console.WriteLine("Trong khoang");
+}
+LOI: Operator '<' cannot be applied to operands of type 'bool' and 'int'
+---
+int x = 5;
+if ([[x > 1 && x < 10]])
+{
+    Console.WriteLine("Trong khoang");
+}
+KQ: Trong khoang
+:::
 `if (1 < x < 10)` → Rider báo `Operator '<' cannot be applied to operands of type 'bool' and 'int'`. Sửa: `if (x > 1 && x < 10)`.
 
 ### 4. Sai thứ tự else if
+:::doi Điều kiện rộng đứng trước
+int diem = 95;
+if (diem [[>= 50]])
+    Console.WriteLine("Dat");
+else if (diem [[>= 90]])
+    Console.WriteLine("Gioi");
+KQ: Dat
+---
+int diem = 95;
+if (diem [[>= 90]])
+    Console.WriteLine("Gioi");
+else if (diem [[>= 50]])
+    Console.WriteLine("Dat");
+KQ: Gioi
+:::
 Điều kiện rộng đặt trước điều kiện hẹp thì nhánh sau không bao giờ chạy tới. Xếp từ chặt tới lỏng.
 
 ### 5. Bỏ `{ }` khi khối có nhiều dòng
+:::doi if không có { } quản hai dòng
+int x = 2;
+if (x > 5)
+    Console.WriteLine("Lon");
+    [[Console.WriteLine("Rat lon");]]
+Console.WriteLine("Het");
+KQ: Rat lon
+KQ: Het
+---
+int x = 2;
+if (x > 5)
+[[{]]
+    Console.WriteLine("Lon");
+    Console.WriteLine("Rat lon");
+[[}]]
+Console.WriteLine("Het");
+KQ: Het
+:::
 Nếu không có `{ }`, `if` chỉ quản **một dòng** ngay sau nó. Dòng thứ hai luôn chạy, dù thụt lề trông như thuộc `if`. Thói quen an toàn: **luôn** viết `{ }`.
 
 ## Tóm tắt bài học

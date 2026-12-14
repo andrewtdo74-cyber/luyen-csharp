@@ -111,25 +111,103 @@ Dấu `&&` gõ bằng **Shift + 7** hai lần. Dấu `||` là phím `\` (trên p
 Kiểm tra một số nằm **trong khoảng**: `x >= 1 && x <= 10`. Không viết được `1 <= x <= 10` như trong toán.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Viết `=` thay cho `==`
+:::doi = (gán) thay cho == (so sánh)
+int x = 5;
+if (x [[=]] 5)
+{
+    Console.WriteLine("Bang 5");
+}
+LOI: Cannot implicitly convert type 'int' to 'bool'
+---
+int x = 5;
+if (x [[==]] 5)
+{
+    Console.WriteLine("Bang 5");
+}
+KQ: Bang 5
+:::
 `if (x = 5)` → Rider báo `Cannot implicitly convert type 'int' to 'bool'`: điều kiện phải là câu hỏi đúng/sai, mà `x = 5` là lệnh gán. Sửa: `if (x == 5)`.
 
 ### 2. Đặt dấu `;` ngay sau `if (...)`
-```csharp
-if (x > 5);          // sai: dau ; ket thuc if o day
+:::doi Dấu ; ngay sau if (...)
+int x = 2;
+if (x > 5)[[;]]
 {
-    Console.WriteLine("Lon");   // dong nay LUON chay
+    Console.WriteLine("Lon");
 }
-```
+Console.WriteLine("Xong");
+VANG: Possible mistaken empty statement
+KQ: Lon
+KQ: Xong
+---
+int x = 2;
+if (x > 5)
+{
+    Console.WriteLine("Lon");
+}
+Console.WriteLine("Xong");
+KQ: Xong
+:::
 Dấu `;` làm `if` kết thúc ngay, khối `{ }` phía sau thành khối thường, luôn chạy. Rider chỉ gạch vàng cảnh báo `Possible mistaken empty statement`. Không bao giờ đặt `;` sau `if (...)`.
 
 ### 3. Viết khoảng như trong toán
+:::doi Viết khoảng như trong toán
+int x = 5;
+if ([[1 < x < 10]])
+{
+    Console.WriteLine("Trong khoang");
+}
+LOI: Operator '<' cannot be applied to operands of type 'bool' and 'int'
+---
+int x = 5;
+if ([[x > 1 && x < 10]])
+{
+    Console.WriteLine("Trong khoang");
+}
+KQ: Trong khoang
+:::
 `if (1 < x < 10)` → Rider báo `Operator '<' cannot be applied to operands of type 'bool' and 'int'`. Sửa: `if (x > 1 && x < 10)`.
 
 ### 4. Sai thứ tự else if
+:::doi Điều kiện rộng đứng trước
+int diem = 95;
+if (diem [[>= 50]])
+    Console.WriteLine("Dat");
+else if (diem [[>= 90]])
+    Console.WriteLine("Gioi");
+KQ: Dat
+---
+int diem = 95;
+if (diem [[>= 90]])
+    Console.WriteLine("Gioi");
+else if (diem [[>= 50]])
+    Console.WriteLine("Dat");
+KQ: Gioi
+:::
 Điều kiện rộng đặt trước điều kiện hẹp thì nhánh sau không bao giờ chạy tới. Xếp từ chặt tới lỏng.
 
 ### 5. Bỏ `{ }` khi khối có nhiều dòng
+:::doi if không có { } quản hai dòng
+int x = 2;
+if (x > 5)
+    Console.WriteLine("Lon");
+    [[Console.WriteLine("Rat lon");]]
+Console.WriteLine("Het");
+KQ: Rat lon
+KQ: Het
+---
+int x = 2;
+if (x > 5)
+[[{]]
+    Console.WriteLine("Lon");
+    Console.WriteLine("Rat lon");
+[[}]]
+Console.WriteLine("Het");
+KQ: Het
+:::
 Nếu không có `{ }`, `if` chỉ quản **một dòng** ngay sau nó. Dòng thứ hai luôn chạy, dù thụt lề trông như thuộc `if`. Thói quen an toàn: **luôn** viết `{ }`.
 
 ## Tóm tắt bài học
@@ -260,17 +338,64 @@ Console.WriteLine($"{n} la so {(n % 2 == 0 ? "chan" : "le")}");
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên `break`
-```csharp
-case 1: Console.WriteLine("Thu Hai");   // thieu break
-case 2: Console.WriteLine("Thu Ba"); break;
-```
+:::doi Thiếu break
+int thu = 1;
+switch (thu)
+{
+    case 1: Console.WriteLine("Thu Hai");[[ ]]
+    case 2: Console.WriteLine("Thu Ba"); break;
+}
+LOI: Control cannot fall through from one case label ('case 1:') to another
+---
+int thu = 1;
+switch (thu)
+{
+    case 1: Console.WriteLine("Thu Hai"); [[break;]]
+    case 2: Console.WriteLine("Thu Ba"); break;
+}
+KQ: Thu Hai
+:::
 Rider báo `Control cannot fall through from one case label ('case 1:') to another` ("không được trôi từ case này sang case khác"). Thêm `break;`.
 
 ### 2. Thiếu default / `_`
+:::doi Switch expression thiếu _
+int thu = 9;
+string ten = thu switch
+{
+    1 => "Thu Hai",
+    2 => "Thu Ba"[[ ]]
+};
+Console.WriteLine(ten);
+VANG: The switch expression does not handle all possible values
+NGOAILE: SwitchExpressionException
+---
+int thu = 9;
+string ten = thu switch
+{
+    1 => "Thu Hai",
+    2 => "Thu Ba",
+    [[_ => "Khong ro"]]
+};
+Console.WriteLine(ten);
+KQ: Khong ro
+:::
 Câu lệnh `switch` không có `default` vẫn chạy, chỉ là giá trị không khớp sẽ không làm gì. Còn switch expression thiếu `_` thì Rider cảnh báo "không xử lý hết mọi giá trị", và nếu gặp giá trị lạ chương trình sẽ dừng vì lỗi. Luôn thêm `_ => ...`.
 
 ### 3. Hai giá trị khác kiểu trong `? :`
+:::doi Hai giá trị khác kiểu trong ? :
+int x = 3;
+string k = x > 2 ? "lon" : [[0]];
+Console.WriteLine(k);
+LOI: Cannot implicitly convert type 'int' to 'string'
+---
+int x = 3;
+string k = x > 2 ? "lon" : [["nho"]];
+Console.WriteLine(k);
+KQ: lon
+:::
 `string k = x > 2 ? "lon" : 0;` báo lỗi, vì một bên là chuỗi, một bên là số. Hai giá trị phải cùng kiểu: `"lon" : "nho"`.
 
 ### 4. Dùng switch cho khoảng giá trị
@@ -592,26 +717,103 @@ do
 `do-while` chạy thân **ít nhất một lần**, rồi mới kiểm tra điều kiện. Rất hợp với việc "hỏi người dùng cho tới khi họ nhập đúng": phải hỏi ít nhất một lần rồi mới biết đúng hay sai. Chú ý có dấu `;` sau `while (...)` ở cuối.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Vòng lặp vô tận
-```csharp
+:::doi Quên i++ trong while
 int i = 1;
 while (i <= 5)
 {
-    Console.WriteLine(i);   // quen i++ -> in 1 mai mai
+    Console.WriteLine(i);[[ ]]
 }
-```
+@@LAP
+KQ: 1
+KQ: 1
+KQ: 1
+KQ: ... (in số 1 mãi không dừng)
+---
+int i = 1;
+while (i <= 5)
+{
+    Console.WriteLine(i);
+    [[i++;]]
+}
+KQ: 1
+KQ: 2
+KQ: 3
+KQ: 4
+KQ: 5
+:::
 Chương trình in số 1 không ngừng. Trong Rider, bấm nút **Stop** (hình vuông đỏ) ở khung Run để dừng. Sửa: thêm `i++;` vào thân.
 
 ### 2. Lệch một lần
+:::doi Muốn 5 lần nhưng chỉ chạy 4
+for (int i = 1; [[i < 5]]; i++)
+{
+    Console.Write(i + " ");
+}
+KQ: 1 2 3 4
+---
+for (int i = 1; [[i <= 5]]; i++)
+{
+    Console.Write(i + " ");
+}
+KQ: 1 2 3 4 5
+:::
 `for (int i = 1; i < 5; i++)` chỉ chạy **4** lần (1, 2, 3, 4). Muốn có 5 phải là `i <= 5`. Khi không chắc, kẻ bảng như Hình 2 cho vòng đầu và vòng cuối.
 
 ### 3. Dấu `;` ngay sau for / while
+:::doi Dấu ; ngay sau for (...)
+for (int i = 0; i < 3; i++)[[;]]
+{
+    Console.WriteLine("Xin chao");
+}
+KQ: Xin chao
+---
+for (int i = 0; i < 3; i++)
+{
+    Console.WriteLine("Xin chao");
+}
+KQ: Xin chao
+KQ: Xin chao
+KQ: Xin chao
+:::
 `for (int i = 0; i < 5; i++);` → vòng lặp có thân **rỗng**, khối `{ }` phía sau chỉ chạy một lần. Không đặt `;` sau `for (...)` hay `while (...)` (chỉ `do-while` mới có `;` ở cuối).
 
 ### 4. Tạo biến cộng dồn bên trong vòng lặp
+:::doi Biến cộng dồn tạo bên trong vòng lặp
+for (int i = 1; i <= 3; i++)
+{
+    [[int sum = 0;]]
+    sum += i;
+}
+Console.WriteLine([[sum]]);
+LOI: The name 'sum' does not exist in the current context
+---
+[[int sum = 0;]]
+for (int i = 1; i <= 3; i++)
+{
+    sum += i;
+}
+Console.WriteLine(sum);
+KQ: 6
+:::
 `for (...) { int sum = 0; sum += i; }` → mỗi vòng `sum` lại về 0, và ra khỏi vòng lặp thì không dùng được `sum`. Tạo `sum` **trước** vòng lặp.
 
 ### 5. Dùng dấu phẩy thay chấm phẩy trong for
+:::doi Dấu phẩy thay dấu chấm phẩy trong for
+for (int i = 1[[,]] i <= 5[[,]] i++)
+{
+    Console.Write(i);
+}
+LOI: Invalid expression term ','
+---
+for (int i = 1[[;]] i <= 5[[;]] i++)
+{
+    Console.Write(i);
+}
+KQ: 12345
+:::
 `for (int i = 1, i <= 5, i++)` là sai. Ba phần cách nhau bằng **dấu chấm phẩy** `;`.
 
 ## Tóm tắt bài học
@@ -748,24 +950,108 @@ Trong vòng lặp lồng, `break` đặt ở vòng trong chỉ thoát **vòng tr
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Đặt WriteLine() nhầm chỗ
+:::doi WriteLine() nằm ngoài cả hai vòng
+for (int row = 1; row <= 3; row++)
+{
+    for (int col = 1; col <= 3; col++)
+    {
+        Console.Write("*");
+    }
+}
+[[Console.WriteLine();]]
+KQ: *********
+---
+for (int row = 1; row <= 3; row++)
+{
+    for (int col = 1; col <= 3; col++)
+    {
+        Console.Write("*");
+    }
+    [[Console.WriteLine();]]
+}
+KQ: ***
+KQ: ***
+KQ: ***
+:::
 Đặt `Console.WriteLine();` **bên trong** vòng trong thì mỗi dấu `*` nằm một dòng. Đặt **ngoài cả hai** vòng thì mọi dấu `*` nằm trên một dòng. Nó phải nằm sau vòng trong, trong vòng ngoài.
 
 ### 2. Dùng cùng tên biến cho hai vòng
+:::doi Hai vòng lặp cùng tên biến i
+for (int i = 1; i <= 2; i++)
+{
+    for (int [[i]] = 1; [[i]] <= 3; [[i]]++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+LOI: A local or parameter named 'i' cannot be declared in this scope
+---
+for (int i = 1; i <= 2; i++)
+{
+    for (int [[j]] = 1; [[j]] <= 3; [[j]]++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+KQ: ***
+KQ: ***
+:::
 `for (int i...)` lồng trong `for (int i...)` → Rider báo lỗi vì `i` đã có. Đặt tên khác: `row` / `col`, hoặc `i` / `j`.
 
 ### 3. Nhầm break với continue
+:::doi Muốn bỏ qua số 3 nhưng dùng break
+for (int i = 1; i <= 6; i++)
+{
+    if (i == 3) [[break]];
+    Console.Write(i + " ");
+}
+KQ: 1 2
+---
+for (int i = 1; i <= 6; i++)
+{
+    if (i == 3) [[continue]];
+    Console.Write(i + " ");
+}
+KQ: 1 2 4 5 6
+:::
 Muốn bỏ qua một số nhưng dùng `break` → vòng lặp dừng luôn, các số sau không được xét. Kiểm tra lại: "dừng hẳn" hay "bỏ lượt này"?
 
 ### 4. continue trong while làm vòng lặp vô tận
-```csharp
+:::doi continue nhảy qua i++
 int i = 0;
-while (i < 10)
+while (i < 7)
 {
-    if (i == 5) continue;   // nhay ve dau, bo qua i++ ben duoi
-    i++;
+    if (i == 5) continue;
+    Console.WriteLine(i);
+    [[i++;]]
 }
-```
+@@LAP
+KQ: 0
+KQ: 1
+KQ: 2
+KQ: 3
+KQ: 4
+KQ: ... (treo ở i = 5, không bao giờ dừng)
+---
+int i = 0;
+while (i < 7)
+{
+    [[i++;]]
+    if (i == 5) continue;
+    Console.WriteLine(i);
+}
+KQ: 1
+KQ: 2
+KQ: 3
+KQ: 4
+KQ: 6
+KQ: 7
+:::
 Khi `i = 5`, `continue` nhảy về đầu mà **chưa** chạy `i++`, nên `i` mãi là 5. Với `while`, hãy đặt lệnh thay đổi biến **trước** `continue`.
 
 ## Tóm tắt bài học
@@ -1194,30 +1480,88 @@ int k = Array.IndexOf(nums, 4);   // -1 (khong co so 4)
 - `Array.IndexOf` trả về chỉ số tìm thấy **đầu tiên**, hoặc `-1` nếu không có.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Vượt chỉ số
-```csharp
+:::doi Vòng lặp chạy tới i <= Length
 int[] nums = { 5, 8, 7, 9 };
-Console.WriteLine(nums[4]);
-```
+for (int i = 0; i [[<=]] nums.Length; i++)
+{
+    Console.WriteLine(nums[i]);
+}
+KQ: 5
+KQ: 8
+KQ: 7
+KQ: 9
+NGOAILE: IndexOutOfRangeException: Index was outside the bounds of the array.
+---
+int[] nums = { 5, 8, 7, 9 };
+for (int i = 0; i [[<]] nums.Length; i++)
+{
+    Console.WriteLine(nums[i]);
+}
+KQ: 5
+KQ: 8
+KQ: 7
+KQ: 9
+:::
 Rider **không** báo đỏ, nhưng khi chạy chương trình dừng với:
-```text
-Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
-```
 Dịch: "Chỉ số nằm ngoài phạm vi mảng". Mảng 4 ngăn chỉ có ngăn 0 tới 3. Lỗi này hay xảy ra khi viết `i <= nums.Length` thay vì `i < nums.Length`.
 
 ### 2. In mảng bằng WriteLine trực tiếp
-```csharp
-Console.WriteLine(nums);
-```
+:::doi In thẳng cả mảng
+int[] nums = { 5, 8, 7, 9 };
+Console.WriteLine([[nums]]);
+KQ: System.Int32[]
+---
+int[] nums = { 5, 8, 7, 9 };
+Console.WriteLine([[string.Join(" ", nums)]]);
+KQ: 5 8 7 9
+:::
 In ra `System.Int32[]` chứ không phải các số. `WriteLine` không tự liệt kê mảng. Dùng `string.Join(" ", nums)` hoặc vòng lặp.
 
 ### 3. Tạo mảng bằng new mà quên số ngăn
+:::doi new mà không có số ngăn
+int[] a = new int⟦[]⟧;
+Console.WriteLine(a.Length);
+LOI: Array creation must have array size or array initializer
+---
+int[] a = new int⟦[5]⟧;
+Console.WriteLine(a.Length);
+KQ: 5
+:::
 `int[] a = new int[];` → lỗi **CS1586**: *Array creation must have array size or array initializer* ("Tạo mảng phải có kích thước hoặc danh sách giá trị"). Viết `new int[5]`.
 
 ### 4. Gán biến trong foreach
+:::doi Gán biến của foreach
+int[] nums = { 1, 2, 3 };
+foreach (int x in nums)
+{
+    [[x = 0;]]
+}
+Console.WriteLine(string.Join(" ", nums));
+LOI: Cannot assign to 'x' because it is a 'foreach iteration variable'
+---
+int[] nums = { 1, 2, 3 };
+[[for (int i = 0; i < nums.Length; i++)]]
+{
+    [[nums⟧⟦[i] = 0;]]
+}
+Console.WriteLine(string.Join(" ", nums));
+KQ: 0 0 0
+:::
 `foreach (int x in nums) x = 0;` → lỗi **CS1656**: *Cannot assign to 'x' because it is a 'foreach iteration variable'* ("Không gán được cho x vì nó là biến duyệt của foreach"). Dùng `for`.
 
 ### 5. Viết Length()
+:::doi Length có ngoặc ()
+int[] nums = { 5, 8, 7, 9 };
+Console.WriteLine(nums.Length[[()]]);
+LOI: Non-invocable member 'Array.Length' cannot be used like a method.
+---
+int[] nums = { 5, 8, 7, 9 };
+Console.WriteLine(nums.Length);
+KQ: 4
+:::
 `nums.Length()` → lỗi. `Length` không có ngoặc.
 
 ## Tóm tắt bài học
@@ -1376,16 +1720,99 @@ Console.WriteLine(tong);   // 21
 ```
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Viết m[1][2]
+:::doi Viết m[1][2] cho mảng hai chiều
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+Console.WriteLine(m⟦[1][2]⟧);
+LOI: Wrong number of indices inside []; expected 2
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+Console.WriteLine(m⟦[1, 2]⟧);
+KQ: 6
+:::
 `m[1][2]` là cách viết của loại mảng khác. Với `int[,]` thì Rider báo **CS0022**: *Wrong number of indices inside []; expected 2* ("Sai số lượng chỉ số trong [], cần 2"). Viết `m[1, 2]`.
 
 ### 2. Đảo hàng và cột
+:::doi Đảo hàng và cột
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+        Console.Write(m⟦[c, r]⟧ + " ");
+    Console.WriteLine();
+}
+KQ: 1 4
+NGOAILE: IndexOutOfRangeException: Index was outside the bounds of the array.
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+        Console.Write(m⟦[r, c]⟧ + " ");
+    Console.WriteLine();
+}
+KQ: 1 2 3
+KQ: 4 5 6
+:::
 Viết `m[c, r]` thay vì `m[r, c]` → kết quả sai hoặc vượt chỉ số. Nhớ: **hàng trước, cột sau**.
 
 ### 3. Nhầm GetLength(0) và GetLength(1)
+:::doi Nhầm GetLength(0) và GetLength(1)
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength([[1]]); r++)
+{
+    for (int c = 0; c < m.GetLength([[0]]); c++)
+        Console.Write(m[r, c] + " ");
+    Console.WriteLine();
+}
+KQ: 1 2
+KQ: 4 5
+NGOAILE: IndexOutOfRangeException: Index was outside the bounds of the array.
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength([[0]]); r++)
+{
+    for (int c = 0; c < m.GetLength([[1]]); c++)
+        Console.Write(m[r, c] + " ");
+    Console.WriteLine();
+}
+KQ: 1 2 3
+KQ: 4 5 6
+:::
 Vòng hàng phải dừng ở `GetLength(0)`, vòng cột dừng ở `GetLength(1)`. Bảng vuông (3×3) thì nhầm cũng không lộ, bảng chữ nhật thì sẽ báo `IndexOutOfRangeException` khi chạy.
 
 ### 4. Đặt WriteLine() sai chỗ
+:::doi WriteLine() nằm trong vòng cột
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+    {
+        Console.Write(m[r, c] + " ");
+        [[Console.WriteLine();]]
+    }
+}
+KQ: 1
+KQ: 2
+KQ: 3
+KQ: 4
+KQ: 5
+KQ: 6
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    for (int c = 0; c < m.GetLength(1); c++)
+    {
+        Console.Write(m[r, c] + " ");
+    }
+    [[Console.WriteLine();]]
+}
+KQ: 1 2 3
+KQ: 4 5 6
+:::
 Giống Level 6: `Console.WriteLine();` nằm **sau** vòng cột, **trong** vòng hàng.
 
 ## Tóm tắt bài học
@@ -1704,26 +2131,69 @@ bool giong = string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 *ignore case* = bỏ qua hoa thường. Cách đơn giản hơn: `a.ToLower() == b.ToLower()`.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Gọi phương thức mà không gán lại
+:::doi Trim() mà không gán lại
+string ten = "   An   ";
+[[ten.Trim();]]
+Console.WriteLine($"({ten})");
+KQ: (   An   )
+---
+string ten = "   An   ";
+[[ten = ]]ten.Trim();
+Console.WriteLine($"({ten})");
+KQ: (An)
+:::
 `ten.Trim();` rồi in `ten` → vẫn còn khoảng trắng. Phải viết `ten = ten.Trim();`.
 
 ### 2. Sửa một ký tự bằng s[0] = ...
-```csharp
-s[0] = 'X';
-```
+:::doi Sửa một ký tự của chuỗi
+string s = "abc";
+[[s⟧⟦[0] = 'X';]]
+Console.WriteLine(s);
+LOI: Property or indexer 'string.this[int]' cannot be assigned to -- it is read only
+---
+string s = "abc";
+[[s = "X" + s.Substring(1);]]
+Console.WriteLine(s);
+KQ: Xbc
+:::
 Rider báo **CS0200**: *Property or indexer 'string.this[int]' cannot be assigned to — it is read only* ("chỉ đọc, không gán được"). Chuỗi bất biến. Muốn đổi, tạo chuỗi mới, ví dụ `s = "X" + s.Substring(1);`.
 
 ### 3. Substring vượt quá độ dài
+:::doi Substring lấy quá độ dài
+Console.WriteLine("abc".Substring(1, [[5]]));
+NGOAILE: ArgumentOutOfRangeException: Index and length must refer to a location within the string.
+---
+Console.WriteLine("abc".Substring(1, [[2]]));
+KQ: bc
+:::
 `"abc".Substring(1, 5)` → khi chạy báo:
-```text
-System.ArgumentOutOfRangeException: Index and length must refer to a location within the string.
-```
 Dịch: "Vị trí và độ dài phải nằm trong chuỗi". Từ vị trí 1 chỉ còn 2 ký tự, không lấy được 5.
 
 ### 4. Nhầm nháy đơn và nháy kép
+:::doi char dùng nháy kép
+char c = [["a"]];
+Console.WriteLine(c);
+LOI: Cannot implicitly convert type 'string' to 'char'
+---
+char c = [['a']];
+Console.WriteLine(c);
+KQ: a
+:::
 `char c = "a";` → **CS0029**: *Cannot implicitly convert type 'string' to 'char'*. Một ký tự `char` dùng `'a'`, chuỗi dùng `"a"`.
 
 ### 5. Quên ngoặc ()
+:::doi Quên () sau ToUpper
+string s = "abc";
+Console.WriteLine(s.ToUpper[[ ]]);
+LOI: Argument 1: cannot convert from 'method group' to 'bool'
+---
+string s = "abc";
+Console.WriteLine(s.ToUpper[[()]]);
+KQ: ABC
+:::
 `s.ToUpper` không có `()` thì chưa "bấm nút", Rider báo lỗi. Riêng `Length` **không** có ngoặc.
 
 ## Tóm tắt bài học
@@ -1879,16 +2349,60 @@ Ghép vài lần: dùng `+` hoặc `$"..."` cho dễ đọc. Ghép **trong vòng
 :::
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Dùng nháy kép cho char
+:::doi Nháy kép cho char
+char dau = [["x"]];
+Console.WriteLine(dau);
+LOI: Cannot implicitly convert type 'string' to 'char'
+---
+char dau = [['x']];
+Console.WriteLine(dau);
+KQ: x
+:::
 `char c = "a";` → **CS0029**: *Cannot implicitly convert type 'string' to 'char'* ("không tự đổi string sang char được"). Dùng `'a'`.
 
 ### 2. Quên using System.Text
+:::doi Thiếu using System.Text
+[[ ]]
+var sb = new StringBuilder();
+sb.Append("Xin chao");
+Console.WriteLine(sb);
+LOI: The type or namespace name 'StringBuilder' could not be found
+---
+[[using System.Text;]]
+var sb = new StringBuilder();
+sb.Append("Xin chao");
+Console.WriteLine(sb);
+KQ: Xin chao
+:::
 Rider gạch đỏ `StringBuilder` và báo **CS0246**: *The type or namespace name 'StringBuilder' could not be found* ("không tìm thấy kiểu StringBuilder"). Thêm `using System.Text;` ở đầu file, hoặc đặt con trỏ vào chữ đỏ, nhấn **Alt + Enter** để Rider tự thêm.
 
 ### 3. In StringBuilder quên ToString khi cần string
+:::doi Cất StringBuilder vào biến string
+@@ using System.Text;
+var sb = new StringBuilder("abc");
+string r = [[sb]];
+Console.WriteLine(r);
+LOI: Cannot implicitly convert type 'System.Text.StringBuilder' to 'string'
+---
+@@ using System.Text;
+var sb = new StringBuilder("abc");
+string r = [[sb.ToString()]];
+Console.WriteLine(r);
+KQ: abc
+:::
 `string r = sb;` → lỗi **CS0029**. Viết `string r = sb.ToString();`. (In thẳng `Console.WriteLine(sb)` thì vẫn được.)
 
 ### 4. Cộng char ra số
+:::doi Cộng hai char
+Console.WriteLine([['b' + 'c']]);
+KQ: 197
+---
+Console.WriteLine([["" +]] 'b' + 'c');
+KQ: bc
+:::
 `'b' + 'c'` là **197** (98 + 99), không phải `"bc"`. Muốn ghép thành chữ, có ít nhất một bên là string: `"" + 'b' + 'c'`.
 
 ## Tóm tắt bài học

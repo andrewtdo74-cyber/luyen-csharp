@@ -130,26 +130,103 @@ do
 `do-while` chạy thân **ít nhất một lần**, rồi mới kiểm tra điều kiện. Rất hợp với việc "hỏi người dùng cho tới khi họ nhập đúng": phải hỏi ít nhất một lần rồi mới biết đúng hay sai. Chú ý có dấu `;` sau `while (...)` ở cuối.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Vòng lặp vô tận
-```csharp
+:::doi Quên i++ trong while
 int i = 1;
 while (i <= 5)
 {
-    Console.WriteLine(i);   // quen i++ -> in 1 mai mai
+    Console.WriteLine(i);[[ ]]
 }
-```
+@@LAP
+KQ: 1
+KQ: 1
+KQ: 1
+KQ: ... (in số 1 mãi không dừng)
+---
+int i = 1;
+while (i <= 5)
+{
+    Console.WriteLine(i);
+    [[i++;]]
+}
+KQ: 1
+KQ: 2
+KQ: 3
+KQ: 4
+KQ: 5
+:::
 Chương trình in số 1 không ngừng. Trong Rider, bấm nút **Stop** (hình vuông đỏ) ở khung Run để dừng. Sửa: thêm `i++;` vào thân.
 
 ### 2. Lệch một lần
+:::doi Muốn 5 lần nhưng chỉ chạy 4
+for (int i = 1; [[i < 5]]; i++)
+{
+    Console.Write(i + " ");
+}
+KQ: 1 2 3 4
+---
+for (int i = 1; [[i <= 5]]; i++)
+{
+    Console.Write(i + " ");
+}
+KQ: 1 2 3 4 5
+:::
 `for (int i = 1; i < 5; i++)` chỉ chạy **4** lần (1, 2, 3, 4). Muốn có 5 phải là `i <= 5`. Khi không chắc, kẻ bảng như Hình 2 cho vòng đầu và vòng cuối.
 
 ### 3. Dấu `;` ngay sau for / while
+:::doi Dấu ; ngay sau for (...)
+for (int i = 0; i < 3; i++)[[;]]
+{
+    Console.WriteLine("Xin chao");
+}
+KQ: Xin chao
+---
+for (int i = 0; i < 3; i++)
+{
+    Console.WriteLine("Xin chao");
+}
+KQ: Xin chao
+KQ: Xin chao
+KQ: Xin chao
+:::
 `for (int i = 0; i < 5; i++);` → vòng lặp có thân **rỗng**, khối `{ }` phía sau chỉ chạy một lần. Không đặt `;` sau `for (...)` hay `while (...)` (chỉ `do-while` mới có `;` ở cuối).
 
 ### 4. Tạo biến cộng dồn bên trong vòng lặp
+:::doi Biến cộng dồn tạo bên trong vòng lặp
+for (int i = 1; i <= 3; i++)
+{
+    [[int sum = 0;]]
+    sum += i;
+}
+Console.WriteLine([[sum]]);
+LOI: The name 'sum' does not exist in the current context
+---
+[[int sum = 0;]]
+for (int i = 1; i <= 3; i++)
+{
+    sum += i;
+}
+Console.WriteLine(sum);
+KQ: 6
+:::
 `for (...) { int sum = 0; sum += i; }` → mỗi vòng `sum` lại về 0, và ra khỏi vòng lặp thì không dùng được `sum`. Tạo `sum` **trước** vòng lặp.
 
 ### 5. Dùng dấu phẩy thay chấm phẩy trong for
+:::doi Dấu phẩy thay dấu chấm phẩy trong for
+for (int i = 1[[,]] i <= 5[[,]] i++)
+{
+    Console.Write(i);
+}
+LOI: Invalid expression term ','
+---
+for (int i = 1[[;]] i <= 5[[;]] i++)
+{
+    Console.Write(i);
+}
+KQ: 12345
+:::
 `for (int i = 1, i <= 5, i++)` là sai. Ba phần cách nhau bằng **dấu chấm phẩy** `;`.
 
 ## Tóm tắt bài học
