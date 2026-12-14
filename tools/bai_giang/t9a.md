@@ -141,22 +141,86 @@ static class Calc
 Tạm hiểu `static class` là một "hộp chứa các hàm", còn `public` là "cho phép bên ngoài gọi". Level 11 sẽ giải thích kỹ.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên return ở một nhánh
-```csharp
+:::doi Một nhánh không có return
+Console.WriteLine(Add(2, 3));
+
 static int Add(int a, int b)
 {
     if (a > 0) return a + b;
+[[ ]]}
+LOI: not all code paths return a value
+---
+Console.WriteLine(Add(2, 3));
+
+static int Add(int a, int b)
+{
+    if (a > 0) return a + b;
+    [[return 0;]]
 }
-```
+KQ: 5
+:::
 Lỗi **CS0161**: *not all code paths return a value* ("không phải đường đi nào cũng trả về giá trị"). Nếu `a <= 0` thì hàm không biết trả gì. Mọi nhánh đều phải có `return`.
 
 ### 2. Gọi thiếu đối số
+:::doi Gọi thiếu đối số
+Console.WriteLine(Add([[1]]));
+
+static int Add(int a, int b)
+{
+    return a + b;
+}
+LOI: There is no argument given that corresponds to the required parameter 'b'
+---
+Console.WriteLine(Add(1, [[2]]));
+
+static int Add(int a, int b)
+{
+    return a + b;
+}
+KQ: 3
+:::
 `Add(1)` → **CS7036**: *There is no argument given that corresponds to the required parameter 'b'* ("chưa đưa giá trị cho tham số b"). Đếm lại số tham số.
 
 ### 3. Dùng kết quả của hàm void
+:::doi In kết quả của hàm void
+[[Console.WriteLine(Greet("An"));]]
+
+static void Greet(string ten)
+{
+    Console.WriteLine($"Chao {ten}");
+}
+LOI: Argument 1: cannot convert from 'void' to 'bool'
+---
+[[Greet("An");]]
+
+static void Greet(string ten)
+{
+    Console.WriteLine($"Chao {ten}");
+}
+KQ: Chao An
+:::
 `Console.WriteLine(Greet("An"));` → **CS1503**: *cannot convert from 'void'*. Hàm void không có gì để in. Chỉ gọi `Greet("An");`.
 
 ### 4. Hai hàm cùng tên ngay dưới code chính
+:::doi Hai hàm cùng tên Add
+Console.WriteLine(Add(1, 2));
+Console.WriteLine(Add(1, 2, 3));
+
+static int Add(int a, int b) { return a + b; }
+static int [[Add]](int a, int b, int c) { return a + b + c; }
+LOI: A local variable or function named 'Add' is already defined in this scope
+---
+Console.WriteLine(Add(1, 2));
+Console.WriteLine([[Add3]](1, 2, 3));
+
+static int Add(int a, int b) { return a + b; }
+static int [[Add3]](int a, int b, int c) { return a + b + c; }
+KQ: 3
+KQ: 6
+:::
 → **CS0128**: *A local variable or function named 'Add' is already defined in this scope* ("tên Add đã có rồi"). Đổi tên, hoặc đưa vào `static class` như phần 8.
 
 ### 5. Viết hàm vào giữa code chính, hoặc lồng hàm trong hàm

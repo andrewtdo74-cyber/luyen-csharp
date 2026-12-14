@@ -142,22 +142,86 @@ static class Calc
 Tạm hiểu `static class` là một "hộp chứa các hàm", còn `public` là "cho phép bên ngoài gọi". Level 11 sẽ giải thích kỹ.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên return ở một nhánh
-```csharp
+:::doi Một nhánh không có return
+Console.WriteLine(Add(2, 3));
+
 static int Add(int a, int b)
 {
     if (a > 0) return a + b;
+[[ ]]}
+LOI: not all code paths return a value
+---
+Console.WriteLine(Add(2, 3));
+
+static int Add(int a, int b)
+{
+    if (a > 0) return a + b;
+    [[return 0;]]
 }
-```
+KQ: 5
+:::
 Lỗi **CS0161**: *not all code paths return a value* ("không phải đường đi nào cũng trả về giá trị"). Nếu `a <= 0` thì hàm không biết trả gì. Mọi nhánh đều phải có `return`.
 
 ### 2. Gọi thiếu đối số
+:::doi Gọi thiếu đối số
+Console.WriteLine(Add([[1]]));
+
+static int Add(int a, int b)
+{
+    return a + b;
+}
+LOI: There is no argument given that corresponds to the required parameter 'b'
+---
+Console.WriteLine(Add(1, [[2]]));
+
+static int Add(int a, int b)
+{
+    return a + b;
+}
+KQ: 3
+:::
 `Add(1)` → **CS7036**: *There is no argument given that corresponds to the required parameter 'b'* ("chưa đưa giá trị cho tham số b"). Đếm lại số tham số.
 
 ### 3. Dùng kết quả của hàm void
+:::doi In kết quả của hàm void
+[[Console.WriteLine(Greet("An"));]]
+
+static void Greet(string ten)
+{
+    Console.WriteLine($"Chao {ten}");
+}
+LOI: Argument 1: cannot convert from 'void' to 'bool'
+---
+[[Greet("An");]]
+
+static void Greet(string ten)
+{
+    Console.WriteLine($"Chao {ten}");
+}
+KQ: Chao An
+:::
 `Console.WriteLine(Greet("An"));` → **CS1503**: *cannot convert from 'void'*. Hàm void không có gì để in. Chỉ gọi `Greet("An");`.
 
 ### 4. Hai hàm cùng tên ngay dưới code chính
+:::doi Hai hàm cùng tên Add
+Console.WriteLine(Add(1, 2));
+Console.WriteLine(Add(1, 2, 3));
+
+static int Add(int a, int b) { return a + b; }
+static int [[Add]](int a, int b, int c) { return a + b + c; }
+LOI: A local variable or function named 'Add' is already defined in this scope
+---
+Console.WriteLine(Add(1, 2));
+Console.WriteLine([[Add3]](1, 2, 3));
+
+static int Add(int a, int b) { return a + b; }
+static int [[Add3]](int a, int b, int c) { return a + b + c; }
+KQ: 3
+KQ: 6
+:::
 → **CS0128**: *A local variable or function named 'Add' is already defined in this scope* ("tên Add đã có rồi"). Đổi tên, hoặc đưa vào `static class` như phần 8.
 
 ### 5. Viết hàm vào giữa code chính, hoặc lồng hàm trong hàm
@@ -312,16 +376,88 @@ Hàm sẽ gọi mãi không ngừng cho tới khi bộ nhớ dành cho việc g�
 Đệ quy rất hợp với bài toán "lồng nhau" (thư mục trong thư mục, cây gia phả). Với việc lặp đơn giản, vòng `for` thường dễ hiểu hơn.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên chữ ref khi gọi
+:::doi Gọi hàm ref mà quên chữ ref
+int n = 5;
+Double([[n]]);
+Console.WriteLine(n);
+
+static void Double(ref int x) { x *= 2; }
+LOI: Argument 1 must be passed with the 'ref' keyword
+---
+int n = 5;
+Double([[ref]] n);
+Console.WriteLine(n);
+
+static void Double(ref int x) { x *= 2; }
+KQ: 10
+:::
 `Double(n);` với hàm `Double(ref int x)` → **CS1620**: *Argument 1 must be passed with the 'ref' keyword* ("đối số 1 phải truyền kèm chữ ref"). Viết `Double(ref n);`.
 
 ### 2. Quên gán tham số out
+:::doi Không gán tham số out
+TimMin(new int⟦[]⟧ { 3, 1, 2 }, out int m);
+Console.WriteLine(m);
+
+static void TimMin(int⟦[]⟧ a, out int min)
+{
+    Console.WriteLine("Tim xong");[[ ]]
+}
+LOI: The out parameter 'min' must be assigned to before control leaves the current method
+---
+TimMin(new int⟦[]⟧ { 3, 1, 2 }, out int m);
+Console.WriteLine(m);
+
+static void TimMin(int⟦[]⟧ a, out int min)
+{
+    Console.WriteLine("Tim xong");
+    [[min = a.Min();]]
+}
+KQ: Tim xong
+KQ: 1
+:::
 Hàm có `out int min` mà không gán `min = ...` → **CS0177**: *The out parameter 'min' must be assigned to before control leaves the current method* ("phải gán out min trước khi rời hàm").
 
 ### 3. Đệ quy không bao giờ dừng
+:::doi Gọi lại với n thay vì n - 1
+Console.WriteLine(GiaiThua(5));
+
+static int GiaiThua(int n)
+{
+    if (n <= 1) return 1;
+    return n * GiaiThua([[n]]);
+}
+NGOAILE: Stack overflow.
+---
+Console.WriteLine(GiaiThua(5));
+
+static int GiaiThua(int n)
+{
+    if (n <= 1) return 1;
+    return n * GiaiThua([[n - 1]]);
+}
+KQ: 120
+:::
 Quên `if` dừng, hoặc gọi lại với `n` thay vì `n - 1` → `Stack overflow.` khi chạy.
 
 ### 4. Tưởng hàm đã sửa biến
+:::doi Tưởng hàm đã sửa biến m
+int m = 5;
+[[Thu(m);]]
+Console.WriteLine(m);
+
+static void Thu(int x) { x = x * 2; }
+KQ: 5
+---
+int m = 5;
+[[m = NhanDoi(m);]]
+Console.WriteLine(m);
+
+static int NhanDoi(int x) { return x * 2; }
+KQ: 10
+:::
 Gọi `Thu(m)` rồi thắc mắc sao `m` không đổi. Hoặc dùng `ref`, hoặc (thường tốt hơn) cho hàm `return` giá trị mới rồi gán: `m = NhanDoi(m);`.
 
 ## Tóm tắt bài học
@@ -641,27 +777,74 @@ Console.WriteLine(so.Sum());               // 55
 Không chắc thì cứ dùng `List`, trong thực tế nó được dùng nhiều hơn mảng.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Dùng Length cho List
+:::doi Length cho List
+var names = new List<string> { "An", "Binh" };
+Console.WriteLine(names.[[Length]]);
+LOI: 'List<string>' does not contain a definition for 'Length'
+---
+var names = new List<string> { "An", "Binh" };
+Console.WriteLine(names.[[Count]]);
+KQ: 2
+:::
 `names.Length` → **CS1061**: *'List<int>' does not contain a definition for 'Length'* ("List không có Length"). Dùng `Count`.
 
 ### 2. Thêm sai kiểu
+:::doi Thêm chuỗi vào List<int>
+var so = new List<int>();
+so.Add([["x"]]);
+Console.WriteLine(so.Count);
+LOI: cannot convert from 'string' to 'int'
+---
+var so = new List<int>();
+so.Add([[5]]);
+Console.WriteLine(so.Count);
+KQ: 1
+:::
 `List<int>` mà `Add("x")` → **CS1503**: *cannot convert from 'string' to 'int'*. List chỉ nhận đúng kiểu đã khai báo.
 
 ### 3. Vượt chỉ số
+:::doi Chỉ số vượt quá số phần tử
+var names = new List<string> { "An", "Binh" };
+Console.WriteLine(names⟦[5]⟧);
+NGOAILE: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+---
+var names = new List<string> { "An", "Binh" };
+Console.WriteLine(names⟦[1]⟧);
+KQ: Binh
+:::
 `names[5]` khi List chỉ có 2 phần tử → khi chạy báo:
-```text
-System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
-```
 "Chỉ số nằm ngoài phạm vi, phải từ 0 tới nhỏ hơn số phần tử."
 
 ### 4. Xóa phần tử trong lúc foreach
-```csharp
+:::doi Xóa phần tử trong lúc foreach
+var names = new List<string> { "An", "Binh", "Chi" };
 foreach (var n in names)
-    if (n == "An") names.Remove(n);
-```
+    if (n == "An") [[names.Remove(n);]]
+Console.WriteLine(string.Join(" ", names));
+NGOAILE: InvalidOperationException: Collection was modified; enumeration operation may not execute.
+---
+var names = new List<string> { "An", "Binh", "Chi" };
+[[names.RemoveAll(n => n == "An");]]
+Console.WriteLine(string.Join(" ", names));
+KQ: Binh Chi
+:::
 Chương trình sập với `InvalidOperationException: Collection was modified; enumeration operation may not execute.` ("Danh sách bị thay đổi, không duyệt tiếp được"). Đang đi qua cuốn sổ mà xé trang thì lạc. Cách sửa: dùng `names.RemoveAll(n => n == "An");` (sẽ học kỹ dấu `=>` này ở Level 14), hoặc dùng `for` đi **ngược** từ cuối về đầu.
 
 ### 5. Quên new
+:::doi Khai báo List mà quên new
+List<int> so;
+[[so]].Add(1);
+Console.WriteLine(so.Count);
+LOI: Use of unassigned local variable 'so'
+---
+List<int> so[[ = new List<int>()]];
+so.Add(1);
+Console.WriteLine(so.Count);
+KQ: 1
+:::
 `List<int> so;` rồi `so.Add(1)` → lỗi vì chưa tạo List. Luôn có `= new List<int>()`.
 
 ## Tóm tắt bài học
@@ -824,20 +1007,68 @@ Console.WriteLine(st.Peek());  // 2  (xem dia tren cung)
 | làm ngược lại, hoàn tác | `Stack<T>` |
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Đọc khóa không tồn tại
+:::doi Đọc khóa chưa có
+var stock = new Dictionary<string, int> { ["tao"] = 5 };
+Console.WriteLine(stock⟦["le"]⟧);
+NGOAILE: KeyNotFoundException: The given key 'le' was not present in the dictionary.
+---
+var stock = new Dictionary<string, int> { ["tao"] = 5 };
+[[if (stock.ContainsKey("le"))]]
+    Console.WriteLine(stock["le"]);
+[[else]]
+    [[Console.WriteLine("Chua co le");]]
+KQ: Chua co le
+:::
 `stock["le"]` khi chưa có `"le"` → khi chạy:
-```text
-System.Collections.Generic.KeyNotFoundException: The given key 'le' was not present in the dictionary.
-```
 "Khóa 'le' không có trong từ điển." Dùng `ContainsKey` hoặc `TryGetValue` trước.
 
 ### 2. Dùng Add với khóa đã có
+:::doi Add với khóa đã có
+var stock = new Dictionary<string, int> { ["tao"] = 5 };
+[[stock.Add("tao", 3);]]
+Console.WriteLine(stock["tao"]);
+NGOAILE: ArgumentException: An item with the same key has already been added.
+---
+var stock = new Dictionary<string, int> { ["tao"] = 5 };
+[[stock⟧⟦["tao"] = 3;]]
+Console.WriteLine(stock["tao"]);
+KQ: 3
+:::
 `stock.Add("tao", 3)` khi đã có `"tao"` → `ArgumentException: An item with the same key has already been added.` ("Khóa này đã có rồi"). Muốn ghi đè thì dùng `stock["tao"] = 3`.
 
 ### 3. Dequeue / Pop khi rỗng
+:::doi Dequeue khi hàng đợi rỗng
+var q = new Queue<string>();
+Console.WriteLine([[q.Dequeue()]]);
+NGOAILE: InvalidOperationException: Queue empty.
+---
+var q = new Queue<string>();
+[[if (q.Count > 0)]]
+    Console.WriteLine(q.Dequeue());
+[[else]]
+    [[Console.WriteLine("Hang doi trong");]]
+KQ: Hang doi trong
+:::
 → `InvalidOperationException: Queue empty.` (hoặc `Stack empty.`). Kiểm tra `Count > 0` trước.
 
 ### 4. Nhầm Queue và Stack
+:::doi Muốn ai đến trước phục vụ trước
+NHAN: Sai (Stack) | Đúng (Queue)
+var hang = new [[Stack]]<string>();
+hang.[[Push]]("A"); hang.[[Push]]("B"); hang.[[Push]]("C");
+while (hang.Count > 0)
+    Console.Write(hang.[[Pop]]() + " ");
+KQ: C B A
+---
+var hang = new [[Queue]]<string>();
+hang.[[Enqueue]]("A"); hang.[[Enqueue]]("B"); hang.[[Enqueue]]("C");
+while (hang.Count > 0)
+    Console.Write(hang.[[Dequeue]]() + " ");
+KQ: A B C
+:::
 Nhớ hình ảnh: Queue = hàng người, Stack = chồng đĩa.
 
 ## Tóm tắt bài học

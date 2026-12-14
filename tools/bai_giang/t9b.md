@@ -109,16 +109,88 @@ Hàm sẽ gọi mãi không ngừng cho tới khi bộ nhớ dành cho việc g�
 Đệ quy rất hợp với bài toán "lồng nhau" (thư mục trong thư mục, cây gia phả). Với việc lặp đơn giản, vòng `for` thường dễ hiểu hơn.
 
 ## Lỗi hay gặp
+Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
+
 ### 1. Quên chữ ref khi gọi
+:::doi Gọi hàm ref mà quên chữ ref
+int n = 5;
+Double([[n]]);
+Console.WriteLine(n);
+
+static void Double(ref int x) { x *= 2; }
+LOI: Argument 1 must be passed with the 'ref' keyword
+---
+int n = 5;
+Double([[ref]] n);
+Console.WriteLine(n);
+
+static void Double(ref int x) { x *= 2; }
+KQ: 10
+:::
 `Double(n);` với hàm `Double(ref int x)` → **CS1620**: *Argument 1 must be passed with the 'ref' keyword* ("đối số 1 phải truyền kèm chữ ref"). Viết `Double(ref n);`.
 
 ### 2. Quên gán tham số out
+:::doi Không gán tham số out
+TimMin(new int⟦[]⟧ { 3, 1, 2 }, out int m);
+Console.WriteLine(m);
+
+static void TimMin(int⟦[]⟧ a, out int min)
+{
+    Console.WriteLine("Tim xong");[[ ]]
+}
+LOI: The out parameter 'min' must be assigned to before control leaves the current method
+---
+TimMin(new int⟦[]⟧ { 3, 1, 2 }, out int m);
+Console.WriteLine(m);
+
+static void TimMin(int⟦[]⟧ a, out int min)
+{
+    Console.WriteLine("Tim xong");
+    [[min = a.Min();]]
+}
+KQ: Tim xong
+KQ: 1
+:::
 Hàm có `out int min` mà không gán `min = ...` → **CS0177**: *The out parameter 'min' must be assigned to before control leaves the current method* ("phải gán out min trước khi rời hàm").
 
 ### 3. Đệ quy không bao giờ dừng
+:::doi Gọi lại với n thay vì n - 1
+Console.WriteLine(GiaiThua(5));
+
+static int GiaiThua(int n)
+{
+    if (n <= 1) return 1;
+    return n * GiaiThua([[n]]);
+}
+NGOAILE: Stack overflow.
+---
+Console.WriteLine(GiaiThua(5));
+
+static int GiaiThua(int n)
+{
+    if (n <= 1) return 1;
+    return n * GiaiThua([[n - 1]]);
+}
+KQ: 120
+:::
 Quên `if` dừng, hoặc gọi lại với `n` thay vì `n - 1` → `Stack overflow.` khi chạy.
 
 ### 4. Tưởng hàm đã sửa biến
+:::doi Tưởng hàm đã sửa biến m
+int m = 5;
+[[Thu(m);]]
+Console.WriteLine(m);
+
+static void Thu(int x) { x = x * 2; }
+KQ: 5
+---
+int m = 5;
+[[m = NhanDoi(m);]]
+Console.WriteLine(m);
+
+static int NhanDoi(int x) { return x * 2; }
+KQ: 10
+:::
 Gọi `Thu(m)` rồi thắc mắc sao `m` không đổi. Hoặc dùng `ref`, hoặc (thường tốt hơn) cho hàm `return` giá trị mới rồi gán: `m = NhanDoi(m);`.
 
 ## Tóm tắt bài học
