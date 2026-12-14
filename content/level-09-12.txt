@@ -1,6 +1,169 @@
 === LEVEL 9 | Phương thức (method) | Chia nhỏ chương trình: tham số, giá trị trả về, ref/out, overload, đệ quy
 --- THEORY t9a | Khai báo và gọi phương thức
-Phương thức gom một đoạn code thành khối có tên, tái sử dụng nhiều lần.
+## Bạn sẽ học được gì
+- Phương thức (method, hay gọi là "hàm") là gì và vì sao cần nó.
+- Viết một hàm: kiểu trả về, tên, tham số, thân hàm.
+- Gọi hàm, truyền **đối số** vào, nhận kết quả bằng `return`.
+- Hàm `void` (không trả về gì), tham số mặc định, gọi theo tên tham số.
+- Nạp chồng (overload): nhiều hàm cùng tên.
+
+:::note Bạn cần biết trước
+Biến, `if`, vòng lặp, mảng (Level 2–7). Bạn đã **dùng** nhiều hàm có sẵn rồi: `Console.WriteLine(...)`, `Math.Max(...)`, `s.ToUpper()`. Bài này dạy bạn **tự viết** hàm của mình.
+:::
+
+## 1. Vì sao cần hàm?
+Hãy nghĩ tới **công thức nấu ăn**. Bạn viết công thức "pha cà phê sữa" **một lần**. Lần sau muốn pha, chỉ cần nói "pha cà phê sữa", không phải kể lại từng bước.
+
+Hàm cũng vậy: gom một đoạn code thành một khối **có tên**. Viết một lần, **gọi** bao nhiêu lần cũng được.
+
+Lợi ích:
+- **Không lặp code**: sửa một chỗ, mọi nơi gọi đều được sửa theo.
+- **Dễ đọc**: `TinhDiemTrungBinh(diem)` dễ hiểu hơn 10 dòng tính toán.
+- **Chia nhỏ** bài toán lớn thành nhiều việc nhỏ.
+
+## 2. Cấu tạo một hàm
+```csharp
+static int Add(int a, int b)
+{
+    return a + b;
+}
+```
+:::fig Hình 1. Các phần của một hàm
+<svg viewBox="0 0 560 196" role="img" aria-label="Các phần của hàm: static, kiểu trả về int, tên Add, tham số int a và int b, thân hàm return a cộng b" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t9a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="30" y="40" font-size="16" fill="var(--muted)" text-anchor="start" font-weight="700" font-family="var(--mono)" >static</text><path d="M30 48 H87.6" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M58.8 50 V58" stroke="var(--muted)" stroke-width="1" fill="none"/><text x="58.8" y="70" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="700"  >tạm luôn viết</text><text x="97.19999999999999" y="40" font-size="16" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >int</text><path d="M97.19999999999999 48 H125.99999999999999" stroke="var(--c-orange)" stroke-width="2" fill="none"/><path d="M111.6 50 V80" stroke="var(--c-orange)" stroke-width="1" fill="none"/><text x="111.6" y="92" font-size="12" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >kiểu trả về</text><text x="135.6" y="40" font-size="16" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >Add</text><path d="M135.6 48 H164.39999999999998" stroke="var(--accent)" stroke-width="2" fill="none"/><path d="M150.0 50 V58" stroke="var(--accent)" stroke-width="1" fill="none"/><text x="150.0" y="70" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="700"  >tên hàm</text><text x="174.0" y="40" font-size="16" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >(int a, int b)</text><path d="M174.0 48 H308.4" stroke="var(--c-teal)" stroke-width="2" fill="none"/><path d="M241.2 50 V80" stroke="var(--c-teal)" stroke-width="1" fill="none"/><text x="241.2" y="92" font-size="12" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >tham số (nguyên liệu)</text><text x="30" y="126" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >{</text><text x="60" y="152" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >return a + b;</text><text x="30" y="178" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >}</text><text x="250" y="152" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400"  >← thân hàm: trả kết quả về chỗ gọi</text></svg>
+:::
+
+Đọc từ trái sang phải:
+- `static`: tạm thời cứ viết chữ này ở đầu (ý nghĩa sẽ rõ ở Level 11).
+- `int`: **kiểu trả về**, hàm này trả lại một số nguyên.
+- `Add`: **tên hàm**. Quy ước C#: viết hoa chữ cái đầu mỗi từ, ví dụ `TinhTong`, `InBangCuuChuong`.
+- `(int a, int b)`: **tham số** (parameter), là những "nguyên liệu" hàm cần. Mỗi tham số có kiểu và tên, cách nhau dấu phẩy.
+- `{ ... }`: **thân hàm**, code chạy khi hàm được gọi.
+- `return a + b;`: **trả về** kết quả cho nơi gọi. *return* = trả lại.
+
+## 3. Gọi hàm
+```csharp
+int kq = Add(3, 4);
+Console.WriteLine(kq);          // 7
+Console.WriteLine(Add(10, 20)); // 30
+```
+Khi gặp `Add(3, 4)`:
+1. Máy nhảy vào hàm `Add`, gán `a = 3`, `b = 4`.
+2. Chạy thân hàm, gặp `return 7`.
+3. Quay về chỗ gọi, `Add(3, 4)` được **thay bằng** `7`.
+
+:::fig Hình 2. Gọi hàm: đưa 3, 4 vào, nhận 7 về
+<svg viewBox="0 0 580 178" role="img" aria-label="Gọi Add với 3 và 4, hàm trả về 7" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t9a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="28" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >int kq = Add(3, 4);</text><rect x="30.0" y="70.0" width="100" height="40" rx="20.0" fill="var(--bg)" stroke="var(--c-teal)" stroke-width="1.8" /><text x="80" y="95" font-size="14" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >3, 4</text><path d="M132 90L210 90" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t9a2)"/><text x="170" y="78" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >đưa vào</text><rect x="214" y="56" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="299" y="84" font-size="16" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Add</text><text x="299" y="106" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="400" font-family="var(--mono)" >a = 3, b = 4</text><path d="M388 90L466 90" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t9a2)"/><text x="427" y="78" font-size="11.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >return</text><rect x="475.0" y="70.0" width="70" height="40" rx="20.0" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="1.8" /><text x="510" y="95" font-size="14" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7</text><text x="20" y="160" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400"  >Add(3, 4) được thay bằng 7, nên kq = 7</text></svg>
+:::
+
+Hai giá trị `3`, `4` bạn đưa vào gọi là **đối số** (argument). Tham số là "chỗ trống" trong định nghĩa, đối số là "giá trị thật" khi gọi.
+
+:::reveal Đoán trước: Add(Add(1, 2), 5) bằng bao nhiêu?
+Tính trong ra ngoài: `Add(1, 2)` là 3, rồi `Add(3, 5)` là `8`.
+:::
+
+## 4. Viết hàm ở đâu trong Program.cs?
+Project của bạn dùng kiểu "code chính viết thẳng" (top-level statements). Hàm viết **bên dưới** phần code chính:
+```csharp
+// ---- code chinh ----
+Console.WriteLine(Add(3, 4));
+Greet("An");
+
+// ---- cac ham ----
+static int Add(int a, int b)
+{
+    return a + b;
+}
+
+static void Greet(string name)
+{
+    Console.WriteLine($"Chao {name}");
+}
+```
+Gọi hàm trước rồi mới viết hàm ở dưới vẫn chạy bình thường.
+
+## 5. Hàm void: làm việc, không trả về
+*void* = trống rỗng. Hàm `void` chỉ **làm một việc** (in ra, vẽ hình…), không đưa lại kết quả nào.
+```csharp
+static void Greet(string name)
+{
+    Console.WriteLine($"Chao {name}");
+}
+```
+Gọi: `Greet("An");` in ra `Chao An`. Hàm void không cần `return`.
+
+| | Hàm có kiểu trả về (`int`, `bool`…) | Hàm `void` |
+|---|---|---|
+| Có `return giá_trị;` | **bắt buộc** | không |
+| Gán vào biến được? | `int x = Add(1, 2);` | không |
+| Ví dụ đời thường | máy tính: bấm xong cho ra con số | cái loa: bấm là phát, không đưa lại gì |
+
+## 6. Hàm một dòng với =>
+Hàm chỉ có một lệnh `return` thì viết gọn bằng mũi tên `=>`:
+```csharp
+static bool IsEven(int n) => n % 2 == 0;
+```
+Giống hệt:
+```csharp
+static bool IsEven(int n)
+{
+    return n % 2 == 0;
+}
+```
+Cách gõ `=>`: dấu bằng rồi dấu lớn hơn (Shift + phím dấu chấm).
+
+## 7. Tham số mặc định và gọi theo tên
+Cho tham số một **giá trị sẵn**. Khi gọi mà không đưa giá trị đó, hàm dùng giá trị sẵn:
+```csharp
+static int Price(int gia, int thue = 10)   // thue mac dinh 10%
+{
+    return gia + gia * thue / 100;
+}
+
+Console.WriteLine(Price(100));           // 110 (dung thue = 10)
+Console.WriteLine(Price(100, 5));        // 105
+Console.WriteLine(Price(100, thue: 5));  // 105, ghi ro ten tham so
+```
+`thue: 5` là **gọi theo tên**: ghi rõ giá trị này dành cho tham số nào, đọc dễ hiểu hơn. Tham số mặc định phải đứng **cuối** danh sách.
+
+## 8. Nạp chồng (overload): cùng tên, khác tham số
+Đôi khi muốn hai hàm cùng tên `Max`: một hàm nhận 2 số, một hàm nhận 3 số. Đó là **nạp chồng**. C# phân biệt chúng qua **số lượng hoặc kiểu** tham số.
+
+Lưu ý: các hàm viết thẳng dưới code chính **không** nạp chồng được (Rider sẽ báo trùng tên). Muốn overload, đặt hàm vào một `static class`, rồi gọi qua tên class:
+```csharp
+Console.WriteLine(Calc.Max(3, 9));     // 9
+Console.WriteLine(Calc.Max(3, 9, 5));  // 9
+
+static class Calc
+{
+    public static int Max(int a, int b) => a > b ? a : b;
+    public static int Max(int a, int b, int c) => Max(Max(a, b), c);
+}
+```
+Tạm hiểu `static class` là một "hộp chứa các hàm", còn `public` là "cho phép bên ngoài gọi". Level 11 sẽ giải thích kỹ.
+
+## Lỗi hay gặp
+### 1. Quên return ở một nhánh
+```csharp
+static int Add(int a, int b)
+{
+    if (a > 0) return a + b;
+}
+```
+Lỗi **CS0161**: *not all code paths return a value* ("không phải đường đi nào cũng trả về giá trị"). Nếu `a <= 0` thì hàm không biết trả gì. Mọi nhánh đều phải có `return`.
+
+### 2. Gọi thiếu đối số
+`Add(1)` → **CS7036**: *There is no argument given that corresponds to the required parameter 'b'* ("chưa đưa giá trị cho tham số b"). Đếm lại số tham số.
+
+### 3. Dùng kết quả của hàm void
+`Console.WriteLine(Greet("An"));` → **CS1503**: *cannot convert from 'void'*. Hàm void không có gì để in. Chỉ gọi `Greet("An");`.
+
+### 4. Hai hàm cùng tên ngay dưới code chính
+→ **CS0128**: *A local variable or function named 'Add' is already defined in this scope* ("tên Add đã có rồi"). Đổi tên, hoặc đưa vào `static class` như phần 8.
+
+### 5. Viết hàm vào giữa code chính, hoặc lồng hàm trong hàm
+Giữ thói quen: code chính ở trên, các hàm ở dưới cùng, mỗi hàm tách riêng.
+
+## Tóm tắt bài học
 ```csharp
 // kieu_tra_ve TenPhuongThuc(tham so)
 static int Add(int a, int b)
@@ -13,34 +176,155 @@ static void Greet(string name)   // void = khong tra ve gi
     Console.WriteLine($"Chao {name}");
 }
 
-static bool IsEven(int n) => n % 2 == 0;  // expression-bodied
+static bool IsEven(int n) => n % 2 == 0;  // ham mot dong
 
 Console.WriteLine(Add(3, 4));  // 7
 Greet("An");
 ```
-Với top-level statements, các hàm `static` viết **bên dưới** phần code chính trong `Program.cs`.
+- Tham số = chỗ trống khi viết hàm. Đối số = giá trị thật khi gọi.
+- Hàm có kiểu trả về phải `return` ở mọi nhánh. Hàm `void` thì không.
 
-## Tham số mặc định & đặt tên
-```csharp
-static double Price(double p, double tax = 0.1) => p * (1 + tax);
-Price(100);            // 110
-Price(100, tax: 0.05); // 105
-```
-## Nạp chồng (overload)
-Cùng tên, khác danh sách tham số. Lưu ý: các hàm viết thẳng bên dưới code chính (hàm cục bộ) **không** nạp chồng được. Muốn overload, đặt các hàm vào một `static class` rồi gọi qua tên class:
-```csharp
-Console.WriteLine(Calc.Max(3, 9));     // 9
-Console.WriteLine(Calc.Max(3, 9, 5));  // 9
+## Tự kiểm tra
+:::reveal Câu 1. Viết dòng đầu (khai báo) của hàm nhận một string tên và một int tuổi, trả về true/false.
+`static bool TenHam(string ten, int tuoi)`.
+:::
 
-static class Calc
+:::reveal Câu 2. static int Binh(int x) => x * x; thì Binh(Binh(2)) bằng mấy?
+`Binh(2)` là 4, `Binh(4)` là `16`.
+:::
+
+:::reveal Câu 3. Với hàm Price ở phần 7, Price(200) bằng mấy?
+`200 + 200 * 10 / 100` = `220`.
+:::
+
+## Thử thay đổi trong Rider
+1. Viết hàm `static double DienTichTron(double r)` trả về `Math.PI * r * r`, gọi với r = 2.
+2. Viết hàm `static void InDong(char c, int n)` in `n` ký tự `c` trên một dòng.
+3. Thêm vào `Calc` một hàm `Max` nhận **mảng** `int[]` và trả về số lớn nhất.
+--- THEORY t9b | ref, out và đệ quy
+## Bạn sẽ học được gì
+- Khi truyền một biến vào hàm, hàm nhận **bản sao** hay **bản gốc**?
+- `ref`: cho hàm sửa thẳng biến gốc.
+- `out`: cho hàm trả về **thêm** kết quả (bạn đã gặp ở `int.TryParse`).
+- Đệ quy: hàm tự gọi lại chính nó, và vì sao luôn cần **điều kiện dừng**.
+
+:::note Bạn cần biết trước
+Khai báo và gọi hàm (bài trước).
+:::
+
+## 1. Mặc định: hàm nhận bản sao
+```csharp
+int m = 5;
+Thu(m);
+Console.WriteLine(m);   // 5  (khong doi!)
+
+static void Thu(int x)
 {
-    public static int Max(int a, int b) => a > b ? a : b;
-    public static int Max(int a, int b, int c) => Max(Max(a, b), c);
+    x *= 2;             // chi sua ban sao
 }
 ```
-Bạn sẽ học kỹ về `class` ở Level 11; tạm hiểu `static class` là "hộp chứa các hàm".
---- THEORY t9b | ref, out và đệ quy
-Mặc định tham số kiểu số được **truyền bản sao**. Muốn sửa biến gốc dùng `ref`; muốn trả thêm kết quả dùng `out`.
+Khi gọi `Thu(m)`, C# **chép** giá trị 5 của `m` sang tham số `x`. Hàm nhân đôi `x` thành 10, nhưng `m` ở ngoài vẫn là 5.
+
+Ví von: bạn **photo** một tờ giấy đưa cho bạn bè. Họ viết bậy lên bản photo thì bản gốc của bạn vẫn sạch.
+
+:::fig Hình 1. Truyền bình thường (bản sao) và truyền ref (bản gốc)
+<svg viewBox="0 0 600 178" role="img" aria-label="Truyền bình thường: x là bản sao của m nên m không đổi. Truyền ref: x và n là cùng một biến" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t9b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="150" y="26" font-size="14" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Thu(m)  — bản sao</text><rect x="32.0" y="58.0" width="96" height="64" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="40.0" y="46.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="52.0" y="62.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >m</text><text x="80" y="103.36" font-size="26" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >5</text><rect x="172.0" y="58.0" width="96" height="64" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="180.0" y="46.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="192.0" y="62.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >x</text><text x="220" y="103.36" font-size="26" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >10</text><path d="M130 90L170 90" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t9b1)" stroke-dasharray="5 5"/><text x="150" y="76" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >chép</text><text x="150" y="160" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >x đổi, m vẫn là 5</text><text x="450" y="26" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Double(ref n)  — bản gốc</text><rect x="380" y="50" width="140" height="84" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" /><text x="450" y="74" font-size="15" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >n  =  x</text><text x="450" y="112" font-size="26" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >10</text><text x="450" y="160" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >cùng một hộp: sửa x là sửa n</text></svg>
+:::
+
+## 2. ref: đưa bản gốc
+Thêm chữ `ref` (viết tắt *reference* = tham chiếu, chỉ chỗ) ở **cả hai nơi**: khi viết hàm và khi gọi hàm.
+```csharp
+int n = 5;
+Double(ref n);
+Console.WriteLine(n);   // 10
+
+static void Double(ref int x)
+{
+    x *= 2;             // sua thang bien n
+}
+```
+Bây giờ `x` không phải bản sao nữa, nó **chính là** `n` (chỉ mang tên khác). Sửa `x` là sửa `n`.
+
+Biến truyền bằng `ref` phải **có giá trị trước** khi gọi.
+
+:::tip Mảng thì khác
+Truyền **mảng** vào hàm thì hàm sửa được phần tử của mảng gốc, dù không có `ref`. Ví dụ `static void DoiMang(int[] a) { a[0] = 99; }` sẽ đổi luôn mảng bên ngoài. Lý do (kiểu tham chiếu) bạn sẽ hiểu ở Level 11.
+:::
+
+## 3. out: trả về thêm kết quả
+`return` chỉ trả **một** giá trị. Muốn hàm cho ra **hai** kết quả, ví dụ số nhỏ nhất và lớn nhất, dùng `out`:
+```csharp
+MinMax(new[] { 3, 9, 1 }, out int lo, out int hi);
+Console.WriteLine($"{lo} {hi}");   // 1 9
+
+static void MinMax(int[] a, out int min, out int max)
+{
+    min = a.Min();
+    max = a.Max();
+}
+```
+- `out int lo` khi gọi: vừa **tạo** biến `lo`, vừa nói "hàm sẽ điền giá trị vào đây".
+- Trong hàm, **bắt buộc** gán giá trị cho mọi tham số `out` trước khi kết thúc.
+- `a.Min()`, `a.Max()` là hàm có sẵn tìm min, max của mảng.
+
+Bạn đã dùng `out` rồi đấy:
+```csharp
+bool ok = int.TryParse("12a", out int k);   // ok = False, k = 0
+```
+`TryParse` trả về `bool` (đổi được hay không), còn con số thì đưa ra qua `out`.
+
+| | Trước khi gọi | Trong hàm |
+|---|---|---|
+| `ref` | biến **phải có** giá trị | được đọc và sửa |
+| `out` | **không cần** giá trị | **phải** gán giá trị |
+
+## 4. Đệ quy: hàm gọi chính nó
+Đệ quy (recursion) là khi một hàm **tự gọi lại chính nó** với một bài toán **nhỏ hơn**.
+
+Ví von: búp bê Nga (matryoshka). Mở con lớn ra thấy con nhỏ hơn, mở tiếp thấy con nhỏ hơn nữa… cho tới **con nhỏ nhất không mở được**. Con nhỏ nhất đó chính là **điều kiện dừng**.
+
+Ví dụ giai thừa: `5! = 5 × 4 × 3 × 2 × 1 = 120`. Nhận ra: `5! = 5 × 4!`, `4! = 4 × 3!`… và `1! = 1`.
+```csharp
+Console.WriteLine(Factorial(5));   // 120
+
+static int Factorial(int n)
+{
+    if (n <= 1) return 1;          // dieu kien dung
+    return n * Factorial(n - 1);   // goi lai voi bai toan nho hon
+}
+```
+:::fig Hình 2. Factorial(4): gọi xuống tới đáy, rồi nhân dần lên
+<svg viewBox="0 0 600 236" role="img" aria-label="Factorial 4 gọi Factorial 3, 2, 1; Factorial 1 trả 1, rồi lần lượt trả 2, 6, 24" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t9b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="130" y="22" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >gọi xuống ↓</text><text x="460" y="22" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >trả kết quả lên ↑</text><rect x="40" y="36" width="170" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" /><text x="125" y="60" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Factorial(4)</text><path d="M216 54L380 54" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t9b2)" stroke-dasharray="5 5"/><text x="390" y="59" font-size="13.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >4 × 6 = 24</text><path d="M80 72 V84" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#mk-t9b2)"/><rect x="66" y="84" width="170" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" /><text x="151" y="108" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Factorial(3)</text><path d="M242 102L380 102" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t9b2)" stroke-dasharray="5 5"/><text x="390" y="107" font-size="13.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >3 × 2 = 6</text><path d="M106 120 V132" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#mk-t9b2)"/><rect x="92" y="132" width="170" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" /><text x="177" y="156" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Factorial(2)</text><path d="M268 150L380 150" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t9b2)" stroke-dasharray="5 5"/><text x="390" y="155" font-size="13.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >2 × 1 = 2</text><path d="M132 168 V180" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#mk-t9b2)"/><rect x="118" y="180" width="170" height="36" rx="8" fill="var(--plane)" stroke="var(--c-red)" stroke-width="1.5" /><text x="203" y="204" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >Factorial(1)</text><path d="M294 198L380 198" stroke="var(--c-orange)" stroke-width="2" fill="none" marker-end="url(#mk-t9b2)" stroke-dasharray="5 5"/><text x="390" y="203" font-size="13.5" fill="var(--c-red)" text-anchor="start" font-weight="700" font-family="var(--mono)" >trả 1 (dừng)</text></svg>
+:::
+
+Mọi hàm đệ quy có **2 phần**:
+1. **Điều kiện dừng**: trường hợp đơn giản nhất, trả kết quả ngay (`n <= 1` thì trả 1).
+2. **Bước đệ quy**: gọi lại với đầu vào **nhỏ hơn** (`n - 1`), để dần dần chạm điều kiện dừng.
+
+:::reveal Đoán trước: static int Tong(int n) { if (n == 0) return 0; return n + Tong(n - 1); } thì Tong(4) bằng mấy?
+`4 + 3 + 2 + 1 + 0` = `10`.
+:::
+
+:::warn Thiếu điều kiện dừng
+Hàm sẽ gọi mãi không ngừng cho tới khi bộ nhớ dành cho việc gọi hàm bị đầy. Chương trình sập với thông báo `Stack overflow.` (tràn ngăn xếp). Rider **không** báo lỗi trước, chỉ sập khi chạy.
+:::
+
+Đệ quy rất hợp với bài toán "lồng nhau" (thư mục trong thư mục, cây gia phả). Với việc lặp đơn giản, vòng `for` thường dễ hiểu hơn.
+
+## Lỗi hay gặp
+### 1. Quên chữ ref khi gọi
+`Double(n);` với hàm `Double(ref int x)` → **CS1620**: *Argument 1 must be passed with the 'ref' keyword* ("đối số 1 phải truyền kèm chữ ref"). Viết `Double(ref n);`.
+
+### 2. Quên gán tham số out
+Hàm có `out int min` mà không gán `min = ...` → **CS0177**: *The out parameter 'min' must be assigned to before control leaves the current method* ("phải gán out min trước khi rời hàm").
+
+### 3. Đệ quy không bao giờ dừng
+Quên `if` dừng, hoặc gọi lại với `n` thay vì `n - 1` → `Stack overflow.` khi chạy.
+
+### 4. Tưởng hàm đã sửa biến
+Gọi `Thu(m)` rồi thắc mắc sao `m` không đổi. Hoặc dùng `ref`, hoặc (thường tốt hơn) cho hàm `return` giá trị mới rồi gán: `m = NhanDoi(m);`.
+
+## Tóm tắt bài học
 ```csharp
 static void Double(ref int x) { x *= 2; }
 int n = 5;
@@ -52,7 +336,6 @@ static void MinMax(int[] a, out int min, out int max)
 }
 MinMax(new[] { 3, 9, 1 }, out int lo, out int hi);
 ```
-**Đệ quy**: hàm tự gọi lại chính nó. Luôn cần **điều kiện dừng**.
 ```csharp
 static int Factorial(int n)
 {
@@ -60,6 +343,27 @@ static int Factorial(int n)
     return n * Factorial(n - 1);   // goi lai voi bai toan nho hon
 }
 ```
+- Mặc định hàm nhận **bản sao** của số.
+- `ref`: sửa bản gốc. `out`: trả thêm kết quả.
+- Đệ quy = điều kiện dừng + gọi lại với bài toán nhỏ hơn.
+
+## Tự kiểm tra
+:::reveal Câu 1. int a = 3; static void Tang(int x) { x++; } Gọi Tang(a); thì a bằng mấy? Muốn a thành 4 phải sửa gì?
+`a` vẫn là 3. Sửa thành `static void Tang(ref int x)` và gọi `Tang(ref a);`.
+:::
+
+:::reveal Câu 2. Factorial(3) gọi Factorial tổng cộng mấy lần (tính cả lần đầu)?
+3 lần: `Factorial(3)`, `Factorial(2)`, `Factorial(1)`. Kết quả 6.
+:::
+
+:::reveal Câu 3. Khi nào dùng out thay vì return?
+Khi cần trả về **nhiều hơn một** giá trị, hoặc trả "thành công hay không" bằng `return` và kết quả thật qua `out` (như `TryParse`).
+:::
+
+## Thử thay đổi trong Rider
+1. Viết hàm `static void Swap(ref int a, ref int b)` đổi chỗ hai số, kiểm tra bằng cách in trước và sau.
+2. Viết hàm đệ quy `LuyThua(int a, int n)` tính `a` mũ `n` (điều kiện dừng: `n == 0` trả 1).
+3. Thử xóa dòng điều kiện dừng của `Factorial` rồi chạy để thấy `Stack overflow.`
 --- EX 9.1 | code | t9a | Hàm tính diện tích | 1
 TASK:
 Viết hàm `static double RectArea(double w, double h)` trả về diện tích hình chữ nhật. Gọi hàm với (4, 2.5) và in kết quả.
