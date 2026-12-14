@@ -461,15 +461,96 @@ else
 
 === LEVEL 6 | Vòng lặp | Lặp lại công việc với for, while, do-while, break/continue
 --- THEORY t6a | for và while
-**for** — khi biết trước số lần lặp:
+## Bạn sẽ học được gì
+- Cho máy **lặp lại** một việc nhiều lần mà chỉ viết code một lần.
+- Dùng `for` khi biết trước số lần lặp, `while` khi lặp tới lúc điều kiện thay đổi, `do-while` khi cần chạy ít nhất một lần.
+- Dùng mẫu **cộng dồn** và **đếm** rất hay gặp.
+- Tránh vòng lặp vô tận và lỗi lệch một lần.
+
+:::note Bạn cần biết trước
+Điều kiện và so sánh (Level 5), `++` và `+=` (Level 3).
+:::
+
+## 1. Vì sao cần vòng lặp?
+Muốn in `Lan 1` tới `Lan 5`, bạn có thể viết 5 dòng `Console.WriteLine`. Nhưng nếu cần 1000 lần thì sao? **Vòng lặp** cho phép viết việc cần làm **một lần**, rồi bảo máy lặp lại bao nhiêu lần tùy ý.
+
+## 2. Vòng for: khi biết trước số lần
 ```csharp
 for (int i = 1; i <= 5; i++)
 {
     Console.WriteLine($"Lan {i}");
 }
-// khoi tao; dieu kien; buoc nhay
 ```
-**while** — lặp khi điều kiện còn đúng:
+:::reveal Xem kết quả
+```text
+Lan 1
+Lan 2
+Lan 3
+Lan 4
+Lan 5
+```
+:::
+
+:::fig Hình 1. Ba phần trong ngoặc của for, và thân vòng lặp
+<svg viewBox="0 0 760 238" role="img" aria-label="Các phần của vòng for: bắt đầu int i bằng 1, điều kiện i nhỏ hơn hoặc bằng 5, bước nhảy i++, thân vòng lặp" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t6a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="30" y="50" font-size="22" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >for&#160;(</text><text x="96.0" y="50" font-size="22" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >int&#160;i&#160;=&#160;1</text><path d="M99.0 59L99.0 65L211.8 65L211.8 59" stroke="var(--accent)" stroke-width="2" fill="none"/><path d="M155.4 65L155.4 74" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="155.4" y="88" font-size="13.5" fill="var(--accent)" text-anchor="middle" font-weight="700"  >① bắt đầu</text><text x="155.4" y="105" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >chạy 1 lần duy nhất</text><text x="214.8" y="50" font-size="22" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >;&#160;</text><text x="241.20000000000002" y="50" font-size="22" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >i&#160;<=&#160;5</text><path d="M244.20000000000002 59L244.20000000000002 65L317.4 65L317.4 59" stroke="var(--c-orange)" stroke-width="2" fill="none"/><path d="M280.8 65L280.8 118" stroke="var(--c-orange)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="280.8" y="132" font-size="13.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >② điều kiện</text><text x="280.8" y="149" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >kiểm tra TRƯỚC mỗi vòng</text><text x="320.4" y="50" font-size="22" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >;&#160;</text><text x="346.79999999999995" y="50" font-size="22" fill="var(--c-teal)" text-anchor="start" font-weight="700" font-family="var(--mono)" >i++</text><path d="M349.79999999999995 59L349.79999999999995 65L383.4 65L383.4 59" stroke="var(--c-teal)" stroke-width="2" fill="none"/><path d="M366.59999999999997 65L366.59999999999997 74" stroke="var(--c-teal)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="366.59999999999997" y="88" font-size="13.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >④ bước nhảy</text><text x="366.59999999999997" y="105" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >chạy SAU mỗi vòng</text><text x="386.4" y="50" font-size="22" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >)</text><text x="30" y="166" font-size="18" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >{</text><text x="70" y="194" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Console</text><text x="137.2" y="194" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >.</text><text x="146.79999999999998" y="194" font-size="16" fill="var(--accent)" text-anchor="start" font-weight="500" font-family="var(--mono)" >WriteLine</text><text x="233.2" y="194" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >(</text><text x="242.79999999999998" y="194" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >$</text><text x="252.39999999999998" y="194" font-size="16" fill="var(--c-teal)" text-anchor="start" font-weight="500" font-family="var(--mono)" >"Lan&#160;{i}"</text><text x="338.79999999999995" y="194" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >)</text><text x="348.4" y="194" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >;</text><text x="30" y="222" font-size="18" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >}</text><text x="550" y="194" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700"  >③ thân vòng lặp: việc lặp lại</text></svg>
+:::
+
+Trong ngoặc của `for` có ba phần, cách nhau bằng dấu **chấm phẩy**:
+1. **Bắt đầu** `int i = 1`: tạo biến đếm `i`, chạy **một lần** lúc đầu.
+2. **Điều kiện** `i <= 5`: kiểm tra **trước mỗi vòng**. Đúng thì làm thân vòng lặp, sai thì thoát.
+3. **Bước nhảy** `i++`: chạy **sau mỗi vòng**, tăng `i` thêm 1.
+
+Thứ tự máy chạy: ① → ② → ③ → ④ → ② → ③ → ④ → … cho tới khi ② sai.
+
+:::fig Hình 2. Theo dõi i qua từng vòng
+<svg viewBox="0 0 760 240" role="img" aria-label="Bảng theo dõi vòng for: i từ 1 đến 5 điều kiện đúng và in Lan 1 đến Lan 5; i bằng 6 điều kiện sai nên thoát" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t6a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="40" y="26" font-size="13.5" fill="var(--accent)" text-anchor="start" font-weight="700"  >i</text><text x="150" y="26" font-size="13.5" fill="var(--c-orange)" text-anchor="start" font-weight="700"  >② điều kiện</text><text x="330" y="26" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700"  >③ in ra</text><text x="520" y="26" font-size="13.5" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >④ i++</text><rect x="24" y="36" width="700" height="28" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1" /><text x="40" y="56" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >1</text><text x="150" y="56" font-size="14.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >1 <= 5 ✓</text><text x="330" y="56" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Lan 1</text><text x="520" y="56" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="600"  >i thành 2</text><rect x="24" y="66" width="700" height="28" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1" /><text x="40" y="86" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >2</text><text x="150" y="86" font-size="14.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >2 <= 5 ✓</text><text x="330" y="86" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Lan 2</text><text x="520" y="86" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="600"  >i thành 3</text><rect x="24" y="96" width="700" height="28" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1" /><text x="40" y="116" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >3</text><text x="150" y="116" font-size="14.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >3 <= 5 ✓</text><text x="330" y="116" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Lan 3</text><text x="520" y="116" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="600"  >i thành 4</text><rect x="24" y="126" width="700" height="28" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1" /><text x="40" y="146" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >4</text><text x="150" y="146" font-size="14.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >4 <= 5 ✓</text><text x="330" y="146" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Lan 4</text><text x="520" y="146" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="600"  >i thành 5</text><rect x="24" y="156" width="700" height="28" rx="6" fill="var(--plane)" stroke="var(--line)" stroke-width="1" /><text x="40" y="176" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >5</text><text x="150" y="176" font-size="14.5" fill="var(--c-orange)" text-anchor="start" font-weight="700" font-family="var(--mono)" >5 <= 5 ✓</text><text x="330" y="176" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="500" font-family="var(--mono)" >Lan 5</text><text x="520" y="176" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="600"  >i thành 6</text><rect x="24" y="186" width="700" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--line)" stroke-width="1" /><text x="40" y="206" font-size="14.5" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >6</text><text x="150" y="206" font-size="14.5" fill="var(--c-red)" text-anchor="start" font-weight="700" font-family="var(--mono)" >6 <= 5 ✗</text><text x="330" y="206" font-size="14.5" fill="var(--c-red)" text-anchor="start" font-weight="600"  >→ thoát vòng lặp</text></svg>
+:::
+
+Chú ý dòng cuối: `i` tăng tới `6`, điều kiện `6 <= 5` sai nên vòng lặp kết thúc. Thân vòng lặp chạy đúng **5 lần**.
+
+Tên `i` là thói quen của người lập trình (viết tắt "index", chỉ số). Bạn có thể đặt tên khác như `lan`, `so`.
+
+### Biến thể hay dùng
+```csharp
+for (int i = 0; i < 5; i++) { }     // 0,1,2,3,4: van 5 lan
+for (int i = 10; i >= 1; i--) { }   // dem nguoc 10 -> 1
+for (int i = 0; i <= 20; i += 5) { } // 0,5,10,15,20: buoc nhay 5
+```
+
+## 3. Mẫu cộng dồn và đếm
+Tính tổng 1 + 2 + … + 100:
+```csharp
+int sum = 0;
+for (int i = 1; i <= 100; i++)
+{
+    sum += i;
+}
+Console.WriteLine(sum);   // 5050
+```
+Biến `sum` giống một **cái giỏ** ban đầu rỗng (`0`). Mỗi vòng bỏ thêm `i` vào giỏ. Hết vòng lặp, giỏ chứa tổng.
+
+| Sau vòng | i | sum |
+|---|---|---|
+| (trước khi lặp) | | 0 |
+| 1 | 1 | 1 |
+| 2 | 2 | 3 |
+| 3 | 3 | 6 |
+| … | … | … |
+| 100 | 100 | 5050 |
+
+Mẫu **đếm** cũng vậy, nhưng chỉ cộng 1 khi gặp thứ cần đếm:
+```csharp
+int dem = 0;
+for (int i = 1; i <= 20; i++)
+{
+    if (i % 3 == 0) { dem++; }
+}
+Console.WriteLine(dem);   // 6 so chia het cho 3
+```
+**Quan trọng:** biến giỏ (`sum`, `dem`) phải tạo **trước** vòng lặp, với giá trị `0`. Tạo bên trong thì mỗi vòng nó bị đặt lại về 0.
+
+## 4. Vòng while: lặp khi điều kiện còn đúng
+Khi **không biết trước** phải lặp bao nhiêu lần, chỉ biết "lặp tới khi nào", dùng `while` ("trong khi"):
 ```csharp
 int n = 1234, count = 0;
 while (n > 0)
@@ -479,7 +560,23 @@ while (n > 0)
 }
 Console.WriteLine(count); // 4 chu so
 ```
-**do-while** — chạy ít nhất 1 lần rồi mới kiểm tra:
+:::fig Hình 3. Đếm chữ số: mỗi vòng bỏ một chữ số cuối
+<svg viewBox="0 0 760 214" role="img" aria-label="Vòng while đếm chữ số: n từ 1234 thành 123, 12, 1, 0; count tăng từ 0 lên 4; khi n bằng 0 thì dừng" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t6a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="24" font-size="14.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >while (n > 0) { n /= 10; count++; }</text><rect x="22.0" y="57.0" width="96" height="50" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="30.0" y="45.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="42.0" y="61.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >n</text><text x="70" y="93.2" font-size="20" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >1234</text><rect x="22.0" y="127.0" width="96" height="46" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="30.0" y="115.0" width="64" height="22" rx="6" fill="var(--ink)"/><text x="62.0" y="131.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >count</text><text x="70" y="160.48" font-size="18" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >0</text><text x="70" y="196" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >1234 > 0 ✓</text><path d="M120 82L168 82" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t6a3)"/><text x="144" y="70" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >/10</text><rect x="172.0" y="57.0" width="96" height="50" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="180.0" y="45.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="192.0" y="61.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >n</text><text x="220" y="93.2" font-size="20" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >123</text><rect x="172.0" y="127.0" width="96" height="46" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="180.0" y="115.0" width="64" height="22" rx="6" fill="var(--ink)"/><text x="212.0" y="131.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >count</text><text x="220" y="160.48" font-size="18" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >1</text><text x="220" y="196" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >123 > 0 ✓</text><path d="M270 82L318 82" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t6a3)"/><text x="294" y="70" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >/10</text><rect x="322.0" y="57.0" width="96" height="50" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="330.0" y="45.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="342.0" y="61.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >n</text><text x="370" y="93.2" font-size="20" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >12</text><rect x="322.0" y="127.0" width="96" height="46" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="330.0" y="115.0" width="64" height="22" rx="6" fill="var(--ink)"/><text x="362.0" y="131.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >count</text><text x="370" y="160.48" font-size="18" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >2</text><text x="370" y="196" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >12 > 0 ✓</text><path d="M420 82L468 82" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t6a3)"/><text x="444" y="70" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >/10</text><rect x="472.0" y="57.0" width="96" height="50" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="480.0" y="45.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="492.0" y="61.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >n</text><text x="520" y="93.2" font-size="20" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >1</text><rect x="472.0" y="127.0" width="96" height="46" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="480.0" y="115.0" width="64" height="22" rx="6" fill="var(--ink)"/><text x="512.0" y="131.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >count</text><text x="520" y="160.48" font-size="18" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >3</text><text x="520" y="196" font-size="12.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >1 > 0 ✓</text><path d="M570 82L618 82" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t6a3)"/><text x="594" y="70" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >/10</text><rect x="622.0" y="57.0" width="96" height="50" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="630.0" y="45.0" width="24" height="22" rx="6" fill="var(--ink)"/><text x="642.0" y="61.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >n</text><text x="670" y="93.2" font-size="20" fill="var(--c-red)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >0</text><rect x="622.0" y="127.0" width="96" height="46" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><rect x="630.0" y="115.0" width="64" height="22" rx="6" fill="var(--ink)"/><text x="662.0" y="131.0" font-size="14" fill="var(--bg)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >count</text><text x="670" y="160.48" font-size="18" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><text x="670" y="196" font-size="12.5" fill="var(--c-red)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >0 > 0 ✗ dừng</text></svg>
+:::
+
+`while (dieu_kien) { ... }`: kiểm tra điều kiện, đúng thì làm thân, rồi quay lại kiểm tra tiếp. Bên trong thân **phải có gì đó làm điều kiện thay đổi** (ở đây là `n /= 10`), nếu không vòng lặp chạy mãi.
+
+Mọi vòng `for` đều viết lại được bằng `while`:
+```csharp
+int i = 1;            // bat dau
+while (i <= 5)        // dieu kien
+{
+    Console.WriteLine($"Lan {i}");
+    i++;              // buoc nhay
+}
+```
+
+## 5. Vòng do-while: làm trước, hỏi sau
 ```csharp
 int x;
 do
@@ -488,12 +585,91 @@ do
     x = int.Parse(Console.ReadLine());
 } while (x <= 0);
 ```
-## Mẫu "cộng dồn"
+:::fig Hình 4. while kiểm tra trước, do-while kiểm tra sau
+<svg viewBox="0 0 760 296" role="img" aria-label="while kiểm tra điều kiện trước khi làm; do-while làm trước rồi mới kiểm tra nên chạy ít nhất một lần" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t6a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><rect x="10" y="10" width="360" height="250" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="190" y="36" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700"  >while: kiểm tra TRƯỚC</text><path d="M150 62.0L225.0 90L150 118.0L75.0 90z" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="150" y="95" font-size="13.5" fill="var(--accent)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >đúng?</text><rect x="75.0" y="150.0" width="150" height="40" rx="20.0" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8" /><text x="150" y="175" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700"  >làm việc</text><path d="M150 118L150 146" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t6a4)"/><text x="158" y="136" font-size="11" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >đúng</text><path d="M75 170L40 170L40 90L70 90" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t6a4)"/><path d="M225 90L300 90L300 230" stroke="var(--c-red)" stroke-width="2" fill="none" marker-end="url(#mk-t6a4)"/><text x="262" y="82" font-size="11" fill="var(--c-red)" text-anchor="middle" font-weight="700"  >sai</text><text x="300" y="250" font-size="11.5" fill="var(--c-red)" text-anchor="middle" font-weight="700"  >thoát</text><text x="190" y="222" font-size="1" fill="var(--ink)" text-anchor="middle" font-weight="400"  ></text><rect x="390" y="10" width="360" height="250" rx="10" fill="var(--plane)" stroke="var(--line)" stroke-width="1.4" /><text x="570" y="36" font-size="14" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >do-while: làm TRƯỚC, kiểm tra SAU</text><rect x="455.0" y="70.0" width="150" height="40" rx="20.0" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8" /><text x="530" y="95" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700"  >làm việc</text><path d="M530 144.0L605.0 172L530 200.0L455.0 172z" fill="var(--bg)" stroke="var(--c-orange)" stroke-width="1.8"/><text x="530" y="177" font-size="13.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >đúng?</text><path d="M530 110L530 142" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#mk-t6a4)"/><path d="M455 172L420 172L420 90L452 90" stroke="var(--c-teal)" stroke-width="2" fill="none" marker-end="url(#mk-t6a4)"/><text x="420" y="200" font-size="11" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >đúng: lặp</text><path d="M605 172L680 172L680 230" stroke="var(--c-red)" stroke-width="2" fill="none" marker-end="url(#mk-t6a4)"/><text x="642" y="164" font-size="11" fill="var(--c-red)" text-anchor="middle" font-weight="700"  >sai</text><text x="680" y="250" font-size="11.5" fill="var(--c-red)" text-anchor="middle" font-weight="700"  >thoát</text><text x="380" y="282" font-size="12.5" fill="var(--muted)" text-anchor="middle" font-weight="400"  >do-while luôn chạy ít nhất 1 lần. while có thể không chạy lần nào nếu ngay từ đầu điều kiện đã sai.</text></svg>
+:::
+
+`do-while` chạy thân **ít nhất một lần**, rồi mới kiểm tra điều kiện. Rất hợp với việc "hỏi người dùng cho tới khi họ nhập đúng": phải hỏi ít nhất một lần rồi mới biết đúng hay sai. Chú ý có dấu `;` sau `while (...)` ở cuối.
+
+## Lỗi hay gặp
+### 1. Vòng lặp vô tận
 ```csharp
-int sum = 0;
+int i = 1;
+while (i <= 5)
+{
+    Console.WriteLine(i);   // quen i++ -> in 1 mai mai
+}
+```
+Chương trình in số 1 không ngừng. Trong Rider, bấm nút **Stop** (hình vuông đỏ) ở khung Run để dừng. Sửa: thêm `i++;` vào thân.
+
+### 2. Lệch một lần
+`for (int i = 1; i < 5; i++)` chỉ chạy **4** lần (1, 2, 3, 4). Muốn có 5 phải là `i <= 5`. Khi không chắc, kẻ bảng như Hình 2 cho vòng đầu và vòng cuối.
+
+### 3. Dấu `;` ngay sau for / while
+`for (int i = 0; i < 5; i++);` → vòng lặp có thân **rỗng**, khối `{ }` phía sau chỉ chạy một lần. Không đặt `;` sau `for (...)` hay `while (...)` (chỉ `do-while` mới có `;` ở cuối).
+
+### 4. Tạo biến cộng dồn bên trong vòng lặp
+`for (...) { int sum = 0; sum += i; }` → mỗi vòng `sum` lại về 0, và ra khỏi vòng lặp thì không dùng được `sum`. Tạo `sum` **trước** vòng lặp.
+
+### 5. Dùng dấu phẩy thay chấm phẩy trong for
+`for (int i = 1, i <= 5, i++)` là sai. Ba phần cách nhau bằng **dấu chấm phẩy** `;`.
+
+## Tóm tắt bài học
+```csharp
+for (int i = 1; i <= n; i++) { /* lap n lan */ }
+
+while (dieuKien) { /* nho thay doi dieuKien ben trong */ }
+
+do { /* chay it nhat 1 lan */ } while (dieuKien);
+
+int sum = 0;                       // gio tao TRUOC vong lap
 for (int i = 1; i <= 100; i++) sum += i;
 ```
+- Biết số lần → `for`. Lặp tới khi điều kiện đổi → `while`. Cần chạy ít nhất 1 lần → `do-while`.
+
+## Tự kiểm tra
+:::reveal Câu 1. for (int i = 0; i < 3; i++) chạy mấy lần, i nhận những giá trị nào?
+3 lần, `i` = 0, 1, 2.
+:::
+
+:::reveal Câu 2. Tổng sau vòng lặp: int s = 0; for (int i = 2; i <= 8; i += 2) s += i;
+`2 + 4 + 6 + 8` = `20`.
+:::
+
+:::reveal Câu 3. Đoạn int k = 10; while (k > 0) { k -= 3; } chạy mấy vòng, k cuối cùng bằng mấy?
+4 vòng: 10 → 7 → 4 → 1 → -2. `k = -2`.
+:::
+
+## Thử thay đổi trong Rider
+1. In bảng cửu chương 7 (`7 x 1 = 7` … `7 x 10 = 70`) bằng `for`.
+2. Tính tổng các số lẻ từ 1 tới 99.
+3. Cố ý bỏ `i++` trong vòng `while` để thấy vòng lặp vô tận, rồi bấm Stop.
 --- THEORY t6b | break, continue và vòng lặp lồng
+## Bạn sẽ học được gì
+- Thoát khỏi vòng lặp sớm bằng `break`.
+- Bỏ qua một vòng bằng `continue`.
+- Đặt vòng lặp **bên trong** vòng lặp khác để làm bảng, vẽ hình.
+
+:::note Bạn cần biết trước
+Vòng `for`, `while` (bài trước) và `if` (Level 5).
+:::
+
+## 1. break: thoát hẳn vòng lặp
+`break` nghĩa là "**dừng vòng lặp ngay, đi ra ngoài**". Bạn đã gặp nó trong `switch`. Trong vòng lặp, nó thường đi kèm `if`:
+```csharp
+for (int i = 1; i <= 100; i++)
+{
+    if (i * i > 50) break;
+    Console.Write(i + " ");
+}
+// 1 2 3 4 5 6 7
+```
+Ý nghĩa: "in các số mà bình phương không vượt 50". Khi `i = 8`, `64 > 50`, gặp `break`, vòng lặp kết thúc dù còn tới 100.
+
+Ứng dụng hay: **tìm** thứ gì đó, thấy rồi thì không cần tìm tiếp.
+
+## 2. continue: bỏ qua vòng này
+`continue` nghĩa là "**bỏ phần còn lại của vòng này, sang vòng kế tiếp**". Vòng lặp **không** kết thúc.
 ```csharp
 for (int i = 1; i <= 10; i++)
 {
@@ -503,18 +679,119 @@ for (int i = 1; i <= 10; i++)
 }
 // 1 2 4 5 7 8
 ```
-**Vòng lặp lồng** — vòng ngoài chạy 1 lần thì vòng trong chạy hết:
+:::fig Hình 1. continue nhảy qua 3, 6, 9; break dừng hẳn ở 10
+<svg viewBox="0 0 760 214" role="img" aria-label="i từ 1 tới 10: 3, 6, 9 bị bỏ qua bởi continue; 10 gặp break nên thoát; in ra 1 2 4 5 7 8" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t6b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="24" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)" >for i = 1 .. 10:  if (i % 3 == 0) continue;  if (i > 8) break;  in i</text><rect x="14" y="44" width="52" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="2" /><text x="40" y="78" font-size="20" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >1</text><text x="40" y="116" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >in ra</text><rect x="84" y="44" width="52" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="2" /><text x="110" y="78" font-size="20" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >2</text><text x="110" y="116" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >in ra</text><rect x="154" y="44" width="52" height="52" rx="8" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="2" /><text x="180" y="78" font-size="20" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >3</text><text x="180" y="116" font-size="11.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >continue</text><rect x="224" y="44" width="52" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="2" /><text x="250" y="78" font-size="20" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >4</text><text x="250" y="116" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >in ra</text><rect x="294" y="44" width="52" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="2" /><text x="320" y="78" font-size="20" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >5</text><text x="320" y="116" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >in ra</text><rect x="364" y="44" width="52" height="52" rx="8" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="2" /><text x="390" y="78" font-size="20" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >6</text><text x="390" y="116" font-size="11.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >continue</text><rect x="434" y="44" width="52" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="2" /><text x="460" y="78" font-size="20" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >7</text><text x="460" y="116" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >in ra</text><rect x="504" y="44" width="52" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--c-teal)" stroke-width="2" /><text x="530" y="78" font-size="20" fill="var(--c-teal)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >8</text><text x="530" y="116" font-size="11.5" fill="var(--c-teal)" text-anchor="middle" font-weight="700"  >in ra</text><rect x="574" y="44" width="52" height="52" rx="8" fill="var(--plane)" stroke="var(--c-orange)" stroke-width="2" /><text x="600" y="78" font-size="20" fill="var(--c-orange)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >9</text><text x="600" y="116" font-size="11.5" fill="var(--c-orange)" text-anchor="middle" font-weight="700"  >continue</text><rect x="644" y="44" width="52" height="52" rx="8" fill="var(--plane)" stroke="var(--c-red)" stroke-width="2" /><text x="670" y="78" font-size="20" fill="var(--c-red)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >10</text><text x="670" y="116" font-size="11.5" fill="var(--c-red)" text-anchor="middle" font-weight="700"  >break</text><text x="20" y="156" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400"  >continue: bỏ phần còn lại của vòng NÀY, nhảy sang vòng kế tiếp (3, 6, 9 không được in).</text><text x="20" y="178" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400"  >break: thoát HẲN vòng lặp (tới 10 thì dừng, không còn vòng nào nữa).</text><text x="20" y="200" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="400"  >Kết quả: 1 2 4 5 7 8</text></svg>
+:::
+
+Theo từng vòng:
+- `i` = 1, 2: không chia hết cho 3, không lớn hơn 8 → in.
+- `i` = 3: chia hết cho 3 → `continue`, **không in**, sang `i = 4`.
+- … tương tự với 6 và 9.
+- `i` = 10: không chia hết cho 3, nhưng `10 > 8` → `break`, thoát.
+
+:::tip Hai câu để nhớ
+`break` = "nghỉ hẳn". `continue` = "bỏ lượt này, chơi tiếp lượt sau".
+:::
+
+## 3. Vòng lặp lồng nhau
+Đặt một vòng lặp bên trong vòng lặp khác. Quy tắc: **vòng ngoài chạy 1 lần thì vòng trong chạy hết**.
 ```csharp
 for (int row = 1; row <= 3; row++)
 {
     for (int col = 1; col <= row; col++)
+    {
         Console.Write("*");
+    }
     Console.WriteLine();
 }
-// *
-// **
-// ***
 ```
+:::reveal Xem kết quả
+```text
+*
+**
+***
+```
+:::
+
+:::fig Hình 2. Mỗi hàng (row) chạy vòng trong (col) một lượt
+<svg viewBox="0 0 760 234" role="img" aria-label="Vòng lặp lồng: row bằng 1 in 1 dấu sao, row bằng 2 in 2 dấu sao, row bằng 3 in 3 dấu sao" font-family="inherit" fill="currentColor" style="font-variant-ligatures:none"><defs><marker id="mk-t6b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs><text x="20" y="24" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="700"  >vòng ngoài: row (hàng)  ·  vòng trong: col (cột) chạy từ 1 tới row</text><text x="30" y="72" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >row = 1</text><rect x="150" y="40" width="48" height="46" rx="6" fill="#14161b" stroke="var(--line)" stroke-width="1" /><text x="174" y="72" font-size="22" fill="#ffd43b" text-anchor="middle" font-weight="700" font-family="var(--mono)" >*</text><rect x="206" y="40" width="48" height="46" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1" /><rect x="262" y="40" width="48" height="46" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1" /><text x="330" y="62" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >col chạy 1 → 1: in 1 dấu *</text><text x="330" y="80" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400"  >rồi WriteLine() xuống dòng</text><text x="30" y="128" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >row = 2</text><rect x="150" y="96" width="48" height="46" rx="6" fill="#14161b" stroke="var(--line)" stroke-width="1" /><text x="174" y="128" font-size="22" fill="#ffd43b" text-anchor="middle" font-weight="700" font-family="var(--mono)" >*</text><rect x="206" y="96" width="48" height="46" rx="6" fill="#14161b" stroke="var(--line)" stroke-width="1" /><text x="230" y="128" font-size="22" fill="#ffd43b" text-anchor="middle" font-weight="700" font-family="var(--mono)" >*</text><rect x="262" y="96" width="48" height="46" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1" /><text x="330" y="118" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >col chạy 1 → 2: in 2 dấu *</text><text x="330" y="136" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400"  >rồi WriteLine() xuống dòng</text><text x="30" y="184" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="700" font-family="var(--mono)" >row = 3</text><rect x="150" y="152" width="48" height="46" rx="6" fill="#14161b" stroke="var(--line)" stroke-width="1" /><text x="174" y="184" font-size="22" fill="#ffd43b" text-anchor="middle" font-weight="700" font-family="var(--mono)" >*</text><rect x="206" y="152" width="48" height="46" rx="6" fill="#14161b" stroke="var(--line)" stroke-width="1" /><text x="230" y="184" font-size="22" fill="#ffd43b" text-anchor="middle" font-weight="700" font-family="var(--mono)" >*</text><rect x="262" y="152" width="48" height="46" rx="6" fill="#14161b" stroke="var(--line)" stroke-width="1" /><text x="286" y="184" font-size="22" fill="#ffd43b" text-anchor="middle" font-weight="700" font-family="var(--mono)" >*</text><text x="330" y="174" font-size="13" fill="var(--c-teal)" text-anchor="start" font-weight="700"  >col chạy 1 → 3: in 3 dấu *</text><text x="330" y="192" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400"  >rồi WriteLine() xuống dòng</text><text x="174" y="222" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >col 1</text><text x="230" y="222" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >col 2</text><text x="286" y="222" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)" >col 3</text></svg>
+:::
+
+- Vòng ngoài `row` quyết định **đang ở hàng nào**.
+- Vòng trong `col` in các dấu `*` trên **hàng đó**. Vì điều kiện là `col <= row`, hàng 1 in 1 dấu, hàng 2 in 2 dấu…
+- `Console.WriteLine()` nằm **ngoài** vòng trong nhưng **trong** vòng ngoài: in xong một hàng thì xuống dòng.
+
+Ví dụ bảng cửu chương thu nhỏ:
+```csharp
+for (int a = 1; a <= 3; a++)
+{
+    for (int b = 1; b <= 3; b++)
+    {
+        Console.Write($"{a * b,4}");
+    }
+    Console.WriteLine();
+}
+```
+:::reveal Xem kết quả
+```text
+   1   2   3
+   2   4   6
+   3   6   9
+```
+`{a * b,4}` (Level 4) cho mỗi số chiếm 4 ô để cột thẳng hàng.
+:::
+
+Số lần thân vòng trong chạy = số vòng ngoài × số vòng trong. Ở đây 3 × 3 = 9 lần.
+
+:::warn break chỉ thoát vòng gần nhất
+Trong vòng lặp lồng, `break` đặt ở vòng trong chỉ thoát **vòng trong**. Vòng ngoài vẫn chạy tiếp sang hàng kế.
+:::
+
+## Lỗi hay gặp
+### 1. Đặt WriteLine() nhầm chỗ
+Đặt `Console.WriteLine();` **bên trong** vòng trong thì mỗi dấu `*` nằm một dòng. Đặt **ngoài cả hai** vòng thì mọi dấu `*` nằm trên một dòng. Nó phải nằm sau vòng trong, trong vòng ngoài.
+
+### 2. Dùng cùng tên biến cho hai vòng
+`for (int i...)` lồng trong `for (int i...)` → Rider báo lỗi vì `i` đã có. Đặt tên khác: `row` / `col`, hoặc `i` / `j`.
+
+### 3. Nhầm break với continue
+Muốn bỏ qua một số nhưng dùng `break` → vòng lặp dừng luôn, các số sau không được xét. Kiểm tra lại: "dừng hẳn" hay "bỏ lượt này"?
+
+### 4. continue trong while làm vòng lặp vô tận
+```csharp
+int i = 0;
+while (i < 10)
+{
+    if (i == 5) continue;   // nhay ve dau, bo qua i++ ben duoi
+    i++;
+}
+```
+Khi `i = 5`, `continue` nhảy về đầu mà **chưa** chạy `i++`, nên `i` mãi là 5. Với `while`, hãy đặt lệnh thay đổi biến **trước** `continue`.
+
+## Tóm tắt bài học
+| Lệnh | Tác dụng |
+|---|---|
+| `break;` | thoát hẳn vòng lặp gần nhất |
+| `continue;` | bỏ phần còn lại của vòng này, sang vòng kế |
+| vòng lồng | ngoài 1 lần, trong chạy hết; thường ngoài = hàng, trong = cột |
+
+## Tự kiểm tra
+:::reveal Câu 1. for (int i = 1; i <= 6; i++) { if (i == 4) continue; Console.Write(i); } in ra gì?
+`12356`.
+:::
+
+:::reveal Câu 2. Đổi continue ở câu 1 thành break thì in ra gì?
+`123`.
+:::
+
+:::reveal Câu 3. Vòng ngoài chạy 4 lần, vòng trong chạy 5 lần. Thân vòng trong chạy tổng cộng mấy lần?
+4 × 5 = 20 lần.
+:::
+
+## Thử thay đổi trong Rider
+1. Sửa ví dụ tam giác sao để in 5 hàng.
+2. In hình chữ nhật 3 hàng × 6 cột toàn dấu `#`.
+3. In các số từ 1 tới 30, bỏ qua số chia hết cho 5, dừng khi gặp số lớn hơn 25.
 --- EX 6.1 | code | t6a | Đếm từ 1 đến 10 | 1
 TASK:
 Dùng `for` in các số từ 1 đến 10 trên cùng một dòng, cách nhau dấu cách.
