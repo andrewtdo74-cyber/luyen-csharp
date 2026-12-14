@@ -1,4 +1,5 @@
 --- LESSON t2a | Biến — chiếc hộp có tên
+VIDEO: https://youtu.be/dAacFmlIkWQ
 ## Bạn sẽ học được gì
 - Hiểu **biến** là gì và vì sao chương trình cần biến.
 - Tạo biến, đổi giá trị của biến, in biến ra màn hình.

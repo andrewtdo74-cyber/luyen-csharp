@@ -1155,6 +1155,7 @@ Dòng 1 in "A", xuống dòng, "B" rồi xuống dòng. Lệnh `Write("C\n")` in
 
 === LEVEL 2 | Biến & kiểu dữ liệu | Lưu dữ liệu vào biến, đổi giá trị, ghép biến vào câu
 --- LESSON t2a | Biến — chiếc hộp có tên
+VIDEO: https://youtu.be/dAacFmlIkWQ
 ## Bạn sẽ học được gì
 - Hiểu **biến** là gì và vì sao chương trình cần biến.
 - Tạo biến, đổi giá trị của biến, in biến ra màn hình.
