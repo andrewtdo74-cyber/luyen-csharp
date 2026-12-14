@@ -234,6 +234,7 @@ td.num{text-align:right;white-space:nowrap}
 <section class="view" id="v-stats" hidden>
   <div class="pagehead"><div><h1>Thống kê</h1><p class="muted">Toàn bộ quá trình học trên dashboard</p></div></div>
   <div class="kpis" id="kpis"></div>
+  <div class="sec"><h2>Đang kẹt</h2><div id="stuck-now"></div></div>
   <div class="dash-row" style="margin-top:20px"><div class="card"><div class="card-h"><h2>Cách bạn hoàn thành bài</h2><span class="chip">Bài về nhà và bài luyện</span></div><div id="howdone"></div></div><div class="card"><div class="card-h"><h2>12 tuần gần nhất</h2></div><div class="heat" id="heat"></div><p class="muted" style="font-size:13px;margin:10px 0 0">Mỗi ô là một ngày; càng đậm càng làm nhiều bài. Viền cam là hôm nay.</p></div></div>
   <div class="sec"><h2>Kỹ năng theo level</h2><div id="mastery"></div></div>
   <div class="two">
@@ -296,7 +297,7 @@ td.num{text-align:right;white-space:nowrap}
 <style>
 .ws-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .ws-top h1{font-size:clamp(22px,2.6vw,30px);flex:1 1 320px}
-.timer{font:600 14px var(--mono);color:var(--muted)}
+.timer{font:600 14px var(--mono);color:var(--muted)}.timer.paused{opacity:.45}
 .ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
 @media(max-width:900px){.ws{grid-template-columns:minmax(0,1fr)}}
 .panel{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--bg)}

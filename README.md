@@ -29,6 +29,8 @@ Tiến độ học lưu trong `localStorage` của trình duyệt và **tự đ�
 - Tab Thống kê → Đồng bộ giữa các máy: xem trạng thái, Đồng bộ ngay, hoặc tắt đồng bộ trên một máy.
 - Trình duyệt tự tải bản mới nhất khi mở trang / quay lại tab, và tự lưu lên 15 giây sau lần sửa cuối (hoặc ngay khi rời tab). Mất mạng thì vẫn học bình thường, có mạng lại sẽ tự đồng bộ.
 - Gộp khi hai máy cùng sửa: mỗi mục (bài tập, bài học, ngày, kiểm tra, cài đặt) mang thời điểm sửa trong `S._mt`; mục sửa sau thắng, nhật ký và level đã mở thì hợp lại, bài đã từng xong không bị bản "chưa làm" đè. "Xóa toàn bộ" và "Nhập file" đặt `S._resetAt` để áp dụng cho mọi máy.
+- Bấm giờ học thật: `S.ex[id].timeSec` (bài tập) và `S.lt[lid].sec` (trang bài học), kèm `dsec` = số giây theo từng ngày. Chỉ đếm khi tab đang hiện và có thao tác trong 5 phút (15 phút nếu đang ở cửa sổ khác như Rider, 3 giờ nếu đang bấm vào video). Thời gian lưu trên máy mỗi 15 giây nhưng chỉ gửi lên kho chung sau mỗi 5 phút học thật (hoặc khi có thao tác khác/rời tab), để không tăng số lần ghi Blob.
+- "Đang kẹt": bài tập chưa xong ≥ 30 phút, bài học chưa xong ≥ 3 giờ, hoặc đã quay lại ≥ 3 ngày khác nhau (ngày có ≥ 1 phút). Danh sách ở tab Thống kê.
 - `package.json` chỉ khai báo `@vercel/blob` cho function; trang vẫn không cần build.
 
 ## Thêm hoặc sửa bài
