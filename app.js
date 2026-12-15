@@ -481,10 +481,35 @@ function renderLesson(lid) {
   else if (lessonDone(lid)) foot = `<div class="donebox"><b>Đã học xong bài này.</b> ${h.length ? `Bài về nhà đã mở: ${h.length} bài.` : ''}<div class="row" style="margin-top:10px">${h.length ? '<a class="btn" href="#homework">Làm bài về nhà</a>' : ''}${nextL ? `<a class="btn" href="#lesson-${nextL}">Bài học tiếp theo</a>` : ''}</div></div>`;
   else if (ready) foot = `<button class="btn accent" data-finish-lesson="${lid}">Tôi đã học xong bài này</button>`;
   else foot = `<p class="muted">Làm xong ${g.length} bài có hướng dẫn ở trên để hoàn thành bài học.</p>`;
-  v.innerHTML = `<div class="reader"><a class="crumb" href="#learn">← Level ${l.level} · ${esc(L.name)}</a><h1 style="font-size:clamp(28px,3.4vw,40px);margin:4px 0 6px">${esc(l.title)}</h1><div class="row" style="gap:8px;margin:0 0 10px">${lessonStuck(lid) ? `<span class="chip bad" title="${esc(stuckWhy(S.lt[lid], lessonSec(lid), STUCK_LESSON))}">Đang kẹt</span>` : ''}<span class="timer" id="ls-timer" title="Thời gian học thật trên trang bài này (tự dừng khi chuyển tab hoặc không thao tác)">${fmtT(lessonSec(lid))}</span></div>
+  const prevL = L.lessons[idx - 1], gDone = g.filter(e => exDone(e.id)).length;
+  const status = lessonDone(lid) ? ['Đã học xong', 'ok'] : lessonStuck(lid) ? ['Đang kẹt', 'bad'] : ['Đang học', 'warn'];
+  const side = `<aside class="lside" aria-label="Điều hướng bài học">
+    <div class="lcard"><div class="lrow"><span class="chip ${status[1]}">${status[0]}</span><span class="timer ls-timer" title="Thời gian học thật trên trang bài này">${fmtT(lessonSec(lid))}</span></div>
+    ${g.length ? `<div class="lmini"><span>Bài có hướng dẫn</span><b>${gDone}/${g.length}</b></div><div class="bar"><i style="width:${Math.round(gDone / g.length * 100)}%"></i></div>` : ''}</div>
+    <div class="lcard" id="ls-tocbox"><h3>Trong bài này</h3><nav class="toc" id="ls-toc"></nav></div>
+    <div class="lcard"><h3>Level ${l.level} · ${esc(L.name)}</h3><ol class="lvl">${L.lessons.map(x => `<li${x === lid ? ' class="cur" aria-current="page"' : ''}><a href="#lesson-${x}"><span class="dot${lessonDone(x) ? ' ok' : ''}" aria-hidden="true">${lessonDone(x) ? '✓' : ''}</span>${esc(LS[x]?.title || x)}</a></li>`).join('')}</ol>
+    <div class="lnav">${prevL ? `<a class="btn small ghost" href="#lesson-${prevL}">← Bài trước</a>` : '<span></span>'}${nextL ? `<a class="btn small ghost" href="#lesson-${nextL}">Bài sau →</a>` : ''}</div></div>
+  </aside>`;
+  v.innerHTML = `<div class="lgrid"><div class="reader"><a class="crumb" href="#learn">← Level ${l.level} · ${esc(L.name)}</a><h1 style="font-size:clamp(28px,3.4vw,40px);margin:4px 0 6px">${esc(l.title)}</h1><div class="row" style="gap:8px;margin:0 0 10px">${lessonStuck(lid) ? `<span class="chip bad" title="${esc(stuckWhy(S.lt[lid], lessonSec(lid), STUCK_LESSON))}">Đang kẹt</span>` : ''}<span class="timer ls-timer" id="ls-timer" title="Thời gian học thật trên trang bài này (tự dừng khi chuyển tab hoặc không thao tác)">${fmtT(lessonSec(lid))}</span></div>
   ${videoHTML(l.video)}<div class="md">${md(l.md)}</div>
   ${g.length ? `<div class="gex"><h2 style="font-size:21px;margin-bottom:4px">Bài tập có hướng dẫn</h2><p class="muted" style="margin:0 0 12px">Ở phần này bạn được mở gợi ý, bài giảng và lời giải thoải mái, không bị trừ điểm.</p><div class="list">${g.map(e => exRow(e, open)).join('')}</div></div>` : ''}
-  <div style="margin-top:24px">${foot}</div></div>`;
+  <div style="margin-top:24px">${foot}</div></div>${side}</div>`;
+  buildToc(v);
+}
+// Muc luc cot phai: lay cac heading h2 cua bai, bam de cuon toi, to dam muc dang doc
+let tocObs = null;
+function buildToc(v) {
+  const toc = v.querySelector('#ls-toc'); if (!toc) return;
+  tocObs?.disconnect();
+  const hs = [...v.querySelectorAll('.reader .md h2, .reader .gex > h2')];
+  if (!hs.length) { v.querySelector('#ls-tocbox').hidden = true; return; }
+  toc.innerHTML = hs.map((h, i) => `<button type="button">${esc(h.textContent)}</button>`).join('');
+  const btns = [...toc.children];
+  btns.forEach((b, i) => b.onclick = () => hs[i].scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const mark = () => { let cur = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = i; }); btns.forEach((b, j) => b.classList.toggle('on', j === cur)); };
+  mark();
+  tocObs = new IntersectionObserver(mark, { rootMargin: '0px 0px -60% 0px', threshold: [0, 1] });
+  hs.forEach(h => tocObs.observe(h));
 }
 function exRow(e, open = true) {
   const st = S.ex[e.id]; const dn = st?.status === 'done';
@@ -1014,10 +1039,10 @@ function userActive() {
 const ltS = lid => (S.lt[lid] ||= { sec: 0, dsec: {} });
 function addSec(o, field) { o[field] = (o[field] || 0) + 1; const d = today(), m = (o.dsec ||= {}); m[d] = (m[d] || 0) + 1; const h = new Date().getHours(), hs = (o.hsec ||= {}); hs[h] = (hs[h] || 0) + 1; }
 function timeTickFn() {
-  if (!D || !userActive()) { const el = W ? $('#ex-timer') : curLesson ? $('#ls-timer') : null; if (el) el.classList.add('paused'); return; }
+  if (!D || !userActive()) { if (W) $('#ex-timer')?.classList.add('paused'); else if (curLesson) $$('.ls-timer').forEach(e => e.classList.add('paused')); return; }
   let o = null;
   if (W) { o = exS(W.id); addSec(o, 'timeSec'); const el = $('#ex-timer'); if (el) { el.textContent = fmtT(o.timeSec); el.classList.remove('paused'); } if (o.timeSec % 30 === 0) showSlowWarn(); }
-  else if (curLesson && LS[curLesson]) { o = ltS(curLesson); addSec(o, 'sec'); const el = $('#ls-timer'); if (el) { el.textContent = fmtT(o.sec); el.classList.remove('paused'); } }
+  else if (curLesson && LS[curLesson]) { o = ltS(curLesson); addSec(o, 'sec'); $$('.ls-timer').forEach(el => { el.textContent = fmtT(o.sec); el.classList.remove('paused'); }); }
   if (!o) return;
   activeSince++;
   if (activeSince % 15 === 0) { syncTrack(); persist(); }   // luu tren may, khong ghi len kho chung
