@@ -12,6 +12,19 @@
    "ghichu": [],
    "note": "Hôm nay (14/12) chưa có hoạt động mới; phần Mở đầu (5 bài s0a–s0e) đã xong gọn từ 12/12, không có lỗi hay bài kẹt. Ngày mai bắt đầu bài mới t1a: Console.WriteLine.",
    "vanDe": []
+  },
+  "2026-12-16": {
+   "at": "2026-12-15T16:34:55.445Z",
+   "plan": [
+    {
+     "t": "lesson",
+     "id": "t1a",
+     "why": "Học tiếp bài đang dở"
+    }
+   ],
+   "ghichu": [],
+   "note": "Hôm nay (15/12) mới mở bài t1a khoảng 4 phút, chưa làm xong, chưa có lỗi sai hay bài kẹt nào. Ngày mai học tiếp và hoàn thành t1a (Console.WriteLine); chưa thêm bài mới vì t1a vẫn đang dở.",
+   "vanDe": []
   }
  }
 }
