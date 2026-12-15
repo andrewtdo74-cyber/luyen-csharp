@@ -1327,6 +1327,7 @@ async function syncNow(o = {}) {
     return false;
   } finally {
     if (syncBusy === run) syncBusy = null;
+    syncFlash();
     if (location.hash === '#stats') renderSync();
   }
 }
@@ -1337,6 +1338,12 @@ async function syncMigrateCode() { // ban truoc dung "ma dong bo": gop tien do c
     if (j.state) { syncApply(mergeStates(S, j.state)); if (!W) route(); }
     delete SY.code; SY.etag = null; SY.pushed = null; syncKeep();
   } catch (e) { /* mat mang: lan sau thu lai */ }
+}
+function syncFlash() { // loi luu len kho chung (khong phai mat mang) thi bao ngay o dau trang, de khong am tham lech tien do giua cac may
+  const f = $('#sync-flash'); if (!f) return;
+  const bad = !SY.off && SY.err && navigator.onLine !== false;
+  f.hidden = !bad;
+  if (bad) f.innerHTML = `Chưa lưu được tiến độ lên mạng (${esc(SY.err)}). Tiến độ vẫn nằm trên máy này; máy khác sẽ chưa thấy. <button class="btn small" data-sync-now>Thử lại</button>`;
 }
 function renderSync() {
   const box = $('#sync-box'); if (!box) return;

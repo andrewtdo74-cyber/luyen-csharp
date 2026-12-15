@@ -17,11 +17,15 @@ function blobPath(req) {
   return 'sync/' + createHash('sha256').update('luyen-csharp:' + key).digest('hex') + '.json';
 }
 
+// ETag doc qua get() la header HTTP; khi CDN nen gzip/br no thanh ETag "yeu" (W/"..."), ma put({ ifMatch }) chi nhan ETag "manh".
+// Truoc day client giu ETag yeu nen moi lan luu deu bi tu choi (kho chung dung yen tu 12/12). Luon dua ve dang manh.
+const strongEtag = e => String(e || '').replace(/^W\//, '') || null;
+
 async function readCurrent(path) {
-  const r = await get(path, { access: 'private', useCache: false });
+  const r = await get(path, { access: 'private', useCache: false, headers: { 'accept-encoding': 'identity' } });
   if (!r || r.statusCode !== 200) return null;
   const text = await new Response(r.stream).text();
-  return { etag: r.blob.etag, state: JSON.parse(text).state ?? null };
+  return { etag: strongEtag(r.blob.etag), state: JSON.parse(text).state ?? null };
 }
 
 export async function GET(req) {
@@ -45,7 +49,8 @@ export async function PUT(req) {
   if (!body || typeof body.state !== 'object' || body.state === null) return json({ error: 'Thiếu state' }, 400);
   const payload = JSON.stringify({ app: 'luyen-csharp', savedAt: new Date().toISOString(), state: body.state });
   const opts = { access: 'private', contentType: 'application/json', addRandomSuffix: false, cacheControlMaxAge: 60 };
-  if (body.base) opts.ifMatch = body.base;
+  const base = strongEtag(body.base);
+  if (base) opts.ifMatch = base;
   try {
     const r = await put(path, payload, opts);
     return json({ etag: r.etag });
@@ -53,8 +58,9 @@ export async function PUT(req) {
     // May khac vua luu (ETag lech) hoac file da ton tai khi may nay chua co ban goc: tra ban moi nhat de client gop.
     try {
       const cur = await readCurrent(path);
-      if (cur && cur.etag !== body.base) return json({ conflict: true, ...cur }, 409);
+      if (cur && cur.etag !== base) return json({ conflict: true, ...cur }, 409);
     } catch (e2) { /* bo qua, bao loi chung ben duoi */ }
+    console.error('sync PUT failed', path, base, e && e.message);
     return json({ error: 'Không lưu được dữ liệu đồng bộ' }, 502);
   }
 }
