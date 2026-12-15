@@ -267,7 +267,32 @@ td.num{text-align:right;white-space:nowrap}
 
 <!-- BAI HOC -->
 <style>
-.reader{max-width:780px}
+.reader{max-width:780px;margin:0 auto;min-width:0}
+/* trang bai hoc: man hinh rong co cot phai dinh (tien do, muc luc, chuyen bai); hep hon thi can giua */
+.wrap:has(>#v-lesson:not([hidden])){max-width:none}
+.lgrid{display:grid;grid-template-columns:minmax(0,780px);justify-content:center}
+.lside{display:none}
+.md h2,.gex>h2{scroll-margin-top:20px}
+@media(min-width:1360px){
+.lgrid{grid-template-columns:minmax(0,780px) 260px;gap:clamp(32px,3vw,56px)}
+.lside{display:flex;flex-direction:column;gap:14px;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;padding-top:52px}
+}
+.lcard{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--bg)}
+.lcard[hidden]{display:none}
+.lcard h3{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 8px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lmini{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin:12px 0 6px}.lmini b{color:var(--ink)}
+.toc{display:flex;flex-direction:column;border-left:2px solid var(--line)}
+.toc button{all:unset;cursor:pointer;font-size:14px;line-height:1.35;color:var(--muted);padding:6px 10px;margin-left:-2px;border-left:2px solid transparent}
+.toc button:hover{color:var(--ink)}.toc button:focus-visible{outline:2px solid var(--accent)}
+.toc button.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.lvl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.lvl a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-size:14px;line-height:1.3;color:var(--muted);text-decoration:none}
+.lvl a:hover{background:var(--plane);color:var(--ink)}
+.lvl .cur a{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.lvl .dot{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--plane2);display:grid;place-items:center;font-size:11px}
+.lvl .dot.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.lnav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
 .vid{position:relative;aspect-ratio:16/9;margin:14px 0 22px;border-radius:12px;overflow:hidden;background:#000}
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .novid{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1.5px dashed var(--plane2);border-radius:12px;padding:24px 18px;margin:14px 0 22px;background:var(--plane);color:var(--muted);font-size:14px}
