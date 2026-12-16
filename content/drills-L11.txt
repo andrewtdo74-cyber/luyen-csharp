@@ -605,6 +605,7 @@ class GioHang
         }
     }
 }
+PARTS: 1-3 t11a, 4-5 t11b
 VARS: shop ;; items_t ;; l1 ;; l2 ;; l3 ;; tot ;; adds
 VAL: nhà sách ;; Sach C# (150000 x 1), So tay (35000 x 3), But (10000 x 5) ;; Sach C# x1 = 150,000 ;; So tay x3 = 105,000 ;; But x5 = 50,000 ;; 305,000 ;; gio.Them(new MatHang { Ten = "Sach C#", DonGia = 150000, SoLuong = 1 }); gio.Them(new MatHang { Ten = "So tay", DonGia = 35000, SoLuong = 3 }); gio.Them(new MatHang { Ten = "But", DonGia = 10000, SoLuong = 5 });
 VAL: tạp hóa ;; Gao (80000 x 2), Trung (35000 x 1), Sua (32000 x 4) ;; Gao x2 = 160,000 ;; Trung x1 = 35,000 ;; Sua x4 = 128,000 ;; 323,000 ;; gio.Them(new MatHang { Ten = "Gao", DonGia = 80000, SoLuong = 2 }); gio.Them(new MatHang { Ten = "Trung", DonGia = 35000, SoLuong = 1 }); gio.Them(new MatHang { Ten = "Sua", DonGia = 32000, SoLuong = 4 });

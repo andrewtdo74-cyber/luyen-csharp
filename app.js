@@ -146,7 +146,7 @@ const variantsOf = t => t.vals.map((_, k) => `${t.id}.${k + 1}`);
 function expandDrills() {
   for (const t of D.drills || []) {
     t.vals.forEach((v, k) => {
-      const e = { id: `${t.id}.${k + 1}`, tpl: t.id, part: 'drill', type: t.type, lesson: t.lesson, needs: t.needs, mix: !!t.mix,
+      const e = { id: `${t.id}.${k + 1}`, tpl: t.id, part: 'drill', type: t.type, lesson: t.lesson, needs: t.needs, mix: !!t.mix, parts: t.parts,
         level: LS[t.lesson]?.level ?? 0, difficulty: t.difficulty, pasteCheck: !!t.pasteCheck, hints: (t.hints || []).map(h => fillVars(h, t.vars, v)) };
       for (const f of ['title', 'task', 'starter', 'expect', 'solution']) if (t[f]) e[f] = fillVars(t[f], t.vars, v);
       EX[e.id] = e;
@@ -493,7 +493,7 @@ function renderLesson(lid) {
   v.innerHTML = `<div class="lgrid"><div class="reader"><a class="crumb" href="#learn">← Level ${l.level} · ${esc(L.name)}</a><h1 style="font-size:clamp(28px,3.4vw,40px);margin:4px 0 6px">${esc(l.title)}</h1><div class="row" style="gap:8px;margin:0 0 10px">${lessonStuck(lid) ? `<span class="chip bad" title="${esc(stuckWhy(S.lt[lid], lessonSec(lid), STUCK_LESSON))}">Đang kẹt</span>` : ''}<span class="timer ls-timer" id="ls-timer" title="Thời gian học thật trên trang bài này (tự dừng khi chuyển tab hoặc không thao tác)">${fmtT(lessonSec(lid))}</span></div>
   ${videoHTML(l.video)}<div class="md">${md(l.md)}</div>
   ${g.length ? `<div class="gex"><h2 style="font-size:21px;margin-bottom:4px">Bài tập có hướng dẫn</h2><p class="muted" style="margin:0 0 12px">Ở phần này bạn được mở gợi ý, bài giảng và lời giải thoải mái, không bị trừ điểm.</p><div class="list">${g.map(e => exRow(e, open)).join('')}</div></div>` : ''}
-  <div style="margin-top:24px">${foot}</div></div>${side}</div>`;
+  ${lessonErrBox(lid)}<div style="margin-top:24px">${foot}</div></div>${side}</div>`;
   buildToc(v);
 }
 // Muc luc cot phai: lay cac heading h2 cua bai, bam de cuon toi, to dam muc dang doc
@@ -613,6 +613,7 @@ function renderEx() {
     if (e.expect) L.push(`<div class="panel"><h3>Kết quả cần đạt khi chạy</h3><div class="legend"><span>Chữ thường: máy in ra</span><span><span class="ty">tô vàng</span>: bạn gõ khi chạy</span></div><div class="expect">${expectHTML(e.expect)}</div>${!e.pasteCheck && e.type !== 'task' ? '<p class="muted" style="font-size:13.5px;margin:8px 0 0">Bài này có phần ngẫu nhiên hoặc rút gọn ("..."), nên tự đối chiếu bằng mắt thay vì dán output.</p>' : ''}</div>`);
   }
   L.push(helpPanel(e, st, hw));
+  L.push(exErrPanel(e));
   if (e.type !== 'task') L.push(`<div class="panel"><h3>Sổ tay lỗi (ghi cho chính mình)</h3><label class="f" for="n1">Tôi thấy gì?</label><textarea class="in" id="n1" data-note="seen">${esc(st.note?.seen || '')}</textarea><label class="f" for="n2">Nguyên nhân là gì?</label><textarea class="in" id="n2" data-note="cause">${esc(st.note?.cause || '')}</textarea><label class="f" for="n3">Tôi đã kiểm tra lại bằng cách nào?</label><textarea class="in" id="n3" data-note="check">${esc(st.note?.check || '')}</textarea></div>`);
   L.push('</div><div>');
   L.push(workPanel(e, st, hw));
@@ -908,6 +909,86 @@ function renderStuckNow() {
     + (top.length ? `<details class="xtra"><summary>Tốn thời gian nhất (cả bài đã xong, tính tới lúc xong) · ${top.length} bài</summary>${timeTable(top, false)}</details>` : '');
 }
 
+/* ---------- Nhat ky loi sai ----------
+   Moi lan so output sai (hoac chon sai trac nghiem) luu 1 muc vao S.ex[id].wl: d (ngay), t (gio), line/exp/act (dong lech),
+   q=1 neu la trac nghiem (act = dap an da chon), code + out (code va output luc nop). Moi bai giu 20 muc gan nhat;
+   chi 5 muc moi nhat giu code/output de kho dong bo khong phinh. Khong luu loi giai hay goi y. */
+const WL_MAX = 20, WL_CODE = 5;
+function logWrong(st, w) {
+  const cut = (x, n) => String(x ?? '').slice(0, n);
+  const o = { d: today(), t: new Date().toLocaleTimeString('vi-VN', { hour12: false }) };
+  if (w.q) Object.assign(o, { q: 1, act: cut(w.act, 160) });
+  else Object.assign(o, { line: w.line, exp: cut(w.exp, 160), act: cut(w.act, 160) });
+  if (w.ls) o.ls = w.ls; // bai tong hop: dong lech thuoc phan cua bai hoc nao
+  if (w.code) o.code = cut(w.code, 1500);
+  if (w.out) o.out = cut(w.out, 800);
+  const wl = (st.wl ||= []); wl.push(o);
+  if (wl.length > WL_MAX) wl.splice(0, wl.length - WL_MAX);
+  for (let i = 0; i < wl.length - WL_CODE; i++) { delete wl[i].code; delete wl[i].out; }
+}
+const errKind = w => w.q ? 'trac-nghiem' : KeHoach.loaiLoi(w.exp, w.act);
+function errItem(id, w, showEx) {
+  const T = KeHoach.LOAI_LOI[errKind(w)], e = EX[id];
+  const what = w.q ? `Bạn chọn: <code>${esc(w.act)}</code>` : `Dòng ${esc(w.line)}: cần <code>${esc(w.exp)}</code>, bạn ra <code>${esc(w.act)}</code>`;
+  const more = (w.code ? `<details class="xtra"><summary>Code đã nộp lúc đó</summary>${codeBlock(w.code, 'csharp')}</details>` : '') + (w.out ? `<details class="xtra"><summary>Output đã dán lúc đó</summary>${codeBlock(w.out, 'text')}</details>` : '');
+  return `<div class="erritem"><div class="row" style="gap:8px;align-items:center"><b>${esc(w.t || '')}</b>${showEx && e ? `<a href="#${hashFor(id)}">${esc(id)} · ${esc(e.title)}</a>` : ''}<span class="chip">${esc(T?.ten || '')}</span>${w.ls && LS[w.ls] ? `<a class="chip warn" href="#lesson-${w.ls}" title="Bài tổng hợp: dòng lệch thuộc phần kiến thức của bài học này">Phần: ${esc(LS[w.ls].title)}</a>` : ''}</div><div style="font-size:14px;margin-top:4px">${what}</div>${more}</div>`;
+}
+function errsOf(ids) { // [{id, w}] moi nhat truoc
+  const out = [];
+  for (const id of ids) for (const w of S.ex[id]?.wl || []) out.push({ id, w });
+  return out.sort((a, b) => (b.w.d + b.w.t).localeCompare(a.w.d + a.w.t));
+}
+function exErrPanel(e) {
+  const L = errsOf([e.id]); if (!L.length) return '';
+  const dd = s => parseD(s).toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' });
+  let last = '', html = '';
+  for (const { id, w } of L) { if (w.d !== last) { last = w.d; html += `<h4 class="errday">${dd(w.d)}</h4>`; } html += errItem(id, w, false); }
+  return `<div class="panel"><h3>Lỗi đã mắc ở bài này (${L.length})</h3><p class="muted" style="margin:0 0 8px;font-size:13.5px">Các lần so sai / chọn sai, mới nhất ở trên. Xem toàn bộ ở <a href="#errlog">Nhật ký lỗi</a>.</p>${html}</div>`;
+}
+function lessonErrBox(lid) {
+  // bai tap cua bai hoc + bai luyen cua bai hoc; bai tong hop chi lay nhung lan sai o phan thuoc bai hoc nay
+  const ids = Object.keys(S.ex).filter(id => EX[id] && !EX[id].mix && EX[id].lesson === lid);
+  const L = errsOf(ids).concat(errsOf(Object.keys(S.ex).filter(id => EX[id]?.mix)).filter(x => x.w.ls === lid)).sort((a, b) => (b.w.d + b.w.t).localeCompare(a.w.d + a.w.t));
+  if (!L.length) return '';
+  const dd = s => parseD(s).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+  return `<details class="xtra" style="margin-top:20px"><summary>Lỗi đã mắc với kiến thức của bài học này (${L.length})</summary><p class="muted" style="font-size:13px;margin:0 0 8px">Gồm bài có hướng dẫn, bài về nhà, bài luyện của bài này, và phần thuộc bài này trong các bài tổng hợp.</p>${L.map(({ id, w }) => errItem(id, { ...w, t: `${dd(w.d)} ${w.t || ''}` }, true)).join('')}<div style="height:10px"></div></details>`;
+}
+let EL = { d: null, id: '', k: '', ls: '' };
+const errLesson = x => x.w.ls || EX[x.id]?.lesson;
+function renderErrLog() {
+  const v = $('#v-errlog'); if (!v) return;
+  if (!EL.d) EL.d = today();
+  const all = errsOf(Object.keys(S.ex).filter(id => EX[id]));
+  const byDay = {}; for (const x of all) (byDay[x.w.d] ||= []).push(x);
+  const days = Object.keys(byDay).sort().reverse();
+  const dd = s => parseD(s).toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const sd = s => parseD(s).toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' });
+  const exIds = [...new Set(all.map(x => x.id))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const kinds = [...new Set(all.map(x => errKind(x.w)))];
+  const lids = [...new Set(all.map(errLesson))].filter(l => LS[l]).sort((a, b) => D.lessons.findIndex(l => l.id === a) - D.lessons.findIndex(l => l.id === b));
+  let L = EL.d === 'all' ? all : byDay[EL.d] || [];
+  if (EL.id) L = L.filter(x => x.id === EL.id);
+  if (EL.k) L = L.filter(x => errKind(x.w) === EL.k);
+  if (EL.ls) L = L.filter(x => errLesson(x) === EL.ls);
+  let last = '', list = '';
+  for (const { id, w } of L) { if (EL.d === 'all' && w.d !== last) { last = w.d; list += `<h4 class="errday">${sd(w.d)}</h4>`; } list += errItem(id, w, true); }
+  const nEx = new Set(L.map(x => x.id)).size;
+  const title = EL.d === 'all' ? 'Tất cả các ngày' : EL.d === today() ? `Hôm nay · ${dd(EL.d)}` : dd(EL.d);
+  v.innerHTML = `<div class="pagehead"><div><h1>Nhật ký lỗi</h1><p class="muted">Mỗi lần so output sai hoặc chọn sai trắc nghiệm được ghi lại ở đây, kèm code bạn nộp lúc đó.</p></div></div>
+  <div class="sec"><div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+    <button class="btn small ghost" data-eld="-1" aria-label="Ngày trước">←</button>
+    <input type="date" class="in" id="el-date" value="${EL.d === 'all' ? '' : EL.d}" max="${today()}" style="width:auto">
+    <button class="btn small ghost" data-eld="1" aria-label="Ngày sau" ${EL.d === today() ? 'disabled' : ''}>→</button>
+    <button class="btn small ${EL.d === today() ? '' : 'ghost'}" data-eld-set="${today()}">Hôm nay</button>
+    <button class="btn small ${EL.d === 'all' ? '' : 'ghost'}" data-eld-set="all">Tất cả ngày</button>
+    <select class="in" id="el-ex" style="width:auto"><option value="">Mọi bài</option>${exIds.map(id => `<option value="${esc(id)}" ${EL.id === id ? 'selected' : ''}>${esc(id)} · ${esc(EX[id].title)}</option>`).join('')}</select>
+    <select class="in" id="el-ls" style="width:auto"><option value="">Mọi bài học</option>${lids.map(l => `<option value="${l}" ${EL.ls === l ? 'selected' : ''}>${esc(LS[l].title)}</option>`).join('')}</select>
+    <select class="in" id="el-k" style="width:auto"><option value="">Mọi loại lỗi</option>${kinds.map(k => `<option value="${k}" ${EL.k === k ? 'selected' : ''}>${esc(KeHoach.LOAI_LOI[k].ten)}</option>`).join('')}</select>
+  </div>
+  ${days.length ? `<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${days.slice(0, 14).map(d => `<button class="chip errdaychip${EL.d === d ? ' on' : ''}" data-eld-set="${d}">${sd(d)} · ${byDay[d].length}</button>`).join('')}</div>` : ''}</div>
+  <div class="sec"><h2>${esc(title)}</h2>${L.length ? `<p style="margin:0 0 8px"><b>${L.length} lần sai</b> ở ${nEx} bài.</p>${list}` : `<p class="muted" style="margin:0">${all.length ? 'Không có lỗi nào khớp với ngày / bộ lọc này.' : 'Chưa có lỗi nào được ghi.'}</p>`}</div>
+  <p class="muted" style="font-size:13px">Mỗi bài giữ 20 lần sai gần nhất; 5 lần mới nhất giữ cả code và output. Lần sai từ trước bản cập nhật này chưa có code. Không tính ô output trống hay so lại y nguyên output cũ. Sai không bị trừ điểm.</p>`;
+}
 function renderWrong() { // so lan bam So/So lai ma ket qua sai (khong tinh o trong, khong tinh so lai cung output). Khong tru diem.
   const box = $('#wrong-log'); if (!box) return;
   const byDay = {}, rows = [];
@@ -918,7 +999,7 @@ function renderWrong() { // so lan bam So/So lai ma ket qua sai (khong tinh o tr
   const t = today(), dd = s => parseD(s).toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' });
   const lnk = id => `<a href="#${hashFor(id)}">${esc(id)} · ${esc(EX[id].title)}</a>`;
   const sum = a => a.reduce((x, [, n]) => x + n, 0);
-  const errList = (st, d) => (st.wl || []).filter(w => !d || w.d === d).map(w => `<div style="font-size:13px;margin-bottom:4px">${esc(w.t || '')} · dòng ${w.line}: cần <code>${esc(w.exp)}</code>, bạn ra <code>${esc(w.act)}</code></div>`).join('') || '<span class="muted">—</span>';
+  const errList = (st, d) => (st.wl || []).filter(w => !d || w.d === d).map(w => `<div style="font-size:13px;margin-bottom:4px">${esc(w.t || '')} · ${w.q ? `chọn sai <code>${esc(w.act)}</code>` : `dòng ${w.line}: cần <code>${esc(w.exp)}</code>, bạn ra <code>${esc(w.act)}</code>`}</div>`).join('') || '<span class="muted">—</span>';
   const tl = (byDay[t] || []).sort((a, b) => b[1] - a[1]);
   const days = Object.keys(byDay).sort().reverse().slice(0, 14);
   box.innerHTML = (tl.length ? `<p style="margin:0 0 8px"><b>Hôm nay sai ${sum(tl)} lần</b> ở ${tl.length} bài.</p><div class="scroll"><table><thead><tr><th>Bài</th><th class="num">Số lần sai hôm nay</th><th class="num">Tổng số lần sai</th><th>Trạng thái</th><th>Lỗi đã sai</th></tr></thead><tbody>${tl.map(([id, n]) => `<tr><td>${lnk(id)}</td><td class="num">${n}</td><td class="num">${S.ex[id].wrong || n}</td><td>${S.ex[id].status === 'done' ? '<span class="chip ok">Đã xong</span>' : '<span class="chip">Chưa xong</span>'}</td><td>${errList(S.ex[id], t)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted" style="margin:0">Hôm nay chưa so sai lần nào.</p>')
@@ -995,7 +1076,7 @@ function checkReminder() {
 }
 
 /* ---------- Dieu huong ---------- */
-const VIEWS = ['today', 'learn', 'homework', 'stats', 'settings', 'lesson', 'ex', 'test'];
+const VIEWS = ['today', 'learn', 'homework', 'stats', 'errlog', 'settings', 'lesson', 'ex', 'test'];
 function route() {
   stopTimer();
   const h = (location.hash || '#today').slice(1);
@@ -1012,6 +1093,7 @@ function route() {
   if (view === 'learn') renderLearn();
   if (view === 'homework') renderHomework();
   if (view === 'stats') renderStats();
+  if (view === 'errlog') renderErrLog();
   if (view === 'settings') { $('#settings-form').innerHTML = settingsHTML(); renderSync(); }
   if (view === 'lesson') { curLesson = h.slice(7); renderLesson(curLesson); }
   if (view === 'ex') openEx(idFromHash(h));
@@ -1086,6 +1168,8 @@ document.addEventListener('click', async ev => {
   if (d.unlock) { $('#unlock-confirm').innerHTML = `<div class="confirm">Mở sớm Level ${d.unlock}? Nên làm thử nhiệm vụ bắt buộc của level trước để chắc chắn. <div class="row" style="margin-top:8px"><button class="btn small" data-unlock-yes="${d.unlock}">Mở</button><button class="btn small ghost" data-unlock-no>Thôi</button></div></div>`; return; }
   if (d.unlockYes) { S.unlocked.push(Number(d.unlockYes)); save(true); return renderLearn(); }
   if ('unlockNo' in d) return $('#unlock-confirm').innerHTML = '';
+  if (d.eld) { const base = EL.d === 'all' || !EL.d ? today() : EL.d, n = addDays(base, Number(d.eld)); EL.d = n > today() ? today() : n; return renderErrLog(); }
+  if (d.eldSet) { EL.d = d.eldSet; return renderErrLog(); }
   if (d.hwf) { S.hwFilter = d.hwf; save(); return renderHomework(); }
   if (d.finishLesson) return finishLesson(d.finishLesson);
   if (d.theory) { const l = LS[d.theory]; return modal(l.title, `<div class="md">${md(l.md)}</div>`); }
@@ -1143,7 +1227,7 @@ document.addEventListener('click', async ev => {
   if ('copyCode' in d) return copyText($('#code').value, 'Đã sao chép code');
   if ('resetCode' in d) { st.code = e.starter || ''; save(); return renderEx(); }
   if ('compare' in d && !$('#out').value.trim()) { W.cmp = null; W.cmpEmpty = true; renderEx(); $('#out')?.focus(); return; }
-  if ('compare' in d) { W.cmpEmpty = false; st.out = $('#out').value; const prevOut = W.cmp ? W.cmpOut : null; W.cmp = compareOut(st.out, e.expect); W.cmp.same = prevOut != null && prevOut === st.out; W.cmpOut = st.out; W.cmp.n = (W.cmpN = (W.cmpN || 0) + 1); W.cmp.at = new Date().toLocaleTimeString('vi-VN'); W.cmp.code = W.review ? st.reviewCode : st.code; W.cmpStale = false; if (st.status !== 'done') st.status = 'doing'; st.attempts = (st.attempts || 0) + (W.cmp.ok ? 0 : 1); if (!W.cmp.ok && !W.cmp.same) { st.wrong = (st.wrong || 0) + 1; const wd = (st.wd ||= {}); wd[today()] = (wd[today()] || 0) + 1; const cut = x => String(x).slice(0, 160); (st.wl ||= []).push({ d: today(), t: W.cmp.at, line: W.cmp.line + 1, exp: cut(W.cmp.exp), act: cut(W.cmp.act) }); if (st.wl.length > 20) st.wl.splice(0, st.wl.length - 20); } save(); return renderEx(); }
+  if ('compare' in d) { W.cmpEmpty = false; st.out = $('#out').value; const prevOut = W.cmp ? W.cmpOut : null; W.cmp = compareOut(st.out, e.expect); W.cmp.same = prevOut != null && prevOut === st.out; W.cmpOut = st.out; W.cmp.n = (W.cmpN = (W.cmpN || 0) + 1); W.cmp.at = new Date().toLocaleTimeString('vi-VN'); W.cmp.code = W.review ? st.reviewCode : st.code; W.cmpStale = false; if (st.status !== 'done') st.status = 'doing'; st.attempts = (st.attempts || 0) + (W.cmp.ok ? 0 : 1); if (!W.cmp.ok && !W.cmp.same) { st.wrong = (st.wrong || 0) + 1; const wd = (st.wd ||= {}); wd[today()] = (wd[today()] || 0) + 1; logWrong(st, { line: W.cmp.line + 1, exp: W.cmp.exp, act: W.cmp.act, code: W.cmp.code, out: st.out, ls: e.parts?.[Math.min(W.cmp.line, e.parts.length - 1)] }); } save(); return renderEx(); }
   if ('clearOut' in d) { st.out = ''; save(); renderEx(); $('#out')?.focus(); return; }
   if ('finish' in d) { if (W.review && W.cmp && !W.cmp.ok) W.reviewWrong = true; return finishEx(e); }
   if ('taskDone' in d) return finishEx(e);
@@ -1158,6 +1242,7 @@ function answerQuiz(e, st, i) {
   W.wrong = [...(W.wrong || []), i];
   if (W.review) { W.reviewWrong = true; W.wrongMsg = 'Chưa đúng, thử lại.'; return renderEx(); }
   st.quizWrong = (st.quizWrong || 0) + 1; st.attempts = (st.attempts || 0) + 1; st.status = 'doing';
+  logWrong(st, { q: 1, act: e.options[i] });
   if (hw && st.quizWrong >= 2) { W.wrongMsg = 'Sai lần thứ hai — đáp án đúng được đánh dấu bên trên. Bài tính 0 điểm và sẽ quay lại ở lượt ôn.'; save(); finishEx(e, { forceZero: true }); return; }
   W.wrongMsg = hw ? 'Chưa đúng. Còn 1 lần thử (nếu đúng ở lần này, bài được một nửa số điểm).' : 'Chưa đúng, đọc lại đoạn code và thử đáp án khác.';
   save(); renderEx();
@@ -1183,6 +1268,10 @@ document.addEventListener('paste', ev => {
 });
 document.addEventListener('change', async ev => {
   const t = ev.target;
+  if (t.id === 'el-date') { EL.d = t.value || today(); return renderErrLog(); }
+  if (t.id === 'el-ex') { EL.id = t.value; return renderErrLog(); }
+  if (t.id === 'el-k') { EL.k = t.value; return renderErrLog(); }
+  if (t.id === 'el-ls') { EL.ls = t.value; return renderErrLog(); }
   if (W && t.id === 'ran') { const st = exS(W.id); if (W.review) W.ran = t.checked; else st.ran = t.checked; save(); const f = $('[data-finish]'); if (f) f.disabled = !((t.checked || (W.cmp?.ok && !W.cmpStale)) && (st.status !== 'done' || W.review)); return; }
   if (W && t.id === 'claude-ok') { exS(W.id).claude = t.checked; save(); return; }
   if (W && t.dataset.step != null) { const st = exS(W.id); (st.steps ||= [])[Number(t.dataset.step)] = t.checked; if (st.status === 'new') st.status = 'doing'; save(); const f = $('[data-task-done]'); if (f) f.disabled = !(EX[W.id].steps.every((_, i) => st.steps[i]) && st.status !== 'done'); return; }

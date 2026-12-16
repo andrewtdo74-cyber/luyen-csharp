@@ -10849,7 +10849,16 @@
    "task": "Làm tấm thiệp gồm 7 dòng như dưới, yêu cầu:\n- Khung trên và dưới in bằng `WriteLine`.\n- Dòng `Gui: ...` in nhãn bằng `Write`, tên bằng `WriteLine`.\n- Lời chúc nằm trong dấu nháy kép.\n- Có một dòng trống trước dòng ký tên.",
    "solution": "Console.WriteLine(\"{{border}}\");\nConsole.WriteLine(\"{{mid}}\");\nConsole.WriteLine(\"{{border}}\");\nConsole.Write(\"Gui: \");\nConsole.WriteLine(\"{{to}}\");\nConsole.WriteLine(\"\\\"{{wish}}\\\"\");\nConsole.WriteLine();\nConsole.WriteLine(\"Tu: {{frm}}\");",
    "expect": "{{border}}\n{{mid}}\n{{border}}\nGui: {{to}}\n\"{{wish}}\"\n\nTu: {{frm}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t1a",
+    "t1a",
+    "t1a",
+    "t1b",
+    "t1c",
+    "t1a",
+    "t1a"
+   ]
   },
   {
    "id": "r1x.2",
@@ -10952,7 +10961,16 @@
    "task": "In hóa đơn 7 dòng như dưới:\n- Dòng tên cửa hàng và dòng kẻ dùng `WriteLine`.\n- Mỗi dòng món: tên món in bằng `Write`, giữa tên và giá là một **tab** (`\\t`), giá in bằng `WriteLine`.\n- Dòng cuối có đường dẫn lưu hóa đơn (có dấu `\\`).",
    "solution": "Console.WriteLine(\"{{shop}}\");\nConsole.WriteLine(\"--------------------\");\nConsole.Write(\"{{a}}\\t\");\nConsole.WriteLine(\"{{pa}}\");\nConsole.Write(\"{{b}}\\t\");\nConsole.WriteLine(\"{{pb}}\");\nConsole.WriteLine(\"--------------------\");\nConsole.Write(\"Tong\\t\");\nConsole.WriteLine(\"{{total}}\");\nConsole.WriteLine(\"Luu tai: {{pathEsc}}\");",
    "expect": "{{shop}}\n--------------------\n{{a}}\t{{pa}}\n{{b}}\t{{pb}}\n--------------------\nTong\t{{total}}\nLuu tai: {{path}}",
-   "pasteCheck": false
+   "pasteCheck": false,
+   "parts": [
+    "t1a",
+    "t1a",
+    "t1c",
+    "t1c",
+    "t1a",
+    "t1c",
+    "t1c"
+   ]
   },
   {
    "id": "r2a.1",
@@ -12779,7 +12797,15 @@
    "task": "Viết chương trình in hóa đơn như dưới. Yêu cầu:\n- Tên cửa hàng lưu trong `const string TenShop = \"{{SHOP}}\";`\n- Tên khách, tên món (`string`), số lượng, đơn giá (`int`) lưu trong biến.\n- Dòng món và dòng tổng dùng `$\"...\"`; tổng tính trong `{ }`.\n- Lời cảm ơn nằm trong dấu nháy kép.",
    "solution": "const string TenShop = \"{{SHOP}}\";\nstring khach = \"{{khach}}\";\nstring mon = \"{{item}}\";\nint soLuong = {{qty}};\nint donGia = {{price}};\nConsole.WriteLine(\"{{border}}\");\nConsole.WriteLine($\"| {TenShop} |\");\nConsole.WriteLine(\"{{border}}\");\nConsole.WriteLine($\"Khach: {khach}\");\nConsole.WriteLine($\"{mon} x {soLuong} = {soLuong * donGia}d\");\nConsole.WriteLine($\"\\\"Cam on {khach}!\\\"\");",
    "expect": "{{border}}\n{{mid}}\n{{border}}\nKhach: {{khach}}\n{{item}} x {{qty}} = {{total}}d\n\"Cam on {{khach}}!\"",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t2b",
+    "t2b",
+    "t2b",
+    "t2a",
+    "t2b",
+    "t1c"
+   ]
   },
   {
    "id": "r2x.2",
@@ -12881,7 +12907,14 @@
    "task": "In hồ sơ nhân viên 5 dòng như dưới. Yêu cầu:\n- `const string CongTy = \"{{company}}\";`\n- Họ tên `string`, tuổi `int`, lương tháng `int`, làm từ xa `bool`, hạng `char`.\n- Mọi dòng dùng `$\"...\"`; lương năm = lương tháng × 12 tính trong `{ }`.",
    "solution": "const string CongTy = \"{{company}}\";\nstring hoTen = \"{{name}}\";\nint tuoi = {{age}};\nint luongThang = {{salary}};\nbool lamTuXa = {{remote}};\nchar hang = '{{grade}}';\nConsole.WriteLine($\"Cong ty: {CongTy}\");\nConsole.WriteLine($\"Nhan vien: {hoTen} ({tuoi} tuoi) - hang {hang}\");\nConsole.WriteLine($\"Luong thang: {luongThang}\");\nConsole.WriteLine($\"Luong nam: {luongThang * 12}\");\nConsole.WriteLine($\"Lam tu xa: {lamTuXa}\");",
    "expect": "Cong ty: {{company}}\nNhan vien: {{name}} ({{age}} tuoi) - hang {{grade}}\nLuong thang: {{salary}}\nLuong nam: {{year}}\nLam tu xa: {{REMOTE}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t2b",
+    "t2a",
+    "t2a",
+    "t2b",
+    "t2a"
+   ]
   },
   {
    "id": "r3a.1",
@@ -14481,7 +14514,13 @@
    "task": "Nhóm `{{n}}` người đi {{what}}: gọi `{{qty}}` phần, mỗi phần `{{price}}` đồng, được giảm `{{pct}}`%. Tính và in:\n- Tạm tính = số phần × giá\n- Giảm = tạm tính × {{pct}} / 100 (chia nguyên)\n- Phải trả = tạm tính − giảm\n- Mỗi người = phải trả / số người, làm tròn 2 chữ số bằng `Math.Round`.",
    "solution": "int soNguoi = {{n}};\nint soPhan = {{qty}};\nint gia = {{price}};\nconst int PhanTramGiam = {{pct}};\nint tamTinh = soPhan * gia;\nint giam = tamTinh * PhanTramGiam / 100;\nint phaiTra = tamTinh - giam;\nConsole.WriteLine($\"Tam tinh: {tamTinh}\");\nConsole.WriteLine($\"Giam {PhanTramGiam}%: {giam}\");\nConsole.WriteLine($\"Phai tra: {phaiTra}\");\nConsole.WriteLine($\"Moi nguoi: {Math.Round((double)phaiTra / soNguoi, 2)}\");",
    "expect": "Tam tinh: {{sub}}\nGiam {{pct}}%: {{disc}}\nPhai tra: {{after}}\nMoi nguoi: {{ppl}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t3a",
+    "t3a",
+    "t3a",
+    "t3b"
+   ]
   },
   {
    "id": "r3x.2",
@@ -14590,7 +14629,12 @@
    "task": "{{who}} làm 3 ca trong ngày: `{{a}}`, `{{b}}`, `{{c}}` phút. Dùng `+=` cộng dồn vào một biến `tongPhut`, rồi in:\n- Tổng thời gian dạng giờ và phút\n- Số phút tăng ca = tổng − 480, nhưng không âm (dùng `Math.Max(0, ...)`)\n- Tiền tăng ca = phút tăng ca × `{{rate}}` / 60 (chia nguyên)",
    "solution": "int tongPhut = 0;\ntongPhut += {{a}};\ntongPhut += {{b}};\ntongPhut += {{c}};\nint tangCa = Math.Max(0, tongPhut - 480);\nConsole.WriteLine($\"Tong: {tongPhut / 60} gio {tongPhut % 60} phut\");\nConsole.WriteLine($\"Tang ca: {tangCa} phut\");\nConsole.WriteLine($\"Tien tang ca: {tangCa * {{rate}} / 60}\");",
    "expect": "Tong: {{h}} gio {{mm}} phut\nTang ca: {{over}} phut\nTien tang ca: {{pay}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t3a",
+    "t3b",
+    "t3a"
+   ]
   },
   {
    "id": "r4a.1",
@@ -16112,7 +16156,14 @@
    "task": "Cửa hàng {{shop}} bán `{{a}}` giá `{{pa}}` và `{{b}}` giá `{{pb}}` (dùng `const`). Hỏi số lượng mỗi món (đọc an toàn bằng `int.TryParse`), rồi in phiếu căn cột:\n- Tên món căn trái 12, số lượng căn phải 4, thành tiền căn phải 12 có `:N0`.\n- Dòng Tong: chữ `Tong` căn trái 16, tổng tiền căn phải 12 có `:N0`.",
    "solution": "const int GiaA = {{pa}};\nconst int GiaB = {{pb}};\nConsole.Write(\"So {{a}}: \");\nint.TryParse(Console.ReadLine(), out int slA);\nConsole.Write(\"So {{b}}: \");\nint.TryParse(Console.ReadLine(), out int slB);\nstring tenA = \"{{a}}\", tenB = \"{{b}}\", tong = \"Tong\";\nConsole.WriteLine($\"{tenA,-12}{slA,4}{slA * GiaA,12:N0}\");\nConsole.WriteLine($\"{tenB,-12}{slB,4}{slB * GiaB,12:N0}\");\nConsole.WriteLine($\"{tong,-16}{slA * GiaA + slB * GiaB,12:N0}\");",
    "expect": "So {{a}}: [[{{qa}}]]\nSo {{b}}: [[{{qb}}]]\n{{L1}}\n{{L2}}\n{{L3}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t4a",
+    "t4a",
+    "t4b",
+    "t4b",
+    "t4b"
+   ]
   },
   {
    "id": "r4x.2",
@@ -16199,7 +16250,15 @@
    "task": "Hỏi cân nặng (kg) và chiều cao (cm) — số nguyên. Tính BMI = cân nặng / (chiều cao mét)², với chiều cao mét = cm / 100.0. In:\n- BMI với 1 chữ số lẻ (`:F1`)\n- Cân nặng lý tưởng ở BMI 22 = 22 × (chiều cao mét)², làm tròn 1 chữ số bằng `Math.Round`\n- Chênh lệch so với lý tưởng (trị tuyệt đối, `:F1`)",
    "solution": "Console.Write(\"Ten: \");\nstring ten = Console.ReadLine();\nConsole.Write(\"Can nang (kg): \");\nint kg = int.Parse(Console.ReadLine());\nConsole.Write(\"Chieu cao (cm): \");\nint cm = int.Parse(Console.ReadLine());\ndouble m = cm / 100.0;\ndouble bmi = kg / (m * m);\ndouble lyTuong = Math.Round(22 * m * m, 1);\nConsole.WriteLine($\"BMI cua {ten}: {bmi:F1}\");\nConsole.WriteLine($\"Can nang ly tuong: {lyTuong} kg\");\nConsole.WriteLine($\"Chenh lech: {Math.Abs(kg - lyTuong):F1} kg\");",
    "expect": "Ten: [[{{name}}]]\nCan nang (kg): [[{{kg}}]]\nChieu cao (cm): [[{{cm}}]]\nBMI cua {{name}}: {{bmi}}\nCan nang ly tuong: {{ideal}} kg\nChenh lech: {{diff}} kg",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t4a",
+    "t4a",
+    "t4a",
+    "t4b",
+    "t3b",
+    "t4b"
+   ]
   },
   {
    "id": "r5a.1",
@@ -17827,7 +17886,12 @@
    "task": "Tính tiền điện cho {{who}} theo bậc: 50 số đầu `{{p1}}`đ/số, 50 số tiếp `{{p2}}`đ/số, phần trên 100 số `{{p3}}`đ/số.\n- Đọc số điện bằng `int.TryParse`; nhập sai (hoặc âm) in 2 dòng `So dien khong hop le` và `Vui long nhap lai` rồi thôi (dùng `if/else`).\n- In tiền điện có `:N0`, rồi xếp mức bằng **switch expression** trên `soDien / 100`: 0 → `Tiet kiem`, 1 → `Binh thuong`, còn lại → `Cao`.",
    "solution": "const int P1 = {{p1}}, P2 = {{p2}}, P3 = {{p3}};\nConsole.Write(\"So dien (kWh): \");\nbool ok = int.TryParse(Console.ReadLine(), out int soDien);\nif (!ok || soDien < 0)\n{\n    Console.WriteLine(\"So dien khong hop le\");\n    Console.WriteLine(\"Vui long nhap lai\");\n}\nelse\n{\n    int tien;\n    if (soDien <= 50)\n        tien = soDien * P1;\n    else if (soDien <= 100)\n        tien = 50 * P1 + (soDien - 50) * P2;\n    else\n        tien = 50 * P1 + 50 * P2 + (soDien - 100) * P3;\n    string muc = (soDien / 100) switch\n    {\n        0 => \"Tiet kiem\",\n        1 => \"Binh thuong\",\n        _ => \"Cao\"\n    };\n    Console.WriteLine($\"Tien dien: {tien:N0} dong\");\n    Console.WriteLine($\"Muc su dung: {muc}\");\n}",
    "expect": "So dien (kWh): [[{{kwh}}]]\n{{o1}}\n{{o2}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t4b",
+    "t5a",
+    "t5b"
+   ]
   },
   {
    "id": "r6a.1",
@@ -19143,7 +19207,11 @@
    "task": "{{what}}: hỏi một số. Dùng vòng `for` từ 2 đến `n - 1`, gặp ước thì ghi nhận và `break`. In kết luận; nếu không phải số nguyên tố thì in ước nhỏ nhất tìm được.",
    "solution": "Console.Write(\"Nhap so: \");\nint n = int.Parse(Console.ReadLine());\nbool laNT = n >= 2;\nint uoc = 0;\nfor (int d = 2; d < n; d++)\n{\n    if (n % d == 0)\n    {\n        laNT = false;\n        uoc = d;\n        break;\n    }\n}\nif (laNT)\n    Console.WriteLine($\"{n} la so nguyen to\");\nelse if (uoc > 0)\n    Console.WriteLine($\"{n} khong phai so nguyen to, chia het cho {uoc}\");\nelse\n    Console.WriteLine($\"{n} khong phai so nguyen to\");",
    "expect": "Nhap so: [[{{n}}]]\n{{res}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t5a",
+    "t6b"
+   ]
   },
   {
    "id": "r6x.2",
@@ -19245,7 +19313,20 @@
    "task": "Máy ATM {{bank}}, số dư ban đầu `{{bal}}` (nghìn). Lặp menu bằng `while (true)`: `1` gửi, `2` rút, `0` thoát (`break`). Dùng `switch` cho lựa chọn.\n- Rút quá số dư: in `Khong du tien` và không trừ.\n- Mỗi lần gửi/rút xong in số dư mới. Thoát thì in `Tam biet`.",
    "solution": "int soDu = {{bal}};\nwhile (true)\n{\n    Console.Write(\"Chon (1 gui, 2 rut, 0 thoat): \");\n    int chon = int.Parse(Console.ReadLine());\n    if (chon == 0)\n    {\n        Console.WriteLine(\"Tam biet\");\n        break;\n    }\n    Console.Write(\"So tien: \");\n    int tien = int.Parse(Console.ReadLine());\n    switch (chon)\n    {\n        case 1:\n            soDu += tien;\n            Console.WriteLine($\"So du: {soDu}\");\n            break;\n        case 2:\n            if (tien > soDu)\n                Console.WriteLine(\"Khong du tien\");\n            else\n            {\n                soDu -= tien;\n                Console.WriteLine($\"So du: {soDu}\");\n            }\n            break;\n    }\n}",
    "expect": "Chon (1 gui, 2 rut, 0 thoat): [[1]]\nSo tien: [[{{d}}]]\nSo du: {{b1}}\nChon (1 gui, 2 rut, 0 thoat): [[2]]\nSo tien: [[{{w1}}]]\n{{m2}}\nChon (1 gui, 2 rut, 0 thoat): [[2]]\nSo tien: [[{{w2}}]]\n{{m3}}\nChon (1 gui, 2 rut, 0 thoat): [[0]]\nTam biet",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t6a",
+    "t6a",
+    "t5b",
+    "t6a",
+    "t6a",
+    "t5b",
+    "t6a",
+    "t6a",
+    "t5b",
+    "t6a",
+    "t6b"
+   ]
   },
   {
    "id": "r7a.1",
@@ -20563,7 +20644,13 @@
    "task": "{{what}}: hai mảng song song `string[] ten = { ... }` ({{names}}) và `int[] diem = { {{scores}} }`. In:\n- Trung bình (làm tròn 2 chữ số bằng `Math.Round`)\n- Người cao nhất và điểm (nếu bằng nhau lấy người đứng trước)\n- Danh sách người đạt (≥ {{t}}) nối bằng `string.Join`, và số người đạt / tổng",
    "solution": "string[] ten = { {{namesC}} };\nint[] diem = { {{scores}} };\nint tong = 0, iMax = 0, soDat = 0;\nstring[] dat = new string[ten.Length];\nfor (int i = 0; i < diem.Length; i++)\n{\n    tong += diem[i];\n    if (diem[i] > diem[iMax]) iMax = i;\n    if (diem[i] >= {{t}})\n    {\n        dat[soDat] = ten[i];\n        soDat++;\n    }\n}\nConsole.WriteLine($\"Trung binh: {Math.Round((double)tong / diem.Length, 2)}\");\nConsole.WriteLine($\"Cao nhat: {ten[iMax]} ({diem[iMax]})\");\nConsole.WriteLine(\"Dat: \" + string.Join(\", \", dat, 0, soDat));\nConsole.WriteLine($\"So nguoi dat: {soDat}/{diem.Length}\");",
    "expect": "Trung binh: {{avg}}\nCao nhat: {{best}}\nDat: {{passed}}\nSo nguoi dat: {{np}}/{{n}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t6a",
+    "t5a",
+    "t7a",
+    "t7a"
+   ]
   },
   {
    "id": "r8a.1",
@@ -21762,7 +21849,13 @@
    "task": "Dữ liệu {{what}} dạng chuỗi: `\"{{data}}\"` (các mục cách nhau `;`, tên và số cách nhau `:`). Dùng `Split` hai lần để tách, `int.Parse` phần số. In:\n- Số mục và tổng\n- Tên có số lớn nhất (viết HOA) và số đó\n- Chuỗi chữ cái đầu của mọi tên (dùng `StringBuilder`, viết hoa)",
    "solution": "using System.Text;\n\nstring s = \"{{data}}\";\nstring[] muc = s.Split(';');\nint tong = 0, max = -1;\nstring tenMax = \"\";\nvar sb = new StringBuilder();\nforeach (string m in muc)\n{\n    string[] p = m.Split(':');\n    string ten = p[0];\n    int so = int.Parse(p[1]);\n    tong += so;\n    if (so > max)\n    {\n        max = so;\n        tenMax = ten;\n    }\n    sb.Append(char.ToUpper(ten[0]));\n}\nConsole.WriteLine($\"So muc: {muc.Length}\");\nConsole.WriteLine($\"Tong: {tong}\");\nConsole.WriteLine($\"Cao nhat: {tenMax.ToUpper()} ({max})\");\nConsole.WriteLine($\"Chu cai dau: {sb}\");",
    "expect": "So muc: {{n}}\nTong: {{tot}}\nCao nhat: {{best}} ({{bs}})\nChu cai dau: {{init}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t8a",
+    "t7a",
+    "t8a",
+    "t8b"
+   ]
   },
   {
    "id": "r9a.1",
@@ -23327,7 +23420,13 @@
    "task": "{{what}}: `int[] a = { {{arr}} };`. Chia chương trình thành các hàm:\n- `static int Tong(int[] a)`\n- `static void MinMax(int[] a, out int min, out int max)`\n- `static string XepLoai(double tb)` trả `{{l1}}` nếu tb ≥ {{c1}}, `{{l2}}` nếu ≥ {{c2}}, còn lại `{{l3}}`\nPhần chính gọi các hàm và in 4 dòng như dưới (trung bình làm tròn 1 chữ số).",
    "solution": "int[] a = { {{arr}} };\nint tong = Tong(a);\ndouble tb = Math.Round((double)tong / a.Length, 1);\nMinMax(a, out int min, out int max);\nConsole.WriteLine($\"Tong: {tong}\");\nConsole.WriteLine($\"Trung binh: {tb}\");\nConsole.WriteLine($\"Thap nhat - cao nhat: {min} - {max}\");\nConsole.WriteLine($\"Xep loai: {XepLoai(tb)}\");\n\nstatic int Tong(int[] a)\n{\n    int s = 0;\n    foreach (int x in a) s += x;\n    return s;\n}\n\nstatic void MinMax(int[] a, out int min, out int max)\n{\n    min = a[0];\n    max = a[0];\n    foreach (int x in a)\n    {\n        if (x < min) min = x;\n        if (x > max) max = x;\n    }\n}\n\nstatic string XepLoai(double tb)\n{\n    if (tb >= {{c1}}) return \"{{l1}}\";\n    if (tb >= {{c2}}) return \"{{l2}}\";\n    return \"{{l3}}\";\n}",
    "expect": "Tong: {{s}}\nTrung binh: {{avg}}\nThap nhat - cao nhat: {{mn}} - {{mx}}\nXep loai: {{rank}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t9a",
+    "t9a",
+    "t9b",
+    "t9a"
+   ]
   },
   {
    "id": "r10a.1",
@@ -24649,7 +24748,12 @@
    "task": "{{what}}: danh sách lượt quẹt thẻ (có quẹt trùng) `{{seq}}`. Viết chương trình:\n- `Dictionary<string, int>` đếm số lần quẹt của mỗi người\n- `List<string>` những người quẹt **từ 2 lần trở lên** (theo thứ tự gặp lần đầu)\n- Hàm `static string NguoiNhieuNhat(Dictionary<string, int> d)` trả về người quẹt nhiều nhất (bằng nhau lấy người gặp trước)\nIn số người khác nhau, danh sách quẹt nhiều lần và người nhiều nhất.",
    "solution": "string[] quet = { {{seqC}} };\nvar dem = new Dictionary<string, int>();\nforeach (string t in quet)\n{\n    if (dem.ContainsKey(t)) dem[t]++;\n    else dem[t] = 1;\n}\nvar nhieuLan = new List<string>();\nforeach (var kv in dem)\n{\n    if (kv.Value >= 2) nhieuLan.Add(kv.Key);\n}\nConsole.WriteLine($\"So nguoi: {dem.Count}\");\nConsole.WriteLine(\"Quet nhieu lan: \" + string.Join(\", \", nhieuLan));\nConsole.WriteLine($\"Nhieu nhat: {NguoiNhieuNhat(dem)}\");\n\nstatic string NguoiNhieuNhat(Dictionary<string, int> d)\n{\n    string ten = \"\";\n    int max = 0;\n    foreach (var kv in d)\n    {\n        if (kv.Value > max)\n        {\n            max = kv.Value;\n            ten = kv.Key;\n        }\n    }\n    return ten;\n}",
    "expect": "So nguoi: {{n}}\nQuet nhieu lan: {{multi}}\nNhieu nhat: {{top}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t10b",
+    "t10a",
+    "t9a"
+   ]
   },
   {
    "id": "r11a.1",
@@ -26347,7 +26451,14 @@
    "task": "Giỏ hàng {{shop}}:\n- `class MatHang` có `Ten`, `DonGia`, `SoLuong` (auto-property) và property tính `ThanhTien => DonGia * SoLuong`.\n- `class GioHang` có `List<MatHang>` riêng, phương thức `Them(MatHang m)`, property `Tong` (cộng ThanhTien) và `static int SoGioDaTao` tăng trong constructor.\nThêm 3 món: {{items_t}}. In từng dòng `<Ten> x<SoLuong> = <ThanhTien>` (`:N0`), dòng tổng và số giỏ đã tạo (tạo thêm một giỏ trống để thấy con số 2).",
    "solution": "var gio = new GioHang();\n{{adds}}\nforeach (var m in gio.DanhSach)\n{\n    Console.WriteLine($\"{m.Ten} x{m.SoLuong} = {m.ThanhTien:N0}\");\n}\nConsole.WriteLine($\"Tong: {gio.Tong:N0}\");\nvar gioTrong = new GioHang();\nConsole.WriteLine($\"So gio da tao: {GioHang.SoGioDaTao}\");\n\nclass MatHang\n{\n    public string Ten { get; set; }\n    public int DonGia { get; set; }\n    public int SoLuong { get; set; }\n    public int ThanhTien => DonGia * SoLuong;\n}\n\nclass GioHang\n{\n    public static int SoGioDaTao = 0;\n    public List<MatHang> DanhSach { get; } = new List<MatHang>();\n\n    public GioHang() { SoGioDaTao++; }\n\n    public void Them(MatHang m) => DanhSach.Add(m);\n\n    public int Tong\n    {\n        get\n        {\n            int s = 0;\n            foreach (var m in DanhSach) s += m.ThanhTien;\n            return s;\n        }\n    }\n}",
    "expect": "{{l1}}\n{{l2}}\n{{l3}}\nTong: {{tot}}\nSo gio da tao: 2",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t11a",
+    "t11a",
+    "t11a",
+    "t11b",
+    "t11b"
+   ]
   },
   {
    "id": "r12a.1",
@@ -28152,7 +28263,14 @@
    "task": "Hệ thống {{what}}:\n- `interface ICoGia { int Gia(); }`\n- `abstract class {{A}} : ICoGia` có `Ten` (gán qua constructor), `abstract int Gia()`, và `override ToString()` trả `<Ten> - <Gia()>`\n- `{{C1}}` giá = `{{e1t}}`; `{{C2}}` giá = `{{e2t}}` (mỗi class có thêm property số riêng nhận qua constructor)\nTạo `List<{{A}}>` theo dữ liệu dưới, in từng mục (dùng `ToString`), tổng giá và mục đắt nhất.\n```text\n{{data_t}}\n```",
    "solution": "var ds = new List<{{A}}> { {{news}} };\nint tong = 0;\n{{A}} max = ds[0];\nforeach (var x in ds)\n{\n    Console.WriteLine(x);\n    tong += x.Gia();\n    if (x.Gia() > max.Gia()) max = x;\n}\nConsole.WriteLine($\"Tong: {tong}\");\nConsole.WriteLine($\"Dat nhat: {max.Ten}\");\n\ninterface ICoGia\n{\n    int Gia();\n}\n\nabstract class {{A}} : ICoGia\n{\n    public string Ten { get; }\n    protected {{A}}(string ten) { Ten = ten; }\n    public abstract int Gia();\n    public override string ToString() => $\"{Ten} - {Gia()}\";\n}\n\nclass {{C1}} : {{A}}\n{\n    public int {{p1}} { get; }\n    public {{C1}}(string ten, int x) : base(ten) { {{p1}} = x; }\n    public override int Gia() => {{e1}};\n}\n\nclass {{C2}} : {{A}}\n{\n    public int {{p2}} { get; }\n    public {{C2}}(string ten, int x) : base(ten) { {{p2}} = x; }\n    public override int Gia() => {{e2}};\n}",
    "expect": "{{l1}}\n{{l2}}\n{{l3}}\nTong: {{tot}}\nDat nhat: {{top}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t12a",
+    "t12a",
+    "t12a",
+    "t12b",
+    "t10a"
+   ]
   },
   {
    "id": "r13a.1",
@@ -31001,7 +31119,13 @@
    "task": "Sổ {{what}} lưu bằng JSON trong `{{file}}`:\n- Viết hàm `static List<{{C}}> Nap(string path)`: nếu file chưa có (`File.Exists`) trả danh sách rỗng; nếu đọc/parse lỗi (`catch (JsonException)`) in `File hong, bat dau lai` và trả danh sách rỗng.\n- Phần chính: ghi trước vào file nội dung **hỏng** `{{broken}}`, gọi `Nap` (in thông báo), thêm 2 mục `{ {{init1}} }`, `{ {{init2}} }`, lưu lại, gọi `Nap` lần nữa và in số mục + `{{f1}}` từng mục.",
    "solution": "using System.Text.Json;\n\nstring path = \"{{file}}\";\nFile.WriteAllText(path, \"{{broken}}\");\nvar ds = Nap(path);\nds.Add(new {{C}} { {{init1}} });\nds.Add(new {{C}} { {{init2}} });\nFile.WriteAllText(path, JsonSerializer.Serialize(ds));\nvar ds2 = Nap(path);\nConsole.WriteLine($\"Da luu {ds2.Count} muc\");\nforeach (var x in ds2) Console.WriteLine($\"- {x.{{f1}}}\");\n\nstatic List<{{C}}> Nap(string path)\n{\n    if (!File.Exists(path)) return new List<{{C}}>();\n    try\n    {\n        return JsonSerializer.Deserialize<List<{{C}}>>(File.ReadAllText(path)) ?? new List<{{C}}>();\n    }\n    catch (JsonException)\n    {\n        Console.WriteLine(\"File hong, bat dau lai\");\n        return new List<{{C}}>();\n    }\n}\n\nclass {{C}}\n{\n    {{p1}}\n    {{p2}}\n    {{p3}}\n}",
    "expect": "File hong, bat dau lai\nDa luu 2 muc\n- {{v11}}\n- {{v12}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t13a",
+    "t13c",
+    "t13d",
+    "t13d"
+   ]
   },
   {
    "id": "r14a.1",
@@ -33405,7 +33529,12 @@
    "task": "Báo cáo {{what}}:\n```text\n{{table}}\n```\nViết hàm `static void InNhom(IEnumerable<{{C}}> ds, Func<{{C}}, bool> dieuKien, string tieuDe)` in tiêu đề và tên các mục thỏa điều kiện (nối `, `).\nGọi 2 lần: mục có `{{V}} ≥ {{t}}` (tiêu đề `Cao`) và mục có `{{V}} < {{t}}` (tiêu đề `Thap`). Sau đó in `Nhom lon nhat: <Key>` là nhóm `{{K}}` có tổng `{{V}}` lớn nhất.",
    "solution": "var ds = new List<{{C}}>\n{\n    {{listC}}\n};\nInNhom(ds, x => x.{{V}} >= {{t}}, \"Cao\");\nInNhom(ds, x => x.{{V}} < {{t}}, \"Thap\");\nstring top = ds.GroupBy(x => x.{{K}}).OrderByDescending(g => g.Sum(x => x.{{V}})).First().Key;\nConsole.WriteLine($\"Nhom lon nhat: {top}\");\n\nstatic void InNhom(IEnumerable<{{C}}> ds, Func<{{C}}, bool> dieuKien, string tieuDe)\n{\n    var ten = ds.Where(dieuKien).Select(x => x.Ten);\n    Console.WriteLine($\"{tieuDe}: {string.Join(\", \", ten)}\");\n}\n\nclass {{C}}\n{\n    public string Ten { get; set; } = \"\";\n    public string {{K}} { get; set; } = \"\";\n    public int {{V}} { get; set; }\n}",
    "expect": "Cao: {{hi}}\nThap: {{lo}}\nNhom lon nhat: {{topg}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t14a",
+    "t14a",
+    "t14c"
+   ]
   },
   {
    "id": "r15a.1",
@@ -35689,7 +35818,15 @@
    "task": "Cửa hàng {{shop}}:\n- `enum TrangThai { ChoXuLy, DangGiao, DaGiao, DaHuy }`\n- `record Don(string Ma, int Tien, TrangThai TrangThai, string? GhiChu);`\nDữ liệu: {{data_t}}. In:\n1. Mỗi đơn: `<Ma>: <TrangThai> - <GhiChu ?? \"khong ghi chu\">`\n2. Tổng tiền các đơn `DaGiao` (LINQ)\n3. Đơn đầu tiên khớp property pattern `{ TrangThai: TrangThai.DangGiao, Tien: >= {{t}} }` (dùng `FirstOrDefault`, in `?.Ma ?? \"khong co\"`)",
    "solution": "var ds = new List<Don> { {{newsC}} };\nforeach (var d in ds) Console.WriteLine($\"{d.Ma}: {d.TrangThai} - {d.GhiChu ?? \"khong ghi chu\"}\");\nConsole.WriteLine($\"Da giao: {ds.Where(d => d.TrangThai == TrangThai.DaGiao).Sum(d => d.Tien)}\");\nConsole.WriteLine($\"Don lon dang giao: {ds.FirstOrDefault(d => d is { TrangThai: TrangThai.DangGiao, Tien: >= {{t}} })?.Ma ?? \"khong co\"}\");\n\nenum TrangThai { ChoXuLy, DangGiao, DaGiao, DaHuy }\nrecord Don(string Ma, int Tien, TrangThai TrangThai, string? GhiChu);",
    "expect": "{{l1}}\n{{l2}}\n{{l3}}\n{{l4}}\nDa giao: {{sum}}\nDon lon dang giao: {{big}}",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t15c",
+    "t15c",
+    "t15c",
+    "t15c",
+    "t14b",
+    "t15c"
+   ]
   },
   {
    "id": "r16a.1",
@@ -37941,7 +38078,16 @@
    "task": "Ghép toàn bộ: hệ thống {{what}}.\n- `class ThuVien` giữ `List<{{C}}>`, có `public event Action<string>? DaMuon;` phát khi mượn thành công.\n- `public async Task<string> MuonAsync(string ten)` chờ `Task.Delay(20)` (giả lập gọi máy chủ), trả thông báo như bài mượn/trả.\n- Lưu danh sách các mục đang mượn ra `{{file}}` bằng JSON (chỉ lưu `Ten`).\nKịch bản: đăng ký event in `[Log] <ten>`; mượn `{{a}}`, `{{a}}`, `{{z}}`, `{{b}}`; lưu file; đọc lại và in số mục đang mượn.\n```text\n{{table}}\n```",
    "solution": "using System.Text.Json;\n\nvar tv = new ThuVien(new List<{{C}}> { {{newsC}} });\ntv.DaMuon += ten => Console.WriteLine($\"[Log] {ten}\");\nforeach (string ten in new[] { \"{{a}}\", \"{{a}}\", \"{{z}}\", \"{{b}}\" })\n{\n    Console.WriteLine(await tv.MuonAsync(ten));\n}\nFile.WriteAllText(\"{{file}}\", JsonSerializer.Serialize(tv.DanhSach.Where(x => x.DangMuon).Select(x => x.Ten)));\nvar dangMuon = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(\"{{file}}\"))!;\nConsole.WriteLine($\"Dang muon (tu file): {dangMuon.Count}\");\n\nclass ThuVien\n{\n    public List<{{C}}> DanhSach { get; }\n    public event Action<string>? DaMuon;\n    public ThuVien(List<{{C}}> ds) { DanhSach = ds; }\n\n    public async Task<string> MuonAsync(string ten)\n    {\n        await Task.Delay(20);\n        var s = DanhSach.FirstOrDefault(x => x.Ten == ten);\n        if (s == null) return $\"Khong co {ten}\";\n        if (s.DangMuon) return $\"{ten} da co nguoi muon\";\n        s.DangMuon = true;\n        DaMuon?.Invoke(ten);\n        return $\"Da muon {ten}\";\n    }\n}\n\nclass {{C}}\n{\n    public string Ten { get; }\n    public string {{A}} { get; }\n    public int Nam { get; }\n    public bool DangMuon { get; set; }\n\n    public {{C}}(string ten, string a, int nam) { Ten = ten; {{A}} = a; Nam = nam; }\n\n    public override string ToString() => $\"{Ten} - {{{A}}} ({Nam}){(DangMuon ? \" [dang muon]\" : \"\")}\";\n}",
    "expect": "[Log] {{a}}\nDa muon {{a}}\n{{a}} da co nguoi muon\nKhong co {{z}}\n[Log] {{b}}\nDa muon {{b}}\nDang muon (tu file): 2",
-   "pasteCheck": true
+   "pasteCheck": true,
+   "parts": [
+    "t16b",
+    "t16a",
+    "t16a",
+    "t16a",
+    "t16b",
+    "t16a",
+    "t13d"
+   ]
   }
  ]
 }

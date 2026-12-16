@@ -382,6 +382,7 @@ string tenA = "{{a}}", tenB = "{{b}}", tong = "Tong";
 Console.WriteLine($"{tenA,-12}{slA,4}{slA * GiaA,12:N0}");
 Console.WriteLine($"{tenB,-12}{slB,4}{slB * GiaB,12:N0}");
 Console.WriteLine($"{tong,-16}{slA * GiaA + slB * GiaB,12:N0}");
+PARTS: 1-2 t4a, 3-5 t4b
 VARS: shop ;; a ;; pa ;; b ;; pb ;; qa ;; qb ;; L1 ;; L2 ;; L3
 VAL: Cafe Gio ;; Bac xiu ;; 29000 ;; Banh mi ;; 25000 ;; 3 ;; 2 ;; Bac xiu        3      87,000 ;; Banh mi        2      50,000 ;; Tong                 137,000
 VAL: Van phong pham ;; Giay A4 ;; 75000 ;; But bi ;; 5000 ;; 4 ;; 20 ;; Giay A4        4     300,000 ;; But bi        20     100,000 ;; Tong                 400,000
@@ -420,6 +421,7 @@ double lyTuong = Math.Round(22 * m * m, 1);
 Console.WriteLine($"BMI cua {ten}: {bmi:F1}");
 Console.WriteLine($"Can nang ly tuong: {lyTuong} kg");
 Console.WriteLine($"Chenh lech: {Math.Abs(kg - lyTuong):F1} kg");
+PARTS: 1-3 t4a, 4 t4b, 5 t3b, 6 t4b
 VARS: name ;; kg ;; cm ;; bmi ;; ideal ;; diff
 VAL: Andrew ;; 72 ;; 175 ;; 23.5 ;; 67.4 ;; 4.6
 VAL: Mai ;; 50 ;; 158 ;; 20.0 ;; 54.9 ;; 4.9

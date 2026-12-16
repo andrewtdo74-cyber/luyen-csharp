@@ -620,6 +620,7 @@ class {{C2}} : {{A}}
     public {{C2}}(string ten, int x) : base(ten) { {{p2}} = x; }
     public override int Gia() => {{e2}};
 }
+PARTS: 1-3 t12a, 4 t12b, 5 t10a
 VARS: what ;; A ;; C1 ;; e1t ;; C2 ;; e2t ;; data_t ;; l1 ;; l2 ;; l3 ;; tot ;; top ;; news ;; p1 ;; e1 ;; p2 ;; e2
 VAL: vé sự kiện ;; Ve ;; VeThuong ;; số người × 150000 ;; VeVip ;; số người × 400000 + 100000 ;; VeThuong "Ve gia dinh" (SoNguoi = 4) / VeVip "Ve VIP cap" (SoNguoi = 2) / VeThuong "Ve le" (SoNguoi = 1) ;; Ve gia dinh - 600000 ;; Ve VIP cap - 900000 ;; Ve le - 150000 ;; 1650000 ;; Ve VIP cap ;; new VeThuong("Ve gia dinh", 4), new VeVip("Ve VIP cap", 2), new VeThuong("Ve le", 1) ;; SoNguoi ;; SoNguoi * 150000 ;; SoNguoi ;; SoNguoi * 400000 + 100000
 VAL: thuê xe ;; ThueXe ;; XeMay ;; số ngày × 150000 ;; OTo ;; số ngày × 900000 ;; XeMay "Vision" (SoNgay = 3) / OTo "Vios" (SoNgay = 2) / XeMay "Wave" (SoNgay = 7) ;; Vision - 450000 ;; Vios - 1800000 ;; Wave - 1050000 ;; 3300000 ;; Vios ;; new XeMay("Vision", 3), new OTo("Vios", 2), new XeMay("Wave", 7) ;; SoNgay ;; SoNgay * 150000 ;; SoNgay ;; SoNgay * 900000

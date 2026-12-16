@@ -418,6 +418,7 @@ else if (uoc > 0)
     Console.WriteLine($"{n} khong phai so nguyen to, chia het cho {uoc}");
 else
     Console.WriteLine($"{n} khong phai so nguyen to");
+PARTS: 1 t5a, 2 t6b
 VARS: what ;; n ;; res
 VAL: Mã khóa bí mật ;; 97 ;; 97 la so nguyen to
 VAL: Số phòng may mắn ;; 91 ;; 91 khong phai so nguyen to, chia het cho 7
@@ -475,6 +476,7 @@ while (true)
             break;
     }
 }
+PARTS: 1-2 t6a, 3 t5b, 4-5 t6a, 6 t5b, 7-8 t6a, 9 t5b, 10 t6a, 11 t6b
 VARS: bank ;; bal ;; d ;; b1 ;; w1 ;; m2 ;; w2 ;; m3
 VAL: Vietcom ;; 500 ;; 200 ;; 700 ;; 650 ;; So du: 50 ;; 100 ;; Khong du tien
 VAL: ACB ;; 1000 ;; 500 ;; 1500 ;; 300 ;; So du: 1200 ;; 2000 ;; Khong du tien

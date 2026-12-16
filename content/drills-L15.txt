@@ -595,6 +595,7 @@ Console.WriteLine($"Don lon dang giao: {ds.FirstOrDefault(d => d is { TrangThai:
 
 enum TrangThai { ChoXuLy, DangGiao, DaGiao, DaHuy }
 record Don(string Ma, int Tien, TrangThai TrangThai, string? GhiChu);
+PARTS: 1-4 t15c, 5 t14b, 6 t15c
 VARS: shop ;; data_t ;; t ;; l1 ;; l2 ;; l3 ;; l4 ;; sum ;; big ;; newsC
 VAL: Cafe Gio ;; D1 150 DaGiao (null); D2 320 DangGiao Goi truoc; D3 90 DaGiao It da; D4 250 DaHuy (null) ;; 200 ;; D1: DaGiao - khong ghi chu ;; D2: DangGiao - Goi truoc ;; D3: DaGiao - It da ;; D4: DaHuy - khong ghi chu ;; 240 ;; D2 ;; new Don("D1", 150, TrangThai.DaGiao, null), new Don("D2", 320, TrangThai.DangGiao, "Goi truoc"), new Don("D3", 90, TrangThai.DaGiao, "It da"), new Don("D4", 250, TrangThai.DaHuy, null)
 VAL: Nha sach ;; S1 450 DangGiao (null); S2 180 DaGiao Boc qua; S3 620 DangGiao Giao gio HC; S4 99 DaGiao (null) ;; 500 ;; S1: DangGiao - khong ghi chu ;; S2: DaGiao - Boc qua ;; S3: DangGiao - Giao gio HC ;; S4: DaGiao - khong ghi chu ;; 279 ;; S3 ;; new Don("S1", 450, TrangThai.DangGiao, null), new Don("S2", 180, TrangThai.DaGiao, "Boc qua"), new Don("S3", 620, TrangThai.DangGiao, "Giao gio HC"), new Don("S4", 99, TrangThai.DaGiao, null)

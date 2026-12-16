@@ -638,6 +638,7 @@ class {{C}}
     public string {{K}} { get; set; } = "";
     public int {{V}} { get; set; }
 }
+PARTS: 1-2 t14a, 3 t14c
 VARS: what ;; table ;; C ;; V ;; t ;; K ;; hi ;; lo ;; topg ;; listC
 VAL: sản phẩm ;; Ban phim (PhuKien, 890) / Chuot (PhuKien, 350) / Man hinh (ManHinh, 4590) / Tai nghe (PhuKien, 1290) / Laptop (MayTinh, 15490) / Man 4K (ManHinh, 8990) ;; SanPham ;; Gia ;; 1000 ;; DanhMuc ;; Man hinh, Tai nghe, Laptop, Man 4K ;; Ban phim, Chuot ;; MayTinh ;; new SanPham { Ten = "Ban phim", DanhMuc = "PhuKien", Gia = 890 }, new SanPham { Ten = "Chuot", DanhMuc = "PhuKien", Gia = 350 }, new SanPham { Ten = "Man hinh", DanhMuc = "ManHinh", Gia = 4590 }, new SanPham { Ten = "Tai nghe", DanhMuc = "PhuKien", Gia = 1290 }, new SanPham { Ten = "Laptop", DanhMuc = "MayTinh", Gia = 15490 }, new SanPham { Ten = "Man 4K", DanhMuc = "ManHinh", Gia = 8990 }
 VAL: học viên ;; Mai (CS01, 85) / Tuan (CS02, 72) / Lan (CS01, 91) / Hung (CS02, 64) / Vy (CS03, 88) / Khoa (CS01, 79) ;; HocVien ;; Diem ;; 80 ;; Lop ;; Mai, Lan, Vy ;; Tuan, Hung, Khoa ;; CS01 ;; new HocVien { Ten = "Mai", Lop = "CS01", Diem = 85 }, new HocVien { Ten = "Tuan", Lop = "CS02", Diem = 72 }, new HocVien { Ten = "Lan", Lop = "CS01", Diem = 91 }, new HocVien { Ten = "Hung", Lop = "CS02", Diem = 64 }, new HocVien { Ten = "Vy", Lop = "CS03", Diem = 88 }, new HocVien { Ten = "Khoa", Lop = "CS01", Diem = 79 }

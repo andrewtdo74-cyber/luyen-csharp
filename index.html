@@ -60,6 +60,7 @@ body{padding-left:var(--side)}
     <a href="#learn" data-nav="learn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-10M18 15l-4-10M12 7v2M12 12v2"/></svg>Học</a>
     <a href="#homework" data-nav="homework"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg>Bài về nhà</a>
     <a href="#stats" data-nav="stats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
+    <a href="#errlog" data-nav="errlog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l5 5M14 13l-5 5"/></svg>Nhật ký lỗi</a>
     <a href="#settings" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg>Cài đặt</a>
   </nav>
   <div class="meta">
@@ -237,7 +238,7 @@ td.num{text-align:right;white-space:nowrap}
   <div class="kpis" id="kpis"></div>
   <div class="sec"><h2>Đang kẹt</h2><div id="stuck-now"></div></div>
   <div class="sec"><h2>Báo cáo tuần</h2><div id="week-report"></div></div>
-  <div class="sec"><h2>Số lần so sai</h2><div id="wrong-log"></div></div>
+  <div class="sec"><h2>Số lần so sai</h2><p class="muted" style="margin:-4px 0 10px;font-size:14px">Xem từng lần sai kèm code đã nộp ở <a href="#errlog">Nhật ký lỗi</a>.</p><div id="wrong-log"></div></div>
   <div class="sec"><h2>Lỗi hay mắc (gom theo loại)</h2><div id="err-book"></div></div>
   <div class="sec"><h2>Giờ học hiệu quả</h2><div id="best-hour"></div></div>
   <div class="dash-row" style="margin-top:20px"><div class="card"><div class="card-h"><h2>Cách bạn hoàn thành bài</h2><span class="chip">Bài về nhà và bài luyện</span></div><div id="howdone"></div></div><div class="card"><div class="card-h"><h2>12 tuần gần nhất</h2></div><div class="heat" id="heat"></div><p class="muted" style="font-size:13px;margin:10px 0 0">Mỗi ô là một ngày; càng đậm càng làm nhiều bài. Viền cam là hôm nay.</p></div></div>
@@ -248,6 +249,15 @@ td.num{text-align:right;white-space:nowrap}
   </div>
   <div class="sec"><h2>Kiểm tra hằng tháng</h2><div id="tests"></div></div>
 </section>
+
+<style>
+.erritem{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:8px}
+.erritem details.xtra{margin-top:6px}
+h4.errday{margin:14px 0 6px;font-size:14px;color:var(--muted)}
+button.errdaychip{cursor:pointer;border:1px solid var(--line);min-height:32px}
+button.errdaychip.on{border-color:currentColor;font-weight:600}
+</style>
+<section class="view" id="v-errlog" hidden></section>
 
 <!-- CAI DAT -->
 <section class="view" id="v-settings" hidden>

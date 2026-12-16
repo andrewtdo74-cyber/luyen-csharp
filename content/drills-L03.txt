@@ -400,6 +400,7 @@ Console.WriteLine($"Tam tinh: {tamTinh}");
 Console.WriteLine($"Giam {PhanTramGiam}%: {giam}");
 Console.WriteLine($"Phai tra: {phaiTra}");
 Console.WriteLine($"Moi nguoi: {Math.Round((double)phaiTra / soNguoi, 2)}");
+PARTS: 1-3 t3a, 4 t3b
 VARS: what ;; n ;; qty ;; price ;; pct ;; sub ;; disc ;; after ;; ppl
 VAL: ăn lẩu ;; 3 ;; 4 ;; 129000 ;; 10 ;; 516000 ;; 51600 ;; 464400 ;; 154800
 VAL: uống cà phê ;; 7 ;; 7 ;; 45000 ;; 15 ;; 315000 ;; 47250 ;; 267750 ;; 38250
@@ -429,6 +430,7 @@ int tangCa = Math.Max(0, tongPhut - 480);
 Console.WriteLine($"Tong: {tongPhut / 60} gio {tongPhut % 60} phut");
 Console.WriteLine($"Tang ca: {tangCa} phut");
 Console.WriteLine($"Tien tang ca: {tangCa * {{rate}} / 60}");
+PARTS: 1 t3a, 2 t3b, 3 t3a
 VARS: who ;; a ;; b ;; c ;; rate ;; h ;; mm ;; over ;; pay
 VAL: Anh Nam ;; 180 ;; 200 ;; 155 ;; 45000 ;; 8 ;; 55 ;; 55 ;; 41250
 VAL: Chi Hoa ;; 240 ;; 180 ;; 30 ;; 50000 ;; 7 ;; 30 ;; 0 ;; 0

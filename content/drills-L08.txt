@@ -398,6 +398,7 @@ Console.WriteLine($"So muc: {muc.Length}");
 Console.WriteLine($"Tong: {tong}");
 Console.WriteLine($"Cao nhat: {tenMax.ToUpper()} ({max})");
 Console.WriteLine($"Chu cai dau: {sb}");
+PARTS: 1 t8a, 2 t7a, 3 t8a, 4 t8b
 VARS: what ;; data ;; n ;; tot ;; best ;; bs ;; init
 VAL: điểm thi ;; an:78;binh:92;chi:85;dung:60 ;; 4 ;; 315 ;; BINH ;; 92 ;; ABCD
 VAL: doanh số ;; lan:120;minh:95;tuan:140 ;; 3 ;; 355 ;; TUAN ;; 140 ;; LMT
