@@ -410,6 +410,7 @@ static string XepLoai(double tb)
     if (tb >= {{c2}}) return "{{l2}}";
     return "{{l3}}";
 }
+PARTS: 1-2 t9a, 3 t9b, 4 t9a
 VARS: what ;; arr ;; l1 ;; c1 ;; l2 ;; c2 ;; l3 ;; s ;; avg ;; mn ;; mx ;; rank
 VAL: Điểm học kỳ ;; 7, 9, 8, 6, 10, 8 ;; Gioi ;; 8 ;; Kha ;; 6.5 ;; Trung binh ;; 48 ;; 8 ;; 6 ;; 10 ;; Gioi
 VAL: Số bước 7 ngày ;; 8200, 10500, 6300, 12000, 9100, 7400, 11800 ;; Rat nang dong ;; 10000 ;; Nang dong ;; 7000 ;; It van dong ;; 65300 ;; 9328.6 ;; 6300 ;; 12000 ;; Nang dong

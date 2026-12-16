@@ -108,6 +108,9 @@ def parse(text, src):
                 cur["video"] = m.group(1); continue
             cur["md"].append(line); continue
         if cur["kind"] == "drill":
+            m = re.match(r"^PARTS:\s*(.*)$", line)
+            if m:
+                cur["_parts"] = m.group(1).strip(); sect = None; continue
             m = re.match(r"^(VARS|VAL):\s?(.*)$", line)
             if m:
                 cells = m.group(2).rstrip("\r").split(" ;; ")  # khong strip: giu khoang trang co nghia
@@ -251,6 +254,21 @@ def finalize_drills(lids):
         for k in ("title", "task", "starter", "solution", "expect"): used |= set(PH.findall(d[k]))
         for h in d["hints"]: used |= set(PH.findall(h))
         for u in used - set(d["vars"]): errs.append(f"{tag}: bien {{{{{u}}}}} chua khai bao trong VARS")
+        pr = d.pop("_parts", None)
+        if d["mix"] and not pr: errs.append(f"{tag}: bai tong hop thieu PARTS")
+        if pr:
+            n_exp = len(d["expect"].split("\n")); parts = [None] * n_exp
+            for it in [x.strip() for x in pr.split(",") if x.strip()]:
+                mm = re.match(r"^(\d+)(?:-(\d+))?\s+(\S+)$", it)
+                if not mm: errs.append(f"{tag}: PARTS sai dang: {it}"); continue
+                a, b2, l = int(mm.group(1)), int(mm.group(2) or mm.group(1)), mm.group(3)
+                if l not in d["needs"]: errs.append(f"{tag}: PARTS {it}: {l} khong nam trong needs")
+                for k in range(a, b2 + 1):
+                    if not 1 <= k <= n_exp: errs.append(f"{tag}: PARTS {it}: dong {k} vuot qua {n_exp} dong EXPECT")
+                    elif parts[k - 1]: errs.append(f"{tag}: PARTS dong {k} bi khai bao hai lan")
+                    else: parts[k - 1] = l
+            if None in parts: errs.append(f"{tag}: PARTS chua phu dong {parts.index(None) + 1}")
+            d["parts"] = parts
         for i, v in enumerate(d["vals"]):
             if len(v) != len(d["vars"]): errs.append(f"{tag}: VAL dong {i+1} co {len(v)} gia tri, can {len(d['vars'])}")
         for k in [k for k, v in list(d.items()) if v in ("", [], None) and k not in ("hints",)]:

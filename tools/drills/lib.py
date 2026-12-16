@@ -8,6 +8,7 @@ Moi mau: T(id, type, needs, title, diff, task=..., expect=..., sol=..., starter=
 Kiem tra: python3 tools/build_lessons.py && python3 tools/verify_drills.py
 """
 import re, textwrap
+from mix_parts import MIX_PARTS
 
 TEMPLATES = []
 
@@ -40,6 +41,9 @@ def render(t):
     out += ["EXPECT:", ded(t["expect"])]
     for h in t["hints"]: out += ["HINT:", ded(h)]
     out += ["SOL:", ded(t["sol"])]
+    if "+" in t["needs"]:
+        if t["id"] not in MIX_PARTS: raise ValueError(f"{t['id']}: bai tong hop chua khai bao MIX_PARTS (mix_parts.py)")
+        out.append("PARTS: " + MIX_PARTS[t["id"]])
     if names:
         out.append("VARS: " + " ;; ".join(names))
         for r in rows:

@@ -976,6 +976,7 @@ class {{C}}
     {{p2}}
     {{p3}}
 }
+PARTS: 1 t13a, 2 t13c, 3-4 t13d
 VARS: what ;; file ;; C ;; broken ;; init1 ;; init2 ;; f1 ;; v11 ;; v12 ;; p1 ;; p2 ;; p3
 VAL: danh bạ ;; x13-danh-ba.json ;; LienHe ;; [{abc ;; Ten = "An", SoDienThoai = "0901", Tuoi = 25 ;; Ten = "Binh", SoDienThoai = "0902", Tuoi = 31 ;; Ten ;; An ;; Binh ;; public string Ten { get; set; } = ""; ;; public string SoDienThoai { get; set; } = ""; ;; public int Tuoi { get; set; }
 VAL: sản phẩm ;; x13-san-pham.json ;; SanPham ;; khong phai json ;; Ten = "Ban phim", Gia = 890000, ConHang = true ;; Ten = "Chuot", Gia = 350000, ConHang = false ;; Ten ;; Ban phim ;; Chuot ;; public string Ten { get; set; } = ""; ;; public int Gia { get; set; } ;; public bool ConHang { get; set; }

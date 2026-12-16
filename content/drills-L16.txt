@@ -858,6 +858,7 @@ class {{C}}
 
     public override string ToString() => $"{Ten} - {{{A}}} ({Nam}){(DangMuon ? " [dang muon]" : "")}";
 }
+PARTS: 1 t16b, 2-4 t16a, 5 t16b, 6 t16a, 7 t13d
 VARS: what ;; C ;; file ;; a ;; z ;; b ;; table ;; newsC ;; A
 VAL: thư viện ;; Sach ;; sach-x16.json ;; Dune ;; Atomic Habits ;; Deep Work ;; Sapiens - Harari (2011) / Dune - Herbert (1965) / Homo Deus - Harari (2015) / Deep Work - Newport (2016) / Digital Minimalism - Newport (2019) ;; new Sach("Sapiens", "Harari", 2011), new Sach("Dune", "Herbert", 1965), new Sach("Homo Deus", "Harari", 2015), new Sach("Deep Work", "Newport", 2016), new Sach("Digital Minimalism", "Newport", 2019) ;; TacGia
 VAL: tiệm cho thuê phim ;; Phim ;; phim-x16.json ;; Bo Gia ;; Lat Mat 8 ;; Lat Mat 6 ;; Mat Biec - Victor Vu (2019) / Bo Gia - Tran Thanh (2021) / Nha Ba Nu - Tran Thanh (2023) / Lat Mat 6 - Ly Hai (2023) / Lat Mat 7 - Ly Hai (2024) ;; new Phim("Mat Biec", "Victor Vu", 2019), new Phim("Bo Gia", "Tran Thanh", 2021), new Phim("Nha Ba Nu", "Tran Thanh", 2023), new Phim("Lat Mat 6", "Ly Hai", 2023), new Phim("Lat Mat 7", "Ly Hai", 2024) ;; DaoDien

@@ -577,6 +577,7 @@ Console.WriteLine("{{to}}");
 Console.WriteLine("\"{{wish}}\"");
 Console.WriteLine();
 Console.WriteLine("Tu: {{frm}}");
+PARTS: 1-3 t1a, 4 t1b, 5 t1c, 6-7 t1a
 VARS: title ;; border ;; mid ;; to ;; wish ;; frm
 VAL: CHUC MUNG SINH NHAT ;; +=====================+ ;; | CHUC MUNG SINH NHAT | ;; Chi Hai ;; Tuoi moi ruc ro ;; Em Andrew
 VAL: MUNG NAM MOI ;; +==============+ ;; | MUNG NAM MOI | ;; Gia dinh bac Tu ;; An khang thinh vuong ;; Chau Minh
@@ -614,6 +615,7 @@ Console.WriteLine("--------------------");
 Console.Write("Tong\t");
 Console.WriteLine("{{total}}");
 Console.WriteLine("Luu tai: {{pathEsc}}");
+PARTS: 1-2 t1a, 3-4 t1c, 5 t1a, 6-7 t1c
 VARS: shop ;; a ;; pa ;; b ;; pb ;; total ;; path ;; pathEsc
 VAL: CAFE GIO ;; Bac xiu ;; 29k ;; Tra dao ;; 35k ;; 64k ;; D:\HoaDon\cafe.txt ;; D:\\HoaDon\\cafe.txt
 VAL: TIEM SACH AN ;; Sach C# ;; 150k ;; But bi ;; 10k ;; 160k ;; D:\HoaDon\sach.txt ;; D:\\HoaDon\\sach.txt

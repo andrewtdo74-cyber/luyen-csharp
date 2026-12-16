@@ -478,6 +478,7 @@ Console.WriteLine($"Trung binh: {Math.Round((double)tong / diem.Length, 2)}");
 Console.WriteLine($"Cao nhat: {ten[iMax]} ({diem[iMax]})");
 Console.WriteLine("Dat: " + string.Join(", ", dat, 0, soDat));
 Console.WriteLine($"So nguoi dat: {soDat}/{diem.Length}");
+PARTS: 1 t6a, 2 t5a, 3-4 t7a
 VARS: what ;; names ;; scores ;; t ;; avg ;; best ;; passed ;; np ;; n ;; namesC
 VAL: điểm thi C# ;; An, Binh, Chi, Dung, Hoa ;; 78, 92, 45, 88, 67 ;; 70 ;; 74 ;; Binh (92) ;; An, Binh, Dung ;; 3 ;; 5 ;; "An", "Binh", "Chi", "Dung", "Hoa"
 VAL: doanh số nhân viên ;; Lan, Minh, Tuan, Vy ;; 120, 85, 140, 140 ;; 100 ;; 121.25 ;; Tuan (140) ;; Lan, Tuan, Vy ;; 3 ;; 4 ;; "Lan", "Minh", "Tuan", "Vy"

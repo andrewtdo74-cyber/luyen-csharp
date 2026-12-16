@@ -516,6 +516,7 @@ else
     Console.WriteLine($"Tien dien: {tien:N0} dong");
     Console.WriteLine($"Muc su dung: {muc}");
 }
+PARTS: 1 t4b, 2 t5a, 3 t5b
 VARS: who ;; p1 ;; p2 ;; p3 ;; kwh ;; o1 ;; o2
 VAL: nhà Andrew ;; 1893 ;; 1956 ;; 2271 ;; 130 ;; Tien dien: 260,580 dong ;; Muc su dung: Binh thuong
 VAL: phòng trọ ;; 1893 ;; 1956 ;; 2271 ;; 45 ;; Tien dien: 85,185 dong ;; Muc su dung: Tiet kiem

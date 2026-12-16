@@ -92,7 +92,7 @@ function soLoi(S, D, from, to) { // gom loi theo loai trong khoang ngay [from, t
   for (const [id, st] of Object.entries(S.ex || {})) {
     if (!EX[id]) continue;
     for (const w of st.wl || []) {
-      if (!inR(w.d)) continue;
+      if (!inR(w.d) || w.q) continue; // trac nghiem da dem qua quizWrong ben duoi
       const k = loaiLoi(w.exp, w.act), o = (out[k] ||= { n: 0, ids: [], vd: null });
       o.n++; if (!o.ids.includes(id)) o.ids.push(id); o.vd = { id, ...w };
     }
@@ -158,11 +158,18 @@ function phanTich(S, D, date) {
     if (stuck) { score += 3; why.push('đang kẹt'); }
     const sec = st.status === 'done' ? (st.doneSec ?? st.timeSec ?? 0) : (st.timeSec || 0), lim = 2 * (tb[e.type] || 600);
     if (sec >= lim && sec >= 300) { score += st.status === 'done' ? 1 : 2; why.push(`tốn ${Math.round(sec / 60)} phút (gấp đôi trung bình)`); }
-    if (score >= 2) items.push({ id, kind: kindOf(e), lesson: e.lesson, level: e.level, tpl: e.tpl, score, why, stuck, done: st.status === 'done' });
+    // bai tong hop: lan so sai nao da biet thuoc phan (bai hoc) nao thi tinh cho dung bai hoc do (w.ls)
+    const phan = {}; for (const x of st.wl || []) if (x.ls && inW(x.d)) phan[x.ls] = (phan[x.ls] || 0) + 1;
+    if (score >= 2) items.push({ id, kind: kindOf(e), lesson: e.lesson, level: e.level, tpl: e.tpl, score, why, stuck, done: st.status === 'done', ...(Object.keys(phan).length ? { phan } : {}) });
   }
   for (const lid of Object.keys(S.lt || {})) if (Q.lessonStuck(lid)) items.push({ id: lid, kind: 'lesson', lesson: lid, level: LS[lid].level, score: 3, why: ['bài học đang kẹt'], stuck: true });
   items.sort((a, b) => b.score - a.score);
-  const ls = {}; for (const it of items) ls[it.lesson] = (ls[it.lesson] || 0) + it.score;
+  const ls = {};
+  for (const it of items) {
+    let rest = it.score;
+    for (const [l, n] of Object.entries(it.phan || {})) { const k = Math.min(n, rest); ls[l] = (ls[l] || 0) + k; rest -= k; }
+    if (rest > 0) ls[it.lesson] = (ls[it.lesson] || 0) + rest;
+  }
   const weakLessons = Object.keys(ls).sort((a, b) => ls[b] - ls[a]);
   const weakLevels = [...new Set(weakLessons.map(l => LS[l]?.level))].filter(x => x != null);
   const heavy = items.length >= NHIEU_VAN_DE || items.some(i => i.stuck);

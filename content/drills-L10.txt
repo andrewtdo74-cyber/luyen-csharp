@@ -437,6 +437,7 @@ static string NguoiNhieuNhat(Dictionary<string, int> d)
     }
     return ten;
 }
+PARTS: 1 t10b, 2 t10a, 3 t9a
 VARS: what ;; seq ;; n ;; multi ;; top ;; seqC
 VAL: Phòng gym ;; Lan, Minh, Lan, Hoa, Minh, Lan, Tuan ;; 4 ;; Lan, Minh ;; Lan ;; "Lan", "Minh", "Lan", "Hoa", "Minh", "Lan", "Tuan"
 VAL: Thư viện ;; An, Binh, Chi, An, Dung, Binh ;; 4 ;; An, Binh ;; An ;; "An", "Binh", "Chi", "An", "Dung", "Binh"

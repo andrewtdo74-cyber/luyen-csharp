@@ -469,6 +469,7 @@ Console.WriteLine("{{border}}");
 Console.WriteLine($"Khach: {khach}");
 Console.WriteLine($"{mon} x {soLuong} = {soLuong * donGia}d");
 Console.WriteLine($"\"Cam on {khach}!\"");
+PARTS: 1-3 t2b, 4 t2a, 5 t2b, 6 t1c
 VARS: shop ;; SHOP ;; border ;; mid ;; khach ;; item ;; qty ;; total ;; price
 VAL: Cafe Gio ;; CAFE GIO ;; +==========+ ;; | CAFE GIO | ;; Anh Minh ;; Bac xiu ;; 3 ;; 87000 ;; 29000
 VAL: Pho Thin ;; PHO THIN ;; +==========+ ;; | PHO THIN | ;; Chi Lan ;; Pho tai ;; 2 ;; 120000 ;; 60000
@@ -505,6 +506,7 @@ Console.WriteLine($"Nhan vien: {hoTen} ({tuoi} tuoi) - hang {hang}");
 Console.WriteLine($"Luong thang: {luongThang}");
 Console.WriteLine($"Luong nam: {luongThang * 12}");
 Console.WriteLine($"Lam tu xa: {lamTuXa}");
+PARTS: 1 t2b, 2-3 t2a, 4 t2b, 5 t2a
 VARS: name ;; company ;; age ;; grade ;; salary ;; year ;; REMOTE ;; remote
 VAL: Do Minh Tri ;; TechMAG ;; 29 ;; B ;; 18000000 ;; 216000000 ;; True ;; true
 VAL: Nguyen Thu Ha ;; Phuong Bac ;; 34 ;; A ;; 22000000 ;; 264000000 ;; False ;; false
