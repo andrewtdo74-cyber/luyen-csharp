@@ -25,6 +25,39 @@
    "ghichu": [],
    "note": "Hôm nay (15/12) mới mở bài t1a khoảng 4 phút, chưa làm xong, chưa có lỗi sai hay bài kẹt nào. Ngày mai học tiếp và hoàn thành t1a (Console.WriteLine); chưa thêm bài mới vì t1a vẫn đang dở.",
    "vanDe": []
+  },
+  "2026-12-17": {
+   "at": "2026-12-16T16:35:10.473Z",
+   "plan": [
+    {
+     "t": "lesson",
+     "id": "t1c",
+     "why": "Học tiếp bài đang dở"
+    },
+    {
+     "t": "review",
+     "id": "1.12",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "review",
+     "id": "1.5",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "review",
+     "id": "1.6",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "drill",
+     "id": "r1b.4.7",
+     "why": "Ôn chéo kiến thức cũ"
+    }
+   ],
+   "ghichu": [],
+   "note": "Hôm nay (16/12) làm gọn bài t1b (Console.Write) cùng 4 bài luyện, tất cả đúng ngay lần đầu, không lỗi hay bài kẹt. Ngày mai học tiếp bài t1c (ký tự đặc biệt trong chuỗi) đang mở dở, ôn lại 3 bài đến hạn (1.12, 1.5, 1.6) và 1 bài luyện chéo.",
+   "vanDe": []
   }
  }
 }
