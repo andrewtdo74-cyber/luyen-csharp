@@ -18,6 +18,8 @@ const S = Object.assign({ lessons: {}, ex: {}, lt: {}, log: {}, days: {}, unlock
 const D = JSON.parse(readFileSync(join(ROOT, 'data/lessons.json'), 'utf8'));
 const brPath = join(ROOT, 'data/bai-rieng.json'), khPath = join(ROOT, 'data/ke-hoach.json');
 D.custom = existsSync(brPath) ? JSON.parse(readFileSync(brPath, 'utf8')).exercises || [] : [];
+const luPath = join(ROOT, 'data/lich-unity.json');
+D.lichUnity = existsSync(luPath) ? JSON.parse(readFileSync(luPath, 'utf8')) : null; // ngay co lop Unity: toi da 2 viec, khong bai moi
 
 const vnToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
 const date = opt.date || KH.addDays(vnToday, 1);
@@ -26,6 +28,7 @@ const LS = Object.fromEntries(D.lessons.map(l => [l.id, l]));
 const title = id => LS[id]?.title || D.exercises.find(e => e.id === id)?.title || D.custom.find(c => c.id === id)?.title || (D.drills || []).find(t => id.startsWith(t.id + '.'))?.title || '';
 
 console.log(`Ngày soạn: ${date} (hôm nay VN: ${vnToday})`);
+console.log(P.co_lop_unity ? `Lớp Unity: CÓ, buổi ${P.buoi_unity} (tối đa ${KH.TOI_DA_NGAY_LOP} việc, ưu tiên ôn tập, không bài mới)` : 'Lớp Unity: không có lớp ngày này');
 console.log(`Bài học đã xong: ${Object.keys(S.lessons).length}; bài tập đã xong: ${Object.values(S.ex).filter(x => x.status === 'done').length}`);
 console.log(`\nVấn đề trong ${A.from}..${A.to} (${A.items.length}${A.heavy ? ', NHIỀU → không học bài mới' : ''}):`);
 for (const i of A.items) console.log(`  - ${i.id} [${i.kind}, bài ${i.lesson}, L${i.level}] điểm ${i.score}: ${i.why.join(', ')}`);
@@ -41,7 +44,7 @@ for (let n = 1; n <= 16; n++) { const t = KH.tiLeSai(S, D, n); if (t.n) console.
 if (opt.write) {
   const K = existsSync(khPath) ? JSON.parse(readFileSync(khPath, 'utf8')) : { plans: {} };
   K.plans ||= {};
-  K.plans[date] = { at: new Date().toISOString(), plan: P.plan, ghichu: P.ghichu, note: typeof opt.note === 'string' ? opt.note : '', ...(typeof opt['bao-cao'] === 'string' ? { baoCao: opt['bao-cao'] } : {}), vanDe: P.vanDe };
+  K.plans[date] = { at: new Date().toISOString(), plan: P.plan, ghichu: P.ghichu, note: typeof opt.note === 'string' ? opt.note : '', ...(typeof opt['bao-cao'] === 'string' ? { baoCao: opt['bao-cao'] } : {}), vanDe: P.vanDe, co_lop_unity: P.co_lop_unity, buoi_unity: P.buoi_unity };
   for (const d of Object.keys(K.plans).sort().slice(0, -21)) delete K.plans[d]; // giu 21 ngay gan nhat
   writeFileSync(khPath, JSON.stringify(K, null, 1) + '\n');
   console.log(`\nĐã ghi ${khPath} cho ngày ${date}.`);

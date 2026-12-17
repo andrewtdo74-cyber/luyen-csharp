@@ -1,0 +1,288 @@
+{
+ "khoa": "Gameplay Programming & Game Systems with Unity",
+ "to_chuc": "CodeGym",
+ "lop": "CGO-C10-1226L1-UG103",
+ "hinh_thuc": "Online qua Google Meet",
+ "meet_url": "https://meet.google.com/hds-vydb-qsb",
+ "giang_vien": "Dang Dinh Son",
+ "mui_gio": "Asia/Ho_Chi_Minh",
+ "gio_bat_dau": "19:30",
+ "gio_ket_thuc": "21:30",
+ "gio_vao_lop": "19:15",
+ "thu_hoc": [
+  1,
+  3,
+  5
+ ],
+ "so_buoi": 36,
+ "tu_ngay": "2026-12-21",
+ "den_ngay": "2027-03-22",
+ "nghi": [
+  {
+   "tu": "2027-02-04",
+   "den": "2027-02-11",
+   "hoc_lai": "2027-02-12"
+  }
+ ],
+ "du_an_cuoi_khoa": "Game Match-3 RPG",
+ "moc": {
+  "kiem-tra-giua-khoa": "Kiem tra giua khoa",
+  "bao-ve-du-an": "Bao ve du an"
+ },
+ "buoi": [
+  {
+   "buoi": 1,
+   "ngay": "2026-12-21",
+   "thu": "Thu 2",
+   "ten_bai": "Gioi thieu tong quan va setup moi truong",
+   "phan": 1
+  },
+  {
+   "buoi": 2,
+   "ngay": "2026-12-23",
+   "thu": "Thu 4",
+   "ten_bai": "Lam quen voi Unity va lap trinh co ban",
+   "phan": 1
+  },
+  {
+   "buoi": 3,
+   "ngay": "2026-12-25",
+   "thu": "Thu 6",
+   "ten_bai": "Lap trinh C# co ban trong Unity",
+   "phan": 1
+  },
+  {
+   "buoi": 4,
+   "ngay": "2026-12-28",
+   "thu": "Thu 2",
+   "ten_bai": "On tap kien thuc co ban va lap trinh OOP trong Unity",
+   "phan": 1
+  },
+  {
+   "buoi": 5,
+   "ngay": "2026-12-30",
+   "thu": "Thu 4",
+   "ten_bai": "Du an 1 - Lap ke hoach va xay dung game co ban",
+   "phan": 1
+  },
+  {
+   "buoi": 6,
+   "ngay": "2027-01-04",
+   "thu": "Thu 2",
+   "ten_bai": "Cau hinh tro choi 2D trong Unity",
+   "phan": 2
+  },
+  {
+   "buoi": 7,
+   "ngay": "2027-01-06",
+   "thu": "Thu 4",
+   "ten_bai": "Cau hinh choi 3D trong Unity",
+   "phan": 2
+  },
+  {
+   "buoi": 8,
+   "ngay": "2027-01-08",
+   "thu": "Thu 6",
+   "ten_bai": "Toan hoc trong Unity",
+   "phan": 2
+  },
+  {
+   "buoi": 9,
+   "ngay": "2027-01-11",
+   "thu": "Thu 2",
+   "ten_bai": "MonoBehaviour",
+   "phan": 2
+  },
+  {
+   "buoi": 10,
+   "ngay": "2027-01-13",
+   "thu": "Thu 4",
+   "ten_bai": "Collider & Trigger",
+   "phan": 3
+  },
+  {
+   "buoi": 11,
+   "ngay": "2027-01-15",
+   "thu": "Thu 6",
+   "ten_bai": "Layer Collision Matrices va Rigidbody",
+   "phan": 3
+  },
+  {
+   "buoi": 12,
+   "ngay": "2027-01-18",
+   "thu": "Thu 2",
+   "ten_bai": "Raycast, Shape Casting",
+   "phan": 3
+  },
+  {
+   "buoi": 13,
+   "ngay": "2027-01-20",
+   "thu": "Thu 4",
+   "ten_bai": "Physics 2D Settings va JSON",
+   "phan": 3
+  },
+  {
+   "buoi": 14,
+   "ngay": "2027-01-22",
+   "thu": "Thu 6",
+   "ten_bai": "Tao AI co ban trong Unity",
+   "phan": 3
+  },
+  {
+   "buoi": 15,
+   "ngay": "2027-01-25",
+   "thu": "Thu 2",
+   "ten_bai": "State Machine",
+   "phan": 3
+  },
+  {
+   "buoi": 16,
+   "ngay": "2027-01-27",
+   "thu": "Thu 4",
+   "ten_bai": "He thong Audio trong Unity",
+   "phan": 4
+  },
+  {
+   "buoi": 17,
+   "ngay": "2027-01-29",
+   "thu": "Thu 6",
+   "ten_bai": "Layout va ScrollView",
+   "phan": 4
+  },
+  {
+   "buoi": 18,
+   "ngay": "2027-02-01",
+   "thu": "Thu 2",
+   "ten_bai": "Canvas Scaler va 9-Slices",
+   "phan": 4,
+   "moc": "kiem-tra-giua-khoa"
+  },
+  {
+   "buoi": 19,
+   "ngay": "2027-02-03",
+   "thu": "Thu 4",
+   "ten_bai": "Cai tien giao dien nguoi dung",
+   "phan": 4
+  },
+  {
+   "buoi": 20,
+   "ngay": "2027-02-12",
+   "thu": "Thu 6",
+   "ten_bai": "Mask",
+   "phan": 4
+  },
+  {
+   "buoi": 21,
+   "ngay": "2027-02-15",
+   "thu": "Thu 2",
+   "ten_bai": "Font Asset Generation",
+   "phan": 4
+  },
+  {
+   "buoi": 22,
+   "ngay": "2027-02-17",
+   "thu": "Thu 4",
+   "ten_bai": "Line Renderer",
+   "phan": 5
+  },
+  {
+   "buoi": 23,
+   "ngay": "2027-02-19",
+   "thu": "Thu 6",
+   "ten_bai": "Particle System",
+   "phan": 5
+  },
+  {
+   "buoi": 24,
+   "ngay": "2027-02-22",
+   "thu": "Thu 2",
+   "ten_bai": "Animator co ban",
+   "phan": 5
+  },
+  {
+   "buoi": 25,
+   "ngay": "2027-02-24",
+   "thu": "Thu 4",
+   "ten_bai": "Animator nang cao",
+   "phan": 5
+  },
+  {
+   "buoi": 26,
+   "ngay": "2027-02-26",
+   "thu": "Thu 6",
+   "ten_bai": "Event va Delegate trong Unity",
+   "phan": 6
+  },
+  {
+   "buoi": 27,
+   "ngay": "2027-03-01",
+   "thu": "Thu 2",
+   "ten_bai": "Interface va tinh ung dung",
+   "phan": 6
+  },
+  {
+   "buoi": 28,
+   "ngay": "2027-03-03",
+   "thu": "Thu 4",
+   "ten_bai": "Scriptable Object",
+   "phan": 6
+  },
+  {
+   "buoi": 29,
+   "ngay": "2027-03-05",
+   "thu": "Thu 6",
+   "ten_bai": "Data & config trong game",
+   "phan": 6
+  },
+  {
+   "buoi": 30,
+   "ngay": "2027-03-08",
+   "thu": "Thu 2",
+   "ten_bai": "He thong Save/Load trong Unity",
+   "phan": 6
+  },
+  {
+   "buoi": 31,
+   "ngay": "2027-03-10",
+   "thu": "Thu 4",
+   "ten_bai": "Execution Order va Context Menu",
+   "phan": 6
+  },
+  {
+   "buoi": 32,
+   "ngay": "2027-03-12",
+   "thu": "Thu 6",
+   "ten_bai": "Du an cuoi ky",
+   "phan": 7
+  },
+  {
+   "buoi": 33,
+   "ngay": "2027-03-15",
+   "thu": "Thu 2",
+   "ten_bai": "Review code",
+   "phan": 7
+  },
+  {
+   "buoi": 34,
+   "ngay": "2027-03-17",
+   "thu": "Thu 4",
+   "ten_bai": "Review code",
+   "phan": 7
+  },
+  {
+   "buoi": 35,
+   "ngay": "2027-03-19",
+   "thu": "Thu 6",
+   "ten_bai": "Review code",
+   "phan": 7
+  },
+  {
+   "buoi": 36,
+   "ngay": "2027-03-22",
+   "thu": "Thu 2",
+   "ten_bai": "Bao ve du an",
+   "phan": 7,
+   "moc": "bao-ve-du-an"
+  }
+ ]
+}

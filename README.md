@@ -8,6 +8,7 @@ Dashboard tự học C# cho người mới 100%. Web tĩnh (HTML + JS thuần), 
 index.html                 giao diện + CSS
 app.js                     toàn bộ logic (tab, bài học, làm bài, daily, ôn tập, kiểm tra tháng)
 data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
+data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, khối Lớp Unity ở Hôm nay; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
 content/*.txt              nội dung gốc: bài giảng + bài tập (sửa ở đây)
                            them-*.txt: bộ bài luyện thêm thứ hai (206 bài, cờ x)
 tools/build_lessons.py     content/*.txt -> data/lessons.json
