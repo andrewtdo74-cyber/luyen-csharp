@@ -383,7 +383,9 @@ function renderToday() {
   const fg = $('#ring-fg'); fg.style.strokeDashoffset = 314.16 * (1 - Math.min(1, done / g));
   $('#ring-num').innerHTML = `${done}<small>/ ${g} bài</small>`;
   $('#goal-title').textContent = day.met ? 'Đã đạt mục tiêu hôm nay' : `Hôm nay cần ${g} bài`;
-  $('#goal-sub').textContent = `${day.src === 'claude' ? 'Claude soạn lúc 23:30 tối qua' : day.src === 'auto' ? 'Tự soạn' : 'Kế hoạch cũ'} theo thống kê: tối đa 1 bài mới, phần lớn luyện chỗ còn vướng, 1 bài tổng hợp. Nhắc học lúc ${S.settings.reminder}.`;
+  const lopHom = KeHoach.buoiUnity(D.lichUnity, today());
+  if (lopHom) $('#goal-sub').textContent = `Tối nay có lớp Unity buổi ${lopHom.buoi} lúc ${D.lichUnity.gio_bat_dau}: kế hoạch nhẹ, tối đa ${KeHoach.TOI_DA_NGAY_LOP} việc ôn tập, không học bài mới. Nhắc học lúc ${S.settings.reminder}.`;
+  else $('#goal-sub').textContent = `${day.src === 'claude' ? 'Claude soạn lúc 23:30 tối qua' : day.src === 'auto' ? 'Tự soạn' : 'Kế hoạch cũ'} theo thống kê: tối đa 1 bài mới, phần lớn luyện chỗ còn vướng, 1 bài tổng hợp. Nhắc học lúc ${S.settings.reminder}.`;
   tickCountdown();
   // tuan
   const wk = []; const base0 = new Date(); const dow = (base0.getDay() + 6) % 7;
@@ -417,6 +419,7 @@ function renderToday() {
   $('#plan').innerHTML = day.plan.length ? day.plan.map(it => { const p = planLabel(it), dn = itemDone(it), sk = !dn && (it.t === 'lesson' ? lessonStuck(it.id) : exStuck(it.id)); return `<a class="item ${dn ? 'done' : ''}" href="${p.href}"><span class="tag">${esc(p.tag)}</span><span><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.sub)}</span></span><span class="chip ${dn ? 'ok' : sk ? 'bad' : ''}">${dn ? 'Xong' : sk ? 'Đang kẹt' : 'Chưa làm'}</span></a>`; }).join('')
     : `<p class="muted">Chưa có việc nào mở được.</p>`;
   drillSection();
+  unityCard();
 }
 function tickCountdown() {
   const el = $('#countdown'); if (!el || !D) return;
@@ -989,6 +992,54 @@ function renderErrLog() {
   <div class="sec"><h2>${esc(title)}</h2>${L.length ? `<p style="margin:0 0 8px"><b>${L.length} lần sai</b> ở ${nEx} bài.</p>${list}` : `<p class="muted" style="margin:0">${all.length ? 'Không có lỗi nào khớp với ngày / bộ lọc này.' : 'Chưa có lỗi nào được ghi.'}</p>`}</div>
   <p class="muted" style="font-size:13px">Mỗi bài giữ 20 lần sai gần nhất; 5 lần mới nhất giữ cả code và output. Lần sai từ trước bản cập nhật này chưa có code. Không tính ô output trống hay so lại y nguyên output cũ. Sai không bị trừ điểm.</p>`;
 }
+/* ---------- Lop Unity (data/lich-unity.json) ---------- */
+const uAt = (b, hm) => { const [h, m] = (hm || '0:0').split(':').map(Number); const d = parseD(b.ngay); d.setHours(h, m, 0, 0); return d; };
+function uState(now = new Date()) { // buoi da qua = da het gio hoc; buoi ke tiep = buoi chua ket thuc dau tien
+  const L = D.lichUnity; if (!L) return null;
+  const end = b => uAt(b, L.gio_ket_thuc), passed = L.buoi.filter(b => end(b) <= now).length;
+  return { L, passed, next: L.buoi.find(b => end(b) > now) || null, tot: L.buoi.length };
+}
+const uDate = (s, long) => parseD(s).toLocaleDateString('vi-VN', long ? { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' } : { weekday: 'short', day: '2-digit', month: '2-digit' });
+const MOC_UNITY = { 'kiem-tra-giua-khoa': 'Kiểm tra giữa khóa', 'bao-ve-du-an': 'Bảo vệ dự án' };
+const uMoc = (L, b) => b.moc ? `<span class="chip moc${b.moc === 'bao-ve-du-an' ? ' bv' : ''}">${esc(MOC_UNITY[b.moc] || L.moc?.[b.moc] || b.moc)}</span>` : '';
+function unityCard() {
+  const el = $('#unity-card'); if (!el) return;
+  const u = uState(); if (!u) { el.hidden = true; return; }
+  const { L, passed, next, tot } = u, now = new Date();
+  el.hidden = false;
+  const live = next && next.ngay === today() && uAt(next, L.gio_bat_dau) <= now;
+  const when = !next ? '' : next.ngay === today() ? (live ? 'Đang học' : 'Tối nay') : next.ngay === addDays(today(), 1) ? 'Ngày mai' : '';
+  el.classList.toggle('on', !!next && next.ngay === today());
+  el.innerHTML = `<span class="lbl">Lớp Unity · buổi kế tiếp</span>
+    ${next ? `<b class="t">Buổi ${next.buoi}: ${esc(next.ten_bai)}</b><span class="s">${when ? esc(when) + ' · ' : ''}${esc(uDate(next.ngay))} · ${esc(L.gio_bat_dau)}–${esc(L.gio_ket_thuc)}</span>${next.moc ? `<div style="margin-top:6px">${uMoc(L, next)}</div>` : ''}`
+      : `<b class="t">Đã học xong khóa</b><span class="s">${esc(L.khoa)}</span>`}
+    <div class="bar"><i style="width:${Math.round(passed / tot * 100)}%"></i></div>
+    <div class="row2"><span><b style="color:var(--ink)">${passed}/${tot}</b> buổi đã qua</span><a href="#unity">Xem lịch →</a></div>`;
+}
+function renderUnity() {
+  const v = $('#v-unity'); if (!v) return;
+  const u = uState();
+  if (!u) { v.innerHTML = '<div class="pagehead"><div><h1>Lịch Unity</h1></div></div><div class="notice warn">Không tải được lịch lớp (data/lich-unity.json).</div>'; return; }
+  const { L, passed, next, tot } = u, now = new Date();
+  const brk = (L.nghi || [])[0];
+  const parts = [...new Set(L.buoi.map(b => b.phan))];
+  const row = b => {
+    const past = uAt(b, L.gio_ket_thuc) <= now, isNow = b.ngay === today();
+    const cls = isNow ? 'now' : past ? 'past' : next && b.buoi === next.buoi ? 'next' : '';
+    return `<tr class="${cls}"><td class="n">${pad(b.buoi)}</td><td class="d">${esc(uDate(b.ngay))}</td><td>${esc(b.ten_bai)} ${uMoc(L, b)}${isNow ? ' <span class="chip ok">Hôm nay</span>' : ''}</td></tr>`;
+  };
+  const brkRow = brk ? `<tr class="brk"><td colspan="3">Nghỉ từ ${esc(uDate(brk.tu))} đến ${esc(uDate(brk.den))}, học lại ${esc(uDate(brk.hoc_lai))}</td></tr>` : '';
+  const tbl = p => { const bs = L.buoi.filter(b => b.phan === p); let h = '';
+    for (const b of bs) { if (brk && b.ngay > brk.den && bs.some(x => x.ngay < brk.tu) && !h.includes('class="brk"')) h += brkRow; h += row(b); }
+    const dn = bs.filter(b => uAt(b, L.gio_ket_thuc) <= now).length;
+    return `<div class="uphan"><h2>Phần ${p} <span>Buổi ${bs[0].buoi}–${bs[bs.length - 1].buoi} · ${dn}/${bs.length} buổi đã qua</span></h2><div class="scroll"><table class="utbl"><thead><tr><th>Buổi</th><th>Ngày</th><th>Nội dung</th></tr></thead><tbody>${h}</tbody></table></div></div>`; };
+  const info = [['Lớp', L.lop], ['Giờ học', `${(L.thu_hoc || []).map(d => 'Thứ ' + (d + 1)).join(', ')} · ${L.gio_bat_dau}–${L.gio_ket_thuc}`], ['Hình thức', L.hinh_thuc], ['Giảng viên', L.giang_vien], ['Dự án cuối khóa', L.du_an_cuoi_khoa], ['Đã qua', `${passed}/${tot} buổi`]];
+  v.innerHTML = `<div class="pagehead"><div><h1>Lịch Unity</h1><p class="muted">${esc(L.to_chuc)} · ${esc(L.khoa)} · ${esc(uDate(L.tu_ngay))} – ${esc(uDate(L.den_ngay))}</p></div></div>
+  <div class="uinfo">${info.map(([a, b]) => `<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+  ${next ? `<div class="notice" style="margin-top:12px">Buổi kế tiếp: <b>buổi ${next.buoi} · ${esc(next.ten_bai)}</b>, ${esc(uDate(next.ngay, true))} lúc ${esc(L.gio_bat_dau)}.</div>` : ''}
+  ${brk ? `<p class="muted" style="font-size:14px;margin:8px 0 0">Tuần nghỉ: ${esc(uDate(brk.tu))} – ${esc(uDate(brk.den))}, học lại ${esc(uDate(brk.hoc_lai))}. Ngày có lớp, kế hoạch C# chỉ xếp tối đa ${KeHoach.TOI_DA_NGAY_LOP} việc ôn tập, không học bài mới.</p>` : ''}
+  ${parts.map(tbl).join('')}`;
+}
 function renderWrong() { // so lan bam So/So lai ma ket qua sai (khong tinh o trong, khong tinh so lai cung output). Khong tru diem.
   const box = $('#wrong-log'); if (!box) return;
   const byDay = {}, rows = [];
@@ -1076,7 +1127,7 @@ function checkReminder() {
 }
 
 /* ---------- Dieu huong ---------- */
-const VIEWS = ['today', 'learn', 'homework', 'stats', 'errlog', 'settings', 'lesson', 'ex', 'test'];
+const VIEWS = ['today', 'learn', 'homework', 'stats', 'errlog', 'unity', 'settings', 'lesson', 'ex', 'test'];
 function route() {
   stopTimer();
   const h = (location.hash || '#today').slice(1);
@@ -1094,6 +1145,7 @@ function route() {
   if (view === 'homework') renderHomework();
   if (view === 'stats') renderStats();
   if (view === 'errlog') renderErrLog();
+  if (view === 'unity') renderUnity();
   if (view === 'settings') { $('#settings-form').innerHTML = settingsHTML(); renderSync(); }
   if (view === 'lesson') { curLesson = h.slice(7); renderLesson(curLesson); }
   if (view === 'ex') openEx(idFromHash(h));
@@ -1492,8 +1544,9 @@ async function boot() {
   } catch (e) {
     $('#v-today').innerHTML = '<div class="notice warn">Không tải được dữ liệu bài học (data/lessons.json). Nếu bạn mở file trực tiếp trên máy, hãy chạy qua một web server hoặc mở bản đã deploy.</div>'; return;
   }
-  const [kh, br] = await Promise.all(['data/ke-hoach.json', 'data/bai-rieng.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
+  const [kh, br, lu] = await Promise.all(['data/ke-hoach.json', 'data/bai-rieng.json', 'data/lich-unity.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
   if (kh?.plans) K = kh;
+  D.lichUnity = lu?.buoi ? lu : null;
   D.custom = br?.exercises || [];
   for (const L of D.levels) LV[L.n] = L;
   for (const l of D.lessons) LS[l.id] = l;

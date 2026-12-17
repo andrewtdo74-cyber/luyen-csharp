@@ -176,6 +176,12 @@ function phanTich(S, D, date) {
   return { date, from, to, items, weakLessons, weakLevels, heavy, tb };
 }
 
+/* ---- Lop Unity (data/lich-unity.json) ----
+   Ngay co lop = ngay co trong danh sach buoi (thu 2, 4, 6 trong khoang hoc, da tru tuan nghi va ngay le). */
+const TOI_DA_NGAY_LOP = 2;      // ngay co lop Unity: toi da 2 viec, uu tien on tap, khong xep bai moi
+function buoiUnity(L, date) { return (L?.buoi || []).find(b => b.ngay === date) || null; }
+function buoiKeTiep(L, date) { return (L?.buoi || []).find(b => b.ngay >= date) || null; }
+
 /* ---- Soan ke hoach cho mot ngay ----
    Cau truc (Andrew 2026-12-14): toi da 1 bai moi (bo neu hom truoc nhieu van de, khong bao gio 2 bai moi/ngay),
    khoang 70% bai o cac level con vuong, 30% bai tong hop long nhieu level. Chi boc ngau nhien khi khong con van de. */
@@ -189,8 +195,10 @@ function lapKeHoach(S, D, date) {
   const openT = t => (t.needs || [t.lesson]).every(Q.lessonDone);
   const reviewsDue = D.exercises.concat(Object.values(EX).filter(e => e.part === 'drill')).filter(e => { const st = S.ex?.[e.id]; return st?.status === 'done' && st.review && st.review.due <= date; });
 
-  // 1) bai moi
-  const nl = Q.nextLessons(), started = nl.find(l => (S.lt?.[l]?.sec || 0) > 0 || D.exercises.some(e => e.lesson === l && e.part === 'guided' && S.ex?.[e.id]));
+  const lop = buoiUnity(D.lichUnity, date);
+  if (lop) ghichu.push(`Tối nay có lớp Unity buổi ${lop.buoi} (${D.lichUnity.gio_bat_dau || '19:30'}): chỉ ${TOI_DA_NGAY_LOP} việc ôn tập, không học bài mới.`);
+  // 1) bai moi (ngay co lop Unity thi bo qua)
+  const nl = lop ? [] : Q.nextLessons(), started = nl.find(l => (S.lt?.[l]?.sec || 0) > 0 || D.exercises.some(e => e.lesson === l && e.part === 'guided' && S.ex?.[e.id]));
   let moi = null;
   if (started) { add('lesson', started, Q.lessonStuck(started) ? 'Học tiếp bài đang kẹt' : 'Học tiếp bài đang dở'); moi = started; }
   else if (nl.length) {
@@ -201,9 +209,13 @@ function lapKeHoach(S, D, date) {
     else if (gate && !gate.ok) ghichu.push(`Chưa sang Level ${lvNew}: ${gate.bad}/${gate.n} bài Level ${prevLv} còn vấn đề (cần dưới ${Math.round(NGUONG_SAI_LEVEL * 100)}%).`);
     else { add('lesson', l, 'Bài mới hôm nay'); moi = l; }
   }
-  const nPractice = A.heavy ? 4 : 3, nMix = A.heavy ? 2 : 1;
+  const nPractice = lop ? TOI_DA_NGAY_LOP : A.heavy ? 4 : 3, nMix = lop ? 0 : A.heavy ? 2 : 1;
   const start = plan.length;
   const full = () => plan.length - start >= nPractice;
+  if (lop) { // uu tien on tap: bai den han on (bai tung sai/kem truoc) roi moi den bai luyen
+    const probIds0 = new Set(A.items.map(i => i.id));
+    for (const e of reviewsDue.slice().sort((a, b) => (probIds0.has(b.id) || A.weakLessons.includes(b.lesson)) - (probIds0.has(a.id) || A.weakLessons.includes(a.lesson)))) { if (full()) break; add('review', e.id, 'Ôn tập (tối có lớp Unity)'); }
+  }
 
   // 2) ~70%: luyen o cac level con vuong
   const probIds = new Set(A.items.map(i => i.id));
@@ -248,7 +260,9 @@ function lapKeHoach(S, D, date) {
     }
   }
   if (!plan.length && nl.length && !moi) { add('lesson', nl[0], 'Bài mới (chưa có bài luyện nào mở)'); moi = nl[0]; }
-  return { date, plan, moi, heavy: A.heavy, ghichu, vanDe: A.items.slice(0, 8).map(i => ({ id: i.id, why: i.why })) };
+  if (lop) plan.splice(TOI_DA_NGAY_LOP);
+  return { date, plan, moi, heavy: A.heavy, ghichu, vanDe: A.items.slice(0, 8).map(i => ({ id: i.id, why: i.why })),
+    co_lop_unity: !!lop, buoi_unity: lop ? lop.buoi : null };
 }
 
 /* ---- Bao cao tuan (thu Hai -> Chu nhat) ---- */
@@ -285,5 +299,5 @@ function gioHoc(S) {
   return { khung: k, tot };
 }
 
-root.KeHoach = { lapKeHoach, phanTich, tiLeSai, tbThoiGian, loaiLoi, soLoi, LOAI_LOI, baoCaoTuan, gioHoc, IV_LUYEN, NGUONG_SAI_LEVEL, IT_NHAT_DE_XET, coVanDe, addDays };
+root.KeHoach = { lapKeHoach, buoiUnity, buoiKeTiep, TOI_DA_NGAY_LOP, phanTich, tiLeSai, tbThoiGian, loaiLoi, soLoi, LOAI_LOI, baoCaoTuan, gioHoc, IV_LUYEN, NGUONG_SAI_LEVEL, IT_NHAT_DE_XET, coVanDe, addDays };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
