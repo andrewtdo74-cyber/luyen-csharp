@@ -160,6 +160,7 @@ a.lvi:hover{border-color:var(--accent)}
 <section class="view" id="v-today" aria-labelledby="hello">
   <div class="pagehead"><div><h1 id="hello">Chào bạn</h1><p class="muted" id="h-today"></p></div></div>
   <div id="today-banner"></div>
+  <div id="unity-banner"></div>
   <div class="dash">
     <div class="dash-main">
       <h2 class="h">Tổng quan</h2>
@@ -269,6 +270,15 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 .ucard .bar{margin:12px 0 6px}
 .ucard .row2{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--muted)}
 .ucard.on{border-color:var(--accent);background:var(--accent-soft)}
+.ucard .uc-act{margin-top:12px}
+.btn.mo{opacity:.6}.btn.mo:hover{opacity:1}
+.ubanner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:12px 14px 12px 16px;margin-bottom:18px;font-size:15px}
+.ubanner .ub-txt{display:grid;gap:4px}
+.ubanner.gap{border-color:var(--c-orange);border-left-color:var(--c-orange);background:color-mix(in srgb,var(--c-orange) 12%,var(--bg))}
+.ubanner.gap b{color:var(--c-orange)}
+.ubanner.dang{border-color:var(--accent)}
+.ubanner .ub-act{display:flex;align-items:center;gap:6px}
+.ub-x{border:0;background:none;font-size:22px;line-height:1;width:36px;height:36px;border-radius:8px;color:var(--muted)}.ub-x:hover{background:var(--plane);color:var(--ink)}
 .uinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}
 .uinfo div{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 .uinfo span{display:block;font-size:12.5px;color:var(--muted)}.uinfo b{font-size:15px}
