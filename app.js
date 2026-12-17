@@ -1025,7 +1025,7 @@ function renderUnity() {
   const parts = [...new Set(L.buoi.map(b => b.phan))];
   const row = b => {
     const past = uAt(b, L.gio_ket_thuc) <= now, isNow = b.ngay === today();
-    const cls = isNow ? 'now' : past ? 'past' : next && b.buoi === next.buoi ? 'next' : '';
+    const cls = isNow ? 'now' : past ? 'past' : next && b.buoi === next.buoi ? 'ketiep' : '';
     return `<tr class="${cls}"><td class="n">${pad(b.buoi)}</td><td class="d">${esc(uDate(b.ngay))}</td><td>${esc(b.ten_bai)} ${uMoc(L, b)}${isNow ? ' <span class="chip ok">Hôm nay</span>' : ''}</td></tr>`;
   };
   const brkRow = brk ? `<tr class="brk"><td colspan="3">Nghỉ từ ${esc(uDate(brk.tu))} đến ${esc(uDate(brk.den))}, học lại ${esc(uDate(brk.hoc_lai))}</td></tr>` : '';
