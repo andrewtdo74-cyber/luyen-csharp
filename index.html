@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện C#</title>
+<script>/* chon giao dien khoa hoc truoc khi ve trang, tranh nhay mau */(function(){var h=location.hash,k=null;try{k=localStorage.getItem("khoa")}catch(e){}document.documentElement.dataset.khoa=/^#u(nity|-)/.test(h)||((!h||h==="#settings")&&k==="unity")?"unity":"cs"})()</script>
 <meta name="claude:search" content="Dashboard tự học lập trình C# từ con số 0, chia thành bài học có hướng dẫn và bài tập về nhà theo 16 level. Người học làm bài trong Rider, dán code và output vào để so kết quả, theo dõi mục tiêu mỗi ngày, chuỗi ngày học, ôn tập ngắt quãng và kiểm tra hằng tháng. Giao diện dashboard sáng, thanh menu bên trái, điểm nhấn xanh dương.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,11 +56,11 @@ body{padding-left:var(--side)}
 </style>
 <aside class="side">
   <a class="brand" href="#today"><i>C#</i>Luyện C#</a>
+  <div class="ksw" role="group" aria-label="Chọn khóa học"><button type="button" data-khoa="cs">C#</button><button type="button" data-khoa="unity">Unity</button></div>
   <nav class="nav" aria-label="Chính">
     <a href="#today" data-nav="today"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Hôm nay</a>
     <a href="#learn" data-nav="learn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-10M18 15l-4-10M12 7v2M12 12v2"/></svg>Học</a>
     <a href="#homework" data-nav="homework"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg>Bài về nhà</a>
-    <a href="#unity" data-nav="unity"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>Lớp Unity</a>
     <a href="#stats" data-nav="stats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
     <a href="#errlog" data-nav="errlog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l5 5M14 13l-5 5"/></svg>Nhật ký lỗi</a>
     <a href="#settings" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg>Cài đặt</a>
@@ -69,6 +70,38 @@ body{padding-left:var(--side)}
     <span class="hide-s"><b id="m-xp">0</b> điểm · <span id="m-rank">Tập sự</span></span>
   </div>
 </aside>
+<header class="utop">
+  <a class="ubrand" href="#u-homnay"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Học Unity</span></a>
+  <nav aria-label="Menu Unity"><a href="#u-homnay" data-nav="u-homnay"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Hôm nay</a><a href="#u-buoi" data-nav="u-buoi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Buổi học</a><a href="#u-baitap" data-nav="u-baitap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM15 5h4v16H5V5h4M9 13l2 2 4-4"/></svg>Bài về nhà</a><a href="#u-ghichu" data-nav="u-ghichu"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6"/></svg>Ghi chú</a><a href="#u-loi" data-nav="u-loi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg>Sổ lỗi</a><a href="#u-thongke" data-nav="u-thongke"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a><a href="#unity" data-nav="unity"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lịch lớp</a><a href="#settings" data-nav="settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Cài đặt</a></nav>
+  <div class="ksw" role="group" aria-label="Chọn khóa học"><button type="button" data-khoa="cs">C#</button><button type="button" data-khoa="unity">Unity</button></div>
+</header>
+<style>
+.ksw{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:10px;background:var(--plane2);flex:none}
+.ksw button{border:0;background:none;border-radius:8px;min-height:38px;padding:4px 16px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.ksw button:hover{color:var(--ink)}
+:root[data-khoa=cs] .ksw [data-khoa=cs],:root[data-khoa=unity] .ksw [data-khoa=unity]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.18)}
+.utop{display:none}
+/* Khoa Unity: thanh menu ngang nen toi tren cung, mau tim, nen xam nhat, giong bo cuc phan mem Unity */
+:root[data-khoa=unity]{--accent:light-dark(#6847d5,#ab95ff);--accent-ink:light-dark(#ffffff,#17102e);--accent-soft:light-dark(#efebfd,#2a2444);--bg:light-dark(#ffffff,#1e1e23);--plane:light-dark(#f3f3f6,#28282f);--plane2:light-dark(#dfdfe6,#393942);--line:light-dark(#e1e1e8,#36363f);--r:8px}
+[data-khoa=unity] body{padding-left:0;background:light-dark(#f0f0f4,#141417)}
+[data-khoa=unity] .side{display:none}
+[data-khoa=unity] .utop{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;background:#232328;color:#f1f1f5;padding:0 clamp(16px,3vw,32px);min-height:60px}
+.ubrand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}.ubrand svg{color:#ab95ff}
+.utop nav{display:flex;gap:2px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.utop nav a{flex:none;display:flex;align-items:center;gap:7px;color:#b9b9c4;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap;padding:0 11px;min-height:60px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.utop nav a:hover{color:#fff}.utop nav a[aria-current=page]{color:#fff;border-bottom-color:#ab95ff;background:#303038}
+.utop nav a:focus-visible,.utop button:focus-visible{outline-color:#ab95ff;outline-offset:-3px}
+.utop .ksw{background:#141417}.utop .ksw button{color:#a4a4b0}.utop .ksw button:hover{color:#fff}
+:root[data-khoa=unity] .utop .ksw [data-khoa=unity]{background:#ab95ff;color:#17102e}
+[data-khoa=unity] .wrap{margin:0 auto;max-width:1360px}
+[data-khoa=unity] :is(.card,.kpi,.uinfo div){background:var(--bg)}
+[data-khoa=unity] :is(#v-unity .uphan .scroll){background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+[data-khoa=unity] html,[data-khoa=unity]{scroll-padding-top:76px}
+[data-khoa=unity] .utoc{top:80px;max-height:calc(100vh - 100px)}
+[data-khoa=unity] :is(.ustep,.usec h2,.usec h3){scroll-margin-top:14px}
+@media(max-width:1240px){[data-khoa=unity] .utop{flex-wrap:wrap;gap:0 14px;padding-top:10px}.utop .ksw{margin-left:auto}.utop nav{order:3;flex:1 0 100%;justify-content:flex-start}.utop nav a{min-height:48px}}
+@media(max-width:860px){.side .ksw{order:2}[data-khoa=unity] .utop{position:static}[data-khoa=unity]{scroll-padding-top:12px}}
+</style>
 
 <style>
 .wrap{max-width:1400px;margin:0;padding:clamp(20px,3vw,32px) clamp(16px,3vw,32px) 80px}
@@ -332,6 +365,32 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 @media(max-width:520px){.ustep{padding:12px 14px}#v-ulesson .fig{padding:8px;overflow-x:auto}#v-ulesson .fig svg{min-width:560px}}
 </style>
 <section class="view" id="v-ulesson" hidden></section>
+
+<!-- CAC TRANG KHOA UNITY (Hom nay, Buoi hoc, Bai ve nha, Ghi chu, So loi, Thong ke) -->
+<style>
+.udoc{grid-template-columns:none;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;padding:6px 18px}
+.uhero{background:#232328;color:#f1f1f5;border-radius:12px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center;margin-bottom:20px}
+.uhero .lbl{color:#bfb0ff;font-weight:700;font-size:14px}.uhero h2{font-size:clamp(22px,2.8vw,31px);margin:4px 0 6px;color:#fff}.uhero p{margin:0;color:#c5c5cf}
+.uhero .row{margin-top:18px}.uhero .btn{background:#ab95ff;border-color:#ab95ff;color:#17102e}.uhero .btn.ghost{background:none;border-color:#5a5a66;color:#f1f1f5}
+.ucd{display:flex;gap:10px;text-align:center}.ucd div{background:#34343c;border-radius:10px;padding:12px 8px;min-width:74px}.ucd b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.ucd span{font-size:13px;color:#c5c5cf}
+@media(max-width:760px){.uhero{grid-template-columns:minmax(0,1fr)}}
+.u2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}.u2>div{display:grid;gap:20px;min-width:0}
+@media(max-width:960px){.u2{grid-template-columns:minmax(0,1fr)}}
+#v-upage .card>h2{font-size:18px;margin-bottom:14px}#v-upage .kpis{margin-bottom:20px}
+#v-upage a:not(.btn,.item,.ulcard){color:var(--accent)}
+.uweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.uweek div{text-align:center;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px 0 6px}.uweek b{display:block;font-size:17px;color:var(--ink)}
+.uweek .lop{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}.uweek .nay{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ulgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ulcard{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none;color:var(--ink);min-height:132px}
+.ulcard:hover{border-color:var(--accent)}.ulcard.ke{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ulcard .s{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}.ulcard b{font-size:16px;line-height:1.3}.ulcard .foot{margin-top:auto}
+.uphead{display:flex;align-items:baseline;gap:10px;margin:28px 0 12px}.uphead h2{font-size:19px}
+.unote{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}
+.uform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}.uform .btn{justify-self:start;margin-top:14px}@media(max-width:700px){.uform{grid-template-columns:minmax(0,1fr)}}
+.uerr{border-top:1px solid var(--line);padding:14px 0}.uerr:first-of-type{border-top:0}.uerr .row{justify-content:space-between}
+</style>
+<section class="view" id="v-upage" hidden></section>
 
 <!-- CAI DAT -->
 <section class="view" id="v-settings" hidden>

@@ -81,6 +81,8 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Sửa xong chạy `python3 tools/build_unity.py`, rồi `python3 tools/verify_unity.py` (biên dịch mọi đoạn code với thư viện UnityEngine, cần .NET SDK 8).
 - Khung kéo so sánh cảnh game trước/sau: `:::canh Chú thích`, `NHAN: Trước | Sau`, hình trước, `---`, hình sau (SVG hoặc link ảnh https).
 - Khi có video buổi học: thêm dòng `VIDEO: <link>` ở đầu file, video hiện ở tab Video buổi học.
+- Khóa Unity có giao diện riêng (`<html data-khoa="unity">`: menu ngang nền tối, màu tím), chuyển qua lại với C# bằng nút C# / Unity. Các trang: `#u-homnay`, `#u-buoi`, `#u-baitap`, `#u-ghichu`, `#u-loi`, `#u-thongke`, `#unity` (lịch lớp). Máy nhớ khóa mở gần nhất trong localStorage `khoa`.
+- Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
 - Đánh dấu bước, ghi chú, chỗ chưa hiểu lưu ở `S.lt.uNN` nên đồng bộ giữa các máy như tiến độ C#. Không tính vào kế hoạch hay thống kê C#.
 
 ## Quy tắc chấm
