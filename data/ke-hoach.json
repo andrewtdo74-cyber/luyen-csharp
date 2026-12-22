@@ -93,6 +93,28 @@
    "vanDe": [],
    "co_lop_unity": false,
    "buoi_unity": null
+  },
+  "2026-12-23": {
+   "at": "2026-12-22T16:33:29.555Z",
+   "plan": [
+    {
+     "t": "review",
+     "id": "1.12",
+     "why": "Ôn tập (tối có lớp Unity)"
+    },
+    {
+     "t": "review",
+     "id": "1.5",
+     "why": "Ôn tập (tối có lớp Unity)"
+    }
+   ],
+   "ghichu": [
+    "Tối nay có lớp Unity buổi 2 (19:30): chỉ 2 việc ôn tập, không học bài mới."
+   ],
+   "note": "Hôm nay (22/12) chưa ghi nhận bài C# nào hoàn thành, không có lỗi mới hay bài kẹt. Ngày mai tối có lớp Unity buổi 2 (19:30) nên chỉ ôn nhẹ 2 bài đã quá hạn: 1.12 và 1.5. Bài t1c đang dở để lại cho ngày không có lớp.",
+   "vanDe": [],
+   "co_lop_unity": true,
+   "buoi_unity": 2
   }
  }
 }
