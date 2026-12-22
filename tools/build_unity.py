@@ -6,6 +6,8 @@ Dau file uNN.md: cac dong 'KHOA: gia tri' (TOMTAT, NGUON, VIDEO). Sau do la cac 
   === HIEU | CODE | LOI | KIEMTRA     markdown giong bai giang C# (them khung ':::canh' keo so sanh canh truoc/sau)
   === LAM                             moi buoc: '--- BUOC <ma> | <ten>' roi markdown
   === TULAM | VENHA                   moi bai: '--- BAI <ma> | <ten> | <1-3 sao>' roi markdown, 'GOIY:' (nhieu lan), 'GIAI:'
+                                      dong dau 'GAME: <ma viec>' = bai nay chinh la viec do trong tools/game_unity/viec.txt (danh dau chung)
+                                      Bai tap lam thang trong project game ZombieTown cua Andrew, lay so lieu tu data/game-unity.json.
 Ma buoc/bai la khoa luu tien do (S.lt.uNN.done), dung doi ma da co. Dong '{{ten}}' = hinh trong figs_uNN.py.
 Buoi chua co file uNN.md van co trang khung (chi phan C# nen on trong ON_CSHARP).
 Chay: python3 tools/build_unity.py
@@ -52,6 +54,9 @@ def items(text, tag, uid):
             if len(f) < 3 or not SAO.match(f[2]):
                 sys.exit(f"{uid}: bai {f[0]} thieu so sao 1-3")
             it["sao"] = int(f[2])
+            g = re.match(r"\s*GAME: *(\S+)\n", body)
+            if g:
+                it["game"], body = g.group(1), body[g.end():]
             body, _, giai = body.partition("\nGIAI:\n")
             body, *goi_y = re.split(r"^GOIY:\s*", body, flags=re.M)
             it["goi_y"] = [g.strip() for g in goi_y]
@@ -98,5 +103,9 @@ if __name__ == "__main__":
         uid, o = build(p)
         out[uid].update(o)
         print(uid, len(o.get("buoc", [])), "buoc,", len(o.get("tu_lam", [])), "tu lam,", len(o.get("ve_nha", [])), "ve nha")
+    viec = {v["id"] for m in json.load(open(os.path.join(ROOT, "data", "game-unity.json"), encoding="utf-8"))["moc"] for v in m["viec"]}
+    noi = [x["game"] for o in out.values() for k in ("tu_lam", "ve_nha") for x in o.get(k, []) if "game" in x]
+    if set(noi) - viec or len(noi) != len(set(noi)):
+        sys.exit(f"GAME: ma viec khong co hoac bi trung: {noi}")
     with open(os.path.join(ROOT, "data", "unity-lessons.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

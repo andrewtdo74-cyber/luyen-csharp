@@ -11,8 +11,13 @@ import verify_doi as vd
 
 vd.DIR = os.path.join(vd.ROOT, "tools", "bai_giang_unity")
 CSPROJ = """<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><LangVersion>9</LangVersion>
-<EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="A.cs"/>
+<EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="A.cs"/><Compile Include="InputSystem.cs"/>
 <PackageReference Include="UnityEngine.Modules" Version="2021.3.33"/></ItemGroup></Project>"""
+
+
+# Goi Input System khong co tren NuGet: khai bao gia dung nhung ten bai giang dang dung (Keyboard.current.<phim>Key.isPressed)
+INPUT = """namespace UnityEngine.InputSystem { public class KeyControl { public bool isPressed => false; public bool wasPressedThisFrame => false; }
+public class Keyboard { public static Keyboard current => null; public KeyControl aKey => null; public KeyControl dKey => null; } }"""
 
 
 def main():
@@ -28,6 +33,7 @@ def main():
     bad = 0
     with tempfile.TemporaryDirectory(prefix="unity_") as wd:
         open(os.path.join(wd, "p.csproj"), "w").write(CSPROJ)
+        open(os.path.join(wd, "InputSystem.cs"), "w").write(INPUT)
         r = subprocess.run(["dotnet", "restore"], cwd=wd, capture_output=True, text=True)
         if r.returncode:
             sys.exit(r.stdout[-1500:])

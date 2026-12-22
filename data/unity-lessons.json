@@ -54,57 +54,62 @@
   "code": "File `XinChao.cs`:\n```csharp\nusing UnityEngine;\n\npublic class XinChao : MonoBehaviour\n{\n    void Start()\n    {\n        Debug.Log(\"Xin chao Unity\");\n    }\n}\n```\n| Dòng | Nghĩa là |\n|---|---|\n| `using UnityEngine;` | Cho phép dùng các lệnh của Unity. Thiếu dòng này, `MonoBehaviour` và `Debug` sẽ báo đỏ |\n| `public class XinChao` | Tạo class tên `XinChao`. Giữ tên class **giống tên file** để khỏi rối |\n| `: MonoBehaviour` | Class này là một loại script Unity, nhờ vậy mới **gắn được vào vật** |\n| `void Start()` | Unity tự gọi phương thức này **một lần** khi vật bắt đầu hoạt động |\n| `Debug.Log(\"...\")` | In một dòng ra cửa sổ Console |\n\n:::reveal Dấu `:` sau tên class là gì?\nĐó là **kế thừa**: `XinChao` nhận sẵn mọi khả năng của `MonoBehaviour`. Bên C# phần này nằm ở Level 12. Bây giờ bạn chỉ cần nhớ: script muốn gắn vào vật thì phải có `: MonoBehaviour`.\n:::\n\n### Ba mức thông báo trong Console\n```csharp\nusing UnityEngine;\n\npublic class BaMucThongBao : MonoBehaviour\n{\n    void Start()\n    {\n        Debug.Log(\"Thong tin binh thuong\");\n        Debug.LogWarning(\"Canh bao\");\n        Debug.LogError(\"Co loi\");\n    }\n}\n```\nBa dòng hiện với ba biểu tượng khác nhau: trắng, vàng và đỏ. Góc trên của Console có ba nút đếm tương ứng. Nếu bạn chờ mãi không thấy dòng `Debug.Log`, hãy kiểm tra xem nút trắng có đang bị tắt không.",
   "tu_lam": [
    {
-    "id": "tl-gioi-thieu",
-    "ten": "Giới thiệu bản thân",
+    "id": "g-tao-project",
+    "ten": "Tạo project ZombieTown",
     "sao": 1,
+    "game": "tao-project",
     "goi_y": [
-     "Làm lại đúng các bước 6 và 7: tạo script, sửa code, tạo vật bằng **GameObject > Create Empty**, kéo script vào vật.",
-     "Khai báo biến trong `Start`, rồi ghép vào câu bằng `$\"...\"` như trong bài C# \"Ghép biến vào câu\"."
+     "Làm lại bước 4 \"Tạo project\", chỉ khác ở mẫu và tên. Tạo thư mục bằng chuột phải trong cửa sổ Project, chọn **Create > Folder**.",
+     "Lưu màn chơi sang chỗ mới bằng **File > Save As**."
     ],
-    "giai": "```csharp\nusing UnityEngine;\n\npublic class GioiThieu : MonoBehaviour\n{\n    void Start()\n    {\n        string ten = \"An\";\n        int tuoi = 25;\n\n        Debug.Log($\"Toi ten la {ten}\");\n        Debug.Log($\"Nam nay toi {tuoi} tuoi\");\n        Debug.Log(\"Toi muon lam game ghep hinh\");\n    }\n}\n```\nNếu Console vẫn hiện `Xin chao Unity`, đó là script cũ trên vật `BatDau`. Cả hai vật cùng nằm trong màn chơi nên cả hai script đều chạy.",
-    "md": "Tạo script `GioiThieu` in ra 3 dòng khi bấm Play: tên bạn, tuổi, và game bạn muốn làm. Tuổi phải lấy từ một biến kiểu `int`.\n\nGắn script vào một vật mới tên `NguoiChoi`."
+    "giai": "Cây thư mục khi xong:\n```text\nAssets/_Game/\n  Art/\n  Audio/\n  Data/\n  Prefabs/\n  Scenes/      Test_Core\n  Scripts/\n    Combat/\n    Core/\n    Player/\n    Zombies/\n```\nDấu `_` ở đầu tên giúp `_Game` nằm trên cùng, tách khỏi các thư mục do Unity và asset tải về tạo ra.\n\nRider là cài đặt chung của Unity nên thường không phải nối lại. Bấm đúp một script để kiểm tra.",
+    "md": "Từ bài này trở đi, bài tập được làm thẳng trong game của bạn. `HocUnity` chỉ để thử theo bài mẫu.\n\nTạo project mới tên `ZombieTown`, dùng mẫu **Universal 2D**, cùng phiên bản Unity với `HocUnity`. Trong `Assets`, tạo thư mục `_Game`, bên trong có `Scripts`, `Prefabs`, `Scenes`, `Art`, `Audio` và `Data`. Trong `Scripts` tạo tiếp `Core`, `Player`, `Combat`, `Zombies`.\n\nLưu màn chơi đang mở vào `_Game/Scenes` với tên `Test_Core`."
    },
    {
-    "id": "tl-hai-vat",
-    "ten": "Một script, hai vật",
+    "id": "g-player-stats",
+    "ten": "Thông số của player",
+    "sao": 1,
+    "goi_y": [
+     "Khai báo biến trong `Start` rồi ghép vào câu bằng `$\"...\"`, như bài C# \"Ghép biến vào câu\".",
+     "Số băng đầy bằng số viên chia cho cỡ băng. Hai số `int` chia nhau ra số nguyên."
+    ],
+    "giai": "```csharp\nusing UnityEngine;\n\npublic class PlayerStats : MonoBehaviour\n{\n    void Start()\n    {\n        int mau = 100;\n        float tocDo = 5f;\n        int dan9mm = 36;\n        int bangDan = 12;\n\n        int soBang = dan9mm / bangDan;\n\n        Debug.Log($\"Mau: {mau}, toc do: {tocDo}\");\n        Debug.Log($\"Dan: {dan9mm} vien, du {soBang} bang\");\n    }\n}\n```\nConsole hiện `Mau: 100, toc do: 5` và `Dan: 36 vien, du 3 bang`.",
+    "md": "Trong `ZombieTown`, tạo script `PlayerStats` ở thư mục `Scripts/Player` và gắn vào một vật mới tên `Player`. Khi bấm Play, in ra thông số khởi đầu lấy đúng từ GDD:\n- Máu 100, tốc độ 5.\n- Có 36 viên 9mm, băng đạn 12 viên. Số băng đầy phải **tính bằng code**, không gõ sẵn."
+   },
+   {
+    "id": "g-hai-walker",
+    "ten": "Một script, hai Walker",
     "sao": 1,
     "goi_y": [
      "Mỗi vật mang một bản riêng của script. Unity gọi `Start` cho từng bản."
     ],
-    "giai": "Có **2 dòng**. Mỗi vật có một bản `XinChao` riêng, và `Start` của mỗi bản được gọi một lần.\n\nNếu Console chỉ hiện một dòng kèm số **2** ở cuối, nghĩa là nút **Collapse** đang bật. Nút này gộp các dòng giống nhau lại.",
-    "md": "Gắn script `XinChao` vào thêm một vật nữa, để hai vật cùng mang script này. **Đoán trước:** bấm Play thì Console có mấy dòng `Xin chao Unity`?"
-   },
-   {
-    "id": "tl-tim-cua-so",
-    "ten": "Tìm đúng cửa sổ",
-    "sao": 1,
-    "goi_y": [],
-    "giai": "1. **Hierarchy**\n2. **Inspector**\n3. **Project**\n4. **Console**\n5. **Scene**",
-    "md": "Không nhìn lại bảng, trả lời: bạn dùng cửa sổ nào khi muốn...\n1. xem trong màn chơi có những vật nào?\n2. đổi thông số của vật đang chọn?\n3. tìm file script vừa tạo?\n4. đọc thông báo lỗi?\n5. kéo một vật sang chỗ khác?"
+    "giai": "```csharp\nusing UnityEngine;\n\npublic class WalkerInfo : MonoBehaviour\n{\n    void Start()\n    {\n        int mau = 60;\n        Debug.Log($\"Walker {mau} HP da san sang\");\n    }\n}\n```\nCó **2 dòng**, vì mỗi Walker có một bản script riêng. Đêm 1 của bạn có 8 Walker thì vẫn chỉ cần viết một script này.\n\nNếu Console chỉ hiện một dòng kèm số **2** ở cuối, nghĩa là nút **Collapse** đang bật. Nút này gộp các dòng giống nhau lại.",
+    "md": "Tạo script `WalkerInfo` trong `Scripts/Zombies`, in ra `Walker 60 HP da san sang`. Tạo hai vật `Walker_1` và `Walker_2`, gắn cùng script này vào cả hai.\n\n**Đoán trước:** bấm Play thì Console có mấy dòng về Walker?"
    }
   ],
   "loi": "Bốn khung so sánh dưới đây kéo được: bên trái là bản sai, bên phải là bản đã sửa.\n\n### Script không gắn được vào vật\nKéo script vào vật mà Unity không nhận. Nguyên nhân thường gặp là thiếu `: MonoBehaviour`, hoặc project đang có lỗi biên dịch ở một file khác.\n:::doi Thiếu : MonoBehaviour\n@@ using UnityEngine;\npublic class XinChao[[ ]]\n{\n    void Start()\n    {\n        Debug.Log(\"Xin chao Unity\");\n    }\n}\n---\n@@ using UnityEngine;\nNHANKQ: Cửa sổ Console\npublic class XinChao [[: MonoBehaviour]]\n{\n    void Start()\n    {\n        Debug.Log(\"Xin chao Unity\");\n    }\n}\nKQ: Xin chao Unity\n:::\nBản sai vẫn đúng cú pháp C#, nên Rider không báo đỏ. Unity chỉ từ chối khi bạn gắn nó vào vật.\n\n### Viết `start` thay vì `Start`\n:::doi Chữ s viết thường\n@@ using UnityEngine;\n@@ public class XinChao : MonoBehaviour {\nvoid [[start]]()\n{\n    Debug.Log(\"Xin chao Unity\");\n}\n@@> }\n---\n@@ using UnityEngine;\n@@ public class XinChao : MonoBehaviour {\nNHANKQ: Cửa sổ Console\nvoid [[Start]]()\n{\n    Debug.Log(\"Xin chao Unity\");\n}\nKQ: Xin chao Unity\n@@> }\n:::\nĐây là lỗi khó chịu vì **không có thông báo đỏ nào**. Unity chỉ tìm đúng tên `Start`, không thấy thì bỏ qua. Bấm Play mà không có gì xảy ra, hãy kiểm tra chữ hoa đầu tiên.\n\n### Dùng `Console.WriteLine` trong Unity\n:::doi Lệnh in của C# console không hiện trong Unity\n@@ using UnityEngine; using System;\n@@ public class XinChao : MonoBehaviour {\nvoid Start()\n{\n    [[Console.WriteLine]](\"Xin chao Unity\");\n}\n@@> }\n---\n@@ using UnityEngine;\n@@ public class XinChao : MonoBehaviour {\nNHANKQ: Cửa sổ Console\nvoid Start()\n{\n    [[Debug.Log]](\"Xin chao Unity\");\n}\nKQ: Xin chao Unity\n@@> }\n:::\n`Console.WriteLine` vẫn chạy (khi có `using System;`), nhưng chữ không đi ra cửa sổ Console của Unity. Trong Unity luôn dùng `Debug.Log`.\n\n### Bấm Play nhưng Unity không cho chạy\nUnity báo `All compiler errors have to be fixed before you can enter playmode!`, nghĩa là \"phải sửa hết lỗi biên dịch thì mới Play được\". Mở Console, bấm đúp vào dòng đỏ **đầu tiên** để Rider nhảy tới đúng chỗ sai.\n:::doi Quên dấu chấm phẩy\n@@ using UnityEngine;\n@@ public class XinChao : MonoBehaviour {\nvoid Start()\n{\n    Debug.Log(\"Xin chao Unity\")[[ ]]\nLOI: ; expected\n}\n@@> }\n---\n@@ using UnityEngine;\n@@ public class XinChao : MonoBehaviour {\nNHANKQ: Cửa sổ Console\nvoid Start()\n{\n    Debug.Log(\"Xin chao Unity\")[[;]]\n}\nKQ: Xin chao Unity\n@@> }\n:::\nChỉ cần **một** file có lỗi là cả project không Play được, kể cả khi file đó không gắn vào vật nào.\n\n### Bấm Play mà Console trống\nKiểm tra lần lượt 4 thứ:\n1. Script đã gắn vào một vật trong Hierarchy chưa? Chọn vật và nhìn Inspector.\n2. Ô tick cạnh tên vật và cạnh tên script trong Inspector có đang bật không?\n3. Đã lưu file trong Rider chưa?\n4. Nút đếm thông báo màu trắng ở góc trên Console có đang bị tắt không?",
-  "kiem_tra": "Tự trả lời trước, rồi mới mở đáp án.\n\n:::reveal Câu 1. Unity Hub và Unity Editor khác nhau thế nào?\n**Hub** quản lý: cài các bản Unity, tạo và mở project. **Editor** là nơi bạn thật sự dựng game. Bạn có thể cài nhiều Editor nhưng chỉ cần một Hub.\n:::\n\n:::reveal Câu 2. Script nằm trong thư mục Assets, không gắn vào vật nào. Bấm Play thì `Start` của nó có chạy không?\n**Không.** Unity chỉ gọi `Start` cho script đang gắn trên một vật có trong màn chơi.\n:::\n\n:::reveal Câu 3. Vì sao không nên đổi tên file script bằng File Explorer?\nVì mỗi file đi kèm một file `.meta` để Unity nhớ file đó đang được dùng ở đâu. Đổi tên trong cửa sổ Project thì Unity đổi luôn cả file `.meta`. Đổi bên ngoài thì hai file lệch nhau và vật có thể mất script.\n:::\n\n:::reveal Câu 4. Sao chép project sang máy khác, thư mục nào có thể bỏ lại cho nhẹ?\n**Library.** Unity tự dựng lại khi mở project. Phải giữ `Assets`, `Packages` và `ProjectSettings`.\n:::\n\n:::reveal Câu 5. Ai gọi phương thức `Start`?\n**Unity gọi**, một lần, khi vật mang script bắt đầu hoạt động. Bạn không cần viết dòng nào để gọi nó.\n:::",
+  "kiem_tra": "Tự trả lời trước, rồi mới mở đáp án.\n\n:::reveal Câu 1. Unity Hub và Unity Editor khác nhau thế nào?\n**Hub** quản lý: cài các bản Unity, tạo và mở project. **Editor** là nơi bạn thật sự dựng game. Bạn có thể cài nhiều Editor nhưng chỉ cần một Hub.\n:::\n\n:::reveal Câu 2. Script nằm trong thư mục Assets, không gắn vào vật nào. Bấm Play thì `Start` của nó có chạy không?\n**Không.** Unity chỉ gọi `Start` cho script đang gắn trên một vật có trong màn chơi.\n:::\n\n:::reveal Câu 3. Vì sao không nên đổi tên file script bằng File Explorer?\nVì mỗi file đi kèm một file `.meta` để Unity nhớ file đó đang được dùng ở đâu. Đổi tên trong cửa sổ Project thì Unity đổi luôn cả file `.meta`. Đổi bên ngoài thì hai file lệch nhau và vật có thể mất script.\n:::\n\n:::reveal Câu 4. Sao chép project sang máy khác, thư mục nào có thể bỏ lại cho nhẹ?\n**Library.** Unity tự dựng lại khi mở project. Phải giữ `Assets`, `Packages` và `ProjectSettings`.\n:::\n\n:::reveal Câu 5. Ai gọi phương thức `Start`?\n**Unity gọi**, một lần, khi vật mang script bắt đầu hoạt động. Bạn không cần viết dòng nào để gọi nó.\n:::\n\n:::reveal Câu 6. Dùng cửa sổ nào để: xem màn chơi có vật nào, đổi thông số của vật, tìm file script, đọc lỗi, kéo vật sang chỗ khác?\nLần lượt là **Hierarchy**, **Inspector**, **Project**, **Console** và **Scene**.\n:::",
   "ve_nha": [
    {
     "id": "vn-cai-dat",
-    "ten": "Chuẩn bị máy cho buổi 2",
+    "ten": "Chuẩn bị máy và game cho buổi 2",
     "sao": 1,
     "goi_y": [
      "Nếu Rider mở được file nhưng không gợi ý `Debug.`, hãy đóng Rider, quay lại Unity, bấm chuột phải trong cửa sổ Project và chọn **Open C# Project**."
     ],
-    "md": "Đảm bảo trước buổi 2 máy bạn đạt đủ 4 điều:\n- Mở được project `HocUnity` từ Unity Hub.\n- Bấm đúp vào script thì Rider mở ra, không phải Visual Studio hay Notepad.\n- Rider hiện gợi ý khi gõ `Debug.`\n- Bấm Play thấy dòng `Xin chao Unity` và không có dòng đỏ nào."
+    "md": "Đảm bảo trước buổi 2 máy bạn đạt đủ 4 điều:\n- Mở được cả `HocUnity` và `ZombieTown` từ Unity Hub.\n- Bấm đúp vào script thì Rider mở ra, không phải Visual Studio hay Notepad.\n- Rider hiện gợi ý khi gõ `Debug.`\n- Bấm Play trong `ZombieTown` thấy thông số player và không có dòng đỏ nào."
    },
    {
-    "id": "vn-tinh-diem",
-    "ten": "Tính điểm trung bình trong Unity",
+    "id": "g-so-phat",
+    "ten": "Bắn mấy phát thì hạ được zombie?",
     "sao": 2,
     "goi_y": [
-     "Số `float` có phần thập phân phải có chữ `f` ở cuối, ví dụ `7.5f`.",
-     "Chia cho `3f` để kết quả giữ phần lẻ. In một chữ số thập phân bằng `{tb:F1}`."
+     "Runner 35 HP: bắn 1 phát còn 15, nên vẫn phải bắn thêm. Kết quả chia phải **làm tròn lên**.",
+     "`Mathf.CeilToInt(so)` làm tròn lên thành số nguyên. Nhớ chia cho `20f`, vì hai số `int` chia nhau sẽ mất phần lẻ trước khi kịp làm tròn.",
+     "Viết một phương thức `TinhPhat(string ten, int mau)` rồi gọi ba lần trong `Start`. Màu vàng là `Debug.LogWarning`."
     ],
-    "giai": "```csharp\nusing UnityEngine;\n\npublic class DiemTrungBinh : MonoBehaviour\n{\n    void Start()\n    {\n        float toan = 7.5f;\n        float ly = 6f;\n        float hoa = 8f;\n\n        float tb = (toan + ly + hoa) / 3f;\n        Debug.Log($\"Diem trung binh: {tb:F1}\");\n\n        if (tb >= 5f)\n        {\n            Debug.Log(\"Dat\");\n        }\n        else\n        {\n            Debug.LogWarning(\"Chua dat\");\n        }\n    }\n}\n```\nVới ba điểm trên, trung bình là 21,5 chia 3, in ra `7,2` hoặc `7.2` tùy cài đặt vùng của máy.",
-    "md": "Viết script `DiemTrungBinh`. Trong `Start`, khai báo ba biến `float` là điểm Toán, Lý, Hóa, tính điểm trung bình rồi in ra. Nếu trung bình từ 5 trở lên thì in `Dat` bằng `Debug.Log`, ngược lại in `Chua dat` bằng `Debug.LogWarning`."
+    "giai": "```csharp\nusing UnityEngine;\n\npublic class ShotCalculator : MonoBehaviour\n{\n    void Start()\n    {\n        TinhPhat(\"Walker\", 60);\n        TinhPhat(\"Runner\", 35);\n        TinhPhat(\"Tank\", 400);\n    }\n\n    void TinhPhat(string ten, int mau)\n    {\n        float satThuong = 20f;\n        int bangDan = 12;\n\n        int soPhat = Mathf.CeilToInt(mau / satThuong);\n        Debug.Log($\"{ten}: {soPhat} phat\");\n\n        if (soPhat > bangDan)\n        {\n            Debug.LogWarning(\"Phai nap dan giua chung\");\n        }\n    }\n}\n```\nKết quả là Walker 3 phát, Runner 2 phát, Tank 20 phát kèm cảnh báo. Số của Walker và Tank khớp với GDD.",
+    "md": "Viết script `ShotCalculator` trong `Scripts/Combat`. Pistol gây 20 sát thương mỗi phát, băng đạn 12 viên. Tính số phát cần để hạ từng loại:\n- Walker 60 HP\n- Runner 35 HP\n- Tank 400 HP\n\nIn mỗi loại một dòng. Loại nào cần nhiều hơn một băng đạn thì in thêm cảnh báo màu vàng `Phai nap dan giua chung`."
    },
    {
     "id": "vn-pha-roi-sua",
@@ -114,7 +119,7 @@
      "Trong 4 lỗi có đúng một lỗi mà Console **không báo gì cả**. Đó là lỗi đáng nhớ nhất."
     ],
     "giai": "1. `; expected`: thiếu dấu chấm phẩy.\n2. `The name 'debug' does not exist in the current context`: không có cái tên nào là `debug`.\n3. `The type or namespace name 'MonoBehaviour' could not be found`: Unity không biết `MonoBehaviour` là gì khi thiếu `using`.\n4. Không có thông báo nào, chỉ là không in ra gì. Unity tìm đúng tên `Start` có chữ S hoa.",
-    "md": "Trong script `XinChao`, lần lượt tạo ra từng lỗi dưới đây. Mỗi lần lưu, quay lại Unity, ghi lại **Console báo gì** rồi sửa về như cũ:\n1. Xóa dấu `;` sau `Debug.Log(...)`.\n2. Đổi `Debug` thành `debug`.\n3. Xóa dòng `using UnityEngine;`.\n4. Đổi `Start` thành `start`."
+    "md": "Trong script `PlayerStats` của game, lần lượt tạo ra từng lỗi dưới đây. Mỗi lần lưu, quay lại Unity, ghi lại **Console báo gì** rồi sửa về như cũ:\n1. Xóa dấu `;` sau một dòng `Debug.Log(...)`.\n2. Đổi một chữ `Debug` thành `debug`.\n3. Xóa dòng `using UnityEngine;`.\n4. Đổi `Start` thành `start`.\n\nLỗi nào hay gặp thì ghi vào **Sổ lỗi** để sau này tra lại."
    }
   ]
  },
@@ -169,70 +174,87 @@
   "code": "### 1. XoayVat.cs\n```csharp\nusing UnityEngine;\n\npublic class XoayVat : MonoBehaviour\n{\n    public float tocDoXoay = 90f;\n\n    void Update()\n    {\n        transform.Rotate(0f, tocDoXoay * Time.deltaTime, 0f);\n    }\n}\n```\n| Phần | Nghĩa là |\n|---|---|\n| `public float tocDoXoay = 90f;` | Tốc độ xoay, chỉnh được trong Inspector. Chữ `f` cho biết đây là số `float` |\n| `transform` | Component Transform của **chính vật đang mang script này** |\n| `Rotate(x, y, z)` | Xoay thêm bấy nhiêu độ quanh từng trục. Ở đây chỉ xoay quanh trục Y (trục đứng) |\n| `* Time.deltaTime` | Đổi \"độ mỗi giây\" thành \"độ trong khung hình này\" |\n\n### 2. DiQuaLai.cs\n```csharp\nusing UnityEngine;\n\npublic class DiQuaLai : MonoBehaviour\n{\n    public float tocDo = 2f;\n    public float gioiHan = 3f;\n\n    private float huong = 1f;\n\n    void Update()\n    {\n        transform.position += Vector3.right * huong * tocDo * Time.deltaTime;\n\n        if (transform.position.x >= gioiHan)\n        {\n            huong = -1f;\n        }\n        else if (transform.position.x <= -gioiHan)\n        {\n            huong = 1f;\n        }\n    }\n}\n```\nĐọc từng ý:\n- `Vector3` là nhóm **3 số X, Y, Z**. `Vector3.right` là `(1, 0, 0)`, tức một mét sang phải.\n- `huong` bằng `1` thì đi sang phải, bằng `-1` thì đi sang trái. Biến này để `private` vì chỉ script tự dùng.\n- `+=` là cộng dồn: vị trí mới = vị trí cũ + một đoạn ngắn. Xem thêm ở bài C# \"Gán kết hợp\" trong cột bên.\n- Khối `if / else if` đổi hướng khi bóng chạm mép.\n\n:::reveal Đoán thử: tocDo = 2, gioiHan = 3. Từ giữa sân, sau bao lâu bóng quay đầu lần đầu tiên?\nKhoảng **1,5 giây**: phải đi 3 mét, mỗi giây đi 2 mét. Sau đó mỗi lượt đi từ mép này sang mép kia dài 6 mét, mất khoảng 3 giây.\n:::\n\n:::reveal Vì sao nhớ hướng bằng biến huong mà không đổi dấu tocDo?\nĐổi dấu `tocDo` cũng chạy được. Dùng riêng biến `huong` thì ô **Toc Do** trong Inspector luôn giữ đúng con số bạn nhập, dễ theo dõi hơn.\n:::",
   "tu_lam": [
    {
-    "id": "tl-xoay-truc",
-    "ten": "Xoay kiểu khác",
+    "id": "g-walker-di",
+    "ten": "Walker đi về phía wall",
     "sao": 1,
     "goi_y": [
-     "`Rotate` nhận 3 số theo thứ tự X, Y, Z. Bài mẫu đang đặt tốc độ ở vị trí thứ hai."
+     "Dựa vào `DiQuaLai`, nhưng chỉ có một hướng. Sang trái là `Vector3.left`.",
+     "Chỉ cộng vị trí khi `transform.position.x` còn lớn hơn điểm dừng.",
+     "Đổi màu hình vuông ở ô **Color** của component **Sprite Renderer**."
     ],
-    "giai": "```csharp\nusing UnityEngine;\n\npublic class LanTron : MonoBehaviour\n{\n    public float tocDoXoay = 180f;\n\n    void Update()\n    {\n        transform.Rotate(tocDoXoay * Time.deltaTime, 0f, 0f);\n    }\n}\n```\n180 độ mỗi giây nghĩa là 2 giây hết một vòng.",
-    "md": "Làm cho một khối hộp mới lăn quanh trục X với tốc độ 180 độ mỗi giây. Dùng một script mới tên `LanTron`."
+    "giai": "```csharp\nusing UnityEngine;\n\npublic class WalkerMove : MonoBehaviour\n{\n    public float tocDo = 1f;\n    public float diemDung = 1f;\n\n    void Update()\n    {\n        if (transform.position.x > diemDung)\n        {\n            transform.position += Vector3.left * tocDo * Time.deltaTime;\n        }\n    }\n}\n```\nĐi từ 6 về 1 là 5 unit, mỗi giây 1 unit, nên mất khoảng 5 giây. Đổi **Toc Do** thành `3.5` là bạn có Runner.\n\nĐiểm dừng đang gõ bằng tay. Tới buổi 10 bạn sẽ học cách để Walker tự biết đã chạm wall.",
+    "md": "Mở project `ZombieTown`, màn chơi `Test_Core`. Dựng cảnh bằng hình vuông (**GameObject > 2D Object > Sprites > Square**):\n- `Wall`: Position `0, 0, 0`, Scale `0.5, 3, 1`.\n- `Walker`: Position `6, 0, 0`, màu đỏ.\n\nViết script `WalkerMove` cho Walker đi sang **trái** 1 unit mỗi giây, tới `x = 1` thì dừng lại trước wall."
    },
    {
-    "id": "tl-dem-giay",
-    "ten": "Đồng hồ đếm giây",
+    "id": "g-dem-nguoc",
+    "ten": "Đồng hồ sống sót qua đêm",
     "sao": 2,
     "goi_y": [
-     "Cần hai biến của class: một biến `float` cộng dồn thời gian, một biến `int` đếm số giây.",
-     "Mỗi `Update`, cộng `Time.deltaTime` vào biến thời gian. Khi biến đó từ 1 trở lên thì in ra và trừ bớt 1."
+     "Cần hai biến của class: một biến `float` cộng dồn thời gian, một biến `int` là số giây còn lại, chỉnh được trong Inspector.",
+     "Mỗi `Update`, cộng `Time.deltaTime` vào biến thời gian. Khi biến đó từ 1 trở lên thì trừ bớt 1 và giảm số giây còn lại.",
+     "Đầu `Update`, nếu số giây còn lại đã về 0 thì `return` để không làm gì nữa."
     ],
-    "giai": "```csharp\nusing UnityEngine;\n\npublic class DemGiay : MonoBehaviour\n{\n    private float thoiGian = 0f;\n    private int soGiay = 0;\n\n    void Update()\n    {\n        thoiGian += Time.deltaTime;\n\n        if (thoiGian >= 1f)\n        {\n            thoiGian -= 1f;\n            soGiay++;\n            Debug.Log($\"Giay thu {soGiay}\");\n        }\n    }\n}\n```\nTrừ đi 1 thay vì gán về 0 để giữ lại phần dư, nhờ vậy đồng hồ không bị chậm dần.",
-    "md": "Viết script `DemGiay` in ra Console mỗi giây một dòng: `Giay thu 1`, `Giay thu 2`, `Giay thu 3`... Không in ở mọi khung hình."
+    "giai": "```csharp\nusing UnityEngine;\n\npublic class NightTimer : MonoBehaviour\n{\n    public int conLai = 90;\n\n    private float thoiGian = 0f;\n\n    void Update()\n    {\n        if (conLai <= 0)\n        {\n            return;\n        }\n\n        thoiGian += Time.deltaTime;\n\n        if (thoiGian >= 1f)\n        {\n            thoiGian -= 1f;\n            conLai--;\n\n            if (conLai > 0)\n            {\n                Debug.Log($\"Con {conLai} giay\");\n            }\n            else\n            {\n                Debug.Log(\"Song sot qua dem!\");\n            }\n        }\n    }\n}\n```\nTrừ đi 1 thay vì gán về 0 để giữ lại phần dư, nhờ vậy đồng hồ không bị chậm dần.",
+    "md": "Đêm 3 của game thắng khi sống sót 90 giây. Viết script `NightTimer` đếm ngược, mỗi giây in một dòng: `Con 89 giay`, `Con 88 giay`... Hết giờ thì in `Song sot qua dem!` **một lần** rồi thôi.\n\nGắn vào một vật rỗng tên `GameManager`. Lúc thử, đặt số giây trong Inspector là `5` cho nhanh."
    },
    {
-    "id": "tl-phong-to",
-    "ten": "Khối hộp lớn dần rồi dừng",
+    "id": "g-mau-wall",
+    "ten": "Thanh máu của wall tụt dần",
     "sao": 2,
     "goi_y": [
-     "`transform.localScale` là Scale của vật, cũng là một `Vector3`. `Vector3.one` là `(1, 1, 1)`.",
-     "Chỉ cộng thêm khi `transform.localScale.x` còn nhỏ hơn 3."
+     "Tỉ lệ còn lại là `mau / mauToiDa`, luôn nằm trong khoảng 0 tới 1. Chiều dài thanh bằng chiều dài lúc đầy nhân với tỉ lệ đó.",
+     "`transform.localScale` là Scale của vật. Giống `position`, bạn phải lấy cả ba số ra, sửa `x`, rồi gán lại.",
+     "Trừ xong mà máu nhỏ hơn 0 thì đặt lại bằng 0, để thanh không bị lật ngược."
     ],
-    "giai": "```csharp\nusing UnityEngine;\n\npublic class LonDan : MonoBehaviour\n{\n    public float tocDoLon = 0.5f;\n    public float lonNhat = 3f;\n\n    void Update()\n    {\n        if (transform.localScale.x < lonNhat)\n        {\n            transform.localScale += Vector3.one * tocDoLon * Time.deltaTime;\n        }\n    }\n}\n```\nTừ 1 lên 3 là tăng 2, mỗi giây tăng 0.5, nên mất khoảng 4 giây.",
-    "md": "Viết script `LonDan`: khối hộp bắt đầu ở Scale `(1, 1, 1)`, lớn dần 0.5 lần mỗi giây, tới Scale 3 thì dừng lại."
+    "giai": "```csharp\nusing UnityEngine;\n\npublic class WallHealth : MonoBehaviour\n{\n    public float mauToiDa = 200f;\n    public float matMoiGiay = 5f;\n    public float daiLucDay = 2f;\n\n    private float mau;\n\n    void Start()\n    {\n        mau = mauToiDa;\n    }\n\n    void Update()\n    {\n        if (mau <= 0f)\n        {\n            return;\n        }\n\n        mau -= matMoiGiay * Time.deltaTime;\n\n        if (mau <= 0f)\n        {\n            mau = 0f;\n            Debug.Log(\"Wall sap\");\n        }\n\n        Vector3 coThanh = transform.localScale;\n        coThanh.x = daiLucDay * mau / mauToiDa;\n        transform.localScale = coThanh;\n    }\n}\n```\n200 HP mất 5 mỗi giây nên wall trụ được 40 giây. Có 4 Walker cùng phá thì đổi **Mat Moi Giay** thành `20`, wall chỉ còn trụ 10 giây.\n\nThanh co vào từ hai đầu vì Scale tính từ tâm. Phần giao diện ở các buổi sau sẽ có cách làm thanh tụt từ một phía.",
+    "md": "Wall gỗ có 200 HP, một Walker phá 5 HP mỗi giây. Tạo một hình vuông dẹt màu xanh tên `ThanhMau`, đặt phía trên wall, Scale `2, 0.2, 1`. Viết script `WallHealth` gắn vào thanh này: máu giảm dần, thanh ngắn lại đúng tỉ lệ, về 0 thì in `Wall sap` một lần."
    }
   ],
   "loi": "### Quên nhân `Time.deltaTime`\n:::doi Thiếu Time.deltaTime\n@@ using UnityEngine;\n@@ public class XoayVat : MonoBehaviour { public float tocDoXoay = 90f;\nvoid Update()\n{\n    transform.Rotate(0f, [[tocDoXoay]], 0f);\n}\n@@> }\n---\n@@ using UnityEngine;\n@@ public class XoayVat : MonoBehaviour { public float tocDoXoay = 90f;\nvoid Update()\n{\n    transform.Rotate(0f, [[tocDoXoay * Time.deltaTime]], 0f);\n}\n@@> }\n:::\nBản sai xoay **90 độ mỗi khung hình**, nhanh tới mức nhìn như nhấp nháy. Rider không báo lỗi vì cú pháp vẫn đúng.\n\n### Sửa riêng một số của `position`\n:::doi Không gán thẳng vào position.x được\n@@ using UnityEngine;\n@@ public class A : MonoBehaviour {\nvoid Start()\n{\n    [[transform.position.x]] = 3f;\nLOI: Cannot modify the return value of 'Transform.position' because it is not a variable\n}\n@@> }\n---\n@@ using UnityEngine;\n@@ public class A : MonoBehaviour {\nvoid Start()\n{\n    [[Vector3 viTri = transform.position;]]\n    [[viTri.x = 3f;]]\n    [[transform.position = viTri;]]\n}\n@@> }\n:::\n`transform.position` đưa cho bạn một **bản sao** của vị trí. Hãy lấy bản sao ra, sửa nó, rồi gán lại cả ba số.\n\n### Thiếu chữ `f` sau số thập phân\n:::doi Số thập phân trong Unity thường là float\n@@ using UnityEngine;\n@@ public class A : MonoBehaviour {\npublic float tocDo = [[2.5]];\nLOI: Literal of type double cannot be implicitly converted to type 'float'\n@@> }\n---\n@@ using UnityEngine;\n@@ public class A : MonoBehaviour {\npublic float tocDo = [[2.5f]];\n@@> }\n:::\nTrong C#, `2.5` là kiểu `double`. Unity dùng `float` gần như ở mọi chỗ, nên thêm `f` vào sau số thập phân.\n\n### Sửa số trong code mà game không đổi\nBạn đổi `tocDoXoay = 90f` thành `200f`, lưu, bấm Play, vật vẫn xoay như cũ. Code không sai: Unity đang dùng số lưu trong **Inspector**. Sửa trong Inspector, hoặc bấm nút ba chấm ở góc phải của component rồi chọn **Reset** để lấy lại các số trong code.\n\n### Chỉnh lúc đang Play rồi mất hết\nDừng Play thì vị trí và các số trong Inspector quay về như trước khi bấm Play. Luôn nhìn nút Play trước khi chỉnh. Nếu lỡ chỉnh lâu, hãy ghi lại các số **trước khi dừng**.\n\n### Lỗi khi đọc phím bằng `Input.GetKey`\nNhiều video cũ dùng `Input.GetKey` hoặc `Input.GetAxis` để đọc bàn phím. Trong project mới, Console có thể báo `InvalidOperationException: You are trying to read Input using the UnityEngine.Input class...`\n\nLý do là Unity hiện có hai hệ thống đọc phím, và project đang bật hệ thống mới tên là **Input System**. Nếu thầy dạy cách cũ, vào **Edit > Project Settings > Player > Other Settings**, đổi **Active Input Handling** thành **Both** rồi để Unity khởi động lại. Nếu thầy dạy cách mới thì giữ nguyên.",
   "kiem_tra": "Tự trả lời trước, rồi mới mở đáp án.\n\n:::reveal Câu 1. GameObject và Component khác nhau thế nào?\n**GameObject** là cái vỏ có tên, nằm trong Hierarchy. **Component** là bộ phận gắn lên nó để nó làm được việc: hiện hình, va chạm, chạy code. Bạn xem các component trong Inspector.\n:::\n\n:::reveal Câu 2. Khối Cube cao 1 mét có Position Y = 0 thì nằm thế nào so với mặt sân ở Y = 0?\n**Một nửa chìm dưới sân.** Position tính ở tâm khối. Muốn đáy chạm sân thì đặt Y = 0.5.\n:::\n\n:::reveal Câu 3. Game chạy 60 khung hình mỗi giây. Sau 2 giây, Start và Update đã được gọi bao nhiêu lần?\n`Start` **1 lần**, `Update` khoảng **120 lần**.\n:::\n\n:::reveal Câu 4. tocDo = 5, có nhân Time.deltaTime. Sau 3 giây vật đi được bao xa?\nKhoảng **15 mét**, trên máy mạnh hay yếu đều như nhau.\n:::\n\n:::reveal Câu 5. Bạn muốn biến hiện trong Inspector. Khai báo nó ở đâu?\nỞ **trong class, ngoài mọi phương thức**, và để `public` (hoặc `[SerializeField] private`). Biến khai báo bên trong `Start` hay `Update` không bao giờ hiện trong Inspector.\n:::",
   "ve_nha": [
    {
-    "id": "vn-he-mat-troi",
-    "ten": "Hệ mặt trời mini",
+    "id": "g-player-di",
+    "ten": "Player đi bằng phím A và D",
     "sao": 2,
+    "game": "di-chuyen",
     "goi_y": [
-     "Một vật chỉ biết xoay tại chỗ. Nhưng khi vật cha xoay, vật con ở xa sẽ bị kéo đi thành vòng tròn.",
-     "Đặt một vật rỗng ở đúng tâm mặt trời, gắn `XoayVat` vào nó, rồi cho trái đất làm con của vật rỗng."
+     "Dùng biến `float huong = 0f;` bên trong `Update`. Giữ D thì cộng 1, giữ A thì trừ 1. Giữ cả hai thì tự về 0.",
+     "Dòng di chuyển giống `DiQuaLai`: `Vector3.right * huong * tocDo * Time.deltaTime`.",
+     "Bấm phím mà player không đi: bấm chuột vào cửa sổ **Game** một lần để nó nhận bàn phím."
     ],
-    "giai": "1. Tạo khối cầu `MatTroi` ở `0, 2, 0`, Scale `2, 2, 2`, gắn `XoayVat`, đặt **Toc Do Xoay** là `20`.\n2. **GameObject > Create Empty**, đặt tên `QuyDao`, Position `0, 2, 0`, gắn `XoayVat`, đặt **Toc Do Xoay** là `60`. Một vòng 360 độ chia 60 độ mỗi giây ra 6 giây.\n3. Tạo khối cầu `TraiDat`, kéo thả vào `QuyDao` trong Hierarchy, rồi đặt Position `4, 0, 0`.\n4. Bấm Play.\n\nDùng vật rỗng `QuyDao` thay vì cho trái đất làm con của mặt trời, để hai tốc độ xoay không ảnh hưởng nhau.",
-    "md": "Không viết script mới. Dùng lại `XoayVat` và quan hệ cha con để làm một hành tinh **bay vòng quanh** mặt trời:\n- `MatTroi`: khối cầu to ở giữa, tự xoay 20 độ mỗi giây.\n- `TraiDat`: khối cầu nhỏ, bay một vòng quanh mặt trời hết 6 giây."
+    "giai": "```csharp\nusing UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class PlayerMove : MonoBehaviour\n{\n    public float tocDo = 5f;\n\n    void Update()\n    {\n        float huong = 0f;\n\n        if (Keyboard.current.dKey.isPressed)\n        {\n            huong += 1f;\n        }\n\n        if (Keyboard.current.aKey.isPressed)\n        {\n            huong -= 1f;\n        }\n\n        transform.position += Vector3.right * huong * tocDo * Time.deltaTime;\n    }\n}\n```\n**Tự kiểm tra:** từ `x = -3`, giữ D đúng 1 giây thì tới khoảng `x = 2`.\n\nPlayer đang đi xuyên qua wall, chưa sao cả. Buổi 10 và 11 sẽ xử lý va chạm. Nếu lớp dùng cách cũ `Input.GetKey`, xem lại mục \"Lỗi khi đọc phím\" ở trên.",
+    "md": "Trong `ZombieTown`, tạo một hình vuông cho vật `Player`, đặt ở `-3, 0, 0`. Viết script `PlayerMove`: giữ **D** thì đi sang phải, giữ **A** thì đi sang trái, tốc độ 5 unit mỗi giây. Giữ cả hai phím thì đứng yên.\n\nPhần mới là đọc bàn phím. Thêm `using UnityEngine.InputSystem;` ở đầu file, rồi dùng:\n- `Keyboard.current.dKey.isPressed` là `true` khi phím D **đang được giữ**.\n- `Keyboard.current.aKey.isPressed` tương tự cho phím A."
    },
    {
-    "id": "vn-thang-may",
-    "ten": "Thang máy",
+    "id": "g-sung-theo",
+    "ten": "Súng đi theo player",
+    "sao": 1,
+    "goi_y": [
+     "Xem lại phần \"Vật cha và vật con\".",
+     "Sau khi thành vật con, Position của nó tính từ player, không phải từ gốc màn chơi."
+    ],
+    "giai": "1. Tạo hai hình vuông, kéo cả hai thả vào `Player` trong Hierarchy.\n2. `Sung`: Position `0.7, 0, 0`, Scale `0.6, 0.15, 1`.\n3. `ThanhMauPlayer`: Position `0, 0.9, 0`, Scale `1, 0.12, 1`.\n4. Bấm Play rồi đi qua lại.\n\nSau này thay hình vuông bằng sprite thật, cấu trúc cha con này vẫn giữ nguyên.",
+    "md": "Không viết script mới. Thêm cho player hai bộ phận bằng hình vuông: `Sung` là thanh ngang nhỏ ở phía trước, `ThanhMauPlayer` nằm trên đầu. Khi player đi bằng A và D, cả hai phải đi theo."
+   },
+   {
+    "id": "g-walker-lang-thang",
+    "ten": "Walker lang thang trên phố",
     "sao": 3,
     "goi_y": [
-     "Bắt đầu từ `DiQuaLai`, đổi `Vector3.right` thành `Vector3.up` và so sánh `position.y`.",
-     "Thêm biến `float conCho` là số giây còn phải chờ. Đầu `Update`, nếu `conCho > 0` thì trừ `Time.deltaTime` rồi `return` để chưa di chuyển.",
-     "Khi chạm mép, chỉ đổi hướng nếu đang đi **về phía** mép đó. Nếu không, thang sẽ chờ mãi ở một đầu."
+     "Bắt đầu từ `DiQuaLai`, thay hai mép `gioiHan` và `-gioiHan` bằng hai biến `trai` và `phai`.",
+     "Thêm biến `float conCho` là số giây còn phải đứng. Đầu `Update`, nếu `conCho > 0` thì trừ `Time.deltaTime` rồi `return` để chưa di chuyển.",
+     "Khi tới mép, chỉ đổi hướng nếu đang đi **về phía** mép đó. Nếu không, Walker sẽ đứng mãi ở một đầu."
     ],
-    "giai": "```csharp\nusing UnityEngine;\n\npublic class ThangMay : MonoBehaviour\n{\n    public float tocDo = 1.5f;\n    public float thapNhat = 0.5f;\n    public float caoNhat = 4f;\n    public float thoiGianCho = 2f;\n\n    private float huong = 1f;\n    private float conCho = 0f;\n\n    void Update()\n    {\n        if (conCho > 0f)\n        {\n            conCho -= Time.deltaTime;\n            return;\n        }\n\n        transform.position += Vector3.up * huong * tocDo * Time.deltaTime;\n\n        if (huong > 0f && transform.position.y >= caoNhat)\n        {\n            huong = -1f;\n            conCho = thoiGianCho;\n        }\n        else if (huong < 0f && transform.position.y <= thapNhat)\n        {\n            huong = 1f;\n            conCho = thoiGianCho;\n        }\n    }\n}\n```\nĐiều kiện `huong > 0f &&` là phần quan trọng. Khi thang vừa vượt qua độ cao 4 và quay đầu, khung hình sau nó có thể vẫn còn cao hơn 4. Nếu chỉ so sánh độ cao, thang sẽ dừng chờ thêm lần nữa.",
-    "md": "Viết script `ThangMay` cho một khối hộp dẹt: đi từ độ cao 0.5 lên độ cao 4, **đứng chờ 2 giây**, đi xuống lại, chờ 2 giây, rồi lặp lại mãi. Tốc độ, độ cao và thời gian chờ chỉnh được trong Inspector."
+    "giai": "```csharp\nusing UnityEngine;\n\npublic class WalkerWander : MonoBehaviour\n{\n    public float tocDo = 1f;\n    public float trai = 3f;\n    public float phai = 8f;\n    public float thoiGianDung = 2f;\n\n    private float huong = 1f;\n    private float conCho = 0f;\n\n    void Update()\n    {\n        if (conCho > 0f)\n        {\n            conCho -= Time.deltaTime;\n            return;\n        }\n\n        transform.position += Vector3.right * huong * tocDo * Time.deltaTime;\n\n        if (huong > 0f && transform.position.x >= phai)\n        {\n            huong = -1f;\n            conCho = thoiGianDung;\n        }\n        else if (huong < 0f && transform.position.x <= trai)\n        {\n            huong = 1f;\n            conCho = thoiGianDung;\n        }\n    }\n}\n```\nMỗi lượt đi 5 giây, đứng 2 giây, nên cứ khoảng 14 giây Walker về lại chỗ cũ.\n\nĐiều kiện `huong > 0f &&` là phần quan trọng. Khi Walker vừa vượt qua mép và quay đầu, khung hình sau nó có thể vẫn còn ở ngoài mép. Nếu chỉ so sánh vị trí, nó sẽ đứng chờ thêm lần nữa.",
+    "md": "Theo GDD, ban ngày trên phố có vài Walker đi lang thang. Viết script `WalkerWander`: Walker đi từ `x = 3` tới `x = 8`, **đứng lại 2 giây**, quay đầu đi về, đứng 2 giây, rồi lặp lại mãi. Tốc độ 1, hai điểm và thời gian đứng chỉnh được trong Inspector.\n\nĐặt Walker này ở `x = 3` và nhớ gỡ `WalkerMove` ra, vì hai script cùng di chuyển một vật sẽ giành nhau."
    },
    {
     "id": "vn-hoi-thay",
     "ten": "Chuẩn bị câu hỏi cho buổi 3",
     "sao": 1,
     "goi_y": [],
-    "md": "Buổi 3 là \"Lập trình C# cơ bản trong Unity\". Ghi ít nhất 2 câu hỏi vào ô **Chỗ chưa hiểu** trên trang này để hỏi thầy."
+    "md": "Buổi 3 là \"Lập trình C# cơ bản trong Unity\". Ghi ít nhất 2 câu hỏi vào ô **Chỗ chưa hiểu** trên trang này để hỏi thầy, trong đó có một câu về chỗ bạn đang vướng trong game."
    }
   ]
  },
