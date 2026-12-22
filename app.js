@@ -258,13 +258,14 @@ function inline(s) {
 function cells(row) { return row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|')); }
 const CALLOUT = { note: 'Ghi nhớ', warn: 'Cẩn thận', key: 'Quan trọng' }; // khoi luon mo (khong gap)
 /* Khung keo so sanh ":::doi Chu thich" — cac dong truoc '---' la ben Sai, sau '---' la ben Dung.
-   Dong 'NHAN: Truoc | Sau' doi nhan; dong '@@...' chi dung khi chay thu; 'NGOAILE: ...' loi khi chay (exception); 'LOI: ...' (do, khong chay), 'VANG: ...' (canh bao vang), 'KQ: ...' (ket qua chay, nhieu dong KQ = nhieu dong in ra);
+   Dong 'NHAN: Truoc | Sau' doi nhan; 'NHANKQ: ...' doi nhan khung ket qua; dong '@@...' chi dung khi chay thu; 'NGOAILE: ...' loi khi chay (exception); 'LOI: ...' (do, khong chay), 'VANG: ...' (canh bao vang), 'KQ: ...' (ket qua chay, nhieu dong KQ = nhieu dong in ra);
    con lai la code C#, phan boc [[...]] (hoac ⟦...⟧ khi code co dau ngoac vuong) duoc gach do (ben Sai) hoac to xanh (ben Dung). */
 function doiHTML(lines, cap) {
-  let lab = ['Sai', 'Đúng']; const sides = [[], []]; let k = 0;
+  let lab = ['Sai', 'Đúng'], nhanKQ = 'Kết quả chạy'; const sides = [[], []]; let k = 0;
   for (const l of lines) { let m;
     if (l.trim() === '---') { k = 1; continue; }
     if ((m = l.match(/^NHAN:\s*(.*?)\s*\|\s*(.*)$/))) { lab = [m[1], m[2]]; continue; }
+    if ((m = l.match(/^NHANKQ:\s*(.*)$/))) { nhanKQ = m[1]; continue; }
     if (/^@@/.test(l)) continue; // dong chi de chay thu (tools/verify_doi.py), khong hien
     sides[k].push(l); }
   const codeLine = (l, cls) => l.split(/\[\[|\]\]|⟦|⟧/).map((seg, j) => j % 2 ? `<mark class="${cls}">${hl(seg, 'csharp')}</mark>` : hl(seg, 'csharp')).join('');
@@ -279,11 +280,22 @@ function doiHTML(lines, cap) {
       + `<pre class="doi-code"><code>${code.map(l => codeLine(l, cls)).join('\n')}</code></pre>`
       + loi.map(t => `<div class="doi-msg bad"><b>Rider báo lỗi</b><code>${esc(t)}</code><small>Chương trình không chạy được</small></div>`).join('')
       + vang.map(t => `<div class="doi-msg warn"><b>Rider cảnh báo (gạch vàng)</b><code>${esc(t)}</code></div>`).join('')
-      + (kq.length ? `<div class="doi-msg out"><b>Kết quả chạy</b><pre>${kq.map(esc).join('\n')}</pre></div>` : '')
+      + (kq.length ? `<div class="doi-msg out"><b>${esc(nhanKQ)}</b><pre>${kq.map(esc).join('\n')}</pre></div>` : '')
       + nl.map(t => `<div class="doi-msg bad"><b>Chương trình dừng giữa chừng (lỗi khi chạy)</b><code>${esc(t)}</code></div>`).join('')
       + `</div>`;
   };
-  return `<figure class="doi" style="--p:50%"><div class="doi-box">${side(sides[0], 0)}${side(sides[1], 1)}`
+  return sliderHTML(side(sides[0], 0) + side(sides[1], 1), lab, cap);
+}
+/* Khung keo so sanh canh game ":::canh Chu thich": hinh truoc, dong '---', hinh sau (SVG mot dong hoac link anh https). 'NHAN: Truoc | Sau' doi nhan. */
+function canhHTML(lines, cap) {
+  let lab = ['Trước', 'Sau']; const im = ['', '']; let k = 0;
+  for (const l of lines) { const m = l.match(/^NHAN:\s*(.*?)\s*\|\s*(.*)$/);
+    if (m) lab = [m[1], m[2]]; else if (l.trim() === '---') k = 1; else im[k] += l; }
+  const side = i => `<div class="doi-s canh-s doi-${i ? 'b' : 'a'}"><span class="doi-tag">${esc(lab[i])}</span>${/^https:/.test(im[i]) ? `<img src="${esc(im[i])}" alt="${esc(lab[i])}">` : im[i]}</div>`;
+  return sliderHTML(side(0) + side(1), lab, cap, ' canh');
+}
+function sliderHTML(sides, lab, cap, cls = '') {
+  return `<figure class="doi${cls}" style="--p:50%"><div class="doi-box">${sides}`
     + `<div class="doi-bar" aria-hidden="true"></div><span class="doi-knob" aria-hidden="true">&#8249;&#8250;</span>`
     + `<input type="range" class="doi-r" min="0" max="100" step="0.5" value="50" aria-label="Kéo sang trái để xem bản ${esc(lab[1])}, sang phải để xem bản ${esc(lab[0])}"></div>`
     + `<figcaption>${cap ? inline(cap) + ' · ' : ''}Kéo thanh giữa qua lại để so sánh</figcaption></figure>`;
@@ -296,6 +308,7 @@ function md(src) {
     if ((m = l.match(/^:::(\w+)\s*(.*)$/))) { const b = []; i++; while (i < L.length && L[i].trim() !== ':::') b.push(L[i++]); i++;
       if (m[1] === 'fig') { out.push(`<figure class="fig">${b.join('\n')}${m[2] ? `<figcaption>${inline(m[2])}</figcaption>` : ''}</figure>`); continue; } // hinh SVG viet san trong content
       if (m[1] === 'doi') { out.push(doiHTML(b, m[2])); continue; } // khung keo so sanh Sai / Dung
+      if (m[1] === 'canh') { out.push(canhHTML(b, m[2])); continue; } // khung keo so sanh canh game truoc / sau
       if (CALLOUT[m[1]]) { out.push(`<div class="call ${m[1]}"><b class="call-t">${inline(m[2] || CALLOUT[m[1]])}</b>${md(b.join('\n'))}</div>`); continue; }
       out.push(`<details class="${esc(m[1])}"><summary>${inline(m[2])}</summary><div>${md(b.join('\n'))}</div></details>`); continue; }
     if ((m = l.match(/^(#{2,3})\s+(.*)/))) { const h = m[1].length; out.push(`<h${h}>${inline(m[2])}</h${h}>`); i++; continue; }
@@ -501,12 +514,12 @@ function renderLesson(lid) {
 }
 // Muc luc cot phai: lay cac heading h2 cua bai, bam de cuon toi, to dam muc dang doc
 let tocObs = null;
-function buildToc(v) {
+function buildToc(v, sel = '.reader .md h2, .reader .gex > h2') {
   const toc = v.querySelector('#ls-toc'); if (!toc) return;
   tocObs?.disconnect();
-  const hs = [...v.querySelectorAll('.reader .md h2, .reader .gex > h2')];
+  const hs = [...v.querySelectorAll(sel)];
   if (!hs.length) { v.querySelector('#ls-tocbox').hidden = true; return; }
-  toc.innerHTML = hs.map((h, i) => `<button type="button">${esc(h.textContent)}</button>`).join('');
+  toc.innerHTML = hs.map((h, i) => `<button type="button"${h.tagName === 'H3' ? ' class="sub"' : ''}>${esc(h.textContent)}</button>`).join('');
   const btns = [...toc.children];
   btns.forEach((b, i) => b.onclick = () => hs[i].scrollIntoView({ behavior: 'smooth', block: 'start' }));
   const mark = () => { let cur = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = i; }); btns.forEach((b, j) => b.classList.toggle('on', j === cur)); };
@@ -1016,6 +1029,8 @@ function uState() {
 const uDate = (s, long) => parseD(s).toLocaleDateString('vi-VN', long ? { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' } : { weekday: 'short', day: '2-digit', month: '2-digit' });
 const uMoc = (L, b) => b.moc ? `<span class="chip moc${b.moc === 'bao-ve-du-an' ? ' bv' : ''}">${esc(MOC_UNITY[b.moc] || L.moc?.[b.moc] || b.moc)}</span>` : '';
 const uJoin = u => u.L.meet_url ? `<a class="btn small ${u.hot ? '' : 'ghost mo'}" href="${esc(u.L.meet_url)}" target="_blank" rel="noopener" title="${u.hot ? 'Vào Google Meet của lớp' : 'Nút sáng lên từ ' + esc(u.L.gio_vao_lop || '19:15') + ' đến ' + esc(u.L.gio_ket_thuc) + ' ngày có lớp'}">Vào lớp</a>` : '';
+const uTen = b => b.ten || b.ten_bai; // ten co dau de hien; ten_bai khong dau dung cho lich va tin nhan
+const uSoan = b => !!D.unity?.[uId(b.buoi)]?.soan;
 const uNotiOn = () => localStorage.getItem('unityNotify') === '1' && 'Notification' in window && Notification.permission === 'granted';
 const uNotiBtn = () => !('Notification' in window) ? '' : uNotiOn() ? `<button class="btn small ghost" data-unoti-off>Tắt nhắc lớp</button>`
   : `<button class="btn small ghost" data-unoti title="Thông báo trên máy lúc 19:15 ngày có lớp, khi tab dashboard đang mở">Bật nhắc lớp</button>`;
@@ -1041,7 +1056,7 @@ function unityCard() {
   const when = !next ? '' : next.ngay === v.d ? (u.phase === 'dang' ? 'Đang học' : 'Tối nay') : next.ngay === addDays(v.d, 1) ? 'Ngày mai' : '';
   el.classList.toggle('on', !!next && next.ngay === v.d);
   el.innerHTML = `<span class="lbl">Lớp Unity · buổi kế tiếp</span>
-    ${next ? `<b class="t">Buổi ${next.buoi}: ${esc(next.ten_bai)}</b><span class="s">${when ? esc(when) + ' · ' : ''}${esc(uDate(next.ngay))} · ${esc(L.gio_bat_dau)}–${esc(L.gio_ket_thuc)}</span>${next.moc ? `<div style="margin-top:6px">${uMoc(L, next)}</div>` : ''}`
+    ${next ? `<b class="t"><a href="#unity-${next.buoi}">Buổi ${next.buoi}: ${esc(uTen(next))}</a></b><span class="s">${when ? esc(when) + ' · ' : ''}${esc(uDate(next.ngay))} · ${esc(L.gio_bat_dau)}–${esc(L.gio_ket_thuc)}</span>${next.moc ? `<div style="margin-top:6px">${uMoc(L, next)}</div>` : ''}`
       : `<b class="t">Đã học xong khóa</b><span class="s">${esc(L.khoa)}</span>`}
     <div class="bar"><i style="width:${Math.round(passed / tot * 100)}%"></i></div>
     <div class="row2"><span><b style="color:var(--ink)">${passed}/${tot}</b> buổi đã qua</span><a href="#unity">Xem lịch →</a></div>
@@ -1080,7 +1095,7 @@ function renderUnity() {
   const row = b => {
     const isNow = b.ngay === u.v.d;
     const cls = isNow ? 'now' : over(b) ? 'past' : next && b.buoi === next.buoi ? 'ketiep' : '';
-    return `<tr class="${cls}"><td class="n">${pad(b.buoi)}</td><td class="d">${esc(uDate(b.ngay))}</td><td>${esc(b.ten_bai)} ${uMoc(L, b)}${isNow ? ' <span class="chip ok">Hôm nay</span>' : ''}</td></tr>`;
+    return `<tr class="${cls}"><td class="n">${pad(b.buoi)}</td><td class="d">${esc(uDate(b.ngay))}</td><td><a href="#unity-${b.buoi}">${esc(uTen(b))}</a> ${uSoan(b) ? '<span class="chip ok">Có bài học</span> ' : ''}${uMoc(L, b)}${isNow ? ' <span class="chip ok">Hôm nay</span>' : ''}</td></tr>`;
   };
   const brkRow = brk ? `<tr class="brk"><td colspan="3">Nghỉ từ ${esc(uDate(brk.tu))} đến ${esc(uDate(brk.den))}, học lại ${esc(uDate(brk.hoc_lai))}</td></tr>` : '';
   const tbl = p => { const bs = L.buoi.filter(b => b.phan === p); let h = '';
@@ -1088,11 +1103,61 @@ function renderUnity() {
     const dn = bs.filter(over).length;
     return `<div class="uphan"><h2>Phần ${p} <span>Buổi ${bs[0].buoi}–${bs[bs.length - 1].buoi} · ${dn}/${bs.length} buổi đã qua</span></h2><div class="scroll"><table class="utbl"><thead><tr><th>Buổi</th><th>Ngày</th><th>Nội dung</th></tr></thead><tbody>${h}</tbody></table></div></div>`; };
   const info = [['Lớp', L.lop], ['Giờ học', `${(L.thu_hoc || []).map(d => 'Thứ ' + (d + 1)).join(', ')} · ${L.gio_bat_dau}–${L.gio_ket_thuc}`], ['Hình thức', L.hinh_thuc], ['Giảng viên', L.giang_vien], ['Dự án cuối khóa', L.du_an_cuoi_khoa], ['Đã qua', `${passed}/${tot} buổi`]];
-  v.innerHTML = `<div class="pagehead"><div><h1>Lịch Unity</h1><p class="muted">${esc(L.to_chuc)} · ${esc(L.khoa)} · ${esc(uDate(L.tu_ngay))} – ${esc(uDate(L.den_ngay))}</p></div><div class="row" style="gap:8px">${uNotiBtn()}${uJoin(u)}</div></div>
+  v.innerHTML = `<div class="pagehead"><div><h1>Lớp Unity</h1><p class="muted">${esc(L.to_chuc)} · ${esc(L.khoa)} · ${esc(uDate(L.tu_ngay))} – ${esc(uDate(L.den_ngay))}</p></div><div class="row" style="gap:8px">${uNotiBtn()}${uJoin(u)}</div></div>
   <div class="uinfo">${info.map(([a, b]) => `<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
-  ${next ? `<div class="notice" style="margin-top:12px">Buổi kế tiếp: <b>buổi ${next.buoi} · ${esc(next.ten_bai)}</b>, ${esc(uDate(next.ngay, true))} lúc ${esc(L.gio_bat_dau)}.</div>` : ''}
+  ${next ? `<div class="notice" style="margin-top:12px">Buổi kế tiếp: <b>buổi ${next.buoi} · ${esc(uTen(next))}</b>, ${esc(uDate(next.ngay, true))} lúc ${esc(L.gio_bat_dau)}. <a href="#unity-${next.buoi}">Mở bài học →</a></div>` : ''}
   <p class="muted" style="font-size:14px;margin:8px 0 0">${brk ? `Tuần nghỉ: ${esc(uDate(brk.tu))} – ${esc(uDate(brk.den))}, học lại ${esc(uDate(brk.hoc_lai))}. ` : ''}Ngày có lớp, kế hoạch C# chỉ xếp tối đa ${KeHoach.TOI_DA_NGAY_LOP} việc ôn tập, không học bài mới. Nút "Vào lớp" sáng lên từ ${esc(L.gio_vao_lop || '19:15')} đến ${esc(L.gio_ket_thuc)} ngày có lớp (giờ Việt Nam).</p>
   ${parts.map(tbl).join('')}`;
+}
+/* ---------- Trang bai hoc Unity (#unity-N, data/unity-lessons.json tu tools/build_unity.py) ----------
+   Tien do nam trong S.lt.uNN: done {ma buoc/bai: ngay}, note (ghi chu), ask (cho chua hieu). Khong bam gio hoc. */
+const UL = { n: 0, tab: 'bai' };
+const uId = n => 'u' + pad(n);
+const UTABS = [['bai', 'Bài học'], ['note', 'Ghi chú'], ['video', 'Video buổi học'], ['nha', 'Bài về nhà']];
+const uCheck = (o, id) => `<label class="uchk"><input type="checkbox" data-udone="${esc(id)}"${o.done?.[id] ? ' checked' : ''}> Xong</label>`;
+const uStep = (o, x, i) => `<div class="ustep${o.done?.[x.id] ? ' done' : ''}"><div class="ustep-h"><span class="n" aria-hidden="true">${i + 1}</span><h3>${inline(x.ten)}</h3>${uCheck(o, x.id)}</div><div class="md">${md(x.md)}</div></div>`;
+const uTask = (o, x, i) => `<div class="ustep${o.done?.[x.id] ? ' done' : ''}"><div class="ustep-h"><span class="n" aria-hidden="true">${i + 1}</span><h3>${inline(x.ten)} <small title="Độ khó">${stars(x.sao)}</small></h3>${uCheck(o, x.id)}</div><div class="md">${md(x.md)}${x.goi_y.map((g, j) => `<details><summary>Gợi ý ${x.goi_y.length > 1 ? j + 1 : ''}</summary><div>${md(g)}</div></details>`).join('')}${x.giai ? `<details><summary>Bài giải</summary><div>${md(x.giai)}</div></details>` : ''}</div></div>`;
+function uProgress() {
+  const l = D.unity[uId(UL.n)] || {}, done = S.lt[uId(UL.n)]?.done || {}, el = $('#u-prog'); if (!el) return;
+  const all = [...(l.buoc || []), ...(l.tu_lam || []), ...(l.ve_nha || [])], k = all.filter(x => done[x.id]).length;
+  el.innerHTML = `<div class="lmini" style="margin-top:0"><span>Bước và bài đã xong</span><b>${k}/${all.length}</b></div><div class="bar"><i style="width:${all.length ? Math.round(k / all.length * 100) : 0}%"></i></div>`;
+}
+function renderULesson(n) {
+  const v = $('#v-ulesson'), L = D.lichUnity, b = L?.buoi.find(x => x.buoi === n);
+  if (!b) { v.innerHTML = '<p>Không tìm thấy buổi học này.</p><p><a href="#unity">← Lớp Unity</a></p>'; return; }
+  if (UL.n !== n) { UL.n = n; UL.tab = 'bai'; }
+  const l = D.unity[uId(n)] || {}, o = S.lt[uId(n)] || {}, u = uState(), qua = b.ngay < u.v.d || (b.ngay === u.v.d && u.v.m >= u.kt);
+  const prev = L.buoi.find(x => x.buoi === n - 1), next = L.buoi.find(x => x.buoi === n + 1);
+  const sec = (id, t, body, cls = '') => body ? `<section class="usec ${cls}"><h2 id="${id}">${t}</h2>${body}</section>` : '';
+  const cho = (t, s) => `<div class="novid"><b>${t}</b><span>${s}</span></div>`;
+  let main;
+  if (UL.tab === 'note') main = `<label class="f" for="u-note" style="margin-top:0">Ghi chú của bạn cho buổi ${n}</label><textarea class="in" id="u-note" data-unote="note" style="min-height:320px" placeholder="Ghi lại điều thầy nhấn mạnh, tên cửa sổ, phím tắt, chỗ cần xem lại...">${esc(o.note || '')}</textarea><p class="muted" style="font-size:13.5px">Tự lưu khi gõ và tự đồng bộ sang máy khác.</p>`;
+  else if (UL.tab === 'video') main = l.video ? videoHTML(l.video) : cho('Chưa có video buổi này', 'Khi có video buổi học, video và các mốc thời gian sẽ hiện ở đây.');
+  else if (UL.tab === 'nha') main = l.ve_nha?.length ? `<p class="muted" style="margin-top:0">Bài luyện thêm của dashboard, không phải bài thầy giao. Tự làm trong Unity trước, rồi mới mở gợi ý và bài giải để đối chiếu.</p>${l.ve_nha.map((x, i) => uTask(o, x, i)).join('')}` : cho('Chưa có bài về nhà', 'Bài về nhà sẽ được soạn cùng nội dung bài học.');
+  else if (!l.soan) main = cho('Nội dung buổi này sẽ được soạn sau', `Bài học được soạn dần theo lịch lớp. Trong lúc chờ, bạn vẫn ghi chú được${l.on?.length ? ' và ôn trước các bài C# liên quan' : ''}.`);
+  else main = `${l.nguon ? `<div class="notice">${inline(l.nguon)}</div>` : ''}
+    ${sec('u-hieu', 'Hiểu ý chính', `<div class="md">${md(l.hieu)}</div>`, 'u-hieu')}
+    ${sec('u-lam', 'Làm theo trong Unity', l.buoc?.length && `<p class="muted">Làm lần lượt từng bước, xong bước nào đánh dấu bước đó.</p>${l.buoc.map((x, i) => uStep(o, x, i)).join('')}`)}
+    ${sec('u-code', 'Code mẫu', l.code && `<div class="md">${md(l.code)}</div>`)}
+    ${sec('u-tulam', 'Tự làm', l.tu_lam?.length && `<p class="muted">Trang không chấm được thao tác trong Unity. Bạn tự làm, tự đối chiếu với bài giải rồi đánh dấu.</p>${l.tu_lam.map((x, i) => uTask(o, x, i)).join('')}`)}
+    ${sec('u-loi', 'Lỗi hay gặp', l.loi && `<div class="md">${md(l.loi)}</div>`)}
+    ${sec('u-kt', 'Tự kiểm tra', l.kiem_tra && `<div class="md">${md(l.kiem_tra)}</div>`)}`;
+  const loi = [...(l.loi || '').matchAll(/^### (.*)$/gm)].map(m => m[1]);
+  const side = `${l.soan ? '<div class="lcard" id="u-prog"></div>' : ''}
+    ${l.on?.length ? `<div class="lcard"><h3>C# cần ôn</h3><ul class="lvl">${l.on.map(id => `<li><a href="#lesson-${id}"><span class="dot${lessonDone(id) ? ' ok' : ''}" aria-hidden="true">${lessonDone(id) ? '✓' : ''}</span>${esc(LS[id]?.title || id)}</a></li>`).join('')}</ul></div>` : ''}
+    ${loi.length ? `<div class="lcard"><h3>Lỗi hay gặp</h3><div class="toc" id="u-loilist">${loi.map((t, i) => `<button type="button" data-uloi="${i}">${esc(t.replace(/`/g, ''))}</button>`).join('')}</div></div>` : ''}
+    <div class="lcard"><h3><label for="u-ask">Chỗ chưa hiểu</label></h3><textarea class="in" id="u-ask" data-unote="ask" placeholder="Ghi câu hỏi để hỏi thầy hoặc tra lại sau">${esc(o.ask || '')}</textarea></div>
+    ${l.soan && UL.tab === 'bai' ? '<div class="lcard utoc" id="ls-tocbox"><h3>Trong bài này</h3><nav class="toc" id="ls-toc"></nav></div>' : ''}`;
+  v.innerHTML = `<a class="crumb" href="#unity">← Lớp Unity · 36 buổi</a>
+  <div class="uhead"><div class="row" style="gap:8px"><span class="chip key">Phần ${b.phan}</span><span class="chip">Buổi ${n}/${L.so_buoi}</span><span class="chip">${esc(uDate(b.ngay, true))} · ${esc(L.gio_bat_dau)}–${esc(L.gio_ket_thuc)}</span>${uMoc(L, b)}<span class="chip${qua ? ' ok' : ''}">${b.ngay === u.v.d && !qua ? 'Hôm nay' : qua ? 'Đã học trên lớp' : 'Chưa học'}</span></div>
+  <h1>${esc(uTen(b))}</h1>${l.tomtat ? `<p class="muted">${inline(l.tomtat)}</p>` : ''}</div>
+  <div class="utabs" role="tablist" aria-label="Nội dung buổi học">${UTABS.map(([k, t]) => `<button type="button" role="tab" aria-selected="${UL.tab === k}" data-utab="${k}">${t}</button>`).join('')}</div>
+  <div class="ugrid"><div class="umain" role="tabpanel">${main}
+    <div class="lnav" style="margin-top:32px">${prev ? `<a class="btn small ghost" href="#unity-${n - 1}">← Buổi ${n - 1}</a>` : '<span></span>'}${next ? `<a class="btn small ghost" href="#unity-${n + 1}">Buổi ${n + 1} →</a>` : ''}</div></div>
+  <aside class="uside" aria-label="Thông tin thêm của buổi học">${side}</aside></div>`;
+  uProgress();
+  buildToc(v, '.umain .usec > h2, .umain .u-hieu .md > h3');
+  $$('[data-uloi]', v).forEach(x => x.onclick = () => { if (UL.tab !== 'bai') { UL.tab = 'bai'; renderULesson(n); } $$('#u-loi + .md > h3', v)[+x.dataset.uloi]?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 function renderWrong() { // so lan bam So/So lai ma ket qua sai (khong tinh o trong, khong tinh so lai cung output). Khong tru diem.
   const box = $('#wrong-log'); if (!box) return;
@@ -1181,7 +1246,7 @@ function checkReminder() {
 }
 
 /* ---------- Dieu huong ---------- */
-const VIEWS = ['today', 'learn', 'homework', 'stats', 'errlog', 'unity', 'settings', 'lesson', 'ex', 'test'];
+const VIEWS = ['today', 'learn', 'homework', 'stats', 'errlog', 'unity', 'ulesson', 'settings', 'lesson', 'ex', 'test'];
 function route() {
   stopTimer();
   const h = (location.hash || '#today').slice(1);
@@ -1189,10 +1254,11 @@ function route() {
   if (VIEWS.includes(h)) view = h;
   else if (h.startsWith('lesson-')) view = 'lesson';
   else if (h.startsWith('ex-')) view = 'ex';
+  else if (/^unity-\d+$/.test(h)) view = 'ulesson';
   for (const v of VIEWS) $('#v-' + v).hidden = v !== view;
   if (view !== 'ex') { const vh = $('#ex-vhost'); if (vh) { vh.innerHTML = ''; delete vh.dataset.key; } } // dung video khi roi trang lam bai
   $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
-  const navKey = view === 'lesson' ? 'learn' : view === 'ex' ? (EX[idFromHash(h)]?.part === 'guided' ? 'learn' : isDrill(EX[idFromHash(h)]) ? 'today' : 'homework') : view === 'test' ? 'today' : view;
+  const navKey = view === 'ulesson' ? 'unity' : view === 'lesson' ? 'learn' : view === 'ex' ? (EX[idFromHash(h)]?.part === 'guided' ? 'learn' : isDrill(EX[idFromHash(h)]) ? 'today' : 'homework') : view === 'test' ? 'today' : view;
   const nv = $(`[data-nav="${navKey}"]`); if (nv) nv.setAttribute('aria-current', 'page');
   if (view === 'today') renderToday();
   if (view === 'learn') renderLearn();
@@ -1200,6 +1266,7 @@ function route() {
   if (view === 'stats') renderStats();
   if (view === 'errlog') renderErrLog();
   if (view === 'unity') renderUnity();
+  if (view === 'ulesson') renderULesson(Number(h.slice(6)));
   if (view === 'settings') { $('#settings-form').innerHTML = settingsHTML(); renderSync(); }
   if (view === 'lesson') { curLesson = h.slice(7); renderLesson(curLesson); }
   if (view === 'ex') openEx(idFromHash(h));
@@ -1270,6 +1337,7 @@ document.addEventListener('click', async ev => {
   const b = ev.target.closest('button, [data-level]'); if (!b) return;
   const d = b.dataset;
   if ('ubClose' in d) { localStorage.setItem('unityBannerOff', vnNow().d); return unityBanner(); }
+  if (d.utab) { UL.tab = d.utab; return renderULesson(UL.n); }
   if ('unoti' in d) return unityNotiToggle(true);
   if ('unotiOff' in d) return unityNotiToggle(false);
   if ('copy' in d) { const code = b.parentElement.querySelector('code'); return copyText(code.textContent, 'Đã sao chép đoạn code'); }
@@ -1363,6 +1431,7 @@ document.addEventListener('input', ev => {
   if (W && W.cmp && !W.cmpStale && (t.id === 'out' || t.id === 'code')) { W.cmpStale = true; const c = $('#cmp'); if (c) c.innerHTML = cmpHTML(W.cmp, true); const f = $('[data-finish]'); const st = exS(W.id); if (f && !(W.review ? W.ran : st.ran)) f.disabled = true; }
   if (W && t.dataset.note) { const st = exS(W.id); (st.note ||= {})[t.dataset.note] = t.value; save(); }
   if (t.dataset.tcode) { const a = testStatus().attempt; a.codeText[t.dataset.tcode] = t.value; save(); }
+  if (t.dataset.unote) { ltS(uId(UL.n))[t.dataset.unote] = t.value; syncTrack(); persist(); } // luu ngay tren may; len kho chung khi roi o (su kien change)
   if (t.id === 'set-name') { S.settings.name = t.value; save(); }
   if (t.classList.contains('doi-r')) { const f = t.closest('.doi'), v = +t.value, e = v <= 3 ? 'l' : v >= 97 ? 'r' : '';
     f.style.setProperty('--p', v + '%'); f.dataset.edge = e; f.querySelector('.doi-knob').textContent = e === 'l' ? '\u203a' : e === 'r' ? '\u2039' : '\u2039\u203a'; }
@@ -1377,6 +1446,8 @@ document.addEventListener('paste', ev => {
 });
 document.addEventListener('change', async ev => {
   const t = ev.target;
+  if (t.dataset.unote) return save();
+  if (t.dataset.udone) { const o = ltS(uId(UL.n)), m = (o.done ||= {}); if (t.checked) m[t.dataset.udone] = today(); else delete m[t.dataset.udone]; save(); t.closest('.ustep').classList.toggle('done', t.checked); return uProgress(); }
   if (t.id === 'el-date') { EL.d = t.value || today(); return renderErrLog(); }
   if (t.id === 'el-ex') { EL.id = t.value; return renderErrLog(); }
   if (t.id === 'el-k') { EL.k = t.value; return renderErrLog(); }
@@ -1541,7 +1612,7 @@ async function syncNow(o = {}) {
   try {
     const changed = await run;
     syncKeep();
-    if (changed) { if (!W) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
+    if (changed) { if (!W && !document.activeElement?.closest('#v-ulesson textarea')) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
     else if (o.ui) toast('Đã đồng bộ');
     return changed;
   } catch (e) {
@@ -1601,9 +1672,10 @@ async function boot() {
   } catch (e) {
     $('#v-today').innerHTML = '<div class="notice warn">Không tải được dữ liệu bài học (data/lessons.json). Nếu bạn mở file trực tiếp trên máy, hãy chạy qua một web server hoặc mở bản đã deploy.</div>'; return;
   }
-  const [kh, br, lu] = await Promise.all(['data/ke-hoach.json', 'data/bai-rieng.json', 'data/lich-unity.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
+  const [kh, br, lu, ul] = await Promise.all(['data/ke-hoach.json', 'data/bai-rieng.json', 'data/lich-unity.json', 'data/unity-lessons.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
   if (kh?.plans) K = kh;
   D.lichUnity = lu?.buoi ? lu : null;
+  D.unity = ul || {};
   D.custom = br?.exercises || [];
   for (const L of D.levels) LV[L.n] = L;
   for (const l of D.lessons) LS[l.id] = l;
