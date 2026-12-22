@@ -357,6 +357,8 @@ const idFromHash = h => h.replace(/^ex-/, '').replace(/-/g, '.');
 
 /* ---------- Thanh tren ---------- */
 function renderMeta() {
+  const u = uState();
+  if (u) { $('#m-ubuoi').textContent = `${u.passed}/${u.tot}`; $('#m-ugio').innerHTML = `Đã học <b>${uPhut(u.L.buoi.reduce((a, b) => a + uSec(uId(b.buoi)), 0))}</b>`; }
   $('#m-streak').textContent = streakInfo().cur;
   const xp = totalXP(); $('#m-xp').textContent = xp.toLocaleString('vi-VN'); $('#m-rank').textContent = rankOf(xp);
 }
@@ -1163,7 +1165,7 @@ function renderULesson(n, go) {
   $$('[data-uloi]', v).forEach(x => x.onclick = () => { if (UL.tab !== 'bai') { UL.tab = 'bai'; renderULesson(n); } $$('#u-loi + .md > h3', v)[+x.dataset.uloi]?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   if (go) requestAnimationFrame(() => $(`[data-udone="${uId(n)}:${go}"]`, v)?.closest('.ustep').scrollIntoView({ block: 'start' }));
 }
-/* ---------- Cac trang rieng cua khoa Unity (menu ngang, #u-...) ---------- */
+/* ---------- Cac trang rieng cua khoa Unity (#u-..., cung bo cuc voi cac trang C#) ---------- */
 const uItems = l => l?.soan ? [{ id: 'doc', ten: 'Đọc phần Hiểu ý chính', loai: 'Đọc' }, ...['buoc', 'tu_lam', 've_nha'].flatMap((k, i) => (l[k] || []).map(x => ({ id: x.id, ten: x.ten, loai: ['Làm theo', 'Tự làm', 'Về nhà'][i] })))] : [];
 const uSec = uid => Object.values(S.lt[uid]?.tg || {}).reduce((a, b) => a + b, 0);
 const uXong = (b, l = D.unity[uId(b.buoi)]) => { const m = S.lt[uId(b.buoi)]?.done || {}, all = uItems(l); return { all: all.length, k: all.filter(x => m[x.id]).length, con: all.filter(x => !m[x.id]) }; };
@@ -1175,8 +1177,9 @@ const uPhut = s => s >= 3600 ? fmtLong(s) : `${Math.floor(s / 60)} phút`;
 const DNGAY = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 const uTuan = () => { const dow = (new Date().getDay() + 6) % 7; return DNGAY.map((_, i) => addDays(today(), i - dow)); };
 function uBieuDo(days) {
-  const m = days.map(d => Math.floor(uNgay(d).sec / 60)), mx = Math.max(30, ...m);
-  return `<div class="bars" role="img" aria-label="Số phút học Unity mỗi ngày: ${m.map((x, i) => DNGAY[i] + ' ' + x).join(', ')}">${m.map((x, i) => `<div class="${days[i] === today() ? 'now' : ''}" title="${uDate(days[i])}: ${x} phút"><span>${x || '&nbsp;'}</span><span class="tr"><i style="height:${Math.round(x / mx * 100)}%"></i></span><span>${DNGAY[i]}</span></div>`).join('')}</div>`;
+  const n = days.map(uNgay), m = n.map(x => Math.floor(x.sec / 60)), mx = Math.max(30, ...m);
+  return `<div class="wkchart"><div class="bars" role="img" aria-label="Số phút học Unity mỗi ngày: ${m.map((x, i) => DNGAY[i] + ' ' + x).join(', ')}">${m.map((x, i) => `<div class="${days[i] === today() ? 'now' : ''}" title="${uDate(days[i])}: ${x} phút"><span class="tr"><i style="height:${Math.round(x / mx * 100)}%"></i></span><span>${DNGAY[i]}</span></div>`).join('')}</div>
+    <div class="wkst"><div><span>Học trong tuần</span><b>${uPhut(n.reduce((a, x) => a + x.sec, 0))}</b></div><div><span>Việc đã xong</span><b>${n.reduce((a, x) => a + x.viec, 0)}</b></div><div><span>Ngày có học</span><b>${n.filter(x => x.sec >= 60 || x.viec).length}/7</b></div></div></div>`;
 }
 /* Viec nen lam: truoc het la doc bai cua buoi sap hoc, roi viec con do cua cac buoi da hoc (moi nhat truoc), cuoi cung la lam truoc buoi sau. */
 function uViec(u) {
@@ -1187,53 +1190,75 @@ function uViec(u) {
   if (kn && kn.con[0] && kn.con[0].id !== 'doc') them(nx, kn.con[0], kn.con.length);
   return out.slice(0, 4);
 }
+function uItem({ b, x, con }, dn) {
+  return `<a class="item${dn ? ' done' : ''}" href="#unity-${b.buoi}-${x.id}"><span class="tag">B${pad(b.buoi)}</span><span><span class="t">${inline(x.ten)}</span><br><span class="s">${esc(x.loai)} · ${esc(uTen(b))}</span></span><span class="chip${dn ? ' ok' : ''}">${dn ? 'Xong' : con > 1 ? `Còn ${con} việc` : 'Chưa làm'}</span></a>`;
+}
 function uHomNay() {
   const v = $('#v-upage'), u = uState(); if (!u) { v.innerHTML = uHead('Hôm nay', 'Không tải được lịch lớp.'); return; }
   const { L, next: nx } = u, phut = nx ? daysBetween(u.v.d, nx.ngay) * 1440 + u.bd - u.v.m : 0;
-  const cd = phut >= 1440 ? [[Math.floor(phut / 1440), 'ngày'], [Math.floor(phut % 1440 / 60), 'giờ']] : [[Math.floor(phut / 60), 'giờ'], [phut % 60, 'phút']];
-  const on = (D.unity[uId(nx?.buoi)]?.on || []), onDone = on.filter(lessonDone).length;
-  const hero = !nx ? `<div class="uhero"><div><span class="lbl">Đã học hết 36 buổi</span><h2>${esc(L.khoa)}</h2></div></div>` : `<div class="uhero"><div>
-    <span class="lbl">${u.phase === 'dang' ? 'Đang trong giờ học' : nx.ngay === u.v.d ? 'Tối nay có lớp' : nx.ngay === addDays(u.v.d, 1) ? 'Ngày mai có lớp' : 'Buổi kế tiếp'} · Buổi ${nx.buoi}/${L.so_buoi}</span><h2>${esc(uTen(nx))}</h2>
-    <p>${esc(uDate(nx.ngay, true))}, ${esc(L.gio_bat_dau)}–${esc(L.gio_ket_thuc)}${on.length ? `. Đã học ${onDone}/${on.length} bài C# cần ôn` : ''}.</p>
-    <div class="row"><a class="btn" href="#unity-${nx.buoi}">${uSoan(nx) ? 'Mở bài học' : 'Mở trang buổi này'}</a>${L.meet_url ? `<a class="btn ghost" href="${esc(L.meet_url)}" target="_blank" rel="noopener">Vào lớp</a>` : ''}</div></div>
-    ${phut > 0 ? `<div class="ucd" role="timer" aria-label="Thời gian còn lại tới buổi học">${cd.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>` : ''}</div>`;
+  const con = phut >= 1440 ? `${Math.floor(phut / 1440)} ngày ${Math.floor(phut % 1440 / 60)} giờ` : `${Math.floor(phut / 60)} giờ ${pad(phut % 60)} phút`;
+  const on = D.unity[uId(nx?.buoi)]?.on || [], khi = !nx ? '' : nx.ngay === u.v.d ? (u.phase === 'dang' ? 'Đang học' : 'Tối nay') : nx.ngay === addDays(u.v.d, 1) ? 'Ngày mai' : '';
   const viec = uViec(u), days = uTuan(), nay = uNgay(today()), hoi = L.buoi.filter(b => S.lt[uId(b.buoi)]?.ask?.trim());
   const xongNay = L.buoi.flatMap(b => uItems(D.unity[uId(b.buoi)]).filter(x => S.lt[uId(b.buoi)]?.done?.[x.id] === today()).map(x => ({ b, x })));
   const tong = L.buoi.map(b => uXong(b)), k = tong.reduce((a, x) => a + x.k, 0), all = tong.reduce((a, x) => a + x.all, 0);
-  const item = ({ b, x, con }, dn) => `<a class="item${dn ? ' done' : ''}" href="#unity-${b.buoi}-${x.id}"><span class="tag">B${pad(b.buoi)}</span><span><span class="t">${esc(x.ten)}</span><br><span class="s">${esc(x.loai)} · ${esc(uTen(b))}</span></span><span class="chip${dn ? ' ok' : ''}">${dn ? 'Xong' : con > 1 ? `Còn ${con} việc` : 'Chưa làm'}</span></a>`;
-  v.innerHTML = uHead(`Chào ${esc(S.settings.name?.trim() || 'bạn')}`, esc(new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/^./, c => c.toUpperCase()))) + hero
-    + uKpis([[`${u.passed}/${u.tot}`, 'Buổi đã qua'], [`${k}/${all}`, 'Bước và bài đã xong'], [uPhut(nay.sec), 'Học hôm nay'], [hoi.length, 'Buổi có câu hỏi chưa giải đáp']])
-    + `<div class="u2"><div><div class="card"><h2>Việc nên làm</h2><div class="list">${viec.map(x => item(x)).join('') || '<p class="muted" style="margin:0">Bạn đã làm hết phần đã soạn. Nội dung buổi sau sẽ được thêm dần.</p>'}</div></div>
-      ${xongNay.length ? `<div class="card"><h2>Đã xong hôm nay</h2><div class="list">${xongNay.map(x => item(x, true)).join('')}</div></div>` : ''}</div>
-    <div><div class="card"><h2>Tuần này</h2><div class="uweek">${days.map((d, i) => { const lop = L.buoi.find(b => b.ngay === d); return `<div class="${lop ? 'lop' : ''}${d === today() ? ' nay' : ''}" title="${lop ? 'Có lớp: buổi ' + lop.buoi : 'Không có lớp'}">${DNGAY[i]}<b>${+d.slice(8)}</b>${lop ? 'Lớp' : '&nbsp;'}</div>`; }).join('')}</div><h3 style="font-size:14px;margin:18px 0 8px;color:var(--muted)">Số phút học mỗi ngày</h3>${uBieuDo(days)}</div>
-      <div class="card"><h2>Câu hỏi để hỏi thầy</h2>${hoi.length ? hoi.map(b => `<div class="uerr" style="padding:8px 0"><a href="#unity-${b.buoi}">Buổi ${b.buoi}</a><p class="unote">${esc(S.lt[uId(b.buoi)].ask.trim())}</p></div>`).join('') : '<p class="muted" style="margin:0">Chưa có câu hỏi nào. Ghi ở ô "Chỗ chưa hiểu" trong trang từng buổi.</p>'}</div></div></div>`;
+  const vn = viec[0], gb = vn?.b || nx || L.buoi[L.buoi.length - 1], gx = uXong(gb), pc = gx.all ? Math.round(gx.k / gx.all * 100) : 0, arc = 219.9, d = new Date();
+  const ic = '<span class="nx-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>';
+  v.innerHTML = uHead(`Chào ${esc(S.settings.name?.trim() || 'bạn')}`, esc(d.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/^./, c => c.toUpperCase()))) + `<div class="dash u-hn">
+    <div class="dash-main">
+      <h2 class="h">Tổng quan</h2>
+      ${uKpis([[uPhut(nay.sec), 'Học hôm nay'], [`${k}/${all}`, 'Bước và bài đã xong'], [`${u.passed}/${u.tot}`, 'Buổi đã qua'], [hoi.length, 'Buổi còn câu hỏi']])}
+      <div class="dash-row">
+        <div class="card"><div class="card-h"><h2>Số phút học trong tuần</h2><span class="chip">Tuần này</span></div>${uBieuDo(days)}</div>
+        <div class="card gcard"><h2>Tiến độ buổi ${gb.buoi}</h2><span class="s">${esc(uTen(gb))}</span><svg viewBox="0 0 180 120" role="img" aria-label="Buổi ${gb.buoi} hoàn thành ${pc}%"><path d="M20 105 A70 70 0 0 1 160 105" fill="none" stroke="var(--plane2)" stroke-width="14" stroke-linecap="round"/><path d="M20 105 A70 70 0 0 1 160 105" fill="none" stroke="var(--c-teal)" stroke-width="14" stroke-linecap="round" stroke-opacity="${pc ? 1 : 0}" stroke-dasharray="${(arc * pc / 100).toFixed(1)} ${arc}"/><text x="90" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="var(--ink)">${pc}%</text></svg><b>${gx.all ? `Đã xong ${gx.k}/${gx.all} việc của buổi này` : 'Chưa soạn nội dung buổi này'}</b></div>
+      </div>
+      <div class="next">${ic}${vn ? `<div><span class="lbl">${k ? 'Việc tiếp theo' : 'Bắt đầu từ đây'}</span><b>${inline(vn.x.ten)}</b><span class="sub">Buổi ${vn.b.buoi} · ${esc(vn.x.loai)} · ${esc(uTen(vn.b))}</span></div><a class="btn" href="#unity-${vn.b.buoi}-${vn.x.id}">${k ? 'Tiếp tục' : 'Bắt đầu học'}</a>` : '<div><span class="lbl">Hôm nay</span><b>Đã làm hết phần đã soạn</b><span class="sub">Nội dung buổi sau sẽ được thêm dần theo lịch lớp.</span></div>'}</div>
+      <div><h2 class="h" style="margin-bottom:12px">Việc nên làm</h2><div class="list">${viec.map(x => uItem(x)).join('') || '<p class="muted" style="margin:0">Không còn việc nào.</p>'}</div></div>
+      ${xongNay.length ? `<div><h2 class="h" style="margin-bottom:12px">Đã xong hôm nay</h2><div class="list">${xongNay.map(x => uItem(x, true)).join('')}</div></div>` : ''}
+    </div>
+    <div class="dash-side">
+      <div class="card ucard${khi && nx.ngay === u.v.d ? ' on' : ''}"><span class="lbl">Buổi kế tiếp</span>${nx ? `<b class="t">Buổi ${nx.buoi}: ${esc(uTen(nx))}</b><span class="s">${khi ? khi + ' · ' : ''}${esc(uDate(nx.ngay))} · ${esc(L.gio_bat_dau)}–${esc(L.gio_ket_thuc)}</span>${nx.moc ? `<div style="margin-top:6px">${uMoc(L, nx)}</div>` : ''}${on.length ? `<div class="row2" style="margin-top:10px"><span>Bài C# cần ôn: <b style="color:var(--ink)">${on.filter(lessonDone).length}/${on.length}</b></span></div>` : ''}<div class="row uc-act"><a class="btn small" href="#unity-${nx.buoi}" style="color:var(--accent-ink)">${uSoan(nx) ? 'Mở bài học' : 'Mở trang buổi'}</a>${L.meet_url ? uJoin(u) : ''}</div>` : `<b class="t">Đã học xong khóa</b><span class="s">${esc(L.khoa)}</span>`}</div>
+      <div class="card goal">
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--plane2)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-opacity="${u.passed ? 1 : 0}" stroke-dasharray="314.16" stroke-dashoffset="${(314.16 * (1 - u.passed / u.tot)).toFixed(1)}"/></svg><div class="num">${u.passed}<small>/ ${u.tot} buổi</small></div></div>
+        <h3>${nx ? `Còn ${u.tot - u.passed} buổi nữa` : 'Đã học hết khóa'}</h3>
+        ${nx ? `<div class="cd">${phut > 0 ? `Còn ${con} tới buổi ${nx.buoi}` : 'Lớp đang học'}</div>` : ''}
+        <div class="muted" style="font-size:13.5px">Dự án cuối khóa là game Match-3 RPG.</div>
+      </div>
+      <div class="card calcard"><div class="card-h" style="justify-content:center"><b>Tháng ${d.getMonth() + 1}, ${d.getFullYear()}</b></div><div class="week">${days.map((x, i) => { const lop = L.buoi.find(b => b.ngay === x); return `<span class="${lop ? 'on' : ''} ${x === today() ? 'today' : ''}" title="${uDate(x)}${lop ? ' · có lớp, buổi ' + lop.buoi : ''}">${DNGAY[i]}<b>${+x.slice(8)}</b></span>`; }).join('')}</div><p class="muted" style="font-size:13.5px;margin:12px 0 0">Ô tím là ngày có lớp · <a href="#unity">Xem lịch lớp</a></p></div>
+      <div><h2 class="h" style="margin-bottom:12px">Buổi sắp tới</h2><div class="list">${L.buoi.filter(b => !uQua(u, b)).slice(0, 3).map(b => `<a class="lvi${b === nx ? ' cur' : ''}" href="#unity-${b.buoi}"><span class="n">${pad(b.buoi)}</span><span><span class="t">${esc(uTen(b))}</span><span class="s">${esc(uDate(b.ngay))} · ${uSoan(b) ? 'Đã có bài học' : 'Chưa soạn'}</span></span></a>`).join('')}</div></div>
+      ${hoi.length ? `<div><h2 class="h" style="margin-bottom:12px">Câu hỏi để hỏi thầy</h2>${hoi.map(b => `<div class="erritem"><a href="#unity-${b.buoi}">Buổi ${b.buoi}</a><p class="unote">${esc(S.lt[uId(b.buoi)].ask.trim())}</p></div>`).join('')}</div>` : ''}
+    </div></div>`;
 }
 function uBuoi() {
-  const u = uState(), L = u.L;
-  $('#v-upage').innerHTML = uHead('Buổi học', `${esc(L.khoa)} · ${L.so_buoi} buổi, bài học soạn dần theo lịch lớp`) + [...new Set(L.buoi.map(b => b.phan))].map(p => { const bs = L.buoi.filter(b => b.phan === p);
-    return `<div class="uphead"><h2>Phần ${p}</h2><span class="muted">${bs.filter(b => uQua(u, b)).length}/${bs.length} buổi đã qua</span></div><div class="ulgrid">${bs.map(b => { const x = uXong(b);
-      return `<a class="ulcard${b === u.next ? ' ke' : ''}" href="#unity-${b.buoi}"><span class="s"><span>Buổi ${b.buoi}</span><span>${esc(uDate(b.ngay))}</span></span><b>${esc(uTen(b))}</b>${uMoc(L, b)}<div class="foot">${x.all ? `<div class="lmini" style="margin-top:0"><span>${x.k === x.all ? 'Đã xong hết' : x.k ? 'Đang học' : 'Đã có bài học'}</span><b>${x.k}/${x.all}</b></div><div class="bar"><i style="width:${Math.round(x.k / x.all * 100)}%"></i></div>` : '<span class="s">Chưa soạn nội dung</span>'}</div></a>`; }).join('')}</div>`; }).join('');
+  const u = uState(), L = u.L, ps = [...new Set(L.buoi.map(b => b.phan))], cur = (u.next || L.buoi[L.buoi.length - 1]).phan, sel = UL.phan ?? cur;
+  const cua = p => L.buoi.filter(b => b.phan === p), qua = p => cua(p).filter(b => uQua(u, b)).length, x = L.buoi.map(b => uXong(b)), bs = cua(sel);
+  $('#v-upage').innerHTML = uHead('Buổi học', `${esc(L.khoa)} · bài học soạn dần theo lịch lớp`)
+    + uKpis([[`${u.passed}/${u.tot}`, 'Buổi đã qua'], [`Phần ${cur}`, `Đang học, buổi ${cua(cur)[0].buoi}–${cua(cur).at(-1).buoi}`], [`${L.buoi.filter(uSoan).length}/${u.tot}`, 'Buổi đã có bài học'], [`${x.reduce((a, b) => a + b.k, 0)}/${x.reduce((a, b) => a + b.all, 0)}`, 'Bước và bài đã xong']])
+    + `<div class="learn" style="margin-top:20px"><div class="ladder">${ps.map(p => { const n = cua(p).length, q = qua(p); return `<button class="rung ${q === n ? 'full' : ''}" aria-pressed="${p === sel}" data-uphan="${p}"><span class="n">${p}</span><span><span class="nm">Phần ${p} · buổi ${cua(p)[0].buoi}–${cua(p).at(-1).buoi}</span><br><span class="pc">${q}/${n} buổi đã qua</span><span class="bar" style="display:block"><i style="width:${Math.round(q / n * 100)}%"></i></span></span></button>`; }).join('')}</div>
+    <div><div class="lvhead"><div><span class="muted">${esc(uDate(bs[0].ngay))} – ${esc(uDate(bs.at(-1).ngay))}</span><h2>Phần ${sel}</h2></div></div><div class="list">${bs.map(b => { const y = uXong(b), st = !y.all ? ['Chưa soạn', ''] : y.k === y.all ? ['Đã xong', 'ok'] : y.k ? ['Đang học', 'warn'] : ['Chưa học', ''];
+      return `<a class="item" href="#unity-${b.buoi}"><span class="tag">Buổi ${b.buoi}</span><span><span class="t">${esc(uTen(b))}</span> ${uMoc(L, b)}<br><span class="s">${esc(uDate(b.ngay))}${b === u.next ? ' · buổi kế tiếp' : uQua(u, b) ? ' · đã học trên lớp' : ''}${y.all ? ` · đã xong ${y.k}/${y.all} việc` : ''}</span></span><span class="chip ${st[1]}">${st[0]}</span></a>`; }).join('')}</div></div></div>`;
 }
 function uBaiTap() {
-  const loc = UL.loc || 'chua', bs = D.lichUnity.buoi.filter(b => D.unity[uId(b.buoi)]?.ve_nha?.length);
-  const nhom = bs.map(b => ({ b, ds: D.unity[uId(b.buoi)].ve_nha.filter(x => loc === 'tat' || !S.lt[uId(b.buoi)]?.done?.[x.id]) })).filter(g => g.ds.length);
-  $('#v-upage').innerHTML = uHead('Bài về nhà', 'Bài luyện thêm của dashboard, không phải bài thầy giao', `<div class="row" role="group" aria-label="Lọc">${[['chua', 'Chưa làm'], ['tat', 'Tất cả']].map(([k, t]) => `<button class="btn small ${loc === k ? '' : 'ghost'}" data-uloc="${k}">${t}</button>`).join('')}</div>`)
-    + (nhom.map(({ b, ds }) => `<div class="uphead"><h2>Buổi ${b.buoi}</h2><a href="#unity-${b.buoi}">${esc(uTen(b))}</a></div>${ds.map((x, i) => uTask(uId(b.buoi), x, i)).join('')}`).join('') || '<div class="novid"><b>Bạn đã làm hết bài về nhà</b><span>Bài mới sẽ được thêm cùng nội dung các buổi sau.</span></div>');
+  const loc = UL.loc || 'tat', xong = (b, x) => !!S.lt[uId(b.buoi)]?.done?.[x.id];
+  const nhom = D.lichUnity.buoi.map(b => ({ b, ds: (D.unity[uId(b.buoi)]?.ve_nha || []).filter(x => loc === 'tat' || xong(b, x) === (loc === 'xong')) })).filter(g => g.ds.length);
+  $('#v-upage').innerHTML = `<div class="lvhead"><div><h2 style="font-size:clamp(24px,3vw,32px)">Bài về nhà</h2><p class="muted" style="margin:6px 0 0;max-width:62ch">Bài luyện thêm của dashboard, không phải bài thầy giao. Tự làm trong Unity trước, rồi mới mở gợi ý và bài giải để đối chiếu.</p></div>
+    <div class="row" role="group" aria-label="Lọc">${[['tat', 'Tất cả'], ['chua', 'Chưa làm'], ['xong', 'Đã xong']].map(([k, t]) => `<button class="btn small ${loc === k ? '' : 'ghost'}" data-uloc="${k}">${t}</button>`).join('')}</div></div>`
+    + (nhom.map(({ b, ds }) => `<div class="sec"><h2>Buổi ${b.buoi} · ${esc(uTen(b))}</h2><div class="list">${ds.map((x, i) => `<a class="item${xong(b, x) ? ' done' : ''}" href="#unity-${b.buoi}-${x.id}"><span class="tag">Bài ${D.unity[uId(b.buoi)].ve_nha.indexOf(x) + 1}</span><span><span class="t">${inline(x.ten)}</span><br><span class="s">Độ khó ${stars(x.sao)}${x.goi_y.length ? ` · ${x.goi_y.length} gợi ý` : ''}${x.giai ? ' · có bài giải' : ''}</span></span><span class="chip${xong(b, x) ? ' ok' : ''}">${xong(b, x) ? 'Xong' : 'Chưa làm'}</span></a>`).join('')}</div></div>`).join('')
+      || `<div class="notice">${loc === 'xong' ? 'Chưa có bài nào được đánh dấu xong.' : 'Bạn đã làm hết bài về nhà. Bài mới sẽ được thêm cùng nội dung các buổi sau.'}</div>`);
 }
 function uGhiChu() {
   const co = D.lichUnity.buoi.filter(b => { const o = S.lt[uId(b.buoi)]; return o?.note?.trim() || o?.ask?.trim(); });
   $('#v-upage').innerHTML = uHead('Ghi chú', 'Gom ghi chú và câu hỏi của mọi buổi. Muốn sửa thì mở trang buổi đó.') + (co.map(b => { const o = S.lt[uId(b.buoi)];
-    return `<div class="card" style="margin-bottom:14px"><h2><a href="#unity-${b.buoi}-note">Buổi ${b.buoi}: ${esc(uTen(b))}</a></h2>${o.ask?.trim() ? `<span class="chip warn">Chỗ chưa hiểu</span><p class="unote" style="margin-bottom:14px">${esc(o.ask.trim())}</p>` : ''}${o.note?.trim() ? `<span class="chip">Ghi chú</span><p class="unote">${esc(o.note.trim())}</p>` : ''}</div>`; }).join('')
+    return `<div class="card" style="margin-bottom:14px"><h2 style="margin-bottom:10px"><a href="#unity-${b.buoi}-note">Buổi ${b.buoi}: ${esc(uTen(b))}</a></h2>${o.ask?.trim() ? `<span class="chip warn">Chỗ chưa hiểu</span><p class="unote" style="margin-bottom:14px">${esc(o.ask.trim())}</p>` : ''}${o.note?.trim() ? `<span class="chip">Ghi chú</span><p class="unote">${esc(o.note.trim())}</p>` : ''}</div>`; }).join('')
     || `<div class="novid"><b>Chưa có ghi chú nào</b><span>Mở một buổi học, chọn tab Ghi chú rồi viết vào đó.</span><a class="btn small" href="#u-buoi" style="margin-top:8px;color:var(--accent-ink)">Chọn buổi học</a></div>`);
 }
 function uLoi() {
   const u = uState(), L = u.L, ds = [...(S.lt.uloi?.list || [])].reverse(), gan = [...L.buoi].reverse().find(b => b.ngay <= u.v.d)?.buoi || 1;
   const chung = L.buoi.map(b => ({ b, t: [...(D.unity[uId(b.buoi)]?.loi || '').matchAll(/^### (.*)$/gm)].map(m => m[1]) })).filter(x => x.t.length);
-  $('#v-upage').innerHTML = uHead('Sổ lỗi', 'Ghi lại lỗi Unity bạn đã gặp và cách sửa, để lần sau tra lại nhanh') + `<div class="u2"><div>
-    <div class="card"><h2>Thêm lỗi</h2><div class="uform"><div><label class="f" for="ul-loi">Unity báo gì, hoặc bị làm sao?</label><textarea class="in" id="ul-loi"></textarea></div><div><label class="f" for="ul-sua">Cách sửa (nếu đã biết)</label><textarea class="in" id="ul-sua"></textarea></div>
+  $('#v-upage').innerHTML = uHead('Sổ lỗi', 'Ghi lại lỗi Unity bạn đã gặp và cách sửa, để lần sau tra lại nhanh') + `<div class="dash"><div class="dash-main">
+    <div class="card"><div class="card-h" style="margin-bottom:0"><h2>Thêm lỗi</h2></div><div class="uform"><div><label class="f" for="ul-loi">Unity báo gì, hoặc bị làm sao?</label><textarea class="in" id="ul-loi"></textarea></div><div><label class="f" for="ul-sua">Cách sửa (nếu đã biết)</label><textarea class="in" id="ul-sua"></textarea></div>
       <div><label class="f" for="ul-buoi">Gặp ở buổi</label><select class="in" id="ul-buoi">${L.buoi.map(b => `<option value="${b.buoi}"${b.buoi === gan ? ' selected' : ''}>Buổi ${b.buoi}: ${esc(uTen(b))}</option>`).join('')}</select></div><div></div><button class="btn" data-uloi-them>Lưu lỗi</button></div></div>
-    <div class="card"><h2>Lỗi của bạn (${ds.length})</h2>${ds.map(x => `<div class="uerr"><b>${esc(x.loi)}</b>${x.sua ? `<p class="unote">Cách sửa: ${esc(x.sua)}</p>` : '<p class="muted unote">Chưa ghi cách sửa</p>'}<div class="row" style="margin-top:6px"><span class="muted" style="font-size:13.5px"><a href="#unity-${x.buoi}">Buổi ${x.buoi}</a> · ${esc(uDate(x.d))}</span><button class="btn small ghost" data-uloi-xoa="${esc(x.id)}">Xóa</button></div></div>`).join('') || '<p class="muted" style="margin:0">Chưa ghi lỗi nào.</p>'}</div></div>
-    <div><div class="card"><h2>Lỗi hay gặp theo buổi</h2>${chung.map(({ b, t }) => `<h3 style="font-size:15px;margin:10px 0 4px"><a href="#unity-${b.buoi}">Buổi ${b.buoi}</a></h3><ul style="margin:0;padding-left:20px">${t.map(x => `<li>${inline(x)}</li>`).join('')}</ul>`).join('')}</div></div></div>`;
+    <div><h2 class="h" style="margin-bottom:12px">Lỗi của bạn (${ds.length})</h2>${ds.map(x => `<div class="erritem"><b>${esc(x.loi)}</b>${x.sua ? `<p class="unote">Cách sửa: ${esc(x.sua)}</p>` : '<p class="muted unote">Chưa ghi cách sửa</p>'}<div class="row"><span class="muted" style="font-size:13.5px"><a href="#unity-${x.buoi}">Buổi ${x.buoi}</a> · ${esc(uDate(x.d))}</span><button class="btn small ghost" data-uloi-xoa="${esc(x.id)}">Xóa</button></div></div>`).join('') || '<p class="muted" style="margin:0">Chưa ghi lỗi nào.</p>'}</div></div>
+    <div class="dash-side"><div class="card"><div class="card-h" style="margin-bottom:0"><h2>Lỗi hay gặp theo buổi</h2></div>${chung.map(({ b, t }) => `<h3 style="font-size:15px;margin:14px 0 4px"><a href="#unity-${b.buoi}">Buổi ${b.buoi}</a></h3><ul style="margin:0;padding-left:20px">${t.map(x => `<li>${inline(x)}</li>`).join('')}</ul>`).join('')}</div></div></div>`;
 }
 function uLoiThem() {
   const loi = $('#ul-loi').value.trim(); if (!loi) { toast('Hãy ghi lỗi bạn gặp trước khi lưu'); return $('#ul-loi').focus(); }
@@ -1242,16 +1267,19 @@ function uLoiThem() {
 }
 function uThongKe() {
   const u = uState(), L = u.L, days = uTuan(), ts = L.buoi.map(b => ({ b, sec: uSec(uId(b.buoi)), x: uXong(b) }));
-  const tong = ts.reduce((a, t) => a + t.sec, 0), tuan = days.reduce((a, d) => a + uNgay(d).sec, 0), k = ts.reduce((a, t) => a + t.x.k, 0), all = ts.reduce((a, t) => a + t.x.all, 0);
+  const tong = ts.reduce((a, t) => a + t.sec, 0), k = ts.reduce((a, t) => a + t.x.k, 0), all = ts.reduce((a, t) => a + t.x.all, 0);
   const dow = (new Date().getDay() + 6) % 7, o = Array.from({ length: 84 }, (_, i) => addDays(today(), i - 77 - dow)).map(d => { const n = uNgay(d), p = n.sec / 60, f = d > today(); return { d, n, f, l: f || (!n.viec && p < 1) ? 0 : p >= 60 ? 3 : p >= 20 ? 2 : 1 }; });
-  const loai = ['Đọc', 'Làm theo', 'Tự làm', 'Về nhà'].map(t => { let a = 0, b = 0; for (const { b: bu } of ts) for (const i of uItems(D.unity[uId(bu.buoi)])) if (i.loai === t) { a++; if (S.lt[uId(bu.buoi)]?.done?.[i.id]) b++; } return [t, b, a]; });
+  const loai = [['Đọc', 'var(--c-orange)'], ['Làm theo', 'var(--accent)'], ['Tự làm', 'var(--c-teal)'], ['Về nhà', 'var(--c-red)']].map(([t, c]) => { let a = 0, b = 0; for (const { b: bu } of ts) for (const i of uItems(D.unity[uId(bu.buoi)])) if (i.loai === t) { a++; if (S.lt[uId(bu.buoi)]?.done?.[i.id]) b++; } return { t, c, k: b, all: a }; });
+  const C = 2 * Math.PI * 50; let off = 0;
+  const segs = loai.map(x => { const len = all ? x.k / all * C : 0, r = x.k ? `<circle cx="60" cy="60" r="50" fill="none" stroke="${x.c}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>` : ''; off += len; return r; }).join('');
   const hang = ts.filter(t => t.x.all || t.sec >= 60);
   $('#v-upage').innerHTML = uHead('Thống kê', 'Chỉ tính phần Unity, tách riêng với thống kê C#')
-    + uKpis([[uPhut(tong), 'Tổng giờ học trên trang bài'], [uPhut(tuan), 'Học trong tuần này'], [o.filter(x => x.l).length, 'Ngày có học trong 12 tuần'], [`${k}/${all}`, 'Bước và bài đã xong']])
-    + `<div class="u2"><div><div class="card"><h2>Theo từng buổi</h2><div class="scroll"><table><thead><tr><th>Buổi</th><th>Nội dung</th><th class="num">Thời gian</th><th class="num">Đã xong</th></tr></thead><tbody>${hang.map(({ b, sec, x }) => `<tr><td>${b.buoi}</td><td><a href="#unity-${b.buoi}">${esc(uTen(b))}</a></td><td class="num">${uPhut(sec)}</td><td class="num">${x.all ? `${x.k}/${x.all}` : 'Chưa soạn'}</td></tr>`).join('')}</tbody></table></div></div>
-      <div class="card"><h2>12 tuần gần nhất</h2><div class="heat">${o.map(x => `<i data-l="${x.l}"${x.d === today() ? ' class="t"' : ''}${x.f ? ' style="visibility:hidden"' : ''} title="${uDate(x.d)}: ${Math.floor(x.n.sec / 60)} phút, ${x.n.viec} việc"></i>`).join('')}</div><p class="muted" style="font-size:13.5px;margin:10px 0 0">Mỗi ô là một ngày. Đậm nhất là học từ 60 phút. Viền cam là hôm nay.</p></div></div>
-    <div><div class="card"><h2>Số phút học tuần này</h2>${uBieuDo(days)}</div><div class="card"><h2>Hoàn thành theo loại việc</h2>${loai.map(([t, a, b]) => `<div class="lmini"><span>${t}</span><b>${a}/${b}</b></div><div class="bar"><i style="width:${b ? Math.round(a / b * 100) : 0}%"></i></div>`).join('')}</div>
-      <div class="card"><h2>Khóa học</h2><div class="lmini" style="margin-top:0"><span>Buổi đã qua trên lớp</span><b>${u.passed}/${u.tot}</b></div><div class="bar"><i style="width:${Math.round(u.passed / u.tot * 100)}%"></i></div></div></div></div>`;
+    + uKpis([[`${k}/${all}`, 'Bước và bài đã xong'], [`${u.passed}/${u.tot}`, 'Buổi đã qua trên lớp'], [o.filter(x => x.l).length, 'Ngày có học trong 12 tuần'], [uPhut(tong), 'Thời gian học thật']])
+    + `<div class="sec"><h2>Theo từng buổi</h2><div class="scroll"><table><thead><tr><th>Buổi</th><th>Nội dung</th><th class="num">Thời gian học</th><th class="num">Đã xong</th></tr></thead><tbody>${hang.map(({ b, sec, x }) => `<tr><td>${b.buoi}</td><td><a href="#unity-${b.buoi}">${esc(uTen(b))}</a></td><td class="num">${uPhut(sec)}</td><td class="num">${x.all ? `${x.k}/${x.all}` : 'Chưa soạn'}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="font-size:13px;margin:10px 0 0">Đồng hồ chỉ chạy khi bạn đang mở trang của buổi học.</p></div>
+    <div class="dash-row" style="margin-top:20px"><div class="card"><div class="card-h"><h2>Số phút học trong tuần</h2><span class="chip">Tuần này</span></div>${uBieuDo(days)}</div>
+      <div class="card"><div class="card-h"><h2>12 tuần gần nhất</h2></div><div class="heat">${o.map(x => `<i ${x.f ? 'style="opacity:.25"' : `data-l="${x.l}"`}${x.d === today() ? ' class="t"' : ''} title="${uDate(x.d)}: ${Math.floor(x.n.sec / 60)} phút, ${x.n.viec} việc"></i>`).join('')}</div><p class="muted" style="font-size:13px;margin:10px 0 0">Mỗi ô là một ngày; đậm nhất là học từ 60 phút. Viền cam là hôm nay.</p></div></div>
+    <div class="card" style="margin-top:20px"><div class="card-h"><h2>Hoàn thành theo loại việc</h2><span class="chip">Các buổi đã có bài học</span></div><div class="howdone"><div class="ring" role="img" aria-label="${loai.map(x => `${x.t}: ${x.k}/${x.all}`).join(', ')}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--plane2)" stroke-width="16"/>${segs}</svg><div class="num">${all ? Math.round(k / all * 100) : 0}%<small>đã xong</small></div></div>
+      <div class="hd-legend">${loai.map(x => `<div><i style="background:${x.c}"></i><span>${x.t}</span><b>${x.k}/${x.all}</b><small>${x.all ? Math.round(x.k / x.all * 100) : 0}%</small></div>`).join('')}</div></div></div>`;
 }
 const UPAGES = { 'u-homnay': uHomNay, 'u-buoi': uBuoi, 'u-baitap': uBaiTap, 'u-ghichu': uGhiChu, 'u-loi': uLoi, 'u-thongke': uThongKe };
 function renderWrong() { // so lan bam So/So lai ma ket qua sai (khong tinh o trong, khong tinh so lai cung output). Khong tru diem.
@@ -1441,6 +1469,7 @@ document.addEventListener('click', async ev => {
   const d = b.dataset;
   if ('ubClose' in d) { localStorage.setItem('unityBannerOff', vnNow().d); return unityBanner(); }
   if (d.khoa) { location.hash = d.khoa === 'unity' ? '#u-homnay' : '#today'; return; }
+  if (d.uphan) { UL.phan = +d.uphan; return uBuoi(); }
   if (d.uloc) { UL.loc = d.uloc; return uBaiTap(); }
   if ('uloiThem' in d) return uLoiThem();
   if (d.uloiXoa) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Bấm lần nữa để xóa'; return; } const o = ltS('uloi'); o.list = o.list.filter(x => x.id !== d.uloiXoa); save(true); return uLoi(); }
