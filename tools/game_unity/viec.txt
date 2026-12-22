@@ -1,0 +1,68 @@
+# Danh sach viec cua trang "Game cua toi". Moi dong viec: ma | buoi hoc day phan do (- neu lop khong co buoi rieng) | ten | xong khi nao
+== m1 | Core | Nhân vật, Walker và wall chơi được bằng hình khối
+tao-project | 1 | Tạo project riêng cho game zombie | Project mở được, dùng mẫu 2D URP, có sẵn cây thư mục trong Assets/_Game.
+di-chuyen | 2 | Player đi trái phải bằng A/D | Đi đúng 5 unit mỗi giây, máy nhanh hay chậm đều như nhau.
+mau | 3 | Player và Walker có máu, biết nhận sát thương | Player 100 HP, Walker 60 HP, về 0 thì biến mất, Console in đúng số máu còn lại.
+vu-khi | 4 | Viết lớp vũ khí chung cho pistol và dao | Đổi qua lại bằng phím 1 và 2 mà code tấn công không phải viết hai lần.
+canh-thu | 5 | Chia Milestone 1 thành việc nhỏ và dựng cảnh thử | Có một scene thử riêng, mở lên bấm Play là chơi được ngay.
+canh-2d | 6 | Dựng đoạn phố và base bằng hình khối | Camera thấy khoảng 12 unit về bên phải, base có đúng 1 wall.
+huong-mat | 8 | Quay mặt theo phía con chuột | Chuột sang bên nào, player quay mặt và bắn ngang về bên đó.
+ban-sung | 9 | Bắn pistol, có băng đạn và nạp đạn | 3 phát mỗi giây, băng 12 viên, bấm R mất 1,2 giây mới bắn tiếp được.
+trung-dan | 10 | Đạn trúng Walker thì trừ máu | Pistol gây 20 sát thương, bắn 3 phát hạ một Walker.
+layer | 11 | Tách layer cho đạn, wall và zombie | Đạn của mình bay xuyên wall, còn zombie bị wall chặn lại.
+can-chien | 12 | Đánh cận chiến bằng dao | 2 đòn mỗi giây, chỉ trúng zombie ở sát trước mặt, đánh được con đang đứng sát wall.
+walker-ai | 14 | Walker tự đi tới, phá wall rồi đánh player | Wall mất 5 HP mỗi giây, sập rồi thì Walker đi tiếp vào đánh player 10 mỗi đòn.
+== m2 | Ngày/Đêm và AP | Có lựa chọn ban ngày: loot hay xây
+state-machine | 15 | GameManager chạy vòng Ngày, Hoàng hôn, Đêm, Kết toán | Tự chuyển đủ vòng, player chết thì sang Game Over.
+ap | 15 | Hệ thống 12 điểm hành động | Mỗi hoạt động trừ đúng AP, về 0 thì sang hoàng hôn 10 giây.
+wave-1-3 | 15 | Wave cho đêm 1 đến 3 | Đúng số lượng và giây bắt đầu trong bảng wave, đêm 3 thắng khi sống sót 90 giây.
+nut-ngay | 17 | Giao diện ban ngày: AP, các nút hoạt động, nút Kết thúc ngày | Thiếu AP thì nút tự khóa.
+sua-wall | 17 | Sửa wall ban ngày | Tốn 1 AP và vật liệu, cộng 100 HP, không vượt máu tối đa.
+loot-gia | 17 | Loot giả để thử nhịp chơi | Bấm nút thì trừ AP và nhận ngay vật liệu, đạn ngẫu nhiên.
+anh-sang | - | Ánh sáng đổi theo AP còn lại | 12 AP là sáng, về 0 là chiều tối, dùng 2D Light của URP.
+== m3 | Loot minigame | Đi loot thật, có đồng hồ và rủi ro
+vao-nha | 10 | Đứng trước cửa bấm E để vào tòa nhà | Hiện hộp xác nhận kèm số AP, đồng ý mới trừ AP và vào trong.
+tieng-on | 12 | Tiếng súng kéo zombie tới | Bắn thì zombie trong vùng âm thanh tìm tới, dùng dao thì không.
+dong-ho | 15 | Đồng hồ loot và rút lui | Hết giờ mà chưa ra cửa thì rơi nửa túi đồ và mất 30% HP.
+tui-do | 17 | Túi đồ theo ô và kho base | Túi đầy thì không nhặt thêm được, về base đồ tự vào kho.
+sprite | 24 | Thay hình khối bằng sprite MtPixls có animation | Đứng, đi, bắn, đánh, chết chuyển đúng lúc, PPU 64, không bị nhòe.
+item-data | 28 | Đưa vũ khí, item, địa điểm vào ScriptableObject | Đổi sát thương hay AP chỉ cần sửa data, không đụng code.
+container | 28 | Container có bảng loot riêng | Giữ E từ 1 đến 3 giây mới lục xong, luôn có 1 container hiếm lục lâu hơn.
+xao-map | 29 | Xáo 7 địa điểm vào 7 slot theo seed | Cùng seed ra cùng map, vi phạm ràng buộc thì xáo lại.
+camera | - | Camera bám player ban ngày, đứng yên ban đêm | Dùng Cinemachine, ban đêm luôn thấy hết zombie đang tới.
+== m4 | Xây dựng | Wall và trap đặt được vào ô
+vet-nut | 26 | Wall báo khi mất máu và đổi hình | Có 3 trạng thái nguyên, nứt, sắp sập, wall không cần biết giao diện.
+che-do-xay | 27 | Chế độ xây, bấm B để mở | Chỉ đặt được vào 2 slot wall và 3 slot trap, thiếu AP hoặc vật liệu thì báo.
+trap | 27 | Spike trap và Bear trap | Spike dùng 10 lần, Bear trap giữ chân 3 giây rồi mất.
+== m5 | Wave đầy đủ | Chơi trọn 10 đêm của Town 1
+chong-ket | 14 | Chống kẹt khi còn ít zombie | Còn 3 con trở xuống thì chúng bỏ wall, chạy nhanh hơn 1,5 lần tới player.
+ket-toan | 19 | Màn hình kết toán mỗi đêm | Hiện thưởng tối thiểu 12 viên 9mm và 3 gỗ rồi mới sang ngày mới.
+thang-thua | 26 | Thắng, thua báo bằng event | Giết hết hoặc hết giờ thì thắng đêm, player chết thì mất đồ trong run.
+wave-so | 28 | Đủ 10 đêm bằng ScriptableObject | Mỗi đêm một file data, khớp bảng wave.
+runner-tank | 29 | Thêm Runner và Tank từ data | Runner có từ đêm 3, Tank từ đêm 5 và không bị đẩy lùi.
+nhay-dem | 31 | Nút nhảy tới đêm bất kỳ để test | Chuột phải vào component trong Inspector là chọn được đêm.
+pool | - | Object pooling cho zombie và đạn | Đêm 10 chạy không giật.
+== m6 | Survivor đồng đội | Có người cùng phòng thủ
+chot-gac | 12 | Survivor đứng chốt và tự bắn | 2 chốt sau wall, bắn ngang về bên phải, chậm hơn player.
+giao-sung | 27 | Giao vũ khí và dùng đạn của kho chung | Súng đã giao thì player không cầm được, hết đạn thì survivor ngừng bắn.
+giai-cuu | 28 | Gặp và cứu survivor khi đi loot | Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1.
+thuc-an | 29 | Mỗi survivor tốn 1 thức ăn mỗi ngày | Kho tự trừ khi sang ngày mới. Cần chốt trước hậu quả khi thiếu thức ăn.
+== m7 | Progression | Có mục tiêu dài hơn một run
+json | 13 | Thử ghi và đọc kho đồ bằng JSON | Tắt Play rồi bật lại vẫn đọc ra đúng số lượng.
+quest | 28 | Questline Town 1 | Pin, 3 can xăng, radio, rồi rời thị trấn.
+tu-luu | 30 | Tự lưu mỗi sáng | Mở lại game vào đúng ngày, đúng map và đúng kho đồ.
+diem-survivor | 30 | Điểm Survivor giữ lại sau khi chết | Mua được lợi thế khởi đầu: thêm đạn, thêm AP, ba lô lớn.
+== m8 | Polish | Nhìn, nghe và cân bằng
+am-thanh | 16 | Tiếng súng, nạp đạn, zombie, bước chân, nhạc ngày và đêm | Nhạc đổi khi chuyển ngày đêm, chỉnh được âm lượng.
+co-man-hinh | 18 | Giao diện vừa mọi cỡ màn hình | Đổi độ phân giải mà nút và khung không vỡ.
+thanh-mau | 20 | Thanh máu, AP và đạn dùng Mask | Thanh tụt đúng tỉ lệ, viền không bị méo.
+font | 21 | Font hiện đủ dấu tiếng Việt | Không còn ô vuông thay cho chữ có dấu.
+duong-dan | 22 | Vệt đạn khi bắn | Vệt hiện theo đường bay rồi tắt nhanh.
+hieu-ung | 23 | Máu, khói, lửa, nổ | Hiệu ứng tự biến mất, không dồn lại trong scene.
+anim-nang-cao | 25 | Animation mượt hơn cho player | Vừa đi vừa bắn hoặc nạp đạn mà không bị khựng.
+can-bang | - | Chơi thử và chỉnh số liệu | So lượng wall mất mỗi đêm với bảng mục tiêu khi test.
+== m9 | Town 2, 3, Spitter và Boss | Chỉ làm khi Town 1 đã chơi ổn
+spitter | - | Spitter phun axit qua wall | Cần chốt trước tốc độ và sát thương.
+boss | - | Boss đêm cuối mỗi town | Cần chốt trước các pha tấn công.
+town-2 | - | Town 2: Suburb | 12 đêm, 9 địa điểm, mở SMG, wall kim loại, Fire trap.
+town-3 | - | Town 3: City | 14 đêm, 11 địa điểm, mở Rifle và Turret.
