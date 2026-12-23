@@ -8,7 +8,9 @@ Dashboard tự học C# cho người mới 100%. Web tĩnh (HTML + JS thuần), 
 index.html                 giao diện + CSS
 app.js                     toàn bộ logic (tab, bài học, làm bài, daily, ôn tập, kiểm tra tháng)
 data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
-data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, khối Lớp Unity ở Hôm nay; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
+data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, trang Hôm nay của Unity; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
+data/game-unity.json        lộ trình, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
+data/unity-lessons.json    bài học Unity (trang #unity-N) — SINH TỰ ĐỘNG từ tools/bai_giang_unity/
 content/*.txt              nội dung gốc: bài giảng + bài tập (sửa ở đây)
                            them-*.txt: bộ bài luyện thêm thứ hai (206 bài, cờ x)
 tools/build_lessons.py     content/*.txt -> data/lessons.json
@@ -74,6 +76,17 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Hình vẽ bằng Python trong `tools/bai_giang/figs_<id>.py` (`FIGS = dict(...)`), hàm dùng chung ở `hinh_chung.py`. Màu dùng biến CSS (`var(--ink)`, `var(--accent)`...) nên tự theo nền sáng/tối.
 - Sửa xong chạy `python3 tools/build_bai_giang.py [id]` (ghép vào `content/*.txt`) rồi `python3 tools/build_lessons.py`. Với bài đã có file trong `tools/bai_giang/`, đừng sửa tay phần bài giảng trong `content/`.
 - Cú pháp thêm trong bài giảng: `:::fig Chú thích` (hình), `:::note` / `:::warn` / `:::key Tiêu đề` (khối luôn mở).
+
+## Bài học Unity (trang `#unity-1` đến `#unity-36`)
+- Nguồn: `tools/bai_giang_unity/uNN.md` + `figs_uNN.py` (hàm vẽ khối 3D và cửa sổ Unity ở `hinh_unity.py`). Cách viết từng phần ghi ở đầu `tools/build_unity.py`. Buổi chưa có file vẫn có trang khung.
+- Sửa xong chạy `python3 tools/build_unity.py`, rồi `python3 tools/verify_unity.py` (biên dịch mọi đoạn code với thư viện UnityEngine, cần .NET SDK 8).
+- Khung kéo so sánh cảnh game trước/sau: `:::canh Chú thích`, `NHAN: Trước | Sau`, hình trước, `---`, hình sau (SVG hoặc link ảnh https).
+- Khi có video buổi học: thêm dòng `VIDEO: <link>` ở đầu file, video hiện ở tab Video buổi học.
+- Khóa Unity có giao diện riêng (`<html data-khoa="unity">`: cùng bố cục với C#, menu riêng, màu tím), chuyển qua lại với C# bằng nút C# / Unity. Các trang: `#u-homnay`, `#u-buoi`, `#u-baitap`, `#u-ghichu`, `#u-loi`, `#u-thongke`, `#unity` (lịch lớp). Máy nhớ khóa mở gần nhất trong localStorage `khoa`.
+- Bài "Tự làm" và "Bài về nhà" của mọi buổi làm thẳng trong project game ZombieTown, dùng số liệu trong GDD. Bài nào trùng một việc của lộ trình game thì ghi `GAME: <mã việc>` ngay dưới dòng `--- BAI`, đánh dấu một bên thì bên kia đổi theo.
+- Trang `#u-game` (Game của tôi, dự án cá nhân, tách với dự án Match-3 của lớp) đọc `data/game-unity.json`. Sinh lại bằng `python3 tools/build_game.py <GDD.docx>` (cần pandoc). Việc và buổi học tương ứng viết tay ở `tools/game_unity/viec.txt`; đổi tên việc được nhưng không đổi mã, vì tiến độ lưu theo mã ở `S.lt.ugame.done`. Bản GDD mới thì phải truyền lại file .docx, không thì mất phần số liệu.
+- Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
+- Đánh dấu bước, ghi chú, chỗ chưa hiểu lưu ở `S.lt.uNN` nên đồng bộ giữa các máy như tiến độ C#. Không tính vào kế hoạch hay thống kê C#.
 
 ## Quy tắc chấm
 

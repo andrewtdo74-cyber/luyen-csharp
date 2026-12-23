@@ -1,0 +1,531 @@
+{
+ "ten": "Zombie Town Survival",
+ "cap_nhat": "Nov 16, 2026",
+ "tai_lieu": [
+  {
+   "id": "tong-quan",
+   "ten": "Tổng quan",
+   "md": "Game 2D side-view sinh tồn zombie theo wave: ban ngày loot hoặc gia cố base, ban đêm phòng thủ. Chết thì mất đồ trong run và bắt đầu lại ở town cao nhất đã mở (roguelite); thắng và hoàn thành questline thì mở khóa town mới. Mỗi run, vị trí các địa điểm trên map được xếp ngẫu nhiên, nên không thể qua màn bằng cách học thuộc.\n\n- **Thể loại:** Survival / Tower-defense nhẹ / Shooter, roguelite\n- **Góc nhìn:** side-view, cuộn ngang theo trục X\n- **Nền tảng:** PC (chuột + bàn phím)\n- **Engine:** Unity 6 LTS (xác nhận lại phiên bản trên máy nhà)\n\n**Core loop mỗi ngày:**\n\n1. **Ngày:** có 12 điểm hành động (AP). Chọn đi loot (minigame thời gian thực) hoặc xây và sửa base; mỗi lựa chọn trừ AP.\n2. **Hoàng hôn:** AP về 0, có khoảng 10 giây để player về vị trí.\n3. **Đêm:** zombie tràn tới từ bên phải. Dùng súng, trap và wall để sống sót.\n4. **Kết toán:** thưởng tối thiểu (12 viên 9mm, 3 gỗ), tiến độ quest, tự lưu, sang ngày tiếp theo (khó hơn).\n\n**Cảm giác cốt lõi:** thời gian ban ngày luôn thiếu. Đi xa thì loot được đồ xịn, nhưng base sẽ yếu."
+  },
+  {
+   "id": "chu-ky-ngay-dem",
+   "ten": "Chu kỳ Ngày / Đêm",
+   "md": "Ban ngày tính bằng **điểm hành động (AP)**: 12 giờ tương ứng với 12 AP. Mỗi hoạt động trừ AP; khi AP về 0 thì chuyển sang đêm. Đi loot một địa điểm trừ AP một lần, sau đó vào **minigame loot thời gian thực** (xem phần Loot).\n\n| Hoạt động | Chi phí AP | Ghi chú |\n|---|---|---|\n| Loot địa điểm ở slot 1 (sát base) | 2 | Gần, mỗi bên một slot |\n| Loot địa điểm ở slot 2 | 3 | Vừa |\n| Loot địa điểm ở slot 3 | 4 | Xa |\n| Loot địa điểm ở slot 4 | 5 | Rất xa, chỉ một bên có |\n| Gia cố hoặc sửa wall | 1 = +100 HP | Kèm vật liệu (gỗ, kim loại); không vượt HP tối đa của wall |\n| Xây đoạn wall mới | 2 | Wall gỗ, tối đa 200 HP |\n| Đặt trap nhỏ (Spike, Bear trap) | 1 / trap | Kèm vật liệu |\n| Đặt trap lớn (Fire trap, Turret) | 2–3 / trap | Fire trap từ Town 2, Turret từ Town 3 |\n| Nghỉ ngơi | 1 | Hồi 25% máu |\n\n- **Chi phí loot:** tính theo slot (khoảng cách tới base), không theo loại địa điểm, vì vị trí địa điểm đổi mỗi run. Số AP của từng slot nằm trong data.\n- Không đủ AP cho hoạt động thì nút đó bị khóa (ví dụ còn 1 AP thì không thể đi loot).\n- Nút **\"Kết thúc ngày\"**: dùng khi còn AP thừa mà muốn vào đêm sớm.\n- AP tối đa có thể tăng bằng item hoặc perk (ví dụ xe đạp giảm 1 AP khi đi địa điểm xa).\n- Khi AP về 0: hoàng hôn ngắn khoảng 10 giây để player về vị trí, rồi bắt đầu đêm.\n- Ánh sáng chuyển theo AP còn lại (12 → 0 là sáng → chiều tối), dùng 2D Light của URP."
+  },
+  {
+   "id": "map-thi-tran-side-view",
+   "ten": "Map thị trấn (side-view)",
+   "md": "Map là một con phố dài theo trục X, base nằm ở giữa, mỗi bên có các slot để đặt địa điểm (Town 1: 4 slot bên trái, 3 slot bên phải). Mỗi run, địa điểm được xếp ngẫu nhiên vào slot. Slot càng xa base thì càng tốn AP; loot và rủi ro đi theo loại địa điểm. Ví dụ một run:\n\n```text\n[Police] [Gun Store] [Church] [Supermarket] ===BASE=== [Hardware] [Gas Station] [Hospital]\nslot 4 slot 3 slot 2 slot 1 slot 1 slot 2 slot 3\n```\n\n- **Xếp ngẫu nhiên:** đầu mỗi run, 7 địa điểm được xáo vào 7 slot theo một seed. Map giữ nguyên trong suốt run, sang run mới thì đổi.\n- **Ràng buộc:** Police Station chỉ nằm ở slot 3–4; ít nhất một trong Hardware Store hoặc Church nằm ở slot 1–2 để luôn có nguồn gỗ gần. Kết quả vi phạm thì xáo lại.\n- **Nội thất:** mỗi địa điểm có 2–3 mẫu nội thất làm sẵn, mỗi run chọn ngẫu nhiên một mẫu. Vị trí container và zombie vẫn đổi mỗi lần vào.\n- **Seed:** lưu cùng save và hiện trên màn hình, để tái hiện đúng map khi cần sửa lỗi.\n- **Ban ngày:** player đi bộ thật trên phố tới địa điểm. Phố có vài Walker lang thang để đường đi không trống.\n- **Vào tòa nhà:** đứng trước cửa và bấm E, hộp xác nhận hiện chi phí AP; đồng ý thì trừ AP và vào phòng bên trong (sub-scene hoặc vùng riêng có camera chuyển), nhiều tầng thì đi cầu thang.\n- **Ban đêm:** zombie xuất hiện từ bên phải màn hình và đi vào base.\n- Một số tòa nhà có zombie ngủ sẵn bên trong ngay cả ban ngày.\n\n| Địa điểm | Thời gian loot | Loot chính | Rủi ro |\n|---|---|---|---|\n| Supermarket | 60 giây | Thức ăn, băng gạc, pin | Thấp |\n| Church | 60 giây | Thuốc, nến, gỗ | Thấp |\n| Hardware Store | 60 giây | Gỗ, đinh, kim loại, linh kiện trap | Thấp |\n| Gas Station | 90 giây | Xăng (quest ở Town 1, trap lửa từ Town 2), đồ ăn vặt | Vừa |\n| Gun Store | 120 giây | Súng, đạn | Cao |\n| Hospital | 120 giây | Medkit, thuốc hiếm | Cao |\n| Police Station | 120 giây | Súng tốt, giáp, đạn nhiều | Rất cao |\n\n- Mỗi địa điểm **cạn dần** qua các ngày: số container được loot không hồi lại, hoặc chỉ hồi một phần."
+  },
+  {
+   "id": "loot-inventory-item",
+   "ten": "Loot, Inventory, Item",
+   "md": "Mỗi lần đi loot là một **minigame có giới hạn thời gian**: vào tòa nhà, lục container, xử lý zombie bên trong và chạy ra cửa trước khi hết giờ. Chơi giỏi thì lục được nhiều container hơn (thưởng kỹ năng).\n\n- **Thời gian theo địa điểm:** 60, 90 hoặc 120 giây, là thuộc tính của từng địa điểm (xem bảng ở phần Map).\n- **Extraction:** rút lui ra cửa bất cứ lúc nào. Trễ giờ thì **rơi mất một nửa túi đồ** và mất 30% HP; ngày vẫn tiếp tục với AP còn lại.\n- **Tiếng ồn:** bắn súng gây ồn, kéo thêm zombie tới. Ban ngày khuyến khích cận chiến và lén lút; đạn dùng ban ngày là đạn mất cho ban đêm.\n- **Ngẫu nhiên mỗi lần vào:** vị trí container và zombie thay đổi; luôn có 1 container hiếm (khóa, lục lâu hơn).\n- **Container:** kệ, tủ, thùng, xe hơi, xác người. Giữ E 1–3 giây để lục, kết quả theo bảng loot riêng của từng địa điểm.\n- **Inventory:** giới hạn theo số ô. Ba lô lớn hơn là item nâng cấp.\n- **Kho base:** đồ tự động vào kho khi về base.\n\n| Nhóm | Ví dụ | Dùng để |\n|---|---|---|\n| Vũ khí | Pistol, Shotgun, SMG, Rifle, dao, rìu, gậy | Combat |\n| Đạn | 9mm (Pistol, SMG), Shell (Shotgun), 5.56 (Rifle) | Combat |\n| Vật liệu | Gỗ, đinh, kim loại, xăng, linh kiện | Xây wall, trap |\n| Hồi phục | Băng gạc, medkit, thức ăn | Hồi máu; thức ăn còn dùng để nuôi survivor |\n| Tiện ích | Đèn pin, pin, ba lô, đồng hồ | Tăng khả năng |\n| Quest item | Pin, can xăng, radio, bản đồ, chìa khóa xe | Questline, mở town mới |"
+  },
+  {
+   "id": "xay-dung-base",
+   "ten": "Xây dựng base",
+   "md": "Base là một đoạn phố ở giữa map. Ban đêm zombie chỉ tới từ bên phải, giống The Last Stand: player đứng sau wall và bắn về bên phải. Phía trái base bị chặn cố định, zombie không vào được. Zombie phải phá wall mới vào được bên trong. Mọi công trình tốn AP và vật liệu.\n\n- **Chế độ xây:** bấm B để mở, đặt công trình vào các ô lưới cố định ở phía phải base (slot), tránh để player đặt lung tung.\n- **Wall có HP:** zombie đứng đánh wall, wall hiện vết nứt theo % HP, khi về 0 thì sập.\n- **Bố cục:** phía phải base có 2 slot wall (trong, ngoài) và 3 slot trap ngoài wall. Bắt đầu run với 1 wall gỗ.\n- **Đạn và wall:** đạn của player xuyên qua wall của mình; wall chỉ chặn zombie (tách bằng physics layer).\n- **Camera:** ban đêm camera đứng yên, player ở bên trái màn hình và nhìn về bên phải, nên luôn thấy hết zombie đang tới.\n\n| Công trình | AP | Vật liệu | Hiệu ứng |\n|---|---|---|---|\n| Wall gỗ | 2 | 5 gỗ, 2 đinh | Tối đa 200 HP |\n| Gia cố / sửa wall | 1 | 2 gỗ hoặc 1 kim loại | +100 HP, không vượt HP tối đa của wall |\n| Wall kim loại (nâng cấp, từ Town 2) | 2 | 4 kim loại | Tối đa 500 HP |\n| Spike trap | 1 | 3 gỗ, 2 đinh | Gây sát thương và làm chậm, 10 lần dùng |\n| Bear trap | 1 | 2 kim loại | Giữ chân 3 giây, 1 lần dùng |\n| Fire trap (từ Town 2) | 2 | 1 xăng, 1 linh kiện | Đốt vùng 5 giây |\n| Turret (từ Town 3) | 3 | 5 kim loại, 3 linh kiện, đạn | Tự bắn, tốn đạn |\n\n- Trap đặt bên ngoài wall, trên đường zombie đi tới.\n- Số liệu là mức khởi điểm, sẽ chỉnh khi test."
+  },
+  {
+   "id": "combat-va-zombie",
+   "ten": "Combat và Zombie",
+   "md": "Player bắn ngang theo hướng mặt: chuột ở bên nào thì player quay mặt về bên đó. Không xoay tay 360° và không nhảy, để dùng nguyên sprite MtPixls. Đạn có hạn và phải reload.\n\n- **Player:** 100 HP, tốc độ 5 unit/s. Khởi đầu run với pistol, 36 viên 9mm, dao và 2 băng gạc.\n- **Điều khiển:** A/D di chuyển, W/S leo cầu thang, chuột chọn hướng mặt, chuột trái bắn, R nạp đạn, 1–4 đổi vũ khí, E tương tác.\n- **Cận chiến:** dao, gậy hoặc rìu; không gây ồn, là lựa chọn chính khi loot ban ngày.\n- **Tiếng ồn:** mỗi phát súng tạo vùng âm thanh, zombie trong vùng sẽ tìm tới.\n\n| Vũ khí | Sát thương | Tốc độ | Băng đạn | Nạp đạn | Đặc điểm |\n|---|---|---|---|---|---|\n| Pistol | 20 | 3 phát/s | 12 | 1.2 s | Khởi đầu, đạn 9mm |\n| Shotgun | 10 × 6 viên | 1 phát/s | 6 | 2.5 s | Mạnh ở gần, đẩy lùi |\n| SMG | 12 | 10 phát/s | 30 | 1.8 s | Tốn đạn, chung đạn 9mm với Pistol |\n| Rifle | 60 | 0.8 phát/s | 5 | 2.5 s | Xuyên 2 mục tiêu |\n| Dao | 20 | 2 đòn/s | – | – | Cận chiến, không gây ồn |\n| Rìu | 40 | 1 đòn/s | – | – | Cận chiến, không gây ồn |\n\n| Zombie | HP | Tốc độ | Lên player | Lên wall | Hành vi | Xuất hiện từ |\n|---|---|---|---|---|---|---|\n| Walker | 60 | 1 unit/s | 10 mỗi đòn | 5/s | Đi thẳng, đánh wall | Đêm 1 |\n| Runner | 35 | 3.5 unit/s | 6 mỗi đòn | 3/s | Lao vào, sát thương thấp | Đêm 3 |\n| Tank | 400 | 0.8 unit/s | 30 mỗi đòn | 20/s | Phá wall rất mạnh, miễn đẩy lùi | Đêm 5 |\n| Spitter | 50 | Chậm | Chưa chốt | Chưa chốt | Đứng xa, phun axit qua wall | Đêm 7 |\n| Boss (mỗi town) | 1500+ | Vừa | Chưa chốt | Chưa chốt | Nhiều pha tấn công | Đêm cuối town |\n\n- **Số phát để hạ:** Walker: Pistol 3, Shotgun 1 (trúng đủ 6 viên), Rifle 1. Tank: Pistol 20.\n- **Hoãn:** Spitter và Boss làm sau khi Town 1 chơi ổn. Bảng wave Town 1 hiện chỉ dùng Walker, Runner, Tank."
+  },
+  {
+   "id": "survivor-dong-doi-milestone-6",
+   "ten": "Survivor đồng đội (Milestone 6)",
+   "md": "Player có thể gặp và giải cứu survivor khác để hỗ trợ phòng thủ. Survivor không có đồ riêng: họ **dùng chung tài nguyên và vũ khí mà player đã loot được**.\n\n- **Vũ khí:** survivor chỉ chiến đấu khi player giao cho một vũ khí lấy từ kho base. Vũ khí đã giao thì player không dùng cùng lúc được.\n- **Đạn:** trừ vào kho chung. Hết loại đạn của vũ khí đang cầm thì survivor ngừng bắn.\n- **Thức ăn và hồi máu:** mỗi survivor tốn 1 thức ăn mỗi ngày; hồi máu bằng băng gạc và medkit của kho chung.\n- **Cách gặp:** thỉnh thoảng có người kẹt trong một địa điểm, ngẫu nhiên theo run. Giữ E để cứu; thoát ra kịp giờ thì họ về base.\n- **Ban đêm:** sau wall có 2 chốt gác. Survivor đứng yên tại chốt và tự bắn ngang về bên phải, chậm hơn player. Dùng chung code với Turret.\n- **Giới hạn:** tối đa 2 survivor ở Town 1. Survivor có HP; chết là mất hẳn trong run đó.\n- **Chưa chốt:** HP và tốc độ bắn của survivor, tỉ lệ gặp, hậu quả khi thiếu thức ăn, vũ khí đang cầm còn hay mất khi survivor chết."
+  },
+  {
+   "id": "wave-va-dieu-kien-thang-thua",
+   "ten": "Wave và điều kiện thắng / thua",
+   "md": "Mỗi đêm là một wave được định nghĩa bằng data (ScriptableObject). Tôi tự sắp xếp số lượng, loại zombie và nhịp spawn.\n\n- **Điều kiện thắng đêm:** tùy wave, là **giết hết** toàn bộ zombie hoặc **sống sót** qua N giây.\n- **Chống kẹt:** khi còn 3 zombie trở xuống, chúng bỏ wall và lao thẳng tới player nhanh hơn 1.5 lần. Nếu 20 giây không con nào gây hay nhận sát thương thì tự chết.\n- **Hết giờ ở đêm sống sót:** zombie còn lại rút ra mép map.\n- **Thua:** player chết thì mất toàn bộ đồ trong run, giữ điểm Survivor và bắt đầu lại ở town cao nhất đã mở. Wall sập không thua ngay, nhưng zombie sẽ vào base.\n- **Spawn:** ngay ngoài mép phải màn hình, cách wall khoảng 14 unit; player bắn được zombie khi chúng vào màn hình (khoảng 12 unit). Mỗi đêm chia thành vài đợt cách nhau 15–30 giây.\n- **Nhịp:** đợt nhỏ để làm quen; đợt lớn (từ 9 Walker hoặc 8 Runner) vượt sức một khẩu pistol nên wall sẽ bị đánh. Tank ra trước, Walker ra sau 5 giây để che cho Tank.\n- **Thưởng kết toán:** tối thiểu 12 viên 9mm và 3 gỗ mỗi đêm, để hết đạn vẫn gượng lại được.\n- **Ngân sách đạn:** 10 đêm Town 1 có tổng 18210 HP zombie, tương đương khoảng 910 viên 9mm. Để đạn gánh 60–70% thì ngoài 12 viên thưởng mỗi đêm, loot cần cho trung bình khoảng 45–55 viên 9mm mỗi ngày (1 shell tương đương 3 viên). Phần còn lại do trap và cận chiến gánh; cận chiến đánh được zombie đang đứng sát wall.\n\n| Đêm | Điều kiện | Thành phần (Town 1) | Các đợt (giây bắt đầu: nhóm; W = Walker, R = Runner) |\n|---|---|---|---|\n| 1 | Giết hết | 8 Walker | 0s: 3W · 14s: 5W |\n| 2 | Giết hết | 13 Walker | 0s: 4W · 14s: 9W |\n| 3 | Sống sót 90 giây | 15 Walker, 7 Runner | 1W mỗi 12 giây · 38s: 4R 7W · 72s: 3R |\n| 4 | Giết hết | 15 Walker, 9 Runner | 0s: 5W · 16s: 6R · 26s: 10W · 50s: 3R |\n| 5 | Giết hết | 17 Walker, 4 Runner, 1 Tank | 0s: 4R 4W · 18s: 8W · 40s: Tank · 45s: 5W |\n| 6 | Sống sót 120 giây | 21 Walker, 10 Runner, 1 Tank | 1W mỗi 9 giây · 25s: 5R · 55s: Tank · 60s: 5W · 92s: 5R 2W |\n| 7 | Giết hết | 22 Walker, 12 Runner, 1 Tank | 0s: 4R 5W · 20s: Tank · 25s: 7W · 52s: 8R · 64s: 10W |\n| 8 | Giết hết | 18 Walker, 14 Runner, 2 Tank | 0s: 6R 5W · 22s: Tank · 27s: 7W · 56s: 8R · 72s: Tank · 77s: 6W |\n| 9 | Giết hết | 24 Walker, 20 Runner, 2 Tank | 0s: 6R 6W · 24s: Tank · 29s: 7W · 58s: 8R 4W · 86s: Tank · 91s: 7W · 118s: 6R |\n| 10 | Giết hết | 29 Walker, 18 Runner, 3 Tank | 0s: 6R 6W · 24s: Tank · 29s: 8W · 60s: 8R 4W · 88s: Tank · 93s: 7W · 124s: Tank · 129s: 4R 4W |\n\n**Mục tiêu khi test (ước tính từ mô phỏng):** chỉ dùng pistol, 1 wall gỗ 200 HP, không trap, không survivor. Người chơi trung bình giữ được 60% tốc độ bắn tối đa, người chơi khá 75%. Con số dao động khoảng 30% khi đổi khoảng cách spawn 1 unit, nên chỉ dùng để so sánh giữa các đêm.\n\n| Đêm | Tổng HP zombie | Đạn 9mm tương đương | Wall mất, người chơi trung bình | Wall mất, người chơi khá |\n|---|---|---|---|---|\n| 1 | 480 | 24 | 0 HP | 0 HP |\n| 2 | 780 | 39 | 8 HP | 0 HP |\n| 3 | 1145 | 57 | 7 HP | 0 HP |\n| 4 | 1215 | 61 | 24 HP | 0 HP |\n| 5 | 1560 | 78 | 35 HP | 0 HP |\n| 6 | 2010 | 100 | 73 HP | 20 HP |\n| 7 | 2140 | 107 | 141 HP | 34 HP |\n| 8 | 2370 | 118 | 184 HP | 45 HP |\n| 9 | 2940 | 147 | 222 HP | 60 HP |\n| 10 | 3570 | 178 | 400 HP | 102 HP |\n\n- Town sau dùng cùng cấu trúc với hệ số nhân (HP ×1.3, số lượng ×1.5...).\n- **Spitter và Boss (khi làm xong):** từ đêm 7, thay 3 Walker trong mỗi đợt lớn bằng Spitter; đêm 10 thay 3 Tank bằng Boss."
+  },
+  {
+   "id": "progression-roguelike-questline-nhieu-town",
+   "ten": "Progression: roguelike, questline, nhiều town",
+   "md": "Run đầu tiên bắt đầu ở Town 1; các run sau bắt đầu ở town cao nhất đã mở. Sống sót đủ số đêm và hoàn thành questline chính của town thì được chuyển sang town tiếp theo.\n\n- **Questline mỗi town:** 3–4 bước, gắn với loot ở các địa điểm. Town 1: tìm pin ở Supermarket → gom 3 can xăng ở Gas Station → tìm radio ở Police Station → rời thị trấn. Bước quest đi theo địa điểm, nên đường đi đổi theo map của từng run.\n- **Town mới:** map lớn hơn, nhiều slot và địa điểm hơn, loot tốt hơn, zombie mạnh và đông hơn; dùng cùng cách xếp ngẫu nhiên.\n- **Meta progression (giữ lại sau khi chết):** điểm Survivor chỉ dùng để mua lợi thế khởi đầu (thêm đạn, thêm AP, ba lô lớn). Vũ khí và công trình nào xuất hiện do town quyết định (bảng dưới).\n- **Save:** game tự lưu mỗi sáng.\n\n| Town | Số đêm | Địa điểm | Mở khóa |\n|---|---|---|---|\n| 1 – Small Town | 10 | 7 | Pistol, Shotgun, wall gỗ, Spike, Bear trap |\n| 2 – Suburb | 12 | 9 (+ Mall, School) | SMG, wall kim loại, Fire trap |\n| 3 – City | 14 | 11 (+ Military Base) | Rifle, Turret |"
+  },
+  {
+   "id": "danh-sach-asset-can-tim",
+   "ten": "Danh sách asset cần tìm",
+   "md": "Tất cả asset phải **cùng một phong cách và cùng tỉ lệ pixel**. Gốc phong cách là bộ nhân vật [**Zombie & Survivor Asset Pack – MtPixls**](https://mtpixls.itch.io/zombie-asset-pack) (side-view, khung 64x64): mọi asset khác phải khớp theo bộ này.\n\n- **Chuẩn kỹ thuật:** pixel art, khung nhân vật 64 px, **PPU = 64**, Filter Mode = Point, Compression = None.\n- **Đặt tên file** không dấu, theo mẫu zombie_walker_walk.png.\n- **Zombie theo địa điểm:** dùng 20 trang phục zombie của MtPixls, ví dụ cảnh sát và SWAT ở Police Station, bác sĩ và y tá ở Hospital, công nhân ở Hardware Store.\n- **Phần nhờ AI vẽ:** luôn gửi kèm ảnh sprite MtPixls làm mẫu, rồi giảm màu về cùng palette bằng Aseprite.\n- **Kiểm tra trước khi mua:** đặt preview hai pack cạnh nhau ở cùng zoom để so độ lớn pixel."
+  },
+  {
+   "id": "kien-truc-ky-thuat-unity",
+   "ten": "Kiến trúc kỹ thuật Unity",
+   "md": "Toàn bộ nội dung (item, zombie, wave, địa điểm, chi phí AP) nằm trong **ScriptableObject**, nên việc cân bằng game chỉ là sửa data, không đụng code.\n\n- **Pipeline:** URP 2D (2D Light cho ngày và đêm), Input System mới, Cinemachine cho camera bám player.\n- **Code:** C#, tên biến và comment không dấu.\n\n```text\nAssets/_Game/\nScripts/ Core/ (GameManager, DayNightManager, ActionPoints)\nPlayer/ Combat/ Zombies/ Building/ Loot/ UI/ Save/\nData/ Items/ Weapons/ Zombies/ Waves/ Locations/ Towns/ Quests/\nPrefabs/ Scenes/ Art/ Audio/\nEditor/ (tool tu dong dung prefab, level)\n```\n\n- **Scene:** MainMenu, Town_01, Town_02... Nội thất tòa nhà là vùng riêng trong cùng scene để khỏi phải load.\n- **Sinh map:** một TownGenerator dựng con phố lúc bắt đầu run từ data: danh sách slot (vị trí, AP) và danh sách địa điểm (prefab mặt tiền, các mẫu nội thất, bảng loot). Tách slot và địa điểm ngay từ đầu để việc xáo chỉ là đổi cặp ghép.\n- **State machine** cho GameManager: Day → Dusk → Night → Summary → Day / GameOver.\n- **Object pooling** cho zombie và đạn để tránh giật lag."
+  }
+ ],
+ "asset": [
+  {
+   "id": "as-player-zombie",
+   "ten": "Player + Zombie",
+   "md": "**Player + Zombie:** MtPixls (đã có loot, mở cửa, leo thang, dao, pistol, shotgun, 20 zombie)."
+  },
+  {
+   "id": "as-vu-khi-bo-sung",
+   "ten": "Vũ khí bổ sung",
+   "md": "**Vũ khí bổ sung:** SMG, Rifle, rìu (vẽ thêm theo style MtPixls)."
+  },
+  {
+   "id": "as-zombie-dac-biet",
+   "ten": "Zombie đặc biệt",
+   "md": "**Zombie đặc biệt:** Runner dùng sprite MtPixls với animation nhanh hơn; Tank tạm dùng sprite phóng to 2× tô màu khác, vẽ lại sau; Spitter và Boss hoãn."
+  },
+  {
+   "id": "as-survivor-dong-doi",
+   "ten": "Survivor đồng đội",
+   "md": "**Survivor đồng đội:** tô lại màu từ sprite survivor của MtPixls (pack chỉ có một nhân vật)."
+  },
+  {
+   "id": "as-tileset-pho-nen-parallax-3-lop",
+   "ten": "Tileset phố + nền parallax 3 lớp",
+   "md": "**Tileset phố + nền parallax 3 lớp** (ngày và đêm), tòa nhà 1 tầng cao khoảng 128–160 px."
+  },
+  {
+   "id": "as-mat-tien-7-toa-nha",
+   "ten": "Mặt tiền 7 tòa nhà",
+   "md": "**Mặt tiền 7 tòa nhà** và **nội thất** (kệ, tủ, thùng, giường, quầy). Mặt tiền cùng một bề rộng để đặt vào slot nào cũng vừa; mỗi địa điểm 2–3 mẫu nội thất."
+  },
+  {
+   "id": "as-cong-trinh",
+   "ten": "Công trình",
+   "md": "**Công trình:** wall gỗ và kim loại (3 trạng thái: nguyên, nứt, sắp sập), các trap."
+  },
+  {
+   "id": "as-icon-item",
+   "ten": "Icon item",
+   "md": "**Icon item:** 32×32 cho tất cả item trong bảng Loot."
+  },
+  {
+   "id": "as-ui",
+   "ten": "UI",
+   "md": "**UI:** thanh HP, AP, đạn, đồng hồ loot, khung inventory, nút."
+  },
+  {
+   "id": "as-hieu-ung",
+   "ten": "Hiệu ứng",
+   "md": "**Hiệu ứng:** máu, nổ, lửa, khói (sprite sheet)."
+  },
+  {
+   "id": "as-am-thanh",
+   "ten": "Âm thanh",
+   "md": "**Âm thanh:** tiếng súng, reload, zombie, bước chân, nhạc ngày và đêm."
+  }
+ ],
+ "moc": [
+  {
+   "id": "m1",
+   "ten": "Core",
+   "y": "Nhân vật, Walker và wall chơi được bằng hình khối",
+   "viec": [
+    {
+     "id": "tao-project",
+     "buoi": 1,
+     "ten": "Tạo project riêng cho game zombie",
+     "xong": "Project mở được, dùng mẫu 2D URP, có sẵn cây thư mục trong Assets/_Game."
+    },
+    {
+     "id": "di-chuyen",
+     "buoi": 2,
+     "ten": "Player đi trái phải bằng A/D",
+     "xong": "Đi đúng 5 unit mỗi giây, máy nhanh hay chậm đều như nhau."
+    },
+    {
+     "id": "mau",
+     "buoi": 3,
+     "ten": "Player và Walker có máu, biết nhận sát thương",
+     "xong": "Player 100 HP, Walker 60 HP, về 0 thì biến mất, Console in đúng số máu còn lại."
+    },
+    {
+     "id": "vu-khi",
+     "buoi": 4,
+     "ten": "Viết lớp vũ khí chung cho pistol và dao",
+     "xong": "Đổi qua lại bằng phím 1 và 2 mà code tấn công không phải viết hai lần."
+    },
+    {
+     "id": "canh-thu",
+     "buoi": 5,
+     "ten": "Chia Milestone 1 thành việc nhỏ và dựng cảnh thử",
+     "xong": "Có một scene thử riêng, mở lên bấm Play là chơi được ngay."
+    },
+    {
+     "id": "canh-2d",
+     "buoi": 6,
+     "ten": "Dựng đoạn phố và base bằng hình khối",
+     "xong": "Camera thấy khoảng 12 unit về bên phải, base có đúng 1 wall."
+    },
+    {
+     "id": "huong-mat",
+     "buoi": 8,
+     "ten": "Quay mặt theo phía con chuột",
+     "xong": "Chuột sang bên nào, player quay mặt và bắn ngang về bên đó."
+    },
+    {
+     "id": "ban-sung",
+     "buoi": 9,
+     "ten": "Bắn pistol, có băng đạn và nạp đạn",
+     "xong": "3 phát mỗi giây, băng 12 viên, bấm R mất 1,2 giây mới bắn tiếp được."
+    },
+    {
+     "id": "trung-dan",
+     "buoi": 10,
+     "ten": "Đạn trúng Walker thì trừ máu",
+     "xong": "Pistol gây 20 sát thương, bắn 3 phát hạ một Walker."
+    },
+    {
+     "id": "layer",
+     "buoi": 11,
+     "ten": "Tách layer cho đạn, wall và zombie",
+     "xong": "Đạn của mình bay xuyên wall, còn zombie bị wall chặn lại."
+    },
+    {
+     "id": "can-chien",
+     "buoi": 12,
+     "ten": "Đánh cận chiến bằng dao",
+     "xong": "2 đòn mỗi giây, chỉ trúng zombie ở sát trước mặt, đánh được con đang đứng sát wall."
+    },
+    {
+     "id": "walker-ai",
+     "buoi": 14,
+     "ten": "Walker tự đi tới, phá wall rồi đánh player",
+     "xong": "Wall mất 5 HP mỗi giây, sập rồi thì Walker đi tiếp vào đánh player 10 mỗi đòn."
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "ten": "Ngày/Đêm và AP",
+   "y": "Có lựa chọn ban ngày: loot hay xây",
+   "viec": [
+    {
+     "id": "state-machine",
+     "buoi": 15,
+     "ten": "GameManager chạy vòng Ngày, Hoàng hôn, Đêm, Kết toán",
+     "xong": "Tự chuyển đủ vòng, player chết thì sang Game Over."
+    },
+    {
+     "id": "ap",
+     "buoi": 15,
+     "ten": "Hệ thống 12 điểm hành động",
+     "xong": "Mỗi hoạt động trừ đúng AP, về 0 thì sang hoàng hôn 10 giây."
+    },
+    {
+     "id": "wave-1-3",
+     "buoi": 15,
+     "ten": "Wave cho đêm 1 đến 3",
+     "xong": "Đúng số lượng và giây bắt đầu trong bảng wave, đêm 3 thắng khi sống sót 90 giây."
+    },
+    {
+     "id": "nut-ngay",
+     "buoi": 17,
+     "ten": "Giao diện ban ngày: AP, các nút hoạt động, nút Kết thúc ngày",
+     "xong": "Thiếu AP thì nút tự khóa."
+    },
+    {
+     "id": "sua-wall",
+     "buoi": 17,
+     "ten": "Sửa wall ban ngày",
+     "xong": "Tốn 1 AP và vật liệu, cộng 100 HP, không vượt máu tối đa."
+    },
+    {
+     "id": "loot-gia",
+     "buoi": 17,
+     "ten": "Loot giả để thử nhịp chơi",
+     "xong": "Bấm nút thì trừ AP và nhận ngay vật liệu, đạn ngẫu nhiên."
+    },
+    {
+     "id": "anh-sang",
+     "buoi": null,
+     "ten": "Ánh sáng đổi theo AP còn lại",
+     "xong": "12 AP là sáng, về 0 là chiều tối, dùng 2D Light của URP."
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "ten": "Loot minigame",
+   "y": "Đi loot thật, có đồng hồ và rủi ro",
+   "viec": [
+    {
+     "id": "vao-nha",
+     "buoi": 10,
+     "ten": "Đứng trước cửa bấm E để vào tòa nhà",
+     "xong": "Hiện hộp xác nhận kèm số AP, đồng ý mới trừ AP và vào trong."
+    },
+    {
+     "id": "tieng-on",
+     "buoi": 12,
+     "ten": "Tiếng súng kéo zombie tới",
+     "xong": "Bắn thì zombie trong vùng âm thanh tìm tới, dùng dao thì không."
+    },
+    {
+     "id": "dong-ho",
+     "buoi": 15,
+     "ten": "Đồng hồ loot và rút lui",
+     "xong": "Hết giờ mà chưa ra cửa thì rơi nửa túi đồ và mất 30% HP."
+    },
+    {
+     "id": "tui-do",
+     "buoi": 17,
+     "ten": "Túi đồ theo ô và kho base",
+     "xong": "Túi đầy thì không nhặt thêm được, về base đồ tự vào kho."
+    },
+    {
+     "id": "sprite",
+     "buoi": 24,
+     "ten": "Thay hình khối bằng sprite MtPixls có animation",
+     "xong": "Đứng, đi, bắn, đánh, chết chuyển đúng lúc, PPU 64, không bị nhòe."
+    },
+    {
+     "id": "item-data",
+     "buoi": 28,
+     "ten": "Đưa vũ khí, item, địa điểm vào ScriptableObject",
+     "xong": "Đổi sát thương hay AP chỉ cần sửa data, không đụng code."
+    },
+    {
+     "id": "container",
+     "buoi": 28,
+     "ten": "Container có bảng loot riêng",
+     "xong": "Giữ E từ 1 đến 3 giây mới lục xong, luôn có 1 container hiếm lục lâu hơn."
+    },
+    {
+     "id": "xao-map",
+     "buoi": 29,
+     "ten": "Xáo 7 địa điểm vào 7 slot theo seed",
+     "xong": "Cùng seed ra cùng map, vi phạm ràng buộc thì xáo lại."
+    },
+    {
+     "id": "camera",
+     "buoi": null,
+     "ten": "Camera bám player ban ngày, đứng yên ban đêm",
+     "xong": "Dùng Cinemachine, ban đêm luôn thấy hết zombie đang tới."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "ten": "Xây dựng",
+   "y": "Wall và trap đặt được vào ô",
+   "viec": [
+    {
+     "id": "vet-nut",
+     "buoi": 26,
+     "ten": "Wall báo khi mất máu và đổi hình",
+     "xong": "Có 3 trạng thái nguyên, nứt, sắp sập, wall không cần biết giao diện."
+    },
+    {
+     "id": "che-do-xay",
+     "buoi": 27,
+     "ten": "Chế độ xây, bấm B để mở",
+     "xong": "Chỉ đặt được vào 2 slot wall và 3 slot trap, thiếu AP hoặc vật liệu thì báo."
+    },
+    {
+     "id": "trap",
+     "buoi": 27,
+     "ten": "Spike trap và Bear trap",
+     "xong": "Spike dùng 10 lần, Bear trap giữ chân 3 giây rồi mất."
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "ten": "Wave đầy đủ",
+   "y": "Chơi trọn 10 đêm của Town 1",
+   "viec": [
+    {
+     "id": "chong-ket",
+     "buoi": 14,
+     "ten": "Chống kẹt khi còn ít zombie",
+     "xong": "Còn 3 con trở xuống thì chúng bỏ wall, chạy nhanh hơn 1,5 lần tới player."
+    },
+    {
+     "id": "ket-toan",
+     "buoi": 19,
+     "ten": "Màn hình kết toán mỗi đêm",
+     "xong": "Hiện thưởng tối thiểu 12 viên 9mm và 3 gỗ rồi mới sang ngày mới."
+    },
+    {
+     "id": "thang-thua",
+     "buoi": 26,
+     "ten": "Thắng, thua báo bằng event",
+     "xong": "Giết hết hoặc hết giờ thì thắng đêm, player chết thì mất đồ trong run."
+    },
+    {
+     "id": "wave-so",
+     "buoi": 28,
+     "ten": "Đủ 10 đêm bằng ScriptableObject",
+     "xong": "Mỗi đêm một file data, khớp bảng wave."
+    },
+    {
+     "id": "runner-tank",
+     "buoi": 29,
+     "ten": "Thêm Runner và Tank từ data",
+     "xong": "Runner có từ đêm 3, Tank từ đêm 5 và không bị đẩy lùi."
+    },
+    {
+     "id": "nhay-dem",
+     "buoi": 31,
+     "ten": "Nút nhảy tới đêm bất kỳ để test",
+     "xong": "Chuột phải vào component trong Inspector là chọn được đêm."
+    },
+    {
+     "id": "pool",
+     "buoi": null,
+     "ten": "Object pooling cho zombie và đạn",
+     "xong": "Đêm 10 chạy không giật."
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "ten": "Survivor đồng đội",
+   "y": "Có người cùng phòng thủ",
+   "viec": [
+    {
+     "id": "chot-gac",
+     "buoi": 12,
+     "ten": "Survivor đứng chốt và tự bắn",
+     "xong": "2 chốt sau wall, bắn ngang về bên phải, chậm hơn player."
+    },
+    {
+     "id": "giao-sung",
+     "buoi": 27,
+     "ten": "Giao vũ khí và dùng đạn của kho chung",
+     "xong": "Súng đã giao thì player không cầm được, hết đạn thì survivor ngừng bắn."
+    },
+    {
+     "id": "giai-cuu",
+     "buoi": 28,
+     "ten": "Gặp và cứu survivor khi đi loot",
+     "xong": "Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1."
+    },
+    {
+     "id": "thuc-an",
+     "buoi": 29,
+     "ten": "Mỗi survivor tốn 1 thức ăn mỗi ngày",
+     "xong": "Kho tự trừ khi sang ngày mới. Cần chốt trước hậu quả khi thiếu thức ăn."
+    }
+   ]
+  },
+  {
+   "id": "m7",
+   "ten": "Progression",
+   "y": "Có mục tiêu dài hơn một run",
+   "viec": [
+    {
+     "id": "json",
+     "buoi": 13,
+     "ten": "Thử ghi và đọc kho đồ bằng JSON",
+     "xong": "Tắt Play rồi bật lại vẫn đọc ra đúng số lượng."
+    },
+    {
+     "id": "quest",
+     "buoi": 28,
+     "ten": "Questline Town 1",
+     "xong": "Pin, 3 can xăng, radio, rồi rời thị trấn."
+    },
+    {
+     "id": "tu-luu",
+     "buoi": 30,
+     "ten": "Tự lưu mỗi sáng",
+     "xong": "Mở lại game vào đúng ngày, đúng map và đúng kho đồ."
+    },
+    {
+     "id": "diem-survivor",
+     "buoi": 30,
+     "ten": "Điểm Survivor giữ lại sau khi chết",
+     "xong": "Mua được lợi thế khởi đầu: thêm đạn, thêm AP, ba lô lớn."
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "ten": "Polish",
+   "y": "Nhìn, nghe và cân bằng",
+   "viec": [
+    {
+     "id": "am-thanh",
+     "buoi": 16,
+     "ten": "Tiếng súng, nạp đạn, zombie, bước chân, nhạc ngày và đêm",
+     "xong": "Nhạc đổi khi chuyển ngày đêm, chỉnh được âm lượng."
+    },
+    {
+     "id": "co-man-hinh",
+     "buoi": 18,
+     "ten": "Giao diện vừa mọi cỡ màn hình",
+     "xong": "Đổi độ phân giải mà nút và khung không vỡ."
+    },
+    {
+     "id": "thanh-mau",
+     "buoi": 20,
+     "ten": "Thanh máu, AP và đạn dùng Mask",
+     "xong": "Thanh tụt đúng tỉ lệ, viền không bị méo."
+    },
+    {
+     "id": "font",
+     "buoi": 21,
+     "ten": "Font hiện đủ dấu tiếng Việt",
+     "xong": "Không còn ô vuông thay cho chữ có dấu."
+    },
+    {
+     "id": "duong-dan",
+     "buoi": 22,
+     "ten": "Vệt đạn khi bắn",
+     "xong": "Vệt hiện theo đường bay rồi tắt nhanh."
+    },
+    {
+     "id": "hieu-ung",
+     "buoi": 23,
+     "ten": "Máu, khói, lửa, nổ",
+     "xong": "Hiệu ứng tự biến mất, không dồn lại trong scene."
+    },
+    {
+     "id": "anim-nang-cao",
+     "buoi": 25,
+     "ten": "Animation mượt hơn cho player",
+     "xong": "Vừa đi vừa bắn hoặc nạp đạn mà không bị khựng."
+    },
+    {
+     "id": "can-bang",
+     "buoi": null,
+     "ten": "Chơi thử và chỉnh số liệu",
+     "xong": "So lượng wall mất mỗi đêm với bảng mục tiêu khi test."
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "ten": "Town 2, 3, Spitter và Boss",
+   "y": "Chỉ làm khi Town 1 đã chơi ổn",
+   "viec": [
+    {
+     "id": "spitter",
+     "buoi": null,
+     "ten": "Spitter phun axit qua wall",
+     "xong": "Cần chốt trước tốc độ và sát thương."
+    },
+    {
+     "id": "boss",
+     "buoi": null,
+     "ten": "Boss đêm cuối mỗi town",
+     "xong": "Cần chốt trước các pha tấn công."
+    },
+    {
+     "id": "town-2",
+     "buoi": null,
+     "ten": "Town 2: Suburb",
+     "xong": "12 đêm, 9 địa điểm, mở SMG, wall kim loại, Fire trap."
+    },
+    {
+     "id": "town-3",
+     "buoi": null,
+     "ten": "Town 3: City",
+     "xong": "14 đêm, 11 địa điểm, mở Rifle và Turret."
+    }
+   ]
+  }
+ ]
+}
