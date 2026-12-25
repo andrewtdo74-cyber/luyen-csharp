@@ -89,6 +89,13 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
 - Đánh dấu bước, ghi chú, chỗ chưa hiểu lưu ở `S.lt.uNN` nên đồng bộ giữa các máy như tiến độ C#. Không tính vào kế hoạch hay thống kê C#.
 
+## Công cụ trong Unity Editor
+- Mã nguồn ở `unity/LuyenCSharp/Editor`: `SoMay.cs` (sổ trên máy, gom lỗi, đóng gói), `MayChu.cs` (gọi mạng), `TheoDoi.cs` (chạy ngầm trong Editor), `CuaSoDashboard.cs` (cửa sổ). Người dùng tải `unity/LuyenCSharp.unitypackage` ở trang `#u-game`, tab Công cụ Unity.
+- Sửa xong chạy `python3 tools/verify_unity_tool.py` (biên dịch với UnityEditor.dll, chạy thử ngoài Unity), rồi `python3 tools/build_unity_tool.py` để đóng gói lại. GUID cố định, nên nhập bản mới sẽ đè lên bản cũ.
+- Công cụ gọi `api/unity.js`: GET trả việc kế tiếp, POST gộp giờ, lỗi và việc đã xong vào kho chung. Kiểm tra: `npm install && node --test unity/test/unity-api.test.mjs`.
+- Dữ liệu: `S.lt.uedit` (`tg` giây theo ngày, `loi`, `may`, `ghi`) **chỉ máy chủ ghi**, trang web chỉ đọc. Cách sửa và lỗi đã xóa do người dùng ghi nằm ở `S.lt.uloi.sua` và `S.lt.uloi.an`.
+- Kho Blob miễn phí cho 2.000 lần ghi mỗi tháng, quá thì bị khóa 30 ngày. Công cụ tự gửi 20 phút một lần, tối đa 15 lần mỗi ngày (kể cả tick và bấm tay là 30); máy chủ chặn ở 60. Đừng nới các số này nếu chưa tính lại.
+
 ## Quy tắc chấm
 
 - Phần **Học**: gợi ý, bài giảng, lời giải mở tự do.
