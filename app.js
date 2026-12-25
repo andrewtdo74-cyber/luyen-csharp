@@ -1411,11 +1411,24 @@ const gTiep = u => gViec().find(v => !gXong(v.id) && gHoc(u, v)); // viec dau ti
 const gThe = (v, moc) => { const b = v.buoi && D.lichUnity.buoi.find(x => x.buoi === v.buoi);
   const g = gBai().find(x => x.game === v.id);
   return `<div class="ustep${gXong(v.id) ? ' done' : ''}"><div class="ustep-h gv"><h3>${esc(v.ten)}</h3>${uCheck('ugame', v.id)}</div><p class="gx"><b>Xong khi:</b> ${esc(v.xong)}</p><p class="muted gb">${moc ? `<a href="#u-game-${v.id}">Milestone ${v.m.id.slice(1)}: ${esc(v.m.ten)}</a>` : b ? `Học ở <a href="#unity-${b.buoi}">buổi ${b.buoi}: ${esc(uTen(b))}</a> · ${esc(uDate(b.ngay))}${g ? ` · <a href="#unity-${b.buoi}-${g.id}">Làm trong bài tập "${esc(g.ten)}"</a>` : ''}` : 'Lớp không có buổi riêng cho phần này, cần tự tìm hiểu thêm'}</p></div>`; };
+// Bo hinh tam: tools/build_hinh_tam.py dong goi, tools/hinh_tam/xem_truoc.py ghep hai anh
+const G_HINH_TAM = `<div class="md" style="margin-bottom:28px"><h2 style="margin-top:0">Bộ hình tạm cho Town 1</h2>
+  <p>Player, survivor, zombie, súng, wall, trap, 7 địa điểm, nội thất, icon, giao diện và hiệu ứng, cùng một phong cách. Dùng để làm game trước khi có bộ MtPixls.</p>
+  <div class="ht">${[['ngay', 'Cảnh ban ngày: player cầm rìu đi trên phố, có nhà thờ, siêu thị, base và cây xăng'], ['dem', 'Cảnh ban đêm: player và survivor đứng sau wall gỗ bắn về phía zombie']].map(([k, t]) => `<img src="unity/hinh-tam-${k}.png" width="2272" height="1280" loading="lazy" alt="${t}">`).join('')}</div>
+  <p><a class="btn" href="unity/ZombieTown-HinhTam.unitypackage" download>Tải bộ hình</a></p>
+  <ol><li>Mở project ZombieTown, nhấp đúp vào file vừa tải rồi bấm <b>Import</b>. Hình nằm ở <code>Assets/_Game/Art/HinhTam</code>.</li>
+  <li><b>Thay hình vuông:</b> chọn <code>Player</code>, bấm mũi tên cạnh <code>player_idle</code> trong cửa sổ Project để thấy từng khung, kéo <code>player_idle_0</code> vào ô <b>Sprite</b> của Sprite Renderer. Đặt lại Scale <code>1, 1, 1</code> và màu trắng.</li>
+  <li><b>Có animation sẵn:</b> kéo file trong thư mục <code>Animations</code>, ví dụ <code>player_walk</code>, thả lên vật trong Hierarchy. Unity tự thêm Animator, bấm Play là chạy.</li></ol>
+  <ul><li>Mọi nhân vật quay mặt sang phải. Zombie đi sang trái thì tick <b>Flip X</b> trong Sprite Renderer.</li>
+  <li>Điểm neo nằm ở bàn chân. Vị trí Y của vật chính là mặt đất, không phải giữa người như hình vuông.</li>
+  <li>Hình <code>player_pistol_...</code> đã có súng trên tay. Muốn giữ vật con <code>Sung</code> thì dùng <code>player_idle</code> và <code>weapon_pistol</code>.</li>
+  <li>Hình tĩnh có nhiều trạng thái: <code>wall_wood_0</code> nguyên, <code>_1</code> nứt, <code>_2</code> sắp sập, <code>_3</code> đã sập. Các <code>container_...</code> có <code>_0</code> chưa lục và <code>_1</code> đã lục.</li>
+  <li>Muốn đổi phong cách, nhắn Claude. Nhập gói mới là hình trong scene tự đổi theo, không phải kéo lại.</li></ul></div>`;
 function uGame(go) {
   const v = $('#v-upage'), u = uState(), G = D.game;
   if (!u || !G) { v.innerHTML = uHead('Game của tôi', 'Không tải được dữ liệu game.'); return; }
   const all = gViec(), tiep = gTiep(u);
-  if (go === 'cong-cu' || go === 'nhat-ky') { UL.gtab = go === 'cong-cu' ? 'cc' : 'nk'; go = ''; history.replaceState(null, '', '#u-game'); }
+  if (go === 'cong-cu' || go === 'nhat-ky' || go === 'hinh-tam') { UL.gtab = go === 'cong-cu' ? 'cc' : go === 'nhat-ky' ? 'nk' : 'as'; go = ''; history.replaceState(null, '', '#u-game'); }
   if (go) { const x = all.find(y => y.id === go); UL.gtab = 'viec'; if (x) UL.gmoc = x.m.id; history.replaceState(null, '', '#u-game'); }
   const dem = m => m.viec.filter(x => gXong(x.id)).length, tab = UL.gtab || 'viec';
   const sel = G.moc.find(m => m.id === UL.gmoc) || tiep?.m || G.moc.find(m => dem(m) < m.viec.length) || G.moc[0];
@@ -1426,7 +1439,7 @@ function uGame(go) {
   if (tab === 'tl' && ph) main = `<div class="learn"><div class="ladder gl">${tl.map(x => `<button class="rung" aria-pressed="${x === ph}" data-gphan="${x.id}"><span class="nm">${esc(x.ten)}</span></button>`).join('')}</div><div class="md"><h2 style="margin-top:0">${esc(ph.ten)}</h2>${md(ph.md)}</div></div>`;
   else if (tab === 'cc') main = eCaiDat();
   else if (tab === 'nk') main = NhatKy.html();
-  else if (tab === 'as') main = `<p class="muted" style="margin-top:0">Đánh dấu asset đã có. Quy chuẩn hình ảnh nằm ở tab Thiết kế và số liệu, mục Danh sách asset.</p>${as.map(x => `<div class="ustep${gXong(x.id) ? ' done' : ''}"><div class="ustep-h gv"><div>${inline(x.md)}</div>${uCheck('ugame', x.id, 'Đã có')}</div></div>`).join('')}`;
+  else if (tab === 'as') main = `${G_HINH_TAM}<p class="muted">Đánh dấu asset đã có. Quy chuẩn hình ảnh nằm ở tab Thiết kế và số liệu, mục Danh sách asset.</p>${as.map(x => `<div class="ustep${gXong(x.id) ? ' done' : ''}"><div class="ustep-h gv"><div>${inline(x.md)}</div>${uCheck('ugame', x.id, 'Đã có')}</div></div>`).join('')}`;
   else main = `<div class="learn"><div class="ladder">${G.moc.map(m => { const k = dem(m), n = m.viec.length; return `<button class="rung ${k === n ? 'full' : ''}" aria-pressed="${m === sel}" data-gmoc="${m.id}"><span class="n">${m.id.slice(1)}</span><span><span class="nm">${esc(m.ten)}</span><br><span class="pc">${k}/${n} việc đã xong</span><span class="bar" style="display:block"><i style="width:${Math.round(k / n * 100)}%"></i></span></span></button>`; }).join('')}</div>
     <div><div class="lvhead"><div><span class="muted">Milestone ${sel.id.slice(1)}</span><h2>${esc(sel.ten)}</h2><p class="muted" style="margin:4px 0 0">${esc(sel.y)}</p></div></div>${sel.viec.map(x => gThe({ ...x, m: sel })).join('')}</div></div>`;
   v.innerHTML = uHead('Game của tôi', `${esc(G.ten)}${G.cap_nhat ? ` · theo GDD cập nhật ${esc(G.cap_nhat)}` : ''} · dự án cá nhân, tách với dự án ${esc(u.L.du_an_cuoi_khoa)} của lớp`)
