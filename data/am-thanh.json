@@ -1,0 +1,496 @@
+{
+ "canh": [
+  {
+   "f": "canh-ngay",
+   "ten": "Cảnh ban ngày",
+   "mo": "Đi trên phố, vào nhà lục đồ, đánh một Walker bằng dao, còi hoàng hôn"
+  },
+  {
+   "f": "canh-dem",
+   "ten": "Cảnh ban đêm",
+   "mo": "Bắn Walker và Runner, Tank phá wall, qua đêm"
+  }
+ ],
+ "nhom": [
+  {
+   "ten": "Nhạc nền",
+   "thu_muc": "Music",
+   "tieng": [
+    {
+     "f": "music_day",
+     "n": 1,
+     "lap": 1,
+     "nhan": "Nhạc ban ngày",
+     "khi": "chậm, buồn, dày dần",
+     "giay": 76.2
+    },
+    {
+     "f": "music_night",
+     "n": 1,
+     "lap": 1,
+     "nhan": "Nhạc ban đêm",
+     "khi": "dồn dập, có trống",
+     "giay": 66.9
+    }
+   ]
+  },
+  {
+   "ten": "Vũ khí",
+   "thu_muc": "Weapons",
+   "tieng": [
+    {
+     "f": "pistol_shoot",
+     "n": 3,
+     "lap": 0,
+     "nhan": "Pistol bắn",
+     "khi": "",
+     "giay": 0.9
+    },
+    {
+     "f": "pistol_reload",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Pistol nạp đạn",
+     "khi": "dài 1,2 giây, bằng thời gian nạp trong GDD",
+     "giay": 1.2
+    },
+    {
+     "f": "shotgun_shoot",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Shotgun bắn",
+     "khi": "có sẵn tiếng lên đạn, dài 1 giây",
+     "giay": 1.0
+    },
+    {
+     "f": "shotgun_reload",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Shotgun nạp đạn",
+     "khi": "6 viên, dài 2,5 giây",
+     "giay": 2.5
+    },
+    {
+     "f": "gun_empty",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Hết đạn",
+     "khi": "bấm bắn khi băng rỗng",
+     "giay": 0.2
+    },
+    {
+     "f": "knife_swing",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Vung dao",
+     "khi": "",
+     "giay": 0.2
+    },
+    {
+     "f": "axe_swing",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Vung rìu",
+     "khi": "dùng được cho gậy",
+     "giay": 0.3
+    },
+    {
+     "f": "melee_hit",
+     "n": 3,
+     "lap": 0,
+     "nhan": "Đánh trúng",
+     "khi": "dao, rìu, gậy trúng zombie",
+     "giay": 0.3
+    },
+    {
+     "f": "bullet_hit",
+     "n": 3,
+     "lap": 0,
+     "nhan": "Đạn trúng",
+     "khi": "đạn trúng zombie",
+     "giay": 0.2
+    }
+   ]
+  },
+  {
+   "ten": "Player",
+   "thu_muc": "Player",
+   "tieng": [
+    {
+     "f": "footstep",
+     "n": 4,
+     "lap": 0,
+     "nhan": "Bước chân",
+     "khi": "đi trên phố và trong nhà",
+     "giay": 0.2
+    },
+    {
+     "f": "player_hurt",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Player trúng đòn",
+     "khi": "",
+     "giay": 0.4
+    },
+    {
+     "f": "player_death",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Player chết",
+     "khi": "",
+     "giay": 1.9
+    },
+    {
+     "f": "player_heal",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Băng bó",
+     "khi": "dùng băng gạc hoặc medkit",
+     "giay": 1.1
+    }
+   ]
+  },
+  {
+   "ten": "Zombie",
+   "thu_muc": "Zombies",
+   "tieng": [
+    {
+     "f": "zombie_walker_groan",
+     "n": 3,
+     "lap": 0,
+     "nhan": "Walker rên",
+     "khi": "phát thỉnh thoảng",
+     "giay": 1.7
+    },
+    {
+     "f": "zombie_walker_attack",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Walker đánh",
+     "khi": "",
+     "giay": 0.7
+    },
+    {
+     "f": "zombie_walker_hurt",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Walker trúng đòn",
+     "khi": "",
+     "giay": 0.4
+    },
+    {
+     "f": "zombie_walker_death",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Walker chết",
+     "khi": "",
+     "giay": 1.6
+    },
+    {
+     "f": "zombie_sleep",
+     "n": 1,
+     "lap": 1,
+     "nhan": "Zombie ngủ",
+     "khi": "trong nhà ban ngày, lặp",
+     "giay": 3.6
+    },
+    {
+     "f": "zombie_runner_scream",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Runner hét",
+     "khi": "lúc xuất hiện",
+     "giay": 1.1
+    },
+    {
+     "f": "zombie_runner_attack",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Runner đánh",
+     "khi": "",
+     "giay": 0.5
+    },
+    {
+     "f": "zombie_runner_hurt",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Runner trúng đòn",
+     "khi": "",
+     "giay": 0.4
+    },
+    {
+     "f": "zombie_runner_death",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Runner chết",
+     "khi": "",
+     "giay": 1.4
+    },
+    {
+     "f": "zombie_tank_roar",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Tank gầm",
+     "khi": "lúc xuất hiện",
+     "giay": 2.2
+    },
+    {
+     "f": "zombie_tank_attack",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Tank đánh",
+     "khi": "đánh player hoặc wall",
+     "giay": 1.0
+    },
+    {
+     "f": "zombie_tank_step",
+     "n": 2,
+     "lap": 0,
+     "nhan": "Tank bước",
+     "khi": "",
+     "giay": 0.5
+    },
+    {
+     "f": "zombie_tank_hurt",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Tank trúng đòn",
+     "khi": "",
+     "giay": 0.6
+    },
+    {
+     "f": "zombie_tank_death",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Tank chết",
+     "khi": "",
+     "giay": 2.9
+    }
+   ]
+  },
+  {
+   "ten": "Wall và trap",
+   "thu_muc": "Building",
+   "tieng": [
+    {
+     "f": "wall_wood_hit",
+     "n": 3,
+     "lap": 0,
+     "nhan": "Wall bị đánh",
+     "khi": "",
+     "giay": 0.5
+    },
+    {
+     "f": "wall_wood_crack",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Wall nứt",
+     "khi": "khi đổi sang hình nứt hoặc sắp sập",
+     "giay": 0.9
+    },
+    {
+     "f": "wall_wood_break",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Wall sập",
+     "khi": "khi HP về 0",
+     "giay": 2.0
+    },
+    {
+     "f": "wall_wood_repair",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Sửa wall",
+     "khi": "ba nhát búa",
+     "giay": 1.1
+    },
+    {
+     "f": "build_place",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Đặt công trình",
+     "khi": "wall mới hoặc trap",
+     "giay": 0.6
+    },
+    {
+     "f": "trap_spike_hit",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Spike đâm",
+     "khi": "",
+     "giay": 0.6
+    },
+    {
+     "f": "trap_bear_snap",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Bear trap sập",
+     "khi": "",
+     "giay": 1.1
+    }
+   ]
+  },
+  {
+   "ten": "Lúc đi loot",
+   "thu_muc": "Loot",
+   "tieng": [
+    {
+     "f": "container_search",
+     "n": 1,
+     "lap": 1,
+     "nhan": "Lục đồ",
+     "khi": "trong lúc giữ E, lặp",
+     "giay": 2.4
+    },
+    {
+     "f": "container_open",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Mở container",
+     "khi": "",
+     "giay": 0.8
+    },
+    {
+     "f": "container_locked",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Container bị khóa",
+     "khi": "container hiếm",
+     "giay": 0.6
+    },
+    {
+     "f": "door_open",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Mở cửa tòa nhà",
+     "khi": "",
+     "giay": 1.4
+    },
+    {
+     "f": "item_pickup",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Nhặt đồ",
+     "khi": "",
+     "giay": 0.4
+    },
+    {
+     "f": "loot_tick",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Đồng hồ loot",
+     "khi": "mỗi giây khi gần hết giờ",
+     "giay": 0.1
+    },
+    {
+     "f": "loot_time_up",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Hết giờ loot",
+     "khi": "",
+     "giay": 1.5
+    }
+   ]
+  },
+  {
+   "ten": "Xe và radio",
+   "thu_muc": "Story",
+   "tieng": [
+    {
+     "f": "car_start",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Nổ máy xe",
+     "khi": "đêm 10 trong kịch bản",
+     "giay": 3.4
+    },
+    {
+     "f": "car_engine",
+     "n": 1,
+     "lap": 1,
+     "nhan": "Máy xe chạy",
+     "khi": "lúc xe kéo rào, lặp",
+     "giay": 3.0
+    },
+    {
+     "f": "radio_static",
+     "n": 1,
+     "lap": 1,
+     "nhan": "Radio rè",
+     "khi": "nền cho các câu của Vy, lặp",
+     "giay": 4.0
+    },
+    {
+     "f": "radio_press",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Bấm máy radio",
+     "khi": "",
+     "giay": 0.4
+    }
+   ]
+  },
+  {
+   "ten": "Giao diện và báo hiệu",
+   "thu_muc": "UI",
+   "tieng": [
+    {
+     "f": "ui_click",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Bấm nút",
+     "khi": "",
+     "giay": 0.1
+    },
+    {
+     "f": "ui_confirm",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Đồng ý",
+     "khi": "xác nhận trừ AP",
+     "giay": 0.4
+    },
+    {
+     "f": "ui_denied",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Không được",
+     "khi": "thiếu AP hoặc vật liệu",
+     "giay": 0.3
+    },
+    {
+     "f": "quest_done",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Xong một bước quest",
+     "khi": "",
+     "giay": 1.9
+    },
+    {
+     "f": "dusk_warning",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Hoàng hôn",
+     "khi": "còi báo khi AP về 0",
+     "giay": 5.0
+    },
+    {
+     "f": "night_win",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Qua đêm",
+     "khi": "mở màn hình kết toán",
+     "giay": 4.6
+    },
+    {
+     "f": "game_over",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Thua",
+     "khi": "player chết",
+     "giay": 4.8
+    }
+   ]
+  }
+ ]
+}

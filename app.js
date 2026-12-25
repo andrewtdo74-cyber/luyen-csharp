@@ -1517,8 +1517,8 @@ function uGame(go) {
   const v = $('#v-upage'), u = uState(), G = D.game;
   if (!u || !G) { v.innerHTML = uHead('Game của tôi', 'Không tải được dữ liệu game.'); return; }
   const all = gViec(), tiep = gTiep(u);
-  const moTab = { 'cong-cu': 'cc', 'nhat-ky': 'nk', 'kich-ban': 'kb', 'hinh-tam': 'as' }[go];
-  if (moTab) { UL.gtab = moTab; go = ''; history.replaceState(null, '', '#u-game'); }
+  const moTab = { 'cong-cu': 'cc', 'nhat-ky': 'nk', 'kich-ban': 'kb', 'hinh-tam': 'as', 'am-thanh-tam': 'as' }[go];
+  if (moTab) { UL.gtab = moTab; if (go === 'am-thanh-tam') requestAnimationFrame(() => $('#am-thanh-tam')?.scrollIntoView()); go = ''; history.replaceState(null, '', '#u-game'); }
   if (go) { const x = all.find(y => y.id === go); UL.gtab = 'viec'; if (x) UL.gmoc = x.m.id; history.replaceState(null, '', '#u-game'); }
   const dem = m => m.viec.filter(x => gXong(x.id)).length, tab = UL.gtab || 'viec';
   const sel = G.moc.find(m => m.id === UL.gmoc) || tiep?.m || G.moc.find(m => dem(m) < m.viec.length) || G.moc[0];
@@ -1531,7 +1531,7 @@ function uGame(go) {
   else if (tab === 'kb' && kp) main = doc(kb, kp, 'gkb');
   else if (tab === 'cc') main = eCaiDat();
   else if (tab === 'nk') main = NhatKy.html();
-  else if (tab === 'as') main = `${G_HINH_TAM}<p class="muted">Đánh dấu asset đã có. Quy chuẩn hình ảnh nằm ở tab Thiết kế và số liệu, mục Danh sách asset.</p>${as.map(x => `<div class="ustep${gXong(x.id) ? ' done' : ''}"><div class="ustep-h gv"><div>${inline(x.md)}</div>${uCheck('ugame', x.id, 'Đã có')}</div></div>`).join('')}`;
+  else if (tab === 'as') main = `${G_HINH_TAM}${AmThanh.html()}<p class="muted">Đánh dấu asset đã có. Quy chuẩn hình ảnh nằm ở tab Thiết kế và số liệu, mục Danh sách asset.</p>${as.map(x => `<div class="ustep${gXong(x.id) ? ' done' : ''}"><div class="ustep-h gv"><div>${inline(x.md)}</div>${uCheck('ugame', x.id, 'Đã có')}</div></div>`).join('')}`;
   else main = `<div class="learn"><div class="ladder">${G.moc.map(m => { const k = dem(m), n = m.viec.length; return `<button class="rung ${k === n ? 'full' : ''}" aria-pressed="${m === sel}" data-gmoc="${m.id}"><span class="n">${m.id.slice(1)}</span><span><span class="nm">${esc(m.ten)}</span><br><span class="pc">${k}/${n} việc đã xong</span><span class="bar" style="display:block"><i style="width:${Math.round(k / n * 100)}%"></i></span></span></button>`; }).join('')}</div>
     <div><div class="lvhead"><div><span class="muted">Milestone ${sel.id.slice(1)}</span><h2>${esc(sel.ten)}</h2><p class="muted" style="margin:4px 0 0">${esc(sel.y)}</p></div></div>${sel.viec.map(x => gThe({ ...x, m: sel })).join('')}</div></div>`;
   v.innerHTML = uHead('Game của tôi', `${esc(G.ten)}${G.cap_nhat ? ` · theo GDD cập nhật ${esc(G.cap_nhat)}` : ''} · dự án cá nhân, tách với dự án ${esc(u.L.du_an_cuoi_khoa)} của lớp`)
@@ -1546,6 +1546,7 @@ function uGame(go) {
 }
 NhatKy.batDau({ S: () => S, D: () => D, esc, md, save, toast, today, uDate, slider: sliderHTML, xongMoc: m => m.viec.every(x => gXong(x.id)), mocDangLam: () => gTiep(uState())?.m.id || UL.gmoc,
   dangMo: () => curHash() === 'u-game' && UL.gtab === 'nk', ve: () => { const y = scrollY; uGame(); scrollTo(0, y); } });
+AmThanh.batDau({ esc, toast, dangMo: () => curHash() === 'u-game' && UL.gtab === 'as', ve: () => { const y = scrollY; uGame(); scrollTo(0, y); } });
 DuAnLop.batDau({ S: () => S, D: () => D, LS, $, esc, inline, md, save, ltS: k => ltS(k), giuTam: () => { syncTrack(); persist(); }, lessonDone, daysBetween, uCheck, uTen, uDate, uState, uQua, uHead, uKpis });
 function uThongKe() {
   const u = uState(), L = u.L, days = uTuan(), ts = L.buoi.map(b => ({ b, sec: uSec(uId(b.buoi)), x: uXong(b) }));

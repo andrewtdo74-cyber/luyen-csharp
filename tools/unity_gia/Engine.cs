@@ -173,7 +173,7 @@ namespace UnityEngine
     }
     [AttributeUsage(AttributeTargets.All)] public class SerializeField : Attribute { }
     public class HeaderAttribute : Attribute { public HeaderAttribute(string s) { } } public class RangeAttribute : Attribute { public RangeAttribute(float a, float b) { } } public class TooltipAttribute : Attribute { public TooltipAttribute(string s) { } } public class MinAttribute : Attribute { public MinAttribute(float a) { } }
-    public class RequireComponent : Attribute { public RequireComponent(Type t) { } } public class ContextMenu : Attribute { public ContextMenu(string s) { } }
+    public class DefaultExecutionOrder : Attribute { public int so; public DefaultExecutionOrder(int so) => this.so = so; } public class RequireComponent : Attribute { public RequireComponent(Type t) { } } public class ContextMenu : Attribute { public ContextMenu(string s) { } }
 
     /// <summary>Dieu khien Unity gia: chay tung khung hinh, bam phim, doc Console.</summary>
     public static class May
@@ -181,7 +181,7 @@ namespace UnityEngine
         public static List<GameObject> vat = new List<GameObject>(); public static List<(Object o, float t)> choXoa = new List<(Object, float)>(); public static List<string> log = new List<string>();
         public static float buoc = 1f / 64f; // chia het trong nhi phan de so tron
         public static void Ghi(object o) => log.Add(o?.ToString() ?? "Null");
-        static IEnumerable<MonoBehaviour> Script => vat.ToArray().SelectMany(g => g.comps.OfType<MonoBehaviour>().ToArray());
+        static IEnumerable<MonoBehaviour> Script => vat.ToArray().SelectMany(g => g.comps.OfType<MonoBehaviour>().ToArray()).OrderBy(m => m.GetType().GetCustomAttribute<DefaultExecutionOrder>()?.so ?? 0);
         public static void Khung()
         {
             foreach (var g in vat.ToArray()) if (g.transform.parent is null) g.CapNhat();

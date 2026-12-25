@@ -8,6 +8,7 @@ Dashboard tự học C# cho người mới 100%. Web tĩnh (HTML + JS thuần), 
 index.html                 giao diện + CSS
 app.js                     toàn bộ logic (tab, bài học, làm bài, daily, ôn tập, kiểm tra tháng)
 nhat-ky.js, game.html      nhật ký làm game và trang giới thiệu game
+am-thanh.js                nghe thử và tải bộ âm thanh tạm cho game
 sao-luu.js                 xem bản sao lưu tiến độ và quay lại ngày trước
 data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
 data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, trang Hôm nay của Unity; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
@@ -153,6 +154,12 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - **Đổi phong cách cả bộ:** sửa `tools/hinh_tam/phong_cach.json` (bảng màu, độ bão hòa, độ sáng, bóng, màu viền; `dung` là phong cách đang dùng, có sẵn `mac_dinh`, `u_am`, `hoat_hinh`), rồi chạy `python3 tools/build_hinh_tam.py`, `python3 tools/verify_hinh_tam.py`, `python3 tools/hinh_tam/xem_truoc.py`. Cần Pillow, numpy, PyYAML.
 - GUID và mã sprite tính từ tên file, nên nhập gói mới sẽ đè lên gói cũ và hình trong scene tự đổi. Đừng đổi tên file hay số khung nếu không cần.
 - Chuẩn: PPU 64, khung người 64x64 (Tank 128x128), quay mặt sang phải, điểm neo ở bàn chân, tên file theo mẫu trong GDD. Xuất PNG rời: thêm `--png THU_MUC`.
+
+## Bộ âm thanh tạm cho game (tab Asset ở `#u-game`, mở thẳng bằng `#u-game-am-thanh-tam`)
+- Âm thanh được tổng hợp bằng code trong `tools/am_thanh/`: `tieng.py` (tiếng động, bảng `BANG` ghi tên file, độ to, nhãn), `nhac.py` (nhạc ngày và đêm viết bằng nốt), `nghe_thu.py` (hai cảnh nghe thử), `tong_hop.py` (lõi). Không dùng mẫu thu âm của ai nên không vướng bản quyền. Không sửa tay file âm thanh.
+- Sửa xong chạy `python3 tools/build_am_thanh.py` rồi `python3 tools/verify_am_thanh.py`. Cần numpy, PyYAML và ffmpeg. Lệnh build sinh ra gói `.unitypackage` (file `.ogg`), bản nghe thử `unity/am-thanh/*.mp3` và `data/am-thanh.json`. Xuất WAV gốc: thêm `--wav THU_MUC`.
+- GUID tính từ đường dẫn file, nên nhập gói mới sẽ đè lên gói cũ và tiếng đã gắn trong game tự đổi. Đừng đổi tên file nếu không cần.
+- `am-thanh.js` vẽ khung nghe thử và tải.
 
 ## Quy tắc chấm
 
