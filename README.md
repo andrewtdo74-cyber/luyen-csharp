@@ -11,6 +11,7 @@ data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa 
 data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, trang Hôm nay của Unity; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
 data/game-unity.json        lộ trình, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
 data/unity-lessons.json    bài học Unity (trang #unity-N) — SINH TỰ ĐỘNG từ tools/bai_giang_unity/
+data/nhan-xet.json         nhận xét của Claude cho phần giải thích lại bài (lịch 23:30 ghi bằng tools/giai_thich.mjs)
 content/*.txt              nội dung gốc: bài giảng + bài tập (sửa ở đây)
                            them-*.txt: bộ bài luyện thêm thứ hai (206 bài, cờ x)
 tools/build_lessons.py     content/*.txt -> data/lessons.json
