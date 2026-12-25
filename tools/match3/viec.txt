@@ -55,7 +55,7 @@ man-tran | 17 | can | - | Bố cục màn hình trận đấu | Quái ở trên,
 > Vẽ khung ra giấy trước. Dùng Layout Group cho hàng chỉ số để không phải canh tay từng ô.
 ty-le | 18 | can | - | Màn hình không vỡ khi đổi tỉ lệ | Thử 16:9, 16:10 và 9:16 trong cửa sổ Game, không có chữ hay nút nào bị cắt.
 > Đặt Canvas Scaler về Scale With Screen Size. Khung nền co giãn thì dùng ảnh 9-slice.
-> Hôm nay lớp kiểm tra giữa khóa, để việc này sang hôm sau cũng được.
+> Buổi 18 lớp kiểm tra giữa khóa, để việc này sang hôm sau cũng được.
 thang-thua | 19 | can | - | Màn hình thắng, thua và nút chơi lại | Chơi được một trận từ đầu tới cuối mà không cần bấm lại Play.
 > Chơi lại nghĩa là đưa mọi số liệu về ban đầu. Liệt kê ra giấy những gì cần đưa về trước khi viết.
 che-khung | 20 | can | - | Che phần đá nằm ngoài khung bàn cờ | Đá mới trượt vào từ mép trên, không thấy đá lơ lửng phía ngoài khung.

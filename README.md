@@ -11,6 +11,7 @@ nhat-ky.js, game.html      nhật ký làm game và trang giới thiệu game
 sao-luu.js                 xem bản sao lưu tiến độ và quay lại ngày trước
 data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
 data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, trang Hôm nay của Unity; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
+data/match3.json           lộ trình dự án lớp Match-3 RPG (trang #u-match3) — SINH TỰ ĐỘNG bằng tools/match3/build.mjs
 data/game-unity.json        lộ trình, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
 data/unity-lessons.json    bài học Unity (trang #unity-N) — SINH TỰ ĐỘNG từ tools/bai_giang_unity/
 data/nhan-xet.json         nhận xét của Claude cho phần giải thích lại bài (lịch 23:30 ghi bằng tools/giai_thich.mjs)
@@ -110,6 +111,13 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Bản chơi thử game zombie: `choi-thu/` (mở từ `#u-game`), trang riêng, không dùng `app.js` hay kho đồng bộ. `du-lieu.js` là số liệu (mỗi dòng ghi `gdd` hoặc `gd` = tạm đặt), `mo-phong.js` là luật chơi không đụng trình duyệt, `ve.js` vẽ, `game.js` là giao diện. GDD đổi số thì sửa `du-lieu.js`, rồi chạy `node tools/game_unity/can_bang.mjs 20` để máy tự chơi và so với bảng mục tiêu trong GDD.
 - Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
 - Đánh dấu bước, ghi chú, chỗ chưa hiểu lưu ở `S.lt.uNN` nên đồng bộ giữa các máy như tiến độ C#. Không tính vào kế hoạch hay thống kê C#.
+
+## Dự án lớp Match-3 RPG (trang `#u-match3`)
+- Dự án cuối khóa của lớp, tách với game zombie. **Chưa có đề của thầy**: lộ trình, thiết kế và số liệu đều là đề xuất, phần phỏng đoán được gắn nhãn "Tùy đề".
+- Nội dung ở `tools/match3/`: `viec.txt` (việc theo buổi, gợi ý), `thiet-ke.md`, `de-bai.md`, `vong-lap.svg`. Sửa xong chạy `node tools/match3/build.mjs` để sinh `data/match3.json`. Có đề thì sửa `de-bai.md`, đổi loại hoặc thêm bớt việc trong `viec.txt`, đặt `co_de: true` trong `build.mjs`. Đổi tên việc được nhưng không đổi mã.
+- Đây là bài nộp của lớp nên gợi ý chỉ chỉ hướng, không đưa code giải.
+- Trang vẽ bằng `du-an-lop.js`. Tiến độ và ghi chú đề bài ở `S.lt.um3` (`done`, `de`).
+- Bản chơi thử: `choi-match3/`. `du-lieu.js` là số liệu (bảng số ở tab Thiết kế lấy từ đây), `luat.js` là luật chơi không đụng trình duyệt, `hinh.js` là hình SVG, `game.js` là giao diện. Sửa luật hoặc số thì chạy `node tools/match3/thu.mjs 300` (kiểm tra luật và cho máy tự chơi; thử số khác bằng `khoa=gia_tri`), rồi chạy lại `build.mjs`.
 
 ## Nhật ký làm game (tab Nhật ký ở `#u-game`, và `game.html`)
 - `nhat-ky.js` vẽ tab và form. Mỗi mục là một khóa `S.lt['nk-<id>'] = {moc, ten, ghi, d, truoc, sau, an}` nên hai máy cùng thêm mục không đè nhau; xóa thì để lại `{xoa: 1}` để máy khác xóa theo.
