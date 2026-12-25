@@ -14,6 +14,8 @@ data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch 
 data/game-unity.json        lộ trình, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
 data/unity-lessons.json    bài học Unity (trang #unity-N) — SINH TỰ ĐỘNG từ tools/bai_giang_unity/
 data/nhan-xet.json         nhận xét của Claude cho phần giải thích lại bài (lịch 23:30 ghi bằng tools/giai_thich.mjs)
+kiem-tra.js                bài kiểm tra cuối level (trang #test-N)
+data/kiem-tra.json         câu trắc nghiệm của bài kiểm tra cuối level — SINH TỰ ĐỘNG từ tools/kiem_tra/
 content/*.txt              nội dung gốc: bài giảng + bài tập (sửa ở đây)
                            them-*.txt: bộ bài luyện thêm thứ hai (206 bài, cờ x)
 tools/build_lessons.py     content/*.txt -> data/lessons.json
@@ -129,6 +131,14 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Kho câu viết ở `tools/cau_nhanh/*.txt` (hiện có Level 0 đến Level 4; định dạng ở đầu `tools/build_nhanh.py`). Sửa xong chạy `python3 tools/build_nhanh.py` rồi `python3 tools/verify_nhanh.py` (chạy thử từng câu bằng .NET 8).
 - Tiến độ ở `S.lt.nhanh` (`q` theo câu, `ngay` theo ngày). Trong lúc làm chỉ lưu trên máy, hết lượt hoặc rời trang mới ghi lên kho chung. Xong một lượt thì giữ chuỗi ngày học, không tính vào mục tiêu ngày; câu trắc nghiệm đến hạn được tính là một lượt ôn.
 
+## Bài kiểm tra cuối level (trang `#test-1` đến `#test-16`)
+
+- Mở khi đã học xong mọi bài học của level, không bắt buộc. Trượt không khóa gì; bài học bị đánh dấu "Cần ôn" được kế hoạch ngày ưu tiên trong 3 ngày.
+- 6 câu trắc nghiệm (40đ) và 3 bài code (60đ), Level 13 là 8 câu và 4 bài. Thời gian từ 25 đến 60 phút tùy level (`KiemTra.phut`), hết giờ tự nộp. Đạt khi ≥ 70 và có ít nhất 1 bài code đúng hoàn toàn. Làm lại sau 3 ngày với bộ câu khác.
+- Bài code lấy từ kho luyện ngẫu nhiên, ưu tiên bối cảnh chưa gặp. Trang so kết quả chạy dán vào: đúng 20đ, chỉ lệch chữ hoa, dấu câu, khoảng trắng hoặc dấu tiếng Việt 10đ. Trang không tự chạy code.
+- Bài đang làm chỉ nằm ở `localStorage` (`luyen-csharp:kiem-tra`), nên phải làm xong trên cùng một máy và mỗi lần nộp chỉ tốn một lần ghi kho Blob. Kết quả lưu ở `S.tests`.
+- Thêm câu: viết vào `tools/kiem_tra/cau-hoi-*.txt` (định dạng ở đầu `tools/build_kiem_tra.py`), rồi chạy `python3 tools/build_kiem_tra.py`, `python3 tools/verify_kiem_tra.py` (chạy thử từng câu bằng .NET 8) và `node --test tools/test/kiem-tra.test.mjs`.
+
 ## Bộ hình tạm cho game (tab Asset ở `#u-game`)
 - Hình được vẽ bằng code: `tools/hinh_tam/nhan_vat.py` (người và zombie, một bộ xương chung), `do_vat.py` (mọi thứ còn lại), `ve.py` (lõi vẽ). Không sửa tay file PNG.
 - **Đổi phong cách cả bộ:** sửa `tools/hinh_tam/phong_cach.json` (bảng màu, độ bão hòa, độ sáng, bóng, màu viền; `dung` là phong cách đang dùng, có sẵn `mac_dinh`, `u_am`, `hoat_hinh`), rồi chạy `python3 tools/build_hinh_tam.py`, `python3 tools/verify_hinh_tam.py`, `python3 tools/hinh_tam/xem_truoc.py`. Cần Pillow, numpy, PyYAML.
@@ -140,7 +150,7 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Phần **Học**: gợi ý, bài giảng, lời giải mở tự do.
 - **Bài về nhà**: Gợi ý 1 −20%, mỗi gợi ý sau −10%, xem lại bài giảng −20%, lời giải → 0 điểm. Dùng trợ giúp thì bài ghi là "làm có trợ giúp" và vào hàng ôn.
 - Bài code chỉ tính xong khi đã tự chạy trong Rider (tick xác nhận) hoặc dán output khớp. "Gửi Claude chấm" chỉ sao chép đề + code để dán sang chat Claude.
-- Mở level kế tiếp: tự làm (không trợ giúp) nhiệm vụ bắt buộc của level trước, hoặc bấm "Mở sớm".
+- Mở level kế tiếp: tự làm (không trợ giúp) nhiệm vụ bắt buộc của level trước, hoặc bấm "Mở sớm". Kế hoạch ngày chỉ xếp bài của level mới khi tỉ lệ bài có vấn đề ở level cũ không quá 30%, hoặc đã đạt bài kiểm tra cuối level.
 - Ôn tập: 1 → 3 → 7 → 14 → 30 ngày; sai hoặc dùng trợ giúp thì quay về 1 ngày.
 - Kiểm tra tháng: mở khi đã hoàn thành ≥ 2 level; 60 phút, 10 trắc nghiệm (40đ) + 3 code (60đ); đạt khi ≥ 70 và có ít nhất 1 bài code đúng hoàn toàn; thi lại 1 lần sau 3 ngày.
 
