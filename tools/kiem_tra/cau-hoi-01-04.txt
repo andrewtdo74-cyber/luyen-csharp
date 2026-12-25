@@ -1,0 +1,422 @@
+# Cau hoi trac nghiem cho bai kiem tra cuoi level. Cach viet: xem dau tools/build_kiem_tra.py. Ma cau (vd t1a.1) la khoa luu ket qua: dung doi.
+--- t1a.1
+Console.WriteLine("Mot");
+// Console.WriteLine("Hai");
+Console.WriteLine("Ba"); // Console.WriteLine("Bon");
+* Mot / Ba
+- Mot / Hai / Ba
+- Mot / Ba / Bon
+- Mot / Hai / Ba / Bon
+WHY: Mọi thứ từ `//` tới cuối dòng là chú thích, máy bỏ qua. Dòng 2 bị bỏ qua cả dòng, dòng 3 chỉ bị bỏ phần sau `//`.
+--- t1a.2 | loi 1
+HOI: Bấm Run thì chuyện gì xảy ra?
+Console.WriteLine("Mot")
+Console.WriteLine("Hai");
+* Không chạy được, vì dòng 1 thiếu dấu ; ở cuối
+- In Mot rồi dừng ở dòng 2
+- Chỉ in Hai, bỏ qua dòng 1
+- In Mot và Hai bình thường
+WHY: Thiếu `;` là lỗi viết code, nên Rider báo lỗi trước khi chạy. Chương trình không chạy dòng nào cả, kể cả dòng viết đúng.
+--- t1a.3 | loi 1
+HOI: Vì sao Rider gạch đỏ dòng này?
+Console.writeLine("Xin chao");
+* Phải viết WriteLine, chữ W viết hoa
+- Phải viết console, chữ c viết thường
+- Chuỗi phải nằm trong nháy đơn
+- Thiếu dấu chấm phẩy
+WHY: C# phân biệt chữ hoa và chữ thường. Lệnh đúng là `Console.WriteLine`, viết `writeLine` thì máy không tìm thấy lệnh nào có tên đó.
+--- t1a.4
+Console.WriteLine("2 + 3");
+Console.WriteLine("5");
+* 2 + 3 / 5
+- 5 / 5
+- 2 + 3 = 5
+- 2 + 3 / 2 + 3
+WHY: Chữ trong nháy kép được in y nguyên. `"2 + 3"` là chữ nên máy không tính.
+--- t1b.1
+Console.Write("A");
+Console.WriteLine("B");
+Console.Write("C");
+Console.WriteLine();
+Console.WriteLine("D");
+* AB / C / D
+- A / B / C / D
+- AB / CD
+- AB / C / (dòng trống) / D
+WHY: `Write` để vị trí viết ở cuối dòng, nên B nối sau A. `WriteLine()` không có chữ chỉ kết thúc dòng đang có chữ C, nó không tạo thêm dòng trống.
+--- t1b.2 | ly
+HOI: Cách nào in ra **một dòng** `Ho ten: An`?
+* Console.Write("Ho ten: "); Console.WriteLine("An");
+- Console.WriteLine("Ho ten: "); Console.Write("An");
+- Console.Write("Ho ten:"); Console.WriteLine("An");
+- Console.WriteLine("Ho ten: "); Console.WriteLine("An");
+WHY: Lệnh đầu phải là `Write` để không xuống dòng, và dấu cách phải nằm trong nháy kép. Viết `"Ho ten:"` thì ra `Ho ten:An`, bị dính chữ.
+--- t1b.3
+Console.WriteLine("1");
+Console.Write("2");
+Console.WriteLine("3");
+Console.Write("4");
+Console.Write("5");
+* 1 / 23 / 45
+- 1 / 2 / 3 / 45
+- 12 / 34 / 5
+- 1 / 2 / 34 / 5
+WHY: Chỉ `WriteLine` mới xuống dòng, và nó xuống dòng **sau khi** in. In 1 xong xuống dòng, in 2 không xuống, in 3 xong mới xuống, rồi 4 và 5 dính nhau.
+--- t1b.4
+Console.Write("A");
+Console.WriteLine();
+Console.WriteLine();
+Console.WriteLine("B");
+* A / (dòng trống) / B
+- A / B
+- A / (dòng trống) / (dòng trống) / B
+- AB
+WHY: `WriteLine()` đầu tiên kết thúc dòng có chữ A. `WriteLine()` thứ hai kết thúc một dòng chưa có gì, nên ra đúng một dòng trống.
+--- t1c.1
+Console.WriteLine("Mot\n\nHai");
+* Mot / (dòng trống) / Hai
+- Mot / Hai
+- Mot\n\nHai
+- Mot / (dòng trống) / (dòng trống) / Hai
+WHY: Mỗi `\n` là một lần xuống dòng. `\n` thứ nhất kết thúc dòng Mot, `\n` thứ hai kết thúc một dòng trống.
+--- t1c.2 | ly
+HOI: Dòng nào in ra đúng `Anh noi "OK"` (có cả dấu nháy kép)?
+* Console.WriteLine("Anh noi \"OK\"");
+- Console.WriteLine("Anh noi "OK"");
+- Console.WriteLine("Anh noi /"OK/"");
+- Console.WriteLine('Anh noi "OK"');
+WHY: Trong chuỗi, dấu nháy kép phải viết là `\"`. Không có `\` thì máy tưởng chuỗi kết thúc ngay trước chữ OK. Dấu `/` không có tác dụng này.
+--- t1c.3
+Console.WriteLine("C:\\temp\\new");
+* C:\temp\new
+- C:\\temp\\new
+- C:/temp/new
+- C: rồi nhảy cột, sau đó emp, rồi xuống dòng ew
+WHY: `\\` in ra đúng một dấu `\`. Nếu chỉ viết một dấu `\` thì `\t` và `\n` mới bị hiểu là nhảy cột và xuống dòng.
+--- t1c.4
+Console.Write("A\n");
+Console.Write("B");
+Console.WriteLine("\nC");
+* A / B / C
+- AB / C
+- A / BC
+- A / B / (dòng trống) / C
+WHY: `"A\n"` in A rồi xuống dòng, giống `WriteLine("A")`. B in ở dòng 2, và `\n` đứng trước C đưa C xuống dòng 3.
+--- t2a.1
+int a = 5;
+int b = a;
+a = 8;
+Console.WriteLine(b);
+Console.WriteLine(a);
+* 5 / 8
+- 8 / 8
+- 5 / 5
+- 8 / 5
+WHY: `int b = a;` chép giá trị 5 vào b ngay lúc đó. Sau này a đổi thành 8 thì b vẫn là 5, vì hai biến là hai hộp riêng.
+--- t2a.2 | loi 2
+HOI: Dòng nào làm chương trình không chạy được?
+string ten = "An";
+int tuoi = "20";
+tuoi = 21;
+ten = "Binh";
+* Dòng 2, vì "20" là chữ, không cất được vào hộp int
+- Dòng 3, vì tuoi đã có giá trị rồi
+- Dòng 4, vì không đổi được giá trị của string
+- Dòng 1, vì thiếu chữ var
+WHY: Có nháy kép thì `"20"` là chuỗi, không phải số. Muốn cất số thì viết `int tuoi = 20;`. Đổi giá trị ở dòng 3 và 4 là bình thường.
+--- t2a.3
+int a = 1;
+int b = 2;
+int tam = a;
+a = b;
+b = tam;
+Console.WriteLine(a);
+Console.WriteLine(b);
+* 2 / 1
+- 1 / 2
+- 2 / 2
+- 1 / 1
+WHY: `tam` giữ giá trị cũ của a là 1. Sau đó a nhận 2 từ b, rồi b nhận lại 1 từ `tam`. Đây là cách đổi chỗ hai biến.
+--- t2a.4 | loi 2
+HOI: Vì sao đoạn code này không chạy được?
+int diem = 7;
+int diem = 9;
+Console.WriteLine(diem);
+* Dòng 2 tạo lại biến đã có, muốn đổi giá trị thì viết diem = 9;
+- Giá trị của int không được lớn hơn 7
+- Dòng 3 phải viết diem trong nháy kép
+- Phải in biến trước khi đổi giá trị
+WHY: Chữ `int` đứng trước tên biến nghĩa là "tạo hộp mới". Một tên chỉ được tạo một lần, lần sau chỉ viết tên biến rồi gán.
+--- t2a.5 | ly
+HOI: Bạn cần lưu việc khách **đã trả tiền hay chưa**. Chỉ có hai khả năng. Kiểu nào hợp nhất?
+* bool
+- int
+- string
+- double
+WHY: `bool` chỉ có hai giá trị `true` và `false`, đúng với câu hỏi có hay không.
+--- t2a.6
+int so = 12;
+Console.WriteLine("so");
+Console.WriteLine(so);
+* so / 12
+- 12 / 12
+- so / so
+- 12 / so
+WHY: Có nháy kép thì in đúng chữ `so`. Không có nháy kép thì máy hiểu là tên biến và in giá trị bên trong.
+--- t2b.1
+int a = 4;
+Console.WriteLine("a = {a}");
+Console.WriteLine($"a = {a}");
+* a = {a} / a = 4
+- a = 4 / a = 4
+- a = {a} / a = {4}
+- a = 4 / a = {a}
+WHY: Phải có dấu `$` trước nháy kép thì `{a}` mới được thay bằng giá trị. Dòng đầu thiếu `$` nên in y nguyên.
+--- t2b.2
+string ten = "An";
+int tuoi = 20;
+Console.WriteLine(ten + tuoi + "!");
+* An20!
+- An 20!
+- An 20 !
+- An+20!
+WHY: Dấu `+` nối sát nhau, không tự thêm dấu cách. Muốn có dấu cách thì phải nối thêm `" "`.
+--- t2b.3 | ly
+HOI: Giá trị nào nên khai báo bằng `const`?
+* Số giờ trong một ngày
+- Số tiền còn lại trong ví
+- Tuổi của người dùng
+- Điểm hiện tại trong trò chơi
+WHY: `const` dành cho giá trị không bao giờ đổi khi chương trình chạy. Ba giá trị còn lại đều có thể thay đổi.
+--- t2b.4 | loi 2
+HOI: Vì sao dòng 2 bị báo lỗi?
+var x = 5;
+x = "nam";
+* Từ dòng 1 máy đã chốt x là int, nên không cất chữ được
+- var chỉ dùng được với chữ
+- Biến tạo bằng var không đổi được giá trị
+- Phải viết var x = "nam"; ở dòng 2
+WHY: `var` chỉ là để máy tự đoán kiểu lúc tạo. Đã đoán ra `int` thì x là int mãi mãi, chỉ đổi được sang số nguyên khác.
+--- t2b.5
+int gia = 20;
+int soLuong = 3;
+string cau = $"Tong: {gia * soLuong}";
+gia = 50;
+Console.WriteLine(cau);
+* Tong: 60
+- Tong: 150
+- Tong: 20 * 3
+- Tong: {gia * soLuong}
+WHY: Câu chữ được ghép xong ngay ở dòng 3, lúc gia còn là 20. Đổi gia sau đó không làm câu đã ghép thay đổi.
+--- t2b.6 | loi 2
+HOI: Vì sao dòng 2 bị gạch đỏ?
+int soBan = 3;
+Console.WriteLine($"Con {soban} ban");
+* Tên biến viết sai: soban khác soBan
+- Thiếu dấu + để nối chuỗi
+- Phải dùng ngoặc tròn thay cho ngoặc nhọn
+- Biến int không đặt được trong chuỗi
+WHY: C# phân biệt chữ hoa và chữ thường cả trong tên biến. Trong `{ }` phải viết giống hệt lúc tạo: `soBan`.
+--- t3a.1
+Console.WriteLine(20 - 6 / 4);
+* 19
+- 3
+- 18.5
+- 18
+WHY: Chia trước, trừ sau. `6 / 4` là hai số nguyên nên bỏ phần lẻ, ra 1. Vậy 20 - 1 = 19.
+--- t3a.2
+int a = 23, b = 5;
+Console.WriteLine($"{a / b} {a % b}");
+* 4 3
+- 4.6 3
+- 5 3
+- 3 4
+WHY: 23 chia 5 được 4, còn dư 3. `/` cho phần nguyên, `%` cho phần dư.
+--- t3a.3
+int n = 4827;
+Console.WriteLine(n % 100 / 10);
+* 2
+- 27
+- 7
+- 8
+WHY: `%` và `/` ngang hàng nên tính từ trái sang phải. `4827 % 100` là 27, rồi `27 / 10` là 2: đây là cách lấy chữ số hàng chục.
+--- t3a.4
+double tb = (7 + 8) / 2;
+Console.WriteLine(tb);
+* 7
+- 7.5
+- 11
+- 8
+WHY: `(7 + 8) / 2` là 15 chia 2, cả hai đều là số nguyên nên ra 7. Cất vào `double` sau khi chia thì phần lẻ đã mất rồi. Muốn ra 7.5 phải viết `/ 2.0`.
+--- t3a.5 | sap DivideByZeroException
+HOI: Chạy đoạn code này thì thấy gì?
+int a = 10;
+int b = 0;
+Console.WriteLine("Bat dau");
+Console.WriteLine(a / b);
+* In Bat dau, rồi dừng vì lỗi chia cho 0
+- In Bat dau, rồi in 0
+- Rider báo lỗi nên không chạy được dòng nào
+- In Bat dau, rồi in 10
+WHY: Rider không biết trước b bằng 0 nên vẫn cho chạy. Tới phép chia mới lỗi, nên dòng Bat dau đã kịp in.
+--- t3a.6 | ly
+HOI: Có `137` phút. Hai phép tính nào cho ra số **giờ** và số **phút** còn lại?
+* 137 / 60 và 137 % 60
+- 137 % 60 và 137 / 60
+- 137 / 60 và 137 - 60
+- 137 / 60.0 và 137 / 60
+WHY: `137 / 60` là 2 giờ (bỏ phần lẻ), `137 % 60` là 17 phút còn dư.
+--- t3b.1
+int x = 5;
+x += 3;
+x *= 2;
+x -= 1;
+Console.WriteLine(x);
+* 15
+- 16
+- 10
+- 7
+WHY: Theo từng dòng: 5 cộng 3 là 8, nhân 2 là 16, trừ 1 là 15.
+--- t3b.2
+int a = 3;
+int b = a++;
+int c = ++a;
+Console.WriteLine($"{a} {b} {c}");
+* 5 3 5
+- 5 4 5
+- 5 3 4
+- 4 3 5
+WHY: `a++` đưa giá trị cũ (3) cho b rồi a mới thành 4. `++a` tăng a lên 5 trước rồi mới đưa 5 cho c.
+--- t3b.3
+Console.WriteLine(Math.Max(Math.Min(8, 3), 5));
+* 5
+- 3
+- 8
+- 11
+WHY: Tính từ trong ra ngoài. `Math.Min(8, 3)` là 3, rồi `Math.Max(3, 5)` là 5.
+--- t3b.4
+Console.WriteLine(Math.Abs(3 - 10) + Math.Pow(2, 3));
+* 15
+- 13
+- 1
+- 16
+WHY: `Math.Abs(-7)` là 7. `Math.Pow(2, 3)` là 2 nhân với chính nó 3 lần, ra 8 chứ không phải 6. Tổng là 15.
+--- t3b.5 | loi 1
+HOI: Vì sao dòng này bị báo lỗi?
+int can = Math.Sqrt(16);
+* Math.Sqrt trả về double, không cất thẳng vào int được
+- 16 phải viết trong nháy kép
+- Phải viết math.sqrt, tất cả chữ thường
+- Căn của 16 không phải số nguyên
+WHY: Dù kết quả là 4, `Math.Sqrt` luôn trả về kiểu `double`. Dùng `double can = Math.Sqrt(16);` hoặc ép kiểu `(int)Math.Sqrt(16)`.
+--- t3b.6
+string s = "A";
+s += "B";
+s += 1 + 2;
+Console.WriteLine(s);
+* AB3
+- AB12
+- B3
+- AB1 + 2
+WHY: Bên phải `+=` được tính xong trước: `1 + 2` là 3. Sau đó 3 mới được nối vào cuối chuỗi AB.
+--- t4a.1
+HOI: Người dùng gõ `5` rồi Enter. Chương trình in ra gì?
+IN: 5
+string s = Console.ReadLine();
+Console.WriteLine(s + 1);
+* 51
+- 6
+- 5 1
+- Báo lỗi vì cộng chữ với số
+WHY: `ReadLine` luôn trả về chuỗi. Chuỗi `"5"` cộng với 1 là nối chữ, ra `51`. Muốn ra 6 phải đổi sang số bằng `int.Parse`.
+--- t4a.2 | loi 1
+HOI: Sửa dòng này thế nào cho đúng?
+int tuoi = Console.ReadLine();
+* int tuoi = int.Parse(Console.ReadLine());
+- int tuoi = (int)Console.ReadLine();
+- int tuoi = Console.ReadLine;
+- int tuoi = "Console.ReadLine()";
+WHY: `ReadLine` trả về chuỗi, phải dùng `int.Parse` để đổi sang số. Ép kiểu `(int)` chỉ dùng giữa các loại số, không dùng cho chuỗi.
+--- t4a.3 | sap FormatException
+HOI: Chạy đoạn code này thì thấy gì?
+Console.WriteLine("Bat dau");
+int n = int.Parse("12a");
+Console.WriteLine(n);
+* In Bat dau, rồi dừng vì lỗi FormatException
+- In Bat dau, rồi in 12
+- In Bat dau, rồi in 0
+- Rider báo lỗi nên không chạy được dòng nào
+WHY: `"12a"` không phải số nên `int.Parse` làm chương trình dừng ngay lúc chạy. Nó không tự lấy phần 12, cũng không trả về 0.
+--- t4a.4
+Console.WriteLine((int)5.9 + (int)2.9);
+* 7
+- 9
+- 8
+- 8.8
+WHY: `(int)` cắt bỏ phần lẻ, không làm tròn. 5.9 thành 5, 2.9 thành 2, cộng lại là 7.
+--- t4a.5
+HOI: Người dùng gõ `4` rồi Enter, sau đó `3` rồi Enter. Chương trình in ra gì?
+IN: 4 | 3
+int a = int.Parse(Console.ReadLine());
+int b = int.Parse(Console.ReadLine());
+Console.WriteLine($"{a}{b} {a + b}");
+* 43 7
+- 7 7
+- 43 43
+- 4 3 7
+WHY: `{a}{b}` đặt hai giá trị cạnh nhau, không cộng. Chỉ `{a + b}` mới là phép cộng hai số nguyên.
+--- t4a.6 | ly
+HOI: Muốn người dùng gõ tên **ngay sau** chữ `Ten: `, trên cùng một dòng, thì viết thế nào?
+* Console.Write("Ten: "); string ten = Console.ReadLine();
+- Console.WriteLine("Ten: "); string ten = Console.ReadLine();
+- string ten = Console.ReadLine(); Console.Write("Ten: ");
+- string ten = Console.ReadLine("Ten: ");
+WHY: `Write` không xuống dòng nên con trỏ đứng ngay sau dấu hai chấm. Câu hỏi phải in trước khi `ReadLine`, và `ReadLine` không nhận chữ trong ngoặc.
+--- t4b.1
+int.TryParse("15", out int a);
+int.TryParse("mot", out int b);
+Console.WriteLine(a + b);
+* 15
+- 15mot
+- 0
+- Chương trình dừng vì lỗi FormatException
+WHY: `"mot"` không đổi được nên b nhận 0, chương trình không dừng. a là 15, tổng là 15.
+--- t4b.2
+Console.WriteLine($"[{7,4}][{7,-4}]");
+* [   7][7   ]
+- [7   ][   7]
+- [7,4][7,-4]
+- [0007][7000]
+WHY: Số sau dấu phẩy là độ rộng cột. Số dương căn phải (khoảng trắng ở trước), số âm căn trái (khoảng trắng ở sau).
+--- t4b.3
+HOI: Trên máy dùng dấu chấm thập phân, chương trình in ra gì?
+Console.WriteLine($"{2.5:F2}");
+* 2.50
+- 2.5
+- 3
+- 2.5F2
+WHY: `F2` là luôn hiện đúng 2 chữ số lẻ, thiếu thì thêm số 0 vào cuối. Máy cài tiếng Việt sẽ hiện `2,50`.
+--- t4b.4 | loi 1
+HOI: Dòng này thiếu gì nên bị báo lỗi?
+bool ok = int.TryParse("5", int n);
+* Thiếu chữ out trước int n
+- Thiếu dấu $ trước "5"
+- Thiếu chữ Console trước int.TryParse
+- Phải đổi bool thành int
+WHY: `out` báo cho máy biết TryParse sẽ **đưa kết quả ra** qua biến n. Viết đúng là `int.TryParse("5", out int n)`.
+--- t4b.5
+HOI: Trên máy dùng dấu phẩy ngăn hàng nghìn, chương trình in ra gì?
+int tien = 1234567;
+Console.WriteLine($"{tien:N0} d");
+* 1,234,567 d
+- 1234567 d
+- 1,234,567.00 d
+- 1234567:N0 d
+WHY: `N0` ngăn cách hàng nghìn và không có chữ số lẻ. Máy cài tiếng Việt sẽ hiện `1.234.567`.
+--- t4b.6 | ly
+HOI: Người dùng có thể gõ chữ khi bạn hỏi tuổi. Cách nào giúp chương trình **không bị dừng**?
+* Dùng int.TryParse rồi xem kết quả true hay false
+- Dùng int.Parse
+- Dùng (int)Console.ReadLine()
+- Dùng Convert.ToInt32
+WHY: `TryParse` báo true hoặc false thay vì làm chương trình dừng. `int.Parse` và `Convert.ToInt32` đều dừng với lỗi FormatException khi gặp chữ.

@@ -103,6 +103,11 @@ function soLoi(S, D, from, to) { // gom loi theo loai trong khoang ngay [from, t
   return out;
 }
 
+/* ---- Kiem tra cuoi level (kiem-tra.js ghi vao S.tests['L<n>'].attempts) ----
+   Dat thi coi nhu ti le sai cua level do da on; bai hoc chua chac (a.yeu) la van de trong CUA_SO ngay sau. */
+const lanKT = (S, n) => (S.tests?.['L' + n]?.attempts || []).filter(a => a.submitted);
+const datKT = (S, n) => lanKT(S, n).some(a => a.passed);
+
 /* ---- Ti le sai cua mot level (dung de mo level moi) ---- */
 function coVanDe(st) { return st.mode === 'solution' || st.mode === 'helped' || (st.wrong || 0) >= 2 || (st.quizWrong || 0) >= 1; }
 function daKhacPhuc(st) { return !!st.cleanAt && st.cleanAt >= (st.lastDone || ''); }
@@ -112,7 +117,7 @@ function tiLeSai(S, D, n) {
     const e = EX[id]; if (!e || e.level !== n || e.part === 'guided' || st.status !== 'done') continue;
     tot++; if (coVanDe(st) && !daKhacPhuc(st)) bad++;
   }
-  return { n: tot, bad, rate: tot ? bad / tot : 0, ok: tot < IT_NHAT_DE_XET || bad / tot <= NGUONG_SAI_LEVEL };
+  return { n: tot, bad, rate: tot ? bad / tot : 0, ok: tot < IT_NHAT_DE_XET || bad / tot <= NGUONG_SAI_LEVEL || datKT(S, n) };
 }
 
 /* ---- Trang thai mo bai ---- */
@@ -163,6 +168,10 @@ function phanTich(S, D, date) {
     if (score >= 2) items.push({ id, kind: kindOf(e), lesson: e.lesson, level: e.level, tpl: e.tpl, score, why, stuck, done: st.status === 'done', ...(Object.keys(phan).length ? { phan } : {}) });
   }
   for (const lid of Object.keys(S.lt || {})) if (Q.lessonStuck(lid)) items.push({ id: lid, kind: 'lesson', lesson: lid, level: LS[lid].level, score: 3, why: ['bài học đang kẹt'], stuck: true });
+  for (const L of D.levels) { // bai kiem tra cuoi level gan nhat: moi bai hoc chua chac la mot van de
+    const a = lanKT(S, L.n).pop(); if (!a || !inW(a.date)) continue;
+    for (const lid of a.yeu || []) if (LS[lid]) items.push({ id: lid, kind: 'kiem-tra', lesson: lid, level: L.n, score: 3, why: [`chưa chắc ở bài kiểm tra Level ${L.n}`], stuck: false, done: true });
+  }
   items.sort((a, b) => b.score - a.score);
   const ls = {};
   for (const it of items) {
@@ -189,7 +198,7 @@ function lapKeHoach(S, D, date) {
   const Q = makeQ(S, D), { EX, LS, tpls } = { ...Q, tpls: idx(D).tpls };
   const A = phanTich(S, D, date);
   const plan = [], used = new Set(), ghichu = [];
-  const assigned = new Set(Object.values(S.days || {}).flatMap(d => (d.plan || []).filter(x => x.t === 'drill').map(x => x.id).concat(d.drills || [])));
+  const assigned = new Set(Object.values(S.days || {}).flatMap(d => (d.plan || []).filter(x => x.t === 'drill').map(x => x.id).concat(d.drills || [])).concat(Object.values(S.tests || {}).flatMap(t => (t.attempts || []).flatMap(a => a.code || [])))); // bai da ra trong kiem tra khong giao lai
   const add = (t, id, why) => { if (!id || used.has(id)) return false; used.add(id); plan.push({ t, id, why }); return true; };
   const freshVariant = t => shuffle(t.ids, rng('v' + t.id)).find(id => !assigned.has(id) && !used.has(id) && !S.ex?.[id]);
   const openT = t => (t.needs || [t.lesson]).every(Q.lessonDone);
@@ -206,7 +215,7 @@ function lapKeHoach(S, D, date) {
     const prevLv = learned.length ? LS[learned[learned.length - 1].id].level : lvNew;
     const gate = lvNew > prevLv && prevLv > 0 ? tiLeSai(S, D, prevLv) : null;
     if (A.heavy) ghichu.push(`Không học bài mới: ${A.items.length} vấn đề cần luyện lại${A.items.some(i => i.stuck) ? ', có bài đang kẹt' : ''}.`);
-    else if (gate && !gate.ok) ghichu.push(`Chưa sang Level ${lvNew}: ${gate.bad}/${gate.n} bài Level ${prevLv} còn vấn đề (cần dưới ${Math.round(NGUONG_SAI_LEVEL * 100)}%).`);
+    else if (gate && !gate.ok) ghichu.push(`Chưa sang Level ${lvNew}: ${gate.bad}/${gate.n} bài Level ${prevLv} còn vấn đề (cần dưới ${Math.round(NGUONG_SAI_LEVEL * 100)}%). Đạt bài kiểm tra Level ${prevLv} cũng mở được.`);
     else { add('lesson', l, 'Bài mới hôm nay'); moi = l; }
   }
   const nPractice = lop ? TOI_DA_NGAY_LOP : A.heavy ? 4 : 3, nMix = lop ? 0 : A.heavy ? 2 : 1;
