@@ -1,4 +1,4 @@
-// Phan dung chung cua api/sync.js va api/unity.js (ten bat dau bang _ nen Vercel khong tao duong dan rieng).
+// Phan dung chung cua cac file trong api/ (ten bat dau bang _ nen Vercel khong tao duong dan rieng).
 import { get } from '@vercel/blob';
 
 export const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -13,5 +13,6 @@ export async function readCurrent(path) {
   const r = await get(path, { access: 'private', useCache: false, headers: { 'accept-encoding': 'identity' } });
   if (!r || r.statusCode !== 200) return null;
   const text = await new Response(r.stream).text();
-  return { etag: strongEtag(r.blob.etag), state: JSON.parse(text).state ?? null };
+  const j = JSON.parse(text);
+  return { etag: strongEtag(r.blob.etag), state: j.state ?? null, savedAt: j.savedAt ?? null };
 }
