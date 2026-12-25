@@ -86,6 +86,19 @@ Console.WriteLine(x);
 | 6 | `x++;` | `6 + 1` | `7` |
 | 7 | `x--;` | `7 - 1` | `6` |
 
+Muốn tự kiểm tra bảng của bạn, bấm từng bước ở đây:
+
+:::chay Theo dấu hộp x
+int x = 10;
+x += 5;
+x -= 3;
+x *= 2;
+x /= 4;
+x++;
+x--;
+Console.WriteLine(x);
+:::
+
 Chương trình in ra `6`. Kỹ thuật **kẻ bảng theo dấu biến** này (bạn đã gặp ở Level 2) là cách chắc chắn nhất để đọc code có nhiều phép gán. Bài tập trắc nghiệm "Theo dấu biến" bên dưới dùng đúng kỹ năng này.
 
 ### Ví dụ thực tế: ví tiền
@@ -157,6 +170,18 @@ int c = 5;
 int d = ++c;   // c tang len 6 truoc, roi d nhan 6
 Console.WriteLine($"c = {c}, d = {d}");   // c = 6, d = 6
 ```
+
+Bấm từng bước, chú ý **cả hai** hộp cùng thay đổi trong một dòng:
+
+:::chay a++ và ++c
+int a = 5;
+int b = a++;   //! `a++` đưa ra giá trị **cũ** `5` để cất vào hộp `b`, rồi hộp `a` mới tăng lên `6`.
+int c = 5;
+int d = ++c;   //! `++c` tăng hộp `c` lên `6` **trước**, rồi hộp `d` nhận giá trị mới `6`.
+Console.WriteLine($"a = {a}, b = {b}");
+Console.WriteLine($"c = {c}, d = {d}");
+:::
+
 Mẹo nhớ: đọc từ trái sang phải. `a++`: thấy `a` trước (lấy giá trị), rồi mới thấy `++` (tăng). `++c`: thấy `++` trước (tăng), rồi mới thấy `c`.
 
 :::tip Lời khuyên khi tự viết code

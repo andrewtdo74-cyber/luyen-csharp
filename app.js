@@ -302,6 +302,66 @@ function sliderHTML(sides, lab, cap, cls = '') {
     + `<input type="range" class="doi-r" min="0" max="100" step="0.5" value="50" aria-label="Kéo sang trái để xem bản ${esc(lab[1])}, sang phải để xem bản ${esc(lab[0])}"></div>`
     + `<figcaption>${cap ? inline(cap) + ' · ' : ''}Kéo thanh giữa qua lại để so sánh</figcaption></figure>`;
 }
+/* Khung "Chay tung dong" ":::chay Chu thich": than khoi la 1 dong JSON do tools/build_chay.py ghi lai khi chay code that.
+   { nhan, ban: [{ t: ten lua chon, c: code, s: [buoc] }] }; buoc: n giai thich, l [dong dau, dong cuoi], c [cot dau, cot cuoi] phan dang chay trong dong,
+   v [[ten, kieu, gia tri]] cac hop sau buoc nay, o chu in them (\u0001...\u0002 la chu nguoi dung go), d 0/1 dieu kien sai/dung, g [lan lap ngoai, trong], w dang cho go, x loi */
+const CHAY = new Map(); // khoa = JSON: nho buoc dang xem khi trang ve lai
+let chayAuto = null;
+function chayHTML(lines, cap) {
+  const src = lines.join('\n'); let D0; try { D0 = JSON.parse(src); } catch (e) { return ''; }
+  const id = 'chay-' + [...src].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
+  if (!CHAY.has(id)) CHAY.set(id, { ...D0, k: 0, i: 0 });
+  return `<figure class="chay" data-chay="${id}" aria-label="Chạy từng dòng: ${esc(cap)}">${chayBody(id, cap)}</figure>`;
+}
+function chayCode(b, s) { // s = buoc dang xem (null: chua chay)
+  const hoi = new Set(b.s.filter(x => x.d != null).map(x => x.l[0])); // chua san cho cho nhan Dung/Sai de dong code khong nhay
+  return b.c.split('\n').map((l, n) => {
+    const on = s && n >= s.l[0] && n <= s.l[1];
+    const code = on && s.c && s.l[0] === s.l[1] ? hl(l.slice(0, s.c[0])) + `<mark>${hl(l.slice(...s.c))}</mark>` + hl(l.slice(s.c[1])) : hl(l);
+    return `<span class="chay-l${on ? ' on' : ''}"${on && n === s.l[0] ? ' aria-current="step"' : ''}><i>${n + 1}</i><span>${code || ' '}</span>${on && n === s.l[0] && s.d != null ? `<b class="chay-d ${s.d ? 'ok' : 'no'}">${s.d ? 'Đúng' : 'Sai'}</b>` : hoi.has(n) ? '<b class="chay-d an" aria-hidden="true">Đúng</b>' : ''}</span>`;
+  }).join('');
+}
+const chayOut = t => esc(t).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="ty" title="Bạn gõ">$1</span>');
+function chayBody(id, cap) {
+  const T = CHAY.get(id), b = T.ban[T.k], n = b.s.length, s = T.i ? b.s[T.i - 1] : null, cu = T.i > 1 ? b.s[T.i - 2] : null;
+  if (cap != null) T.cap = cap;
+  const old = Object.fromEntries((cu?.v || []).map(v => [v[0], v[2]])), auto = chayAuto?.id === id;
+  const boxes = (s?.v || []).map(([ten, kieu, gt]) => `<span class="chay-h${!(ten in old) || old[ten] !== gt ? ' moi' : ''}${gt == null ? ' rong' : ''}"><small>${esc(kieu)}</small><b>${gt == null ? 'trống' : esc(gt)}</b><em>${esc(ten)}</em></span>`).join('');
+  const out = b.s.slice(0, T.i - 1 < 0 ? 0 : T.i - 1).map(x => x.o || '').join('');
+  const full = b.s.map(x => x.o || '').join(''), rows = full.replace(/\n$/, '').split('\n').length + 1;
+  const hasBox = T.ban.some(x => x.s.some(y => y.v.length));
+  const vong = s?.g ? `<span class="chay-v">${s.g.length > 1 ? `Vòng ngoài lần ${s.g[0]} · vòng trong lần ${s.g[1]}` : `Vòng lặp lần ${s.g[0]}`}</span>` : '';
+  const note = s ? inline(s.n) + (T.i === n ? ' <b class="chay-het">Hết chương trình.</b>' : '') : 'Chưa dòng nào chạy. Bấm <b>Bước tiếp</b> để máy chạy dòng đầu tiên.';
+  return `<figcaption><b>Chạy từng dòng</b> ${inline(T.cap || '')}</figcaption>`
+    + (T.ban.length > 1 ? `<div class="chay-c" role="group" aria-label="${esc(T.nhan || 'Chọn')}"><span>${esc(T.nhan || 'Chọn')}</span>${T.ban.map((x, k) => `<button type="button" data-chay-k="${k}" aria-pressed="${k === T.k}">${esc(x.t)}</button>`).join('')}</div>` : '')
+    + `<div class="chay-g"><div class="chay-m"><pre class="chay-code"><code>${chayCode(b, s)}</code></pre>`
+    + `<div class="chay-b"><button type="button" class="btn ghost small" data-chay-go="dau" ${T.i ? '' : 'disabled'} title="Về đầu">Về đầu</button><button type="button" class="btn ghost small" data-chay-go="lui" ${T.i ? '' : 'disabled'}>Lùi</button>`
+    + `<button type="button" class="btn small" data-chay-go="tiep" ${T.i < n ? '' : 'disabled'}>Bước tiếp</button><button type="button" class="btn ghost small" data-chay-go="auto" aria-pressed="${auto}">${auto ? 'Dừng' : 'Tự chạy'}</button><span class="chay-n">Bước ${T.i}/${n}</span></div>`
+    + `<div class="chay-t${s?.x ? ' loi' : ''}" aria-live="polite">${vong}<p>${note}</p></div></div>`
+    + `<div class="chay-r">${hasBox ? `<div class="chay-p"><b class="chay-h1">Các hộp (biến)</b><div class="chay-hs">${boxes || '<span class="chay-e">Chưa có hộp nào</span>'}</div></div>` : ''}`
+    + `<div class="chay-p"><b class="chay-h1">Màn hình kết quả</b><pre class="chay-o" style="min-height:${(rows * 1.6 + 1.3).toFixed(1)}em">${chayOut(out)}${s?.o ? `<span class="moi">${chayOut(s.o)}</span>` : ''}<span class="chay-cur${s?.w ? ' cho' : ''}" aria-hidden="true"></span></pre></div></div></div>`;
+}
+function chayDraw(id, focus) {
+  document.querySelectorAll(`[data-chay="${id}"]`).forEach(f => { f.innerHTML = chayBody(id);
+    if (focus && f === focus.f) { const q = [...f.querySelectorAll(focus.sel)].find(x => !x.disabled) || f.querySelector('[data-chay-go]:not(:disabled)'); q?.focus({ preventScroll: true }); } });
+}
+function chayStop() { if (chayAuto) { clearTimeout(chayAuto.t); const id = chayAuto.id; chayAuto = null; chayDraw(id); } }
+function chayTick() { // tu chay: cau giai thich dai thi dung lau hon
+  const id = chayAuto.id, T = CHAY.get(id), n = T.ban[T.k].s.length;
+  if (!document.querySelector(`[data-chay="${id}"]`)?.offsetParent) { chayAuto = null; return; }
+  if (T.i >= n) return chayStop();
+  T.i++; chayDraw(id); const s = T.ban[T.k].s[T.i - 1];
+  chayAuto.t = setTimeout(chayTick, Math.max(1600, s.n.length * 38));
+}
+function chayClick(t) {
+  const f = t.closest('[data-chay]'), id = f.dataset.chay, T = CHAY.get(id), go = t.dataset.chayGo, had = chayAuto?.id === id;
+  chayStop();
+  if (t.dataset.chayK != null) { T.k = +t.dataset.chayK; T.i = 0; return chayDraw(id, { f, sel: `[data-chay-k="${T.k}"]` }); }
+  const n = T.ban[T.k].s.length;
+  if (go === 'auto') { if (!had) { if (T.i >= n) T.i = 0; chayAuto = { id }; chayTick(); } }
+  else T.i = go === 'dau' ? 0 : Math.max(0, Math.min(n, T.i + (go === 'lui' ? -1 : 1)));
+  chayDraw(id, { f, sel: `[data-chay-go="${go}"]` });
+}
 function md(src) {
   const L = (src || '').split('\n'); const out = []; let i = 0;
   while (i < L.length) {
@@ -310,6 +370,7 @@ function md(src) {
     if ((m = l.match(/^:::(\w+)\s*(.*)$/))) { const b = []; i++; while (i < L.length && L[i].trim() !== ':::') b.push(L[i++]); i++;
       if (m[1] === 'fig') { out.push(`<figure class="fig">${b.join('\n')}${m[2] ? `<figcaption>${inline(m[2])}</figcaption>` : ''}</figure>`); continue; } // hinh SVG viet san trong content
       if (m[1] === 'doi') { out.push(doiHTML(b, m[2])); continue; } // khung keo so sanh Sai / Dung
+      if (m[1] === 'chay') { out.push(chayHTML(b, m[2])); continue; } // khung chay code tung dong
       if (m[1] === 'canh') { out.push(canhHTML(b, m[2])); continue; } // khung keo so sanh canh game truoc / sau
       if (CALLOUT[m[1]]) { out.push(`<div class="call ${m[1]}"><b class="call-t">${inline(m[2] || CALLOUT[m[1]])}</b>${md(b.join('\n'))}</div>`); continue; }
       out.push(`<details class="${esc(m[1])}"><summary>${inline(m[2])}</summary><div>${md(b.join('\n'))}</div></details>`); continue; }
@@ -1534,6 +1595,7 @@ function stuckWhy(o, sec, lim) { const d = daysOn(o), r = []; if (sec >= lim) r.
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('button, [data-level]'); if (!b) return;
   const d = b.dataset;
+  if (d.chayGo || d.chayK != null) return chayClick(b);
   if ('ubClose' in d) { localStorage.setItem('unityBannerOff', vnNow().d); return unityBanner(); }
   if (d.khoa) { location.hash = d.khoa === 'unity' ? '#u-homnay' : '#today'; return; }
   if (d.gtab) { UL.gtab = d.gtab; return uGame(); }
@@ -1677,6 +1739,8 @@ document.addEventListener('change', async ev => {
 });
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape' && !$('#modal').hidden) closeModal();
+  if ((ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') && !ev.altKey && !ev.ctrlKey && !ev.metaKey && ev.target.closest?.('.chay')) { // mui ten phai/trai khi dang o trong khung chay tung dong
+    const x = ev.target.closest('.chay').querySelector(`[data-chay-go=${ev.key === 'ArrowRight' ? 'tiep' : 'lui'}]`); if (!x.disabled) { ev.preventDefault(); x.click(); } }
   if (ev.key === 'Tab' && ev.target.classList?.contains('code') && !ev.shiftKey) {
     ev.preventDefault(); const t = ev.target, s = t.selectionStart;
     t.value = t.value.slice(0, s) + '    ' + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 4;

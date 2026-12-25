@@ -34,6 +34,29 @@ switch (day)
 {{switch}}
 :::
 
+Bấm từng bước để thấy máy nhảy thẳng tới `case` khớp, bỏ qua các dòng khác:
+
+:::chay Máy nhảy tới case nào?
+@@CHON: Thử với day
+int day = ⟦6|2|4⟧;
+switch (day)
+{
+    case 1:
+        Console.WriteLine("Thu Hai");
+        break;
+    case 2:
+        Console.WriteLine("Thu Ba");
+        break;
+    case 6:   //? `case 6` không có lệnh riêng nên dùng chung lệnh với `case 7`.
+    case 7:
+        Console.WriteLine("Cuoi tuan");
+        break;
+    default:
+        Console.WriteLine("Ngay khac");
+        break;
+}
+:::
+
 - `switch (day)`: lấy giá trị của `day` ra để so.
 - `case 1:` nghĩa là "trường hợp `day` bằng 1". Sau dấu hai chấm là việc cần làm.
 - `break;` nghĩa là "xong, thoát khỏi switch". **Mỗi case phải kết thúc bằng `break`**.
@@ -69,6 +92,14 @@ Console.WriteLine(kq);   // Le
 ```
 :::fig Hình 2. Các phần của toán tử ba ngôi
 {{ternary}}
+:::
+
+:::chay Chọn một trong hai giá trị
+@@CHON: Thử với n
+int n = ⟦7|8⟧;
+int du = n % 2;
+string kq = du == 0 ? "Chan" : "Le";   //? Câu hỏi trước dấu `?` đúng thì lấy giá trị đứng trước dấu `:`, sai thì lấy giá trị đứng sau.
+Console.WriteLine(kq);
 :::
 
 Nó tương đương với:

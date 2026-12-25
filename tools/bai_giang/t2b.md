@@ -38,6 +38,16 @@ Hai quy tắc:
 {{fill}}
 :::
 
+Bấm từng bước để xem máy điền giá trị vào từng chỗ trống:
+
+:::chay Điền biến vào câu
+string tenSach = "Clean Code";
+int soBan = 3;
+Console.WriteLine($"Sach: {tenSach} - con {soBan} ban");
+Console.WriteLine($"Gap doi: {soBan * 2}");
+Console.WriteLine($"Van con {soBan}");   //? Phép nhân ở dòng trên chỉ dùng để in, hộp `soBan` không đổi.
+:::
+
 Cách viết này gọi là **string interpolation** (tạm dịch: chèn biến vào chuỗi). Dấu ngoặc nhọn `{` `}` gõ bằng **Shift + [** và **Shift + ]** (hai phím bên phải chữ P).
 
 ### Trong `{ }` viết được cả phép tính
