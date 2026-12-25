@@ -100,7 +100,7 @@ function totalXP() {
   let xp = 0;
   for (const st of Object.values(S.ex)) xp += (st.points || 0) + (st.reviewPts || 0);
   xp += Object.values(S.days).filter(d => d.met).length * 15;
-  for (const t of Object.values(S.tests)) if (t.attempts?.some(a => a.passed)) xp += 200;
+  for (const [k, t] of Object.entries(S.tests)) if (t.attempts?.some(a => a.passed)) xp += k[0] === 'L' ? 100 : 200; // L<n>: kiem tra cuoi level
   return Math.round(xp);
 }
 const RANKS = [[0, 'Tập sự'], [300, 'Intern'], [900, 'Junior'], [1800, 'Middle'], [3000, 'Senior']];
@@ -463,6 +463,7 @@ function renderToday() {
   $('#ring-num').innerHTML = `${done}<small>/ ${g} bài</small>`;
   $('#goal-title').textContent = day.met ? 'Đã đạt mục tiêu hôm nay' : `Hôm nay cần ${g} bài`;
   const lopHom = KeHoach.buoiUnity(D.lichUnity, vnNow().d);
+  $('#today-banner').innerHTML += KiemTra.nhac(!!lopHom);
   if (lopHom) $('#goal-sub').textContent = `Tối nay có lớp Unity buổi ${lopHom.buoi} lúc ${D.lichUnity.gio_bat_dau}: kế hoạch nhẹ, tối đa ${KeHoach.TOI_DA_NGAY_LOP} việc ôn tập, không học bài mới. Nhắc học lúc ${S.settings.reminder}.`;
   else $('#goal-sub').textContent = `${day.src === 'claude' ? 'Claude soạn lúc 23:30 tối qua' : day.src === 'auto' ? 'Tự soạn' : 'Kế hoạch cũ'} theo thống kê: tối đa 1 bài mới, phần lớn luyện chỗ còn vướng, 1 bài tổng hợp. Nhắc học lúc ${S.settings.reminder}.`;
   tickCountdown();
@@ -607,7 +608,7 @@ function renderLearn() {
   let lock = '';
   if (!open) {
     const ts = L.n > 1 ? KeHoach.tiLeSai(S, D, L.n - 1) : null;
-    const why = L.n === 1 ? 'Học xong 5 bài của "Bắt đầu ở đây" để mở.' : `Tự làm (không dùng trợ giúp) nhiệm vụ bắt buộc của Level ${L.n - 1}${keyOf(L.n - 1) ? ` — bài ${keyOf(L.n - 1).id} "${keyOf(L.n - 1).title}"` : ''}, và tỉ lệ bài còn vấn đề ở Level ${L.n - 1} dưới ${Math.round(KeHoach.NGUONG_SAI_LEVEL * 100)}% (hiện ${ts.n ? `${ts.bad}/${ts.n} bài = ${Math.round(ts.rate * 100)}%` : 'chưa có bài'}${ts.n < KeHoach.IT_NHAT_DE_XET ? `, chỉ xét khi đã xong từ ${KeHoach.IT_NHAT_DE_XET} bài` : ''}). Bài "có vấn đề" là bài phải dùng trợ giúp, mở lời giải hoặc so sai từ 2 lần; ôn lại đạt thì không tính nữa.`;
+    const why = L.n === 1 ? 'Học xong 5 bài của "Bắt đầu ở đây" để mở.' : `Tự làm (không dùng trợ giúp) nhiệm vụ bắt buộc của Level ${L.n - 1}${keyOf(L.n - 1) ? ` — bài ${keyOf(L.n - 1).id} "${keyOf(L.n - 1).title}"` : ''}, và tỉ lệ bài còn vấn đề ở Level ${L.n - 1} dưới ${Math.round(KeHoach.NGUONG_SAI_LEVEL * 100)}% (hiện ${ts.n ? `${ts.bad}/${ts.n} bài = ${Math.round(ts.rate * 100)}%` : 'chưa có bài'}${ts.n < KeHoach.IT_NHAT_DE_XET ? `, chỉ xét khi đã xong từ ${KeHoach.IT_NHAT_DE_XET} bài` : ''}) hoặc đạt bài kiểm tra Level ${L.n - 1}. Bài "có vấn đề" là bài phải dùng trợ giúp, mở lời giải hoặc so sai từ 2 lần; ôn lại đạt thì không tính nữa.`;
     lock = `<div class="notice"><b>Chưa mở.</b> ${esc(why)}<div class="row" style="margin-top:10px"><button class="btn small ghost" data-unlock="${L.n}">Tôi đã biết phần này — mở sớm</button></div><div id="unlock-confirm"></div></div>`;
   }
   const rows = L.lessons.map((lid, i) => {
@@ -617,7 +618,7 @@ function renderLearn() {
     return `<a class="item ${lessonDone(lid) ? '' : ''}" href="#lesson-${lid}"><span class="tag">Bài ${i + 1}</span><span><span class="t">${esc(l.title)}</span><br><span class="s">${g.length} bài có hướng dẫn${h.length ? ` · về nhà ${hd}/${h.length}` : ''}${hx.length ? ` · ${hx.length} bài luyện thêm` : ''}${l.video ? ' · có video' : ''}</span></span><span class="chip ${st[1]}">${st[0]}</span></a>`;
   }).join('');
   const keyLine = k ? `<div class="card" style="margin-top:16px"><span class="chip key">Nhiệm vụ bắt buộc</span> <b>${esc(k.id)} · ${esc(k.title)}</b><p class="muted" style="margin:6px 0 0">Tự làm bài này (không mở trợ giúp) để mở Level ${L.n + 1}. ${exDone(k.id) ? (S.ex[k.id].mode === 'independent' ? 'Đã đạt.' : 'Bạn đã làm nhưng có dùng trợ giúp — làm lại khi đến lượt ôn để đạt.') : ''}</p></div>` : '';
-  $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted" style="margin:6px 0 0">${esc(L.goal)}</p></div><div style="min-width:180px"><div class="bar"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></div><span class="muted" style="font-size:13px">${Math.round(levelPct(L.n) * 100)}% hoàn thành</span></div></div>${lock}<div class="list">${rows}</div>${keyLine}${linksHTML(L)}`;
+  $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted" style="margin:6px 0 0">${esc(L.goal)}</p></div><div style="min-width:180px"><div class="bar"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></div><span class="muted" style="font-size:13px">${Math.round(levelPct(L.n) * 100)}% hoàn thành</span></div></div>${lock}<div class="list">${rows}</div>${keyLine}${KiemTra.the(L.n)}${linksHTML(L)}`;
 }
 
 function linksHTML(L) {
@@ -765,7 +766,9 @@ function compareOut(actual, expect) {
   const strict = diff(x => x);
   if (strict < 0) return { ok: true, multi };
   if (diff(loose) < 0) return { ok: true, loose: true, multi };
-  return { ok: false, multi, line: strict, exp: exp[strict] ?? '(hết, không còn dòng nào)', act: act[strict] ?? '(hết, không còn dòng nào)' };
+  // near: chi khac chu hoa, dau cau, khoang trang, dau tieng Viet (kiem tra cuoi level cho nua diem)
+  const near = diff(x => loose(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[\s.,:;!?'"()]/g, '')) < 0;
+  return { ok: false, near, multi, line: strict, exp: exp[strict] ?? '(hết, không còn dòng nào)', act: act[strict] ?? '(hết, không còn dòng nào)' };
 }
 function claudePrompt(e, mode) {
   const st = exS(e.id), code = (W?.review ? st.reviewCode : st.code) || '';
@@ -1086,8 +1089,8 @@ function renderStats() {
   $('#stuck').innerHTML = hard.length ? `<div class="list">${hard.map(([id]) => exRow(EX[id])).join('')}</div>` : '<p class="muted">Chưa có bài nào phải dùng trợ giúp.</p>';
   const notes = Object.entries(S.ex).filter(([id, s]) => EX[id] && s.note && (s.note.seen || s.note.cause || s.note.check));
   $('#notes').innerHTML = notes.length ? notes.map(([id, s]) => `<div class="card" style="margin-bottom:8px"><a href="#${hashFor(id)}"><b>${esc(id)} · ${esc(EX[id]?.title || '')}</b></a><p style="margin:6px 0 0;font-size:15px"><b>Thấy:</b> ${esc(s.note.seen || '—')}<br><b>Nguyên nhân:</b> ${esc(s.note.cause || '—')}<br><b>Kiểm tra lại:</b> ${esc(s.note.check || '—')}</p></div>`).join('') : '<p class="muted">Chưa có ghi chú. Mỗi bài có ô "Sổ tay lỗi" ở cột trái.</p>';
-  const tests = Object.entries(S.tests).flatMap(([m, T]) => (T.attempts || []).filter(a => a.submitted).map(a => ({ m, a })));
-  $('#tests').innerHTML = tests.length ? `<div class="scroll"><table><thead><tr><th>Tháng</th><th>Ngày làm</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${tests.map(({ m, a }) => `<tr><td>${esc(m)}</td><td>${esc(a.date)}</td><td class="num">${a.score}/100</td><td>${a.passed ? '<span class="chip ok">Đạt</span>' : '<span class="chip bad">Chưa đạt</span>'}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">${esc(testStatus().msg)}</p>`;
+  const tests = Object.entries(S.tests).flatMap(([m, T]) => (T.attempts || []).filter(a => a.submitted).map(a => ({ m, a }))).sort((x, y) => y.a.started - x.a.started);
+  $('#tests').innerHTML = tests.length ? `<div class="scroll"><table><thead><tr><th>Bài kiểm tra</th><th>Ngày làm</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${tests.map(({ m, a }) => `<tr><td>${m[0] === 'L' ? `<a href="#test-${m.slice(1)}">Level ${m.slice(1)}</a>` : `Tháng ${Number(m.slice(5))}/${m.slice(0, 4)}`}</td><td>${parseD(a.date).toLocaleDateString('vi-VN')}</td><td class="num">${a.score}/100</td><td>${a.passed ? '<span class="chip ok">Đạt</span>' : '<span class="chip bad">Chưa đạt</span>'}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">${esc(testStatus().msg)}</p>`;
 }
 
 function timeRows() { // moi bai/bai hoc da tung bam gio
@@ -1647,18 +1650,19 @@ function setKhoa(k) { try { localStorage.setItem('khoa', k); } catch (e) { /* bo
 const VIEWS = ['today', 'learn', 'homework', 'stats', 'errlog', 'nhanh', 'unity', 'ulesson', 'upage', 'settings', 'lesson', 'ex', 'test'];
 function route() {
   stopTimer();
-  const h = curHash(), um = h.match(/^unity-(\d+)(?:-([a-z0-9-]+))?$/), gm = h.match(/^u-game-([a-z0-9-]+)$/), up = gm ? 'u-game' : h;
+  const h = curHash(), kt = h.match(/^test-(\d+)$/), um = h.match(/^unity-(\d+)(?:-([a-z0-9-]+))?$/), gm = h.match(/^u-game-([a-z0-9-]+)$/), up = gm ? 'u-game' : h;
   setKhoa(um || h === 'unity' || UPAGES[up] ? 'unity' : h === 'settings' ? khoa() : 'cs');
   let view = 'today';
   if (VIEWS.includes(h)) view = h;
   else if (h.startsWith('lesson-')) view = 'lesson';
   else if (h.startsWith('ex-')) view = 'ex';
+  else if (kt) view = 'test';
   else if (um) view = 'ulesson';
   else if (UPAGES[up]) view = 'upage';
   for (const v of VIEWS) $('#v-' + v).hidden = v !== view;
   if (view !== 'ex') { const vh = $('#ex-vhost'); if (vh) { vh.innerHTML = ''; delete vh.dataset.key; } } // dung video khi roi trang lam bai
   $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
-  const navKey = view === 'ulesson' ? 'u-buoi' : view === 'upage' ? up : view === 'lesson' ? 'learn' : view === 'ex' ? (EX[idFromHash(h)]?.part === 'guided' ? 'learn' : isDrill(EX[idFromHash(h)]) ? 'today' : 'homework') : view === 'test' ? 'today' : view;
+  const navKey = view === 'ulesson' ? 'u-buoi' : view === 'upage' ? up : view === 'lesson' ? 'learn' : view === 'ex' ? (EX[idFromHash(h)]?.part === 'guided' ? 'learn' : isDrill(EX[idFromHash(h)]) ? 'today' : 'homework') : view === 'test' ? (kt ? 'learn' : 'today') : view;
   $$(`[data-nav="${navKey}"]`).forEach(a => a.setAttribute('aria-current', 'page'));
   if (view === 'today') renderToday();
   if (view === 'learn') renderLearn();
@@ -1672,7 +1676,7 @@ function route() {
   if (view === 'settings') { $('#settings-form').innerHTML = settingsHTML(); renderSync(); }
   if (view === 'lesson') { const gt = h.endsWith('-gt'); curLesson = h.slice(7, gt ? -3 : undefined); renderLesson(curLesson); if (gt) { history.replaceState(null, '', '#lesson-' + curLesson); requestAnimationFrame(() => $('#gt-box')?.scrollIntoView({ block: 'start' })); } }
   if (view === 'ex') openEx(idFromHash(h));
-  if (view === 'test') renderTest();
+  if (view === 'test') { if (kt) { clearInterval(testTimer); KiemTra.ve(+kt[1]); } else renderTest(); }
   renderMeta();
   window.scrollTo(0, 0);
 }
@@ -1941,9 +1945,13 @@ function syncPick(m, a, b, ta, tb) {
   }
   if (m === 'days' && !!a.met !== !!b.met) return a.met ? a : b; // ngay da dat muc tieu van giu
   if (m === 'lessons') return (b || '') < (a || '') ? b : a; // giu ngay hoc dau tien
+  if (m === 'tests') { // hai may cung lam bai kiem tra: giu moi lan lam, cung mot lan thi ban da nop thang
+    const [cu, moi] = tb > ta ? [a, b] : [b, a], by = new Map();
+    for (const x of [...(cu.attempts || []), ...(moi.attempts || [])]) if (!by.get(x.started)?.submitted || x.submitted) by.set(x.started, x);
+    return { ...moi, attempts: [...by.values()].sort((x, y) => x.started - y.started) };
+  }
   if (ta || tb) return tb > ta ? b : a;
   if (m === 'ex') return ((b.lastDone || '') > (a.lastDone || '') || (b.attempts || 0) > (a.attempts || 0) || (b.timeSec || 0) > (a.timeSec || 0) || (b.wrong || 0) > (a.wrong || 0)) ? b : a;
-  if (m === 'tests') return (b.attempts || []).length > (a.attempts || []).length ? b : a;
   if (m === 'lt') return (b.sec || 0) > (a.sec || 0) ? b : a;
   if (m === 'lessons') return (b || '') < (a || '') ? b : a;
   return a;
@@ -2035,7 +2043,7 @@ async function syncNow(o = {}) {
   try {
     const changed = await run;
     syncKeep();
-    if (changed) { if (!W && !N10 && !document.activeElement?.closest('#v-lesson textarea, #v-ulesson textarea, #v-upage textarea, #v-upage input')) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
+    if (changed) { if (!W && !N10 && !KiemTra.dangLam() && !document.activeElement?.closest('#v-lesson textarea, #v-ulesson textarea, #v-upage textarea, #v-upage input')) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
     else if (o.ui) toast('Đã đồng bộ');
     return changed;
   } catch (e) {
@@ -2052,7 +2060,7 @@ async function syncMigrateCode() { // ban truoc dung "ma dong bo": gop tien do c
   try {
     const { status, j } = await syncApi('GET', null, false, SY.code);
     if (status !== 200) return;
-    if (j.state) { syncApply(mergeStates(S, j.state)); if (!W && !N10) route(); }
+    if (j.state) { syncApply(mergeStates(S, j.state)); if (!W && !N10 && !KiemTra.dangLam()) route(); }
     delete SY.code; SY.etag = null; SY.pushed = null; syncKeep();
   } catch (e) { /* mat mang: lan sau thu lai */ }
 }
@@ -2109,6 +2117,8 @@ async function boot() {
   expandDrills();
   for (const c of D.custom) EX[c.id] = { pasteCheck: true, hints: [], difficulty: 1, ...c, part: 'drill', tpl: c.id, needs: c.needs || [c.lesson], level: LS[c.lesson]?.level ?? 0, custom: true };
   if (S.learnLevel == null || !LV[S.learnLevel]) S.learnLevel = currentLevel();
+  KiemTra.batDau({ S: () => S, D: () => D, EX: () => EX, LV: n => LV[n], LS: l => LS[l], esc, md, inline, codeBlock, expectHTML, toast, today, dstr, addDays, rng, shuffle, exS, ltS, logDone, logWrong, compareOut, hashFor, keyOf, lessonDone, levelUnlocked, levelComplete, route,
+    phan: (id, i) => { const p = EX[id]?.parts; return p?.[Math.min(i, p.length - 1)]; }, xongBai: () => { refreshMet(); save(true); renderMeta(); } });
   window.addEventListener('hashchange', route);
   route();
   startTimer();
@@ -2118,7 +2128,7 @@ async function boot() {
   checkReminder();
   // doi ngay luc nua dem khi tab van mo
   let dayNow = today();
-  setInterval(() => { if (today() !== dayNow) { dayNow = today(); if (!W && !N10) route(); } }, 60e3);
+  setInterval(() => { if (today() !== dayNow) { dayNow = today(); if (!W && !N10 && !KiemTra.dangLam()) route(); } }, 60e3);
 }
 boot();
 }

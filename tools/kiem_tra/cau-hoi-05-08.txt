@@ -1,0 +1,495 @@
+--- t5a.1
+int x = 10;
+if (x > 10) Console.WriteLine("A");
+else if (x >= 10) Console.WriteLine("B");
+else if (x > 5) Console.WriteLine("C");
+else Console.WriteLine("D");
+* B
+- C
+- B / C
+- A
+WHY: `10 > 10` là sai, `10 >= 10` là đúng nên in B. Trong chuỗi `else if`, gặp nhánh đúng đầu tiên là dừng, nhánh C không được xét nữa.
+--- t5a.2
+int diem = 9;
+if (diem >= 5) Console.Write("Dat ");
+if (diem >= 8) Console.Write("Gioi");
+else Console.Write("Thuong");
+* Dat Gioi
+- Dat
+- Gioi
+- Dat Thuong
+WHY: Đây là hai câu `if` riêng, câu nào cũng được xét. Chữ `else` chỉ đi với `if` ngay trước nó.
+--- t5a.3
+bool a = true;
+bool b = false;
+Console.WriteLine(a && !b);
+Console.WriteLine(a && b || !a);
+* True / False
+- True / True
+- False / False
+- False / True
+WHY: `!b` là true nên `a && !b` là True. Ở dòng sau, `a && b` là false và `!a` cũng là false, nên cả câu là False.
+--- t5a.4 | loi 2
+HOI: Dòng `if` bị báo lỗi vì sao?
+int x = 5;
+if (x = 5) Console.WriteLine("Nam");
+* So sánh bằng phải dùng ==, còn = là gán
+- Phải có else đi kèm if
+- 5 phải viết trong nháy kép
+- Thiếu dấu ; sau ngoặc tròn
+WHY: `x = 5` là cất 5 vào x, không phải câu hỏi đúng hay sai. Muốn hỏi "x có bằng 5 không" thì viết `x == 5`.
+--- t5a.5
+int x = 1;
+if (x > 5);
+{
+    Console.WriteLine("Lon");
+}
+Console.WriteLine("Xong");
+* Lon / Xong
+- Xong
+- Lon
+- Không chạy được vì thừa dấu ;
+WHY: Dấu `;` ngay sau `if (...)` làm câu `if` kết thúc luôn ở đó. Khối trong ngoặc nhọn trở thành code bình thường nên luôn chạy.
+--- t5a.6 | ly
+HOI: Điều kiện nào đúng cho "tuổi từ 18 đến 60, **tính cả** 18 và 60"?
+* tuoi >= 18 && tuoi <= 60
+- 18 <= tuoi <= 60
+- tuoi >= 18 || tuoi <= 60
+- tuoi > 18 && tuoi < 60
+WHY: C# không cho viết gộp như trong toán, phải ghép hai phép so sánh bằng `&&`. Dùng `||` thì tuổi nào cũng đúng, còn `>` và `<` thì bỏ mất 18 và 60.
+--- t5b.1
+int thang = 6;
+switch (thang)
+{
+    case 2: Console.WriteLine("28 ngay"); break;
+    case 4:
+    case 6:
+    case 9:
+    case 11: Console.WriteLine("30 ngay"); break;
+    default: Console.WriteLine("31 ngay"); break;
+}
+* 30 ngay
+- 31 ngay
+- 30 ngay / 31 ngay
+- Không in gì
+WHY: Các `case` để trống dồn xuống nhau, nên 4, 6, 9, 11 cùng chạy một lệnh. Gặp `break` thì thoát, không chạy tiếp `default`.
+--- t5b.2
+int n = 0;
+string kq = n > 0 ? "Duong" : n < 0 ? "Am" : "Khong";
+Console.WriteLine(kq);
+* Khong
+- Duong
+- Am
+- False
+WHY: `n > 0` sai nên sang phần sau dấu hai chấm. Ở đó hỏi tiếp `n < 0`, cũng sai, nên lấy giá trị cuối cùng.
+--- t5b.3 | loi
+HOI: Vì sao đoạn `switch` này không chạy được?
+int a = 1;
+switch (a)
+{
+    case 1: Console.WriteLine("Mot");
+    case 2: Console.WriteLine("Hai"); break;
+}
+* case 1 thiếu break
+- Thiếu default
+- a phải là string
+- case 2 không được có break
+WHY: Trong C#, một `case` đã có lệnh thì phải kết thúc bằng `break`, máy không cho chạy lọt xuống `case` sau. `default` thì có thể không viết.
+--- t5b.4
+string mau = "do";
+int so = mau switch
+{
+    "xanh" => 1,
+    "do" or "cam" => 2,
+    _ => 3
+};
+Console.WriteLine(so * 10);
+* 20
+- 10
+- 30
+- 2
+WHY: `"do" or "cam"` khớp với `mau`, nên `so` là 2 và in ra 20. Nhánh `_` chỉ dùng khi không nhánh nào khớp.
+--- t5b.5 | ly
+HOI: Việc nào hợp với `switch` nhất?
+* In tên món theo mã món từ 1 đến 8
+- Kiểm tra người dùng có đủ 18 tuổi không
+- Tính tổng các số từ 1 đến 100
+- Kiểm tra nhiệt độ có nằm giữa 20 và 30 không
+WHY: `switch` hợp khi so **một biến** với nhiều **giá trị cụ thể**. Hai câu hỏi đúng hay sai kia dùng `if`, còn tính tổng thì cần vòng lặp.
+--- t5b.6
+int gio = 14;
+string buoi = gio < 12 ? "Sang" : "Chieu";
+if (buoi == "chieu") Console.WriteLine("Di lam");
+else Console.WriteLine(buoi);
+* Chieu
+- Di lam
+- Sang
+- chieu
+WHY: `buoi` là `"Chieu"` với chữ C hoa. So sánh chuỗi phân biệt hoa thường nên `"Chieu" == "chieu"` là sai, chương trình chạy vào `else`.
+--- t6a.1
+for (int i = 2; i <= 11; i += 3)
+    Console.Write(i + " ");
+* 2 5 8 11
+- 2 5 8
+- 2 3 4 5 6 7 8 9 10 11
+- 5 8 11
+WHY: Bắt đầu từ 2, mỗi vòng cộng 3. Khi i là 11 thì `11 <= 11` vẫn đúng nên vẫn in, tới 14 mới dừng.
+--- t6a.2
+int s = 0;
+for (int i = 1; i < 5; i++)
+    s += i;
+Console.WriteLine(s);
+* 10
+- 15
+- 5
+- 4
+WHY: `i < 5` nên i chỉ đi từ 1 đến 4. Tổng 1 + 2 + 3 + 4 = 10. Muốn cộng cả 5 thì phải viết `i <= 5`.
+--- t6a.3
+int n = 20, dem = 0;
+while (n > 1)
+{
+    n /= 2;
+    dem++;
+}
+Console.WriteLine(dem);
+* 4
+- 3
+- 5
+- 10
+WHY: n lần lượt là 20, 10, 5, 2, 1 (5 chia 2 là 2 vì bỏ phần lẻ). Chia tất cả 4 lần thì n bằng 1 và vòng lặp dừng.
+--- t6a.4
+int x = 10;
+do
+{
+    Console.Write(x + " ");
+    x++;
+} while (x < 10);
+* 10
+- Không in gì
+- 10 11
+- In mãi không dừng
+WHY: `do-while` chạy thân vòng lặp trước rồi mới hỏi điều kiện, nên luôn chạy ít nhất một lần. Sau đó x là 11, `11 < 10` sai nên dừng.
+--- t6a.5 | ly
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+int i = 1;
+while (i <= 3)
+{
+    Console.WriteLine(i);
+}
+* In số 1 mãi không dừng, vì i không bao giờ thay đổi
+- In 1, 2, 3 rồi dừng
+- In số 1 một lần rồi dừng
+- Rider báo lỗi vì thiếu i++
+WHY: Trong thân vòng lặp không có lệnh nào đổi i, nên `i <= 3` luôn đúng. Rider vẫn cho chạy vì code viết đúng cú pháp.
+--- t6a.6
+for (int i = 1; i <= 3; i++)
+{
+    int tong = 0;
+    tong += i;
+    if (i == 3) Console.WriteLine(tong);
+}
+* 3
+- 6
+- 0
+- 1
+WHY: `tong` được tạo lại bằng 0 ở **mỗi vòng**, nên vòng cuối chỉ có 0 + 3. Muốn cộng dồn ra 6 thì phải tạo `tong` trước vòng lặp.
+--- t6b.1
+for (int i = 1; i <= 9; i++)
+{
+    if (i == 3) continue;
+    if (i == 5) break;
+    Console.Write(i + " ");
+}
+* 1 2 4
+- 1 2 4 5
+- 1 2
+- 1 2 4 6 7 8 9
+WHY: `continue` bỏ qua đúng số 3 rồi chạy tiếp. `break` ở số 5 thoát hẳn vòng lặp, và lệnh in đứng sau nên số 5 không được in.
+--- t6b.2
+for (int hang = 1; hang <= 2; hang++)
+{
+    for (int cot = 1; cot <= 3; cot++)
+        Console.Write("*");
+    Console.WriteLine();
+}
+* *** / ***
+- ** / ** / **
+- ******
+- * / * / * / * / * / *
+WHY: Vòng trong in 3 dấu sao trên một dòng, hết vòng trong mới xuống dòng. Vòng ngoài làm việc đó 2 lần.
+--- t6b.3
+int dem = 0;
+for (int i = 1; i <= 3; i++)
+    for (int j = 1; j <= 2; j++)
+    {
+        if (i == j) continue;
+        dem++;
+    }
+Console.WriteLine(dem);
+* 4
+- 6
+- 5
+- 3
+WHY: Có 3 x 2 = 6 cặp. Hai cặp (1,1) và (2,2) bị bỏ qua nên còn 4.
+--- t6b.4
+for (int i = 1; i <= 3; i++)
+    for (int j = 1; j <= 3; j++)
+    {
+        if (j == 2) break;
+        Console.Write($"{i}{j} ");
+    }
+* 11 21 31
+- 11
+- 11 13 21 23 31 33
+- 11 12 21 22 31 32
+WHY: `break` chỉ thoát vòng lặp **trong**, vòng ngoài vẫn chạy tiếp. Mỗi giá trị của i chỉ in được cặp có j = 1.
+--- t6b.5 | ly
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+int i = 0;
+while (i < 5)
+{
+    if (i == 2) continue;
+    Console.Write(i + " ");
+    i++;
+}
+* In 0 1 rồi kẹt mãi, vì i đứng yên ở số 2
+- In 0 1 3 4 rồi dừng
+- In 0 1 rồi dừng
+- In 0 1 2 3 4 rồi dừng
+WHY: Khi i là 2, `continue` nhảy về đầu vòng lặp và bỏ qua luôn `i++`. Vì vậy i mãi là 2. Trong `while`, nhớ tăng biến trước khi `continue`.
+--- t6b.6
+for (int h = 3; h >= 1; h--)
+{
+    for (int c = 1; c <= h; c++)
+        Console.Write(c);
+    Console.WriteLine();
+}
+* 123 / 12 / 1
+- 1 / 12 / 123
+- 321 / 21 / 1
+- 333 / 22 / 1
+WHY: h đi từ 3 xuống 1 nên dòng đầu dài nhất. Lệnh in là `c`, chạy từ 1 tới h, nên mỗi dòng luôn bắt đầu từ 1.
+--- t7a.1
+int[] a = { 4, 7, 1 };
+a[0] = a[2];
+a[2] = a[1] + 1;
+Console.WriteLine(string.Join(" ", a));
+* 1 7 8
+- 7 7 5
+- 1 7 1
+- 4 7 8
+WHY: Chỉ số bắt đầu từ 0. `a[0]` nhận giá trị ngăn cuối là 1, rồi `a[2]` nhận 7 + 1 = 8.
+--- t7a.2
+int[] a = { 3, 6, 9, 12 };
+Console.WriteLine(a[a.Length - 2]);
+* 9
+- 6
+- 12
+- 2
+WHY: `a.Length` là 4, nên đây là `a[2]`, tức phần tử thứ ba. Phần tử cuối là `a[a.Length - 1]`.
+--- t7a.3 | sap IndexOutOfRangeException
+HOI: Chạy đoạn code này thì thấy gì?
+int[] a = { 1, 2, 3 };
+for (int i = 0; i <= a.Length; i++)
+    Console.Write(a[i] + " ");
+* In 1 2 3 rồi dừng vì lỗi vượt chỉ số
+- In 1 2 3 rồi kết thúc bình thường
+- In 1 2 3 0
+- Rider báo lỗi nên không chạy được
+WHY: Mảng 3 phần tử chỉ có chỉ số 0, 1, 2. Điều kiện `<=` làm vòng lặp chạy thêm i = 3, ngăn này không tồn tại. Phải viết `i < a.Length`.
+--- t7a.4
+int[] a = new int[3];
+a[1] = 5;
+Console.WriteLine(string.Join(",", a));
+* 0,5,0
+- 5
+- ,5,
+- 5,0,0
+WHY: `new int[3]` tạo 3 ngăn, mỗi ngăn bằng 0. Lệnh sau chỉ đổi ngăn số 1, tức ngăn ở giữa.
+--- t7a.5
+HOI: Đoạn code muốn tìm số lớn nhất. Nó in ra gì?
+int[] a = { -5, -2, -9 };
+int max = 0;
+foreach (int x in a)
+    if (x > max) max = x;
+Console.WriteLine(max);
+* 0
+- -2
+- -5
+- -9
+WHY: Mọi số trong mảng đều nhỏ hơn 0 nên `max` không được đổi lần nào. Phải bắt đầu bằng `int max = a[0];` thì mới ra -2.
+--- t7a.6 | loi 3
+HOI: Vì sao dòng 3 bị báo lỗi?
+int[] a = { 1, 2, 3 };
+foreach (int x in a)
+    x = x * 2;
+* Trong foreach chỉ được đọc x, không gán lại được
+- Thiếu ngoặc nhọn quanh dòng 3
+- Phải viết a = a * 2
+- foreach không dùng được với mảng số
+WHY: Biến của `foreach` chỉ để đọc. Muốn sửa phần tử của mảng thì dùng `for` và viết `a[i] = a[i] * 2;`.
+--- t7b.1
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+Console.WriteLine(m[1, 0] + m[0, 2]);
+* 7
+- 5
+- 8
+- 6
+WHY: `m[hàng, cột]` đều tính từ 0. `m[1, 0]` là 4 (hàng dưới, cột đầu), `m[0, 2]` là 3 (hàng trên, cột cuối).
+--- t7b.2
+int[,] m = new int[4, 2];
+Console.WriteLine($"{m.GetLength(0)} {m.GetLength(1)} {m.Length}");
+* 4 2 8
+- 2 4 8
+- 4 2 6
+- 4 2 4
+WHY: `GetLength(0)` là số hàng, `GetLength(1)` là số cột. `Length` là tổng số ô, 4 x 2 = 8.
+--- t7b.3
+int[,] m = { { 1, 2 }, { 3, 4 }, { 5, 6 } };
+int tong = 0;
+for (int r = 0; r < m.GetLength(0); r++)
+    tong += m[r, 1];
+Console.WriteLine(tong);
+* 12
+- 9
+- 7
+- 21
+WHY: Cột cố định là 1, chỉ có hàng thay đổi, nên đây là tổng cột thứ hai: 2 + 4 + 6 = 12.
+--- t7b.4
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } };
+for (int i = 0; i < 3; i++)
+    Console.Write(m[i, i] + " ");
+* 1 5 9
+- 1 2 3
+- 1 4 7
+- 3 5 7
+WHY: Hàng và cột cùng bằng i nên lần lượt là ô (0,0), (1,1), (2,2). Đó là đường chéo từ góc trên trái.
+--- t7b.5 | loi 2
+HOI: Sửa dòng 2 thế nào để in ra số 3?
+int[,] m = { { 1, 2 }, { 3, 4 } };
+Console.WriteLine(m[1][0]);
+* Console.WriteLine(m[1, 0]);
+- Console.WriteLine(m[0, 1]);
+- Console.WriteLine(m(1, 0));
+- Console.WriteLine(m[2, 1]);
+WHY: Mảng hai chiều dùng một cặp ngoặc vuông, hàng và cột cách nhau bằng dấu phẩy. Số 3 ở hàng 1, cột 0.
+--- t7b.6
+int[,] m = { { 1, 2 }, { 3, 4 } };
+for (int c = 0; c < 2; c++)
+{
+    for (int r = 0; r < 2; r++)
+        Console.Write(m[r, c] + " ");
+    Console.WriteLine();
+}
+* 1 3 / 2 4
+- 1 2 / 3 4
+- 1 4 / 2 3
+- 3 1 / 4 2
+WHY: Vòng ngoài là cột, vòng trong là hàng, nên mỗi dòng in ra là một **cột** của bảng: cột 0 là 1 3, cột 1 là 2 4.
+--- t8a.1
+string s = "  An Binh ";
+Console.WriteLine(s.Trim().Length);
+* 7
+- 6
+- 10
+- 9
+WHY: `Trim()` chỉ cắt khoảng trắng ở hai đầu, dấu cách giữa An và Binh vẫn còn. `"An Binh"` có 7 ký tự.
+--- t8a.2
+string s = "banana";
+Console.WriteLine(s.IndexOf("n") + " " + s.Replace("a", "o"));
+* 2 bonono
+- 3 bonono
+- 2 bonana
+- 4 bonono
+WHY: `IndexOf` trả về vị trí **đầu tiên**, tính từ 0, nên n ở vị trí 2. `Replace` thay **mọi** chữ a chứ không chỉ chữ đầu.
+--- t8a.3
+string ngay = "2026-12-25";
+string[] p = ngay.Split('-');
+Console.WriteLine(p[2] + "/" + p[1]);
+* 25/12
+- 12/25
+- 12/2026
+- 25-12
+WHY: `Split('-')` cho mảng `2026`, `12`, `25`. `p[2]` là 25 và `p[1]` là 12.
+--- t8a.4 | sap ArgumentOutOfRangeException
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+string s = "abc";
+Console.WriteLine(s.Substring(1, 5));
+* Dừng vì lỗi, chuỗi không đủ 5 ký tự kể từ vị trí 1
+- In bc
+- In abc
+- In bc và 3 khoảng trắng
+WHY: `Substring(1, 5)` đòi đúng 5 ký tự từ vị trí 1, mà chỉ còn 2. C# không tự lấy phần còn lại mà báo lỗi khi chạy.
+--- t8a.5
+string s = "AN ";
+Console.WriteLine(s.ToLower() == "an");
+Console.WriteLine(s.Trim().ToLower() == "an");
+* False / True
+- True / True
+- False / False
+- True / False
+WHY: Lần đầu còn dấu cách ở cuối nên `"an "` khác `"an"`. Lần sau đã `Trim()` nên bằng nhau.
+--- t8a.6 | loi 2
+HOI: Vì sao dòng 2 bị báo lỗi?
+string s = "hello";
+s[0] = 'H';
+* Chuỗi không sửa được từng ký tự, phải tạo chuỗi mới
+- Phải viết s[1] vì vị trí bắt đầu từ 1
+- Phải dùng nháy kép "H"
+- Phải viết s(0) thay cho s[0]
+WHY: `s[0]` chỉ để đọc. Muốn đổi thì tạo chuỗi mới, ví dụ `s = "H" + s.Substring(1);`.
+--- t8b.1
+int tong = 0;
+foreach (char c in "a1b22")
+    if (char.IsDigit(c)) tong++;
+Console.WriteLine(tong);
+* 3
+- 5
+- 2
+- 23
+WHY: `tong++` mỗi lần chỉ cộng 1, nên đây là **đếm** chữ số: 1, 2, 2 là 3 ký tự. Nó không cộng giá trị của các chữ số.
+--- t8b.2
+char c = (char)('A' + 3);
+Console.WriteLine(c);
+* D
+- C
+- A3
+- 68
+WHY: `'A'` có mã 65, cộng 3 là 68. Ép về `char` thì ra ký tự có mã 68 là D.
+--- t8b.3
+Console.WriteLine('a' + 1);
+* 98
+- b
+- a1
+- 1a
+WHY: `'a'` là `char`, cộng với số thì máy dùng mã của nó: 97 + 1 = 98. Muốn ra b phải ép kiểu `(char)('a' + 1)`.
+--- t8b.4
+using System.Text;
+var sb = new StringBuilder();
+sb.Append("ab");
+sb.Append(1);
+sb.Append(",");
+sb.Length--;
+Console.WriteLine(sb.ToString());
+* ab1
+- ab1,
+- ab,
+- a1,
+WHY: Ghép xong được `ab1,`. `sb.Length--` bỏ đúng một ký tự cuối, là dấu phẩy.
+--- t8b.5 | ly
+HOI: Ghép 10.000 mẩu chữ trong vòng lặp, vì sao nên dùng `StringBuilder` thay cho `s += ...`?
+* Mỗi lần s += tạo một chuỗi mới, làm nhiều lần sẽ rất chậm
+- s += chỉ ghép được tối đa 1.000 lần
+- StringBuilder tự sắp xếp chữ theo thứ tự
+- s += làm mất chữ cũ
+WHY: Chuỗi không sửa được, nên mỗi lần `+=` máy phải chép toàn bộ chữ cũ sang chuỗi mới. `StringBuilder` thêm vào cùng một chỗ nên nhanh hơn nhiều.
+--- t8b.6
+string kq = "";
+foreach (char c in "abc")
+    kq = c + kq;
+Console.WriteLine(kq);
+* cba
+- abc
+- c
+- aabbcc
+WHY: Mỗi ký tự mới được đặt **trước** phần đã có: a, rồi ba, rồi cba. Đây là cách đảo ngược chuỗi.
