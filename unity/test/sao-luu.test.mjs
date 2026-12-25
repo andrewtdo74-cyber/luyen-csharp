@@ -81,6 +81,18 @@ test('lan dau mo danh sach thi chup ban hien tai mot lan; ma la bi tu choi', asy
   for (const id of ['../sync/default', 'x', '', '2026-12-25T090000-ngay-b1-h0/..']) assert.equal((await mo(id)).status, 400);
   assert.equal((await mo('2026-12-25T090001-ngay-b1-h0')).status, 404); assert.equal(docTen('sao-luu/la.json'), null);
 });
+test('dem luot ghi trong thang, gan het thi ngung nhan de kho khong bi khoa', async () => {
+  const luot = () => JSON.parse(kho.get('sync/default.json').body).luot;
+  moi(); dat('2026-12-24T09:00:00'); await luu({ ex: bai('1.1') }); await luu({ ex: bai('1.1', '1.2') });
+  assert.deepEqual(luot(), { t: '2026-12', tu: '2026-12-24', n: 2 });
+  dat('2026-12-25T09:00:00'); await luu({ ex: bai('1.1', '1.2', '1.3') }); assert.equal(luot().n, 5); // 1 lan ghi + chup ban ngay + liet ke de don
+  assert.equal(luot().n, dem.put + dem.list);
+  const x = kho.get('sync/default.json'), j = JSON.parse(x.body); j.luot.n = 1850; x.body = JSON.stringify(j);
+  const e = x.etag; dem.put = 0; const r = await put({ ex: bai('1.1', '1.2', '1.3', '1.4') }, e);
+  assert.equal(r.status, 429); assert.match((await r.json()).error, /hết lượt/); assert.equal(dem.put, 0);
+  const st = JSON.parse(kho.get('sync/default.json').body).state; assert.equal(Object.keys(st.ex).length, 3); // tien do cu con nguyen
+  dat('2027-01-01T00:10:00'); await luu({ ex: bai('1.1', '1.2', '1.3', '1.4') }); assert.equal(luot().t, '2027-01'); assert.equal(luot().n, 3); // sang thang dem lai, theo gio Viet Nam
+});
 test('so sanh hai ban', () => {
   const r = SaoLuu.soSanh({ ex: { ...bai('1', '2'), 3: { status: 'new', timeSec: 60 } }, lt: { u01: { done: { a: 'x' }, tg: { d: 30 } } } }, { ex: bai('2', '4', '5'), lessons: { t1a: 'x' } });
   assert.deepEqual([r.lai.bai, r.mat.bai, r.mat.hoc, r.cu.unity, r.cu.giay], [['1'], ['4', '5'], ['t1a'], ['u01:a'], 90]);

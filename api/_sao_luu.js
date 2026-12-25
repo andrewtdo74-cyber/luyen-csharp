@@ -58,11 +58,11 @@ async function chup(cur, loai, luc) {
 export const chupNgay = cur => chup(cur, 'ngay', Date.parse(cur.savedAt) || Date.now());
 
 // Goi ngay truoc khi ghi `moi` de len `cur` (ket qua readCurrent). Loi khi sap mat du lieu thi nem ra de noi goi dung ghi;
-// loi o ban hang ngay thi chi bao nhat ky, khong chan viec luu tien do.
+// loi o ban hang ngay thi chi bao nhat ky, khong chan viec luu tien do. Tra ve so luot ghi/liet ke da dung.
 export async function saoLuu(cur, moi, now = Date.now()) {
-  if (!cur?.state) return;
+  if (!cur?.state) return 0;
   const luc = Date.parse(cur.savedAt) || now, mat = matDuLieu(cur.state, moi), sangNgay = ngayVN(luc) < ngayVN(now);
-  if (!mat && !sangNgay) return;
+  if (!mat && !sangNgay) return 0;
   try {
     if (sangNgay) await chup(cur, 'ngay', luc).catch(() => chup(cur, 'ngay', luc));
     else if ((await lietKe()).filter(b => b.loai === 'truoc' && ngayVN(b.luc) === ngayVN(now)).length < TRUOC_MOI_NGAY) await chup(cur, 'truoc', luc);
@@ -73,4 +73,5 @@ export async function saoLuu(cur, moi, now = Date.now()) {
   if (sangNgay) try { // moi ngay don mot lan
     const bo = canXoa(await lietKe(), now); if (bo.length) await del(bo.map(b => b.path));
   } catch (e) { console.error('don sao luu', e && e.message); }
+  return 2;
 }

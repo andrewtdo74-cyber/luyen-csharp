@@ -176,13 +176,13 @@ function the(n) {
     : t.hoc.length ? `Mở khi học xong ${t.hoc.length === C.LV(n).lessons.length ? `${t.hoc.length} bài học của level` : `${t.hoc.length} bài học còn lại`}.` : `${phut(n)} phút, không gợi ý. Xong là biết bài nào đã chắc, bài nào cần ôn.`;
   return `<div class="card kt-the"><div><b>Bài kiểm tra Level ${n}</b>${t.dat ? ' <span class="chip ok">Đạt</span>' : ''}<p class="muted">${s}</p></div>${t.hoc.length && !t.a ? '' : `<a class="btn small ${chay || (t.lamDuoc && !t.dat) ? '' : 'ghost'}" href="#test-${n}">${chay ? 'Làm tiếp' : t.a ? 'Xem kết quả' : 'Vào làm'}</a>`}</div>`;
 }
-/* bang o trang Hom nay: dang lam do, hoac level vua xong ma chua kiem tra (ngay co lop Unity thi khong nhac) */
+/* hang o trang Hom nay: level vua xong ma chua kiem tra (ngay co lop Unity thi khong nhac). Dang lam do thi trang Hom nay lay dangDo() lam viec truoc nhat */
+const dangDo = () => lam && { n: lam.n, gio: `<span data-kt-gio>${conChu()}</span>` };
 function nhac(coLop) {
-  if (lam) return `<div class="notice row kt-nhac"><span><b>Đang làm dở bài kiểm tra Level ${lam.n}</b>, còn <span data-kt-gio>${conChu()}</span></span><a class="btn small" href="#test-${lam.n}">Làm tiếp</a></div>`;
   const L = C.D().levels.filter(L => L.n && !L.upcoming && C.levelComplete(L.n)).pop();
-  if (!L || coLop) return '';
+  if (!L || coLop || lam) return '';
   const t = tinhTrang(L.n); if (t.dat || !t.lamDuoc) return '';
-  return `<div class="notice row kt-nhac"><span><b>${t.a ? `Làm lại được bài kiểm tra Level ${L.n}` : `Bạn đã học xong Level ${L.n}`}</b>. ${t.a ? 'Bộ câu mới.' : 'Làm bài kiểm tra để biết phần nào đã chắc.'} Cần ${phut(L.n)} phút.</span><a class="btn small" href="#test-${L.n}">Vào làm</a></div>`;
+  return C.hang(`#test-${L.n}`, 'Kiểm tra', t.a ? `Làm lại bài kiểm tra Level ${L.n}` : `Bài kiểm tra Level ${L.n}`, `${t.a ? 'Bộ câu mới' : 'Biết phần nào đã chắc, phần nào cần ôn'} · ${phut(L.n)} phút`, 'Vào làm');
 }
 
 function batDau(ctx) {
@@ -201,5 +201,5 @@ function batDau(ctx) {
   });
   document.addEventListener('input', ev => { const d = ev.target.dataset; if (!lam || !(d.ktTxt || d.ktOut)) return; (d.ktTxt ? lam.txt : lam.out)[d.ktTxt || d.ktOut] = ev.target.value; giu(); demLai(); });
 }
-root.KiemTra = { batDau, ve, the, nhac, dangLam: () => !!lam && dangMo(), chonDe, cham, vi, phut };
+root.KiemTra = { batDau, ve, the, nhac, dangDo, dangLam: () => !!lam && dangMo(), chonDe, cham, vi, phut };
 })(globalThis);
