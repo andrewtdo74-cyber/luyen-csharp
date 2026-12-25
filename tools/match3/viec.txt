@@ -1,0 +1,114 @@
+# Lo trinh du an cuoi khoa Match-3 RPG (trang #u-match3). Sua xong chay: node tools/match3/build.mjs
+# == ma giai doan | ten | dich cua giai doan
+# ma viec | buoi (lam sau buoi nay) | loai | bai C# lien quan (t7b = bai hoc, on15 = tab On C# buoi 15, cach nhau bang dau phay, - neu khong co) | ten | xong khi nao
+# > goi y (chi goi huong, khong dua code giai, vi day la bai nop cua lop)
+# loai: can = game Match-3 RPG nao cung can | doan = phong doan, giu hay bo tuy de cua thay | them = chi lam khi con gio
+# Ma viec la khoa luu tien do (S.lt.um3.done): doi ten viec duoc, dung doi ma. Co de cua thay thi sua loai, them bot viec o day.
+== g1 | Chuẩn bị | Biết mình sẽ làm game gì, có project trống để bắt đầu
+choi-thu | 2 | can | - | Chơi bản chơi thử và ghi nhận xét | Có 3 điều bạn thích và 3 điều muốn làm khác, ghi ở tab Đề bài.
+> Bật nút hình con mắt trong bản chơi thử, chọn "Từng bước" để xem một lượt đi qua những bước nào.
+> Để ý lúc đá rơi xuống lại khớp tiếp. Đó là phần khó nhất của dự án.
+hoi-thay | 4 | can | - | Hỏi thầy về đề dự án cuối khóa | Trả lời được ít nhất: yêu cầu bắt buộc, làm một mình hay theo nhóm, nộp những gì, chấm theo tiêu chí nào.
+> Danh sách câu hỏi có sẵn ở tab Đề bài. Hỏi sớm thì những việc đang phỏng đoán bên dưới sẽ chắc chắn hơn.
+y-tuong | 5 | can | - | Viết ý tưởng game trong một trang | Có tên game, chủ đề, 5 loại đá và tác dụng, 3 con quái, câu "người chơi thắng khi nào".
+> Lấy tab Thiết kế làm khung rồi đổi chủ đề theo ý bạn: nấu ăn, vũ trụ, cổ tích Việt Nam đều được.
+> Giữ đúng một trang. Ý hay nhưng chưa cần thì ghi riêng vào mục "để sau".
+tao-project | 6 | can | - | Tạo project Unity riêng cho dự án lớp | Project mẫu 2D mở được, có thư mục Scripts, Prefabs, Art, Audio, Data và một scene tên Battle.
+> Tách hẳn với project ZombieTown để hai game không lẫn code.
+> Lưu lại bằng Git hoặc sao chép cả thư mục sau mỗi việc xong, để lỡ hỏng thì quay lại được.
+== g2 | Bàn cờ | Đổi chỗ, khớp, rơi, điền đá mới, lặp tới khi hết khớp
+ve-luoi | 8 | can | t6b | Vẽ lưới 8×8 bằng code | Bấm Play thấy 64 ô vuông cách đều, nằm giữa màn hình, đổi số cột trong Inspector thì lưới vẫn nằm giữa.
+> Viết một hàm nhận hàng và cột, trả về vị trí trong cảnh. Mọi chỗ khác chỉ gọi hàm này.
+> Muốn lưới nằm giữa thì lấy vị trí mỗi ô trừ đi nửa bề rộng của cả lưới.
+sinh-da | 9 | can | t7b, on32 | Sinh 5 loại đá ngẫu nhiên vào lưới | Mỗi lần bấm Play ra một bàn khác, và lúc mở chưa có sẵn bộ ba nào.
+> Lưu loại đá trong mảng hai chiều. Hình trên màn hình chỉ là thứ vẽ theo mảng đó.
+> Khi đặt một viên, chỉ cần nhìn hai viên bên trái và hai viên ngay cạnh theo chiều dọc đã đặt rồi. Trùng cả hai thì chọn loại khác.
+chon-da | 10 | can | t5a | Bấm chọn được một viên đá | Bấm viên nào thì viên đó sáng lên và Console in đúng hàng, cột của nó.
+> Đá cần Collider 2D để nhận được cú bấm, nhưng không cần Rigidbody 2D.
+> In hàng và cột ra Console trước, làm phần sáng lên sau.
+doi-cho | 11 | can | t9a | Đổi chỗ hai viên cạnh nhau | Chỉ đổi được hai viên kề nhau theo hàng hoặc cột, viên chéo hay ở xa thì bỏ chọn viên cũ.
+> Hai ô kề nhau khi tổng chênh lệch hàng và cột đúng bằng 1.
+> Đổi trong mảng trước, rồi mới dời hình. Quên một trong hai thì hình và dữ liệu sẽ lệch nhau.
+tim-khop | 12 | can | t7b, on32 | Tìm mọi bộ ba trên bàn cờ | Tự xếp một bàn có 1 bộ ngang và 1 bộ dọc, hàm báo đúng mọi ô. Đổi chỗ mà không khớp thì hai viên quay về chỗ cũ.
+> Dùng một mảng bool cùng cỡ bàn cờ để đánh dấu ô khớp. Ô nằm trong cả bộ ngang lẫn bộ dọc cũng chỉ bị đánh dấu một lần.
+> Làm lại bài "Tìm mọi bộ ba" ở phần Ôn C# buổi 32 trong Rider trước, rồi mới mang vào Unity.
+xoa-roi | 13 | can | t7b | Xóa ô khớp và cho đá phía trên rơi xuống | Sau khi xóa, không còn ô trống nào nằm dưới một viên đá.
+> Xử lý từng cột một, đi từ ô thấp nhất lên cao, nhớ vị trí trống thấp nhất.
+> Không dùng Rigidbody để đá rơi. Vật lý làm đá lệch khỏi lưới, còn ở đây đá phải nằm đúng ô.
+dien-moi | 13 | can | - | Điền đá mới vào chỗ trống | Bàn cờ luôn đủ 64 viên sau mỗi lượt.
+> Mỗi cột trống mấy ô thì sinh bấy nhiêu viên. Đếm tổng số viên và in ra Console để tự kiểm tra.
+chuoi | 14 | can | t6b | Lặp lại tới khi hết khớp và đếm combo | Đá rơi xuống mà khớp tiếp thì tự xóa tiếp, Console in Combo 1, Combo 2...
+> Vòng lặp: còn khớp thì xóa, rơi, điền, rồi tìm lại. Đặt giới hạn 50 lần khi thử để tránh treo Unity.
+trang-thai | 15 | can | on15 | Khóa bàn cờ khi đá đang chạy | Bấm liên tục trong lúc đá rơi cũng không làm hỏng bàn cờ.
+> Bốn trạng thái là đủ: chờ người chơi, đang xử lý, lượt quái, hết trận. Chỉ nhận bấm khi đang chờ người chơi.
+het-nuoc | 19 | can | t9a | Phát hiện hết nước đi và xáo lại | Xếp tay một bàn không còn nước đi, game tự xáo và có nước đi mới.
+> Thử đổi từng cặp kề nhau trong mảng, xem có khớp không, rồi đổi trả lại. Không cần đụng tới hình.
+== g3 | Trận đấu | Có một trận chơi được từ đầu tới lúc thắng hoặc thua
+quai-dem-luot | 14 | can | t11a | Quái có máu và đánh sau vài lượt | Quái 50 máu, cứ 3 lượt đánh một đòn 10 sát thương, Console in máu hai bên.
+> Bạn đã viết lớp có máu cho Walker trong game zombie. Cùng ý đó, chỉ khác là quái ở đây đếm lượt, không đếm giây.
+tac-dung | 15 | can | t5b | Mỗi loại đá có một tác dụng | Kiếm trừ máu quái, khiên cộng giáp, thuốc hồi máu, mana và vàng cộng dồn, đúng số trong bảng số liệu.
+> Tính theo số viên đã xóa của từng loại. Nhân thêm theo combo sau khi con số cơ bản đã đúng.
+> Giáp đỡ trước, phần còn lại mới trừ vào máu.
+am-thanh | 16 | doan | - | Thêm âm thanh cho đổi chỗ, khớp, trúng đòn | Có ít nhất 4 tiếng và nhạc nền, combo càng dài tiếng khớp càng cao.
+> Chỉnh Pitch của AudioSource theo số combo. Ghi lại nguồn của mọi file âm thanh ngay lúc tải.
+man-tran | 17 | can | - | Bố cục màn hình trận đấu | Quái ở trên, bàn cờ ở giữa, máu, giáp, mana của người chơi ở dưới, số đổi ngay khi giá trị đổi.
+> Vẽ khung ra giấy trước. Dùng Layout Group cho hàng chỉ số để không phải canh tay từng ô.
+ty-le | 18 | can | - | Màn hình không vỡ khi đổi tỉ lệ | Thử 16:9, 16:10 và 9:16 trong cửa sổ Game, không có chữ hay nút nào bị cắt.
+> Đặt Canvas Scaler về Scale With Screen Size. Khung nền co giãn thì dùng ảnh 9-slice.
+> Hôm nay lớp kiểm tra giữa khóa, để việc này sang hôm sau cũng được.
+thang-thua | 19 | can | - | Màn hình thắng, thua và nút chơi lại | Chơi được một trận từ đầu tới cuối mà không cần bấm lại Play.
+> Chơi lại nghĩa là đưa mọi số liệu về ban đầu. Liệt kê ra giấy những gì cần đưa về trước khi viết.
+che-khung | 20 | can | - | Che phần đá nằm ngoài khung bàn cờ | Đá mới trượt vào từ mép trên, không thấy đá lơ lửng phía ngoài khung.
+> Đá là Sprite thì dùng Sprite Mask. Đá là Image trong Canvas thì dùng Rect Mask 2D.
+font-viet | 21 | can | - | Chữ tiếng Việt hiện đủ dấu | Dòng "Quỷ rừng đánh bạn, giáp đỡ được 5" không có ô vuông nào.
+> Khi tạo Font Asset nhớ đưa đủ chữ có dấu vào danh sách ký tự. Kiểm tra giấy phép của font.
+== g4 | Cảm giác chơi | Nhìn vào là hiểu chuyện gì vừa xảy ra
+truot-da | 22 | can | - | Đá trượt êm khi đổi chỗ và khi rơi | Mắt theo kịp từng viên, và bàn cờ chỉ mở khóa sau khi mọi viên đã dừng.
+> Tìm hiểu Coroutine và Vector3.MoveTowards. Chờ mọi viên tới nơi rồi mới sang bước tiếp theo.
+goi-y | 22 | them | - | Gợi ý nước đi khi người chơi đứng yên | Không bấm gì 7 giây thì có đường nối hai viên nên đổi.
+> Dùng lại hàm tìm nước đi ở việc xáo bàn, vẽ bằng Line Renderer.
+vo-da | 23 | doan | - | Đá vỡ có hạt bắn ra đúng màu | Mỗi loại đá một màu hạt, xóa 10 viên cùng lúc vẫn không giật.
+> Một prefab hạt dùng chung cho mọi loại đá, chỉ đổi màu lúc phát.
+quai-dong-tac | 24 | doan | - | Quái có động tác đứng, đánh, trúng đòn, chết | Bốn động tác chuyển đúng lúc, chết thì không quay lại đứng.
+> Làm cho đúng một con quái trước. Chưa có hình động thì phóng to, thu nhỏ và đổi màu cũng đủ kể chuyện.
+chung-animator | 25 | them | - | Nhiều quái dùng chung một bộ chuyển động | Thêm con quái thứ hai mà không vẽ lại sơ đồ trong Animator.
+> Tìm Animator Override Controller trong tài liệu Unity.
+== g5 | Phần RPG và dữ liệu | Nhiều màn, có chiêu, có nâng cấp, đổi số không đụng code
+su-kien | 26 | can | on26 | Bàn cờ chỉ báo tin, trận đấu tự tính | Script bàn cờ không nhắc tới máu, quái hay giao diện nữa mà game vẫn chạy như cũ.
+> Bàn cờ phát một event kèm loại đá, số viên và combo. Ai cần thì tự đăng ký nghe.
+> Nhớ hủy đăng ký trong OnDisable, giống phần Ôn C# buổi 26.
+chieu | 27 | doan | on27 | Ba chiêu dùng mana | Có chém mạnh, hồi phục, nổ 3×3. Thêm chiêu thứ tư chỉ cần viết một lớp mới.
+> Mọi chiêu trả lời hai câu hỏi: đủ mana chưa, và làm gì khi dùng. Đó là hai thành viên của interface.
+da-dac-biet | 27 | them | t12a | Khớp 4 và 5 viên tạo đá đặc biệt | Khớp 4 ra đá xóa cả hàng, khớp 5 ra đá xóa mọi viên cùng loại.
+> Việc này đụng tới phần tìm khớp nên dễ gây lỗi mới. Sao lưu project trước khi làm.
+quai-data | 28 | can | on28 | Mỗi loại quái là một ScriptableObject | Thêm quái mới bằng cách tạo file data, không sửa script nào.
+> Đưa vào data: tên, hình, máu, sát thương, mấy lượt đánh một lần. Máu hiện tại không để trong file data.
+nam-man | 29 | doan | t10a | Năm màn liên tiếp lấy từ dữ liệu | Hạ quái thì sang màn kế, hết màn cuối thì thắng game.
+> Một danh sách các file quái là đủ. Lấy bảng số liệu trong tab Thiết kế làm số ban đầu.
+nang-cap | 29 | doan | - | Dùng vàng nâng cấp giữa hai màn | Có 3 lựa chọn, thiếu vàng thì nút tự khóa, mua xong thấy ngay chỉ số đổi.
+> Đây là phần làm game giống RPG nhất, nên giữ lại nếu phải cắt bớt việc khác trong giai đoạn này.
+ban-do | 29 | them | - | Bản đồ chọn màn cuộn được | Cuộn được bằng chuột và ngón tay, màn chưa mở có hình ổ khóa.
+> Dùng Scroll View đã học ở buổi 17.
+luu-game | 30 | doan | on30 | Tắt game mở lại vẫn chơi tiếp được | Lưu ở đầu mỗi màn: màn hiện tại, máu, vàng, nâng cấp đã mua.
+> Chỉ lưu số liệu, không lưu bàn cờ đang dở. File lưu bị hỏng thì bắt đầu ván mới, không để game đứng.
+nut-thu | 31 | them | - | Menu chuột phải để thử nhanh | Trong Inspector có lệnh xáo bàn, để quái còn 1 máu, nhảy tới màn cuối.
+> Việc nhỏ nhưng giúp thử màn cuối trong vài giây, rất có ích khi sửa lỗi sát ngày nộp.
+== g6 | Nộp và bảo vệ | Bản build chạy được và bạn giải thích được mọi dòng code
+doi-chieu | 32 | can | - | Đối chiếu với đề chính thức | Mỗi yêu cầu trong đề có tên script hoặc cảnh đáp ứng nó, chỗ nào thiếu thì ghi rõ.
+> Làm ngay tối buổi 32. Từ hôm nay tới buổi bảo vệ chỉ còn 10 ngày.
+dung-them | 32 | can | - | Ngừng thêm tính năng mới | Danh sách việc còn lại chỉ gồm sửa lỗi và yêu cầu trong đề.
+> Tính năng làm dở thì tắt đi, đừng để nó làm hỏng phần đang chạy tốt.
+gop-y | 33 | can | - | Sửa theo góp ý trong ba buổi review | Mỗi góp ý của thầy được ghi lại, đã sửa hoặc có lý do vì sao giữ nguyên.
+> Ghi góp ý vào mục Ghi chú của buổi 33, 34, 35 ngay trong giờ học.
+don-code | 33 | can | - | Tự đọc lại từng script | Mỗi script nói được bằng một câu nó làm gì, không còn code thừa hay Debug.Log để thử.
+> Script nào phải nói bằng hai câu trở lên thì xem lại có đang ôm quá nhiều việc không.
+nguoi-thu | 34 | can | - | Nhờ một người chơi thử mà không hướng dẫn | Người đó tự hiểu luật và chơi hết một trận, bạn ghi lại 3 chỗ họ lúng túng.
+> Ngồi cạnh nhưng đừng giải thích. Chỗ bạn muốn mở miệng nhất chính là chỗ cần sửa.
+build-chay | 34 | can | - | Xuất bản build và chạy trên máy khác | Mở file build trên một máy không cài Unity, chơi hết một trận không lỗi.
+> Build thử sớm một lần từ giai đoạn 3 để biết trước những lỗi chỉ có ở bản build.
+tap-noi | 35 | can | - | Tập trình bày trong 5 phút | Nói trọn phần giới thiệu, chơi thử và giải thích 2 script mà không nhìn giấy.
+> Chọn vòng lặp tìm khớp và chỗ dùng event để giải thích. Phần Ôn C# buổi 36 có danh sách câu hay bị hỏi.
+video-phong | 35 | can | - | Quay video chơi thử dự phòng | Video 1 đến 2 phút, thấy rõ một trận từ đầu tới lúc thắng.
+> Quay từ bản build, không quay trong Unity Editor.
+nop-bai | 36 | can | - | Kiểm tra lần cuối trước giờ bảo vệ | Build, mã nguồn, video và danh sách nguồn hình, âm thanh, font nằm chung một thư mục, có bản sao ở nơi thứ hai.
+> Làm xong trước buổi học ít nhất một ngày, đừng sửa code trong ngày bảo vệ.

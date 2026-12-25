@@ -1,0 +1,631 @@
+{
+ "ten": "Game Match-3 RPG",
+ "co_de": false,
+ "moc": [
+  {
+   "id": "g1",
+   "ten": "Chuẩn bị",
+   "y": "Biết mình sẽ làm game gì, có project trống để bắt đầu",
+   "viec": [
+    {
+     "id": "choi-thu",
+     "buoi": 2,
+     "loai": "can",
+     "cs": [],
+     "ten": "Chơi bản chơi thử và ghi nhận xét",
+     "xong": "Có 3 điều bạn thích và 3 điều muốn làm khác, ghi ở tab Đề bài.",
+     "goi_y": [
+      "Bật nút hình con mắt trong bản chơi thử, chọn \"Từng bước\" để xem một lượt đi qua những bước nào.",
+      "Để ý lúc đá rơi xuống lại khớp tiếp. Đó là phần khó nhất của dự án."
+     ]
+    },
+    {
+     "id": "hoi-thay",
+     "buoi": 4,
+     "loai": "can",
+     "cs": [],
+     "ten": "Hỏi thầy về đề dự án cuối khóa",
+     "xong": "Trả lời được ít nhất: yêu cầu bắt buộc, làm một mình hay theo nhóm, nộp những gì, chấm theo tiêu chí nào.",
+     "goi_y": [
+      "Danh sách câu hỏi có sẵn ở tab Đề bài. Hỏi sớm thì những việc đang phỏng đoán bên dưới sẽ chắc chắn hơn."
+     ]
+    },
+    {
+     "id": "y-tuong",
+     "buoi": 5,
+     "loai": "can",
+     "cs": [],
+     "ten": "Viết ý tưởng game trong một trang",
+     "xong": "Có tên game, chủ đề, 5 loại đá và tác dụng, 3 con quái, câu \"người chơi thắng khi nào\".",
+     "goi_y": [
+      "Lấy tab Thiết kế làm khung rồi đổi chủ đề theo ý bạn: nấu ăn, vũ trụ, cổ tích Việt Nam đều được.",
+      "Giữ đúng một trang. Ý hay nhưng chưa cần thì ghi riêng vào mục \"để sau\"."
+     ]
+    },
+    {
+     "id": "tao-project",
+     "buoi": 6,
+     "loai": "can",
+     "cs": [],
+     "ten": "Tạo project Unity riêng cho dự án lớp",
+     "xong": "Project mẫu 2D mở được, có thư mục Scripts, Prefabs, Art, Audio, Data và một scene tên Battle.",
+     "goi_y": [
+      "Tách hẳn với project ZombieTown để hai game không lẫn code.",
+      "Lưu lại bằng Git hoặc sao chép cả thư mục sau mỗi việc xong, để lỡ hỏng thì quay lại được."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "ten": "Bàn cờ",
+   "y": "Đổi chỗ, khớp, rơi, điền đá mới, lặp tới khi hết khớp",
+   "viec": [
+    {
+     "id": "ve-luoi",
+     "buoi": 8,
+     "loai": "can",
+     "cs": [
+      "t6b"
+     ],
+     "ten": "Vẽ lưới 8×8 bằng code",
+     "xong": "Bấm Play thấy 64 ô vuông cách đều, nằm giữa màn hình, đổi số cột trong Inspector thì lưới vẫn nằm giữa.",
+     "goi_y": [
+      "Viết một hàm nhận hàng và cột, trả về vị trí trong cảnh. Mọi chỗ khác chỉ gọi hàm này.",
+      "Muốn lưới nằm giữa thì lấy vị trí mỗi ô trừ đi nửa bề rộng của cả lưới."
+     ]
+    },
+    {
+     "id": "sinh-da",
+     "buoi": 9,
+     "loai": "can",
+     "cs": [
+      "t7b",
+      "on32"
+     ],
+     "ten": "Sinh 5 loại đá ngẫu nhiên vào lưới",
+     "xong": "Mỗi lần bấm Play ra một bàn khác, và lúc mở chưa có sẵn bộ ba nào.",
+     "goi_y": [
+      "Lưu loại đá trong mảng hai chiều. Hình trên màn hình chỉ là thứ vẽ theo mảng đó.",
+      "Khi đặt một viên, chỉ cần nhìn hai viên bên trái và hai viên ngay cạnh theo chiều dọc đã đặt rồi. Trùng cả hai thì chọn loại khác."
+     ]
+    },
+    {
+     "id": "chon-da",
+     "buoi": 10,
+     "loai": "can",
+     "cs": [
+      "t5a"
+     ],
+     "ten": "Bấm chọn được một viên đá",
+     "xong": "Bấm viên nào thì viên đó sáng lên và Console in đúng hàng, cột của nó.",
+     "goi_y": [
+      "Đá cần Collider 2D để nhận được cú bấm, nhưng không cần Rigidbody 2D.",
+      "In hàng và cột ra Console trước, làm phần sáng lên sau."
+     ]
+    },
+    {
+     "id": "doi-cho",
+     "buoi": 11,
+     "loai": "can",
+     "cs": [
+      "t9a"
+     ],
+     "ten": "Đổi chỗ hai viên cạnh nhau",
+     "xong": "Chỉ đổi được hai viên kề nhau theo hàng hoặc cột, viên chéo hay ở xa thì bỏ chọn viên cũ.",
+     "goi_y": [
+      "Hai ô kề nhau khi tổng chênh lệch hàng và cột đúng bằng 1.",
+      "Đổi trong mảng trước, rồi mới dời hình. Quên một trong hai thì hình và dữ liệu sẽ lệch nhau."
+     ]
+    },
+    {
+     "id": "tim-khop",
+     "buoi": 12,
+     "loai": "can",
+     "cs": [
+      "t7b",
+      "on32"
+     ],
+     "ten": "Tìm mọi bộ ba trên bàn cờ",
+     "xong": "Tự xếp một bàn có 1 bộ ngang và 1 bộ dọc, hàm báo đúng mọi ô. Đổi chỗ mà không khớp thì hai viên quay về chỗ cũ.",
+     "goi_y": [
+      "Dùng một mảng bool cùng cỡ bàn cờ để đánh dấu ô khớp. Ô nằm trong cả bộ ngang lẫn bộ dọc cũng chỉ bị đánh dấu một lần.",
+      "Làm lại bài \"Tìm mọi bộ ba\" ở phần Ôn C# buổi 32 trong Rider trước, rồi mới mang vào Unity."
+     ]
+    },
+    {
+     "id": "xoa-roi",
+     "buoi": 13,
+     "loai": "can",
+     "cs": [
+      "t7b"
+     ],
+     "ten": "Xóa ô khớp và cho đá phía trên rơi xuống",
+     "xong": "Sau khi xóa, không còn ô trống nào nằm dưới một viên đá.",
+     "goi_y": [
+      "Xử lý từng cột một, đi từ ô thấp nhất lên cao, nhớ vị trí trống thấp nhất.",
+      "Không dùng Rigidbody để đá rơi. Vật lý làm đá lệch khỏi lưới, còn ở đây đá phải nằm đúng ô."
+     ]
+    },
+    {
+     "id": "dien-moi",
+     "buoi": 13,
+     "loai": "can",
+     "cs": [],
+     "ten": "Điền đá mới vào chỗ trống",
+     "xong": "Bàn cờ luôn đủ 64 viên sau mỗi lượt.",
+     "goi_y": [
+      "Mỗi cột trống mấy ô thì sinh bấy nhiêu viên. Đếm tổng số viên và in ra Console để tự kiểm tra."
+     ]
+    },
+    {
+     "id": "chuoi",
+     "buoi": 14,
+     "loai": "can",
+     "cs": [
+      "t6b"
+     ],
+     "ten": "Lặp lại tới khi hết khớp và đếm combo",
+     "xong": "Đá rơi xuống mà khớp tiếp thì tự xóa tiếp, Console in Combo 1, Combo 2...",
+     "goi_y": [
+      "Vòng lặp: còn khớp thì xóa, rơi, điền, rồi tìm lại. Đặt giới hạn 50 lần khi thử để tránh treo Unity."
+     ]
+    },
+    {
+     "id": "trang-thai",
+     "buoi": 15,
+     "loai": "can",
+     "cs": [
+      "on15"
+     ],
+     "ten": "Khóa bàn cờ khi đá đang chạy",
+     "xong": "Bấm liên tục trong lúc đá rơi cũng không làm hỏng bàn cờ.",
+     "goi_y": [
+      "Bốn trạng thái là đủ: chờ người chơi, đang xử lý, lượt quái, hết trận. Chỉ nhận bấm khi đang chờ người chơi."
+     ]
+    },
+    {
+     "id": "het-nuoc",
+     "buoi": 19,
+     "loai": "can",
+     "cs": [
+      "t9a"
+     ],
+     "ten": "Phát hiện hết nước đi và xáo lại",
+     "xong": "Xếp tay một bàn không còn nước đi, game tự xáo và có nước đi mới.",
+     "goi_y": [
+      "Thử đổi từng cặp kề nhau trong mảng, xem có khớp không, rồi đổi trả lại. Không cần đụng tới hình."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "ten": "Trận đấu",
+   "y": "Có một trận chơi được từ đầu tới lúc thắng hoặc thua",
+   "viec": [
+    {
+     "id": "quai-dem-luot",
+     "buoi": 14,
+     "loai": "can",
+     "cs": [
+      "t11a"
+     ],
+     "ten": "Quái có máu và đánh sau vài lượt",
+     "xong": "Quái 50 máu, cứ 3 lượt đánh một đòn 10 sát thương, Console in máu hai bên.",
+     "goi_y": [
+      "Bạn đã viết lớp có máu cho Walker trong game zombie. Cùng ý đó, chỉ khác là quái ở đây đếm lượt, không đếm giây."
+     ]
+    },
+    {
+     "id": "tac-dung",
+     "buoi": 15,
+     "loai": "can",
+     "cs": [
+      "t5b"
+     ],
+     "ten": "Mỗi loại đá có một tác dụng",
+     "xong": "Kiếm trừ máu quái, khiên cộng giáp, thuốc hồi máu, mana và vàng cộng dồn, đúng số trong bảng số liệu.",
+     "goi_y": [
+      "Tính theo số viên đã xóa của từng loại. Nhân thêm theo combo sau khi con số cơ bản đã đúng.",
+      "Giáp đỡ trước, phần còn lại mới trừ vào máu."
+     ]
+    },
+    {
+     "id": "am-thanh",
+     "buoi": 16,
+     "loai": "doan",
+     "cs": [],
+     "ten": "Thêm âm thanh cho đổi chỗ, khớp, trúng đòn",
+     "xong": "Có ít nhất 4 tiếng và nhạc nền, combo càng dài tiếng khớp càng cao.",
+     "goi_y": [
+      "Chỉnh Pitch của AudioSource theo số combo. Ghi lại nguồn của mọi file âm thanh ngay lúc tải."
+     ]
+    },
+    {
+     "id": "man-tran",
+     "buoi": 17,
+     "loai": "can",
+     "cs": [],
+     "ten": "Bố cục màn hình trận đấu",
+     "xong": "Quái ở trên, bàn cờ ở giữa, máu, giáp, mana của người chơi ở dưới, số đổi ngay khi giá trị đổi.",
+     "goi_y": [
+      "Vẽ khung ra giấy trước. Dùng Layout Group cho hàng chỉ số để không phải canh tay từng ô."
+     ]
+    },
+    {
+     "id": "ty-le",
+     "buoi": 18,
+     "loai": "can",
+     "cs": [],
+     "ten": "Màn hình không vỡ khi đổi tỉ lệ",
+     "xong": "Thử 16:9, 16:10 và 9:16 trong cửa sổ Game, không có chữ hay nút nào bị cắt.",
+     "goi_y": [
+      "Đặt Canvas Scaler về Scale With Screen Size. Khung nền co giãn thì dùng ảnh 9-slice.",
+      "Hôm nay lớp kiểm tra giữa khóa, để việc này sang hôm sau cũng được."
+     ]
+    },
+    {
+     "id": "thang-thua",
+     "buoi": 19,
+     "loai": "can",
+     "cs": [],
+     "ten": "Màn hình thắng, thua và nút chơi lại",
+     "xong": "Chơi được một trận từ đầu tới cuối mà không cần bấm lại Play.",
+     "goi_y": [
+      "Chơi lại nghĩa là đưa mọi số liệu về ban đầu. Liệt kê ra giấy những gì cần đưa về trước khi viết."
+     ]
+    },
+    {
+     "id": "che-khung",
+     "buoi": 20,
+     "loai": "can",
+     "cs": [],
+     "ten": "Che phần đá nằm ngoài khung bàn cờ",
+     "xong": "Đá mới trượt vào từ mép trên, không thấy đá lơ lửng phía ngoài khung.",
+     "goi_y": [
+      "Đá là Sprite thì dùng Sprite Mask. Đá là Image trong Canvas thì dùng Rect Mask 2D."
+     ]
+    },
+    {
+     "id": "font-viet",
+     "buoi": 21,
+     "loai": "can",
+     "cs": [],
+     "ten": "Chữ tiếng Việt hiện đủ dấu",
+     "xong": "Dòng \"Quỷ rừng đánh bạn, giáp đỡ được 5\" không có ô vuông nào.",
+     "goi_y": [
+      "Khi tạo Font Asset nhớ đưa đủ chữ có dấu vào danh sách ký tự. Kiểm tra giấy phép của font."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "ten": "Cảm giác chơi",
+   "y": "Nhìn vào là hiểu chuyện gì vừa xảy ra",
+   "viec": [
+    {
+     "id": "truot-da",
+     "buoi": 22,
+     "loai": "can",
+     "cs": [],
+     "ten": "Đá trượt êm khi đổi chỗ và khi rơi",
+     "xong": "Mắt theo kịp từng viên, và bàn cờ chỉ mở khóa sau khi mọi viên đã dừng.",
+     "goi_y": [
+      "Tìm hiểu Coroutine và Vector3.MoveTowards. Chờ mọi viên tới nơi rồi mới sang bước tiếp theo."
+     ]
+    },
+    {
+     "id": "goi-y",
+     "buoi": 22,
+     "loai": "them",
+     "cs": [],
+     "ten": "Gợi ý nước đi khi người chơi đứng yên",
+     "xong": "Không bấm gì 7 giây thì có đường nối hai viên nên đổi.",
+     "goi_y": [
+      "Dùng lại hàm tìm nước đi ở việc xáo bàn, vẽ bằng Line Renderer."
+     ]
+    },
+    {
+     "id": "vo-da",
+     "buoi": 23,
+     "loai": "doan",
+     "cs": [],
+     "ten": "Đá vỡ có hạt bắn ra đúng màu",
+     "xong": "Mỗi loại đá một màu hạt, xóa 10 viên cùng lúc vẫn không giật.",
+     "goi_y": [
+      "Một prefab hạt dùng chung cho mọi loại đá, chỉ đổi màu lúc phát."
+     ]
+    },
+    {
+     "id": "quai-dong-tac",
+     "buoi": 24,
+     "loai": "doan",
+     "cs": [],
+     "ten": "Quái có động tác đứng, đánh, trúng đòn, chết",
+     "xong": "Bốn động tác chuyển đúng lúc, chết thì không quay lại đứng.",
+     "goi_y": [
+      "Làm cho đúng một con quái trước. Chưa có hình động thì phóng to, thu nhỏ và đổi màu cũng đủ kể chuyện."
+     ]
+    },
+    {
+     "id": "chung-animator",
+     "buoi": 25,
+     "loai": "them",
+     "cs": [],
+     "ten": "Nhiều quái dùng chung một bộ chuyển động",
+     "xong": "Thêm con quái thứ hai mà không vẽ lại sơ đồ trong Animator.",
+     "goi_y": [
+      "Tìm Animator Override Controller trong tài liệu Unity."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "ten": "Phần RPG và dữ liệu",
+   "y": "Nhiều màn, có chiêu, có nâng cấp, đổi số không đụng code",
+   "viec": [
+    {
+     "id": "su-kien",
+     "buoi": 26,
+     "loai": "can",
+     "cs": [
+      "on26"
+     ],
+     "ten": "Bàn cờ chỉ báo tin, trận đấu tự tính",
+     "xong": "Script bàn cờ không nhắc tới máu, quái hay giao diện nữa mà game vẫn chạy như cũ.",
+     "goi_y": [
+      "Bàn cờ phát một event kèm loại đá, số viên và combo. Ai cần thì tự đăng ký nghe.",
+      "Nhớ hủy đăng ký trong OnDisable, giống phần Ôn C# buổi 26."
+     ]
+    },
+    {
+     "id": "chieu",
+     "buoi": 27,
+     "loai": "doan",
+     "cs": [
+      "on27"
+     ],
+     "ten": "Ba chiêu dùng mana",
+     "xong": "Có chém mạnh, hồi phục, nổ 3×3. Thêm chiêu thứ tư chỉ cần viết một lớp mới.",
+     "goi_y": [
+      "Mọi chiêu trả lời hai câu hỏi: đủ mana chưa, và làm gì khi dùng. Đó là hai thành viên của interface."
+     ]
+    },
+    {
+     "id": "da-dac-biet",
+     "buoi": 27,
+     "loai": "them",
+     "cs": [
+      "t12a"
+     ],
+     "ten": "Khớp 4 và 5 viên tạo đá đặc biệt",
+     "xong": "Khớp 4 ra đá xóa cả hàng, khớp 5 ra đá xóa mọi viên cùng loại.",
+     "goi_y": [
+      "Việc này đụng tới phần tìm khớp nên dễ gây lỗi mới. Sao lưu project trước khi làm."
+     ]
+    },
+    {
+     "id": "quai-data",
+     "buoi": 28,
+     "loai": "can",
+     "cs": [
+      "on28"
+     ],
+     "ten": "Mỗi loại quái là một ScriptableObject",
+     "xong": "Thêm quái mới bằng cách tạo file data, không sửa script nào.",
+     "goi_y": [
+      "Đưa vào data: tên, hình, máu, sát thương, mấy lượt đánh một lần. Máu hiện tại không để trong file data."
+     ]
+    },
+    {
+     "id": "nam-man",
+     "buoi": 29,
+     "loai": "doan",
+     "cs": [
+      "t10a"
+     ],
+     "ten": "Năm màn liên tiếp lấy từ dữ liệu",
+     "xong": "Hạ quái thì sang màn kế, hết màn cuối thì thắng game.",
+     "goi_y": [
+      "Một danh sách các file quái là đủ. Lấy bảng số liệu trong tab Thiết kế làm số ban đầu."
+     ]
+    },
+    {
+     "id": "nang-cap",
+     "buoi": 29,
+     "loai": "doan",
+     "cs": [],
+     "ten": "Dùng vàng nâng cấp giữa hai màn",
+     "xong": "Có 3 lựa chọn, thiếu vàng thì nút tự khóa, mua xong thấy ngay chỉ số đổi.",
+     "goi_y": [
+      "Đây là phần làm game giống RPG nhất, nên giữ lại nếu phải cắt bớt việc khác trong giai đoạn này."
+     ]
+    },
+    {
+     "id": "ban-do",
+     "buoi": 29,
+     "loai": "them",
+     "cs": [],
+     "ten": "Bản đồ chọn màn cuộn được",
+     "xong": "Cuộn được bằng chuột và ngón tay, màn chưa mở có hình ổ khóa.",
+     "goi_y": [
+      "Dùng Scroll View đã học ở buổi 17."
+     ]
+    },
+    {
+     "id": "luu-game",
+     "buoi": 30,
+     "loai": "doan",
+     "cs": [
+      "on30"
+     ],
+     "ten": "Tắt game mở lại vẫn chơi tiếp được",
+     "xong": "Lưu ở đầu mỗi màn: màn hiện tại, máu, vàng, nâng cấp đã mua.",
+     "goi_y": [
+      "Chỉ lưu số liệu, không lưu bàn cờ đang dở. File lưu bị hỏng thì bắt đầu ván mới, không để game đứng."
+     ]
+    },
+    {
+     "id": "nut-thu",
+     "buoi": 31,
+     "loai": "them",
+     "cs": [],
+     "ten": "Menu chuột phải để thử nhanh",
+     "xong": "Trong Inspector có lệnh xáo bàn, để quái còn 1 máu, nhảy tới màn cuối.",
+     "goi_y": [
+      "Việc nhỏ nhưng giúp thử màn cuối trong vài giây, rất có ích khi sửa lỗi sát ngày nộp."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g6",
+   "ten": "Nộp và bảo vệ",
+   "y": "Bản build chạy được và bạn giải thích được mọi dòng code",
+   "viec": [
+    {
+     "id": "doi-chieu",
+     "buoi": 32,
+     "loai": "can",
+     "cs": [],
+     "ten": "Đối chiếu với đề chính thức",
+     "xong": "Mỗi yêu cầu trong đề có tên script hoặc cảnh đáp ứng nó, chỗ nào thiếu thì ghi rõ.",
+     "goi_y": [
+      "Làm ngay tối buổi 32. Từ hôm nay tới buổi bảo vệ chỉ còn 10 ngày."
+     ]
+    },
+    {
+     "id": "dung-them",
+     "buoi": 32,
+     "loai": "can",
+     "cs": [],
+     "ten": "Ngừng thêm tính năng mới",
+     "xong": "Danh sách việc còn lại chỉ gồm sửa lỗi và yêu cầu trong đề.",
+     "goi_y": [
+      "Tính năng làm dở thì tắt đi, đừng để nó làm hỏng phần đang chạy tốt."
+     ]
+    },
+    {
+     "id": "gop-y",
+     "buoi": 33,
+     "loai": "can",
+     "cs": [],
+     "ten": "Sửa theo góp ý trong ba buổi review",
+     "xong": "Mỗi góp ý của thầy được ghi lại, đã sửa hoặc có lý do vì sao giữ nguyên.",
+     "goi_y": [
+      "Ghi góp ý vào mục Ghi chú của buổi 33, 34, 35 ngay trong giờ học."
+     ]
+    },
+    {
+     "id": "don-code",
+     "buoi": 33,
+     "loai": "can",
+     "cs": [],
+     "ten": "Tự đọc lại từng script",
+     "xong": "Mỗi script nói được bằng một câu nó làm gì, không còn code thừa hay Debug.Log để thử.",
+     "goi_y": [
+      "Script nào phải nói bằng hai câu trở lên thì xem lại có đang ôm quá nhiều việc không."
+     ]
+    },
+    {
+     "id": "nguoi-thu",
+     "buoi": 34,
+     "loai": "can",
+     "cs": [],
+     "ten": "Nhờ một người chơi thử mà không hướng dẫn",
+     "xong": "Người đó tự hiểu luật và chơi hết một trận, bạn ghi lại 3 chỗ họ lúng túng.",
+     "goi_y": [
+      "Ngồi cạnh nhưng đừng giải thích. Chỗ bạn muốn mở miệng nhất chính là chỗ cần sửa."
+     ]
+    },
+    {
+     "id": "build-chay",
+     "buoi": 34,
+     "loai": "can",
+     "cs": [],
+     "ten": "Xuất bản build và chạy trên máy khác",
+     "xong": "Mở file build trên một máy không cài Unity, chơi hết một trận không lỗi.",
+     "goi_y": [
+      "Build thử sớm một lần từ giai đoạn 3 để biết trước những lỗi chỉ có ở bản build."
+     ]
+    },
+    {
+     "id": "tap-noi",
+     "buoi": 35,
+     "loai": "can",
+     "cs": [],
+     "ten": "Tập trình bày trong 5 phút",
+     "xong": "Nói trọn phần giới thiệu, chơi thử và giải thích 2 script mà không nhìn giấy.",
+     "goi_y": [
+      "Chọn vòng lặp tìm khớp và chỗ dùng event để giải thích. Phần Ôn C# buổi 36 có danh sách câu hay bị hỏi."
+     ]
+    },
+    {
+     "id": "video-phong",
+     "buoi": 35,
+     "loai": "can",
+     "cs": [],
+     "ten": "Quay video chơi thử dự phòng",
+     "xong": "Video 1 đến 2 phút, thấy rõ một trận từ đầu tới lúc thắng.",
+     "goi_y": [
+      "Quay từ bản build, không quay trong Unity Editor."
+     ]
+    },
+    {
+     "id": "nop-bai",
+     "buoi": 36,
+     "loai": "can",
+     "cs": [],
+     "ten": "Kiểm tra lần cuối trước giờ bảo vệ",
+     "xong": "Build, mã nguồn, video và danh sách nguồn hình, âm thanh, font nằm chung một thư mục, có bản sao ở nơi thứ hai.",
+     "goi_y": [
+      "Làm xong trước buổi học ít nhất một ngày, đừng sửa code trong ngày bảo vệ."
+     ]
+    }
+   ]
+  }
+ ],
+ "thiet_ke": [
+  {
+   "ten": "Game trong một phút",
+   "md": "Người chơi đổi chỗ hai viên đá cạnh nhau trên bàn cờ 8×8. Xếp được từ 3 viên cùng loại thì chúng vỡ và tạo tác dụng: đánh quái, đỡ đòn, hồi máu, nạp mana, nhặt vàng. Sau vài lượt quái đánh trả một đòn. Hạ quái thì nâng cấp rồi sang màn kế, hết 5 màn là thắng.\n\n:::note Đây là bản đề xuất\nTên dự án \"Game Match-3 RPG\" là điều duy nhất lịch lớp ghi rõ. Luật chơi, số liệu và cách chia script bên dưới do Claude soạn. Khi có đề của thầy thì đề của thầy được ưu tiên.\n:::\n\n**Vì sao chọn phạm vi này:** một bàn cờ, một kiểu trận đấu và 5 con quái khác nhau chỉ ở số liệu. Phần khó nằm ở bàn cờ, làm xong sớm thì phần còn lại là thêm dần."
+  },
+  {
+   "ten": "Vòng lặp của một lượt",
+   "md": ":::fig Mỗi lượt đi qua các bước này. Mũi tên quay lại \"Tìm khớp\" là chỗ tạo ra combo.\n<svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"Vòng lặp một lượt: chờ người chơi, đổi chỗ, tìm khớp, xóa, rơi và điền rồi quay lại tìm khớp; hết khớp thì tới lượt quái và quay về chờ người chơi\" font-family=\"inherit\"><defs><marker id=\"mk-m3\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 10 5 0 10Z\" fill=\"context-stroke\"/></marker></defs><rect x=\"10\" y=\"40\" width=\"134\" height=\"58\" rx=\"10\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"77.0\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Chờ người chơi</text><text x=\"77.0\" y=\"85\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"var(--muted)\">nhận bấm</text><rect x=\"180\" y=\"40\" width=\"120\" height=\"58\" rx=\"10\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"240.0\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Đổi chỗ</text><text x=\"240.0\" y=\"85\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"var(--muted)\">hai viên kề</text><rect x=\"336\" y=\"40\" width=\"120\" height=\"58\" rx=\"10\" fill=\"var(--bg)\" stroke=\"var(--c-orange)\" stroke-width=\"2\"/><text x=\"396.0\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Tìm khớp</text><text x=\"396.0\" y=\"85\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"var(--muted)\">ngang, dọc</text><rect x=\"492\" y=\"40\" width=\"110\" height=\"58\" rx=\"10\" fill=\"var(--bg)\" stroke=\"var(--c-orange)\" stroke-width=\"2\"/><text x=\"547.0\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Xóa</text><text x=\"547.0\" y=\"85\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"var(--muted)\">tính tác dụng</text><rect x=\"638\" y=\"40\" width=\"112\" height=\"58\" rx=\"10\" fill=\"var(--bg)\" stroke=\"var(--c-orange)\" stroke-width=\"2\"/><text x=\"694.0\" y=\"65\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Rơi và điền</text><text x=\"694.0\" y=\"85\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"var(--muted)\">đủ 64 viên</text><rect x=\"336\" y=\"172\" width=\"120\" height=\"58\" rx=\"10\" fill=\"var(--bg)\" stroke=\"var(--c-red)\" stroke-width=\"2\"/><text x=\"396.0\" y=\"197\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"var(--ink)\">Lượt quái</text><text x=\"396.0\" y=\"217\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"var(--muted)\">đếm lượt, đánh</text><path d=\"M144 69h31M300 69h31M456 69h31M602 69h31\" marker-end=\"url(#mk-m3)\" fill=\"none\" stroke-width=\"2.2\" stroke=\"var(--muted)\"/><path d=\"M694 98v32q0 10-10 10H430q-10 0-10-10v-27\" marker-end=\"url(#mk-m3)\" fill=\"none\" stroke-width=\"2.2\" stroke=\"var(--c-orange)\"/><text x=\"560\" y=\"158\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"700\" fill=\"var(--c-orange)\">còn khớp thì lặp lại, combo tăng 1</text><path d=\"M372 98v69\" marker-end=\"url(#mk-m3)\" fill=\"none\" stroke-width=\"2.2\" stroke=\"var(--muted)\"/><text x=\"362\" y=\"126\" text-anchor=\"end\" font-size=\"13\" fill=\"var(--muted)\">hết khớp</text><path d=\"M336 201H87q-10 0-10-10v-88\" marker-end=\"url(#mk-m3)\" fill=\"none\" stroke-width=\"2.2\" stroke=\"var(--muted)\"/><text x=\"205\" y=\"193\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--muted)\">chưa ai hết máu</text><path d=\"M240 40v-10q0-10-10-10H87q-10 0-10 10v5\" marker-end=\"url(#mk-m3)\" fill=\"none\" stroke-width=\"2.2\" stroke=\"var(--muted)\"/><text x=\"158\" y=\"14\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--muted)\">không khớp thì đổi lại</text><path d=\"M456 201h52\" marker-end=\"url(#mk-m3)\" fill=\"none\" stroke-width=\"2.2\" stroke=\"var(--muted)\"/><text x=\"516\" y=\"206\" font-size=\"14\" font-weight=\"700\" fill=\"var(--ink)\">Thắng hoặc thua</text></svg>\n:::\n\n1. **Chờ người chơi.** Chỉ bước này mới nhận bấm.\n2. **Đổi chỗ.** Không tạo được bộ ba thì đổi lại, không mất lượt.\n3. **Tìm khớp.** Đánh dấu mọi ô thuộc dãy từ 3 viên cùng loại.\n4. **Xóa.** Tính tác dụng theo số viên và combo.\n5. **Rơi và điền.** Xong thì quay lại bước 3.\n6. **Lượt quái.** Hết khớp mới tới đây. Khớp từ 4 viên thì được bỏ qua bước này một lần.\n\nMuốn nhìn tận mắt, mở bản chơi thử, bấm nút hình con mắt rồi chọn **Từng bước**."
+  },
+  {
+   "ten": "Số liệu ban đầu",
+   "md": "Đây là số bản chơi thử đang dùng. Cho máy tự chơi 300 ván mỗi kiểu: người đi bừa thắng cả 5 màn khoảng 1 trong 4 ván, người chơi thường khoảng một nửa, người tính kỹ gần 9 trong 10.\n\n### Năm loại đá\n| Đá | Tác dụng | Mỗi viên |\n| --- | --- | --- |\n| Kiếm | Gây sát thương cho quái | 3 sát thương |\n| Khiên | Cộng giáp, giáp đỡ đòn thay máu | 1 giáp |\n| Thuốc | Hồi máu | 1 máu |\n| Mana | Nạp mana để dùng chiêu | 1 mana |\n| Vàng | Tiền nâng cấp giữa hai màn | 1 vàng |\n\n### Năm con quái\n| Màn | Quái | Máu | Sát thương | Đánh sau mỗi |\n| --- | --- | --- | --- | --- |\n| 1 | Nhớt xanh | 50 | 10 | 3 lượt |\n| 2 | Dơi hang | 75 | 11 | 2 lượt |\n| 3 | Lính xương | 120 | 20 | 3 lượt |\n| 4 | Quỷ rừng | 180 | 32 | 4 lượt |\n| 5 | Rồng lửa | 250 | 23, đòn thứ 3 gấp đôi | 3 lượt |\n\n### Số liệu khác\n| Số liệu | Giá trị |\n| --- | --- |\n| Số hàng và số cột | 8 |\n| Khớp từ mấy viên thì được thêm lượt | 4 |\n| Mỗi bậc combo cộng thêm (%) | 25 |\n| Máu tối đa | 60 |\n| Giáp tối đa | 30 |\n| Mana tối đa | 30 |\n| Chém mạnh: tốn mana | 10 |\n| Chém mạnh: sát thương | 20 |\n| Hồi phục: tốn mana | 10 |\n| Hồi phục: máu hồi | 18 |\n| Nổ 3×3: tốn mana | 12 |\n| Hồi máu sau mỗi màn (% máu tối đa) | 30 |\n| Giá nâng cấp đầu tiên | 12 |\n| Mỗi lần mua, giá tăng thêm | 6 |\n| Mài kiếm: thêm sát thương mỗi viên Kiếm | 1 |\n| Rèn khiên: thêm giáp mỗi viên Khiên | 1 |\n| Áo giáp: thêm máu tối đa | 15 |\n\nĐổi số ngay trong bản chơi thử ở mục **Chỉnh số liệu**, thấy vừa ý mới đưa vào Unity."
+  },
+  {
+   "ten": "Các script nên có",
+   "md": "Mỗi script lo đúng một việc. Tên chỉ là gợi ý.\n\n| Script | Lo việc gì | Không nên làm |\n|---|---|---|\n| `Board` | Mảng 8×8, tìm khớp, xóa, rơi, điền | Biết tới máu hay quái |\n| `Gem` | Hình một viên đá và di chuyển tới ô được giao | Tự quyết định khi nào vỡ |\n| `BoardInput` | Đọc cú bấm, báo cho Board hai ô cần đổi | Tự đổi chỗ đá |\n| `BattleManager` | Giữ trạng thái trận, lượt của ai, thắng hay thua | Tìm khớp |\n| `PlayerStats` | Máu, giáp, mana, vàng của người chơi | Vẽ thanh máu |\n| `Enemy` | Máu quái, đếm lượt, đánh | Biết đá nào vừa vỡ |\n| `EnemyData` | ScriptableObject: tên, hình, máu, sát thương | Giữ máu hiện tại |\n| `BattleUI` | Vẽ thanh máu, chữ, nút | Tính sát thương |\n| `SaveSystem` | Ghi và đọc tiến độ | Quyết định khi nào chơi lại |\n\n:::key Dữ liệu trước, hình sau\nMảng trong `Board` là sự thật. Hình trên màn hình chỉ chạy theo mảng đó. Khi hai bên lệch nhau, sửa từ mảng.\n:::"
+  },
+  {
+   "ten": "Dùng lại được từ game zombie",
+   "md": "Hai game là hai project riêng, nhưng kiến thức thì chung. Làm ở bên nào trước cũng giúp bên kia nhanh hơn.\n\n| Đã hoặc sẽ làm ở ZombieTown | Dùng ở Match-3 |\n|---|---|\n| Lớp có máu và nhận sát thương | Máu quái và máu người chơi |\n| GameManager chạy vòng Ngày, Đêm | Trạng thái của trận đấu |\n| Wall báo tin khi mất máu | Bàn cờ báo tin khi khớp |\n| Vũ khí và wave trong ScriptableObject | Quái và màn chơi |\n| Tự lưu mỗi sáng | Lưu ở đầu mỗi màn |"
+  },
+  {
+   "ten": "Nếu thiếu thời gian",
+   "md": "Cắt từ trên xuống. Bốn dòng đầu bỏ đi thì game vẫn trọn vẹn.\n\n1. Mọi việc ghi **Làm thêm**.\n2. Bớt quái từ 5 còn 3 con.\n3. Bớt chiêu từ 3 còn 1.\n4. Động tác của quái: thay bằng phóng to, thu nhỏ và đổi màu.\n5. Nâng cấp giữa hai màn. Chỉ cắt khi không còn cách nào, vì bỏ nó thì game mất nhiều chất RPG.\n\n**Không cắt:** tìm khớp, rơi và điền, combo, thắng thua, bản build chạy trên máy khác."
+  }
+ ],
+ "de_bai": [
+  {
+   "ten": "Điều đã biết chắc",
+   "md": "Lấy từ lịch lớp:\n\n- Dự án cuối khóa là **Game Match-3 RPG**.\n- Buổi 32 (12/03) tên là \"Dự án cuối kỳ\", buổi 33 đến 35 là \"Review code\", buổi 36 (22/03) là \"Bảo vệ dự án\".\n- Từ buổi 32 tới buổi bảo vệ chỉ có 10 ngày. Vì vậy lộ trình này bắt đầu sớm và làm mỗi tuần một ít."
+  },
+  {
+   "ten": "Điều đang phỏng đoán",
+   "md": "| Phỏng đoán | Nếu đề khác thì đổi gì |\n|---|---|\n| Game 2D, chạy trên PC | Chạy trên điện thoại thì làm màn hình dọc và thử chạm sớm hơn |\n| Làm một mình | Làm nhóm thì chia theo giai đoạn: một người lo bàn cờ, một người lo trận đấu |\n| Tự chọn chủ đề và hình ảnh | Thầy phát sẵn hình thì bỏ phần tìm hình |\n| Đánh theo lượt, mỗi loại đá một tác dụng | Đề yêu cầu tính giờ thì phần Lượt quái đổi sang đếm giây |\n| Có nhiều màn, chiêu, nâng cấp, lưu game | Đề không nhắc thì chuyển sang Làm thêm |\n| Nộp bản build kèm mã nguồn | Theo đúng cách nộp thầy yêu cầu |"
+  },
+  {
+   "ten": "Câu hỏi nên hỏi thầy",
+   "md": "1. Dự án có đề bài viết sẵn không, khi nào thầy phát?\n2. Yêu cầu bắt buộc gồm những gì, phần nào được cộng điểm?\n3. Làm một mình hay theo nhóm, nhóm mấy người?\n4. Có được bắt đầu làm trước buổi 32 không?\n5. Có được đổi chủ đề, dùng hình và âm thanh miễn phí trên mạng không?\n6. Có được dùng thư viện ngoài như DOTween không, hay phải tự viết?\n7. Nộp những gì: build, mã nguồn, video, tài liệu? Nộp ở đâu?\n8. Lớp dùng bản Unity nào để chấm?\n9. Buổi bảo vệ trình bày bao lâu, có hỏi về code không?\n10. Có được dùng AI để hỗ trợ không, và phải ghi chú thế nào?"
+  }
+ ]
+}
