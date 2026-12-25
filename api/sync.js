@@ -5,12 +5,21 @@
 import { put } from '@vercel/blob';
 import { createHash } from 'node:crypto';
 import { json, readCurrent, strongEtag } from './_kho.js';
+import { saoLuu } from './_sao_luu.js';
 
 const MAX_BYTES = 2_000_000;
+const CHUNG = 'sync/default.json';
+const cungBan = (a, b) => !!a && !!b && a.replace(/"/g, '') === b.replace(/"/g, '');
+
+function chinhMoc(st, now = Date.now()) { // moc sua o tuong lai (dong ho may sai, hoac ai do co y) se thang moi lan sua sau do, ke ca khoi phuc ban sao luu
+  const han = now + 3600e3, mt = st._mt || {};
+  if (st._resetAt > han) st._resetAt = now;
+  for (const k in mt) if (mt[k] > han) mt[k] = now;
+}
 
 function blobPath(req) {
   const key = (req.headers.get('x-sync-key') || '').trim();
-  if (!key) return 'sync/default.json'; // kho chung mac dinh (dashboard chi mot nguoi dung)
+  if (!key) return CHUNG; // kho chung mac dinh (dashboard chi mot nguoi dung)
   if (!/^[A-Za-z0-9-]{12,64}$/.test(key)) return null;
   return 'sync/' + createHash('sha256').update('luyen-csharp:' + key).digest('hex') + '.json';
 }
@@ -34,12 +43,22 @@ export async function PUT(req) {
   let body;
   try { body = JSON.parse(text); } catch (e) { return json({ error: 'JSON không hợp lệ' }, 400); }
   if (!body || typeof body.state !== 'object' || body.state === null) return json({ error: 'Thiếu state' }, 400);
+  chinhMoc(body.state);
   const payload = JSON.stringify({ app: 'luyen-csharp', savedAt: new Date().toISOString(), state: body.state });
   const opts = { access: 'private', contentType: 'application/json', addRandomSuffix: false, cacheControlMaxAge: 60 };
   const base = strongEtag(body.base);
   if (base) opts.ifMatch = base;
+  let chua = null; // ban cu chua sao luu
+  if (path === CHUNG) try {
+    chua = await readCurrent(path);
+    if (chua && cungBan(chua.etag, base)) { await saoLuu(chua, body.state); chua = null; } // lech ETag thi lenh put ben duoi thuong bi tu choi, khong co gi bi ghi de
+  } catch (e) {
+    console.error('sync sao luu', e && e.message);
+    return json({ error: 'Chưa sao lưu được bản cũ nên chưa ghi đè' }, 502);
+  }
   try {
     const r = await put(path, payload, opts);
+    if (chua) await saoLuu(chua, body.state).catch(() => {}); // hai ETag viet khac nhau nhung van la mot ban
     return json({ etag: r.etag });
   } catch (e) {
     // May khac vua luu (ETag lech) hoac file da ton tai khi may nay chua co ban goc: tra ban moi nhat de client gop.

@@ -1785,8 +1785,8 @@ document.addEventListener('click', async ev => {
     if ('syncNow' in d) return syncNow({ pull: true, force: true, ui: true });
     if ('syncOff' in d) { SY.off = true; syncKeep(); clearTimeout(syncT); toast('Đã tắt đồng bộ trên máy này'); return renderSync(); }
     if ('syncOn' in d) { delete SY.off; SY.etag = null; SY.pushed = null; syncKeep(); renderSync(); return syncNow({ pull: true, force: true, ui: true }); }
-    if (b.id === 'btn-reset') { $('#backup-box').innerHTML = `<div class="confirm">Xóa toàn bộ tiến độ trên trình duyệt này${SY.off ? '' : ' và trên mọi máy đang đồng bộ'}? Không thể hoàn tác. Gõ <b>XOA</b> rồi bấm Xác nhận.<div class="row" style="margin-top:8px"><input class="in" id="reset-txt" style="max-width:140px"><button class="btn small" data-reset-yes style="background:var(--bad);border-color:var(--bad)">Xác nhận</button></div></div>`; return; }
-    if ('resetYes' in d) { if ($('#reset-txt').value.trim().toUpperCase() !== 'XOA') return toast('Gõ đúng chữ XOA để xác nhận'); S = blank(); syncMarkFresh(); save(true); toast('Đã xóa tiến độ'); location.hash = '#today'; route(); return; }
+    if (b.id === 'btn-reset') { $('#backup-box').innerHTML = `<div class="confirm">Xóa toàn bộ tiến độ trên trình duyệt này${SY.off ? '' : ' và trên mọi máy đang đồng bộ'}?${SY.off ? ' Không thể hoàn tác.' : ' Bản hiện tại được giữ lại trong Quay lại ngày trước.'} Gõ <b>XOA</b> rồi bấm Xác nhận.<div class="row" style="margin-top:8px"><input class="in" id="reset-txt" style="max-width:140px"><button class="btn small" data-reset-yes style="background:var(--bad);border-color:var(--bad)">Xác nhận</button></div></div>`; return; }
+    if ('resetYes' in d) { if ($('#reset-txt').value.trim().toUpperCase() !== 'XOA') return toast('Gõ đúng chữ XOA để xác nhận'); await syncNow({ pull: true }); thayTienDo({}); toast('Đã xóa tiến độ'); location.hash = '#today'; route(); return; }
   }
   if ('testStart' in d) return startTest();
   if (d.tq != null) { const a = testStatus().attempt; a.ans[d.tq] = Number(d.tj); save(); $$(`[data-tq="${d.tq}"]`).forEach(x => x.style.cssText = Number(x.dataset.tj) === Number(d.tj) ? 'border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)' : ''); return; }
@@ -1900,17 +1900,28 @@ document.addEventListener('keydown', ev => {
 });
 $('#modal').addEventListener('click', ev => { if (ev.target.id === 'modal') closeModal(); });
 function exportText() { return JSON.stringify({ app: 'luyen-csharp', exportedAt: new Date().toISOString(), state: S }, null, 1); }
-function importData(txt) {
+function thayTienDo(st) { // Xoa toan bo, Nhap file, khoi phuc ban sao luu: ban nay thay the moi thu cu tren moi may
+  const cu = S; S = Object.assign(blank(), st); syncMarkFresh(cu); save(true); applyTheme();
+}
+SaoLuu.batDau({ esc, modal, closeModal, toast, uDate, fmtLong, tenBai: id => EX[id]?.title || '', tenHoc: id => LS[id]?.title || id, S: () => S, tat: () => !!SY.off,
+  async khoiPhuc(st) { // tra ve '' neu xong, khong thi la ly do
+    await syncNow({ pull: true }); // lay va gui not moi thay doi truoc, de may chu giu lai duoc ban day du
+    if (SY.err) return 'Chưa nối được với kho tiến độ nên chưa khôi phục. Hãy thử lại sau.';
+    thayTienDo(st); await syncNow(); route();
+    return SY.err ? 'Máy này đã quay lại bản cũ nhưng chưa ghi được lên mạng. Trang sẽ tự gửi lại khi có mạng.' : '';
+  } });
+async function importData(txt) {
   try {
     const j = JSON.parse(txt); if (j.app !== 'luyen-csharp' || !j.state) throw new Error('sai');
-    S = Object.assign(blank(), j.state); syncMarkFresh(); save(true); applyTheme(); toast('Đã nhập tiến độ'); $('#backup-box').innerHTML = ''; route();
+    await syncNow({ pull: true }); // gui not thay doi truoc, de may chu giu lai duoc ban day du
+    thayTienDo(j.state); toast('Đã nhập tiến độ'); $('#backup-box').innerHTML = ''; route();
   } catch (e) { toast('Dữ liệu không hợp lệ — hãy dùng file xuất từ Luyện C#'); }
 }
 
 /* ---------- Dong bo giua cac may (api/sync.js + Vercel Blob) ----------
    Moi muc nho (ex.<id>, lessons.<id>, days.<ngay>, log.<ngay>, tests.<thang>, settings...) co thoi diem sua trong S._mt.
    Khi gop 2 ban: muc nao sua sau thi thang; log va unlocked thi hop lai; bai da tung xong khong bao gio bi ban "chua lam" de len.
-   "Xoa toan bo" / "Nhap file" dat S._resetAt: muc nao sua truoc moc do o may khac se bi bo. */
+   "Xoa toan bo" / "Nhap file" / khoi phuc ban sao luu dat S._resetAt: muc nao sua truoc moc do o may khac se bi bo. */
 const SYNC_KEY = 'luyen-csharp:sync';
 const SY = (() => { try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { return {}; } })();
 const syncKeep = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); } catch (e) { /* bo qua */ } };
@@ -1924,12 +1935,12 @@ function syncParts(st) {
 }
 let syncSnap = syncParts(S);
 function syncTrack() {
-  const now = syncParts(S), t = Date.now(), mt = (S._mt ||= {});
+  const now = syncParts(S), t = Math.max(Date.now(), S._resetAt || 0), mt = (S._mt ||= {});
   for (const k in now) if (now[k] !== syncSnap[k]) mt[k] = t;
   syncSnap = now;
 }
-function syncMarkFresh() { // sau khi Xoa toan bo hoac Nhap file: ban nay thay the moi thu cu
-  const t = Date.now(); S._resetAt = t; S._mt = {};
+function syncMarkFresh(cu) { // cu: ban vua bi thay. Moc moi phai lon hon moi moc trong do, ke ca khi dong ho may khac chay nhanh
+  const t = Math.max(Date.now(), ...[cu._resetAt, ...Object.values(cu._mt || {})].map(x => (+x || 0) + 1)); S._resetAt = t; S._mt = {};
   for (const k in syncParts(S)) S._mt[k] = t;
   syncSnap = syncParts(S);
 }
@@ -2045,7 +2056,7 @@ async function syncNow(o = {}) {
   } finally {
     if (syncBusy === run) syncBusy = null;
     syncFlash();
-    if (location.hash === '#stats') renderSync();
+    if (location.hash === '#settings') renderSync();
   }
 }
 async function syncMigrateCode() { // ban truoc dung "ma dong bo": gop tien do cua ma cu vao kho chung roi bo ma
