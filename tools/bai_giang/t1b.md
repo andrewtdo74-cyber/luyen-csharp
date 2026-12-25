@@ -44,6 +44,14 @@ An
 {{steps}}
 :::
 
+Tự bấm từng bước và nhìn vạch vàng: nó đứng lại cùng dòng, hay nhảy xuống dòng mới?
+
+:::chay Vị trí viết sau Write và WriteLine
+Console.Write("Xin ");
+Console.WriteLine("chao");
+Console.WriteLine("An");
+:::
+
 1. `Write("Xin ")` in `Xin ` và **giữ** vị trí viết ngay sau đó, trên dòng 1.
 2. `WriteLine("chao")` in `chao` **nối tiếp** vào dòng 1, thành `Xin chao`, rồi đưa vị trí viết xuống dòng 2.
 3. `WriteLine("An")` in `An` ở dòng 2, rồi xuống dòng 3.

@@ -49,6 +49,15 @@ C:\Users\Andrew
 ```
 :::
 
+Bấm từng bước để thấy **một** lệnh có thể in ra hai dòng, hoặc nhảy cột:
+
+:::chay Mỗi lệnh có một ký tự đặc biệt
+Console.WriteLine("Dong 1\nDong 2");   //? Ở giữa chuỗi có `\n` nên chữ `Dong 2` rơi xuống dòng mới.
+Console.WriteLine("Ten:\tAndrew");   //? `\t` đẩy chữ `Andrew` tới mốc cột kế tiếp.
+Console.WriteLine("Anh ay noi \"Hello\"");   //? Mỗi `\"` in ra một dấu nháy.
+Console.WriteLine("C:\\Users\\Andrew");   //? Mỗi `\\` in ra một dấu gạch ngược.
+:::
+
 ## 3. `\n`: nhiều dòng trong một lệnh
 `\n` có tác dụng giống hệt nhấn Enter. Đặt nó ở đâu trong chuỗi, máy xuống dòng ở đó:
 ```csharp

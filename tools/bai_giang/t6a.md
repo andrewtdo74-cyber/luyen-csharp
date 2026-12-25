@@ -44,6 +44,16 @@ Thứ tự máy chạy: ① → ② → ③ → ④ → ② → ③ → ④ → 
 {{trace}}
 :::
 
+Bấm từng bước để thấy máy nhảy qua lại giữa dòng `for` và thân vòng lặp:
+
+:::chay Vòng for chạy theo thứ tự nào?
+for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"Lan {i}");
+}
+Console.WriteLine("Het");
+:::
+
 Chú ý dòng cuối: `i` tăng tới `6`, điều kiện `6 <= 5` sai nên vòng lặp kết thúc. Thân vòng lặp chạy đúng **5 lần**.
 
 Tên `i` là thói quen của người lập trình (viết tắt "index", chỉ số). Bạn có thể đặt tên khác như `lan`, `so`.
@@ -76,6 +86,17 @@ Biến `sum` giống một **cái giỏ** ban đầu rỗng (`0`). Mỗi vòng b
 | … | … | … |
 | 100 | 100 | 5050 |
 
+Bản thu nhỏ, cộng từ 1 tới 4, để bạn bấm từng bước và nhìn cái giỏ `sum` đầy dần:
+
+:::chay Cộng dồn vào giỏ sum
+int sum = 0;
+for (int i = 1; i <= 4; i++)
+{
+    sum += i;
+}
+Console.WriteLine(sum);
+:::
+
 Mẫu **đếm** cũng vậy, nhưng chỉ cộng 1 khi gặp thứ cần đếm:
 ```csharp
 int dem = 0;
@@ -102,6 +123,18 @@ Console.WriteLine(count); // 4 chu so
 {{whileloop}}
 :::
 
+:::chay Đếm số chữ số
+@@CHON: Thử với n
+int n = ⟦1234|50|0⟧;
+int count = 0;
+while (n > 0)
+{
+    n /= 10;   //? Chia số nguyên cho 10 là bỏ đi chữ số cuối.
+    count++;
+}
+Console.WriteLine(count);
+:::
+
 `while (dieu_kien) { ... }`: kiểm tra điều kiện, đúng thì làm thân, rồi quay lại kiểm tra tiếp. Bên trong thân **phải có gì đó làm điều kiện thay đổi** (ở đây là `n /= 10`), nếu không vòng lặp chạy mãi.
 
 Mọi vòng `for` đều viết lại được bằng `while`:
@@ -125,6 +158,20 @@ do
 ```
 :::fig Hình 4. while kiểm tra trước, do-while kiểm tra sau
 {{dowhile}}
+:::
+
+Giả sử người dùng gõ `-3`, rồi `7`:
+
+:::chay Hỏi cho tới khi nhập đúng
+@@IN: -3
+@@IN: 7
+int x;
+do
+{
+    Console.Write("Nhap so duong: ");
+    x = int.Parse(Console.ReadLine());
+} while (x <= 0);
+Console.WriteLine($"Ban nhap {x}");
 :::
 
 `do-while` chạy thân **ít nhất một lần**, rồi mới kiểm tra điều kiện. Rất hợp với việc "hỏi người dùng cho tới khi họ nhập đúng": phải hỏi ít nhất một lần rồi mới biết đúng hay sai. Chú ý có dấu `;` sau `while (...)` ở cuối.

@@ -79,6 +79,12 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Sửa xong chạy `python3 tools/build_bai_giang.py [id]` (ghép vào `content/*.txt`) rồi `python3 tools/build_lessons.py`. Với bài đã có file trong `tools/bai_giang/`, đừng sửa tay phần bài giảng trong `content/`.
 - Cú pháp thêm trong bài giảng: `:::fig Chú thích` (hình), `:::note` / `:::warn` / `:::key Tiêu đề` (khối luôn mở).
 
+### Khung "Chạy từng dòng" (`:::chay`)
+- Trong `tools/bai_giang/<id>.md` viết `:::chay Chú thích`, code C#, rồi `:::`. Người học bấm "Bước tiếp" để xem dòng đang chạy, giá trị các hộp (biến) và chữ in ra.
+- `⟦75|90|40⟧` trong code hoặc trong `@@IN:` tạo nhiều lần chạy để chọn (`@@CHON: nhãn`); `@@IN: An` là dòng người dùng gõ; cuối dòng code thêm `//? câu` để giải thích thêm, `//! câu` để thay lời giải thích tự động.
+- Thứ tự chạy: `python3 tools/build_chay.py` (cần .NET SDK 8+, chạy code thật rồi ghi `tools/bai_giang/chay.json`) → `build_bai_giang.py` → `build_lessons.py`. Chỉ cần bước đầu khi thêm hoặc sửa khung `:::chay`. Xem các bước: `python3 tools/build_chay.py --xem t5a`.
+- Hỗ trợ: khai báo, gán, `++/--`, `if`, `switch`, `for`, `while`, `do-while`, `foreach`, `break`, `continue`. Chưa hỗ trợ hàm và class. Tối đa 400 bước.
+
 ## Bài học Unity (trang `#unity-1` đến `#unity-36`)
 - Nguồn: `tools/bai_giang_unity/uNN.md` + `figs_uNN.py` (hàm vẽ khối 3D và cửa sổ Unity ở `hinh_unity.py`). Cách viết từng phần ghi ở đầu `tools/build_unity.py`. Buổi chưa có file vẫn có trang khung.
 - Sửa xong chạy `python3 tools/build_unity.py`, rồi `python3 tools/verify_unity.py` (biên dịch mọi đoạn code với thư viện UnityEngine, cần .NET SDK 8).

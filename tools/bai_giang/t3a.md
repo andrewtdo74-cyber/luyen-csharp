@@ -72,6 +72,16 @@ Console.WriteLine(tb);   // 3, khong phai 3.5
 Máy tính `tong / soNguoi` trước (hai `int` → `3`), **rồi** mới cất `3` vào hộp `double`. Lúc cất vào thì phần lẻ đã mất rồi. Phải đổi kiểu **trước khi chia**: `(double)tong / soNguoi`.
 :::
 
+Chạy từng dòng để thấy phần lẻ mất ở **đúng dòng nào**:
+
+:::chay Phần lẻ mất lúc nào?
+int tong = 7, soNguoi = 2;
+double sai = tong / soNguoi;   //? Hai số đều là `int` nên phần lẻ đã mất **trước khi** cất vào hộp `double`.
+double dung = (double)tong / soNguoi;   //? `tong` được đổi sang `double` trước, nên phép chia giữ phần lẻ.
+Console.WriteLine(sai);
+Console.WriteLine(dung);   //? Máy đặt vùng Việt Nam in số lẻ bằng dấu phẩy.
+:::
+
 ## 4. Thứ tự tính
 Giống như trong toán ở trường: `*`, `/`, `%` làm **trước**, `+`, `-` làm **sau**. Các phép cùng mức thì làm từ **trái sang phải**. Ngoặc `( )` làm trước tất cả.
 
@@ -109,6 +119,14 @@ int phut = tongPhut % 60;   // 15
 Console.WriteLine($"{gio} gio {phut} phut");   // 2 gio 15 phut
 ```
 Chia lấy phần nguyên ra đơn vị lớn, chia lấy dư ra phần còn lại.
+
+:::chay Đổi phút thành giờ và phút
+@@CHON: Thử với số phút
+int tongPhut = ⟦135|200|45⟧;
+int gio = tongPhut / 60;   //? Phần lẻ bị bỏ, còn lại số giờ tròn.
+int phut = tongPhut % 60;   //? Phần dư chính là số phút lẻ.
+Console.WriteLine($"{gio} gio {phut} phut");
+:::
 
 ## Lỗi hay gặp
 Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
