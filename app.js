@@ -2183,7 +2183,7 @@ function syncStart() {
   window.addEventListener('focus', pullIfStale);
   window.addEventListener('online', () => { if (!SY.off) syncNow({ pull: true }); });
   if (SY.off) return;
-  (SY.code ? syncMigrateCode() : Promise.resolve()).then(() => syncNow({ pull: true }));
+  (SY.code ? syncMigrateCode() : Promise.resolve()).then(() => { if (SY.err || Date.now() - syncLastPull > 5e3) syncNow({ pull: true }); }); // vua tai luc mo trang thi thoi
 }
 
 /* ---------- Khoi dong ---------- */
@@ -2214,6 +2214,8 @@ async function boot() {
   KiemTra.batDau({ hang, S: () => S, D: () => D, EX: () => EX, LV: n => LV[n], LS: l => LS[l], esc, md, inline, codeBlock, expectHTML, toast, today, dstr, addDays, rng, shuffle, exS, ltS, logDone, logWrong, compareOut, hashFor, keyOf, lessonDone, levelUnlocked, levelComplete, route,
     phan: (id, i) => { const p = EX[id]?.parts; return p?.[Math.min(i, p.length - 1)]; }, xongBai: () => { refreshMet(); save(true); renderMeta(); } });
   GameChu.batDau({ hang, S: () => S, LV: n => LV[n], LS: l => LS[l], $, esc, md, inline, hl, codeBlock, expectHTML, compareOut, toast, copyText, today, ltS, lessonDone, save });
+  // trinh duyet moi tinh: cho tien do ve truoc (toi da 4 giay), neu khong se lap ke hoach ngay cho nguoi chua hoc gi roi ghi de len kho
+  if (!SY.off && !SY.etag && !SY.code) await Promise.race([syncNow({ pull: true }), new Promise(r => setTimeout(r, 4000))]);
   window.addEventListener('hashchange', route);
   route();
   startTimer();
