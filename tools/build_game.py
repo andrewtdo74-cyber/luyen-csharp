@@ -1,7 +1,8 @@
 """Sinh data/game-unity.json cho trang "Game cua toi" (#u-game).
-Dung: python3 tools/build_game.py <file GDD .docx>   (can pandoc)
+Dung: python3 tools/build_game.py [file GDD .docx]   (co file GDD thi can pandoc)
 - Danh sach viec lay tu tools/game_unity/viec.txt (viet tay, gan voi buoi hoc).
-- So lieu va noi dung thiet ke, danh sach asset lay thang tu GDD. Khong co file GDD thi chi sinh danh sach viec.
+- Kich ban lay tu tools/game_unity/kich-ban.md, cho da chot khac GDD lay tu tools/game_unity/sua_gdd.txt (viet tay).
+- So lieu va noi dung thiet ke, danh sach asset lay thang tu GDD. Khong dua file GDD thi giu nguyen phan GDD dang co.
 Ma viec / ma asset la khoa luu tien do (S.lt.ugame.done): doi ten viec duoc, dung doi ma."""
 import json, os, re, subprocess, sys, unicodedata
 
@@ -27,6 +28,24 @@ def viec():
             out[-1]["viec"].append({"id": i, "buoi": None if b == "-" else int(b), "ten": ten, "xong": xong})
     ids = [v["id"] for m in out for v in m["viec"]]
     assert len(ids) == len(set(ids)), "trung ma viec"
+    return out
+
+
+def kich_ban():
+    s = re.sub(r"^<!--.*?-->\n", "", open(os.path.join(ROOT, "tools/game_unity/kich-ban.md"), encoding="utf-8").read(), flags=re.S)
+    phan = [p.partition("\n") for p in re.split(r"^## ", s, flags=re.M)[1:]]
+    return [{"id": slug(t.strip()), "ten": t.strip(), "md": b.strip()} for t, _, b in phan]
+
+
+def sua_gdd(tai_lieu):
+    out = []
+    for l in open(os.path.join(ROOT, "tools/game_unity/sua_gdd.txt"), encoding="utf-8"):
+        l = l.strip()
+        if l and not l.startswith("#"):
+            phan, _, md = l.partition("|")
+            out.append({"phan": phan.strip(), "md": md.strip()})
+    la = {x["phan"] for x in out} - {p["id"] for p in tai_lieu}
+    assert not la, f"sua_gdd.txt: GDD khong co phan {', '.join(sorted(la))}"
     return out
 
 
@@ -60,7 +79,14 @@ def gdd(path):
 
 
 if __name__ == "__main__":
-    o = {"ten": "Zombie Town Survival", **(gdd(sys.argv[1]) if len(sys.argv) > 1 else {}), "moc": viec()}
-    with open(os.path.join(ROOT, "data", "game-unity.json"), "w", encoding="utf-8") as f:
+    ra = os.path.join(ROOT, "data", "game-unity.json")
+    if len(sys.argv) > 1:
+        g = gdd(sys.argv[1])
+    else:
+        with open(ra, encoding="utf-8") as f:
+            cu = json.load(f)
+        g = {k: cu[k] for k in ("ten", "cap_nhat", "tai_lieu", "asset")}
+    o = {**g, "sua": sua_gdd(g["tai_lieu"]), "kich_ban": kich_ban(), "moc": viec()}
+    with open(ra, "w", encoding="utf-8") as f:
         json.dump(o, f, ensure_ascii=False, indent=1)
-    print(len(o["moc"]), "moc,", sum(len(m["viec"]) for m in o["moc"]), "viec,", len(o.get("asset", [])), "asset,", len(o.get("tai_lieu", [])), "phan tai lieu")
+    print(len(o["moc"]), "moc,", sum(len(m["viec"]) for m in o["moc"]), "viec,", len(o["asset"]), "asset,", len(o["tai_lieu"]), "phan tai lieu,", len(o["kich_ban"]), "phan kich ban")

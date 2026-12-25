@@ -9,6 +9,7 @@ Dau file uNN.md: cac dong 'KHOA: gia tri' (TOMTAT, NGUON, VIDEO). Sau do la cac 
                                       dong dau 'GAME: <ma viec>' = bai nay chinh la viec do trong tools/game_unity/viec.txt (danh dau chung)
                                       Bai tap lam thang trong project game ZombieTown cua Andrew, lay so lieu tu data/game-unity.json.
 Ma buoc/bai la khoa luu tien do (S.lt.uNN.done), dung doi ma da co. Dong '{{ten}}' = hinh trong figs_uNN.py.
+Hinh can anh PNG that thi ghi anh vao unity/hinh-bai/ (vi du anh_u06.py) roi nhung bang <image href=...> trong SVG.
 Buoi chua co file uNN.md van co trang khung (chi phan C# nen on trong ON_CSHARP).
 Tab 'On C#' (10-15 phut truoc buoi hoc) nam o file rieng on_uNN.md, co duoc ca khi chua co uNN.md:
   PHUT: 12, TOINAY: <toi nay dung vao viec gi>

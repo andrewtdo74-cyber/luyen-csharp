@@ -61,12 +61,12 @@ namespace UnityEngine
     public static class Time { public static float deltaTime, time, timeScale = 1f, unscaledDeltaTime, fixedDeltaTime = .02f; public static int frameCount; }
     public static class Debug { public static void Log(object o) => May.Ghi(o); public static void LogWarning(object o) => May.Ghi("[vang] " + o); public static void LogError(object o) => May.Ghi("[do] " + o); }
     public static class Gizmos { public static Color color; public static int soDoan; public static void DrawLine(Vector3 a, Vector3 b) => soDoan++; public static void DrawWireCube(Vector3 a, Vector3 b) => soDoan++; public static void DrawWireSphere(Vector3 a, float r) => soDoan++; }
-    public static class GUI { public static void Label(Rect r, string s) { } }
+    public static class GUI { public static string nhan = ""; public static void Label(Rect r, string s) => nhan = s; }
     public static class Screen { public static int width = 1920, height = 1080; }
 
     public class Object
     {
-        public string ten = ""; public bool daXoa; public virtual string name { get => ten; set => ten = value; }
+        string _ten = ""; public bool daXoa; public virtual string name { get => _ten; set => _ten = value; }
         static bool Trong(Object o) => o is null || o.daXoa;
         public static bool operator ==(Object a, Object b) => Trong(a) && Trong(b) || ReferenceEquals(a, b); public static bool operator !=(Object a, Object b) => !(a == b);
         public static implicit operator bool(Object o) => !Trong(o); public override bool Equals(object o) => ReferenceEquals(this, o); public override int GetHashCode() => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this);
@@ -96,7 +96,8 @@ namespace UnityEngine
         public void Rotate(float x, float y, float z) => localRotation = localRotation * Quaternion.Euler(x, y, z); public void Translate(Vector3 v) => position += rotation * v; public void LookAt(Transform t) => LookAt(t.position); public void LookAt(Vector3 p) => rotation = Quaternion.LookRotation(p - position);
         public void SetParent(Transform p) { parent?.con.Remove(this); parent = p; p?.con.Add(this); } public int childCount => con.Count; public Transform GetChild(int i) => con[i]; public IEnumerator GetEnumerator() => con.GetEnumerator();
     }
-    public class SpriteRenderer : Component { public Color color = Color.white; public bool flipX; public int sortingOrder; public string sortingLayerName; public bool enabled = true; }
+    public class Sprite : Object { }
+    public class SpriteRenderer : Component { public Sprite sprite; public Color color = Color.white; public bool flipX; public int sortingOrder; public string sortingLayerName; public bool enabled = true; }
     public class Renderer : Component { public Material material = new Material(); public bool enabled = true; }
     public class MeshRenderer : Renderer { }
     public class Material : Object { public Color color = Color.white; }
@@ -186,7 +187,7 @@ namespace UnityEngine
             foreach (var g in vat.ToArray()) if (g.transform.parent is null) g.CapNhat();
             foreach (var s in Script.ToArray()) s.BuocStart();
             Time.unscaledDeltaTime = buoc; Time.deltaTime = buoc * Time.timeScale; Time.time += Time.deltaTime; Time.frameCount++;
-            foreach (var s in Script.ToArray()) s.Buoc("Update"); foreach (var s in Script.ToArray()) s.BuocCo(); foreach (var s in Script.ToArray()) s.Buoc("LateUpdate");
+            foreach (var s in Script.ToArray()) s.Buoc("Update"); foreach (var s in Script.ToArray()) s.BuocCo(); foreach (var s in Script.ToArray()) s.Buoc("LateUpdate"); foreach (var s in Script.ToArray()) s.Buoc("OnGUI");
             foreach (var x in choXoa.Where(x => x.t <= Time.time).ToArray()) { choXoa.Remove(x); Xoa(x.o); }
             InputSystem.Phim.CuoiKhung();
         }
