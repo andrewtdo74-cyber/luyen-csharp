@@ -1,0 +1,645 @@
+--- t13a.1
+try
+{
+    Console.Write("1");
+    int[] a = new int[2];
+    a[2] = 5;
+    Console.Write("2");
+}
+catch (IndexOutOfRangeException)
+{
+    Console.Write("3");
+}
+Console.Write("4");
+* 134
+- 1234
+- 13
+- 14
+WHY: `a[2]` vượt chỉ số nên nhảy thẳng tới `catch`, bỏ qua lệnh in 2. Lỗi đã được bắt nên chương trình chạy tiếp và in 4.
+--- t13a.2
+try
+{
+    Console.Write("A");
+}
+catch (Exception)
+{
+    Console.Write("B");
+}
+finally
+{
+    Console.Write("C");
+}
+* AC
+- A
+- ABC
+- C
+WHY: Không có lỗi thì bỏ qua `catch`. `finally` thì luôn chạy, dù có lỗi hay không.
+--- t13a.3 | loi
+HOI: Vì sao đoạn code này không chạy được?
+try
+{
+    int n = int.Parse("x");
+}
+catch (Exception)
+{
+    Console.WriteLine("Loi khac");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Sai dinh dang");
+}
+* catch (Exception) đứng trước nên catch sau không bao giờ tới lượt
+- Chỉ được viết một catch cho mỗi try
+- Thiếu finally
+- FormatException phải có tên biến ex
+WHY: `Exception` bắt mọi loại lỗi. Phải đặt loại **cụ thể** lên trước, loại chung xuống cuối.
+--- t13a.4 | sap FormatException
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+try
+{
+    int n = int.Parse("x");
+}
+catch (DivideByZeroException)
+{
+    Console.WriteLine("Chia cho 0");
+}
+Console.WriteLine("Xong");
+* Dừng vì lỗi FormatException, không in gì
+- In Chia cho 0 rồi in Xong
+- Chỉ in Xong
+- Chỉ in Chia cho 0
+WHY: `catch` chỉ bắt đúng loại lỗi đã ghi. `int.Parse("x")` ném FormatException, không khớp, nên chương trình dừng như không có try.
+--- t13b.1
+try
+{
+    Rut(50);
+    Rut(200);
+    Rut(10);
+}
+catch (ArgumentException ex)
+{
+    Console.Write(ex.Message);
+}
+
+static void Rut(int x)
+{
+    if (x > 100) throw new ArgumentException("Qua so du");
+    Console.Write("OK ");
+}
+* OK Qua so du
+- OK Qua so du OK
+- OK OK
+- Qua so du
+WHY: Lần đầu in OK. Lần hai ném lỗi, nhảy ngay ra `catch`, nên `Rut(10)` không được gọi.
+--- t13b.2 | loi 2
+HOI: Dòng 2 thiếu gì?
+int tuoi = -5;
+if (tuoi < 0) throw ArgumentException("Tuoi am");
+Console.WriteLine(tuoi);
+* Thiếu chữ new trước ArgumentException
+- Thiếu try ở đầu dòng
+- Thiếu return trước throw
+- Phải dùng catch thay cho throw
+WHY: Lỗi cũng là một object nên phải tạo bằng `new` rồi mới ném: `throw new ArgumentException("Tuoi am");`.
+--- t13b.3
+try
+{
+    throw new HetHang("Het ao");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Sai dinh dang");
+}
+catch (Exception ex)
+{
+    Console.WriteLine("Loi: " + ex.Message);
+}
+
+class HetHang : Exception
+{
+    public HetHang(string m) : base(m) { }
+}
+* Loi: Het ao
+- Sai dinh dang
+- Loi: HetHang
+- Sai dinh dang / Loi: Het ao
+WHY: `HetHang` kế thừa `Exception` nên `catch (Exception ex)` bắt được. Nhờ `base(m)`, câu Het ao nằm trong `ex.Message`.
+--- t13b.4 | ly
+HOI: Khi nào hàm nên `throw`?
+* Khi nhận giá trị sai và không thể làm tiếp cho đúng
+- Mỗi khi hàm chạy xong
+- Thay cho mọi câu if trong hàm
+- Khi muốn in một thông báo bình thường
+WHY: `throw` báo cho nơi gọi biết "việc này không làm được". Rẽ nhánh bình thường thì dùng `if`, dùng `throw` sẽ khó đọc và chậm.
+--- t13c.1
+File.WriteAllText("a.txt", "1\n");
+File.AppendAllText("a.txt", "2\n");
+File.WriteAllText("a.txt", "3\n");
+File.AppendAllText("a.txt", "4\n");
+Console.WriteLine(string.Join(" ", File.ReadAllLines("a.txt")));
+* 3 4
+- 1 2 3 4
+- 4
+- 1 2 4
+WHY: `WriteAllText` lần hai **xóa sạch** nội dung cũ rồi ghi 3. `AppendAllText` chỉ thêm vào cuối nên còn 3 và 4.
+--- t13c.2 | sap FileNotFoundException
+HOI: File `khong-co.txt` chưa được tạo. Chạy đoạn code này thì chuyện gì xảy ra?
+string s = File.ReadAllText("khong-co.txt");
+Console.WriteLine(s.Length);
+* Dừng vì lỗi không tìm thấy file
+- In 0
+- Tạo file trống rồi in 0
+- In null
+WHY: Lệnh đọc không tự tạo file. Nên hỏi trước bằng `File.Exists("khong-co.txt")`, nhất là ở lần chạy đầu tiên.
+--- t13c.3
+File.WriteAllLines("ds.txt", new[] { "An", "Binh", "Chi" });
+string[] d = File.ReadAllLines("ds.txt");
+Console.WriteLine($"{d.Length} {d[1]}");
+* 3 Binh
+- 3 An
+- 1 Binh
+- 2 Binh
+WHY: Mỗi phần tử thành một dòng trong file, đọc lại được mảng 3 phần tử. `d[1]` là phần tử thứ hai.
+--- t13c.4 | ly
+HOI: Mỗi lần chạy, chương trình thêm một dòng vào `nhat-ky.txt` và **giữ các dòng cũ**. Dùng lệnh nào?
+* File.AppendAllText
+- File.WriteAllText
+- File.WriteAllLines
+- File.ReadAllLines
+WHY: Append là thêm vào cuối. Hai lệnh Write đều ghi đè, mất hết dòng cũ. `ReadAllLines` chỉ đọc.
+--- t13d.1
+using System.Text.Json;
+var sp = new SanPham { Ten = "But", Gia = 5 };
+Console.WriteLine(JsonSerializer.Serialize(sp));
+
+class SanPham
+{
+    public string Ten { get; set; } = "";
+    public int Gia;
+}
+* {"Ten":"But"}
+- {"Ten":"But","Gia":5}
+- {"Ten":"But","Gia":0}
+- {"Gia":5}
+WHY: JSON chỉ lưu **property** công khai. `Gia` thiếu `{ get; set; }` nên nó là field và bị bỏ qua.
+--- t13d.2
+using System.Text.Json;
+string json = "{\"Ten\":\"But\",\"Gia\":5}";
+var sp = JsonSerializer.Deserialize<SanPham>(json);
+Console.WriteLine(sp.Ten + sp.Gia * 2);
+
+class SanPham
+{
+    public string Ten { get; set; } = "";
+    public int Gia { get; set; }
+}
+* But10
+- But52
+- But5
+- {"Ten":"But","Gia":10}
+WHY: `Deserialize` biến chuỗi JSON thành object thật, nên `Gia` là số 5 và nhân được. Nhân trước, nối chuỗi sau.
+--- t13d.3 | sap JsonException
+HOI: Chuỗi JSON bên dưới thiếu dấu `}`. Chạy thì chuyện gì xảy ra?
+using System.Text.Json;
+string json = "{\"Ten\":\"But\"";
+var sp = JsonSerializer.Deserialize<SanPham>(json);
+Console.WriteLine(sp.Ten);
+
+class SanPham
+{
+    public string Ten { get; set; } = "";
+}
+* Dừng vì lỗi JsonException
+- In But
+- In một dòng trống
+- Rider báo lỗi nên không chạy được
+WHY: JSON hỏng thì `Deserialize` ném JsonException lúc chạy. Rider không thấy trước vì với nó, đó chỉ là một chuỗi bình thường. Đọc file do người khác sửa thì nên bọc `try`.
+--- t13d.4
+using System.Text.Json;
+var ds = new List<SanPham> { new SanPham { Ten = "A" }, new SanPham { Ten = "B" } };
+string json = JsonSerializer.Serialize(ds);
+var lai = JsonSerializer.Deserialize<List<SanPham>>(json);
+lai[0].Ten = "C";
+Console.WriteLine($"{lai.Count} {ds[0].Ten} {lai[0].Ten}");
+
+class SanPham
+{
+    public string Ten { get; set; } = "";
+}
+* 2 A C
+- 2 C C
+- 1 A C
+- 4 A C
+WHY: Nạp lại từ JSON tạo ra các object **mới**, không dính gì tới object cũ. Sửa `lai[0]` thì `ds[0]` vẫn là A.
+--- t14a.1
+Func<int, int, int> f = (a, b) => a * b - 1;
+Console.WriteLine(f(3, 4));
+* 11
+- 12
+- 6
+- 9
+WHY: Hai kiểu đầu là tham số, kiểu cuối là kết quả. Gọi `f(3, 4)` thì tính 3 x 4 - 1 = 11.
+--- t14a.2 | ly
+HOI: `Func<int, bool>` chứa được hàm nào?
+* Hàm nhận một int và trả về bool
+- Hàm nhận int và bool, không trả về gì
+- Hàm nhận bool và trả về int
+- Hàm không nhận gì và trả về int hoặc bool
+WHY: Trong `Func`, kiểu **cuối cùng** luôn là kiểu trả về. Ví dụ `x => x > 5`. Hàm không trả về gì thì dùng `Action`.
+--- t14a.3
+Lap(3, i => Console.Write(i * 2 + " "));
+
+static void Lap(int n, Action<int> viec)
+{
+    for (int i = 1; i <= n; i++) viec(i);
+}
+* 2 4 6
+- 0 2 4
+- 6
+- 1 2 3
+WHY: `Lap` gọi `viec` 3 lần với 1, 2, 3. Mỗi lần lambda nhận số đó và in ra gấp đôi.
+--- t14a.4
+Console.WriteLine(HaiLan(x => x * x, 3));
+
+static int HaiLan(Func<int, int> f, int v) => f(f(v));
+* 81
+- 9
+- 18
+- 27
+WHY: Làm từ trong ra: `f(3)` là 9, rồi `f(9)` là 81.
+--- t14b.1
+var so = new List<int> { 5, 2, 8, 3 };
+var kq = so.Where(x => x > 2).Select(x => x * 10);
+Console.WriteLine(string.Join(" ", kq));
+* 50 80 30
+- 30 50 80
+- 50 20 80 30
+- 5 8 3
+WHY: `Where` giữ lại 5, 8, 3 theo đúng thứ tự cũ, `Select` nhân từng số với 10. Không có `OrderBy` nên không sắp xếp.
+--- t14b.2
+var so = new List<int> { 4, 9, 1 };
+var xep = so.OrderBy(x => x).ToList();
+Console.WriteLine($"{xep[0]} {so[0]}");
+* 1 4
+- 1 1
+- 4 4
+- 9 4
+WHY: LINQ tạo ra kết quả mới, không sửa danh sách gốc. `xep` là 1 4 9 còn `so` vẫn là 4 9 1.
+--- t14b.3 | sap InvalidOperationException
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+var so = new List<int> { 4, 9, 1 };
+Console.WriteLine(so.First(x => x > 100));
+* Dừng vì lỗi, không có số nào lớn hơn 100
+- In 0
+- In 4
+- In -1
+WHY: `First` đòi phải có ít nhất một phần tử thỏa điều kiện. Khi có thể không tìm thấy thì dùng `FirstOrDefault`, với số nguyên nó trả về 0.
+--- t14b.4
+var so = new List<int> { 2, 4, 7 };
+Console.WriteLine(so.Any(x => x % 2 == 1));
+Console.WriteLine(so.All(x => x > 2));
+* True / False
+- True / True
+- False / False
+- False / True
+WHY: `Any` chỉ cần một phần tử đúng, có số 7 lẻ nên True. `All` đòi tất cả đều đúng, mà 2 không lớn hơn 2 nên False.
+--- t14c.1
+var ten = new List<string> { "an", "binh", "bo", "chi" };
+foreach (var g in ten.GroupBy(t => t.Length).OrderBy(g => g.Key))
+    Console.Write($"{g.Key}:{g.Count()} ");
+* 2:2 3:1 4:1
+- a:1 b:2 c:1
+- 2:1 4:1 2:1 3:1
+- 4:1 2:2 3:1
+WHY: Chia nhóm theo **độ dài** chứ không theo chữ cái đầu. an và bo cùng dài 2, chi dài 3, binh dài 4.
+--- t14c.2
+var so = new List<int> { 1, 2 };
+var q = so.Select(x => x * 10);
+so[0] = 5;
+Console.WriteLine(string.Join(" ", q));
+* 50 20
+- 10 20
+- 50 10 20
+- 5 20
+WHY: `q` chỉ là công thức, tới lúc in mới chạy. Khi đó danh sách đã là 5 2. Thêm `.ToList()` ở dòng 2 thì mới giữ được 10 20.
+--- t14c.3
+var so = new List<int> { 1, 2, 3, 4, 5 };
+foreach (var g in so.GroupBy(x => x % 2).OrderBy(g => g.Key))
+    Console.Write($"{g.Key}={g.Sum()} ");
+* 0=6 1=9
+- 0=2 1=3
+- 1=9 0=6
+- 0=9 1=6
+WHY: Khóa là phần dư khi chia 2. Nhóm 0 là số chẵn 2 + 4 = 6, nhóm 1 là số lẻ 1 + 3 + 5 = 9. `Sum()` là tổng, không phải số lượng.
+--- t14c.4 | ly
+HOI: Khi nào cần thêm `.ToList()` vào cuối câu LINQ?
+* Khi muốn chốt kết quả ngay, để danh sách gốc đổi thì kết quả không đổi theo
+- Luôn luôn, vì thiếu nó thì báo lỗi
+- Khi muốn kết quả được sắp xếp
+- Khi muốn xóa danh sách gốc
+WHY: Câu LINQ là công thức, mỗi lần duyệt lại chạy lại. `ToList()` chạy một lần và chụp lại kết quả. Nó cũng cần khi muốn dùng `Add` hay chỉ số.
+--- t15a.1
+Console.WriteLine($"{(int)Muc.Kho} {(Muc)0}");
+
+enum Muc { De, Vua, Kho }
+* 2 De
+- 3 De
+- 2 0
+- Kho De
+WHY: Tên đầu tiên trong enum mang số 0, nên De là 0, Vua là 1, Kho là 2. Ép kiểu hai chiều đều được.
+--- t15a.2
+Muc m = Muc.Vua;
+string s = m switch
+{
+    Muc.De => "10 diem",
+    Muc.Vua => "20 diem",
+    _ => "30 diem"
+};
+Console.WriteLine(m + " " + s);
+
+enum Muc { De, Vua, Kho }
+* Vua 20 diem
+- 1 20 diem
+- Muc.Vua 20 diem
+- Vua 30 diem
+WHY: In một giá trị enum thì ra **tên** của nó, không ra số và không có tiền tố `Muc.`. `switch` khớp nhánh `Muc.Vua`.
+--- t15a.3
+var a = new Diem { X = 1 };
+var b = a;
+b.X = 9;
+a = b;
+b.X = 5;
+Console.WriteLine($"{a.X} {b.X}");
+
+struct Diem { public int X; }
+* 9 5
+- 5 5
+- 1 5
+- 9 9
+WHY: Gán struct là **chép cả giá trị**. `a = b` chép số 9 sang a, sau đó sửa b thành 5 không ảnh hưởng tới a. Nếu là class thì cả hai cùng ra 5.
+--- t15a.4 | loi 1
+HOI: Sửa dòng 1 thế nào cho đúng?
+Muc m = 2;
+Console.WriteLine(m);
+
+enum Muc { De, Vua, Kho }
+* Muc m = Muc.Kho;
+- Muc m = "Kho";
+- int m = Muc.Kho;
+- Muc m = Kho;
+WHY: Không gán thẳng số cho enum được. Viết đủ `Muc.Kho` là rõ nhất, hoặc ép kiểu `(Muc)2`.
+--- t15b.1
+Console.WriteLine(new R(1) == new R(1));
+Console.WriteLine(new C { X = 1 } == new C { X = 1 });
+
+record R(int X);
+class C { public int X { get; set; } }
+* True / False
+- True / True
+- False / False
+- False / True
+WHY: `record` so sánh theo **giá trị** bên trong. `class` so sánh xem có phải cùng một object không, mà đây là hai lần `new`.
+--- t15b.2
+var a = new SanPham("But", 5);
+var b = a with { Gia = 8 };
+Console.WriteLine($"{a.Gia} {b.Ten} {b.Gia}");
+
+record SanPham(string Ten, int Gia);
+* 5 But 8
+- 8 But 8
+- 5  8
+- 5 But 5
+WHY: `with` tạo bản sao rồi chỉ đổi phần ghi trong ngoặc nhọn. Bản gốc giữ nguyên giá 5, bản sao vẫn có tên But.
+--- t15b.3 | loi 2
+HOI: Vì sao dòng 2 bị báo lỗi?
+var a = new SanPham("But", 5);
+a.Gia = 6;
+
+record SanPham(string Ten, int Gia);
+* Property của record này không sửa được sau khi tạo
+- Phải viết a[Gia] = 6;
+- record không có property tên Gia
+- Phải tạo a bằng SanPham thay cho var
+WHY: Record viết một dòng có property chỉ gán được lúc tạo. Muốn giá khác thì tạo bản mới: `a = a with { Gia = 6 };`.
+--- t15b.4
+Console.WriteLine(Noi(1, 2) + " " + Noi("x", "y"));
+
+static string Noi<T>(T a, T b) => $"{a}-{b}";
+* 1-2 x-y
+- 3 xy
+- T-T T-T
+- 1-2 1-2
+WHY: `T` là chỗ trống cho một kiểu bất kỳ. Lần đầu T là int, lần sau T là string, cùng một hàm dùng cho cả hai.
+--- t15c.1
+string? s = null;
+Console.WriteLine(s?.Length ?? -1);
+s = "abc";
+Console.WriteLine(s?.Length ?? -1);
+* -1 / 3
+- 0 / 3
+- Dừng vì lỗi ở dòng 2
+- -1 / -1
+WHY: s là null thì `?.` trả về null thay vì báo lỗi, rồi `??` lấy giá trị dự phòng -1. Khi s có chữ thì được độ dài thật là 3.
+--- t15c.2
+object o = "5";
+if (o is int n) Console.WriteLine(n + 1);
+else if (o is string s) Console.WriteLine(s + 1);
+* 51
+- 6
+- 5
+- Không in gì
+WHY: `is` kiểm tra **kiểu thật** của giá trị. `"5"` có nháy kép nên là string, và nối với 1 ra 51.
+--- t15c.3 | loi
+HOI: Vì sao `switch` này bị báo lỗi?
+int d = 95;
+string x = d switch
+{
+    >= 50 => "Dat",
+    >= 90 => "Gioi",
+    _ => "Truot"
+};
+Console.WriteLine(x);
+* Nhánh >= 50 đứng trước nên nhánh >= 90 không bao giờ tới lượt
+- Không dùng được >= trong switch
+- Thiếu break ở mỗi nhánh
+- Nhánh _ phải đứng đầu
+WHY: `switch` xét từ trên xuống, số nào từ 90 cũng đã khớp `>= 50`. Phải đặt mốc cao nhất lên đầu.
+--- t15c.4 | sap NullReferenceException
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+string? s = null;
+Console.WriteLine("Do dai:");
+Console.WriteLine(s.Length);
+* In Do dai: rồi dừng vì lỗi NullReferenceException
+- In Do dai: rồi in 0
+- In Do dai: rồi in một dòng trống
+- Rider báo lỗi nên không chạy được dòng nào
+WHY: Rider chỉ **cảnh báo** chứ không chặn. Chạy tới `s.Length` mà s chưa có gì thì sập. Viết `s?.Length` thì mới in dòng trống.
+--- t16a.1
+int a = await Lay(2);
+Console.WriteLine(a + 1);
+
+static async Task<int> Lay(int x)
+{
+    await Task.Delay(10);
+    return x * 10;
+}
+* 21
+- 20
+- 3
+- System.Threading.Tasks.Task
+WHY: `Task<int>` là lời hẹn sẽ có một số int. `await` chờ xong rồi lấy số đó ra: 20, cộng 1 là 21.
+--- t16a.2 | ly
+HOI: Hai việc mất 2 giây và 3 giây, được bắt đầu cùng lúc như dưới đây. Dòng `Xong` hiện sau khoảng bao lâu?
+var a = Task.Delay(2000);
+var b = Task.Delay(3000);
+await Task.WhenAll(a, b);
+Console.WriteLine("Xong");
+* 3 giây
+- 5 giây
+- 2 giây
+- Hiện ngay lập tức
+WHY: Cả hai chạy cùng lúc nên chỉ phải chờ việc lâu nhất. Nếu `await` từng việc rồi mới bắt đầu việc sau thì mới mất 5 giây.
+--- t16a.3 | loi 1
+HOI: Dòng 1 thiếu gì?
+int x = Lay();
+Console.WriteLine(x);
+
+static async Task<int> Lay()
+{
+    await Task.Delay(10);
+    return 7;
+}
+* Thiếu await trước Lay()
+- Thiếu async trước int
+- Phải viết Lay().Return
+- Lay phải trả về int thay cho Task<int>
+WHY: Không có `await` thì bạn chỉ nhận được phiếu hẹn `Task<int>`, chưa phải con số. Viết đúng: `int x = await Lay();`.
+--- t16a.4
+Console.Write("1");
+Task t = Lam();
+Console.Write("2");
+await t;
+Console.Write("3");
+
+static async Task Lam()
+{
+    Console.Write("A");
+    await Task.Delay(50);
+    Console.Write("B");
+}
+* 1A2B3
+- 12AB3
+- 1AB23
+- 1A23B
+WHY: Gọi `Lam()` thì nó chạy ngay tới `await` đầu tiên, in A, rồi trả quyền về và in 2. `await t` chờ nó in xong B rồi mới in 3.
+--- t16b.1
+var c = new Cua();
+c.Mo += () => Console.Write("Den ");
+c.Mo += () => Console.Write("Chuong ");
+c.MoCua();
+
+class Cua
+{
+    public event Action? Mo;
+    public void MoCua()
+    {
+        Console.Write("Cua ");
+        Mo?.Invoke();
+    }
+}
+* Cua Den Chuong
+- Cua Chuong
+- Den Chuong Cua
+- Cua Den
+WHY: `+=` thêm người nghe chứ không thay người cũ, nên cả hai cùng được gọi theo thứ tự đăng ký. Chữ Cua in trước khi phát sự kiện.
+--- t16b.2
+var c = new Cua();
+Action den = () => Console.Write("Den ");
+c.Mo += den;
+c.MoCua();
+c.Mo -= den;
+c.MoCua();
+
+class Cua
+{
+    public event Action? Mo;
+    public void MoCua()
+    {
+        Console.Write("Cua ");
+        Mo?.Invoke();
+    }
+}
+* Cua Den Cua
+- Cua Den Cua Den
+- Cua Cua
+- Cua Den
+WHY: Lần mở đầu có đèn nghe. Sau `-=` không còn ai nghe, nhưng cửa vẫn mở bình thường nên vẫn in Cua.
+--- t16b.3 | ly
+HOI: Trong `Mo?.Invoke();`, dấu `?` để làm gì?
+* Không ai đăng ký thì bỏ qua, chương trình không sập
+- Hỏi người dùng trước khi phát sự kiện
+- Chỉ gọi người đăng ký đầu tiên
+- Chạy sự kiện ở chế độ chờ (async)
+WHY: Chưa có ai `+=` thì `Mo` là null. Gọi `Mo.Invoke()` lúc đó sẽ báo NullReferenceException, `?.` giúp tránh việc này.
+--- t16b.4 | loi 2
+HOI: Vì sao dòng 2 bị báo lỗi?
+var c = new Cua();
+c.Mo();
+
+class Cua
+{
+    public event Action? Mo;
+    public void MoCua() => Mo?.Invoke();
+}
+* Chỉ code bên trong class Cua mới được phát event Mo
+- Chưa có ai đăng ký nên không gọi được
+- event phải là private
+- Phải viết c.Mo += ();
+WHY: Từ bên ngoài chỉ được `+=` hoặc `-=`. Muốn phát sự kiện thì gọi hàm của class, ở đây là `c.MoCua()`.
+--- t16c.1
+var sach = new List<Sach>
+{
+    new Sach("Toan", true), new Sach("Van", false), new Sach("Su", false)
+};
+var con = sach.Where(s => !s.DaMuon).Select(s => s.Ten).OrderBy(t => t);
+Console.WriteLine(string.Join(", ", con));
+
+record Sach(string Ten, bool DaMuon);
+* Su, Van
+- Van, Su
+- Toan
+- Su, Toan, Van
+WHY: `!s.DaMuon` giữ lại sách **chưa** mượn là Van và Su. `Select` lấy tên, `OrderBy` xếp theo chữ cái nên Su đứng trước.
+--- t16c.2 | ly
+HOI: Chương trình thư viện nạp dữ liệu bằng `File.ReadAllLines("sach.txt")` ngay dòng đầu. Trên máy mới thì lần chạy đầu tiên bị sập. Sửa thế nào?
+* Hỏi File.Exists trước, chưa có file thì dùng danh sách rỗng
+- Đổi ReadAllLines thành ReadAllText
+- Đổi tên file thành sach.json
+- Gọi ReadAllLines hai lần liên tiếp
+WHY: Lần đầu chưa có gì được lưu nên file chưa tồn tại. Đổi lệnh đọc hay đổi tên file thì vẫn không có file để đọc.
+--- t16c.3
+HOI: Người dùng gõ `1`, rồi `9`, rồi `0`. Chương trình in ra gì?
+IN: 1 | 9 | 0
+while (true)
+{
+    string chon = Console.ReadLine() ?? "";
+    if (chon == "0") break;
+    switch (chon)
+    {
+        case "1": Console.Write("Xem "); break;
+        default: Console.Write("Sai "); break;
+    }
+}
+Console.Write("Tam biet");
+* Xem Sai Tam biet
+- Xem Tam biet
+- Xem Sai Sai Tam biet
+- Xem
+WHY: `break` trong `switch` chỉ thoát `switch`, vòng `while` vẫn chạy tiếp. Chỉ `break` ở dòng `if` mới thoát vòng lặp khi gõ 0.
+--- t16c.4 | ly
+HOI: Làm một chương trình lớn, cách nào giúp tìm lỗi dễ nhất?
+* Làm từng chức năng nhỏ, chạy thử xong mới làm tiếp
+- Viết hết mọi chức năng rồi chạy một lần cho nhanh
+- Viết tất cả trong một hàm để dễ nhìn
+- Bọc try catch quanh cả chương trình để không thấy lỗi
+WHY: Vừa thêm một phần nhỏ mà hỏng thì biết ngay lỗi nằm ở phần vừa thêm. Bọc `try` khắp nơi chỉ giấu lỗi đi.

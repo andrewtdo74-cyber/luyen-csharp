@@ -1,0 +1,647 @@
+--- t9a.1
+Console.WriteLine(F(2) + F(3));
+
+static int F(int x)
+{
+    return x * x + 1;
+}
+* 15
+- 26
+- 13
+- 14
+WHY: `F(2)` trả về 5, `F(3)` trả về 10, cộng lại là 15. Hai lần gọi độc lập với nhau.
+--- t9a.2 | loi 1
+HOI: Vì sao dòng 1 bị báo lỗi?
+int k = InSo(5);
+
+static void InSo(int x)
+{
+    Console.WriteLine(x);
+}
+* InSo là hàm void, không trả về gì để cất vào k
+- Hàm phải viết phía trên chỗ gọi
+- Thiếu chữ static ở dòng 1
+- Tham số phải đặt tên là k
+WHY: `void` nghĩa là chỉ làm việc, không đưa kết quả ra. Hàm viết dưới chỗ gọi vẫn chạy bình thường.
+--- t9a.3
+Console.WriteLine(Gia(5) + " " + Gia(5, ship: 0));
+
+static int Gia(int gia, int soLuong = 2, int ship = 10)
+{
+    return gia * soLuong + ship;
+}
+* 20 10
+- 15 5
+- 20 20
+- 10 0
+WHY: `Gia(5)` dùng cả hai giá trị mặc định: 5 x 2 + 10 = 20. Lần sau chỉ đổi `ship` thành 0, `soLuong` vẫn là 2.
+--- t9a.4
+int[] a = { 3, 8, 4 };
+Console.WriteLine(Tim(a));
+
+static int Tim(int[] a)
+{
+    foreach (int x in a)
+        if (x % 2 == 0) return x;
+    return -1;
+}
+* 8
+- 4
+- -1
+- 12
+WHY: Gặp `return` là hàm kết thúc ngay. Số chẵn đầu tiên là 8 nên trả về 8, số 4 không được xét tới.
+--- t9a.5 | loi
+HOI: Vì sao hàm này bị báo lỗi?
+Console.WriteLine(Loai(5));
+
+static string Loai(int x)
+{
+    if (x > 0) return "Duong";
+}
+* Khi x không lớn hơn 0 thì hàm không trả về gì
+- Hàm string không được có if
+- Phải đặt return ở dòng đầu tiên
+- Thiếu dấu ; sau ngoặc nhọn
+WHY: Hàm có kiểu trả về thì **mọi nhánh** đều phải `return`. Thêm `return "Khong duong";` ở cuối hàm là được.
+--- t9a.6
+Console.WriteLine(Hai() + Hai());
+
+static int Hai()
+{
+    Console.Write("x");
+    return 2;
+}
+* xx4
+- 4xx
+- x4
+- x2x2
+WHY: Máy phải gọi xong cả hai hàm mới có tổng để in. Mỗi lần gọi in một chữ x, sau đó `WriteLine` mới in 4.
+--- t9b.1
+int a = 1, b = 2;
+Doi(ref a, ref b);
+Console.WriteLine($"{a} {b}");
+
+static void Doi(ref int x, ref int y)
+{
+    int tam = x;
+    x = y;
+    y = tam;
+}
+* 2 1
+- 1 2
+- 2 2
+- 1 1
+WHY: Nhờ `ref`, x và y chính là biến a và b ở ngoài, nên đổi chỗ trong hàm là đổi thật.
+--- t9b.2
+int a = 1, b = 1;
+Tang(ref a, b);
+Console.WriteLine($"{a} {b}");
+
+static void Tang(ref int x, int y)
+{
+    x++;
+    y++;
+}
+* 2 1
+- 2 2
+- 1 1
+- 1 2
+WHY: a được đưa bằng `ref` nên bị đổi thật. b được đưa bình thường, hàm chỉ tăng bản sao, b ở ngoài vẫn là 1.
+--- t9b.3
+Console.WriteLine(S(4));
+
+static int S(int n)
+{
+    if (n == 0) return 0;
+    return n + S(n - 1);
+}
+* 10
+- 4
+- 24
+- 0
+WHY: Hàm gọi lại chính nó với số nhỏ dần: 4 + 3 + 2 + 1 + 0 = 10. Khi n bằng 0 thì dừng.
+--- t9b.4 | ly
+HOI: Gọi `F(3)` thì chuyện gì xảy ra?
+Console.WriteLine(F(3));
+
+static int F(int n)
+{
+    return n * F(n - 1);
+}
+* Hàm gọi chính nó mãi rồi chương trình sập (tràn ngăn xếp)
+- In 6
+- In 0
+- Rider báo lỗi vì hàm không được gọi chính nó
+WHY: Thiếu điều kiện dừng, ví dụ `if (n <= 1) return 1;`. n cứ giảm mãi, máy hết chỗ nhớ các lời gọi và báo StackOverflow.
+--- t9b.5
+int kq = Chia(17, 5, out int du);
+Console.WriteLine($"{kq} {du}");
+
+static int Chia(int a, int b, out int du)
+{
+    du = a % b;
+    return a / b;
+}
+* 3 2
+- 2 3
+- 3 0
+- 3.4 2
+WHY: Hàm trả về hai kết quả: `return` đưa ra phần nguyên 3, còn `out` đưa ra phần dư 2.
+--- t9b.6 | loi 2
+HOI: Dòng 2 thiếu gì?
+int n = 5;
+GapDoi(n);
+Console.WriteLine(n);
+
+static void GapDoi(ref int x)
+{
+    x *= 2;
+}
+* Phải viết GapDoi(ref n);
+- Phải viết n = GapDoi(n);
+- Phải viết GapDoi(int n);
+- Phải viết GapDoi(out n);
+WHY: Hàm khai báo `ref` thì chỗ gọi cũng phải ghi `ref`. Như vậy người đọc biết ngay biến có thể bị đổi.
+--- t10a.1
+var so = new List<int> { 1, 2, 3 };
+so.Add(4);
+so.Insert(1, 9);
+so.RemoveAt(0);
+Console.WriteLine(string.Join(" ", so));
+* 9 2 3 4
+- 1 9 3 4
+- 9 1 2 3 4
+- 2 3 4 9
+WHY: Thêm 4 vào cuối, chèn 9 vào vị trí 1 thành 1 9 2 3 4. `RemoveAt(0)` xóa phần tử đầu tiên là 1.
+--- t10a.2
+var so = new List<int> { 2, 5, 2 };
+so.Remove(2);
+Console.WriteLine(string.Join(" ", so));
+* 5 2
+- 5
+- 2 5
+- 2 2
+WHY: `Remove(2)` xóa theo **giá trị** và chỉ xóa số 2 **đầu tiên** gặp được. Muốn xóa theo vị trí thì dùng `RemoveAt`.
+--- t10a.3 | sap InvalidOperationException
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+var so = new List<int> { 1, 2, 3, 4 };
+foreach (int x in so)
+    if (x == 2) so.Remove(x);
+Console.WriteLine(so.Count);
+* Dừng vì lỗi, không được xóa phần tử khi đang foreach
+- In 3
+- In 4
+- Rider báo lỗi nên không chạy được
+WHY: `foreach` không cho danh sách thay đổi khi đang duyệt. Dùng `for` chạy ngược từ cuối, hoặc `RemoveAll` để xóa.
+--- t10a.4 | loi 2
+HOI: Sửa dòng 2 thế nào cho đúng?
+var ten = new List<string> { "An", "Binh" };
+Console.WriteLine(ten.Length);
+* ten.Count
+- ten.Length()
+- ten.Size
+- ten.Count[]
+WHY: Mảng và chuỗi dùng `Length`, còn `List` dùng `Count`. Cả hai đều không có dấu ngoặc tròn.
+--- t10a.5
+var ds = new List<string>();
+ds.Add("A");
+ds.Add("B");
+ds[0] = "C";
+Console.WriteLine($"{ds.Count} {ds[0]} {ds[1]}");
+* 2 C B
+- 3 C A
+- 2 A B
+- 2 C A
+WHY: `ds[0] = "C"` **thay** phần tử đang có ở vị trí 0, không thêm phần tử mới. Vì vậy vẫn là 2 phần tử, A bị thay bằng C.
+--- t10a.6
+var so = new List<int> { 30, 10, 20 };
+so.Sort();
+Console.WriteLine(so.IndexOf(30) + " " + so[0]);
+* 2 10
+- 0 30
+- 3 10
+- 0 10
+WHY: Sau `Sort()` danh sách là 10 20 30. Số 30 nằm ở vị trí 2 (đếm từ 0), phần tử đầu là 10.
+--- t10b.1
+var q = new Queue<int>();
+var s = new Stack<int>();
+for (int i = 1; i <= 3; i++)
+{
+    q.Enqueue(i);
+    s.Push(i);
+}
+Console.WriteLine($"{q.Dequeue()} {s.Pop()}");
+* 1 3
+- 3 1
+- 1 1
+- 3 3
+WHY: Queue giống xếp hàng: vào trước ra trước, nên ra 1. Stack giống chồng đĩa: vào sau ra trước, nên ra 3.
+--- t10b.2 | sap KeyNotFoundException
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+var kho = new Dictionary<string, int> { ["tao"] = 5 };
+Console.WriteLine(kho["le"]);
+* Dừng vì lỗi, trong kho không có khóa le
+- In 0
+- In 5
+- In một dòng trống
+WHY: Đọc khóa không tồn tại thì chương trình dừng với lỗi KeyNotFoundException. Hãy hỏi trước bằng `ContainsKey` hoặc dùng `TryGetValue`.
+--- t10b.3
+var dem = new Dictionary<char, int>();
+foreach (char c in "hello")
+{
+    if (dem.ContainsKey(c)) dem[c]++;
+    else dem[c] = 1;
+}
+Console.WriteLine(dem.Count + " " + dem['l']);
+* 4 2
+- 5 2
+- 5 1
+- 4 1
+WHY: Mỗi chữ là một khóa, chữ l xuất hiện 2 lần nhưng chỉ có một khóa. Vậy có 4 khóa h, e, l, o và `dem['l']` là 2.
+--- t10b.4
+var s = new HashSet<int> { 3, 3, 5, 7, 5 };
+bool them = s.Add(7);
+Console.WriteLine($"{s.Count} {them}");
+* 3 False
+- 5 False
+- 6 True
+- 4 True
+WHY: HashSet không giữ giá trị trùng nên chỉ có 3, 5, 7. `Add(7)` trả về False vì 7 đã có, và số phần tử không đổi.
+--- t10b.5 | ly
+HOI: Bạn cần tra **số điện thoại theo tên** thật nhanh. Nên dùng gì?
+* Dictionary<string, string>
+- HashSet<string>
+- Queue<string>
+- Stack<string>
+WHY: Dictionary lưu từng cặp khóa và giá trị, đưa tên vào là ra ngay số. Ba loại kia chỉ giữ các giá trị đơn lẻ.
+--- t10b.6
+var s = new Stack<string>();
+s.Push("A");
+s.Push("B");
+s.Push("C");
+s.Pop();
+Console.WriteLine($"{s.Peek()} {s.Count}");
+* B 2
+- C 2
+- A 2
+- B 1
+WHY: `Pop()` lấy C ra khỏi chồng. `Peek()` chỉ **xem** phần tử trên cùng là B chứ không lấy ra, nên vẫn còn 2.
+--- t11a.1
+var a = new Dem();
+var b = new Dem();
+a.Tang();
+a.Tang();
+b.Tang();
+Console.WriteLine($"{a.Lay()} {b.Lay()}");
+
+class Dem
+{
+    private int n;
+    public void Tang() { n++; }
+    public int Lay() { return n; }
+}
+* 2 1
+- 3 3
+- 2 2
+- 0 0
+WHY: Mỗi object tạo bằng `new` có biến n riêng. a được tăng 2 lần, b được tăng 1 lần.
+--- t11a.2
+var p = new Nguoi("An");
+Console.WriteLine(p.ten);
+
+class Nguoi
+{
+    public string ten = "?";
+    public Nguoi(string ten) { ten = ten; }
+}
+* ?
+- An
+- ten
+- Một dòng trống
+WHY: Trong constructor, cả hai chữ `ten` đều là **tham số**, nên nó tự gán cho chính nó. Phải viết `this.ten = ten;` thì field mới nhận giá trị.
+--- t11a.3 | loi 2
+HOI: Vì sao dòng 2 bị báo lỗi?
+var v = new Vi();
+v.tien = 100;
+
+class Vi
+{
+    private int tien;
+    public void Nap(int x) { tien += x; }
+}
+* tien là private, bên ngoài class không dùng được
+- Chưa gọi Nap nên tien chưa tồn tại
+- Phải viết Vi.tien = 100;
+- 100 phải là kiểu double
+WHY: `private` nghĩa là chỉ code bên trong class `Vi` mới thấy. Bên ngoài phải đi qua cửa công khai, ở đây là `v.Nap(100)`.
+--- t11a.4 | loi 1
+HOI: Vì sao dòng 1 bị báo lỗi?
+var c = new Cho();
+Console.WriteLine(c.ten);
+
+class Cho
+{
+    public string ten;
+    public Cho(string ten) { this.ten = ten; }
+}
+* Constructor cần một tên, phải viết new Cho("Ki")
+- Phải viết Cho c = Cho();
+- Class phải viết phía trên chỗ dùng
+- Field ten phải là private
+WHY: Khi đã viết constructor có tham số thì lúc `new` bắt buộc phải đưa đủ. Class nằm cuối file là đúng chỗ.
+--- t11a.5 | sap NullReferenceException
+HOI: Chạy đoạn code này thì chuyện gì xảy ra?
+Nguoi p = null;
+p.Chao();
+
+class Nguoi
+{
+    public void Chao() { Console.WriteLine("Xin chao"); }
+}
+* Dừng vì lỗi, p chưa trỏ tới object nào
+- In Xin chao
+- Không in gì rồi kết thúc bình thường
+- In null
+WHY: `null` nghĩa là chưa có object. Gọi hành động của "không có gì" thì chương trình dừng với NullReferenceException. Cần `p = new Nguoi();` trước.
+--- t11a.6 | ly
+HOI: Câu nào nói đúng về class và object?
+* Class là bản thiết kế, object được tạo ra từ class bằng new
+- Object là bản thiết kế, class được tạo ra từ object
+- Mỗi class chỉ tạo được một object
+- Class và object là hai cách gọi của cùng một thứ
+WHY: Từ một bản thiết kế có thể làm ra bao nhiêu sản phẩm cũng được, và mỗi object giữ dữ liệu riêng của nó.
+--- t11b.1
+var a = new The();
+var b = new The();
+var c = new The();
+Console.WriteLine($"{a.So} {c.So} {The.Tong}");
+
+class The
+{
+    public static int Tong = 0;
+    public int So;
+    public The() { Tong++; So = Tong; }
+}
+* 1 3 3
+- 3 3 3
+- 1 1 3
+- 0 2 3
+WHY: `Tong` là static nên cả class dùng chung một biến, mỗi lần `new` tăng 1. `So` là của riêng từng object, giữ giá trị lúc object đó được tạo.
+--- t11b.2 | loi 2
+HOI: Sửa phần trong ngoặc ở dòng 2 thế nào cho đúng?
+var a = new The();
+Console.WriteLine(a.Tong);
+
+class The
+{
+    public static int Tong = 5;
+}
+* The.Tong
+- a.The.Tong
+- a.Tong()
+- new Tong()
+WHY: Thành phần `static` thuộc về class, nên gọi qua **tên class**, không qua object.
+--- t11b.3
+var h = new HocSinh();
+h.Diem = 5;
+h.Diem = -3;
+Console.WriteLine(h.Diem);
+
+class HocSinh
+{
+    private int diem;
+    public int Diem
+    {
+        get => diem;
+        set { if (value >= 0) diem = value; }
+    }
+}
+* 5
+- -3
+- 0
+- Dừng vì lỗi
+WHY: `set` chỉ ghi khi giá trị từ 0 trở lên. -3 bị bỏ qua nên điểm vẫn là 5. Class này không ném lỗi, nó chỉ lặng lẽ không nhận.
+--- t11b.4
+var h = new Hinh { Rong = 2, Cao = 3 };
+h.Rong = 5;
+Console.WriteLine(h.DienTich);
+
+class Hinh
+{
+    public int Rong { get; set; }
+    public int Cao { get; set; }
+    public int DienTich => Rong * Cao;
+}
+* 15
+- 6
+- 0
+- 25
+WHY: `DienTich` không được cất sẵn, mỗi lần đọc nó mới tính lại. Lúc in thì Rong đã là 5 nên ra 5 x 3 = 15.
+--- t11b.5 | ly
+HOI: Vì sao nên để field `private` rồi cho dùng qua property?
+* Để kiểm tra giá trị trước khi cho ghi vào
+- Để chương trình chạy nhanh hơn
+- Vì C# không cho phép field public
+- Để object chiếm ít bộ nhớ hơn
+WHY: Property là cửa ra vào có người gác: `set` có thể từ chối giá sai, ví dụ giá tiền âm. Field `public` thì ai cũng ghi được mọi giá trị.
+--- t11b.6 | loi 2
+HOI: Vì sao dòng 2 bị báo lỗi?
+var v = new Vi();
+v.Tien = 50;
+
+class Vi
+{
+    public int Tien { get; private set; }
+    public void Nap(int x) { Tien += x; }
+}
+* Bên ngoài chỉ được đọc Tien, không được ghi
+- Tien là private nên không đọc được luôn
+- Phải gọi v.Tien(50);
+- Chưa gán giá trị đầu cho Tien
+WHY: `private set` cho mọi người đọc nhưng chỉ code trong class được ghi. Muốn thêm tiền thì gọi `v.Nap(50)`.
+--- t12a.1
+new B().GioiThieu();
+
+class A
+{
+    public virtual string Ten() => "A";
+    public void GioiThieu() => Console.WriteLine("Toi la " + Ten());
+}
+class B : A
+{
+    public override string Ten() => "B";
+}
+* Toi la B
+- Toi la A
+- Toi la A / Toi la B
+- Toi la
+WHY: `GioiThieu` viết ở cha nhưng object thật là B. Khi gọi `Ten()`, máy dùng bản `override` của B.
+--- t12a.2
+A x = new B();
+Console.WriteLine(x.Ten());
+
+class A
+{
+    public string Ten() => "A";
+}
+class B : A
+{
+    public string Ten() => "B";
+}
+* A
+- B
+- AB
+- Dừng vì lỗi
+WHY: Cha không có `virtual`, con không có `override`, nên đây là hai hàm riêng chỉ trùng tên. Biến kiểu A thì gọi bản của A.
+--- t12a.3 | loi 2
+HOI: Vì sao dòng 2 bị báo lỗi?
+DongVat d = new Cho();
+d.NhatBong();
+
+class DongVat { }
+class Cho : DongVat
+{
+    public void NhatBong() => Console.WriteLine("Nhat bong");
+}
+* Biến kiểu DongVat chỉ thấy những gì DongVat có
+- Không được cất Cho vào biến DongVat
+- NhatBong phải là override
+- Class Cho thiếu constructor
+WHY: Object đúng là một con chó, nhưng máy xét theo **kiểu của biến**. Khai báo `Cho d = new Cho();` thì gọi được.
+--- t12a.4 | loi
+HOI: Class `Cho` thiếu gì?
+var c = new Cho("Ki");
+
+class DongVat
+{
+    public string Ten { get; }
+    public DongVat(string ten) { Ten = ten; }
+}
+class Cho : DongVat
+{
+    public Cho(string ten) { }
+}
+* : base(ten) sau constructor của Cho
+- Chữ override trước constructor của Cho
+- Property Ten viết lại trong Cho
+- Chữ virtual trước class DongVat
+WHY: Constructor của cha cần một tên. Class con phải chuyển tên đó lên bằng `public Cho(string ten) : base(ten) { }`.
+--- t12a.5
+Console.WriteLine(new Con().Chao());
+
+class Cha
+{
+    public virtual string Chao() => "Xin chao";
+}
+class Con : Cha
+{
+    public override string Chao() => base.Chao() + "!";
+}
+* Xin chao!
+- !
+- Xin chao
+- Xin chao!!
+WHY: `base.Chao()` gọi bản của cha, được `Xin chao`, rồi con nối thêm dấu chấm than.
+--- t12a.6 | loi 2
+HOI: Vì sao dòng 2 bị báo lỗi?
+var c = new Cho();
+c.tuoi = 3;
+
+class DongVat
+{
+    protected int tuoi;
+}
+class Cho : DongVat
+{
+    public void SinhNhat() { tuoi++; }
+}
+* tuoi là protected, chỉ dùng được trong class cha và class con
+- Class con không được thừa hưởng tuoi
+- Phải viết c.base.tuoi = 3;
+- tuoi phải là static
+WHY: `protected` cho class con dùng, nên `tuoi++` bên trong `Cho` vẫn đúng. Code bên ngoài thì không thấy.
+--- t12b.1 | loi 1
+HOI: Vì sao dòng 1 bị báo lỗi?
+var h = new Hinh();
+
+abstract class Hinh
+{
+    public abstract double DienTich();
+}
+* Hinh là abstract, không tạo object trực tiếp được
+- DienTich thiếu thân hàm nên bị báo lỗi
+- Thiếu constructor trong Hinh
+- Phải viết new Hinh.DienTich();
+WHY: Class `abstract` là khuôn chưa hoàn chỉnh. Phải viết class con hoàn thiện `DienTich()` rồi `new` class con. Hàm abstract không có thân là đúng.
+--- t12b.2 | loi
+HOI: Class `HoaDon` bị báo lỗi vì sao?
+class HoaDon : IInDuoc
+{
+    public int Tong = 0;
+}
+interface IInDuoc
+{
+    void In();
+}
+* Đã nhận IInDuoc thì phải viết hàm public void In()
+- Class không được có field khi dùng interface
+- Interface phải viết phía trên class
+- Phải thêm chữ override trước HoaDon
+WHY: Interface là bản hợp đồng. Class ghi `: IInDuoc` tức là hứa có hàm `In()`, thiếu là máy báo lỗi ngay.
+--- t12b.3
+var ds = new List<ITinhTien> { new Ve(), new Nuoc { SoChai = 3 } };
+int tong = 0;
+foreach (ITinhTien x in ds) tong += x.Tien();
+Console.WriteLine(tong);
+
+interface ITinhTien { int Tien(); }
+class Ve : ITinhTien
+{
+    public int Tien() => 100;
+}
+class Nuoc : ITinhTien
+{
+    public int SoChai { get; set; }
+    public int Tien() => SoChai * 10;
+}
+* 130
+- 110
+- 200
+- 100
+WHY: Hai class khác nhau nhưng đều có `Tien()`, nên để chung một danh sách được. Mỗi object tính theo cách của mình: 100 + 30.
+--- t12b.4 | ly
+HOI: Xe đạp và con vịt đều **di chuyển** được nhưng không cùng họ. Nên mô tả khả năng đó bằng gì?
+* Interface, ví dụ IDiChuyen
+- Class cha chung tên là XeVit
+- Biến static dùng chung
+- Cho class Vit kế thừa class XeDap
+WHY: Interface mô tả **khả năng làm được gì**, không đòi hai bên cùng loại. Kế thừa chỉ hợp khi nói được "con là một loại cha".
+--- t12b.5
+Hinh[] ds = { new Vuong(), new ChuNhat() };
+foreach (Hinh h in ds) h.In();
+
+abstract class Hinh
+{
+    public abstract int DienTich();
+    public void In() => Console.WriteLine(GetType().Name + ": " + DienTich());
+}
+class Vuong : Hinh
+{
+    public override int DienTich() => 9;
+}
+class ChuNhat : Hinh
+{
+    public override int DienTich() => 8;
+}
+* Vuong: 9 / ChuNhat: 8
+- Hinh: 9 / Hinh: 8
+- Hinh: 0 / Hinh: 0
+- Vuong: 9 / Vuong: 8
+WHY: `In()` viết một lần ở cha. `GetType().Name` cho tên class thật của object, còn `DienTich()` gọi bản của từng class con.
+--- t12b.6 | ly
+HOI: Một class trong C# có thể kế thừa hoặc nhận bao nhiêu?
+* Một class cha và nhiều interface
+- Nhiều class cha và một interface
+- Nhiều class cha và nhiều interface
+- Một class cha hoặc một interface, không được cả hai
+WHY: C# chỉ cho một class cha, còn interface thì bao nhiêu cũng được, ví dụ `class Cho : DongVat, IChay, ISua`.
