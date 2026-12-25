@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Bien dich va chay moi doan code trong tools/bai_giang_unity/on_uNN.md (tab On C#) bang .NET 8.
 
-- Khoi ```csharp thuong: phai bien dich duoc. Neu sau no (truoc khoi csharp ke tiep, trong cung mot muc) co khoi ```text thi ket qua chay phai trung.
+- Khoi ```csharp thuong: phai bien dich duoc. Neu sau no (truoc khoi csharp ke tiep, trong cung mot muc) co khoi ```text thi ket qua chay phai trung
+  (tru de bai LAM: code trong de la phan cho san).
 - Khoi co 'using UnityEngine': chi bien dich, voi thu vien UnityEngine (goi NuGet UnityEngine.Modules).
 - Cau hoi co code: hoi 'in ra' thi dap an dung phai trung ket qua chay (nhieu dong noi bang ' / '); hoi 'báo lỗi' thi code phai khong bien dich duoc.
 Chay: python3 tools/verify_on.py [u03 ...]     (can dotnet 8, mang toi nuget.org)
@@ -20,7 +21,7 @@ def viec(uid, o):
         ks = KHOI.findall(src)
         for i, (loai, code) in enumerate(ks):
             if loai == "csharp":
-                yield f"{uid} {ten} #{i + 1}", code, ks[i + 1][1].strip() if ks[i + 1:] and ks[i + 1][0] == "text" else None, False
+                yield f"{uid} {ten} #{i + 1}", code, ks[i + 1][1].strip() if ks[i + 1:] and ks[i + 1][0] == "text" and ten != "LAM" else None, False
     for i, h in enumerate(o["hoi"]):
         ks = KHOI.findall(h["md"])
         if ks:

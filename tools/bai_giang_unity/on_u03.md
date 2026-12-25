@@ -1,5 +1,5 @@
 PHUT: 15
-TOINAY: Theo tên trong lịch, tối nay học C# cơ bản trong Unity. Bạn ôn bốn thứ gần như script nào cũng có: biến, if, vòng lặp và phương thức. Chỉ cần đọc hiểu, chưa cần thuộc.
+TOINAY: Bạn ôn bốn thứ gần như script nào cũng có: biến, if, vòng lặp và phương thức. Chỉ cần đọc hiểu, chưa cần thuộc.
 
 === Y Biến: chỗ để game nhớ một con số
 **Biến** là một chiếc hộp có dán tên, bên trong cất một giá trị. Máu của player là một biến, số đạn cũng vậy.

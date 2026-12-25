@@ -1109,7 +1109,7 @@ const uTask = (uid, x, i) => `<div class="ustep${S.lt[uid]?.done?.[x.id] ? ' don
 /* Tab On C#: on nhanh dung phan C# sap dung trong buoi (l.onc tu tools/bai_giang_unity/on_uNN.md). Cau tra loi trac nghiem chi nho tam trong UL.q. */
 function uOnC(uid, c) {
   const q = UL.q[uid] ||= {}, dung = c.hoi.filter((h, i) => q[i]?.includes(h.dung)).length;
-  return `<div class="notice"><b>Khoảng ${c.phut} phút.</b> ${inline(c.toinay)}</div>
+  return `<div class="notice"><b>Khoảng ${c.phut} phút.</b> ${inline(c.toinay)} <span class="muted">Soạn theo tên buổi trong lịch, chưa dựa trên tài liệu của thầy.</span></div>
     ${c.y.map((y, i) => `<section class="usec"><h2 id="u-on${i}">${i + 1}. ${inline(y.ten)}</h2><div class="md">${md(y.md)}</div></section>`).join('')}
     <section class="usec"><h2 id="u-onhoi">Kiểm tra nhanh</h2><p class="muted" aria-live="polite">${dung ? `Đúng ${dung}/${c.hoi.length} câu.` : 'Bấm vào đáp án bạn chọn. Sai thì chọn lại, không tính điểm.'}</p>${c.hoi.map((h, i) => { const ch = q[i] || [], ok = ch.includes(h.dung);
       return `<div class="ustep${ok ? ' done' : ''}"><div class="md"><b>Câu ${i + 1}.</b> ${md(h.md)}</div><div class="opts">${h.chon.map((t, j) => `<button type="button" class="opt ${ch.includes(j) ? (j === h.dung ? 'right' : 'wrong') : ''}" data-uhoi="${i}:${j}" ${ok || ch.includes(j) ? 'disabled' : ''}>${inline(t)}</button>`).join('')}</div>${ok ? `<div class="md">${md(h.vi_sao)}</div>` : ch.length ? '<p class="muted" style="margin:10px 0 0">Chưa đúng, thử đáp án khác.</p>' : ''}</div>`; }).join('')}</section>
