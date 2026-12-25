@@ -264,46 +264,470 @@
    "t5a",
    "t6a",
    "t9a"
-  ]
+  ],
+  "onc": {
+   "phut": 15,
+   "toinay": "Bạn ôn bốn thứ gần như script nào cũng có: biến, if, vòng lặp và phương thức. Chỉ cần đọc hiểu, chưa cần thuộc.",
+   "y": [
+    {
+     "ten": "Biến: chỗ để game nhớ một con số",
+     "md": "**Biến** là một chiếc hộp có dán tên, bên trong cất một giá trị. Máu của player là một biến, số đạn cũng vậy.\n\n```csharp\nint mauPlayer = 100;\nConsole.WriteLine(mauPlayer);\n\nmauPlayer = mauPlayer - 10;\nConsole.WriteLine(mauPlayer);\n```\nKết quả chạy:\n```text\n100\n90\n```\n\n- `int mauPlayer = 100;` tạo chiếc hộp tên `mauPlayer` và cất số 100 vào. `int` là kiểu số nguyên.\n- `mauPlayer = mauPlayer - 10;` đọc **từ phải sang trái**: lấy số đang có, trừ 10, rồi cất kết quả vào lại hộp. Viết gọn là `mauPlayer -= 10;`.\n- Chữ `int` chỉ ghi một lần, lúc tạo hộp.\n\nBốn kiểu bạn sẽ gặp nhiều nhất trong game:\n\n| Kiểu | Chứa gì | Ví dụ trong game của bạn |\n|---|---|---|\n| `int` | số nguyên | `int dan = 12;` |\n| `float` | số có phần lẻ, **thêm chữ f ở cuối** | `float tocDo = 3.5f;` |\n| `bool` | đúng hoặc sai | `bool conSong = true;` |\n| `string` | chữ | `string ten = \"Walker\";` |\n\n:::key In giá trị kèm chữ\nThêm `$` trước dấu nháy, rồi đặt tên biến trong ngoặc nhọn: `$\"Mau: {mauPlayer}\"` in ra `Mau: 90`.\n:::"
+    },
+    {
+     "ten": "if: chỉ làm khi điều kiện đúng",
+     "md": "Walker có 60 máu. Hết máu thì chết, còn máu thì đi tiếp:\n\n```csharp\nint mauWalker = 60;\nmauWalker -= 20;\n\nif (mauWalker <= 0)\n{\n    Console.WriteLine(\"Walker chet\");\n}\nelse\n{\n    Console.WriteLine($\"Walker con {mauWalker} mau\");\n}\n```\nKết quả chạy:\n```text\nWalker con 40 mau\n```\n\nTrong ngoặc tròn là một câu hỏi chỉ trả lời được **đúng** hoặc **sai**. Đúng thì chạy khối thứ nhất, sai thì chạy khối `else`. Không bao giờ chạy cả hai.\n\n| Viết | Nghĩa là |\n|---|---|\n| `a == b` | a bằng b (**hai** dấu bằng) |\n| `a != b` | a khác b |\n| `a <= 0` | a nhỏ hơn hoặc bằng 0 |\n| `a > 0 && b > 0` | cả hai điều kiện cùng đúng |\n\n:::reveal Đoán thử: vì sao viết `<= 0` mà không viết `== 0`?\nWalker còn 10 máu, trúng phát đạn 20 thì máu thành **-10**. Số -10 không bằng 0, nên nếu viết `== 0` thì Walker sẽ sống mãi.\n:::"
+    },
+    {
+     "ten": "Vòng lặp for: làm một việc nhiều lần",
+     "md": "Đêm 1 mở đầu bằng 3 Walker. Thay vì chép một dòng ba lần, dùng `for`:\n\n```csharp\nfor (int i = 1; i <= 3; i++)\n{\n    Console.WriteLine($\"Walker so {i} xuat hien\");\n}\n```\nKết quả chạy:\n```text\nWalker so 1 xuat hien\nWalker so 2 xuat hien\nWalker so 3 xuat hien\n```\n\nTrong ngoặc của `for` có ba phần, cách nhau bằng dấu chấm phẩy:\n1. `int i = 1` tạo biến đếm, bắt đầu từ 1.\n2. `i <= 3` là điều kiện: còn đúng thì còn lặp.\n3. `i++` tăng `i` thêm 1 sau mỗi vòng.\n\n:::warn Trong Unity, đừng dùng vòng lặp để di chuyển\nVòng `for` chạy **xong hết** trong một khung hình. Muốn vật đi dần dần thì đặt lệnh di chuyển trong `Update()`, vì Unity tự gọi `Update()` lặp lại.\n:::"
+    },
+    {
+     "ten": "Phương thức: đặt tên cho một nhóm lệnh",
+     "md": "Player có thể mất máu vì Walker, Runner hay Tank. Viết cách trừ máu **một lần**, đặt tên cho nó, rồi gọi lại:\n\n```csharp\nint mau = 100;\n\nTruMau(10);\nTruMau(30);\n\nvoid TruMau(int satThuong)\n{\n    mau -= satThuong;\n    Console.WriteLine($\"Mat {satThuong}, con {mau}\");\n}\n```\nKết quả chạy:\n```text\nMat 10, con 90\nMat 30, con 60\n```\n\n- `TruMau(10)` là **gọi**: chạy các lệnh bên trong `TruMau`, với `satThuong` bằng 10.\n- `satThuong` là **tham số**: chỗ trống để mỗi lần gọi điền một số khác nhau.\n- `void` nghĩa là làm việc xong thì thôi, không trả về kết quả.\n\nGhép các mảnh này vào một script Unity thì trông như sau:\n\n```csharp\nusing UnityEngine;\n\npublic class PlayerHealth : MonoBehaviour\n{\n    public int mau = 100;\n\n    void Start()\n    {\n        TruMau(10);\n    }\n\n    void TruMau(int satThuong)\n    {\n        mau -= satThuong;\n        Debug.Log($\"Mat {satThuong}, con {mau}\");\n    }\n}\n```\n\n| Console C# | Trong Unity |\n|---|---|\n| `Console.WriteLine(...)` | `Debug.Log(...)` |\n| Chạy từ dòng đầu tiên | Chạy từ `Start()`, rồi `Update()` mỗi khung hình |\n| Biến viết ở đầu file | Biến viết trong class, thêm `public` để hiện ra Inspector |"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint dan = 12;\ndan -= 3;\ndan -= 1;\nConsole.WriteLine(dan);\n```",
+     "chon": [
+      "`12`",
+      "`9`",
+      "`8`"
+     ],
+     "dung": 2,
+     "vi_sao": "12 trừ 3 còn 9, trừ tiếp 1 còn **8**. Mỗi dòng `-=` dùng số đang có trong hộp, không phải số ban đầu."
+    },
+    {
+     "md": "Dòng nào khai báo đúng tốc độ của Runner?",
+     "chon": [
+      "`float tocDo = 3.5;`",
+      "`float tocDo = 3.5f;`",
+      "`int tocDo = 3.5f;`"
+     ],
+     "dung": 1,
+     "vi_sao": "Kiểu `float` cần chữ **f** ở cuối số lẻ. Còn `int` chỉ chứa số nguyên nên không cất được 3.5."
+    },
+    {
+     "md": "Wall còn 5 máu. Đoạn code này in ra gì?\n```csharp\nint mauWall = 5;\nmauWall -= 20;\nif (mauWall == 0)\n{\n    Console.WriteLine(\"Wall sap\");\n}\nelse\n{\n    Console.WriteLine(\"Wall con dung\");\n}\n```",
+     "chon": [
+      "`Wall sap`",
+      "`Wall con dung`"
+     ],
+     "dung": 1,
+     "vi_sao": "Máu thành -15, mà -15 không bằng 0, nên chạy vào `else`. Đây là lỗi thật hay gặp trong game. Sửa thành `mauWall <= 0`."
+    },
+    {
+     "md": "Muốn in 5 dòng, điền gì vào chỗ trống: `for (int i = 1; ____; i++)`?",
+     "chon": [
+      "`i < 5`",
+      "`i <= 5`",
+      "`i == 5`"
+     ],
+     "dung": 1,
+     "vi_sao": "`i` chạy 1, 2, 3, 4, 5 là đủ 5 lần. Với `i < 5` thì dừng ở 4. Với `i == 5` thì vòng lặp không chạy lần nào, vì lúc đầu `i` bằng 1."
+    }
+   ],
+   "lam": {
+    "ten": "Bắn hạ một Walker",
+    "md": "Walker có 60 máu, mỗi phát pistol gây 20 sát thương. Viết phương thức `TrungDan` để trừ 20 máu và in kết quả, rồi gọi nó 3 lần. Kết quả phải ra như sau:\n```text\nWalker con 40 mau\nWalker con 20 mau\nWalker chet\n```",
+    "goi_y": [
+     "Biến `int mauWalker = 60;` đặt ở ngoài phương thức, trên cùng.",
+     "Trong `TrungDan`, trừ máu trước, rồi mới dùng `if (mauWalker <= 0)` để chọn câu cần in.",
+     "Gọi 3 lần bằng ba dòng `TrungDan();`, hoặc đặt một dòng đó trong vòng `for`."
+    ],
+    "giai": "```csharp\nint mauWalker = 60;\n\nfor (int i = 1; i <= 3; i++)\n{\n    TrungDan();\n}\n\nvoid TrungDan()\n{\n    mauWalker -= 20;\n\n    if (mauWalker <= 0)\n    {\n        Console.WriteLine(\"Walker chet\");\n    }\n    else\n    {\n        Console.WriteLine($\"Walker con {mauWalker} mau\");\n    }\n}\n```\nKết quả chạy:\n```text\nWalker con 40 mau\nWalker con 20 mau\nWalker chet\n```\nBài này có đủ cả bốn thứ vừa ôn. Việc **Player và Walker có máu** trong game của bạn cũng dùng đúng đoạn này, chỉ đổi `Console.WriteLine` thành `Debug.Log`."
+   }
+  }
  },
  "u04": {
   "on": [
    "t11a",
    "t11b",
    "t12a"
-  ]
+  ],
+  "onc": {
+   "phut": 15,
+   "toinay": "Buổi này nói về lập trình hướng đối tượng (OOP). Bạn ôn ba ý: class là bản thiết kế, object là vật làm ra từ bản thiết kế đó, và kế thừa là dùng lại một class có sẵn.",
+   "y": [
+    {
+     "ten": "Class là bản thiết kế, object là vật thật",
+     "md": "Một Walker có tên và có máu. Mười Walker thì có mười cặp như vậy. Thay vì tạo hai mươi biến rời, bạn vẽ **một bản thiết kế** rồi làm ra bao nhiêu con cũng được:\n\n```csharp\nZombie a = new Zombie();\na.ten = \"Walker\";\na.mau = 60;\n\nZombie b = new Zombie();\nb.ten = \"Tank\";\nb.mau = 400;\n\na.mau -= 20;\nConsole.WriteLine($\"{a.ten}: {a.mau}\");\nConsole.WriteLine($\"{b.ten}: {b.mau}\");\n\nclass Zombie\n{\n    public string ten = \"\";\n    public int mau;\n}\n```\nKết quả chạy:\n```text\nWalker: 40\nTank: 400\n```\n\n- `class Zombie { ... }` là bản thiết kế. Trong file console, class đặt ở **cuối file**.\n- `new Zombie()` làm ra một **object**, tức một con zombie thật.\n- `a.mau` đọc là \"máu **của** a\". Trừ máu của `a` không ảnh hưởng tới `b`.\n- `public` cho phép nơi khác nhìn thấy biến đó."
+    },
+    {
+     "ten": "Phương thức trong class: vật tự lo việc của nó",
+     "md": "Đừng để bên ngoài tự trừ máu. Hãy để zombie có sẵn hành động **nhận sát thương**, như vậy quy tắc \"hết máu thì chết\" chỉ viết một lần:\n\n```csharp\nZombie w = new Zombie();\nw.NhanSatThuong(20);\nw.NhanSatThuong(50);\n\nclass Zombie\n{\n    public int mau = 60;\n\n    public void NhanSatThuong(int luong)\n    {\n        mau -= luong;\n\n        if (mau <= 0)\n        {\n            mau = 0;\n            Console.WriteLine(\"Da chet\");\n        }\n        else\n        {\n            Console.WriteLine($\"Con {mau} mau\");\n        }\n    }\n}\n```\nKết quả chạy:\n```text\nCon 40 mau\nDa chet\n```\n\n:::key Script Unity cũng là một class\n`public class WalkerMove : MonoBehaviour` là một bản thiết kế. Mỗi lần bạn kéo script vào một vật, Unity làm ra một object riêng cho vật đó. Bạn **không** tự viết `new WalkerMove()`.\n:::"
+    },
+    {
+     "ten": "Kế thừa: dùng lại rồi chỉ sửa chỗ khác",
+     "md": "Runner và Tank đều là zombie, chỉ khác cách tấn công. Dấu hai chấm nghĩa là **kế thừa**: có sẵn mọi thứ của class cha.\n\n```csharp\nZombie z1 = new Zombie();\nZombie z2 = new Tank();\n\nz1.Danh();\nz2.Danh();\nConsole.WriteLine(z2.mau);\n\nclass Zombie\n{\n    public int mau = 60;\n\n    public virtual void Danh()\n    {\n        Console.WriteLine(\"Cao 10 mau\");\n    }\n}\n\nclass Tank : Zombie\n{\n    public Tank()\n    {\n        mau = 400;\n    }\n\n    public override void Danh()\n    {\n        Console.WriteLine(\"Dam 30 mau\");\n    }\n}\n```\nKết quả chạy:\n```text\nCao 10 mau\nDam 30 mau\n400\n```\n\n| Từ khóa | Nghĩa là |\n|---|---|\n| `: Zombie` | là một loại Zombie, có sẵn `mau` và `Danh()` |\n| `virtual` | class con **được phép** viết lại phương thức này |\n| `override` | class con **đang** viết lại phương thức đó |\n| `public Tank()` | **constructor**: chạy một lần lúc `new`, dùng để đặt giá trị ban đầu |"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nZombie a = new Zombie();\nZombie b = new Zombie();\na.mau = 10;\nConsole.WriteLine(b.mau);\n\nclass Zombie\n{\n    public int mau = 60;\n}\n```",
+     "chon": [
+      "`10`",
+      "`60`"
+     ],
+     "dung": 1,
+     "vi_sao": "`a` và `b` là hai con zombie riêng, làm từ cùng một bản thiết kế. Đổi máu của `a` không động tới `b`."
+    },
+    {
+     "md": "Trong `public class PlayerMove : MonoBehaviour`, dấu hai chấm nghĩa là gì?",
+     "chon": [
+      "PlayerMove chứa một MonoBehaviour bên trong",
+      "PlayerMove kế thừa MonoBehaviour",
+      "PlayerMove và MonoBehaviour là một"
+     ],
+     "dung": 1,
+     "vi_sao": "Nhờ kế thừa `MonoBehaviour` mà script của bạn gắn được vào vật và được Unity gọi `Start`, `Update`."
+    },
+    {
+     "md": "Class con muốn viết lại phương thức `Danh()` của class cha thì class cha phải có từ khóa nào?",
+     "chon": [
+      "`public override void Danh()`",
+      "`public virtual void Danh()`",
+      "`private void Danh()`"
+     ],
+     "dung": 1,
+     "vi_sao": "`virtual` ở class cha là lời cho phép, `override` ở class con là hành động viết lại. Hai từ này luôn đi thành cặp."
+    }
+   ],
+   "lam": {
+    "ten": "Runner là một loại zombie",
+    "md": "Viết class `Zombie` có `ten`, `mau` và phương thức `GioiThieu()` in ra tên kèm máu. Viết class `Runner` kế thừa `Zombie`, trong constructor đặt tên là `Runner` và máu là 35. Tạo một Runner rồi gọi `GioiThieu()`:\n```text\nRunner co 35 mau\n```",
+    "goi_y": [
+     "`GioiThieu()` chỉ viết trong `Zombie`. Runner có sẵn nhờ kế thừa.",
+     "Constructor có tên trùng tên class và không có `void`: `public Runner() { ... }`."
+    ],
+    "giai": "```csharp\nRunner r = new Runner();\nr.GioiThieu();\n\nclass Zombie\n{\n    public string ten = \"Walker\";\n    public int mau = 60;\n\n    public void GioiThieu()\n    {\n        Console.WriteLine($\"{ten} co {mau} mau\");\n    }\n}\n\nclass Runner : Zombie\n{\n    public Runner()\n    {\n        ten = \"Runner\";\n        mau = 35;\n    }\n}\n```\nKết quả chạy:\n```text\nRunner co 35 mau\n```\nRunner không có dòng nào về `GioiThieu()` mà vẫn dùng được. Lớp vũ khí chung cho pistol và dao trong game của bạn cũng chia theo cách này: phần giống nhau để ở class cha."
+   }
+  }
  },
  "u05": {
   "on": [
    "t5a",
    "t6a",
    "t10a"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "Dự án đầu tiên cần chia việc lớn thành việc nhỏ. Trong code, việc nhỏ là phương thức, còn danh sách nhiều vật cùng loại là `List`.",
+   "y": [
+    {
+     "ten": "List: một danh sách dài ngắn tùy ý",
+     "md": "Số zombie trên sân thay đổi liên tục. `List` là danh sách thêm bớt được lúc game đang chạy:\n\n```csharp\nList<string> zombie = new List<string>();\nzombie.Add(\"Walker\");\nzombie.Add(\"Walker\");\nzombie.Add(\"Runner\");\n\nConsole.WriteLine(zombie.Count);\nConsole.WriteLine(zombie[0]);\n\nzombie.Remove(\"Walker\");\nConsole.WriteLine(zombie.Count);\n```\nKết quả chạy:\n```text\n3\nWalker\n2\n```\n\n- `List<string>` đọc là \"danh sách các chuỗi\". Trong ngoặc nhọn là kiểu của từng món.\n- Vị trí đầu tiên là **0**, không phải 1. Danh sách có 3 món thì vị trí cuối là 2.\n- `Remove(\"Walker\")` chỉ xóa **một** món đầu tiên tìm thấy.\n\n:::warn Trong Unity\nNếu Unity báo không biết `List`, thêm dòng `using System.Collections.Generic;` ở đầu file.\n:::"
+    },
+    {
+     "ten": "foreach: đi qua từng món",
+     "md": "Muốn làm gì đó với **mọi** zombie, dùng `foreach`:\n\n```csharp\nList<int> mauZombie = new List<int> { 60, 35, 400 };\nint tong = 0;\n\nforeach (int mau in mauZombie)\n{\n    tong += mau;\n}\n\nConsole.WriteLine($\"Tong mau ca dot: {tong}\");\n```\nKết quả chạy:\n```text\nTong mau ca dot: 495\n```\n\nDòng `foreach` đọc là \"với mỗi `mau` nằm trong `mauZombie`\". Vòng lặp tự dừng khi hết danh sách, bạn không cần đếm."
+    },
+    {
+     "ten": "Chia việc lớn thành phương thức nhỏ",
+     "md": "Trước khi viết code cho một dự án, hãy viết **tên các việc** trước. Phần chính của chương trình khi đó đọc như một danh sách:\n\n```csharp\nint mauWall = 200;\n\nBatDauDem(1);\nZombieDanhWall(4);\nKetToan();\n\nvoid BatDauDem(int dem)\n{\n    Console.WriteLine($\"Dem {dem} bat dau\");\n}\n\nvoid ZombieDanhWall(int soGiay)\n{\n    mauWall -= 5 * soGiay;\n}\n\nvoid KetToan()\n{\n    Console.WriteLine($\"Wall con {mauWall}\");\n}\n```\nKết quả chạy:\n```text\nDem 1 bat dau\nWall con 180\n```\n\n:::key Dấu hiệu nên tách phương thức\nBạn định viết một dòng ghi chú kiểu \"đoạn này để kết toán\", hoặc sắp chép lại cùng một đoạn code lần thứ hai. Cả hai lúc đó đều nên đặt tên cho đoạn ấy và tách ra.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nList<string> tui = new List<string> { \"Go\", \"Dinh\", \"Pin\" };\nConsole.WriteLine(tui[1]);\n```",
+     "chon": [
+      "`Go`",
+      "`Dinh`",
+      "`Pin`"
+     ],
+     "dung": 1,
+     "vi_sao": "Đếm từ 0: vị trí 0 là `Go`, vị trí 1 là `Dinh`."
+    },
+    {
+     "md": "Danh sách có 5 zombie. Lấy con cuối cùng bằng cách nào?",
+     "chon": [
+      "`zombie[5]`",
+      "`zombie[zombie.Count - 1]`",
+      "`zombie[Count]`"
+     ],
+     "dung": 1,
+     "vi_sao": "5 món thì vị trí chạy từ 0 tới 4. `zombie[5]` nằm ngoài danh sách, game sẽ báo `ArgumentOutOfRangeException`."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nList<int> dan = new List<int> { 12, 6, 30 };\nint lon = 0;\nforeach (int d in dan)\n{\n    if (d > lon)\n    {\n        lon = d;\n    }\n}\nConsole.WriteLine(lon);\n```",
+     "chon": [
+      "`12`",
+      "`48`",
+      "`30`"
+     ],
+     "dung": 2,
+     "vi_sao": "Mỗi vòng, nếu gặp số lớn hơn số đang giữ thì thay số đang giữ. Đi hết danh sách thì còn lại số lớn nhất."
+    }
+   ],
+   "lam": {
+    "ten": "Đếm Walker trong một đợt",
+    "md": "Đợt mở màn đêm 5 có 4 Runner và 4 Walker, rút gọn thành danh sách dưới đây. Viết phương thức `DemWalker()` dùng `foreach` để đếm và in kết quả:\n```csharp\nList<string> dot = new List<string> { \"Runner\", \"Walker\", \"Runner\", \"Walker\", \"Walker\" };\n```\nKết quả:\n```text\nCo 3 Walker\n```",
+    "goi_y": [
+     "Tạo biến `int dem = 0;` **trước** vòng lặp.",
+     "Trong vòng lặp, so sánh chữ bằng `==`: `if (z == \"Walker\")`."
+    ],
+    "giai": "```csharp\nList<string> dot = new List<string> { \"Runner\", \"Walker\", \"Runner\", \"Walker\", \"Walker\" };\n\nDemWalker();\n\nvoid DemWalker()\n{\n    int dem = 0;\n\n    foreach (string z in dot)\n    {\n        if (z == \"Walker\")\n        {\n            dem++;\n        }\n    }\n\n    Console.WriteLine($\"Co {dem} Walker\");\n}\n```\nKết quả chạy:\n```text\nCo 3 Walker\n```\nĐêm \"giết hết\" trong game của bạn cũng kiểm tra kiểu này: danh sách zombie còn sống mà `Count` bằng 0 thì thắng."
+   }
+  }
  },
  "u06": {
   "on": [
    "t2a",
    "t5a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Cấu hình game 2D là làm việc với toạ độ và kích thước. Bạn ôn số có phần lẻ, phép chia, và cách giữ một con số trong giới hạn.",
+   "y": [
+    {
+     "ten": "int chia int thì mất phần lẻ",
+     "md": "Sprite của game bạn dùng 64 pixel cho 1 unit. Một vật rộng 96 pixel thì rộng bao nhiêu unit?\n\n```csharp\nConsole.WriteLine(96 / 64);\nConsole.WriteLine(96f / 64f == 1.5f);\n```\nKết quả chạy:\n```text\n1\nTrue\n```\n\n- `96 / 64` là số nguyên chia số nguyên, C# **bỏ luôn phần lẻ**, ra `1`.\n- `96f / 64f` là số lẻ chia số lẻ, ra đúng `1.5`.\n\nChỉ cần **một** trong hai số là `float` thì kết quả đã có phần lẻ. Đây là lỗi rất hay gặp khi tính tỉ lệ thanh máu:\n\n```csharp\nint mau = 50;\nint mauToiDa = 200;\n\nfloat sai = mau / mauToiDa;\nfloat dung = (float)mau / mauToiDa;\n\nConsole.WriteLine(sai == 0f);\nConsole.WriteLine(dung == 0.25f);\n```\nKết quả chạy:\n```text\nTrue\nTrue\n```\n\n`(float)mau` nghĩa là \"coi `mau` như số float\". Thiếu nó, thanh máu sẽ về 0 ngay khi wall mất một chút máu."
+    },
+    {
+     "ten": "Vị trí 2D là hai con số đi chung",
+     "md": "Trong game 2D, mỗi vị trí gồm `x` (trái, phải) và `y` (lên, xuống). Unity gói hai số vào `Vector2`:\n\n```csharp\nusing UnityEngine;\n\npublic class DatViTri : MonoBehaviour\n{\n    void Start()\n    {\n        Vector2 cua = new Vector2(3.5f, 0f);\n        transform.position = cua;\n        Debug.Log(cua.x);\n    }\n}\n```\n\n- `new Vector2(3.5f, 0f)`: số đầu là `x`, số sau là `y`.\n- `cua.x` lấy riêng số `x` ra, giống cách lấy `a.mau` của một object."
+    },
+    {
+     "ten": "Giữ con số trong giới hạn",
+     "md": "Player không được đi quá mép phố. Cách viết thẳng là dùng `if`:\n\n```csharp\nint x = 14;\nint mepTrai = -12;\nint mepPhai = 12;\n\nif (x > mepPhai)\n{\n    x = mepPhai;\n}\nelse if (x < mepTrai)\n{\n    x = mepTrai;\n}\n\nConsole.WriteLine(x);\nConsole.WriteLine(Math.Clamp(-20, mepTrai, mepPhai));\n```\nKết quả chạy:\n```text\n12\n-12\n```\n\n`Math.Clamp(số, nhỏ nhất, lớn nhất)` làm đúng việc của cả khối `if` đó. Trong Unity tên là `Mathf.Clamp`."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nConsole.WriteLine(7 / 2);\n```",
+     "chon": [
+      "`3.5`",
+      "`3`",
+      "`4`"
+     ],
+     "dung": 1,
+     "vi_sao": "Hai số nguyên chia nhau thì bỏ phần lẻ, không làm tròn. Muốn có 3.5 thì viết `7f / 2`."
+    },
+    {
+     "md": "Dòng nào tính đúng tỉ lệ máu khi `mau` và `mauToiDa` đều là `int`?",
+     "chon": [
+      "`float tiLe = mau / mauToiDa;`",
+      "`float tiLe = (float)mau / mauToiDa;`",
+      "`float tiLe = (float)(mau / mauToiDa);`"
+     ],
+     "dung": 1,
+     "vi_sao": "Ở dòng thứ ba, phép chia trong ngoặc chạy trước nên phần lẻ đã mất rồi mới đổi sang `float`."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nConsole.WriteLine(Math.Clamp(130, 0, 100));\n```",
+     "chon": [
+      "`130`",
+      "`100`",
+      "`0`"
+     ],
+     "dung": 1,
+     "vi_sao": "130 vượt mức lớn nhất nên bị kéo về 100. Hồi máu cho player cũng dùng cách này để không vượt quá 100 HP."
+    }
+   ],
+   "lam": {
+    "ten": "Sửa wall không vượt máu tối đa",
+    "md": "Wall gỗ có tối đa 200 máu, đang còn 130. Mỗi lần sửa cộng 100. Viết phương thức `SuaWall()` cộng máu, giữ không vượt 200, rồi in máu và số phần trăm còn lại:\n```text\nWall 200/200 (100%)\n```",
+    "goi_y": [
+     "Cộng trước, rồi dùng `Math.Clamp` hoặc `Math.Min(mauWall, 200)`.",
+     "Phần trăm bằng `mauWall * 100 / mauToiDa`. Nhân 100 **trước** khi chia thì dùng số nguyên vẫn đúng."
+    ],
+    "giai": "```csharp\nint mauToiDa = 200;\nint mauWall = 130;\n\nSuaWall();\n\nvoid SuaWall()\n{\n    mauWall = Math.Clamp(mauWall + 100, 0, mauToiDa);\n    Console.WriteLine($\"Wall {mauWall}/{mauToiDa} ({mauWall * 100 / mauToiDa}%)\");\n}\n```\nKết quả chạy:\n```text\nWall 200/200 (100%)\n```\nThử đổi máu ban đầu thành 20: kết quả là `Wall 120/200 (60%)`. Việc **Sửa wall ban ngày** trong lộ trình game dùng đúng công thức này."
+   }
+  }
  },
  "u07": {
   "on": [
    "t2a",
    "t5a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Cảnh 3D dùng nhiều bộ ba số (vị trí, góc xoay, kích thước). Bạn ôn cách tạo giá trị bằng `new`, phương thức có trả kết quả, và chuyện chép giá trị khác với dùng chung một object.",
+   "y": [
+    {
+     "ten": "Phương thức trả về kết quả",
+     "md": "Phương thức `void` làm xong thì thôi. Phương thức có kiểu khác `void` thì **đưa lại một giá trị** bằng `return`:\n\n```csharp\nint tong = TinhSatThuong(20, 3);\nConsole.WriteLine(tong);\n\nint TinhSatThuong(int moiPhat, int soPhat)\n{\n    return moiPhat * soPhat;\n}\n```\nKết quả chạy:\n```text\n60\n```\n\n- Chữ `int` đứng trước tên cho biết kết quả là số nguyên.\n- `return` vừa đưa kết quả ra, vừa **kết thúc** phương thức. Dòng viết sau `return` không chạy.\n- Thứ tự tham số quan trọng: `TinhSatThuong(20, 3)` thì 20 vào `moiPhat`, 3 vào `soPhat`."
+    },
+    {
+     "ten": "new với ba con số",
+     "md": "Trong Unity 3D, `Vector3` gói ba số `x`, `y`, `z`:\n\n```csharp\nusing UnityEngine;\n\npublic class DatHop : MonoBehaviour\n{\n    void Start()\n    {\n        transform.position = new Vector3(0f, 1f, 5f);\n        transform.localScale = new Vector3(2f, 2f, 2f);\n        transform.position += LenCao(3f);\n    }\n\n    Vector3 LenCao(float met)\n    {\n        return new Vector3(0f, met, 0f);\n    }\n}\n```\n\n`LenCao(3f)` trả về một `Vector3`, rồi `+=` cộng nó vào vị trí. Vật từ độ cao 1 lên độ cao 4."
+    },
+    {
+     "ten": "Chép giá trị hay dùng chung?",
+     "md": "Đây là chỗ hay gây lỗi khó hiểu. Số và `Vector3` khi gán thì được **chép ra bản mới**. Còn object của `class` khi gán thì hai tên cùng chỉ vào **một** vật:\n\n```csharp\nint a = 5;\nint b = a;\nb = 9;\nConsole.WriteLine(a);\n\nDen den1 = new Den();\nDen den2 = den1;\nden2.doSang = 9;\nConsole.WriteLine(den1.doSang);\n\nclass Den\n{\n    public int doSang = 5;\n}\n```\nKết quả chạy:\n```text\n5\n9\n```\n\n`a` vẫn là 5 vì `b` là bản chép. `den1` đổi thành 9 vì `den2` chỉ là **tên thứ hai** của cùng một cái đèn.\n\n:::key Liên hệ với Unity\n`Transform` và mọi component là class, nên hai biến có thể cùng trỏ vào một vật. `Vector3` thì được chép, nên sửa bản chép xong phải gán lại vào `transform.position`.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nConsole.WriteLine(Nhan(4));\n\nint Nhan(int x)\n{\n    return x * 10;\n}\n```",
+     "chon": [
+      "`4`",
+      "`40`",
+      "`410`"
+     ],
+     "dung": 1,
+     "vi_sao": "`x` bằng 4, `return` đưa ra 40, rồi `WriteLine` in con số đó."
+    },
+    {
+     "md": "`new Vector3(0f, 2f, 0f)` là điểm nằm ở đâu?",
+     "chon": [
+      "Lệch phải 2 mét",
+      "Cao 2 mét",
+      "Xa phía trước 2 mét"
+     ],
+     "dung": 1,
+     "vi_sao": "Thứ tự là x, y, z. Số thứ hai là `y`, tức độ cao."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nHop h1 = new Hop();\nHop h2 = h1;\nh2.cao = 7;\nConsole.WriteLine(h1.cao);\n\nclass Hop\n{\n    public int cao = 1;\n}\n```",
+     "chon": [
+      "`1`",
+      "`7`"
+     ],
+     "dung": 1,
+     "vi_sao": "`Hop` là class, nên `h2 = h1` không tạo hộp mới. Hai tên cùng chỉ một hộp."
+    }
+   ],
+   "lam": {
+    "ten": "Bao lâu thì Walker tới wall?",
+    "md": "Viết phương thức `TinhGiay(int khoangCach, int tocDo)` trả về số giây để đi hết quãng đường. Walker đi 1 unit mỗi giây, wall cách 14 unit. Một con khác đi 2 unit mỗi giây. In ra:\n```text\nWalker toi sau 14 giay\nCon nhanh hon toi sau 7 giay\n```",
+    "goi_y": [
+     "Thời gian bằng quãng đường chia tốc độ.",
+     "Gọi phương thức ngay trong câu in: `$\"Walker toi sau {TinhGiay(14, 1)} giay\"`."
+    ],
+    "giai": "```csharp\nConsole.WriteLine($\"Walker toi sau {TinhGiay(14, 1)} giay\");\nConsole.WriteLine($\"Con nhanh hon toi sau {TinhGiay(14, 2)} giay\");\n\nint TinhGiay(int khoangCach, int tocDo)\n{\n    return khoangCach / tocDo;\n}\n```\nKết quả chạy:\n```text\nWalker toi sau 14 giay\nCon nhanh hon toi sau 7 giay\n```\nRunner đi 3.5 unit mỗi giây thì phải đổi cả tham số lẫn kết quả sang `float`. Với `float`, Runner mất đúng 4 giây."
+   }
+  }
  },
  "u08": {
   "on": [
    "t3a",
    "t3b"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "Buổi toán học dùng nhiều phép tính nhỏ ghép lại: khoảng cách, hướng, phần dư. Bạn ôn các phép đó bằng con số của game.",
+   "y": [
+    {
+     "ten": "Thứ tự tính và phần dư",
+     "md": "C# tính nhân, chia trước, cộng, trừ sau, giống toán ở trường. Muốn tính phần nào trước thì đặt ngoặc.\n\nPhép `%` cho **phần dư** của phép chia. Trong game nó dùng để biết \"tới lượt chưa\":\n\n```csharp\nfor (int phat = 1; phat <= 6; phat++)\n{\n    if (phat % 3 == 0)\n    {\n        Console.WriteLine($\"Phat {phat}: ha mot Walker\");\n    }\n}\nConsole.WriteLine(2 + 3 * 4);\nConsole.WriteLine((2 + 3) * 4);\n```\nKết quả chạy:\n```text\nPhat 3: ha mot Walker\nPhat 6: ha mot Walker\n14\n20\n```\n\n`phat % 3 == 0` đọc là \"chia cho 3 không dư\", tức cứ mỗi 3 phát thì đúng một lần."
+    },
+    {
+     "ten": "Khoảng cách và hướng trên một đường thẳng",
+     "md": "Game của bạn đi theo trục X, nên khoảng cách chỉ là phép trừ. Vấn đề là kết quả có thể âm:\n\n```csharp\nint xPlayer = 5;\nint xZombie = -2;\n\nint hieu = xPlayer - xZombie;\nConsole.WriteLine(Math.Abs(xZombie - xPlayer));\nConsole.WriteLine(Math.Sign(hieu));\nConsole.WriteLine(Math.Sign(-hieu));\n```\nKết quả chạy:\n```text\n7\n1\n-1\n```\n\n- `Math.Abs` bỏ dấu trừ. Khoảng cách luôn là số dương.\n- `Math.Sign` chỉ giữ lại **hướng**: `1` là bên phải, `-1` là bên trái, `0` là trùng chỗ.\n- Muốn biết đi từ zombie tới player theo hướng nào thì lấy **đích trừ điểm bắt đầu**."
+    },
+    {
+     "ten": "Khoảng cách khi có cả X và Y",
+     "md": "Khi hai vật lệch cả ngang lẫn dọc, dùng định lý Pythagoras. Lệch ngang 3, lệch dọc 4 thì cách nhau 5:\n\n```csharp\nint dx = 3;\nint dy = 4;\ndouble kc = Math.Sqrt(dx * dx + dy * dy);\nConsole.WriteLine(kc);\n```\nKết quả chạy:\n```text\n5\n```\n\n`Math.Sqrt` là căn bậc hai. Trong Unity bạn không cần tự viết, vì đã có sẵn:\n\n| Việc cần làm | Console C# | Trong Unity |\n|---|---|---|\n| Bỏ dấu trừ | `Math.Abs(a)` | `Mathf.Abs(a)` |\n| Lấy hướng | `Math.Sign(a)` | `Mathf.Sign(a)` |\n| Khoảng cách hai điểm | tự tính bằng `Math.Sqrt` | `Vector2.Distance(a, b)` |\n| Lấy số nhỏ hơn, lớn hơn | `Math.Min`, `Math.Max` | `Mathf.Min`, `Mathf.Max` |\n\n:::warn Một điểm khác nhau nhỏ\n`Math.Sign(0)` bằng `0`, còn `Mathf.Sign(0f)` bằng `1`. Vật đứng trùng chỗ mà vẫn bị tính là \"bên phải\" thì đây là lý do.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nConsole.WriteLine(14 % 4);\n```",
+     "chon": [
+      "`3`",
+      "`2`",
+      "`3.5`"
+     ],
+     "dung": 1,
+     "vi_sao": "14 chia 4 được 3, dư **2**. Phép `%` chỉ lấy phần dư."
+    },
+    {
+     "md": "Zombie ở `x = 9`, player ở `x = 4`. Tính nào cho ra hướng để zombie đi **về phía** player?",
+     "chon": [
+      "`Math.Sign(9 - 4)`",
+      "`Math.Sign(4 - 9)`"
+     ],
+     "dung": 1,
+     "vi_sao": "Lấy đích trừ điểm bắt đầu: 4 - 9 = -5, dấu là -1, tức đi sang trái. Trừ ngược thì zombie sẽ bỏ chạy khỏi player."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint mau = 10 - 2 * 3;\nConsole.WriteLine(Math.Max(mau, 0));\n```",
+     "chon": [
+      "`24`",
+      "`4`",
+      "`0`"
+     ],
+     "dung": 1,
+     "vi_sao": "Nhân trước: 2 * 3 = 6, rồi 10 - 6 = 4. `Math.Max(4, 0)` lấy số lớn hơn là 4."
+    }
+   ],
+   "lam": {
+    "ten": "Zombie có nghe tiếng súng không?",
+    "md": "Tiếng súng ở `x = 0` lan ra 10 unit về cả hai bên. Viết phương thức `NgheThay(int xZombie)` trả về `bool`. Thử với ba con ở -8, 3 và 15:\n```text\nTrue\nTrue\nFalse\n```",
+    "goi_y": [
+     "Con ở -8 cũng nghe thấy, nên phải bỏ dấu trừ trước khi so sánh.",
+     "Một phép so sánh đã là `true` hoặc `false`, nên trả về thẳng được: `return ... <= 10;`."
+    ],
+    "giai": "```csharp\nConsole.WriteLine(NgheThay(-8));\nConsole.WriteLine(NgheThay(3));\nConsole.WriteLine(NgheThay(15));\n\nbool NgheThay(int xZombie)\n{\n    return Math.Abs(xZombie - 0) <= 10;\n}\n```\nKết quả chạy:\n```text\nTrue\nTrue\nFalse\n```\nĐổi số `0` thành vị trí thật của player là bạn có phần lõi của việc **Tiếng súng kéo zombie tới**. Bán kính 10 ở đây là số để tập, trong GDD chưa chốt."
+   }
+  }
  },
  "u09": {
   "on": [
    "t9a",
    "t11a",
    "t12a"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "MonoBehaviour là class cha của mọi script. Bạn ôn lại kế thừa ở mức vừa đủ, biến của class khác biến trong phương thức ra sao, và cách đếm thời gian chờ giữa hai phát bắn.",
+   "y": [
+    {
+     "ten": "Unity gọi phương thức của bạn theo tên",
+     "md": "Bạn viết `Start` và `Update` nhưng không bao giờ tự gọi chúng. Unity làm việc đó. Chương trình dưới đây đóng vai Unity để bạn thấy thứ tự:\n\n```csharp\nKich k = new Kich();\nk.Awake();\nk.Start();\nfor (int khung = 1; khung <= 3; khung++)\n{\n    k.Update();\n}\n\nclass Kich\n{\n    int dem = 0;\n\n    public void Awake() { Console.WriteLine(\"Awake\"); }\n    public void Start() { Console.WriteLine(\"Start\"); }\n    public void Update()\n    {\n        dem++;\n        Console.WriteLine($\"Update lan {dem}\");\n    }\n}\n```\nKết quả chạy:\n```text\nAwake\nStart\nUpdate lan 1\nUpdate lan 2\nUpdate lan 3\n```\n\n:::warn Sai một chữ hoa là Unity không gọi\n`update()` hay `Updated()` vẫn là phương thức hợp lệ, nên Rider không báo lỗi. Nhưng Unity chỉ tìm đúng tên `Update`. Script \"không chạy\" thì hãy nhìn tên phương thức trước.\n:::"
+    },
+    {
+     "ten": "Biến của class sống lâu, biến trong phương thức thì không",
+     "md": "```csharp\nDem d = new Dem();\nd.Update();\nd.Update();\nd.Update();\n\nclass Dem\n{\n    int cuaClass = 0;\n\n    public void Update()\n    {\n        int trongHam = 0;\n        cuaClass++;\n        trongHam++;\n        Console.WriteLine($\"{cuaClass} va {trongHam}\");\n    }\n}\n```\nKết quả chạy:\n```text\n1 va 1\n2 va 1\n3 va 1\n```\n\n`trongHam` được tạo lại từ đầu mỗi lần `Update` chạy nên luôn là 1. Thứ gì cần **nhớ qua nhiều khung hình** (máu, đạn, đồng hồ) phải là biến của class."
+    },
+    {
+     "ten": "Thời gian chờ giữa hai lần bắn",
+     "md": "Pistol bắn 3 phát mỗi giây. Giữ chuột thì `Update` chạy hàng chục lần mỗi giây, nên phải có biến đếm ngược thời gian chờ:\n\n```csharp\nusing UnityEngine;\n\npublic class ThuBan : MonoBehaviour\n{\n    public float phatMoiGiay = 3f;\n\n    private float conCho = 0f;\n\n    void Update()\n    {\n        conCho -= Time.deltaTime;\n\n        if (conCho <= 0f)\n        {\n            Debug.Log(\"Ban!\");\n            conCho = 1f / phatMoiGiay;\n        }\n    }\n}\n```\n\n1. Mỗi khung hình, trừ bớt thời gian vừa trôi qua.\n2. Hết thời gian chờ thì bắn, rồi đặt lại thời gian chờ.\n3. `1f / phatMoiGiay` đổi \"3 phát mỗi giây\" thành \"mỗi phát cách nhau khoảng 0,33 giây\"."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Biến `soDan` cần giữ giá trị qua nhiều khung hình. Khai báo ở đâu?",
+     "chon": [
+      "Trong `Update()`",
+      "Trong `Start()`",
+      "Trong class, ngoài mọi phương thức"
+     ],
+     "dung": 2,
+     "vi_sao": "Biến khai báo trong phương thức biến mất khi phương thức chạy xong. Khai báo trong `Start()` thì `Update()` cũng không nhìn thấy."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nSung s = new Sung();\ns.Ban();\ns.Ban();\nConsole.WriteLine(s.dan);\n\nclass Sung\n{\n    public int dan = 12;\n\n    public void Ban()\n    {\n        dan--;\n    }\n}\n```",
+     "chon": [
+      "`12`",
+      "`11`",
+      "`10`"
+     ],
+     "dung": 2,
+     "vi_sao": "`dan` là biến của class nên nhớ được qua hai lần gọi: 12, 11, rồi 10."
+    },
+    {
+     "md": "Rìu đánh 1 đòn mỗi giây, dao 2 đòn mỗi giây. Thời gian chờ của dao là bao nhiêu?",
+     "chon": [
+      "2 giây",
+      "1 giây",
+      "0,5 giây"
+     ],
+     "dung": 2,
+     "vi_sao": "Lấy 1 chia cho số đòn mỗi giây: 1 / 2 = 0,5 giây."
+    }
+   ],
+   "lam": {
+    "ten": "Băng đạn biết từ chối khi hết đạn",
+    "md": "Viết class `Sung` có `dan = 2` và phương thức `Ban()`: còn đạn thì trừ 1 và in số còn lại, hết đạn thì in câu nhắc nạp. Gọi `Ban()` ba lần:\n```text\nBan! Con 1\nBan! Con 0\nHet dan, bam R\n```",
+    "goi_y": [
+     "Kiểm tra hết đạn **trước**, gặp thì in rồi `return;` để dừng tại đó.",
+     "`return;` trong phương thức `void` nghĩa là \"thôi, không làm phần dưới nữa\"."
+    ],
+    "giai": "```csharp\nSung s = new Sung();\ns.Ban();\ns.Ban();\ns.Ban();\n\nclass Sung\n{\n    public int dan = 2;\n\n    public void Ban()\n    {\n        if (dan <= 0)\n        {\n            Console.WriteLine(\"Het dan, bam R\");\n            return;\n        }\n\n        dan--;\n        Console.WriteLine($\"Ban! Con {dan}\");\n    }\n}\n```\nKết quả chạy:\n```text\nBan! Con 1\nBan! Con 0\nHet dan, bam R\n```\nGhép bài này với đoạn thời gian chờ ở trên là gần đủ việc **Bắn pistol, có băng đạn và nạp đạn** trong game của bạn."
+   }
+  }
  },
  "u10": {
   "on": [

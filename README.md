@@ -81,6 +81,7 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Nguồn: `tools/bai_giang_unity/uNN.md` + `figs_uNN.py` (hàm vẽ khối 3D và cửa sổ Unity ở `hinh_unity.py`). Cách viết từng phần ghi ở đầu `tools/build_unity.py`. Buổi chưa có file vẫn có trang khung.
 - Sửa xong chạy `python3 tools/build_unity.py`, rồi `python3 tools/verify_unity.py` (biên dịch mọi đoạn code với thư viện UnityEngine, cần .NET SDK 8).
 - Khung kéo so sánh cảnh game trước/sau: `:::canh Chú thích`, `NHAN: Trước | Sau`, hình trước, `---`, hình sau (SVG hoặc link ảnh https).
+- Tab "Ôn C#" (10–15 phút trước buổi học): viết ở `tools/bai_giang_unity/on_uNN.md`, cú pháp ghi ở đầu `tools/build_unity.py`, có được cả khi buổi đó chưa có `uNN.md`. Chạy `python3 tools/build_unity.py` rồi `python3 tools/verify_on.py` (chạy thử mọi đoạn code và đáp án trắc nghiệm). Đánh dấu đã ôn lưu ở `S.lt.uNN.done.on`.
 - Khi có video buổi học: thêm dòng `VIDEO: <link>` ở đầu file, video hiện ở tab Video buổi học.
 - Khóa Unity có giao diện riêng (`<html data-khoa="unity">`: cùng bố cục với C#, menu riêng, màu tím), chuyển qua lại với C# bằng nút C# / Unity. Các trang: `#u-homnay`, `#u-buoi`, `#u-baitap`, `#u-ghichu`, `#u-loi`, `#u-thongke`, `#unity` (lịch lớp). Máy nhớ khóa mở gần nhất trong localStorage `khoa`.
 - Bài "Tự làm" và "Bài về nhà" của mọi buổi làm thẳng trong project game ZombieTown, dùng số liệu trong GDD. Bài nào trùng một việc của lộ trình game thì ghi `GAME: <mã việc>` ngay dưới dòng `--- BAI`, đánh dấu một bên thì bên kia đổi theo.
@@ -88,6 +89,13 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Bản chơi thử game zombie: `choi-thu/` (mở từ `#u-game`), trang riêng, không dùng `app.js` hay kho đồng bộ. `du-lieu.js` là số liệu (mỗi dòng ghi `gdd` hoặc `gd` = tạm đặt), `mo-phong.js` là luật chơi không đụng trình duyệt, `ve.js` vẽ, `game.js` là giao diện. GDD đổi số thì sửa `du-lieu.js`, rồi chạy `node tools/game_unity/can_bang.mjs 20` để máy tự chơi và so với bảng mục tiêu trong GDD.
 - Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
 - Đánh dấu bước, ghi chú, chỗ chưa hiểu lưu ở `S.lt.uNN` nên đồng bộ giữa các máy như tiến độ C#. Không tính vào kế hoạch hay thống kê C#.
+
+## Công cụ trong Unity Editor
+- Mã nguồn ở `unity/LuyenCSharp/Editor`: `SoMay.cs` (sổ trên máy, gom lỗi, đóng gói), `MayChu.cs` (gọi mạng), `TheoDoi.cs` (chạy ngầm trong Editor), `CuaSoDashboard.cs` (cửa sổ). Người dùng tải `unity/LuyenCSharp.unitypackage` ở trang `#u-game`, tab Công cụ Unity.
+- Sửa xong chạy `python3 tools/verify_unity_tool.py` (biên dịch với UnityEditor.dll, chạy thử ngoài Unity), rồi `python3 tools/build_unity_tool.py` để đóng gói lại. GUID cố định, nên nhập bản mới sẽ đè lên bản cũ.
+- Công cụ gọi `api/unity.js`: GET trả việc kế tiếp, POST gộp giờ, lỗi và việc đã xong vào kho chung. Kiểm tra: `npm install && node --test unity/test/unity-api.test.mjs`.
+- Dữ liệu: `S.lt.uedit` (`tg` giây theo ngày, `loi`, `may`, `ghi`) **chỉ máy chủ ghi**, trang web chỉ đọc. Cách sửa và lỗi đã xóa do người dùng ghi nằm ở `S.lt.uloi.sua` và `S.lt.uloi.an`.
+- Kho Blob miễn phí cho 2.000 lần ghi mỗi tháng, quá thì bị khóa 30 ngày. Công cụ tự gửi 20 phút một lần, tối đa 15 lần mỗi ngày (kể cả tick và bấm tay là 30); máy chủ chặn ở 60. Đừng nới các số này nếu chưa tính lại.
 
 ## Quy tắc chấm
 
