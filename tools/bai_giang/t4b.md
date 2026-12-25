@@ -40,6 +40,16 @@ Console.WriteLine($"Hop le: {hopLe}, tuoi = {tuoi}");
 ```
 Gõ `25` → `Hop le: True, tuoi = 25`. Gõ `abc` → `Hop le: False, tuoi = 0`, và chương trình **vẫn chạy tiếp**.
 
+Bấm các nút để so hai lần chạy, một lần gõ đúng và một lần gõ sai:
+
+:::chay TryParse khi gõ đúng và khi gõ sai
+@@CHON: Thử gõ
+@@IN: ⟦25|abc⟧
+Console.Write("Nhap tuoi: ");
+bool hopLe = int.TryParse(Console.ReadLine(), out int tuoi);
+Console.WriteLine($"Hop le: {hopLe}, tuoi = {tuoi}");
+:::
+
 Ở Level 5 (rẽ nhánh) bạn sẽ dùng `true` / `false` này để chương trình tự chọn: hợp lệ thì tính tiếp, không hợp lệ thì báo "Ban nhap sai".
 
 Với số lẻ, dùng `double.TryParse(..., out double x)` y như vậy.

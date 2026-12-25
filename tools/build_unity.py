@@ -17,7 +17,7 @@ Tab 'On C#' (10-15 phut truoc buoi hoc) nam o file rieng on_uNN.md, co duoc ca k
   === LAM <ten>     bai lam nhanh trong Rider: markdown, 'GOIY:' (nhieu lan), 'GIAI:'
 Chay: python3 tools/build_unity.py
 """
-import glob, importlib.util, json, os, re, sys
+import glob, importlib.util, json, os, random, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "tools", "bai_giang_unity")
@@ -120,6 +120,7 @@ def on_tap(path):
                 opts = re.findall(r"^([-+]) (.+)$", q, re.M)
                 if [k for k, _ in opts].count("+") != 1 or not why.strip():
                     sys.exit(f"{ten}: cau hoi can dung 1 dap an '+' va co VISAO: {q[:50]}")
+                random.Random(f"{ten}{len(o['hoi'])}").shuffle(opts)  # tron thu tu dap an, nen VISAO khong duoc viet kieu 'dong thu ba'
                 o["hoi"].append({"md": re.split(r"^[-+] ", q, maxsplit=1, flags=re.M)[0].strip(), "chon": [t.strip() for _, t in opts],
                                  "dung": [k for k, _ in opts].index("+"), "vi_sao": why.strip()})
         else: sys.exit(f"{ten}: phan la '{dau}'")

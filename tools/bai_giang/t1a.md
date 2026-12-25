@@ -91,6 +91,15 @@ Hai điều cần nhớ từ ví dụ này:
 - **Thứ tự code = thứ tự dòng kết quả.** Máy làm dòng 1 trước, rồi dòng 2, dòng 3, dòng 4. Muốn đổi thứ tự in ra, bạn đổi thứ tự các dòng code.
 - **`Console.WriteLine();`** (để trống trong ngoặc, không có nháy) in ra **một dòng trống**. Dùng nó để tách các đoạn chữ cho dễ nhìn.
 
+Bấm **Bước tiếp** để tự thấy máy làm từng dòng một, và chữ hiện ra trên màn hình đúng lúc nào:
+
+:::chay In bốn dòng, từ trên xuống
+Console.WriteLine("Mot");
+Console.WriteLine("Hai");
+Console.WriteLine();
+Console.WriteLine("Ba");
+:::
+
 ## 4. Vì sao gọi là "WriteLine"?
 `WriteLine` làm hai việc: **in chữ**, rồi **xuống dòng**. Giống như bạn gõ một dòng chữ trong Word rồi nhấn **Enter**: lần gõ sau sẽ bắt đầu ở đầu dòng mới.
 

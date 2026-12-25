@@ -76,6 +76,26 @@ else
 {{flow}}
 :::
 
+Đổi điểm bằng các nút bên dưới, **đoán trước** máy sẽ đi vào nhánh nào, rồi bấm từng bước:
+
+:::chay Máy rẽ vào nhánh nào?
+@@CHON: Thử với score
+int score = ⟦75|90|40⟧;
+if (score >= 80)
+{
+    Console.WriteLine("Gioi");
+}
+else if (score >= 65)
+{
+    Console.WriteLine("Kha");
+}
+else
+{
+    Console.WriteLine("Trung binh");
+}
+Console.WriteLine("Xong");   //? Dòng này nằm ngoài các nhánh nên lúc nào cũng chạy.
+:::
+
 Quy tắc quan trọng: các nhánh được xét **từ trên xuống**. Gặp điều kiện **đúng đầu tiên** thì làm nhánh đó và **bỏ qua** tất cả các nhánh còn lại. Vì vậy với 75, dù `75 >= 50` cũng đúng, chương trình chỉ in `Kha`.
 
 Hệ quả: thứ tự các nhánh rất quan trọng. Nếu đặt `score >= 65` **trước** `score >= 80`, thì điểm 90 sẽ rơi vào nhánh `Kha` (vì `90 >= 65` đúng trước). Luôn xếp điều kiện **chặt nhất** lên trước.
@@ -105,6 +125,21 @@ if (ngay == "Sat" || ngay == "Sun")
     Console.WriteLine("Cuoi tuan");
 }
 ```
+
+:::chay Hai điều kiện ghép lại
+@@CHON: Thử với tuổi
+int tuoi = ⟦20|15⟧;
+bool coVe = true;
+if (tuoi >= 18 && coVe)   //? Với `&&`, cả hai vế phải đúng thì cả câu mới đúng.
+{
+    Console.WriteLine("Duoc vao");
+}
+if (tuoi < 18 || !coVe)   //? Với `||`, chỉ cần một vế đúng là đủ. `!` đổi đúng thành sai.
+{
+    Console.WriteLine("Khong duoc vao");
+}
+:::
+
 Dấu `&&` gõ bằng **Shift + 7** hai lần. Dấu `||` là phím `\` (trên phím Enter) giữ **Shift**, gõ hai lần.
 
 Kiểm tra một số nằm **trong khoảng**: `x >= 1 && x <= 10`. Không viết được `1 <= x <= 10` như trong toán.

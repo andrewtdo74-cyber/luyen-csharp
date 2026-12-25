@@ -5,9 +5,10 @@
   co the co dong VIDEO:. Mot dong chi gom '{{ten}}' se duoc thay bang hinh SVG ten do.
 - figs_<id>.py: khai bao FIGS = dict(ten=ham_ve, ...); moi ham tra ve mot chuoi <svg> mot dong.
   Ham ve dung chung nam o hinh_chung.py.
+- khoi ':::chay' (khung chay tung dong): than khoi duoc thay bang cac buoc da ghi san trong chay.json (tao bang build_chay.py).
 Chay: python3 tools/build_bai_giang.py [id ...]   (khong ghi id = tat ca), roi python3 tools/build_lessons.py
 """
-import glob, importlib.util, os, re, sys
+import glob, importlib.util, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "tools", "bai_giang")
@@ -24,9 +25,24 @@ def load_figs(lid):
     return {k: f() for k, f in mod.FIGS.items()}
 
 
+def chen_chay(lid, tpl):
+    from build_chay import BLOCK, KHO, key
+    if ":::chay" not in tpl:
+        return tpl
+    kho = json.load(open(KHO, encoding="utf-8"))
+
+    def doi(m):
+        k = key(m[2])
+        if k not in kho:
+            sys.exit(f"{lid}: khung chay «{m[1]}» moi hoac da sua, hay chay python3 tools/build_chay.py truoc (can .NET SDK)")
+        return f":::chay {m[1]}\n{json.dumps(kho[k], ensure_ascii=False, separators=(',', ':'))}\n:::"
+    return BLOCK.sub(doi, tpl)
+
+
 def build(lid):
     figs = load_figs(lid)
     tpl = open(os.path.join(DIR, f"{lid}.md"), encoding="utf-8").read()
+    tpl = chen_chay(lid, tpl)
     missing = [m for m in re.findall(r"^\{\{(\w+)\}\}$", tpl, re.M) if m not in figs]
     if missing:
         sys.exit(f"{lid}: thieu hinh {missing}")

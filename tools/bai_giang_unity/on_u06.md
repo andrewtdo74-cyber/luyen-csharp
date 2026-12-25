@@ -95,7 +95,7 @@ VISAO: Hai số nguyên chia nhau thì bỏ phần lẻ, không làm tròn. Mu�
 - `float tiLe = mau / mauToiDa;`
 + `float tiLe = (float)mau / mauToiDa;`
 - `float tiLe = (float)(mau / mauToiDa);`
-VISAO: Ở dòng thứ ba, phép chia trong ngoặc chạy trước nên phần lẻ đã mất rồi mới đổi sang `float`.
+VISAO: Viết `(float)(mau / mauToiDa)` thì phép chia trong ngoặc chạy trước nên phần lẻ đã mất rồi mới đổi sang `float`.
 --- Đoạn code này in ra gì?
 ```csharp
 Console.WriteLine(Math.Clamp(130, 0, 100));
