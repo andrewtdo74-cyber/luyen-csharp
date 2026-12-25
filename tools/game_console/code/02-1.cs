@@ -1,0 +1,22 @@
+string ten = "An";
+int mau = 100;
+int dan = 36;
+int dem = 1;
+
+Console.WriteLine("====================================");
+Console.WriteLine("        ZOMBIE TOWN SURVIVAL");
+Console.WriteLine("====================================");
+Console.WriteLine();
+Console.WriteLine("  (x_x)     (x_x)     (x_x)");
+Console.WriteLine("  /|_|\\     /|_|\\     /|_|\\");
+Console.WriteLine("   / \\       / \\       / \\");
+Console.WriteLine();
+Console.Write("Radio: ");
+Console.WriteLine("\"Khoa cua lai. Chung dang toi!\"");
+Console.WriteLine();
+Console.WriteLine($"Nguoi song sot: {ten}");
+Console.WriteLine($"Mau: {mau}\tDan: {dan}\tDem: {dem}");
+Console.WriteLine();
+Console.WriteLine("1. Choi");
+Console.WriteLine("2. Huong dan");
+Console.WriteLine("0. Thoat");

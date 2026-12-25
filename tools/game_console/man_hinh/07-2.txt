@@ -1,0 +1,68 @@
+#1828c4d910b551b4
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[1]]
+Vao game...
+Vu khi: Pistol, moi vien 20 sat thuong.
+
+--- DEM 1/3 ---
+
+[1] 60 mau 8 m  [2] 60 mau 9 m  [3] 60 mau 10 m  [4] 60 mau 11 m  
+Mau 100 | Tuong 200 | Dan 36 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Trung con 1, con 40 mau.
+Truot.
+Trung con 1, con 20 mau.
+
+[1] 20 mau 5 m  [2] 60 mau 6 m  [3] 60 mau 7 m  [4] 60 mau 8 m  
+Mau 100 | Tuong 200 | Dan 33 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Con 1 guc! Con lai 3.
+Trung con 2, con 40 mau.
+Trung con 2, con 20 mau.
+
+[2] 20 mau 3 m  [3] 60 mau 4 m  [4] 60 mau 5 m  
+Mau 100 | Tuong 200 | Dan 30 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[2]]
+Con 2 guc! Con lai 2.
+
+[3] 60 mau 1 m  [4] 60 mau 2 m  
+Mau 100 | Tuong 200 | Dan 29 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Truot.
+Truot.
+Truot.
+
+[3] 60 mau 0 m  [4] 60 mau 0 m  
+Mau 100 | Tuong 200 | Dan 26 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Trung con 3, con 40 mau.
+Truot.
+Trung con 3, con 20 mau.
+Ram! 2 con dap tuong, tuong con 190.
+
+[3] 20 mau 0 m  [4] 60 mau 0 m  
+Mau 100 | Tuong 190 | Dan 23 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Con 3 guc! Con lai 1.
+Truot.
+Trung con 4, con 40 mau.
+Ram! 1 con dap tuong, tuong con 185.
+
+[4] 40 mau 0 m  
+Mau 100 | Tuong 185 | Dan 20 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: 

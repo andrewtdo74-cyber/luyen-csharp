@@ -1,0 +1,48 @@
+string ten = "An";
+int mau = 100;
+int dan = 36;
+int dem = 1;
+string vuKhi = "Pistol";
+const int MauToiDa = 100;
+const int SatThuong = 20;
+
+Console.WriteLine("====================================");
+Console.WriteLine("        ZOMBIE TOWN SURVIVAL");
+Console.WriteLine("====================================");
+Console.WriteLine();
+Console.WriteLine("  (x_x)     (x_x)     (x_x)");
+Console.WriteLine("  /|_|\\     /|_|\\     /|_|\\");
+Console.WriteLine("   / \\       / \\       / \\");
+Console.WriteLine();
+Console.Write("Radio: ");
+Console.WriteLine("\"Khoa cua lai. Chung dang toi!\"");
+Console.WriteLine();
+Console.WriteLine($"Nguoi song sot: {ten}");
+Console.WriteLine($"Mau: {mau}/{MauToiDa}\tDan: {dan}\tDem: {dem}");
+Console.WriteLine($"Vu khi: {vuKhi}, moi vien {SatThuong} sat thuong");
+Console.WriteLine();
+Console.WriteLine("1. Choi");
+Console.WriteLine("2. Huong dan");
+Console.WriteLine("0. Thoat");
+
+Console.WriteLine();
+Console.WriteLine($"--- DEM {dem} ---");
+string tenZombie = "Walker";
+int mauZombie = 60;
+Console.WriteLine($"{tenZombie} xuat hien, {mauZombie} mau.");
+
+dan = dan - 1;
+mauZombie = mauZombie - SatThuong;
+Console.WriteLine($"Doang! {tenZombie} con {mauZombie} mau, ban con {dan} vien.");
+
+dan = dan - 1;
+mauZombie = mauZombie - SatThuong;
+Console.WriteLine($"Doang! {tenZombie} con {mauZombie} mau, ban con {dan} vien.");
+
+dan = dan - 1;
+mauZombie = mauZombie - SatThuong;
+Console.WriteLine($"Doang! {tenZombie} con {mauZombie} mau, ban con {dan} vien.");
+
+Console.WriteLine($"{tenZombie} guc! {ten} song sot qua dem {dem}.");
+dem = dem + 1;
+Console.WriteLine($"Mau: {mau}/{MauToiDa}\tDan: {dan}\tDem: {dem}");

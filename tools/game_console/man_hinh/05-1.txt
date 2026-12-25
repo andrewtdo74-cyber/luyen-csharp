@@ -1,0 +1,22 @@
+#ff2bb214e7eb999e
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+Mau: 100/100	Dan: 36	Dem: 1
+Vu khi: Pistol, moi vien 20 sat thuong
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[2]]
+Ban ngay chia 12 AP: tim dan, sua tuong, nghi.
+Ban dem giu tuong va song sot toi sang.

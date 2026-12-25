@@ -1,0 +1,62 @@
+#60cde039ca5dc3c7
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[1]]
+Vao game...
+Vu khi: Pistol, moi vien 20 sat thuong.
+
+--- DEM 1/3 ---
+
+#........W..W....
+#.........W......
+#..........W.....
+Mau 100 | Tuong 200 | Dan 36 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Trung con 1, con 40 mau.
+Truot.
+Trung con 1, con 20 mau.
+
+#.....W..W.......
+#......W.........
+#.......W........
+Mau 100 | Tuong 200 | Dan 33 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Con 1 guc! Con lai 3.
+Trung con 2, con 40 mau.
+Trung con 2, con 20 mau.
+
+#.....W..........
+#...W............
+#....W...........
+Mau 100 | Tuong 200 | Dan 30 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[2]]
+Con 2 guc! Con lai 2.
+
+#..W.............
+#................
+#.W..............
+Mau 100 | Tuong 200 | Dan 29 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Truot.
+Truot.
+Truot.
+
+#W...............
+#................
+#W...............
+Mau 100 | Tuong 200 | Dan 26 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: 

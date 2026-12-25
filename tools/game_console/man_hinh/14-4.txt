@@ -1,0 +1,21 @@
+#9af2308cbe9e4fd1
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+Menu: choi / tiep / huongdan / nhatky / xephang / thoat
+Chon: [[xephang]]
+Chua co ai trong bang xep hang.
+
+Menu: choi / tiep / huongdan / nhatky / xephang / thoat
+Chon: [[thoat]]
+Hen gap lai.

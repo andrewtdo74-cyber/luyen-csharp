@@ -1,0 +1,169 @@
+#2ad8f52fea21998a
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+1. Choi
+2. Huong dan
+3. Nhat ky
+4. Choi tiep
+0. Thoat
+Chon: [[1]]
+Vao game...
+
+--- DEM 1/5 ---
+4 Walker, 0 Runner, 0 Tank dang toi.
+3... 2... 1... Chung toi roi!
+Walker: Grrr...
+Walker: Grrr...
+Walker: Grrr...
+
+#...............W
+#..............W.
+#.............W..
+1.Walker(60) 2.Walker(60) 3.Walker(60) 
+Tren san: Walker x3 | sap toi: 1, tong 180 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 24, shell 0, go 4, do an 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Trung Walker, con 40 mau.
+Truot.
+Trung Walker, con 20 mau.
+Walker: Grrr...
+
+#............W.W.
+#...........W....
+#..........W.....
+1.Walker(60) 2.Walker(60) 3.Walker(20) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 200 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 9/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 24, shell 0, go 4, do an 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Walker guc!
+Trung Walker, con 40 mau.
+Trung Walker, con 20 mau.
+
+#.........W.W....
+#........W.......
+#................
+1.Walker(60) 2.Walker(20) 3.Walker(60) 
+Tren san: Walker x3 | sap toi: 0, tong 140 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 6/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 24, shell 0, go 4, do an 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[yeu]]
+Tu gio ngam con yeu nhat.
+Walker guc!
+Truot.
+Truot.
+
+#......W.W.......
+#................
+#................
+1.Walker(60) 2.Walker(60) 
+Tren san: Walker x2 | sap toi: 0, tong 120 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 3/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 24, shell 0, go 4, do an 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Truot.
+Trung Walker, con 40 mau.
+Truot.
+
+#...W.W..........
+#................
+#................
+1.Walker(40) 2.Walker(60) 
+Tren san: Walker x2 | sap toi: 0, tong 100 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 0/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 24, shell 0, go 4, do an 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+
+#W.W.............
+#................
+#................
+1.Walker(40) 2.Walker(60) 
+Tren san: Walker x2 | sap toi: 0, tong 100 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 12, shell 0, go 4, do an 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[khoe]]
+Tu gio ngam con khoe nhat.
+Trung Walker, con 20 mau.
+Walker guc!
+Truot.
+
+#W...............
+#................
+#................
+1.Walker(60) 
+Tren san: Walker x1 | sap toi: 0, tong 60 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 9/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 12, shell 0, go 4, do an 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Trung Walker, con 40 mau.
+Truot.
+Trung Walker, con 20 mau.
+Ram! 1 con dap tuong, tuong con 195.
+
+#W...............
+#................
+#................
+1.Walker(20) 
+Tren san: Walker x1 | sap toi: 0, tong 20 mau
+Mau   [##########] 100
+Tuong [#########.] 195
+Pistol 6/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 12, shell 0, go 4, do an 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Truot.
+Walker guc!
+
+An song sot qua dem 1!
+Nhat duoc 12 vien dan, dan: 24.
+
+--- SANG NGAY 2 --- (da luu game)
+Radio nhan ma: SVOOFS EBOH UPJ, HJV WJFO EBO
+Giai ma: RUNNER DANG TOI, GIU VIEN DAN
+
+AP 12 | Mau 100 | Tuong 195
+Tui: 1.Bang gac 2.Bang gac
+Kho: dan 28, shell 0, go 4, do an 0
+di <noi> / sua / nghi / an / xong: 

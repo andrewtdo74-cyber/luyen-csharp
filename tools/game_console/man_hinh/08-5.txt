@@ -1,0 +1,276 @@
+#81f9209f5aebaf1d
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[1]]
+Vao game...
+Vu khi: Pistol, moi vien 20 sat thuong.
+
+--- DEM 1/3 ---
+4 Walker, 0 Runner dang toi.
+
+#........W..W....
+#.........W......
+#..........W.....
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Mau   [##########] 100
+Tuong [##########] 200
+Dan 36 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban]]
+Trung Walker so 1, con 40 mau.
+Truot.
+Trung Walker so 1, con 20 mau.
+
+#.....W..W.......
+#......W.........
+#.......W........
+1.Walker(20) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Mau   [##########] 100
+Tuong [##########] 200
+Dan 33 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban]]
+Walker so 1 guc! Con lai 3.
+Trung Walker so 2, con 40 mau.
+Trung Walker so 2, con 20 mau.
+
+#.....W..........
+#...W............
+#....W...........
+2.Walker(20) 3.Walker(60) 4.Walker(60) 
+Mau   [##########] 100
+Tuong [##########] 200
+Dan 30 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban]]
+Walker so 2 guc! Con lai 2.
+Truot.
+Truot.
+
+#..W.............
+#................
+#.W..............
+3.Walker(60) 4.Walker(60) 
+Mau   [##########] 100
+Tuong [##########] 200
+Dan 27 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban]]
+Truot.
+Trung Walker so 3, con 40 mau.
+Truot.
+
+#W...............
+#................
+#W...............
+3.Walker(40) 4.Walker(60) 
+Mau   [##########] 100
+Tuong [##########] 200
+Dan 24 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban]]
+Trung Walker so 3, con 20 mau.
+Walker so 3 guc! Con lai 1.
+Truot.
+Ram! 1 con dap tuong, tuong con 195.
+
+#W...............
+#................
+#................
+4.Walker(60) 
+Mau   [##########] 100
+Tuong [#########.] 195
+Dan 21 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban]]
+Trung Walker so 4, con 40 mau.
+Truot.
+Trung Walker so 4, con 20 mau.
+Ram! 1 con dap tuong, tuong con 190.
+
+#W...............
+#................
+#................
+4.Walker(20) 
+Mau   [##########] 100
+Tuong [#########.] 190
+Dan 18 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban]]
+Truot.
+Walker so 4 guc! Con lai 0.
+
+An song sot qua dem 1!
+Nhat duoc 12 vien dan, dan: 28.
+
+--- SANG NGAY 2 ---
+Radio nhan ma: SVOOFS EBOH UPJ, HJV WJFO EBO
+Giai ma: RUNNER DANG TOI, GIU VIEN DAN
+Ban co 12 diem hanh dong (AP). Mau 100, tuong 190.
+Danh may AP di tim dan (0-12)? [[12]]
+Danh may AP sua tuong (0-0)? [[0]]
+Dan 76, tuong 190, mau 100.
+
+--- DEM 2/3 ---
+6 Walker, 3 Runner dang toi.
+
+#........W..W..R.
+#.........W..W..R
+#..........W..W.R
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [#########.] 190
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Chua con nao trong tam dao.
+
+#.....W..R.......
+#......W..R......
+#.......W.RW.....
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [#########.] 190
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Chua con nao trong tam dao.
+
+#..R..W..........
+#...R..W.........
+#...RW..W........
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [#########.] 190
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Chua con nao trong tam dao.
+
+#R.W.............
+#R..W............
+#RW..W...........
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [#########.] 190
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Trung Walker so 1, con 40 mau.
+Ram! 5 con dap tuong, tuong con 171.
+
+#R...............
+#R...............
+#RW..............
+1.Walker(40) 2.Walker(60) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [########..] 171
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Trung Walker so 1, con 20 mau.
+Ram! 8 con dap tuong, tuong con 137.
+
+#R...............
+#R...............
+#R...............
+1.Walker(20) 2.Walker(60) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [######....] 137
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Walker so 1 guc! Con lai 8.
+Ram! 8 con dap tuong, tuong con 103.
+
+#R...............
+#R...............
+#R...............
+2.Walker(60) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [#####.....] 103
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Trung Walker so 2, con 40 mau.
+Ram! 8 con dap tuong, tuong con 69.
+
+#R...............
+#R...............
+#R...............
+2.Walker(40) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [###.......] 69
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Trung Walker so 2, con 20 mau.
+Ram! 8 con dap tuong, tuong con 35.
+
+#R...............
+#R...............
+#R...............
+2.Walker(20) 3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [#.........] 35
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Walker so 2 guc! Con lai 7.
+Ram! 7 con dap tuong, tuong con 6.
+
+#R...............
+#R...............
+#R...............
+3.Walker(60) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [##########] 100
+Tuong [..........] 6
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Trung Walker so 3, con 40 mau.
+Ram! 2 con dap tuong, tuong con 0.
+3 con cao ban, mau con 74.
+
+ R...............
+ R...............
+ R...............
+3.Walker(40) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [#######...] 74
+Tuong [..........] 0
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Trung Walker so 3, con 20 mau.
+3 con cao ban, mau con 44.
+
+ R...............
+ R...............
+ R...............
+3.Walker(20) 4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [####......] 44
+Tuong [..........] 0
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Walker so 3 guc! Con lai 6.
+3 con cao ban, mau con 14.
+
+ R...............
+ R...............
+ R...............
+4.Walker(60) 5.Walker(60) 6.Walker(60) 7.Runner(35) 8.Runner(35) 9.Runner(35) 
+Mau   [#.........] 14
+Tuong [..........] 0
+Dan 76 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Trung Walker so 4, con 40 mau.
+3 con cao ban, mau con 0.
+
+An guc nga trong dem 2. THUA CUOC.
+
+=== NHAT KY ===
+Dem 1: ha 4/4 con, mau 100, tuong 190, dan 16.
+Dem 2: ha 3/9 con, mau 0, tuong 0, dan 76.
+Tong ha: 4 + 3 + 0 = 7 con.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[0]]
+Hen gap lai.

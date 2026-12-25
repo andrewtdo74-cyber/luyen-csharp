@@ -1,0 +1,174 @@
+#bfef77783ffcf6a2
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[1]]
+Vao game...
+Vu khi: Pistol, moi vien 20 sat thuong.
+
+--- DEM 1/3 ---
+
+4 Walker, cach 12 m, con dau 60 mau
+Mau 100 | Tuong 200 | Dan 36 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Trung!
+Truot.
+Trung!
+
+4 Walker, cach 9 m, con dau 20 mau
+Mau 100 | Tuong 200 | Dan 33 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Trung!
+Mot Walker guc, con 3.
+Trung!
+Trung!
+
+3 Walker, cach 6 m, con dau 20 mau
+Mau 100 | Tuong 200 | Dan 30 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Trung!
+Mot Walker guc, con 2.
+Truot.
+Truot.
+
+2 Walker, cach 3 m, con dau 60 mau
+Mau 100 | Tuong 200 | Dan 27 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Truot.
+Trung!
+Truot.
+
+2 Walker, cach 0 m, con dau 40 mau
+Mau 100 | Tuong 200 | Dan 24 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Trung!
+Trung!
+Mot Walker guc, con 1.
+Truot.
+Ram! 1 con dap tuong, tuong con 195.
+
+1 Walker, cach 0 m, con dau 60 mau
+Mau 100 | Tuong 195 | Dan 21 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Trung!
+Truot.
+Trung!
+Ram! 1 con dap tuong, tuong con 190.
+
+1 Walker, cach 0 m, con dau 20 mau
+Mau 100 | Tuong 190 | Dan 18 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[1]]
+Truot.
+Trung!
+Mot Walker guc, con 0.
+
+An song sot qua dem 1!
+Nhat duoc 12 vien dan, dan: 28.
+
+--- SANG NGAY 2 ---
+Ban co 12 diem hanh dong (AP). Mau 100, tuong 190.
+Danh may AP di tim dan (0-12)? [[12]]
+Danh may AP sua tuong (0-0)? [[0]]
+Dan 76, tuong 190, mau 100.
+
+--- DEM 2/3 ---
+
+8 Walker, cach 12 m, con dau 60 mau
+Mau 100 | Tuong 190 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+
+8 Walker, cach 9 m, con dau 60 mau
+Mau 100 | Tuong 190 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+
+8 Walker, cach 6 m, con dau 60 mau
+Mau 100 | Tuong 190 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+
+8 Walker, cach 3 m, con dau 60 mau
+Mau 100 | Tuong 190 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 100 | Tuong 190 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+Ram! 8 con dap tuong, tuong con 150.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 100 | Tuong 150 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+Ram! 8 con dap tuong, tuong con 110.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 100 | Tuong 110 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+Ram! 8 con dap tuong, tuong con 70.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 100 | Tuong 70 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+Ram! 8 con dap tuong, tuong con 30.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 100 | Tuong 30 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+Ram! 8 con dap tuong, tuong con 0.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 100 | Tuong 0 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+3 con cao ban, mau con 70.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 70 | Tuong 0 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+3 con cao ban, mau con 40.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 40 | Tuong 0 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+3 con cao ban, mau con 10.
+
+8 Walker, cach 0 m, con dau 60 mau
+Mau 10 | Tuong 0 | Dan 76 | Bang gac 2
+1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: [[9]]
+Ban luong cuong, mat mot luot.
+3 con cao ban, mau con 0.
+
+An guc nga trong dem 2. THUA CUOC.
+
+Dem 1: ha 4 con
+Dem 2: ha 0 con
+Dem 3: ha 0 con
+Tong cong 4 con.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[0]]
+Hen gap lai.

@@ -1,0 +1,49 @@
+#bb46bd0845940926
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+Mau: 100/100	Dan: 36	Dem: 1
+Vu khi: Pistol, moi vien 20 sat thuong
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[1]]
+Vao game...
+Du bao: 8 Walker, tong 480 mau, can 24 vien.
+Ban co 36 vien = 3 bang day va 0 vien le.
+Meo: Runner 35 mau, can 2 phat moi guc.
+
+--- DEM 1 ---
+Walker xuat hien, 60 mau.
+Cho no lai gan con may met roi ban (1-12)? [[9]]
+Xa qua, 3 vien chi trung 1. Walker con 40 mau.
+Walker dap tuong 15 giay, ban phai dung dao. Tuong 125/200.
+Walker guc! An song sot qua dem 1.
+Con 33 vien = 2 bang day va 9 vien le.
+Tuong con 62%.
+Mau: 100/100	Dan: 33	Dem: 2
+
+--- SANG NGAY 2 ---
+Ban co 12 diem hanh dong (AP).
+Danh may AP di tim dan? [[4]]
+Nhap dung so: True
+Tim duoc 16 vien, dan: 49.
+Danh may AP sua tuong? [[6]]
+Nhap dung so: True
+Con 2 AP de nghi.
+
++--------+---------+
+| Mau    |     100 |
+| Dan    |      49 |
+| Tuong  |    100% |
++--------+---------+
