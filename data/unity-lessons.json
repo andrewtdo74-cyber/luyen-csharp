@@ -733,120 +733,1295 @@
   "on": [
    "t5a",
    "t9a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Khi hai vật chạm nhau, Unity gọi một phương thức của bạn và đưa vào vật vừa chạm. Bạn ôn cách nhận object qua tham số, so sánh chữ, và kiểm tra `null`.",
+   "y": [
+    {
+     "ten": "Tham số có thể là cả một object",
+     "md": "Tới giờ tham số hay là một con số. Nó cũng có thể là **một vật**, và phương thức nhìn được mọi thứ `public` của vật đó:\n\n```csharp\nVat v = new Vat();\nv.nhan = \"Zombie\";\nv.mau = 60;\n\nDanTrung(v);\nConsole.WriteLine(v.mau);\n\nvoid DanTrung(Vat trung)\n{\n    Console.WriteLine($\"Trung {trung.nhan}\");\n    trung.mau -= 20;\n}\n\nclass Vat\n{\n    public string nhan = \"\";\n    public int mau;\n}\n```\nKết quả chạy:\n```text\nTrung Zombie\n40\n```\n\nMáu của `v` giảm thật, vì `trung` là tên thứ hai của **cùng một vật**. Unity cũng làm vậy: `OnTriggerEnter2D(Collider2D other)` đưa cho bạn vật vừa chạm qua tham số `other`."
+    },
+    {
+     "ten": "Lọc đúng vật cần xử lý",
+     "md": "Đạn có thể chạm zombie, wall hoặc mặt đất. Phần đầu phương thức nên **loại những trường hợp không quan tâm** rồi mới xử lý:\n\n```csharp\nDanCham(\"Dat\");\nDanCham(\"Zombie\");\n\nvoid DanCham(string nhan)\n{\n    if (nhan != \"Zombie\")\n    {\n        Console.WriteLine($\"Bo qua {nhan}\");\n        return;\n    }\n\n    Console.WriteLine(\"Tru 20 mau\");\n}\n```\nKết quả chạy:\n```text\nBo qua Dat\nTru 20 mau\n```\n\n`return` sớm như vậy giúp phần chính không bị lồng trong nhiều lớp `if`. Trong Unity, nhãn này gọi là **Tag** và kiểm tra bằng `other.CompareTag(\"Zombie\")`."
+    },
+    {
+     "ten": "null: chỗ đáng lẽ có vật mà lại trống",
+     "md": "`null` nghĩa là \"không có object nào\". Gọi phương thức trên `null` thì chương trình dừng với lỗi `NullReferenceException`, lỗi gặp nhiều nhất trong Unity.\n\n```csharp\nusing UnityEngine;\n\npublic class MauWalker : MonoBehaviour\n{\n    public int mau = 60;\n}\n\npublic class VienDan : MonoBehaviour\n{\n    void OnTriggerEnter2D(Collider2D other)\n    {\n        MauWalker w = other.GetComponent<MauWalker>();\n\n        if (w == null)\n        {\n            return;\n        }\n\n        w.mau -= 20;\n        Destroy(gameObject);\n    }\n}\n```\n\n`GetComponent<MauWalker>()` tìm script `MauWalker` trên vật vừa chạm. Vật đó không có thì kết quả là `null`, nên phải hỏi `if (w == null)` trước khi dùng `w.mau`."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nTui t = new Tui();\nThemGo(t);\nThemGo(t);\nConsole.WriteLine(t.go);\n\nvoid ThemGo(Tui x)\n{\n    x.go += 3;\n}\n\nclass Tui\n{\n    public int go = 0;\n}\n```",
+     "chon": [
+      "`0`",
+      "`3`",
+      "`6`"
+     ],
+     "dung": 2,
+     "vi_sao": "`x` và `t` là cùng một túi, nên mỗi lần gọi cộng thật vào túi đó."
+    },
+    {
+     "md": "`NullReferenceException` ở dòng `w.mau -= 20;` nghĩa là gì?",
+     "chon": [
+      "`mau` đang bằng 0",
+      "`w` đang là `null`, không có object nào để lấy `mau`",
+      "Viết sai cú pháp"
+     ],
+     "dung": 1,
+     "vi_sao": "Máu bằng 0 không gây lỗi. Lỗi này luôn nói rằng thứ đứng **trước dấu chấm** đang trống."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nKiem(\"Wall\");\nvoid Kiem(string nhan)\n{\n    if (nhan == \"wall\")\n    {\n        Console.WriteLine(\"Dung lai\");\n        return;\n    }\n    Console.WriteLine(\"Di tiep\");\n}\n```",
+     "chon": [
+      "`Dung lai`",
+      "`Di tiep`"
+     ],
+     "dung": 1,
+     "vi_sao": "C# phân biệt chữ hoa và chữ thường: `\"Wall\"` khác `\"wall\"`. Đặt Tag trong Unity cũng phải gõ đúng từng chữ."
+    }
+   ],
+   "lam": {
+    "ten": "Viên đạn chỉ trúng zombie",
+    "md": "Viết phương thức `Trung(Vat v)`: nếu nhãn khác `Zombie` thì bỏ qua, nếu đúng thì trừ 20 máu và in máu còn lại. Thử với một wall 200 máu và một Walker 60 máu:\n```text\nWall: bo qua\nZombie: con 40\n```",
+    "goi_y": [
+     "Class `Vat` cần hai biến `nhan` và `mau`.",
+     "Kiểm tra trường hợp bỏ qua trước rồi `return`."
+    ],
+    "giai": "```csharp\nVat wall = new Vat { nhan = \"Wall\", mau = 200 };\nVat walker = new Vat { nhan = \"Zombie\", mau = 60 };\n\nTrung(wall);\nTrung(walker);\n\nvoid Trung(Vat v)\n{\n    if (v.nhan != \"Zombie\")\n    {\n        Console.WriteLine($\"{v.nhan}: bo qua\");\n        return;\n    }\n\n    v.mau -= 20;\n    Console.WriteLine($\"{v.nhan}: con {v.mau}\");\n}\n\nclass Vat\n{\n    public string nhan = \"\";\n    public int mau;\n}\n```\nKết quả chạy:\n```text\nWall: bo qua\nZombie: con 40\n```\n`new Vat { nhan = \"Wall\", mau = 200 }` là cách viết gọn: tạo object và điền giá trị ngay trong một dòng."
+   }
+  }
  },
  "u11": {
   "on": [
    "t5a",
    "t9a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Bảng va chạm giữa các layer là một bảng chỉ có hai câu trả lời: chạm hoặc không. Bạn ôn kiểu `bool`, cách ghép điều kiện, và mảng hai chiều.",
+   "y": [
+    {
+     "ten": "Ghép điều kiện bằng &&, || và !",
+     "md": "Kiểu `bool` chỉ có `true` hoặc `false`. Ba dấu dưới đây ghép nhiều câu hỏi thành một:\n\n| Viết | Đọc là | Đúng khi |\n|---|---|---|\n| `a && b` | a **và** b | cả hai đều đúng |\n| `a \\|\\| b` | a **hoặc** b | ít nhất một cái đúng |\n| `!a` | **không** a | a sai |\n\n```csharp\nbool conDan = true;\nbool dangNap = true;\nbool conSong = true;\n\nbool duocBan = conDan && conSong && !dangNap;\nConsole.WriteLine(duocBan);\n\ndangNap = false;\nduocBan = conDan && conSong && !dangNap;\nConsole.WriteLine(duocBan);\n```\nKết quả chạy:\n```text\nFalse\nTrue\n```\n\n:::warn Phải tính lại\n`duocBan` không tự đổi khi `dangNap` đổi. Nó chỉ giữ kết quả của lần tính gần nhất, nên trong game bạn tính lại nó ở mỗi `Update`.\n:::"
+    },
+    {
+     "ten": "Bảng va chạm là mảng hai chiều",
+     "md": "Mảng hai chiều là một bảng có hàng và cột. Bảng dưới đây trả lời \"vật ở hàng có chạm vật ở cột không\", với thứ tự 0 là Dan, 1 là Wall, 2 là Zombie:\n\n```csharp\nbool[,] cham =\n{\n    { false, false, true },\n    { false, false, true },\n    { true,  true,  false },\n};\n\nint dan = 0, wall = 1, zombie = 2;\n\nConsole.WriteLine(cham[dan, wall]);\nConsole.WriteLine(cham[dan, zombie]);\nConsole.WriteLine(cham[zombie, wall]);\n```\nKết quả chạy:\n```text\nFalse\nTrue\nTrue\n```\n\nĐọc từng dòng: đạn bay xuyên wall của mình, đạn trúng zombie, zombie bị wall chặn. Đó đúng là luật trong GDD của bạn. Trong Unity, bảng này nằm ở **Edit > Project Settings > Physics 2D**, tab **Layer Collision Matrix**, bạn chỉ cần bỏ dấu tích."
+    },
+    {
+     "ten": "Vận tốc: để Unity di chuyển vật",
+     "md": "Khi vật có Rigidbody, bạn không tự cộng vị trí nữa mà đặt **vận tốc**, rồi Unity di chuyển và xử lý va chạm. Chương trình nhỏ này bắt chước việc đó, mỗi vòng lặp là một giây:\n\n```csharp\nint x = 0;\nint vanToc = 5;\n\nfor (int giay = 1; giay <= 3; giay++)\n{\n    x += vanToc;\n\n    if (x >= 10)\n    {\n        x = 10;\n        vanToc = 0;\n    }\n\n    Console.WriteLine(x);\n}\n```\nKết quả chạy:\n```text\n5\n10\n10\n```\n\nChạm wall ở `x = 10` thì vận tốc về 0 và vật đứng yên, dù vòng lặp vẫn chạy."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nbool coGo = true;\nbool coDinh = false;\nConsole.WriteLine(coGo && coDinh);\nConsole.WriteLine(coGo || coDinh);\n```",
+     "chon": [
+      "`True / True`",
+      "`False / True`",
+      "`False / False`"
+     ],
+     "dung": 1,
+     "vi_sao": "`&&` cần cả hai đúng nên ra `False`. `||` chỉ cần một cái đúng nên ra `True`."
+    },
+    {
+     "md": "Player chỉ được xây khi là ban ngày **và** còn ít nhất 2 AP. Điều kiện nào đúng?",
+     "chon": [
+      "`banNgay || ap >= 2`",
+      "`banNgay && ap >= 2`",
+      "`banNgay && ap > 2`"
+     ],
+     "dung": 1,
+     "vi_sao": "\"Và\" là `&&`. Dòng thứ ba bỏ mất trường hợp còn đúng 2 AP."
+    },
+    {
+     "md": "Vì sao đạn cần layer riêng, tách với layer của player?",
+     "chon": [
+      "Để tắt va chạm giữa đạn và wall mà player vẫn bị wall chặn nếu muốn",
+      "Để đạn bay nhanh hơn",
+      "Vì mỗi vật bắt buộc phải có một layer khác nhau"
+     ],
+     "dung": 0,
+     "vi_sao": "Layer là một nhóm. Bảng va chạm bật tắt theo **cặp nhóm**, nên hai vật cần luật khác nhau thì phải nằm ở hai nhóm."
+    }
+   ],
+   "lam": {
+    "ten": "Có được xây wall không?",
+    "md": "Viết phương thức `DuocXay(int ap, int go, int dinh)` trả về `bool`. Xây wall gỗ cần 2 AP, 5 gỗ và 2 đinh. In kết quả của ba trường hợp `(2, 5, 2)`, `(1, 9, 9)`, `(12, 5, 1)`:\n```text\nTrue\nFalse\nFalse\n```",
+    "goi_y": [
+     "Ba điều kiện phải cùng đúng, nối bằng `&&`.",
+     "\"Ít nhất 2\" viết là `>= 2`."
+    ],
+    "giai": "```csharp\nConsole.WriteLine(DuocXay(2, 5, 2));\nConsole.WriteLine(DuocXay(1, 9, 9));\nConsole.WriteLine(DuocXay(12, 5, 1));\n\nbool DuocXay(int ap, int go, int dinh)\n{\n    return ap >= 2 && go >= 5 && dinh >= 2;\n}\n```\nKết quả chạy:\n```text\nTrue\nFalse\nFalse\n```\nKhông cần viết `if (...) return true; else return false;`. Biểu thức điều kiện đã là `true` hoặc `false` rồi."
+   }
+  }
  },
  "u12": {
   "on": [
    "t5a",
    "t9b"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "Raycast bắn một tia vô hình và trả lời hai câu cùng lúc: có trúng không, và trúng cái gì. Bạn ôn cách một phương thức trả về nhiều kết quả bằng `out`.",
+   "y": [
+    {
+     "ten": "return chỉ đưa ra một giá trị, out đưa thêm",
+     "md": "Phương thức dưới đây trả về `bool` cho câu hỏi \"có trúng không\", và dùng `out` để đưa thêm vị trí trúng:\n\n```csharp\nif (BanTia(0, 12, out int viTri))\n{\n    Console.WriteLine($\"Trung o x = {viTri}\");\n}\n\nbool BanTia(int tu, int tam, out int noiTrung)\n{\n    int xZombie = 8;\n\n    if (xZombie >= tu && xZombie <= tu + tam)\n    {\n        noiTrung = xZombie;\n        return true;\n    }\n\n    noiTrung = 0;\n    return false;\n}\n```\nKết quả chạy:\n```text\nTrung o x = 8\n```\n\n- `out int noiTrung` là tham số **đi ra**: phương thức điền giá trị vào, bên gọi nhận lấy.\n- Phương thức **bắt buộc** gán giá trị cho `out` trước mọi `return`, kể cả khi không trúng.\n- Bên gọi viết `out int viTri` để vừa tạo biến vừa nhận kết quả.\n\nRaycast 3D của Unity dùng đúng khuôn này: `if (Physics.Raycast(goc, huong, out RaycastHit hit, tam))`."
+    },
+    {
+     "ten": "Raycast 2D trả về một gói kết quả",
+     "md": "Bản 2D không dùng `out` mà trả về một gói `RaycastHit2D`. Muốn biết có trúng không thì xem `collider` có trống hay không:\n\n```csharp\nusing UnityEngine;\n\npublic class ThuTia : MonoBehaviour\n{\n    public float tam = 12f;\n    public LayerMask lopZombie;\n\n    void Update()\n    {\n        RaycastHit2D trung = Physics2D.Raycast(transform.position, Vector2.right, tam, lopZombie);\n\n        if (trung.collider != null)\n        {\n            Debug.Log($\"Trung {trung.collider.name}, cach {trung.distance}\");\n        }\n    }\n}\n```\n\nBốn thông tin đưa vào là: bắn **từ đâu**, **hướng nào**, **xa bao nhiêu**, và chỉ xét **layer nào**."
+    },
+    {
+     "ten": "Tìm con gần nhất trong tầm",
+     "md": "Tia dừng lại ở vật đầu tiên. Nếu tự viết, bạn phải đi qua danh sách và giữ lại con gần nhất:\n\n```csharp\nint[] viTriZombie = { 11, 4, 7 };\nint ganNhat = 999;\n\nforeach (int x in viTriZombie)\n{\n    if (x < ganNhat)\n    {\n        ganNhat = x;\n    }\n}\n\nConsole.WriteLine(ganNhat);\n```\nKết quả chạy:\n```text\n4\n```\n\nBắt đầu bằng một số rất lớn để con đầu tiên chắc chắn được nhận. Mỗi lần gặp con gần hơn thì thay."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nbool ok = LayDan(5, out int conThieu);\nConsole.WriteLine($\"{ok} {conThieu}\");\n\nbool LayDan(int can, out int thieu)\n{\n    int trongKho = 3;\n    thieu = Math.Max(can - trongKho, 0);\n    return thieu == 0;\n}\n```",
+     "chon": [
+      "`True 0`",
+      "`False 2`",
+      "`False 0`"
+     ],
+     "dung": 1,
+     "vi_sao": "Cần 5 mà kho có 3 nên thiếu 2. `thieu == 0` sai nên trả về `False`."
+    },
+    {
+     "md": "Đoạn code này có báo lỗi không?\n```csharp\nbool Tim(out int x)\n{\n    return false;\n}\nConsole.WriteLine(Tim(out int k));\n```",
+     "chon": [
+      "Có, vì chưa gán giá trị cho `x` trước khi `return`",
+      "Không, `x` tự bằng 0"
+     ],
+     "dung": 0,
+     "vi_sao": "Rider báo `The out parameter 'x' must be assigned to before control leaves the current method`. Thêm `x = 0;` trước `return` là hết."
+    },
+    {
+     "md": "Tia của súng bắn trúng chính collider của player. Cách sửa gọn nhất là gì?",
+     "chon": [
+      "Giảm tầm bắn",
+      "Chỉ cho tia xét layer của zombie",
+      "Xóa collider của player"
+     ],
+     "dung": 1,
+     "vi_sao": "Tham số layer khiến tia bỏ qua mọi thứ khác, kể cả player và wall của mình."
+    }
+   ],
+   "lam": {
+    "ten": "Dao chỉ đánh con đứng sát",
+    "md": "Dao với tới 2 unit về bên phải. Viết `bool DanhDao(int xPlayer, int[] zombie, out int trung)` tìm con **gần nhất** đứng trong tầm. Player ở 0, thử với zombie ở `{ 5, 2, 1 }` và `{ 5, 9 }`:\n```text\nTrung con o 1\nDanh truot\n```",
+    "goi_y": [
+     "Trong tầm nghĩa là `x >= xPlayer && x <= xPlayer + 2`.",
+     "Bắt đầu với `trung = 999;`. Cuối phương thức, còn 999 thì là không trúng con nào."
+    ],
+    "giai": "```csharp\nThu(new int[] { 5, 2, 1 });\nThu(new int[] { 5, 9 });\n\nvoid Thu(int[] zombie)\n{\n    if (DanhDao(0, zombie, out int trung))\n    {\n        Console.WriteLine($\"Trung con o {trung}\");\n    }\n    else\n    {\n        Console.WriteLine(\"Danh truot\");\n    }\n}\n\nbool DanhDao(int xPlayer, int[] zombie, out int trung)\n{\n    trung = 999;\n\n    foreach (int x in zombie)\n    {\n        bool trongTam = x >= xPlayer && x <= xPlayer + 2;\n\n        if (trongTam && x < trung)\n        {\n            trung = x;\n        }\n    }\n\n    return trung != 999;\n}\n```\nKết quả chạy:\n```text\nTrung con o 1\nDanh truot\n```\nTrong Unity bạn không cần danh sách vị trí, vì Raycast hoặc OverlapCircle lo phần tìm. Phần chọn con gần nhất thì vẫn là đoạn này."
+   }
+  }
  },
  "u13": {
   "on": [
    "t13d",
    "t11b"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "JSON là cách ghi một object thành chữ để lưu lại. Bạn ôn class chỉ dùng để chứa dữ liệu, rồi xem dữ liệu đó đi ra thành JSON và quay lại thành object.",
+   "y": [
+    {
+     "ten": "Class chỉ để chứa dữ liệu",
+     "md": "Không phải class nào cũng có hành động. Class dưới đây chỉ là một cái khay đựng đồ trong kho base:\n\n```csharp\nKho k = new Kho();\nk.go = 5;\nk.dan9mm = 36;\nk.vuKhi.Add(\"Pistol\");\nk.vuKhi.Add(\"Dao\");\n\nConsole.WriteLine($\"{k.go} go, {k.dan9mm} vien, {k.vuKhi.Count} vu khi\");\n\nclass Kho\n{\n    public int go;\n    public int dan9mm;\n    public List<string> vuKhi = new List<string>();\n}\n```\nKết quả chạy:\n```text\n5 go, 36 vien, 2 vu khi\n```\n\nGom hết vào một class thì khi lưu game chỉ cần lưu **một** object, không phải nhớ từng biến rời."
+    },
+    {
+     "ten": "JSON: object viết ra thành chữ",
+     "md": "```csharp\nusing System.Text.Json;\n\nKho k = new Kho { Go = 5, Dinh = 2 };\n\nstring chu = JsonSerializer.Serialize(k);\nConsole.WriteLine(chu);\n\nKho docLai = JsonSerializer.Deserialize<Kho>(chu)!;\nConsole.WriteLine(docLai.Go + docLai.Dinh);\n\nclass Kho\n{\n    public int Go { get; set; }\n    public int Dinh { get; set; }\n}\n```\nKết quả chạy:\n```text\n{\"Go\":5,\"Dinh\":2}\n7\n```\n\n- Ngoặc nhọn bao một object. Bên trong là từng cặp `\"tên\":giá trị`, cách nhau bằng dấu phẩy.\n- **Serialize** là object thành chữ, **Deserialize** là chữ thành object. Hai chiều ngược nhau.\n- `<Kho>` cho biết chữ đó phải đọc thành loại object nào.\n- `{ get; set; }` là property, một dạng biến có cửa vào, cửa ra. Bộ đọc JSON của .NET cần nó."
+    },
+    {
+     "ten": "Bản có sẵn trong Unity: JsonUtility",
+     "md": "```csharp\nusing UnityEngine;\n\n[System.Serializable]\npublic class KhoDo\n{\n    public int go;\n    public int dinh;\n}\n\npublic class ThuJson : MonoBehaviour\n{\n    void Start()\n    {\n        KhoDo k = new KhoDo { go = 5, dinh = 2 };\n        string chu = JsonUtility.ToJson(k);\n        KhoDo docLai = JsonUtility.FromJson<KhoDo>(chu);\n        Debug.Log($\"{chu} / {docLai.go}\");\n    }\n}\n```\n\n:::warn Hai chỗ khác với .NET\n1. `JsonUtility` chỉ lưu **biến** `public int go;`, còn property `{ get; set; }` thì **bỏ qua**, không báo lỗi gì.\n2. Class phải có dòng `[System.Serializable]` ở trên.\n\nNgoài ra nó không lưu được `Dictionary`.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "`{\"mau\":80,\"dem\":3}` là JSON của object nào?",
+     "chon": [
+      "Một danh sách gồm 80 và 3",
+      "Một object có `mau` bằng 80 và `dem` bằng 3",
+      "Một chuỗi tên là \"mau\""
+     ],
+     "dung": 1,
+     "vi_sao": "Ngoặc nhọn là object. Danh sách thì dùng ngoặc vuông, ví dụ `[80,3]`."
+    },
+    {
+     "md": "Đọc file save lên thành object thì dùng chiều nào?",
+     "chon": [
+      "Serialize (trong Unity là `ToJson`)",
+      "Deserialize (trong Unity là `FromJson`)"
+     ],
+     "dung": 1,
+     "vi_sao": "Đọc lên là từ chữ về object. `FromJson` nghĩa đen là \"từ JSON\"."
+    },
+    {
+     "md": "Trong Unity, lưu bằng `JsonUtility` mà mục `go` không có trong JSON. Nguyên nhân dễ gặp nhất?",
+     "chon": [
+      "`go` đang bằng 0",
+      "`go` khai báo là property `{ get; set; }`",
+      "File save quá lớn"
+     ],
+     "dung": 1,
+     "vi_sao": "Bằng 0 thì vẫn được ghi là `\"go\":0`. `JsonUtility` chỉ nhìn biến `public`, không nhìn property."
+    }
+   ],
+   "lam": {
+    "ten": "Lưu rồi đọc lại kho đồ",
+    "md": "Tạo class `Save` có `Dem` và `Mau`. Tạo một save ở đêm 3, máu 80, đổi thành JSON rồi in ra. Sau đó đọc ngược lại và in câu tóm tắt:\n```text\n{\"Dem\":3,\"Mau\":80}\nTiep tuc dem 3 voi 80 mau\n```",
+    "goi_y": [
+     "Dòng đầu file là `using System.Text.Json;`.",
+     "Dùng `{ get; set; }` vì đây là bản .NET, chưa phải Unity."
+    ],
+    "giai": "```csharp\nusing System.Text.Json;\n\nSave s = new Save { Dem = 3, Mau = 80 };\nstring chu = JsonSerializer.Serialize(s);\nConsole.WriteLine(chu);\n\nSave doc = JsonSerializer.Deserialize<Save>(chu)!;\nConsole.WriteLine($\"Tiep tuc dem {doc.Dem} voi {doc.Mau} mau\");\n\nclass Save\n{\n    public int Dem { get; set; }\n    public int Mau { get; set; }\n}\n```\nKết quả chạy:\n```text\n{\"Dem\":3,\"Mau\":80}\nTiep tuc dem 3 voi 80 mau\n```\nDấu `!` cuối dòng Deserialize nói với Rider rằng bạn chắc kết quả không phải `null`, để nó khỏi gạch vàng."
+   }
+  }
  },
  "u14": {
   "on": [
    "t5a",
    "t6a",
    "t15a"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "AI cơ bản là một chuỗi quyết định lặp lại liên tục: nhìn xem có gì, rồi chọn việc phải làm. Bạn ôn `if / else if` nhiều nhánh và phương thức trả về câu trả lời.",
+   "y": [
+    {
+     "ten": "Thứ tự các nhánh quyết định hành vi",
+     "md": "Walker của bạn có ba việc: đánh wall, đánh player, hoặc đi tới. Gom lựa chọn vào **một phương thức chỉ trả lời câu hỏi \"nên làm gì\"**:\n\n```csharp\nConsole.WriteLine(NghiGi(10, true));\nConsole.WriteLine(NghiGi(1, true));\nConsole.WriteLine(NghiGi(1, false));\n\nstring NghiGi(int khoangCach, bool conWall)\n{\n    if (khoangCach > 1)\n    {\n        return \"Di toi\";\n    }\n    else if (conWall)\n    {\n        return \"Danh wall\";\n    }\n    else\n    {\n        return \"Danh player\";\n    }\n}\n```\nKết quả chạy:\n```text\nDi toi\nDanh wall\nDanh player\n```\n\nC# xét **từ trên xuống** và dừng ở nhánh đúng đầu tiên. Đảo thứ tự hai nhánh đầu thì Walker sẽ đánh wall từ cách xa 10 unit."
+    },
+    {
+     "ten": "Mỗi vòng: nghĩ một lần, làm một bước",
+     "md": "AI không tính trước cả kế hoạch. Mỗi khung hình nó xem lại tình hình rồi nhích một bước:\n\n```csharp\nint xWalker = 4;\nint mauWall = 10;\n\nwhile (mauWall > 0)\n{\n    if (xWalker > 1)\n    {\n        xWalker--;\n        Console.WriteLine($\"Di, x = {xWalker}\");\n    }\n    else\n    {\n        mauWall -= 5;\n        Console.WriteLine($\"Danh, wall con {mauWall}\");\n    }\n}\n\nConsole.WriteLine(\"Wall sap\");\n```\nKết quả chạy:\n```text\nDi, x = 3\nDi, x = 2\nDi, x = 1\nDanh, wall con 5\nDanh, wall con 0\nWall sap\n```\n\nVòng `while` ở đây đóng vai `Update`. Trong Unity, bạn **bỏ** `while` và chỉ giữ phần bên trong."
+    },
+    {
+     "ten": "Ngẫu nhiên có kiểm soát",
+     "md": "Zombie giống hệt nhau trông rất giả. Thêm một chút ngẫu nhiên cho tốc độ là đủ:\n\n```csharp\nRandom r = new Random();\nint phanTram = r.Next(90, 111);\nConsole.WriteLine(phanTram >= 90 && phanTram <= 110);\n```\nKết quả chạy:\n```text\nTrue\n```\n\n`r.Next(90, 111)` cho số từ 90 tới **110**: số cuối không bao giờ ra.\n\n:::warn Unity có Random riêng\nVới số nguyên, `Random.Range(90, 111)` cũng không ra 111. Nhưng với số lẻ, `Random.Range(0.9f, 1.1f)` **có thể** ra đúng 1.1.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint kc = 1;\nif (kc < 10)\n{\n    Console.WriteLine(\"Duoi theo\");\n}\nelse if (kc < 2)\n{\n    Console.WriteLine(\"Can\");\n}\n```",
+     "chon": [
+      "`Duoi theo`",
+      "`Can`",
+      "`Duoi theo / Can`"
+     ],
+     "dung": 0,
+     "vi_sao": "1 nhỏ hơn 10 nên nhánh đầu chạy và dừng ở đó. Điều kiện **hẹp hơn** (`kc < 2`) phải đặt lên trước."
+    },
+    {
+     "md": "Muốn tung xúc xắc từ 1 tới 6, viết gì?",
+     "chon": [
+      "`r.Next(1, 6)`",
+      "`r.Next(1, 7)`",
+      "`r.Next(0, 6)`"
+     ],
+     "dung": 1,
+     "vi_sao": "Số cuối không được tính, nên muốn có 6 thì phải viết 7."
+    },
+    {
+     "md": "Vì sao không viết `while (mauWall > 0)` bên trong `Update()`?",
+     "chon": [
+      "Nó chạy hết trong một khung hình, wall sập ngay lập tức",
+      "Unity không cho dùng `while`",
+      "`while` chạy chậm hơn `if`"
+     ],
+     "dung": 0,
+     "vi_sao": "`Update` đã được gọi lặp lại rồi. Mỗi lần gọi chỉ nên làm một bước nhỏ."
+    }
+   ],
+   "lam": {
+    "ten": "Chống kẹt khi còn ít zombie",
+    "md": "Theo GDD, khi còn từ 3 zombie trở xuống thì chúng bỏ wall và lao thẳng tới player. Viết `string ChonMucTieu(int soConLai, bool conWall)` trả về `player` hoặc `wall`. In kết quả cho `(8, true)`, `(3, true)`, `(8, false)`:\n```text\nwall\nplayer\nplayer\n```",
+    "goi_y": [
+     "Có hai lý do để nhắm player: còn ít con, hoặc wall đã sập. Nối hai lý do bằng `||`."
+    ],
+    "giai": "```csharp\nConsole.WriteLine(ChonMucTieu(8, true));\nConsole.WriteLine(ChonMucTieu(3, true));\nConsole.WriteLine(ChonMucTieu(8, false));\n\nstring ChonMucTieu(int soConLai, bool conWall)\n{\n    if (soConLai <= 3 || !conWall)\n    {\n        return \"player\";\n    }\n\n    return \"wall\";\n}\n```\nKết quả chạy:\n```text\nwall\nplayer\nplayer\n```\nDòng `return \"wall\";` không cần `else`, vì chạy tới đó nghĩa là `if` ở trên đã không đúng."
+   }
+  }
  },
  "u15": {
   "on": [
    "t15a",
    "t5b",
    "t12b"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "State Machine là cách nói \"lúc này đang ở trạng thái nào, và khi nào thì chuyển sang trạng thái khác\". Trong C#, trạng thái là `enum`, còn chọn việc theo trạng thái là `switch`.",
+   "y": [
+    {
+     "ten": "enum: danh sách tên cố định",
+     "md": "Lưu trạng thái bằng chữ thì gõ sai một chữ là hỏng mà không ai báo. `enum` cho bạn một danh sách tên, gõ sai là Rider gạch đỏ ngay:\n\n```csharp\nTrangThai tt = TrangThai.Ngay;\nConsole.WriteLine(tt);\n\ntt = TrangThai.Dem;\nConsole.WriteLine(tt == TrangThai.Dem);\n\nenum TrangThai\n{\n    Ngay,\n    HoangHon,\n    Dem,\n    KetToan\n}\n```\nKết quả chạy:\n```text\nNgay\nTrue\n```\n\nBiến `tt` tại một thời điểm chỉ giữ **đúng một** trong bốn tên. Nhờ vậy game không thể vừa là ngày vừa là đêm. Nếu dùng bốn biến `bool` thì chuyện đó rất dễ xảy ra."
+    },
+    {
+     "ten": "switch: mỗi trạng thái một việc",
+     "md": "```csharp\nTrangThai tt = TrangThai.HoangHon;\n\nswitch (tt)\n{\n    case TrangThai.Ngay:\n        Console.WriteLine(\"Loot hoac xay\");\n        break;\n\n    case TrangThai.HoangHon:\n        Console.WriteLine(\"10 giay ve vi tri\");\n        break;\n\n    case TrangThai.Dem:\n        Console.WriteLine(\"Zombie toi\");\n        break;\n}\n\nenum TrangThai { Ngay, HoangHon, Dem }\n```\nKết quả chạy:\n```text\n10 giay ve vi tri\n```\n\n- `switch (tt)` nhìn giá trị của `tt`, nhảy thẳng tới `case` khớp.\n- `break;` kết thúc nhánh đó. Thiếu nó, C# báo lỗi.\n- Nhánh `default:` (nếu có) chạy khi không `case` nào khớp."
+    },
+    {
+     "ten": "Chuyển trạng thái ở một chỗ duy nhất",
+     "md": "Lúc **vừa vào** một trạng thái thường có việc chỉ làm một lần: đổi nhạc, thả zombie. Gom việc đó vào một phương thức:\n\n```csharp\nTrangThai tt = TrangThai.Ngay;\nint ap = 2;\n\nap -= 2;\n\nif (tt == TrangThai.Ngay && ap <= 0)\n{\n    ChuyenSang(TrangThai.HoangHon);\n}\n\nvoid ChuyenSang(TrangThai moi)\n{\n    Console.WriteLine($\"{tt} -> {moi}\");\n    tt = moi;\n}\n\nenum TrangThai { Ngay, HoangHon, Dem }\n```\nKết quả chạy:\n```text\nNgay -> HoangHon\n```\n\n:::key Hai câu hỏi cho mỗi trạng thái\nĐang ở đây thì **làm gì mỗi khung hình**? Và **điều kiện nào** thì rời đi, đi tới đâu? Trả lời được hai câu này cho từng trạng thái là vẽ xong state machine, code chỉ là chép lại.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nDen d = Den.Vang;\nswitch (d)\n{\n    case Den.Xanh: Console.WriteLine(\"Di\"); break;\n    case Den.Vang: Console.WriteLine(\"Cham\"); break;\n    default: Console.WriteLine(\"Dung\"); break;\n}\nenum Den { Xanh, Vang, Do }\n```",
+     "chon": [
+      "`Di`",
+      "`Cham`",
+      "`Dung`"
+     ],
+     "dung": 1,
+     "vi_sao": "`d` là `Vang` nên nhảy thẳng tới nhánh đó. `default` chỉ chạy khi không nhánh nào khớp, ví dụ `Do`."
+    },
+    {
+     "md": "Vì sao dùng `enum` thay cho `string` để giữ trạng thái?",
+     "chon": [
+      "Vì `enum` in ra đẹp hơn",
+      "Vì gõ sai tên thì Rider báo lỗi ngay",
+      "Vì `string` không so sánh được"
+     ],
+     "dung": 1,
+     "vi_sao": "`\"Hoanghon\"` và `\"HoangHon\"` đều là chuỗi hợp lệ, sai mà vẫn chạy. Với `enum`, tên không có trong danh sách thì không biên dịch được."
+    },
+    {
+     "md": "Walker đang ở trạng thái đánh wall, và wall vừa sập. Việc cần làm là gì?",
+     "chon": [
+      "Chuyển sang trạng thái đi tới player",
+      "Giữ nguyên trạng thái, chờ wall mọc lại",
+      "Xóa Walker"
+     ],
+     "dung": 0,
+     "vi_sao": "\"Wall sập\" là **điều kiện rời đi** của trạng thái đánh wall. Mỗi trạng thái đều cần ít nhất một lối ra."
+    }
+   ],
+   "lam": {
+    "ten": "Vòng một ngày",
+    "md": "Viết `enum TrangThai { Ngay, HoangHon, Dem, KetToan }` và phương thức `TrangThai Tiep(TrangThai t)` trả về trạng thái kế tiếp. Sau `KetToan` thì quay lại `Ngay`. Bắt đầu từ `Ngay`, chuyển 4 lần:\n```text\nHoangHon\nDem\nKetToan\nNgay\n```",
+    "goi_y": [
+     "Trong `switch`, mỗi nhánh `return` luôn trạng thái kế tiếp thì không cần `break`.",
+     "Dùng `default: return TrangThai.Ngay;` cho nhánh `KetToan`."
+    ],
+    "giai": "```csharp\nTrangThai tt = TrangThai.Ngay;\n\nfor (int i = 0; i < 4; i++)\n{\n    tt = Tiep(tt);\n    Console.WriteLine(tt);\n}\n\nTrangThai Tiep(TrangThai t)\n{\n    switch (t)\n    {\n        case TrangThai.Ngay: return TrangThai.HoangHon;\n        case TrangThai.HoangHon: return TrangThai.Dem;\n        case TrangThai.Dem: return TrangThai.KetToan;\n        default: return TrangThai.Ngay;\n    }\n}\n\nenum TrangThai { Ngay, HoangHon, Dem, KetToan }\n```\nKết quả chạy:\n```text\nHoangHon\nDem\nKetToan\nNgay\n```\nĐây là khung của việc **GameManager chạy vòng Ngày, Hoàng hôn, Đêm, Kết toán**. Trong game thật còn thêm một lối ra nữa: player chết thì sang Game Over."
+   }
+  }
  },
  "u16": {
   "on": [
    "t7a",
    "t9a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Âm thanh trong game là một danh sách file và câu hỏi \"lúc này phát file nào\". Bạn ôn mảng, cách chọn ngẫu nhiên trong mảng, và phương thức nhận tham số.",
+   "y": [
+    {
+     "ten": "Mảng: một dãy có số thứ tự",
+     "md": "Một tiếng súng lặp đi lặp lại nghe rất chán, nên người ta thu vài bản rồi phát ngẫu nhiên. Vài bản đó nằm trong một mảng:\n\n```csharp\nstring[] tiengSung = { \"ban_1\", \"ban_2\", \"ban_3\" };\n\nConsole.WriteLine(tiengSung[0]);\nConsole.WriteLine(tiengSung.Length);\nConsole.WriteLine(tiengSung[tiengSung.Length - 1]);\n```\nKết quả chạy:\n```text\nban_1\n3\nban_3\n```\n\nMảng giống `List` nhưng **độ dài cố định** từ lúc tạo. Mảng dùng `Length`, còn `List` dùng `Count`."
+    },
+    {
+     "ten": "Chọn ngẫu nhiên, và tránh lặp lại",
+     "md": "```csharp\nstring[] tieng = { \"a\", \"b\", \"c\" };\nRandom r = new Random();\nint truoc = 0;\n\nfor (int lan = 0; lan < 5; lan++)\n{\n    int chon = r.Next(tieng.Length);\n\n    if (chon == truoc)\n    {\n        chon = (chon + 1) % tieng.Length;\n    }\n\n    Console.WriteLine(chon != truoc);\n    truoc = chon;\n}\n```\nKết quả chạy:\n```text\nTrue\nTrue\nTrue\nTrue\nTrue\n```\n\n- `r.Next(tieng.Length)` cho số từ 0 tới `Length - 1`, luôn là vị trí hợp lệ.\n- `(chon + 1) % tieng.Length` là mẹo **đi vòng**: tới cuối mảng thì quay về 0."
+    },
+    {
+     "ten": "Một phương thức phát âm thanh cho mọi nơi",
+     "md": "Trong Unity, `AudioSource` là cái loa, còn `AudioClip` là file âm thanh. Viết một phương thức chung thì chỗ kiểm tra lỗi cũng chỉ viết một lần:\n\n```csharp\nusing UnityEngine;\n\npublic class LoaGame : MonoBehaviour\n{\n    public AudioSource loa;\n    public AudioClip[] tiengSung;\n\n    public void PhatTiengSung()\n    {\n        if (tiengSung.Length == 0)\n        {\n            return;\n        }\n\n        int chon = Random.Range(0, tiengSung.Length);\n        loa.PlayOneShot(tiengSung[chon]);\n    }\n}\n```\n\n`PlayOneShot` phát chồng lên tiếng đang kêu, hợp với tiếng súng. `Play` thì cắt tiếng cũ, hợp với nhạc nền."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint[] a = { 4, 8, 15 };\nint vt = 2;\nvt = (vt + 1) % a.Length;\nConsole.WriteLine(a[vt]);\n```",
+     "chon": [
+      "`15`",
+      "`4`",
+      "Báo lỗi vượt quá mảng"
+     ],
+     "dung": 1,
+     "vi_sao": "(2 + 1) % 3 = 0, nên quay về phần tử đầu là 4. Không có `% a.Length` thì `a[3]` sẽ báo lỗi."
+    },
+    {
+     "md": "Mảng có 5 file âm thanh. Vị trí nào **không** hợp lệ?",
+     "chon": [
+      "`0`",
+      "`4`",
+      "`5`"
+     ],
+     "dung": 2,
+     "vi_sao": "5 phần tử thì vị trí chạy từ 0 tới 4. Dùng 5 sẽ gặp `IndexOutOfRangeException`."
+    },
+    {
+     "md": "Vì sao kiểm tra `tiengSung.Length == 0` trước khi phát?",
+     "chon": [
+      "Quên kéo file vào Inspector thì mảng rỗng, lấy phần tử sẽ báo lỗi",
+      "Để tiếng súng to hơn",
+      "Vì Unity bắt buộc"
+     ],
+     "dung": 0,
+     "vi_sao": "Kiểm tra rồi `return` thì game vẫn chạy, chỉ là không có tiếng."
+    }
+   ],
+   "lam": {
+    "ten": "Đổi nhạc theo ngày và đêm",
+    "md": "Viết phương thức `DoiNhac(string moi)`: chỉ đổi khi bài mới **khác** bài đang phát. Gọi lần lượt với `ngay`, `ngay`, `dem`:\n```text\nPhat ngay\nDang phat ngay roi\nPhat dem\n```",
+    "goi_y": [
+     "Cần biến `string dangPhat = \"\";` nằm ngoài phương thức để nhớ bài hiện tại.",
+     "Đổi xong nhớ gán `dangPhat = moi;`."
+    ],
+    "giai": "```csharp\nstring dangPhat = \"\";\n\nDoiNhac(\"ngay\");\nDoiNhac(\"ngay\");\nDoiNhac(\"dem\");\n\nvoid DoiNhac(string moi)\n{\n    if (moi == dangPhat)\n    {\n        Console.WriteLine($\"Dang phat {moi} roi\");\n        return;\n    }\n\n    dangPhat = moi;\n    Console.WriteLine($\"Phat {moi}\");\n}\n```\nKết quả chạy:\n```text\nPhat ngay\nDang phat ngay roi\nPhat dem\n```\nThiếu bước kiểm tra này, nhạc sẽ bị phát lại từ đầu mỗi khung hình và chỉ nghe thấy tiếng rè."
+   }
+  }
  },
  "u17": {
   "on": [
    "t6a",
    "t10a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Layout tự xếp các ô thẳng hàng, ScrollView cho cuộn khi danh sách dài. Việc của code là tạo đủ số ô từ dữ liệu. Bạn ôn cách đi qua một `List` và biến mỗi món thành một dòng.",
+   "y": [
+    {
+     "ten": "Dữ liệu một nơi, hiển thị một nơi",
+     "md": "Túi đồ có bao nhiêu món thì giao diện có bấy nhiêu dòng. Đừng tạo tay từng dòng, hãy sinh ra từ danh sách:\n\n```csharp\nList<Mon> tui = new List<Mon>\n{\n    new Mon { ten = \"Go\", soLuong = 5 },\n    new Mon { ten = \"Dinh\", soLuong = 2 },\n    new Mon { ten = \"Bang gac\", soLuong = 1 },\n};\n\nforeach (Mon m in tui)\n{\n    Console.WriteLine($\"{m.ten} x{m.soLuong}\");\n}\n\nclass Mon\n{\n    public string ten = \"\";\n    public int soLuong;\n}\n```\nKết quả chạy:\n```text\nGo x5\nDinh x2\nBang gac x1\n```\n\nTrong Unity, thay `Console.WriteLine` bằng `Instantiate(oMau, noiDung)`: tạo một bản sao của ô mẫu và đặt nó vào khung có Layout Group. Layout lo phần xếp thẳng hàng."
+    },
+    {
+     "ten": "Khi cần biết số thứ tự, dùng for",
+     "md": "`foreach` không cho biết đang ở món thứ mấy. Cần số thứ tự thì dùng `for`:\n\n```csharp\nList<string> vuKhi = new List<string> { \"Pistol\", \"Dao\", \"Riu\" };\n\nfor (int i = 0; i < vuKhi.Count; i++)\n{\n    Console.WriteLine($\"Phim {i + 1}: {vuKhi[i]}\");\n}\n```\nKết quả chạy:\n```text\nPhim 1: Pistol\nPhim 2: Dao\nPhim 3: Riu\n```\n\n`i` chạy từ 0 vì vị trí trong danh sách bắt đầu từ 0. Người chơi thì đếm từ 1, nên khi hiển thị phải cộng 1."
+    },
+    {
+     "ten": "Vẽ lại: xóa hết rồi tạo lại",
+     "md": "Nhặt thêm đồ thì giao diện phải đổi theo. Cách đơn giản nhất là làm sạch rồi vẽ lại từ đầu:\n\n```csharp\nList<string> tui = new List<string> { \"Go\" };\nList<string> manHinh = new List<string>();\n\nVeLai();\ntui.Add(\"Pin\");\nVeLai();\n\nvoid VeLai()\n{\n    manHinh.Clear();\n\n    foreach (string m in tui)\n    {\n        manHinh.Add($\"[{m}]\");\n    }\n\n    Console.WriteLine(string.Join(\" \", manHinh));\n}\n```\nKết quả chạy:\n```text\n[Go]\n[Go] [Pin]\n```\n\nQuên `Clear()` thì lần vẽ thứ hai sẽ ra `[Go] [Go] [Pin]`. Lỗi này rất hay gặp khi làm ScrollView. `string.Join(\" \", ...)` nối cả danh sách thành một chuỗi, chen dấu cách ở giữa."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nList<string> ds = new List<string> { \"A\", \"B\", \"C\" };\nfor (int i = 1; i < ds.Count; i++)\n{\n    Console.WriteLine(ds[i]);\n}\n```",
+     "chon": [
+      "`A / B / C`",
+      "`B / C`",
+      "`A / B`"
+     ],
+     "dung": 1,
+     "vi_sao": "`i` bắt đầu từ 1 nên bỏ qua món ở vị trí 0. Muốn đủ cả ba thì bắt đầu từ 0."
+    },
+    {
+     "md": "Mở túi đồ lần thứ hai thì mọi món hiện gấp đôi. Nguyên nhân dễ gặp nhất?",
+     "chon": [
+      "Không xóa các ô cũ trước khi tạo ô mới",
+      "Dữ liệu túi đồ bị nhân đôi",
+      "Layout Group bị lỗi"
+     ],
+     "dung": 0,
+     "vi_sao": "Dữ liệu vẫn đúng, chỉ là phần hiển thị vẽ thêm lên phần cũ. Hãy làm sạch trước khi vẽ."
+    },
+    {
+     "md": "Muốn khóa nút khi thiếu AP, giá trị nào đưa vào `nut.interactable`?",
+     "chon": [
+      "`ap`",
+      "`ap >= chiPhi`",
+      "`\"khoa\"`"
+     ],
+     "dung": 1,
+     "vi_sao": "`interactable` là `bool`: `true` là bấm được. Phép so sánh cho ra đúng kiểu đó."
+    }
+   ],
+   "lam": {
+    "ten": "Danh sách hoạt động ban ngày",
+    "md": "Có 2 AP. In danh sách ba hoạt động kèm chi phí, hoạt động nào thiếu AP thì ghi `(khoa)`:\n```text\n1. Nghi ngoi - 1 AP\n2. Xay wall - 2 AP\n3. Loot slot 2 - 3 AP (khoa)\n```",
+    "goi_y": [
+     "Dùng class `HoatDong` có `ten` và `ap`, cho vào một `List`.",
+     "Tạo biến `string duoi = \"\";`, thiếu AP thì gán `duoi = \" (khoa)\";`, rồi nối vào cuối dòng in."
+    ],
+    "giai": "```csharp\nint apCon = 2;\n\nList<HoatDong> ds = new List<HoatDong>\n{\n    new HoatDong { ten = \"Nghi ngoi\", ap = 1 },\n    new HoatDong { ten = \"Xay wall\", ap = 2 },\n    new HoatDong { ten = \"Loot slot 2\", ap = 3 },\n};\n\nfor (int i = 0; i < ds.Count; i++)\n{\n    string duoi = \"\";\n\n    if (ds[i].ap > apCon)\n    {\n        duoi = \" (khoa)\";\n    }\n\n    Console.WriteLine($\"{i + 1}. {ds[i].ten} - {ds[i].ap} AP{duoi}\");\n}\n\nclass HoatDong\n{\n    public string ten = \"\";\n    public int ap;\n}\n```\nKết quả chạy:\n```text\n1. Nghi ngoi - 1 AP\n2. Xay wall - 2 AP\n3. Loot slot 2 - 3 AP (khoa)\n```\nViệc **Giao diện ban ngày** trong game của bạn là chính danh sách này, mỗi dòng thành một nút."
+   }
+  }
  },
  "u18": {
   "on": [
    "t5a",
    "t6a",
    "t11a"
-  ]
+  ],
+  "onc": {
+   "phut": 15,
+   "toinay": "Hôm nay có kiểm tra giữa khóa, nên phần này ôn rộng hơn: bảng tra nhanh, các lỗi hay mất điểm, và một chút về tỉ lệ cho Canvas Scaler. Đọc lướt chỗ nào đã chắc.",
+   "y": [
+    {
+     "ten": "Bảng tra nhanh trước giờ kiểm tra",
+     "md": "| Cần làm | Viết |\n|---|---|\n| Nhớ một con số qua nhiều khung hình | biến của class: `private int mau = 100;` |\n| Chỉnh được trong Inspector | `public float tocDo = 5f;` |\n| Chọn một trong nhiều việc | `if / else if / else`, hoặc `switch` với `enum` |\n| Lặp đủ N lần | `for (int i = 0; i < n; i++)` |\n| Làm với mọi món trong danh sách | `foreach (string m in tui)` |\n| Phương thức trả kết quả | `int Tinh(int a) { return a * 2; }` |\n| Trả thêm một kết quả nữa | tham số `out` |\n| Dùng lại class có sẵn | `class Tank : Zombie` |\n| Di chuyển đều trên mọi máy | nhân với `Time.deltaTime` |"
+    },
+    {
+     "ten": "Bốn lỗi hay mất điểm",
+     "md": "Chương trình này gom bốn chỗ dễ sai. Hãy tự đoán từng dòng in ra gì trước khi xem kết quả:\n\n```csharp\nint[] a = { 10, 20, 30 };\nConsole.WriteLine(a[a.Length - 1]);\n\nConsole.WriteLine(1 / 2);\n\nint dem = 0;\nfor (int i = 0; i <= 3; i++)\n{\n    dem++;\n}\nConsole.WriteLine(dem);\n\nint mau = 100;\nTru(mau);\nConsole.WriteLine(mau);\n\nvoid Tru(int m)\n{\n    m -= 10;\n}\n```\nKết quả chạy:\n```text\n30\n0\n4\n100\n```\n\n1. Phần tử cuối là `Length - 1`, không phải `Length`.\n2. Số nguyên chia số nguyên thì mất phần lẻ, `1 / 2` ra 0.\n3. `i <= 3` bắt đầu từ 0 thì chạy **4** lần: 0, 1, 2, 3.\n4. `Tru(mau)` chỉ đưa vào **bản chép** của con số, nên `mau` bên ngoài không đổi. Muốn đổi thì trả kết quả về: `mau = Tru(mau);`."
+    },
+    {
+     "ten": "Tỉ lệ màn hình",
+     "md": "Canvas Scaler phóng giao diện theo tỉ lệ giữa màn hình thật và màn hình bạn thiết kế:\n\n```csharp\nint thietKe = 1920;\n\nforeach (int that in new int[] { 960, 1920, 3840 })\n{\n    float tiLe = (float)that / thietKe;\n    Console.WriteLine($\"{that}: nut 200 thanh {200 * tiLe}\");\n}\n```\nKết quả chạy:\n```text\n960: nut 200 thanh 100\n1920: nut 200 thanh 200\n3840: nut 200 thanh 400\n```\n\nNút luôn chiếm cùng một phần của màn hình, dù màn hình to hay nhỏ. Nhớ có `(float)`, không thì màn hình nhỏ hơn thiết kế sẽ cho tỉ lệ bằng 0."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint a = 5;\nint b = a;\na = 8;\nConsole.WriteLine(b);\n```",
+     "chon": [
+      "`5`",
+      "`8`"
+     ],
+     "dung": 0,
+     "vi_sao": "`b = a` chép con số tại thời điểm đó. Về sau `a` đổi thì `b` không đổi theo."
+    },
+    {
+     "md": "Vòng lặp nào chạy đúng 5 lần?",
+     "chon": [
+      "`for (int i = 0; i <= 5; i++)`",
+      "`for (int i = 0; i < 5; i++)`",
+      "`for (int i = 1; i < 5; i++)`"
+     ],
+     "dung": 1,
+     "vi_sao": "Bắt đầu từ 0 và dùng `<` thì số lần chạy đúng bằng con số bên phải. Dòng đầu chạy 6 lần, dòng cuối chạy 4 lần."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nZombie z = new Tank();\nz.Danh();\n\nclass Zombie\n{\n    public virtual void Danh() { Console.WriteLine(\"10\"); }\n}\n\nclass Tank : Zombie\n{\n    public override void Danh() { Console.WriteLine(\"30\"); }\n}\n```",
+     "chon": [
+      "`10`",
+      "`30`"
+     ],
+     "dung": 1,
+     "vi_sao": "Biến có kiểu `Zombie` nhưng vật bên trong là `Tank`. Với `virtual` và `override`, C# chạy bản của **vật thật**."
+    },
+    {
+     "md": "`OnTriggerEnter2D` không chạy dù hai vật đi xuyên qua nhau. Kiểm tra gì trước?",
+     "chon": [
+      "Đã bật Is Trigger chưa, và ít nhất một vật có Rigidbody 2D chưa",
+      "Đã nhân `Time.deltaTime` chưa",
+      "Biến đã để `public` chưa"
+     ],
+     "dung": 0,
+     "vi_sao": "Unity chỉ gọi hàm này khi có collider bật **Is Trigger** và ít nhất một trong hai vật mang Rigidbody 2D."
+    }
+   ],
+   "lam": {
+    "ten": "Bài tổng hợp nhỏ: kết quả một đêm",
+    "md": "Có mảng máu zombie `{ 60, 35, 60 }` và 8 viên đạn, mỗi viên gây 20 sát thương. Bắn lần lượt từng con tới khi chết. In số viên dùng cho từng con, cuối cùng in số đạn còn lại:\n```text\nCon 1: 3 vien\nCon 2: 2 vien\nCon 3: 3 vien\nCon lai 0 vien\n```",
+    "goi_y": [
+     "Vòng `for` đi qua mảng, bên trong là vòng `while (mau > 0)`.",
+     "Trong `while`: trừ 20 máu, giảm đạn, tăng biến đếm số viên. Biến đếm phải đặt lại về 0 cho mỗi con."
+    ],
+    "giai": "```csharp\nint[] zombie = { 60, 35, 60 };\nint dan = 8;\n\nfor (int i = 0; i < zombie.Length; i++)\n{\n    int mau = zombie[i];\n    int soVien = 0;\n\n    while (mau > 0 && dan > 0)\n    {\n        mau -= 20;\n        dan--;\n        soVien++;\n    }\n\n    Console.WriteLine($\"Con {i + 1}: {soVien} vien\");\n}\n\nConsole.WriteLine($\"Con lai {dan} vien\");\n```\nKết quả chạy:\n```text\nCon 1: 3 vien\nCon 2: 2 vien\nCon 3: 3 vien\nCon lai 0 vien\n```\nĐiều kiện `dan > 0` để vòng lặp dừng khi hết đạn. Thử đổi thành 6 viên xem con thứ ba ra sao."
+   }
+  }
  },
  "u19": {
   "on": [
    "t9a",
    "t14a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Giao diện tốt là hiện đúng con số, đúng lúc, và nút bấm làm đúng việc. Bạn ôn cách định dạng số, và cách đưa một phương thức cho nút bấm giữ hộ.",
+   "y": [
+    {
+     "ten": "Định dạng con số cho dễ đọc",
+     "md": "```csharp\nint phut = 1;\nint giay = 5;\nint dan = 7;\n\nConsole.WriteLine($\"{phut}:{giay}\");\nConsole.WriteLine($\"{phut}:{giay:00}\");\nConsole.WriteLine($\"{dan,3} / 36\");\n```\nKết quả chạy:\n```text\n1:5\n1:05\n  7 / 36\n```\n\n- `{giay:00}` luôn hiện đủ hai chữ số, thiếu thì thêm số 0 ở trước. Đồng hồ đếm ngược cần cái này.\n- `{dan,3}` chừa đủ 3 chỗ, canh phải. Con số không nhảy qua nhảy lại khi đổi từ 10 xuống 9.\n\nĐổi tổng số giây thành phút và giây thì dùng phép chia và phần dư:\n\n```csharp\nint tong = 90;\nConsole.WriteLine($\"{tong / 60}:{tong % 60:00}\");\n```\nKết quả chạy:\n```text\n1:30\n```"
+    },
+    {
+     "ten": "Đưa phương thức cho nơi khác giữ",
+     "md": "Nút bấm không biết game của bạn là gì. Bạn đưa cho nó một việc, nó giữ hộ và chạy khi được bấm. Kiểu `Action` giữ được một phương thức:\n\n```csharp\nAction khiBam = SuaWall;\n\nConsole.WriteLine(\"Chua bam\");\nkhiBam();\n\nvoid SuaWall()\n{\n    Console.WriteLine(\"Wall +100\");\n}\n```\nKết quả chạy:\n```text\nChua bam\nWall +100\n```\n\n:::key Có ngoặc và không có ngoặc\n`SuaWall` là **bản thân phương thức**, để đưa cho nơi khác giữ. `SuaWall()` là **chạy ngay lập tức**. Trong Unity viết `nut.onClick.AddListener(SuaWall);`, không có ngoặc sau `SuaWall`.\n:::"
+    },
+    {
+     "ten": "Lambda: phương thức không cần đặt tên",
+     "md": "Khi việc cần làm chỉ có một dòng, viết thẳng tại chỗ bằng `() =>`:\n\n```csharp\nint ap = 12;\nAction nghi = () => ap -= 1;\nAction loot = () => ap -= 3;\n\nnghi();\nloot();\nConsole.WriteLine($\"Con {ap} AP\");\n```\nKết quả chạy:\n```text\nCon 8 AP\n```\n\n`() => ap -= 1` đọc là \"không nhận gì, khi được gọi thì trừ 1 AP\". Cách này tiện khi nhiều nút làm việc gần giống nhau, chỉ khác con số."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint tong = 125;\nConsole.WriteLine($\"{tong / 60}:{tong % 60:00}\");\n```",
+     "chon": [
+      "`2:5`",
+      "`2:05`",
+      "`2:08`"
+     ],
+     "dung": 1,
+     "vi_sao": "125 giây là 2 phút, dư 5 giây. `:00` thêm số 0 ở trước cho đủ hai chữ số."
+    },
+    {
+     "md": "Dòng nào gắn đúng việc cho nút?",
+     "chon": [
+      "`nut.onClick.AddListener(SuaWall());`",
+      "`nut.onClick.AddListener(SuaWall);`"
+     ],
+     "dung": 1,
+     "vi_sao": "Có ngoặc thì `SuaWall` chạy ngay lúc gắn, rồi đưa kết quả (không có gì) cho nút. Rider sẽ báo lỗi."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nAction a = () => Console.WriteLine(\"Ban\");\nConsole.WriteLine(\"Nap\");\na();\n```",
+     "chon": [
+      "`Ban / Nap`",
+      "`Nap / Ban`",
+      "`Nap`"
+     ],
+     "dung": 1,
+     "vi_sao": "Dòng đầu chỉ **cất** việc vào `a`, chưa chạy. Tới `a()` thì mới in `Ban`."
+    }
+   ],
+   "lam": {
+    "ten": "Bảng kết toán cuối đêm",
+    "md": "Viết `void KetToan(int dem, int soGiay, Action tiepTuc)`: in tiêu đề, thời gian dạng phút và giây, phần thưởng tối thiểu, rồi gọi `tiepTuc`. Gọi với đêm 3, 90 giây:\n```text\nHet dem 3\nThoi gian 1:30\nThuong 12 vien 9mm, 3 go\nSang ngay 4\n```",
+    "goi_y": [
+     "Khi gọi, đưa vào một lambda: `() => Console.WriteLine(\"Sang ngay 4\")`.",
+     "Dòng cuối của phương thức là `tiepTuc();`."
+    ],
+    "giai": "```csharp\nKetToan(3, 90, () => Console.WriteLine(\"Sang ngay 4\"));\n\nvoid KetToan(int dem, int soGiay, Action tiepTuc)\n{\n    Console.WriteLine($\"Het dem {dem}\");\n    Console.WriteLine($\"Thoi gian {soGiay / 60}:{soGiay % 60:00}\");\n    Console.WriteLine(\"Thuong 12 vien 9mm, 3 go\");\n    tiepTuc();\n}\n```\nKết quả chạy:\n```text\nHet dem 3\nThoi gian 1:30\nThuong 12 vien 9mm, 3 go\nSang ngay 4\n```\nMàn hình kết toán không cần biết sau nó là gì. Nó chỉ gọi việc được giao, nên dùng lại được cho cả màn Game Over."
+   }
+  }
  },
  "u20": {
   "on": [
    "t5a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Mask che bớt một phần hình, thường dùng cho thanh máu và ảnh đại diện. Phần C# đi kèm là đổi máu thành tỉ lệ từ 0 tới 1. Bạn ôn tỉ lệ, giới hạn, và toán tử ba ngôi.",
+   "y": [
+    {
+     "ten": "Từ con số thành tỉ lệ 0 tới 1",
+     "md": "Mọi thanh trong giao diện đều cần một số từ 0 (rỗng) tới 1 (đầy). Công thức luôn là **đang có chia cho tối đa**:\n\n```csharp\nConsole.WriteLine(TiLe(200, 200) == 1f);\nConsole.WriteLine(TiLe(50, 200) == 0.25f);\nConsole.WriteLine(TiLe(-10, 200) == 0f);\n\nfloat TiLe(int dangCo, int toiDa)\n{\n    return Math.Clamp((float)dangCo / toiDa, 0f, 1f);\n}\n```\nKết quả chạy:\n```text\nTrue\nTrue\nTrue\n```\n\n`Math.Clamp` giữ cho thanh không bị âm khi wall ăn thêm một đòn lúc đã hết máu. Trong Unity có sẵn `Mathf.Clamp01` làm đúng việc này."
+    },
+    {
+     "ten": "Toán tử ba ngôi: chọn một trong hai giá trị",
+     "md": "Khi `if / else` chỉ để chọn **một giá trị**, viết gọn trong một dòng:\n\n```csharp\nint mau = 25;\n\nstring sac1;\nif (mau <= 30)\n{\n    sac1 = \"do\";\n}\nelse\n{\n    sac1 = \"xanh\";\n}\n\nstring sac2 = mau <= 30 ? \"do\" : \"xanh\";\n\nConsole.WriteLine(sac1);\nConsole.WriteLine(sac2);\n```\nKết quả chạy:\n```text\ndo\ndo\n```\n\nĐọc là: `điều kiện ? giá trị khi đúng : giá trị khi sai`. Chỉ nên dùng khi cả dòng còn dễ đọc. Có từ ba lựa chọn trở lên thì quay về `if / else if`."
+    },
+    {
+     "ten": "Nối vào Unity",
+     "md": "```csharp\nusing UnityEngine;\n\npublic class ThanhMauDon : MonoBehaviour\n{\n    public RectTransform phanDay;\n    public float rongToiDa = 200f;\n\n    public void CapNhat(int mau, int toiDa)\n    {\n        float tiLe = Mathf.Clamp01((float)mau / toiDa);\n        phanDay.sizeDelta = new Vector2(rongToiDa * tiLe, phanDay.sizeDelta.y);\n    }\n}\n```\n\n`CapNhat` chỉ cần gọi **khi máu thay đổi**, không cần gọi mỗi khung hình. Phần đầy nằm trong khung có Mask thì phần thừa ra ngoài viền sẽ tự bị che."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint ap = 0;\nConsole.WriteLine(ap > 0 ? \"Ban ngay\" : \"Hoang hon\");\n```",
+     "chon": [
+      "`Ban ngay`",
+      "`Hoang hon`"
+     ],
+     "dung": 1,
+     "vi_sao": "`ap > 0` là sai, nên lấy giá trị **sau dấu hai chấm**."
+    },
+    {
+     "md": "Thanh máu nhảy thẳng từ đầy xuống rỗng sau một phát đạn. Lỗi nằm ở đâu?",
+     "chon": [
+      "Tính `mau / toiDa` với hai số `int`",
+      "Mask bị tắt",
+      "Quên `Time.deltaTime`"
+     ],
+     "dung": 0,
+     "vi_sao": "180 / 200 với số nguyên ra 0. Thêm `(float)` trước `mau` là đúng."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint conLai = 3;\nint toiDa = 12;\nConsole.WriteLine(conLai * 100 / toiDa);\n```",
+     "chon": [
+      "`0`",
+      "`25`",
+      "`3`"
+     ],
+     "dung": 1,
+     "vi_sao": "Nhân 100 trước: 300 / 12 = 25. Đây là cách tính phần trăm bằng số nguyên mà không mất phần lẻ quá sớm."
+    }
+   ],
+   "lam": {
+    "ten": "Thanh đạn bằng chữ",
+    "md": "Viết `string VeThanh(int co, int toiDa)` trả về một thanh 10 ô: ô đầy là `#`, ô trống là `-`. In cho băng đạn 12/12, 6/12 và 0/12:\n```text\n[##########]\n[#####-----]\n[----------]\n```",
+    "goi_y": [
+     "Số ô đầy là `co * 10 / toiDa`.",
+     "`new string('#', 5)` tạo ra chuỗi `#####`."
+    ],
+    "giai": "```csharp\nConsole.WriteLine(VeThanh(12, 12));\nConsole.WriteLine(VeThanh(6, 12));\nConsole.WriteLine(VeThanh(0, 12));\n\nstring VeThanh(int co, int toiDa)\n{\n    int day = Math.Clamp(co * 10 / toiDa, 0, 10);\n    return \"[\" + new string('#', day) + new string('-', 10 - day) + \"]\";\n}\n```\nKết quả chạy:\n```text\n[##########]\n[#####-----]\n[----------]\n```\nĐây là thanh máu thật, chỉ khác là vẽ bằng ký tự. Việc **Thanh máu, AP và đạn dùng Mask** dùng cùng một tỉ lệ cho cả ba thanh."
+   }
+  }
  },
  "u21": {
   "on": [
    "t8a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Tạo Font Asset là chọn xem font chứa những ký tự nào. Bạn ôn chuỗi, từng ký tự trong chuỗi, rồi viết một công cụ nhỏ lọc ra các ký tự game cần dùng.",
+   "y": [
+    {
+     "ten": "Chuỗi là một dãy ký tự",
+     "md": "```csharp\nstring s = \"Đêm 3\";\n\nConsole.WriteLine(s.Length);\nConsole.WriteLine(s[0] == 'Đ');\nConsole.WriteLine(s.ToUpper() == \"ĐÊM 3\");\nConsole.WriteLine(s.Contains(\"ê\"));\n```\nKết quả chạy:\n```text\n5\nTrue\nTrue\nTrue\n```\n\n- Một ký tự viết trong **nháy đơn**: `'Đ'`. Một chuỗi viết trong **nháy kép**: `\"Đêm\"`.\n- Dấu cách cũng là một ký tự, nên `\"Đêm 3\"` dài 5.\n- `Đ` và `D` là hai ký tự khác nhau. Font chỉ có `D` thì `Đ` sẽ hiện thành ô vuông."
+    },
+    {
+     "ten": "Đi qua từng ký tự",
+     "md": "`foreach` dùng được với chuỗi, mỗi vòng cho một `char`:\n\n```csharp\nstring s = \"Wall 200/200\";\nint soChuSo = 0;\n\nforeach (char c in s)\n{\n    if (char.IsDigit(c))\n    {\n        soChuSo++;\n    }\n}\n\nConsole.WriteLine(soChuSo);\n```\nKết quả chạy:\n```text\n6\n```\n\nMột vài câu hỏi có sẵn cho ký tự: `char.IsDigit` (là chữ số), `char.IsLetter` (là chữ cái), `char.IsWhiteSpace` (là khoảng trắng)."
+    },
+    {
+     "ten": "HashSet: danh sách không có món trùng",
+     "md": "Font chỉ cần mỗi ký tự **một lần**, dù nó xuất hiện trăm lần trong game. `HashSet` tự bỏ món trùng:\n\n```csharp\nHashSet<char> bo = new HashSet<char>();\n\nforeach (char c in \"banana\")\n{\n    bo.Add(c);\n}\n\nConsole.WriteLine(bo.Count);\n```\nKết quả chạy:\n```text\n3\n```\n\n`banana` dài 6 nhưng chỉ có 3 ký tự khác nhau là b, a, n. `Add` một món đã có thì không có gì xảy ra, cũng không báo lỗi.\n\n:::note Dùng vào Font Asset Creator\nTrong cửa sổ **Window > TextMeshPro > Font Asset Creator**, mục **Character Set** có lựa chọn **Custom Characters**. Bạn dán chuỗi ký tự game cần dùng vào đó. Ít ký tự thì ảnh font nhỏ, chữ nét hơn.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nstring s = \"a b\";\nConsole.WriteLine(s.Length);\n```",
+     "chon": [
+      "`2`",
+      "`3`"
+     ],
+     "dung": 1,
+     "vi_sao": "Dấu cách cũng được đếm là một ký tự."
+    },
+    {
+     "md": "Dòng nào viết đúng một ký tự?",
+     "chon": [
+      "`char c = \"A\";`",
+      "`char c = 'A';`",
+      "`char c = A;`"
+     ],
+     "dung": 1,
+     "vi_sao": "Nháy kép tạo ra chuỗi, không cất vào `char` được. Không có nháy thì C# hiểu `A` là tên biến."
+    },
+    {
+     "md": "Trong game, chữ `Đêm` hiện thành `□êm`. Nguyên nhân?",
+     "chon": [
+      "Gõ sai chính tả",
+      "Font Asset chưa có ký tự `Đ`",
+      "Chữ quá to"
+     ],
+     "dung": 1,
+     "vi_sao": "Ô vuông là cách TextMeshPro báo thiếu ký tự. Thêm `Đ` vào Font Asset, hoặc thêm một font dự phòng."
+    }
+   ],
+   "lam": {
+    "ten": "Lọc ký tự cần đưa vào font",
+    "md": "Cho hai câu trong game: `\"Đêm 3\"` và `\"Đạn 30\"`. Gom mọi ký tự khác nhau, bỏ khoảng trắng, rồi in số lượng và chuỗi ký tự theo thứ tự gặp:\n```text\n7 ky tu\nĐêm3ạn0\n```",
+    "goi_y": [
+     "Dùng `HashSet<char> daCo` để biết ký tự đã gặp chưa, và một chuỗi `ketQua` để nối dần.",
+     "`daCo.Add(c)` trả về `true` nếu là ký tự mới. Dùng luôn nó trong `if`."
+    ],
+    "giai": "```csharp\nConsole.OutputEncoding = System.Text.Encoding.UTF8;\n\nstring[] cau = { \"Đêm 3\", \"Đạn 30\" };\nHashSet<char> daCo = new HashSet<char>();\nstring ketQua = \"\";\n\nforeach (string s in cau)\n{\n    foreach (char c in s)\n    {\n        if (!char.IsWhiteSpace(c) && daCo.Add(c))\n        {\n            ketQua += c;\n        }\n    }\n}\n\nConsole.WriteLine($\"{ketQua.Length} ky tu\");\nConsole.WriteLine(ketQua);\n```\nKết quả chạy:\n```text\n7 ky tu\nĐêm3ạn0\n```\nDòng `OutputEncoding` giúp cửa sổ Console trên Windows hiện đúng dấu tiếng Việt. Thay hai câu mẫu bằng mọi câu chữ trong game là bạn có đúng chuỗi để dán vào Font Asset Creator."
+   }
+  }
  },
  "u22": {
   "on": [
    "t7a",
    "t6a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Line Renderer nối nhiều điểm thành một đường. Bạn ôn mảng theo hướng đó: tạo mảng đủ chỗ, điền từng điểm bằng vòng lặp, và không bước ra ngoài mảng.",
+   "y": [
+    {
+     "ten": "Tạo mảng trống rồi điền dần",
+     "md": "```csharp\nint[] x = new int[5];\nConsole.WriteLine(x[0]);\n\nfor (int i = 0; i < x.Length; i++)\n{\n    x[i] = i * 3;\n}\n\nConsole.WriteLine(string.Join(\" \", x));\n```\nKết quả chạy:\n```text\n0\n0 3 6 9 12\n```\n\n- `new int[5]` tạo 5 chỗ trống, tất cả bằng 0.\n- Vị trí `i` nhận giá trị tính từ chính `i`. Đây là cách sinh ra các điểm **cách đều nhau**.\n\nLine Renderer cũng cần hai bước giống vậy: báo trước có bao nhiêu điểm (`positionCount`), rồi đặt từng điểm (`SetPosition`)."
+    },
+    {
+     "ten": "Chia một đoạn thành nhiều phần bằng nhau",
+     "md": "Từ nòng súng ở `x = 2` tới chỗ trúng ở `x = 10`, cần 5 điểm:\n\n```csharp\nint dau = 2;\nint cuoi = 10;\nint soDiem = 5;\n\nfor (int i = 0; i < soDiem; i++)\n{\n    int x = dau + (cuoi - dau) * i / (soDiem - 1);\n    Console.WriteLine(x);\n}\n```\nKết quả chạy:\n```text\n2\n4\n6\n8\n10\n```\n\n5 điểm chỉ tạo ra **4 khoảng**, giống 5 cột hàng rào thì có 4 đoạn rào. Vì vậy phải chia cho `soDiem - 1`. Chia cho `soDiem` thì đường sẽ không tới được điểm cuối."
+    },
+    {
+     "ten": "Trong Unity",
+     "md": "```csharp\nusing UnityEngine;\n\npublic class VeDuong : MonoBehaviour\n{\n    public LineRenderer duong;\n    public float thoiGianHien = 0.05f;\n\n    private float conHien;\n\n    public void Ve(Vector3 tu, Vector3 den)\n    {\n        duong.positionCount = 2;\n        duong.SetPosition(0, tu);\n        duong.SetPosition(1, den);\n        duong.enabled = true;\n        conHien = thoiGianHien;\n    }\n\n    void Update()\n    {\n        conHien -= Time.deltaTime;\n\n        if (conHien <= 0f)\n        {\n            duong.enabled = false;\n        }\n    }\n}\n```\n\nĐường thẳng chỉ cần 2 điểm. Biến `conHien` là đồng hồ đếm ngược bạn đã gặp ở phần ôn buổi 9."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint[] a = new int[3];\na[1] = 7;\nConsole.WriteLine(string.Join(\" \", a));\n```",
+     "chon": [
+      "`7 0 0`",
+      "`0 7 0`",
+      "`7`"
+     ],
+     "dung": 1,
+     "vi_sao": "Mảng có 3 chỗ, ban đầu đều bằng 0. Vị trí 1 là chỗ **thứ hai**."
+    },
+    {
+     "md": "`positionCount = 4` thì gọi `SetPosition` với những vị trí nào?",
+     "chon": [
+      "1, 2, 3, 4",
+      "0, 1, 2, 3",
+      "0, 1, 2, 3, 4"
+     ],
+     "dung": 1,
+     "vi_sao": "4 điểm thì đánh số từ 0 tới 3, giống hệt mảng."
+    },
+    {
+     "md": "Vẽ một đường gấp khúc 10 điểm thì có bao nhiêu đoạn thẳng?",
+     "chon": [
+      "10",
+      "9",
+      "11"
+     ],
+     "dung": 1,
+     "vi_sao": "Mỗi đoạn nối hai điểm liền nhau, nên số đoạn luôn ít hơn số điểm một."
+    }
+   ],
+   "lam": {
+    "ten": "Vị trí các đốm trên vệt đạn",
+    "md": "Viết `int[] TaoDiem(int dau, int cuoi, int soDiem)` trả về mảng các điểm cách đều. In kết quả với `(0, 12, 4)` và `(3, 13, 6)`:\n```text\n0 4 8 12\n3 5 7 9 11 13\n```",
+    "goi_y": [
+     "Tạo `int[] kq = new int[soDiem];`, điền bằng vòng `for`, cuối cùng `return kq;`.",
+     "Nhân trước, chia sau: `(cuoi - dau) * i / (soDiem - 1)`."
+    ],
+    "giai": "```csharp\nConsole.WriteLine(string.Join(\" \", TaoDiem(0, 12, 4)));\nConsole.WriteLine(string.Join(\" \", TaoDiem(3, 13, 6)));\n\nint[] TaoDiem(int dau, int cuoi, int soDiem)\n{\n    int[] kq = new int[soDiem];\n\n    for (int i = 0; i < soDiem; i++)\n    {\n        kq[i] = dau + (cuoi - dau) * i / (soDiem - 1);\n    }\n\n    return kq;\n}\n```\nKết quả chạy:\n```text\n0 4 8 12\n3 5 7 9 11 13\n```\nVới `soDiem = 1` thì phép chia cho 0 sẽ làm chương trình dừng. Game thật nên kiểm tra trước trường hợp này."
+   }
+  }
  },
  "u23": {
   "on": [
    "t9a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Particle System tạo nhiều hạt nhỏ, mỗi hạt sống một lúc rồi mất. Bạn ôn cách thêm và xóa món trong danh sách lúc đang chạy, và phương thức có tham số mặc định.",
+   "y": [
+    {
+     "ten": "Mỗi hạt có một tuổi thọ",
+     "md": "Bên trong một hệ hạt là một danh sách. Mỗi khung hình, tuổi thọ của từng hạt giảm đi, hết thì bị xóa. Chương trình này bắt chước việc đó, mỗi vòng là một giây:\n\n```csharp\nList<int> hat = new List<int> { 1, 3, 2 };\n\nfor (int giay = 1; giay <= 3; giay++)\n{\n    for (int i = hat.Count - 1; i >= 0; i--)\n    {\n        hat[i]--;\n\n        if (hat[i] <= 0)\n        {\n            hat.RemoveAt(i);\n        }\n    }\n\n    Console.WriteLine($\"Giay {giay}: con {hat.Count} hat\");\n}\n```\nKết quả chạy:\n```text\nGiay 1: con 2 hat\nGiay 2: con 1 hat\nGiay 3: con 0 hat\n```\n\n:::key Xóa thì đi từ cuối về đầu\nXóa món ở vị trí `i` làm mọi món phía sau **dồn lên một chỗ**. Đi từ đầu tới cuối thì sẽ bỏ sót món vừa dồn lên. Đi ngược thì những món dồn lên đều đã được xét rồi.\n:::"
+    },
+    {
+     "ten": "Không xóa trong foreach",
+     "md": "```csharp\nList<int> mau = new List<int> { 0, 60, 0 };\n\ntry\n{\n    foreach (int m in mau)\n    {\n        if (m == 0)\n        {\n            mau.Remove(m);\n        }\n    }\n}\ncatch (InvalidOperationException)\n{\n    Console.WriteLine(\"Khong duoc sua danh sach dang duyet\");\n}\n\nList<int> mau2 = new List<int> { 0, 60, 0 };\nmau2.RemoveAll(m => m == 0);\nConsole.WriteLine(mau2.Count);\n```\nKết quả chạy:\n```text\nKhong duoc sua danh sach dang duyet\n1\n```\n\n`RemoveAll(m => m == 0)` đọc là \"xóa mọi `m` mà `m` bằng 0\". Đây là cách ngắn và an toàn nhất."
+    },
+    {
+     "ten": "Tham số mặc định",
+     "md": "Phần lớn vết máu giống nhau, chỉ vài chỗ cần khác. Tham số có giá trị sẵn thì khi gọi có thể bỏ qua:\n\n```csharp\nPhunMau();\nPhunMau(30);\nPhunMau(soHat: 50, mauSac: \"xanh\");\n\nvoid PhunMau(int soHat = 10, string mauSac = \"do\")\n{\n    Console.WriteLine($\"{soHat} hat mau {mauSac}\");\n}\n```\nKết quả chạy:\n```text\n10 hat mau do\n30 hat mau do\n50 hat mau xanh\n```\n\nTrong Unity, `Destroy(vat, 2f)` cũng kiểu này: có thêm số giây thì vật bị xóa sau 2 giây, bỏ qua thì xóa ngay. Hiệu ứng nổ thường dùng cách này để không dồn lại trong scene."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nList<string> a = new List<string> { \"x\", \"y\", \"z\" };\na.RemoveAt(0);\nConsole.WriteLine(a[0]);\n```",
+     "chon": [
+      "`x`",
+      "`y`",
+      "`z`"
+     ],
+     "dung": 1,
+     "vi_sao": "Xóa món đầu thì mọi món dồn lên: `y` về vị trí 0, `z` về vị trí 1."
+    },
+    {
+     "md": "Muốn xóa mọi zombie có máu bằng 0 khỏi danh sách, cách nào **sai**?",
+     "chon": [
+      "`ds.RemoveAll(z => z.mau <= 0);`",
+      "Vòng `for` đi từ cuối về đầu rồi `RemoveAt(i)`",
+      "`foreach (var z in ds) { if (z.mau <= 0) ds.Remove(z); }`"
+     ],
+     "dung": 2,
+     "vi_sao": "Đang duyệt bằng `foreach` mà sửa danh sách thì gặp `InvalidOperationException`."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nNo(5);\nvoid No(int luc, bool coKhoi = true)\n{\n    Console.WriteLine($\"{luc} {coKhoi}\");\n}\n```",
+     "chon": [
+      "`5 True`",
+      "`5 False`",
+      "`5`"
+     ],
+     "dung": 0,
+     "vi_sao": "Không truyền `coKhoi` nên nó lấy giá trị mặc định là `true`. In ra thì thành `True` viết hoa."
+    }
+   ],
+   "lam": {
+    "ten": "Dọn hiệu ứng đã xong",
+    "md": "Có danh sách thời gian còn lại của các hiệu ứng: `{ 2, 1, 1, 3 }`. Viết phương thức `Giay()` giảm mỗi số đi 1, xóa những số về 0, rồi in danh sách còn lại. Gọi hai lần:\n```text\nCon: 1 2\nCon: 1\n```",
+    "goi_y": [
+     "Bước 1 dùng vòng `for` giảm từng số: `ds[i]--;`.",
+     "Bước 2 dùng `ds.RemoveAll(t => t <= 0);`. Tách hai bước ra thì không lo bỏ sót."
+    ],
+    "giai": "```csharp\nList<int> ds = new List<int> { 2, 1, 1, 3 };\n\nGiay();\nGiay();\n\nvoid Giay()\n{\n    for (int i = 0; i < ds.Count; i++)\n    {\n        ds[i]--;\n    }\n\n    ds.RemoveAll(t => t <= 0);\n    Console.WriteLine($\"Con: {string.Join(\" \", ds)}\");\n}\n```\nKết quả chạy:\n```text\nCon: 1 2\nCon: 1\n```\nHai số 1 nằm cạnh nhau là chỗ kiểm tra tốt: xóa xuôi từ đầu bằng `RemoveAt` sẽ bỏ sót một số."
+   }
+  }
  },
  "u24": {
   "on": [
    "t5a",
    "t9a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Animator chọn animation dựa vào các tham số do code đưa sang. Bạn ôn cách rút ra một câu trả lời `bool` từ trạng thái game, và cách tránh gõ sai tên bằng `const`.",
+   "y": [
+    {
+     "ten": "Code chỉ báo tình hình, Animator tự chọn hình",
+     "md": "Code không nói \"phát animation đi bộ\". Code chỉ báo \"đang có tốc độ\" và \"đang chạm đất\". Vì vậy việc của bạn là tính ra những câu trả lời đó:\n\n```csharp\nint huong = -1;\nint dan = 0;\n\nbool dangDi = huong != 0;\nbool quayTrai = huong < 0;\nbool phaiNap = dan == 0;\n\nConsole.WriteLine($\"{dangDi} {quayTrai} {phaiNap}\");\n```\nKết quả chạy:\n```text\nTrue True True\n```\n\nKhông cần viết `if (huong != 0) dangDi = true; else dangDi = false;`. Phép so sánh **đã là** `true` hoặc `false`."
+    },
+    {
+     "ten": "const: đặt tên cho chuỗi dùng nhiều lần",
+     "md": "Animator nhận tham số theo **tên dạng chuỗi**. Gõ sai một chữ thì code vẫn biên dịch được, chỉ là animation không đổi (Unity chỉ in một cảnh báo). Cách phòng là gõ tên đúng một lần:\n\n```csharp\nDat(TenAnim.DangDi, true);\nDat(TenAnim.DangDi, false);\n\nvoid Dat(string ten, bool giaTri)\n{\n    Console.WriteLine($\"{ten} = {giaTri}\");\n}\n\nstatic class TenAnim\n{\n    public const string DangDi = \"DangDi\";\n    public const string Ban = \"Ban\";\n}\n```\nKết quả chạy:\n```text\nDangDi = True\nDangDi = False\n```\n\n- `const` là giá trị **không bao giờ đổi**. Gán lại thì Rider báo lỗi.\n- Gõ sai `TenAnim.DanDi` thì Rider gạch đỏ ngay, còn gõ sai `\"DanDi\"` thì không ai báo."
+    },
+    {
+     "ten": "Trong Unity",
+     "md": "```csharp\nusing UnityEngine;\n\npublic class AnimPlayer : MonoBehaviour\n{\n    private const string DANG_DI = \"DangDi\";\n    private const string BAN = \"Ban\";\n\n    public Animator anim;\n    public SpriteRenderer hinh;\n\n    public void CapNhat(float huong)\n    {\n        anim.SetBool(DANG_DI, huong != 0f);\n\n        if (huong != 0f)\n        {\n            hinh.flipX = huong < 0f;\n        }\n    }\n\n    public void KhiBan()\n    {\n        anim.SetTrigger(BAN);\n    }\n}\n```\n\n| Loại tham số | Dùng cho | Ví dụ |\n|---|---|---|\n| Bool | trạng thái **kéo dài** | đang đi, đang nấp |\n| Trigger | việc xảy ra **một lần** | bắn, bị thương, chết |\n| Float | mức độ | tốc độ chạy |\n\n`flipX` nằm trong `if` để khi đứng yên, player vẫn giữ hướng mặt cuối cùng."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Bấm chuột bắn một phát. Dùng loại tham số nào?",
+     "chon": [
+      "Bool",
+      "Trigger",
+      "Float"
+     ],
+     "dung": 1,
+     "vi_sao": "Bắn là việc xảy ra một lần. Trigger tự tắt sau khi Animator dùng xong, còn Bool thì bạn phải tự tắt."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint mau = 0;\nbool chet = mau <= 0;\nmau = 50;\nConsole.WriteLine(chet);\n```",
+     "chon": [
+      "`True`",
+      "`False`"
+     ],
+     "dung": 0,
+     "vi_sao": "`chet` được tính lúc `mau` bằng 0 và giữ nguyên kết quả đó. Đổi `mau` về sau không làm nó tính lại."
+    },
+    {
+     "md": "Đoạn code này có báo lỗi không?\n```csharp\nconst int BANG_DAN = 12;\nBANG_DAN = 30;\nConsole.WriteLine(BANG_DAN);\n```",
+     "chon": [
+      "Có, vì `const` không được gán lại",
+      "Không, in ra 30"
+     ],
+     "dung": 0,
+     "vi_sao": "Thứ gì thay đổi được lúc chơi (đạn đang có) thì dùng biến thường. `const` chỉ dành cho luật cố định."
+    }
+   ],
+   "lam": {
+    "ten": "Chọn animation cho player",
+    "md": "Viết `string ChonAnim(int huong, bool dangBan, int mau)` theo thứ tự ưu tiên: chết, bắn, đi, đứng yên. In kết quả của `(1, true, 100)`, `(1, false, 100)`, `(0, false, 100)`, `(1, true, 0)`:\n```text\nban\ndi\ndung\nchet\n```",
+    "goi_y": [
+     "Ưu tiên cao thì đặt lên trên. Mỗi `if` gặp đúng thì `return` luôn."
+    ],
+    "giai": "```csharp\nConsole.WriteLine(ChonAnim(1, true, 100));\nConsole.WriteLine(ChonAnim(1, false, 100));\nConsole.WriteLine(ChonAnim(0, false, 100));\nConsole.WriteLine(ChonAnim(1, true, 0));\n\nstring ChonAnim(int huong, bool dangBan, int mau)\n{\n    if (mau <= 0) return \"chet\";\n    if (dangBan) return \"ban\";\n    if (huong != 0) return \"di\";\n    return \"dung\";\n}\n```\nKết quả chạy:\n```text\nban\ndi\ndung\nchet\n```\nAnimator làm đúng việc này bằng các mũi tên nối giữa các ô. Viết ra thứ tự ưu tiên trước, rồi mới vẽ mũi tên, thì đỡ rối hơn nhiều."
+   }
+  }
  },
  "u25": {
   "on": [
    "t5b",
    "t15a"
-  ]
+  ],
+  "onc": {
+   "phut": 10,
+   "toinay": "Animator nâng cao hay dùng số nguyên để chọn nhánh, và trộn animation theo một tỉ lệ. Bạn ôn `enum` đổi sang số, `switch` dạng gọn, và cách đi từ giá trị này sang giá trị kia một cách mượt.",
+   "y": [
+    {
+     "ten": "enum thật ra là số nguyên",
+     "md": "Mỗi tên trong `enum` ứng với một con số, bắt đầu từ 0. Đổi qua lại bằng cách ghi kiểu trong ngoặc:\n\n```csharp\nVuKhi v = VuKhi.Riu;\n\nConsole.WriteLine(v);\nConsole.WriteLine((int)v);\nConsole.WriteLine((VuKhi)0);\n\nenum VuKhi { Pistol, Dao, Riu }\n```\nKết quả chạy:\n```text\nRiu\n2\nPistol\n```\n\nTrong Animator, tạo tham số kiểu Int tên `VuKhi`, rồi viết `anim.SetInteger(\"VuKhi\", (int)v)`. Code đọc tên cho dễ hiểu, Animator nhận số.\n\n:::warn Thêm tên mới thì thêm ở cuối\nChèn `Shotgun` vào giữa danh sách sẽ làm số của `Dao` và `Riu` bị đẩy lên. Mọi mũi tên trong Animator đang so với số cũ sẽ sai theo.\n:::"
+    },
+    {
+     "ten": "switch dạng gọn để chọn giá trị",
+     "md": "Khi mỗi nhánh chỉ **chọn một giá trị**, C# có cách viết ngắn hơn `switch` thường:\n\n```csharp\nConsole.WriteLine(SatThuong(VuKhi.Pistol));\nConsole.WriteLine(SatThuong(VuKhi.Riu));\n\nint SatThuong(VuKhi v)\n{\n    return v switch\n    {\n        VuKhi.Pistol => 20,\n        VuKhi.Dao => 20,\n        VuKhi.Riu => 40,\n        _ => 0\n    };\n}\n\nenum VuKhi { Pistol, Dao, Riu }\n```\nKết quả chạy:\n```text\n20\n40\n```\n\n`=>` đọc là \"thì lấy\". Dấu `_` là \"mọi trường hợp còn lại\", giống `default`."
+    },
+    {
+     "ten": "Trộn hai giá trị theo tỉ lệ",
+     "md": "Blend Tree trộn animation đi và chạy theo một số từ 0 tới 1. Phép tính bên dưới gọi là **Lerp**:\n\n```csharp\nConsole.WriteLine(Lerp(0, 10, 0f));\nConsole.WriteLine(Lerp(0, 10, 0.5f));\nConsole.WriteLine(Lerp(4, 8, 0.25f));\n\nfloat Lerp(float a, float b, float t)\n{\n    return a + (b - a) * t;\n}\n```\nKết quả chạy:\n```text\n0\n5\n5\n```\n\n`t = 0` là đứng ở `a`, `t = 1` là tới `b`, `0.5` là chính giữa. Unity có sẵn `Mathf.Lerp`, và bản tự giữ `t` trong khoảng 0 tới 1."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nConsole.WriteLine((int)Anim.Ban);\nenum Anim { Dung, Di, Ban, Chet }\n```",
+     "chon": [
+      "`3`",
+      "`2`",
+      "`Ban`"
+     ],
+     "dung": 1,
+     "vi_sao": "Đếm từ 0: Dung là 0, Di là 1, Ban là 2."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint dem = 7;\nstring loai = dem switch\n{\n    1 => \"De\",\n    10 => \"Boss\",\n    _ => \"Thuong\"\n};\nConsole.WriteLine(loai);\n```",
+     "chon": [
+      "`De`",
+      "`Boss`",
+      "`Thuong`"
+     ],
+     "dung": 2,
+     "vi_sao": "7 không khớp nhánh nào nên rơi vào `_`."
+    },
+    {
+     "md": "`Mathf.Lerp(100f, 200f, 0.1f)` bằng bao nhiêu?",
+     "chon": [
+      "101",
+      "110",
+      "120"
+     ],
+     "dung": 1,
+     "vi_sao": "Khoảng cách là 100, lấy 0.1 của nó là 10, cộng vào điểm đầu 100 thành 110."
+    }
+   ],
+   "lam": {
+    "ten": "Bảng thông số zombie",
+    "md": "Viết `enum Loai { Walker, Runner, Tank }` và phương thức `int Mau(Loai l)` dùng `switch` dạng gọn: 60, 35, 400. Dùng vòng `for` từ 0 tới 2, đổi số sang `Loai` rồi in:\n```text\n0 Walker 60\n1 Runner 35\n2 Tank 400\n```",
+    "goi_y": [
+     "Trong vòng lặp: `Loai l = (Loai)i;`."
+    ],
+    "giai": "```csharp\nfor (int i = 0; i < 3; i++)\n{\n    Loai l = (Loai)i;\n    Console.WriteLine($\"{i} {l} {Mau(l)}\");\n}\n\nint Mau(Loai l)\n{\n    return l switch\n    {\n        Loai.Walker => 60,\n        Loai.Runner => 35,\n        Loai.Tank => 400,\n        _ => 0\n    };\n}\n\nenum Loai { Walker, Runner, Tank }\n```\nKết quả chạy:\n```text\n0 Walker 60\n1 Runner 35\n2 Tank 400\n```\nCách này ổn khi có vài loại. Từ buổi 28, ScriptableObject sẽ thay cho bảng viết trong code, để bạn sửa số ngay trong Unity."
+   }
+  }
  },
  "u26": {
   "on": [
    "t14a",
    "t16b"
-  ]
+  ],
+  "onc": {
+   "phut": 15,
+   "toinay": "Event là cách một vật thông báo \"vừa có chuyện xảy ra\" mà không cần biết ai đang nghe. Đây là buổi nặng về C#, nên phần ôn dài hơn một chút.",
+   "y": [
+    {
+     "ten": "Delegate: biến chứa phương thức",
+     "md": "Ở phần ôn buổi 19 bạn đã gặp `Action`: một biến giữ được phương thức. Điểm mới là nó giữ được **nhiều** phương thức cùng lúc, thêm bằng `+=`:\n\n```csharp\nAction khiWallSap = KeuCanhBao;\nkhiWallSap += RungManHinh;\n\nkhiWallSap();\n\nvoid KeuCanhBao() { Console.WriteLine(\"Coi hu\"); }\nvoid RungManHinh() { Console.WriteLine(\"Rung\"); }\n```\nKết quả chạy:\n```text\nCoi hu\nRung\n```\n\nMột lần gọi, cả hai cùng chạy, theo thứ tự đã thêm. Bỏ ra bằng `-=`.\n\n`Action<int>` là loại có gửi kèm một số nguyên, ví dụ gửi kèm máu còn lại."
+    },
+    {
+     "ten": "event: ai cũng nghe được, chỉ chủ mới được báo",
+     "md": "```csharp\nWall w = new Wall();\nw.KhiMatMau += VeThanhMau;\nw.KhiMatMau += conLai => { if (conLai == 0) Console.WriteLine(\"Wall sap\"); };\n\nw.NhanDon(120);\nw.NhanDon(120);\n\nvoid VeThanhMau(int conLai)\n{\n    Console.WriteLine($\"Thanh mau: {conLai}\");\n}\n\nclass Wall\n{\n    public event Action<int>? KhiMatMau;\n    private int mau = 200;\n\n    public void NhanDon(int luong)\n    {\n        mau = Math.Max(mau - luong, 0);\n        KhiMatMau?.Invoke(mau);\n    }\n}\n```\nKết quả chạy:\n```text\nThanh mau: 80\nThanh mau: 0\nWall sap\n```\n\n- `Wall` **không biết** có thanh máu hay không. Xóa thanh máu khỏi game thì `Wall` vẫn chạy, không phải sửa dòng nào.\n- Từ khóa `event` chặn bên ngoài tự gọi hoặc ghi đè. Bên ngoài chỉ được `+=` và `-=`.\n- `?.Invoke(mau)` nghĩa là \"có người nghe thì mới gọi\". Chưa ai đăng ký thì `KhiMatMau` là `null`, gọi thẳng sẽ gặp `NullReferenceException`."
+    },
+    {
+     "ten": "Đăng ký thì phải hủy",
+     "md": "Trong Unity, người nghe có thể bị xóa trong khi người báo vẫn còn. Vì vậy hai việc này luôn đi thành cặp:\n\n```csharp\nusing System;\nusing UnityEngine;\n\npublic class WallBao : MonoBehaviour\n{\n    public event Action<int> KhiMatMau;\n\n    public void NhanDon(int conLai)\n    {\n        KhiMatMau?.Invoke(conLai);\n    }\n}\n\npublic class ThanhMauNghe : MonoBehaviour\n{\n    public WallBao wall;\n\n    void OnEnable()\n    {\n        wall.KhiMatMau += Ve;\n    }\n\n    void OnDisable()\n    {\n        wall.KhiMatMau -= Ve;\n    }\n\n    void Ve(int conLai)\n    {\n        Debug.Log($\"Thanh mau: {conLai}\");\n    }\n}\n```\n\n:::warn Quên hủy đăng ký\nUnity sẽ báo `MissingReferenceException`: thanh máu đã bị xóa mà vẫn bị gọi. Cứ viết `+=` trong `OnEnable` xong là viết ngay `-=` trong `OnDisable`.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nAction a = Mot;\na += Hai;\na -= Mot;\na();\n\nvoid Mot() { Console.WriteLine(\"1\"); }\nvoid Hai() { Console.WriteLine(\"2\"); }\n```",
+     "chon": [
+      "`1 / 2`",
+      "`2`",
+      "`1`"
+     ],
+     "dung": 1,
+     "vi_sao": "Thêm `Hai` rồi bỏ `Mot`, nên chỉ còn `Hai` khi gọi."
+    },
+    {
+     "md": "Viết `KhiChet?.Invoke();` thay cho `KhiChet();` để làm gì?",
+     "chon": [
+      "Để chạy nhanh hơn",
+      "Để không báo lỗi khi chưa có ai đăng ký",
+      "Để chỉ gọi một lần"
+     ],
+     "dung": 1,
+     "vi_sao": "Chưa có ai đăng ký thì event là `null`. Dấu `?.` bỏ qua lời gọi khi thứ đứng trước nó là `null`."
+    },
+    {
+     "md": "Player chết cần: phát tiếng, hiện màn Game Over, dừng spawn. Cách nào dễ mở rộng nhất?",
+     "chon": [
+      "Trong `Player`, gọi lần lượt cả ba nơi",
+      "`Player` báo event `KhiChet`, mỗi nơi tự đăng ký",
+      "Mỗi nơi kiểm tra `player.mau <= 0` trong `Update`"
+     ],
+     "dung": 1,
+     "vi_sao": "Thêm việc thứ tư thì chỉ cần thêm một người nghe, không phải mở lại code của `Player`."
+    }
+   ],
+   "lam": {
+    "ten": "Zombie chết thì báo",
+    "md": "Viết class `Zombie` có 60 máu và `event Action? KhiChet`. Phương thức `NhanDon(int luong)` trừ máu, chết thì báo **một lần**. Ở ngoài, đếm số zombie đã hạ. Đánh ba đòn 20, thêm một đòn thừa, rồi in:\n```text\nDa ha: 1\n```",
+    "goi_y": [
+     "Người nghe là một lambda: `z.KhiChet += () => daHa++;`.",
+     "Đầu `NhanDon`, nếu máu đã về 0 thì `return` để đòn thừa không báo thêm lần nữa."
+    ],
+    "giai": "```csharp\nint daHa = 0;\n\nZombie z = new Zombie();\nz.KhiChet += () => daHa++;\n\nz.NhanDon(20);\nz.NhanDon(20);\nz.NhanDon(20);\nz.NhanDon(20);\n\nConsole.WriteLine($\"Da ha: {daHa}\");\n\nclass Zombie\n{\n    public event Action? KhiChet;\n    private int mau = 60;\n\n    public void NhanDon(int luong)\n    {\n        if (mau <= 0)\n        {\n            return;\n        }\n\n        mau -= luong;\n\n        if (mau <= 0)\n        {\n            KhiChet?.Invoke();\n        }\n    }\n}\n```\nKết quả chạy:\n```text\nDa ha: 1\n```\nBỏ đoạn `return` ở đầu thì kết quả là `Da ha: 2`. Trong game, lỗi này làm đêm kết thúc sớm hơn dù trên sân còn zombie. Đây cũng là khung của việc **Thắng, thua báo bằng event**."
+   }
+  }
  },
  "u27": {
   "on": [
    "t12b"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "Interface là lời cam kết \"tôi làm được việc này\". Nhờ nó, đạn bắn trúng zombie, wall hay thùng gỗ đều xử lý bằng cùng một dòng code.",
+   "y": [
+    {
+     "ten": "Interface chỉ nói làm được gì, không nói làm thế nào",
+     "md": "```csharp\nINhanDon[] ds = { new Walker(), new ThungGo() };\n\nforeach (INhanDon v in ds)\n{\n    v.NhanDon(20);\n}\n\ninterface INhanDon\n{\n    void NhanDon(int luong);\n}\n\nclass Walker : INhanDon\n{\n    private int mau = 60;\n\n    public void NhanDon(int luong)\n    {\n        mau -= luong;\n        Console.WriteLine($\"Walker con {mau}\");\n    }\n}\n\nclass ThungGo : INhanDon\n{\n    public void NhanDon(int luong)\n    {\n        Console.WriteLine(\"Thung vo\");\n    }\n}\n```\nKết quả chạy:\n```text\nWalker con 40\nThung vo\n```\n\n- Trong `interface` chỉ có **tên phương thức**, không có thân.\n- Class viết `: INhanDon` thì **bắt buộc** phải có `NhanDon`. Thiếu là Rider báo lỗi.\n- Theo thói quen, tên interface bắt đầu bằng chữ `I`.\n- Vòng lặp không cần biết đó là Walker hay thùng gỗ."
+    },
+    {
+     "ten": "Interface hay kế thừa?",
+     "md": "| | Kế thừa (`: Zombie`) | Interface (`: INhanDon`) |\n|---|---|---|\n| Ý nghĩa | **là một loại** | **làm được việc** |\n| Cho sẵn code | có | không |\n| Số lượng | chỉ một class cha | bao nhiêu cũng được |\n| Ví dụ | Tank là một loại Zombie | Wall và Tank đều nhận đòn được |\n\nWall không phải là một loại zombie, nên hai thứ này không có chung class cha. Nhưng cả hai đều nhận sát thương được, và đó là chỗ của interface. Trong Unity, script viết được cả hai cùng lúc: `public class Tank : MonoBehaviour, INhanDon`."
+    },
+    {
+     "ten": "Hỏi xem một vật có làm được không",
+     "md": "```csharp\nobject[] vat = { new Tuong(), \"da\" };\n\nforeach (object v in vat)\n{\n    if (v is INhanDon d)\n    {\n        d.NhanDon(5);\n    }\n    else\n    {\n        Console.WriteLine(\"Khong pha duoc\");\n    }\n}\n\ninterface INhanDon { void NhanDon(int luong); }\n\nclass Tuong : INhanDon\n{\n    public void NhanDon(int luong) { Console.WriteLine($\"Tuong mat {luong}\"); }\n}\n```\nKết quả chạy:\n```text\nTuong mat 5\nKhong pha duoc\n```\n\n`v is INhanDon d` hỏi \"v có làm được không\", đúng thì cất luôn vào `d` để dùng. Trong Unity, câu tương ứng là `if (other.TryGetComponent(out INhanDon d))`."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Class ghi `: INhanDon` nhưng quên viết `NhanDon`. Chuyện gì xảy ra?",
+     "chon": [
+      "Chạy bình thường, gọi thì không làm gì",
+      "Không biên dịch được",
+      "Báo lỗi lúc chạy"
+     ],
+     "dung": 1,
+     "vi_sao": "Rider báo `does not implement interface member`. Nhờ vậy bạn biết ngay, không phải chờ tới lúc chơi."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nIDung a = new Cua();\na.Dung();\ninterface IDung { void Dung(); }\nclass Cua : IDung\n{\n    public void Dung() { Console.WriteLine(\"Mo cua\"); }\n}\n```",
+     "chon": [
+      "`Mo cua`",
+      "Không in gì"
+     ],
+     "dung": 0,
+     "vi_sao": "Biến kiểu interface giữ một vật thật là `Cua`. Gọi `Dung()` thì chạy bản của `Cua`."
+    },
+    {
+     "md": "Bấm E để mở cửa, lục thùng, cứu survivor. Thiết kế nào hợp lý nhất?",
+     "chon": [
+      "Một chuỗi `if` kiểm tra từng loại vật",
+      "Interface `ITuongTac` có phương thức `TuongTac()`",
+      "Cho mọi vật kế thừa class `Cua`"
+     ],
+     "dung": 1,
+     "vi_sao": "Ba vật khác hẳn nhau nhưng cùng \"tương tác được\". Player chỉ cần gọi `TuongTac()`, thêm loại vật mới không phải sửa player."
+    }
+   ],
+   "lam": {
+    "ten": "Hai loại trap, một cách kích hoạt",
+    "md": "Viết `interface ITrap { void KichHoat(string zombie); }`. `Spike` in câu gây sát thương, `BearTrap` in câu giữ chân 3 giây. Cho cả hai vào một `List<ITrap>` rồi kích hoạt với `\"Walker\"`:\n```text\nWalker mat mau vi Spike\nWalker bi giu chan 3 giay\n```",
+    "goi_y": [
+     "Khai báo danh sách: `List<ITrap> ds = new List<ITrap> { new Spike(), new BearTrap() };`.",
+     "Phương thức cài đặt interface phải là `public`."
+    ],
+    "giai": "```csharp\nList<ITrap> ds = new List<ITrap> { new Spike(), new BearTrap() };\n\nforeach (ITrap t in ds)\n{\n    t.KichHoat(\"Walker\");\n}\n\ninterface ITrap\n{\n    void KichHoat(string zombie);\n}\n\nclass Spike : ITrap\n{\n    public void KichHoat(string zombie)\n    {\n        Console.WriteLine($\"{zombie} mat mau vi Spike\");\n    }\n}\n\nclass BearTrap : ITrap\n{\n    public void KichHoat(string zombie)\n    {\n        Console.WriteLine($\"{zombie} bi giu chan 3 giay\");\n    }\n}\n```\nKết quả chạy:\n```text\nWalker mat mau vi Spike\nWalker bi giu chan 3 giay\n```\nFire trap ở Town 2 chỉ cần thêm một class nữa. Vòng lặp ở trên không phải sửa."
+   }
+  }
  },
  "u28": {
   "on": [
    "t11b",
    "t12a"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "ScriptableObject là một file chứa số liệu, dùng chung cho nhiều vật. Bạn ôn cách tách số liệu khỏi hành động, và vì sao dùng chung một object vừa tiện vừa dễ gây lỗi.",
+   "y": [
+    {
+     "ten": "Tách số liệu cố định khỏi thứ đang thay đổi",
+     "md": "Mười Walker có cùng máu tối đa và tốc độ, nhưng máu **hiện tại** mỗi con một khác. Hai loại thông tin này nên nằm ở hai nơi:\n\n```csharp\nZombieData walkerData = new ZombieData { ten = \"Walker\", mauToiDa = 60 };\n\nZombie a = new Zombie(walkerData);\nZombie b = new Zombie(walkerData);\n\na.mau -= 20;\n\nConsole.WriteLine($\"{a.data.ten}: {a.mau}/{a.data.mauToiDa}\");\nConsole.WriteLine($\"{b.data.ten}: {b.mau}/{b.data.mauToiDa}\");\n\nclass ZombieData\n{\n    public string ten = \"\";\n    public int mauToiDa;\n}\n\nclass Zombie\n{\n    public ZombieData data;\n    public int mau;\n\n    public Zombie(ZombieData d)\n    {\n        data = d;\n        mau = d.mauToiDa;\n    }\n}\n```\nKết quả chạy:\n```text\nWalker: 40/60\nWalker: 60/60\n```\n\n`ZombieData` là tờ thông số, `Zombie` là con zombie thật. Đổi một số trong tờ thông số thì mọi con sinh ra **sau đó** đều đổi theo."
+    },
+    {
+     "ten": "Dùng chung nghĩa là sửa một nơi, đổi mọi nơi",
+     "md": "```csharp\nData chung = new Data { mau = 60 };\nData x = chung;\nData y = chung;\n\nx.mau -= 20;\nConsole.WriteLine(y.mau);\n\nclass Data { public int mau; }\n```\nKết quả chạy:\n```text\n40\n```\n\n`x` và `y` cùng chỉ vào một object, nên trừ ở `x` thì `y` cũng thấy.\n\n:::warn Đừng trừ máu vào ScriptableObject\nBắn một Walker mà cả đàn mất máu là do lỗi này. Tệ hơn, trong Unity Editor, số bị sửa lúc Play **vẫn còn đó** sau khi dừng. ScriptableObject chỉ để đọc. Máu hiện tại để ở script của từng con.\n:::"
+    },
+    {
+     "ten": "Trong Unity",
+     "md": "```csharp\nusing UnityEngine;\n\n[CreateAssetMenu(menuName = \"ZombieTown/Zombie Data\")]\npublic class ZombieSO : ScriptableObject\n{\n    public string ten;\n    public int mauToiDa = 60;\n    public float tocDo = 1f;\n}\n\npublic class ZombieThat : MonoBehaviour\n{\n    public ZombieSO data;\n\n    private int mau;\n\n    void Start()\n    {\n        mau = data.mauToiDa;\n        Debug.Log($\"{data.ten} co {mau} mau\");\n    }\n}\n```\n\n- Dòng `CreateAssetMenu` thêm một mục vào menu **Create**, để bạn tạo file `Walker`, `Runner`, `Tank` mà không cần code.\n- Không gắn ScriptableObject vào vật. Bạn kéo **file** đó vào ô `Data` trong Inspector."
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Thông tin nào nên nằm trong ScriptableObject của khẩu Pistol?",
+     "chon": [
+      "Sát thương mỗi phát: 20",
+      "Số đạn còn trong băng lúc này",
+      "Thời gian chờ tới phát kế tiếp"
+     ],
+     "dung": 0,
+     "vi_sao": "Sát thương là thông số cố định. Hai thứ còn lại thay đổi liên tục trong lúc chơi, nên thuộc về script."
+    },
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nData d = new Data { mau = 100 };\nint mauRieng = d.mau;\nmauRieng -= 30;\nConsole.WriteLine(d.mau);\nclass Data { public int mau; }\n```",
+     "chon": [
+      "`70`",
+      "`100`"
+     ],
+     "dung": 1,
+     "vi_sao": "`int` được chép ra bản riêng, nên trừ vào `mauRieng` không động tới `d`. Đây là cách làm đúng với ScriptableObject."
+    },
+    {
+     "md": "Muốn thêm súng Shotgun vào game đã có Pistol dùng ScriptableObject, bạn làm gì?",
+     "chon": [
+      "Viết class `Shotgun` mới",
+      "Tạo thêm một file data và điền số",
+      "Chép script Pistol rồi sửa"
+     ],
+     "dung": 1,
+     "vi_sao": "Nếu cách bắn giống nhau thì chỉ khác con số, không cần code mới. Shotgun bắn 6 viên một lúc thì thêm ô `soVien` vào data là đủ."
+    }
+   ],
+   "lam": {
+    "ten": "Tờ thông số cho vũ khí",
+    "md": "Viết class `VuKhiData` có `ten`, `satThuong`, `bangDan`. Viết class `Sung` nhận data trong constructor, có `dan` riêng và phương thức `Ban()`. Tạo hai khẩu Pistol **cùng một data**, bắn khẩu thứ nhất 2 phát:\n```text\nKhau 1: 10/12\nKhau 2: 12/12\n```",
+    "goi_y": [
+     "Trong constructor: `data = d; dan = d.bangDan;`.",
+     "`Ban()` chỉ trừ `dan`, không bao giờ đụng tới `data.bangDan`."
+    ],
+    "giai": "```csharp\nVuKhiData pistol = new VuKhiData { ten = \"Pistol\", satThuong = 20, bangDan = 12 };\n\nSung s1 = new Sung(pistol);\nSung s2 = new Sung(pistol);\n\ns1.Ban();\ns1.Ban();\n\nConsole.WriteLine($\"Khau 1: {s1.dan}/{s1.data.bangDan}\");\nConsole.WriteLine($\"Khau 2: {s2.dan}/{s2.data.bangDan}\");\n\nclass VuKhiData\n{\n    public string ten = \"\";\n    public int satThuong;\n    public int bangDan;\n}\n\nclass Sung\n{\n    public VuKhiData data;\n    public int dan;\n\n    public Sung(VuKhiData d)\n    {\n        data = d;\n        dan = d.bangDan;\n    }\n\n    public void Ban()\n    {\n        dan--;\n    }\n}\n```\nKết quả chạy:\n```text\nKhau 1: 10/12\nKhau 2: 12/12\n```\nĐổi `VuKhiData` thành ScriptableObject là bạn có việc **Đưa vũ khí, item, địa điểm vào ScriptableObject**."
+   }
+  }
  },
  "u29": {
   "on": [
    "t10b",
    "t13d"
-  ]
+  ],
+  "onc": {
+   "phut": 12,
+   "toinay": "Data và config là để toàn bộ con số của game ở một nơi dễ sửa. Bạn ôn `Dictionary` để tra theo tên, và cách mô tả một wave bằng danh sách.",
+   "y": [
+    {
+     "ten": "Dictionary: tra theo tên thay vì theo số thứ tự",
+     "md": "`List` hỏi \"món thứ mấy\". `Dictionary` hỏi \"món tên gì\":\n\n```csharp\nDictionary<string, int> kho = new Dictionary<string, int>();\nkho[\"go\"] = 5;\nkho[\"dinh\"] = 2;\n\nkho[\"go\"] += 3;\nConsole.WriteLine(kho[\"go\"]);\nConsole.WriteLine(kho.ContainsKey(\"xang\"));\n```\nKết quả chạy:\n```text\n8\nFalse\n```\n\n- `<string, int>`: tra bằng chuỗi, nhận về số nguyên. Phần dùng để tra gọi là **khóa** (key).\n- `kho[\"go\"] = 5` thêm mới nếu chưa có, ghi đè nếu đã có.\n- Lấy khóa chưa có, ví dụ `kho[\"xang\"]`, thì chương trình dừng với lỗi `KeyNotFoundException`."
+    },
+    {
+     "ten": "TryGetValue: tra an toàn",
+     "md": "```csharp\nDictionary<string, int> kho = new Dictionary<string, int> { [\"go\"] = 4 };\n\nConsole.WriteLine(Dem(\"go\"));\nConsole.WriteLine(Dem(\"xang\"));\n\nint Dem(string ten)\n{\n    if (kho.TryGetValue(ten, out int sl))\n    {\n        return sl;\n    }\n\n    return 0;\n}\n```\nKết quả chạy:\n```text\n4\n0\n```\n\nĐây là khuôn `out` quen thuộc từ phần ôn buổi 12: trả về `bool` cho câu \"có không\", kèm giá trị nếu có."
+    },
+    {
+     "ten": "Mô tả wave bằng dữ liệu",
+     "md": "Đêm 1 trong GDD của bạn là: giây 0 có 3 Walker, giây 14 có 5 Walker. Viết thành dữ liệu thì code sinh zombie chỉ cần **đọc**:\n\n```csharp\nList<Dot> dem1 = new List<Dot>\n{\n    new Dot { giay = 0, loai = \"Walker\", soLuong = 3 },\n    new Dot { giay = 14, loai = \"Walker\", soLuong = 5 },\n};\n\nint tong = 0;\n\nforeach (Dot d in dem1)\n{\n    Console.WriteLine($\"Giay {d.giay}: {d.soLuong} {d.loai}\");\n    tong += d.soLuong;\n}\n\nConsole.WriteLine($\"Tong {tong}\");\n\nclass Dot\n{\n    public int giay;\n    public string loai = \"\";\n    public int soLuong;\n}\n```\nKết quả chạy:\n```text\nGiay 0: 3 Walker\nGiay 14: 5 Walker\nTong 8\n```\n\n:::key Dấu hiệu con số nên nằm ngoài code\nBạn sẽ còn muốn chỉnh nó khi chơi thử. Số lượng zombie, sát thương, chi phí AP đều thuộc loại này. Còn số 60 trong \"một phút có 60 giây\" thì để trong code.\n:::"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nvar d = new Dictionary<string, int> { [\"pin\"] = 1 };\nd[\"pin\"] = 3;\nd[\"radio\"] = 1;\nConsole.WriteLine($\"{d.Count} {d[\"pin\"]}\");\n```",
+     "chon": [
+      "`3 3`",
+      "`2 3`",
+      "`2 1`"
+     ],
+     "dung": 1,
+     "vi_sao": "`d[\"pin\"] = 3` ghi đè chứ không thêm món mới. Vậy có 2 khóa, và `pin` bằng 3."
+    },
+    {
+     "md": "Túi đồ cần \"có bao nhiêu viên 9mm?\" rất thường xuyên. Dùng gì tiện nhất?",
+     "chon": [
+      "`List<string>`, đếm lại mỗi lần",
+      "`Dictionary<string, int>`",
+      "20 biến `int` rời"
+     ],
+     "dung": 1,
+     "vi_sao": "Hỏi theo tên thì dùng `Dictionary`. Hỏi theo thứ tự, hoặc cần giữ thứ tự, thì dùng `List`."
+    },
+    {
+     "md": "`kho[\"thuoc\"]` báo `KeyNotFoundException`. Nghĩa là gì?",
+     "chon": [
+      "Kho hết thuốc",
+      "Chưa từng thêm khóa `\"thuoc\"` vào kho",
+      "Sai kiểu dữ liệu"
+     ],
+     "dung": 1,
+     "vi_sao": "Hết thuốc thì giá trị là 0 và khóa vẫn còn. Lỗi này là do khóa chưa tồn tại, kể cả vì gõ sai chính tả."
+    }
+   ],
+   "lam": {
+    "ten": "Trả vật liệu để xây wall",
+    "md": "Kho có 6 gỗ và 1 đinh. Wall gỗ cần 5 gỗ và 2 đinh. Viết `bool DuVatLieu(Dictionary<string, int> can)` kiểm tra kho có đủ **mọi** món không. Gọi hai lần, lần hai sau khi nhặt thêm 3 đinh:\n```text\nFalse\nTrue\n```",
+    "goi_y": [
+     "Duyệt giá thành: `foreach (var mon in can)`, tên là `mon.Key`, số cần là `mon.Value`.",
+     "Gặp một món thiếu là `return false;` ngay. Đi hết vòng lặp mà không thiếu gì thì `return true;`."
+    ],
+    "giai": "```csharp\nDictionary<string, int> kho = new Dictionary<string, int> { [\"go\"] = 6, [\"dinh\"] = 1 };\nDictionary<string, int> wallGo = new Dictionary<string, int> { [\"go\"] = 5, [\"dinh\"] = 2 };\n\nConsole.WriteLine(DuVatLieu(wallGo));\nkho[\"dinh\"] += 3;\nConsole.WriteLine(DuVatLieu(wallGo));\n\nbool DuVatLieu(Dictionary<string, int> can)\n{\n    foreach (var mon in can)\n    {\n        kho.TryGetValue(mon.Key, out int dangCo);\n\n        if (dangCo < mon.Value)\n        {\n            return false;\n        }\n    }\n\n    return true;\n}\n```\nKết quả chạy:\n```text\nFalse\nTrue\n```\nKhi khóa không có, `TryGetValue` đặt `dangCo` bằng 0, nên không cần viết riêng trường hợp đó."
+   }
+  }
  },
  "u30": {
   "on": [
