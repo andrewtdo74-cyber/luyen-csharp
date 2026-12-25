@@ -105,6 +105,12 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Dữ liệu: `S.lt.uedit` (`tg` giây theo ngày, `loi`, `may`, `ghi`) **chỉ máy chủ ghi**, trang web chỉ đọc. Cách sửa và lỗi đã xóa do người dùng ghi nằm ở `S.lt.uloi.sua` và `S.lt.uloi.an`.
 - Kho Blob miễn phí cho 2.000 lần ghi mỗi tháng, quá thì bị khóa 30 ngày. Công cụ tự gửi 20 phút một lần, tối đa 15 lần mỗi ngày (kể cả tick và bấm tay là 30); máy chủ chặn ở 60. Đừng nới các số này nếu chưa tính lại.
 
+## Bộ hình tạm cho game (tab Asset ở `#u-game`)
+- Hình được vẽ bằng code: `tools/hinh_tam/nhan_vat.py` (người và zombie, một bộ xương chung), `do_vat.py` (mọi thứ còn lại), `ve.py` (lõi vẽ). Không sửa tay file PNG.
+- **Đổi phong cách cả bộ:** sửa `tools/hinh_tam/phong_cach.json` (bảng màu, độ bão hòa, độ sáng, bóng, màu viền; `dung` là phong cách đang dùng, có sẵn `mac_dinh`, `u_am`, `hoat_hinh`), rồi chạy `python3 tools/build_hinh_tam.py`, `python3 tools/verify_hinh_tam.py`, `python3 tools/hinh_tam/xem_truoc.py`. Cần Pillow, numpy, PyYAML.
+- GUID và mã sprite tính từ tên file, nên nhập gói mới sẽ đè lên gói cũ và hình trong scene tự đổi. Đừng đổi tên file hay số khung nếu không cần.
+- Chuẩn: PPU 64, khung người 64x64 (Tank 128x128), quay mặt sang phải, điểm neo ở bàn chân, tên file theo mẫu trong GDD. Xuất PNG rời: thêm `--png THU_MUC`.
+
 ## Quy tắc chấm
 
 - Phần **Học**: gợi ý, bài giảng, lời giải mở tự do.
