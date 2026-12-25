@@ -264,7 +264,80 @@
    "t5a",
    "t6a",
    "t9a"
-  ]
+  ],
+  "onc": {
+   "phut": 15,
+   "toinay": "Theo tên trong lịch, tối nay học C# cơ bản trong Unity. Bạn ôn bốn thứ gần như script nào cũng có: biến, if, vòng lặp và phương thức. Chỉ cần đọc hiểu, chưa cần thuộc.",
+   "y": [
+    {
+     "ten": "Biến: chỗ để game nhớ một con số",
+     "md": "**Biến** là một chiếc hộp có dán tên, bên trong cất một giá trị. Máu của player là một biến, số đạn cũng vậy.\n\n```csharp\nint mauPlayer = 100;\nConsole.WriteLine(mauPlayer);\n\nmauPlayer = mauPlayer - 10;\nConsole.WriteLine(mauPlayer);\n```\nKết quả chạy:\n```text\n100\n90\n```\n\n- `int mauPlayer = 100;` tạo chiếc hộp tên `mauPlayer` và cất số 100 vào. `int` là kiểu số nguyên.\n- `mauPlayer = mauPlayer - 10;` đọc **từ phải sang trái**: lấy số đang có, trừ 10, rồi cất kết quả vào lại hộp. Viết gọn là `mauPlayer -= 10;`.\n- Chữ `int` chỉ ghi một lần, lúc tạo hộp.\n\nBốn kiểu bạn sẽ gặp nhiều nhất trong game:\n\n| Kiểu | Chứa gì | Ví dụ trong game của bạn |\n|---|---|---|\n| `int` | số nguyên | `int dan = 12;` |\n| `float` | số có phần lẻ, **thêm chữ f ở cuối** | `float tocDo = 3.5f;` |\n| `bool` | đúng hoặc sai | `bool conSong = true;` |\n| `string` | chữ | `string ten = \"Walker\";` |\n\n:::key In giá trị kèm chữ\nThêm `$` trước dấu nháy, rồi đặt tên biến trong ngoặc nhọn: `$\"Mau: {mauPlayer}\"` in ra `Mau: 90`.\n:::"
+    },
+    {
+     "ten": "if: chỉ làm khi điều kiện đúng",
+     "md": "Walker có 60 máu. Hết máu thì chết, còn máu thì đi tiếp:\n\n```csharp\nint mauWalker = 60;\nmauWalker -= 20;\n\nif (mauWalker <= 0)\n{\n    Console.WriteLine(\"Walker chet\");\n}\nelse\n{\n    Console.WriteLine($\"Walker con {mauWalker} mau\");\n}\n```\nKết quả chạy:\n```text\nWalker con 40 mau\n```\n\nTrong ngoặc tròn là một câu hỏi chỉ trả lời được **đúng** hoặc **sai**. Đúng thì chạy khối thứ nhất, sai thì chạy khối `else`. Không bao giờ chạy cả hai.\n\n| Viết | Nghĩa là |\n|---|---|\n| `a == b` | a bằng b (**hai** dấu bằng) |\n| `a != b` | a khác b |\n| `a <= 0` | a nhỏ hơn hoặc bằng 0 |\n| `a > 0 && b > 0` | cả hai điều kiện cùng đúng |\n\n:::reveal Đoán thử: vì sao viết `<= 0` mà không viết `== 0`?\nWalker còn 10 máu, trúng phát đạn 20 thì máu thành **-10**. Số -10 không bằng 0, nên nếu viết `== 0` thì Walker sẽ sống mãi.\n:::"
+    },
+    {
+     "ten": "Vòng lặp for: làm một việc nhiều lần",
+     "md": "Đêm 1 mở đầu bằng 3 Walker. Thay vì chép một dòng ba lần, dùng `for`:\n\n```csharp\nfor (int i = 1; i <= 3; i++)\n{\n    Console.WriteLine($\"Walker so {i} xuat hien\");\n}\n```\nKết quả chạy:\n```text\nWalker so 1 xuat hien\nWalker so 2 xuat hien\nWalker so 3 xuat hien\n```\n\nTrong ngoặc của `for` có ba phần, cách nhau bằng dấu chấm phẩy:\n1. `int i = 1` tạo biến đếm, bắt đầu từ 1.\n2. `i <= 3` là điều kiện: còn đúng thì còn lặp.\n3. `i++` tăng `i` thêm 1 sau mỗi vòng.\n\n:::warn Trong Unity, đừng dùng vòng lặp để di chuyển\nVòng `for` chạy **xong hết** trong một khung hình. Muốn vật đi dần dần thì đặt lệnh di chuyển trong `Update()`, vì Unity tự gọi `Update()` lặp lại.\n:::"
+    },
+    {
+     "ten": "Phương thức: đặt tên cho một nhóm lệnh",
+     "md": "Player có thể mất máu vì Walker, Runner hay Tank. Viết cách trừ máu **một lần**, đặt tên cho nó, rồi gọi lại:\n\n```csharp\nint mau = 100;\n\nTruMau(10);\nTruMau(30);\n\nvoid TruMau(int satThuong)\n{\n    mau -= satThuong;\n    Console.WriteLine($\"Mat {satThuong}, con {mau}\");\n}\n```\nKết quả chạy:\n```text\nMat 10, con 90\nMat 30, con 60\n```\n\n- `TruMau(10)` là **gọi**: chạy các lệnh bên trong `TruMau`, với `satThuong` bằng 10.\n- `satThuong` là **tham số**: chỗ trống để mỗi lần gọi điền một số khác nhau.\n- `void` nghĩa là làm việc xong thì thôi, không trả về kết quả.\n\nGhép các mảnh này vào một script Unity thì trông như sau:\n\n```csharp\nusing UnityEngine;\n\npublic class PlayerHealth : MonoBehaviour\n{\n    public int mau = 100;\n\n    void Start()\n    {\n        TruMau(10);\n    }\n\n    void TruMau(int satThuong)\n    {\n        mau -= satThuong;\n        Debug.Log($\"Mat {satThuong}, con {mau}\");\n    }\n}\n```\n\n| Console C# | Trong Unity |\n|---|---|\n| `Console.WriteLine(...)` | `Debug.Log(...)` |\n| Chạy từ dòng đầu tiên | Chạy từ `Start()`, rồi `Update()` mỗi khung hình |\n| Biến viết ở đầu file | Biến viết trong class, thêm `public` để hiện ra Inspector |"
+    }
+   ],
+   "hoi": [
+    {
+     "md": "Đoạn code này in ra gì?\n```csharp\nint dan = 12;\ndan -= 3;\ndan -= 1;\nConsole.WriteLine(dan);\n```",
+     "chon": [
+      "`12`",
+      "`9`",
+      "`8`"
+     ],
+     "dung": 2,
+     "vi_sao": "12 trừ 3 còn 9, trừ tiếp 1 còn **8**. Mỗi dòng `-=` dùng số đang có trong hộp, không phải số ban đầu."
+    },
+    {
+     "md": "Dòng nào khai báo đúng tốc độ của Runner?",
+     "chon": [
+      "`float tocDo = 3.5;`",
+      "`float tocDo = 3.5f;`",
+      "`int tocDo = 3.5f;`"
+     ],
+     "dung": 1,
+     "vi_sao": "Kiểu `float` cần chữ **f** ở cuối số lẻ. Còn `int` chỉ chứa số nguyên nên không cất được 3.5."
+    },
+    {
+     "md": "Wall còn 5 máu. Đoạn code này in ra gì?\n```csharp\nint mauWall = 5;\nmauWall -= 20;\nif (mauWall == 0)\n{\n    Console.WriteLine(\"Wall sap\");\n}\nelse\n{\n    Console.WriteLine(\"Wall con dung\");\n}\n```",
+     "chon": [
+      "`Wall sap`",
+      "`Wall con dung`"
+     ],
+     "dung": 1,
+     "vi_sao": "Máu thành -15, mà -15 không bằng 0, nên chạy vào `else`. Đây là lỗi thật hay gặp trong game. Sửa thành `mauWall <= 0`."
+    },
+    {
+     "md": "Muốn in 5 dòng, điền gì vào chỗ trống: `for (int i = 1; ____; i++)`?",
+     "chon": [
+      "`i < 5`",
+      "`i <= 5`",
+      "`i == 5`"
+     ],
+     "dung": 1,
+     "vi_sao": "`i` chạy 1, 2, 3, 4, 5 là đủ 5 lần. Với `i < 5` thì dừng ở 4. Với `i == 5` thì vòng lặp không chạy lần nào, vì lúc đầu `i` bằng 1."
+    }
+   ],
+   "lam": {
+    "ten": "Bắn hạ một Walker",
+    "md": "Walker có 60 máu, mỗi phát pistol gây 20 sát thương. Viết phương thức `TrungDan` để trừ 20 máu và in kết quả, rồi gọi nó 3 lần. Kết quả phải ra như sau:\n```text\nWalker con 40 mau\nWalker con 20 mau\nWalker chet\n```",
+    "goi_y": [
+     "Biến `int mauWalker = 60;` đặt ở ngoài phương thức, trên cùng.",
+     "Trong `TrungDan`, trừ máu trước, rồi mới dùng `if (mauWalker <= 0)` để chọn câu cần in.",
+     "Gọi 3 lần bằng ba dòng `TrungDan();`, hoặc đặt một dòng đó trong vòng `for`."
+    ],
+    "giai": "```csharp\nint mauWalker = 60;\n\nfor (int i = 1; i <= 3; i++)\n{\n    TrungDan();\n}\n\nvoid TrungDan()\n{\n    mauWalker -= 20;\n\n    if (mauWalker <= 0)\n    {\n        Console.WriteLine(\"Walker chet\");\n    }\n    else\n    {\n        Console.WriteLine($\"Walker con {mauWalker} mau\");\n    }\n}\n```\nKết quả chạy:\n```text\nWalker con 40 mau\nWalker con 20 mau\nWalker chet\n```\nBài này có đủ cả bốn thứ vừa ôn. Việc **Player và Walker có máu** trong game của bạn cũng dùng đúng đoạn này, chỉ đổi `Console.WriteLine` thành `Debug.Log`."
+   }
+  }
  },
  "u04": {
   "on": [
