@@ -1,0 +1,477 @@
+=== t2a
+--- 01 DOAN con-so
+int x = 5;
+x = 8;
+Console.WriteLine(x);
++ 8
+- 5
+- 13
+- x
+VISAO: Một biến chỉ giữ một giá trị. Gán `8` vào thì giá trị `5` mất.
+--- 02 DOAN noi-dung
+string ten = "An";
+Console.WriteLine("ten");
+Console.WriteLine(ten);
++ ten⏎An
+- An⏎An
+- ten⏎ten
+- An⏎ten
+VISAO: Có nháy kép là chữ in y nguyên. Không có nháy kép là tên biến, máy in giá trị bên trong.
+--- 03 DOAN con-so
+int a = 3;
+int b = a;
+a = 10;
+Console.WriteLine(b);
++ 3
+- 10
+- 13
+- a
+VISAO: `b` chép giá trị của `a` vào đúng lúc gán. Sau đó `a` đổi thì `b` vẫn là `3`.
+--- 04 DOAN con-so
+int diem = 7;
+diem = diem + 2;
+Console.WriteLine(diem);
++ 9
+- 7
+- 2
+- 72
+VISAO: Máy tính vế phải trước (`7 + 2`), rồi cất `9` vào lại `diem`.
+--- 05 LOI noi-dung
+string ten = "Lan";
+int tuoi = "20";
+Console.WriteLine(ten);
+DONG: 2
+SUA: int tuoi = 20;
+VISAO: `"20"` có nháy kép nên là chuỗi, không cất được vào biến kiểu `int`.
+--- 06 LOI noi-dung
+int soBan = 3;
+int soBan = 5;
+Console.WriteLine(soBan);
+DONG: 2
+SUA: soBan = 5;
+VISAO: Kiểu chỉ ghi một lần, lúc tạo biến. Muốn đổi giá trị thì viết `soBan = 5;`.
+--- 07 LOI hoa-thuong
+int soLuong = 12;
+soLuong = soLuong + 1;
+Console.WriteLine(soluong);
+DONG: 3
+SUA: Console.WriteLine(soLuong);
+VISAO: Tên biến cũng phân biệt hoa thường: `soluong` và `soLuong` là hai tên khác nhau.
+--- 08 LOI dau-cau
+char hang = "A";
+int so = 7;
+Console.WriteLine(so);
+DONG: 1
+SUA: char hang = 'A';
+VISAO: `char` dùng nháy đơn `'A'`. Nháy kép là chuỗi.
+--- 09 DIEN noi-dung
+___ gia = 19.5;
+Console.WriteLine(gia > 10);
++ double
+- int
+- string
+- bool
+RA: True
+VISAO: `19.5` có phần lẻ nên cần kiểu `double`.
+--- 10 DIEN noi-dung
+___ daXong = true;
+Console.WriteLine(daXong);
++ bool
+- string
+- int
+- char
+RA: True
+VISAO: `bool` là kiểu chỉ có hai giá trị `true` và `false`.
+--- 11 HOI con-so
+? Cuối cùng `x` bằng bao nhiêu?
+int x = 2;
+int y = 5;
+x = y;
+y = 1;
++ `5`
+- `2`
+- `1`
+- `7`
+VISAO: `x = y` cất giá trị `5` vào `x`. Dòng sau chỉ đổi `y`.
+--- 12 HOI noi-dung
+? Dấu `=` trong `soBan = 5;` nghĩa là gì?
++ Cất giá trị `5` vào biến `soBan`
+- Kiểm tra `soBan` có bằng `5` không
+- In số `5` ra màn hình
+- Tạo biến mới tên là `5`
+VISAO: `=` là gán: lấy giá trị bên phải cất vào biến bên trái.
+
+=== t2b
+--- 01 DOAN noi-dung
+int ban = 3;
+Console.WriteLine($"Con {ban} ban");
++ Con 3 ban
+- Con {ban} ban
+- Con ban ban
+- $Con 3 ban
+VISAO: Chuỗi có `$` ở trước thì máy thay `{ban}` bằng giá trị của biến.
+--- 02 DOAN noi-dung
+int ban = 3;
+Console.WriteLine("Con {ban} ban");
++ Con {ban} ban
+- Con 3 ban
+- Con ban ban
+- Báo lỗi, không chạy được
+VISAO: Thiếu dấu `$` nên máy in y nguyên cả cặp ngoặc nhọn. Rider không báo lỗi.
+--- 03 DOAN con-so
+Console.WriteLine("Tong: " + 4 + 1);
++ Tong: 41
+- Tong: 5
+- Tong: 4 1
+- Báo lỗi, không chạy được
+VISAO: Máy nối từ trái sang phải: `"Tong: " + 4` thành chuỗi, rồi nối tiếp `1`.
+--- 04 DOAN con-so
+Console.WriteLine("Tong: " + (4 + 1));
++ Tong: 5
+- Tong: 41
+- Tong: (4 + 1)
+- Tong: 4 + 1
+VISAO: Phép tính trong ngoặc được làm trước, rồi mới nối vào chuỗi.
+--- 05 DOAN khoang-trang
+string ten = "An";
+Console.WriteLine("Chao" + ten + "!");
++ ChaoAn!
+- Chao An!
+- Chao ten!
+- Chao An !
+VISAO: Dấu `+` không tự thêm dấu cách. Muốn cách ra thì viết `"Chao "`.
+--- 06 LOI noi-dung
+const int Max = 10;
+int so = 4;
+Max = 12;
+Console.WriteLine(so);
+DONG: 3
+SUA: so = 12;
+VISAO: `const` là hằng số, tạo xong thì không gán lại được.
+--- 07 LOI noi-dung
+var ten = "Binh";
+var tuoi;
+Console.WriteLine(ten);
+DONG: 2
+SUA: var tuoi = 20;
+VISAO: `var` cần có giá trị ngay lúc tạo thì máy mới đoán được kiểu.
+--- 08 DIEN dau-cau
+int tuoi = 25;
+Console.WriteLine(___);
+? Cần in ra Tuoi: 25
++ $"Tuoi: {tuoi}"
+- "Tuoi: {tuoi}"
+- $"Tuoi: tuoi"
+- "Tuoi: tuoi"
+RA: Tuoi: 25
+VISAO: Cần đủ cả hai: dấu `$` trước nháy và ngoặc nhọn quanh tên biến.
+--- 09 HOI noi-dung
+? `var gia = 9.5;` thì `gia` có kiểu gì?
++ `double`
+- `int`
+- `string`
+- `var`
+VISAO: Máy nhìn giá trị `9.5` có phần lẻ nên đoán là `double`.
+--- 10 DOAN con-so
+int a = 2;
+Console.WriteLine($"{a} x 3 = {a * 3}");
++ 2 x 3 = 6
+- 2 x 3 = 2 * 3
+- a x 3 = 6
+- 2 x 3 = {a * 3}
+VISAO: Trong `{ }` viết được cả phép tính, máy tính xong rồi mới in.
+
+=== t3a
+--- 01 DOAN con-so
+Console.WriteLine(17 / 5);
++ 3
+- 3.4
+- 2
+- 4
+VISAO: Hai số nguyên chia nhau thì bỏ phần lẻ, không làm tròn.
+--- 02 DOAN con-so
+Console.WriteLine(17 % 5);
++ 2
+- 3
+- 3.4
+- 0
+VISAO: `%` lấy phần dư: 17 = 5 × 3 + 2.
+--- 03 DOAN con-so
+Console.WriteLine(2 + 3 * 4);
++ 14
+- 20
+- 24
+- 9
+VISAO: Nhân chia làm trước, cộng trừ làm sau.
+--- 04 DOAN con-so
+Console.WriteLine((2 + 3) * 4);
++ 20
+- 14
+- 24
+- 9
+VISAO: Phép tính trong ngoặc được làm trước.
+--- 05 DOAN con-so
+double tb = 9 / 2;
+Console.WriteLine(tb);
++ 4
+- 4.5
+- 5
+- 4,5
+VISAO: Máy chia hai số nguyên trước, ra `4`, rồi mới cất vào `double`. Phần lẻ đã mất từ lúc chia.
+--- 06 DIEN con-so
+int tong = 7;
+Console.WriteLine(___ == 3.5);
+? Cần phép chia có phần lẻ, để kết quả là 3.5 và dòng này in ra True
++ (double)tong / 2
+- tong / 2
+- (double)(tong / 2)
+- tong % 2
+RA: True
+VISAO: Đổi `tong` sang `double` trước khi chia. Nếu chia trước rồi mới đổi thì phần lẻ đã mất.
+--- 07 DIEN con-so
+int n = 472;
+Console.WriteLine(n ___ 10);
+? Cần lấy chữ số cuối của 472
++ %
+- /
+- *
+- -
+RA: 2
+VISAO: `n % 10` luôn cho chữ số cuối cùng của `n`.
+--- 08 HOI con-so
+? Phép nào giúp biết số `n` là số chẵn?
++ `n % 2` bằng `0`
+- `n / 2` bằng `0`
+- `n % 2` bằng `1`
+- `n * 2` bằng `0`
+VISAO: Số chẵn chia 2 không dư, nên `n % 2` bằng `0`.
+--- 09 DOAN con-so
+int n = 472;
+Console.WriteLine(n / 10 % 10);
++ 7
+- 2
+- 4
+- 47
+VISAO: `472 / 10` ra `47`, rồi `47 % 10` ra `7`, là chữ số hàng chục.
+--- 10 DOAN con-so
+Console.WriteLine(20 - 6 / 2);
++ 17
+- 7
+- 14
+- 23
+VISAO: Làm `6 / 2` trước được `3`, rồi `20 - 3`.
+
+=== t3b
+--- 01 DOAN con-so
+int x = 10;
+x += 5;
+x -= 3;
+Console.WriteLine(x);
++ 12
+- 15
+- 10
+- 2
+VISAO: `10 + 5` là `15`, rồi `15 - 3` là `12`.
+--- 02 DOAN con-so
+int x = 4;
+x *= 3;
+x++;
+Console.WriteLine(x);
++ 13
+- 12
+- 16
+- 5
+VISAO: `4 * 3` là `12`, `x++` tăng thêm 1 thành `13`.
+--- 03 DOAN con-so
+int x = 5;
+Console.WriteLine(x++);
+Console.WriteLine(x);
++ 5⏎6
+- 6⏎6
+- 5⏎5
+- 6⏎7
+VISAO: `x++` đưa giá trị cũ ra dùng trước, rồi mới tăng.
+--- 04 DOAN con-so
+int x = 5;
+Console.WriteLine(++x);
+Console.WriteLine(x);
++ 6⏎6
+- 5⏎6
+- 6⏎7
+- 5⏎5
+VISAO: `++x` tăng trước, rồi mới đưa giá trị ra dùng.
+--- 05 DOAN con-so
+int x = 10;
+x /= 4;
+Console.WriteLine(x);
++ 2
+- 2.5
+- 3
+- 4
+VISAO: `x` là `int`, nên `10 / 4` bỏ phần lẻ còn `2`.
+--- 06 DOAN con-so
+int vi = 100;
+vi =- 30;
+Console.WriteLine(vi);
++ -30
+- 70
+- 130
+- 100
+VISAO: `=-` là gán số âm `-30` cho `vi`. Muốn bớt đi 30 thì viết `-=`.
+--- 07 DOAN con-so
+Console.WriteLine(Math.Max(3, 8));
+Console.WriteLine(Math.Abs(-6));
++ 8⏎6
+- 3⏎6
+- 8⏎-6
+- 11⏎6
+VISAO: `Math.Max` lấy số lớn hơn, `Math.Abs` bỏ dấu âm.
+--- 08 LOI hoa-thuong
+int a = 5;
+a += 2;
+Console.WriteLine(math.Max(a, 3));
+DONG: 3
+SUA: Console.WriteLine(Math.Max(a, 3));
+VISAO: `Math` phải viết hoa chữ **M**.
+--- 09 DIEN con-so
+int tien = 50;
+tien ___ 20;
+Console.WriteLine(tien);
+? Cần cộng thêm 20 để in ra 70
++ +=
+- =+
+- =
+- ++
+RA: 70
+VISAO: `+=` là cộng thêm. `=+ 20` chỉ gán `20` cho `tien`.
+--- 10 HOI con-so
+? `x %= 3;` là cách viết tắt của lệnh nào?
++ `x = x % 3;`
+- `x = 3 % x;`
+- `x = x / 3;`
+- `x = 3;`
+VISAO: Gán kết hợp luôn có nghĩa là lấy `x` tính với số bên phải, rồi cất lại vào `x`.
+
+=== t4a
+--- 01 DOAN con-so
+Console.Write("So: ");
+string s = Console.ReadLine();
+Console.WriteLine(s + 1);
+? Người dùng gõ 5 rồi Enter. Dòng cuối in ra gì?
+GO: 5
+RA: So: 51
++ 51
+- 6
+- 5 1
+- Báo lỗi, không chạy được
+VISAO: `ReadLine` trả về chuỗi `"5"`, nên `+ 1` là nối chữ.
+--- 02 DOAN con-so
+int n = int.Parse("5");
+Console.WriteLine(n + 1);
++ 6
+- 51
+- 5
+- n1
+VISAO: `int.Parse` đổi chuỗi `"5"` thành số `5`, nên cộng ra `6`.
+--- 03 DOAN con-so
+Console.WriteLine((int)9.8);
++ 9
+- 10
+- 9.8
+- 8
+VISAO: Ép kiểu `(int)` cắt bỏ phần lẻ, không làm tròn.
+--- 04 DOAN con-so
+Console.WriteLine(Convert.ToInt32(9.8));
++ 10
+- 9
+- 9.8
+- 98
+VISAO: `Convert.ToInt32` làm tròn tới số nguyên gần nhất.
+--- 05 LOI noi-dung
+Console.Write("Tuoi: ");
+int tuoi = Console.ReadLine();
+Console.WriteLine(tuoi + 1);
+DONG: 2
+SUA: int tuoi = int.Parse(Console.ReadLine());
+VISAO: `ReadLine` trả về chuỗi. Muốn cất vào `int` thì phải đổi bằng `int.Parse`.
+--- 06 LOI dau-cau
+Console.Write("Ten: ");
+string ten = Console.ReadLine;
+Console.WriteLine(ten);
+DONG: 2
+SUA: string ten = Console.ReadLine();
+VISAO: Gọi lệnh phải có cặp ngoặc `()`, kể cả khi bên trong trống.
+--- 07 DIEN noi-dung
+int n = ___("12");
+Console.WriteLine(n * 2);
++ int.Parse
+- int.ToString
+- Console.ReadLine
+- (int)
+RA: 24
+VISAO: `int.Parse` đổi chuỗi thành số nguyên.
+--- 08 HOI noi-dung
+? Chương trình chạy tới `Console.ReadLine()` thì làm gì?
++ Dừng lại chờ người dùng gõ rồi nhấn Enter
+- In ra một dòng trống
+- Đọc dòng code kế tiếp
+- Kết thúc chương trình
+VISAO: `ReadLine` đọc một dòng người dùng gõ, nên phải chờ tới khi có Enter.
+
+=== t4b
+--- 01 DOAN noi-dung
+bool ok = int.TryParse("12", out int a);
+Console.WriteLine(ok);
+Console.WriteLine(a);
++ True⏎12
+- 12⏎True
+- False⏎0
+- True⏎0
+VISAO: `"12"` đổi được sang số, nên `ok` là `True` và `a` nhận `12`.
+--- 02 DOAN noi-dung
+bool ok = int.TryParse("abc", out int a);
+Console.WriteLine(ok);
+Console.WriteLine(a);
++ False⏎0
+- True⏎0
+- False⏎abc
+- Báo lỗi, không chạy được
+VISAO: Không đổi được thì `TryParse` trả về `False` và cho `a` bằng `0`, chương trình không sập.
+--- 03 DOAN con-so
+int thang = 3;
+Console.WriteLine($"{thang:D2}");
++ 03
+- 3
+- 3.00
+- 30
+VISAO: `D2` là số nguyên có đủ 2 chữ số, thiếu thì thêm số 0 phía trước.
+--- 04 DIEN dau-cau
+bool ok = int.TryParse("7", ___ int n);
+Console.WriteLine(n);
++ out
+- in
+- var
+- to
+RA: 7
+VISAO: `out` cho biết đây là biến để `TryParse` ghi kết quả ra.
+--- 05 LOI noi-dung
+string s = "15";
+int n = int.TryParse(s, out int kq);
+Console.WriteLine(s);
+DONG: 2
+SUA: bool ok = int.TryParse(s, out int kq);
+VISAO: `TryParse` trả về `true` hoặc `false`, nên phải cất vào `bool`. Con số nằm trong biến `out`.
+--- 06 HOI noi-dung
+? Người dùng có thể gõ nhầm chữ vào ô số. Nên dùng lệnh nào để chương trình không sập?
++ `int.TryParse`
+- `int.Parse`
+- `Convert.ToInt32`
+- `(int)`
+VISAO: `TryParse` chỉ báo `false` khi không đổi được, các cách còn lại không xử lý được chữ gõ nhầm.
+--- 07 HOI con-so
+? `$"{x:F2}"` in số `x` thế nào?
++ Có đúng 2 chữ số phần lẻ
+- Có đúng 2 chữ số tất cả
+- Nhân `x` với 2
+- Thêm 2 dấu cách phía trước
+VISAO: `F` đi kèm số chữ số sau dấu thập phân, có làm tròn.

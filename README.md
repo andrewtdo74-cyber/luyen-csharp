@@ -96,6 +96,12 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Dữ liệu: `S.lt.uedit` (`tg` giây theo ngày, `loi`, `may`, `ghi`) **chỉ máy chủ ghi**, trang web chỉ đọc. Cách sửa và lỗi đã xóa do người dùng ghi nằm ở `S.lt.uloi.sua` và `S.lt.uloi.an`.
 - Kho Blob miễn phí cho 2.000 lần ghi mỗi tháng, quá thì bị khóa 30 ngày. Công cụ tự gửi 20 phút một lần, tối đa 15 lần mỗi ngày (kể cả tick và bấm tay là 30); máy chủ chặn ở 60. Đừng nới các số này nếu chưa tính lại.
 
+## Học 10 phút (trang `#nhanh`)
+
+- Mỗi lượt 12 câu, tối đa 10 phút, trả lời bằng một chạm: đoán kết quả, tìm dòng lỗi, điền chỗ trống. `nhanh.js` chọn câu: câu từng sai, lỗi trong nhật ký, bài đã xong đến hạn ôn, rồi kiến thức của bài học **đã học xong**.
+- Kho câu viết ở `tools/cau_nhanh/*.txt` (hiện có Level 0 đến Level 4; định dạng ở đầu `tools/build_nhanh.py`). Sửa xong chạy `python3 tools/build_nhanh.py` rồi `python3 tools/verify_nhanh.py` (chạy thử từng câu bằng .NET 8).
+- Tiến độ ở `S.lt.nhanh` (`q` theo câu, `ngay` theo ngày). Trong lúc làm chỉ lưu trên máy, hết lượt hoặc rời trang mới ghi lên kho chung. Xong một lượt thì giữ chuỗi ngày học, không tính vào mục tiêu ngày; câu trắc nghiệm đến hạn được tính là một lượt ôn.
+
 ## Quy tắc chấm
 
 - Phần **Học**: gợi ý, bài giảng, lời giải mở tự do.

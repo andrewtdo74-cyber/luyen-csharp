@@ -1,0 +1,354 @@
+=== s0a
+--- 01 DOAN noi-dung
+Console.WriteLine("Ngu");
+Console.WriteLine("Day");
+Console.WriteLine("An sang");
++ Ngu⏎Day⏎An sang
+- An sang⏎Day⏎Ngu
+- Ngu Day An sang
+- An sang
+VISAO: Máy làm lần lượt từ trên xuống, nên dòng code nào đứng trước thì in ra trước.
+--- 02 HOI noi-dung
+? Trong dòng dưới đây, phần nào hiện ra trên màn hình kết quả?
+Console.WriteLine("Toi hoc C#");
++ `Toi hoc C#`
+- `"Toi hoc C#"` kể cả hai dấu nháy
+- `Console.WriteLine`
+- Cả dòng code
+VISAO: Chỉ chữ nằm giữa hai dấu nháy kép được in ra. Dấu nháy và tên lệnh không hiện.
+
+=== s0c
+--- 01 HOI noi-dung
+? Bạn gõ code của chương trình vào file nào?
++ `Program.cs`
+- `HocCSharp.sln`
+- Thư mục `bin`
+- Thư mục `obj`
+VISAO: `Program.cs` là file code. File `.sln` chỉ để mở project, còn `bin` và `obj` do Rider tự tạo.
+
+=== s0d
+--- 01 HOI noi-dung
+? Bạn sửa chữ trong code nhưng chưa bấm Run. Khung Run lúc này hiện gì?
++ Kết quả của lần chạy trước
+- Kết quả mới, tự cập nhật
+- Không hiện gì, khung Run bị xóa
+- Báo lỗi đỏ
+VISAO: Khung Run chỉ đổi khi bạn chạy lại. Thấy chữ cũ thì kiểm tra xem đã bấm Run sau khi sửa chưa.
+
+=== t1a
+--- 01 LOI hoa-thuong
+Console.WriteLine("Xin chao");
+console.WriteLine("Toi la An");
+Console.WriteLine("Tam biet");
+DONG: 2
+SUA: Console.WriteLine("Toi la An");
+VISAO: C# phân biệt chữ hoa và chữ thường. Phải viết `Console` với chữ **C** hoa.
+--- 02 LOI hoa-thuong
+Console.WriteLine("Sang: pho");
+Console.WriteLine("Trua: com tam");
+Console.Writeline("Toi: bun bo");
+DONG: 3
+SUA: Console.WriteLine("Toi: bun bo");
+VISAO: Chữ **L** trong `WriteLine` phải viết hoa. Rider báo `'Console' does not contain a definition for 'Writeline'`.
+--- 03 LOI dau-cau
+Console.WriteLine("Thu hai")
+Console.WriteLine("Thu ba");
+Console.WriteLine("Thu tu");
+DONG: 1
+SUA: Console.WriteLine("Thu hai");
+VISAO: Dòng 1 thiếu dấu `;` ở cuối. Rider báo `; expected`.
+--- 04 LOI dau-cau
+Console.WriteLine("Ca phe");
+Console.WriteLine("Tra dao);
+Console.WriteLine("Nuoc cam");
+DONG: 2
+SUA: Console.WriteLine("Tra dao");
+VISAO: Dòng 2 thiếu dấu nháy kép đóng, nên máy không biết chuỗi kết thúc ở đâu.
+--- 05 LOI dau-cau
+Console.WriteLine("Mo cua: 8h");
+Console.WriteLine("Dong cua: 20h";
+Console.WriteLine("Chu nhat nghi");
+DONG: 2
+SUA: Console.WriteLine("Dong cua: 20h");
+VISAO: Dòng 2 thiếu dấu `)` trước dấu `;`. Mở ngoặc thì phải đóng ngoặc.
+--- 06 LOI dau-cau
+Console.WriteLine("Ten:");
+Console.WriteLine(Andrew);
+Console.WriteLine("Het");
+DONG: 2
+SUA: Console.WriteLine("Andrew");
+VISAO: `Andrew` không có nháy kép, nên máy tưởng đó là tên của một thứ trong code và báo lỗi.
+--- 07 DOAN thieu-dong
+Console.WriteLine("Mot");
+// Console.WriteLine("Hai");
+Console.WriteLine("Ba");
++ Mot⏎Ba
+- Mot⏎Hai⏎Ba
+- Mot⏎⏎Ba
+- Mot
+VISAO: Dòng có `//` ở đầu là chú thích. Máy bỏ qua hẳn, không in chữ và cũng không để lại dòng trống.
+--- 08 DOAN thieu-dong
+Console.WriteLine("Mot");
+Console.WriteLine();
+Console.WriteLine("Hai");
++ Mot⏎⏎Hai
+- Mot⏎Hai
+- Mot Hai
+- Mot⏎()⏎Hai
+VISAO: `Console.WriteLine();` không có chữ bên trong, nên in ra một dòng trống.
+--- 09 DOAN con-so
+Console.WriteLine("5 + 3");
+Console.WriteLine(5 + 3);
++ 5 + 3⏎8
+- 8⏎8
+- 5 + 3⏎5 + 3
+- 8⏎5 + 3
+VISAO: Trong nháy kép là chữ nên in y nguyên. Không có nháy kép thì máy tính phép cộng rồi mới in.
+--- 10 DOAN khoang-trang
+Console.WriteLine("Menu");
+Console.WriteLine("  Pho bo");
++ Menu⏎  Pho bo
+- Menu⏎Pho bo
+- Menu  Pho bo
+- Menu⏎"  Pho bo"
+VISAO: Khoảng trắng nằm trong nháy kép cũng được in ra, nên dòng 2 bị thụt vào hai ô.
+--- 11 HOI thieu-dong
+? Chương trình in ra mấy dòng, tính cả dòng trống?
+Console.WriteLine("A");
+// Console.WriteLine("B");
+Console.WriteLine();
+Console.WriteLine("C");
++ 3 dòng
+- 2 dòng
+- 4 dòng
+- 1 dòng
+VISAO: Ba dòng là `A`, một dòng trống và `C`. Dòng có `//` không chạy.
+--- 12 DIEN hoa-thuong
+Console.___("Chuc mung nam moi");
++ WriteLine
+- writeLine
+- Writeline
+- writeline
+RA: Chuc mung nam moi
+VISAO: Tên lệnh là `WriteLine`, viết hoa cả chữ **W** và chữ **L**.
+--- 13 DIEN dau-cau
+Console.WriteLine(___);
+? Cần in ra đúng: Hen gap lai!
++ "Hen gap lai!"
+- Hen gap lai!
+- 'Hen gap lai!'
+- "Hen gap lai"
+RA: Hen gap lai!
+VISAO: Chữ cần in nằm giữa hai dấu nháy kép, và phải đủ dấu `!` như đề bài.
+--- 14 LOI noi-dung
+? Cần in ra Buoc 1, Buoc 2, Buoc 3 theo thứ tự. Một dòng code in sai chữ. Bạn chạm vào dòng đó.
+Console.WriteLine("Buoc 1");
+Console.WriteLine("Buoc 3");
+Console.WriteLine("Buoc 3");
+DONG: 2
+SUA: Console.WriteLine("Buoc 2");
+RA: Buoc 1⏎Buoc 2⏎Buoc 3
+VISAO: Chương trình chạy được, nhưng dòng 2 in `Buoc 3` thay vì `Buoc 2`. Rider không báo lỗi kiểu này, bạn phải tự so kết quả với đề.
+
+=== t1b
+--- 01 DOAN noi-dung
+Console.Write("Xin ");
+Console.WriteLine("chao");
+Console.WriteLine("An");
++ Xin chao⏎An
+- Xin⏎chao⏎An
+- Xin chao An
+- Xinchao⏎An
+VISAO: `Write` không xuống dòng nên `chao` nối tiếp ngay sau. `WriteLine` in xong mới xuống dòng.
+--- 02 DOAN khoang-trang
+Console.Write("Ca");
+Console.Write("phe");
+Console.WriteLine("sua");
++ Caphesua
+- Ca phe sua
+- Ca⏎phe⏎sua
+- Caphe sua
+VISAO: `Write` không tự thêm dấu cách. Muốn cách ra thì phải có dấu cách trong nháy kép.
+--- 03 DOAN thieu-dong
+Console.WriteLine("A");
+Console.Write("B");
+Console.WriteLine("C");
+Console.Write("D");
++ A⏎BC⏎D
+- A⏎B⏎C⏎D
+- AB⏎CD
+- A⏎BCD
+VISAO: Nhìn lệnh ngay trước mỗi chữ. Trước `C` là `Write` nên `C` nối vào `B`. Trước `D` là `WriteLine` nên `D` ở dòng mới.
+--- 04 DOAN thieu-dong
+Console.Write("Mot");
+Console.WriteLine();
+Console.WriteLine("Hai");
++ Mot⏎Hai
+- Mot⏎⏎Hai
+- MotHai
+- Mot Hai
+VISAO: Sau `Write("Mot")` bút vẫn ở dòng 1. `WriteLine()` chỉ đưa bút xuống dòng 2, chưa tạo ra dòng trống.
+--- 05 LOI khoang-trang
+? Cần in ra Gia: 35k trên một dòng, có dấu cách sau dấu hai chấm. Dòng nào phải sửa?
+Console.WriteLine("Tra dao");
+Console.Write("Gia:");
+Console.WriteLine("35k");
+DONG: 2
+SUA: Console.Write("Gia: ");
+RA: Tra dao⏎Gia: 35k
+VISAO: Thiếu dấu cách trong nháy kép ở `"Gia:"`, nên chữ bị dính thành `Gia:35k`.
+--- 06 LOI noi-dung
+? Cần in ra Ho ten: An trên cùng một dòng. Dòng nào phải sửa?
+Console.WriteLine("THONG TIN");
+Console.WriteLine("Ho ten: ");
+Console.WriteLine("An");
+DONG: 2
+SUA: Console.Write("Ho ten: ");
+RA: THONG TIN⏎Ho ten: An
+VISAO: Chữ `An` rơi xuống dòng dưới vì lệnh ngay trước nó là `WriteLine`. Đổi lệnh đó thành `Write`.
+--- 07 LOI thieu-dong
+? Cần in ra hai dòng: Dong 1 rồi Dong 2. Dòng nào phải sửa?
+Console.Write("Dong 1");
+Console.WriteLine("Dong 2");
+DONG: 1
+SUA: Console.WriteLine("Dong 1");
+RA: Dong 1⏎Dong 2
+VISAO: `Write` không xuống dòng nên hai chữ dính thành `Dong 1Dong 2`.
+--- 08 LOI hoa-thuong
+Console.Write("Diem: ");
+Console.WriteLine("9");
+Console.write("Xep loai: ");
+Console.WriteLine("Gioi");
+DONG: 3
+SUA: Console.Write("Xep loai: ");
+VISAO: `Write` phải viết hoa chữ **W**. C# không có lệnh nào tên `write`.
+--- 09 DIEN noi-dung
+Console.___("Tuoi: ");
+Console.WriteLine("25");
+? Cần in ra Tuoi: 25 trên một dòng
++ Write
+- WriteLine
+- write
+- Line
+RA: Tuoi: 25
+VISAO: Muốn `25` nằm cùng dòng thì lệnh ngay trước nó phải là `Write`.
+--- 10 DIEN khoang-trang
+Console.Write("Ha");
+Console.WriteLine(___);
+? Cần in ra Ha Noi
++ " Noi"
+- "Noi"
+- Noi
+- "Noi "
+RA: Ha Noi
+VISAO: Dấu cách phải nằm trong nháy kép: ở cuối đoạn trước hoặc ở đầu đoạn sau.
+--- 11 HOI thieu-dong
+? Chương trình in ra mấy dòng?
+Console.Write("1 ");
+Console.Write("2 ");
+Console.WriteLine("3");
+Console.WriteLine("4");
++ 2 dòng
+- 1 dòng
+- 3 dòng
+- 4 dòng
+VISAO: `1 2 3` nằm chung dòng đầu, sau đó `4` ở dòng thứ hai.
+--- 12 HOI noi-dung
+? Sau khi chạy `Console.Write("Hi");`, chữ in ra tiếp theo sẽ nằm ở đâu?
++ Ngay sau chữ `Hi`, cùng dòng
+- Đầu dòng mới
+- Cách `Hi` một dấu cách
+- Đè lên chữ `Hi`
+VISAO: `Write` in xong thì bút đứng yên ngay sau chữ vừa in.
+
+=== t1c
+--- 01 DOAN thieu-dong
+Console.WriteLine("Do\nXanh\nVang");
++ Do⏎Xanh⏎Vang
+- Do\nXanh\nVang
+- Do Xanh Vang
+- DonXanhnVang
+VISAO: Mỗi `\n` trong chuỗi là một lần xuống dòng.
+--- 02 DOAN khoang-trang
+Console.WriteLine("Mot\n Hai");
++ Mot⏎ Hai
+- Mot⏎Hai
+- Mot Hai
+- Mot\n Hai
+VISAO: Dấu cách ngay sau `\n` vẫn được in, nên dòng 2 thụt vào một ô.
+--- 03 DOAN dau-cau
+Console.WriteLine("Ban noi \"OK\"");
++ Ban noi "OK"
+- Ban noi OK
+- Ban noi \"OK\"
+- Báo lỗi, không chạy được
+VISAO: `\"` in ra đúng một dấu nháy kép. Dấu `\` chỉ là tín hiệu nên không hiện.
+--- 04 DOAN dau-cau
+Console.WriteLine("D:\\Hoc");
++ D:\Hoc
+- D:\\Hoc
+- D:Hoc
+- Báo lỗi, không chạy được
+VISAO: Trong chuỗi, `\\` in ra một dấu `\`.
+--- 05 DOAN noi-dung
+Console.WriteLine(@"A\nB");
++ A\nB
+- A⏎B
+- @A\nB
+- AnB
+VISAO: Chuỗi có `@` in mọi thứ y nguyên, nên `\n` chỉ là hai ký tự bình thường.
+--- 06 DOAN dau-cau
+Console.WriteLine("Mot/nHai");
++ Mot/nHai
+- Mot⏎Hai
+- MotnHai
+- Báo lỗi, không chạy được
+VISAO: Xuống dòng phải dùng gạch ngược `\n`. Gạch xuôi `/n` chỉ là chữ thường.
+--- 07 LOI dau-cau
+Console.WriteLine("Tin nhan:");
+Console.WriteLine("An noi "Xin chao"");
+Console.WriteLine("Het");
+DONG: 2
+SUA: Console.WriteLine("An noi \"Xin chao\"");
+VISAO: Dấu nháy bên trong chuỗi phải viết là `\"`, nếu không máy tưởng chuỗi đã kết thúc.
+--- 08 LOI dau-cau
+Console.WriteLine("Thu muc:");
+Console.WriteLine("C:\Users");
+Console.WriteLine("Xong");
+DONG: 2
+SUA: Console.WriteLine("C:\\Users");
+VISAO: `\U` không phải ký tự đặc biệt hợp lệ. Viết `\\` hoặc đặt `@` trước chuỗi.
+--- 09 DIEN thieu-dong
+Console.WriteLine("Sang___Toi");
+? Cần in Sang và Toi trên hai dòng
++ \n
+- /n
+- \t
+- \\n
+RA: Sang⏎Toi
+VISAO: `\n` là ký tự xuống dòng (new line).
+--- 10 DIEN dau-cau
+Console.WriteLine(___);
+? Cần in ra đường dẫn D:\new
++ @"D:\new"
+- "D:\new"
+- "D:/new"
+- @"D:\\new"
+RA: D:\new
+VISAO: Có `@` thì `\` được in y nguyên. Không có `@`, `\n` trong `"D:\new"` sẽ thành xuống dòng.
+--- 11 HOI thieu-dong
+? Chương trình in ra mấy dòng?
+Console.Write("A\n");
+Console.WriteLine("B\nC");
++ 3 dòng
+- 2 dòng
+- 4 dòng
+- 1 dòng
+VISAO: `A` xuống dòng nhờ `\n`, rồi đến `B` và `C` mỗi chữ một dòng.
+--- 12 HOI khoang-trang
+? Ký tự nào dùng để nhảy cột cho thẳng hàng?
++ `\t`
+- `\n`
+- `\\`
+- `@`
+VISAO: `\t` là tab, đưa chữ tiếp theo tới mốc cột kế tiếp.
