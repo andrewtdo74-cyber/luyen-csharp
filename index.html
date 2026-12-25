@@ -359,6 +359,20 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 .canh .doi-box{background:var(--plane)}
 .canh .canh-s{padding:42px 0 0;gap:0;background:var(--plane)}.canh-s svg,.canh-s img{display:block;width:100%;height:auto}
 .canh .doi-a .doi-tag{color:var(--muted);background:var(--bg)}
+/* Nhat ky lam game (nhat-ky.js) */
+.nk-dau{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}.nk-dau p{margin:0;max-width:60ch}
+.nk-moc{font-size:20px;margin:28px 0 0}.nk .doi,.nk-1{margin:14px 0 0;max-width:960px}.nk-ghi{margin-top:12px}.nk-ghi>:last-child{margin-bottom:0}
+.nk-doi.canh .canh-s{padding:0}.nk-doi .doi-b .doi-tag{background:var(--bg)}
+.nk img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:var(--plane)}.nk-1 img{border:1px solid var(--line);border-radius:var(--r)}
+.nk-1 figcaption{margin-top:6px;font-size:13.5px;color:var(--muted)}
+.nk-2,.nk-anh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}.nk-anh{margin-top:14px;gap:14px}
+.nk-o .f{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}.nk-o .row{margin-top:8px}
+.nk-tha{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:150px;padding:16px;border:2px dashed var(--line);border-radius:var(--r);cursor:pointer}.nk-tha b{color:var(--accent)}.nk-tha span{font-size:13.5px;color:var(--muted)}
+.nk-tha:hover,.nk-o.keo .nk-tha,.nk-o.keo .nk-xem{border-color:var(--accent);background:var(--accent-soft)}
+.nk-xem{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--plane)}.nk-xem img{display:block;width:100%;height:200px;object-fit:contain}
+.nk-chon{position:relative;cursor:pointer}.nk-chon input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.nk-chon:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.nk-an{display:flex;gap:10px;align-items:center;margin-top:12px;min-height:44px;font-size:15px}.nk-an input{width:20px;height:20px;accent-color:var(--accent)}
+@media(max-width:600px){.nk-anh{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1180px){.ugrid{grid-template-columns:minmax(0,1fr)}.utoc{display:none}.umain{max-width:800px}}
 @media(max-width:520px){.ustep{padding:12px 14px}#v-ulesson .fig{padding:8px;overflow-x:auto}#v-ulesson .fig svg{min-width:560px}}
 </style>
@@ -535,6 +549,7 @@ textarea.in{min-height:64px;resize:vertical}
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="box"><div class="mh"><h2 id="modal-title" style="font-size:20px"></h2><button class="iconbtn" id="modal-close" aria-label="Đóng">✕</button></div><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <script src="ke-hoach.js"></script>
+<script src="nhat-ky.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
