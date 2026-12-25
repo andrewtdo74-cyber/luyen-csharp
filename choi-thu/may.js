@@ -10,7 +10,8 @@ export class May {
     this.chonSung(sat);
     if (p.hp < 50 && !(p.heal > 0) && !(sat && Math.abs(sat.x - p.x) < 2)) g.thuoc();
     const ban = !!sat && this.nghi <= 0 && p.cd <= 0 && p.rl <= 0; if (ban) this.nghi = 1 / P[p.w + '.rate'] / this.k.ban;
-    return { dx: this.ne(), dy: 0, face: sat ? Math.sign(sat.x - p.x) || 1 : 1, nhan: ban, ban };
+    const veXe = g.no && g.keo >= 1; // rao da mo: bo base, chay ve xe
+    return { dx: veXe ? (Math.abs(p.x - X.xe) > .5 ? Math.sign(X.xe - p.x) : 0) : this.ne(), e: veXe, dy: 0, face: sat ? Math.sign(sat.x - p.x) || 1 : 1, nhan: ban, ban };
   }
   chonSung(sat) { const g = this.g, p = g.p, P = g.P, co = w => g.vk.includes(w) && (p.mag[w] || 0) + g.stock[w === 'shotgun' ? 'shell' : 'a9'] > 0; if (p.rl > 0) return;
     const d = sat ? Math.abs(sat.x - p.x) : 99, gan = d < 7.5; g.doiVk(co('shotgun') && (gan || !co('pistol')) ? 'shotgun' : co('pistol') ? 'pistol' : g.vk.includes('axe') ? 'axe' : 'knife');

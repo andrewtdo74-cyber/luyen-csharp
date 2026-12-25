@@ -1,5 +1,9 @@
 # Cho nao da chot khac voi GDD. Moi dong: ma phan trong GDD (tai_lieu.id cua data/game-unity.json) | cau hien o dau phan do
 wave-va-dieu-kien-thang-thua | **Đêm 10 của Town 1:** khi quest đã xong thì nổ máy xe, giữ base 150 giây tới khi xe kéo xong rào, rồi chạy tới xe bấm E là thắng. Không cần giết hết. Bảng các đợt vẫn giữ nguyên.
 wave-va-dieu-kien-thang-thua | **Tới đêm 10 mà quest chưa xong:** chơi tiếp, mỗi đêm lặp lại bảng wave đêm 10 cho tới khi đủ đồ.
+wave-va-dieu-kien-thang-thua | **Đêm 10 có Boss:** thanh kéo rào dừng ở 90% cho tới khi Boss chết. Lặp lại bảng wave đêm 10 thì Boss cũng ra lại.
 progression-roguelike-questline-nhieu-town | **Địa điểm thứ 11 của City** là Đài phát thanh, nơi Vy đang ở.
 progression-roguelike-questline-nhieu-town | **Thua một run** thì đầu run sau có một ba lô chứa đồ của run đó. Chủ ba lô là một người lạ đến thị trấn trước Minh.
+combat-va-zombie | **Spitter “Vũng axit”:** đi 0,8 unit/s, dừng cách wall 8 unit, mỗi 4,5 giây phun vào chỗ player đứng. Trúng mất 5 HP, chỗ rơi còn vũng axit 5 giây, ai đứng trong mất 8 HP mỗi giây.
+combat-va-zombie | **Boss Town 1 “Đồ tể”:** 1500 HP, vào ở giây 124 đêm 10, thay ba Tank. Đập wall 8 HP mỗi giây; còn 70% máu thì lùi 5 unit, gồng 1,5 giây rồi húc wall mất 25 HP và choáng 4 giây (đạn mạnh gấp 1,5); còn 25% máu thì đập liên tục, nhanh hơn.
+survivor-dong-doi-milestone-6 | **Survivor “Biết nhặt đạn”:** 80 HP, bắn bằng 50% tốc độ của súng, mỗi chuyến loot có 20% gặp một người. Ăn đủ thì sáng nào cũng hồi 15 HP và mang về 10 viên 9mm. Thiếu ăn thì đêm đó không bắn và mất 20 HP, đói 2 ngày thì bỏ đi. Survivor chết thì sáng sau nhặt lại được súng.

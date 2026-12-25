@@ -26,15 +26,15 @@ export class Ve {
 
   frame(g, dt, ui) {
     this.size(); const c = this.c, W = this.w, H = this.h, loot = g.ph === 'loot' || (g.ph === 'over' && g.room), dem = ['dusk', 'night', 'summary', 'win'].includes(g.ph) || (g.ph === 'over' && !g.room && g.cur.chet === 1);
-    const vw = loot ? Math.max(15, W / H * 7.8) : dem ? 24.6 : Math.max(17, W / H * 8.4); this.s = W / vw;
+    const vw = loot ? Math.max(15, W / H * 7.8) : dem ? (g.no ? 28.6 : 24.6) : Math.max(17, W / H * 8.4); this.s = W / vw;
     this.g0 = loot ? H * .5 + (g.room.d.tang === 2 ? 2.7 : 1.4) * this.s : Math.min(H * .76, H - 1.6 * this.s);
-    const muc = dem ? -5.1 : loot ? Math.max(-1, Math.min(g.room.d.rong + 1 - vw, g.p.x - vw / 2)) : g.p.x - vw / 2;
+    const muc = dem ? (g.no ? -9.1 : -5.1) : /* dem no may: lui ra cho thay xe va rao */ loot ? Math.max(-1, Math.min(g.room.d.rong + 1 - vw, g.p.x - vw / 2)) : g.p.x - vw / 2;
     this.cam = this.cu === (loot ? 1 : dem ? 2 : 0) && !dem ? this.cam + (muc - this.cam) * Math.min(1, dt * 9) : muc; this.cu = loot ? 1 : dem ? 2 : 0;
     const Lm = g.ph === 'day' || loot ? .12 + .88 * g.ap / Math.max(1, g.P['day.ap']) : g.ph === 'dusk' ? .12 * g.t / Math.max(.1, g.P['night.dusk']) : 0; this.L += (Lm - this.L) * Math.min(1, dt * 2);
     c.save(); if (this.rung > 0) { this.rung -= dt; if (this.khoi) c.translate((Math.random() - .5) * this.rung * 26, (Math.random() - .5) * this.rung * 26); }
     loot ? this.phong(g, ui) : this.pho(g, dem);
     if (g.ph !== 'over' || g.p.hp > 0) this.nguoi(g); else this.xac(g.p.x, g.p.f);
-    if (g.sv) this.dongDoi(g);
+    if (g.sv && !g.room) this.dongDoi(g);
     for (const z of [...g.zs].sort((a, b) => b.x - a.x)) this.zom(z, g);
     if (g.axit) this.axit(g);
     for (const b of g.bul) { c.strokeStyle = '#ffe9a8'; c.lineWidth = b.w === 'rifle' ? 3 : 2; const y = b.y + b.f * 3; c.beginPath(); c.moveTo(this.sx(b.x), this.sy(y)); c.lineTo(this.sx(b.x - Math.sign(b.vx) * .6), this.sy(y - b.vy / Math.abs(b.vx) * .6)); c.stroke(); }
@@ -52,16 +52,27 @@ export class Ve {
     for (const m of g.map) if (m.x > this.cam - 5 && m.x < this.cam + W / s + 5) this.nha(m, g, dem);
     // base
     const d = (a, b = .5) => mix('#1a2036', a, b + (1 - b) * L); this.o(-5, 0, 8.2, 2.7, d('#6a6257')); this.o(-5.3, 2.7, 8.8, .28, d('#4a443d')); this.o(-3.9, .9, 1.1, 1, d('#3d4650')); this.o(-1.9, 0, 1.1, 1.75, d('#4b3a2c')); this.o(.5, .9, 1.6, 1, L < .3 ? '#d9a552' : d('#3d4650')); this.o(1.25, .9, .1, 1, d('#4a443d')); this.o(-2.2, 2.05, 1.7, .5, d('#3b352e'), .05); this.chu('BASE', -1.35, 2.2, Math.max(12, s * .26), d('#f0e6d2', .7));
-    if (dem) { for (let i = 0; i < 4; i++) this.o(-6.6 + (i % 2) * .15, i * .55, 1.1, .5, d('#7a5b3b'), .06); }
     // mat duong
     const v = c.createLinearGradient(0, this.g0, 0, H); v.addColorStop(0, mix('#242a3b', '#8f918b', L)); v.addColorStop(.16, mix('#242a3b', '#8f918b', L)); v.addColorStop(.17, mix('#171b29', '#5b5f63', L)); v.addColorStop(1, mix('#0f1320', '#484c51', L)); c.fillStyle = v; c.fillRect(-20, this.g0, W + 40, H - this.g0 + 40);
     c.fillStyle = mix('#33384a', '#c9c3a4', L); for (let x = Math.floor(this.cam / 3) * 3; x < this.cam + W / s + 3; x += 3) c.fillRect(this.sx(x), this.g0 + (H - this.g0) * .55, 1.3 * s, 4);
     if (L < .35) { const a = (1 - L / .35), y = c.createRadialGradient(this.sx(1.3), this.sy(1.3), 0, this.sx(1.3), this.sy(1.3), 7 * s); y.addColorStop(0, `rgba(255,196,105,${.3 * a})`); y.addColorStop(1, 'rgba(255,196,105,0)'); c.fillStyle = y; c.fillRect(-20, -20, W + 40, H + 40);
       if (dem) { const px = this.sx(g.p.x), py = this.sy(.65), f = g.p.face, q = c.createLinearGradient(px, 0, px + f * 17 * s, 0); q.addColorStop(0, `rgba(255,240,200,${.3 * a})`); q.addColorStop(1, 'rgba(255,240,200,.02)'); c.fillStyle = q; c.beginPath(); c.moveTo(px, py); c.lineTo(px + f * 17 * s, py - 2.6 * s); c.lineTo(px + f * 17 * s, py + 1.3 * s); c.fill(); } }
+    this.raoXe(g, d);
     // wall, trap
     X.wall.forEach((x, i) => { const w = g.walls[i]; if (w) this.wall(x, w); else if (g.ph === 'day' && Math.abs(g.p.x) < 16) this.oTrong(x, 1.6, i ? 'Wall ngoài' : 'Wall trong'); });
     X.trap.forEach((x, i) => { const w = g.traps[i]; if (w) this.bay(x, w); else if (g.ph === 'day' && Math.abs(g.p.x) < 16) this.oTrong(x, .35, 'Trap ' + (i + 1)); });
   }
+  // xe tai lat chan duong ben trai (rao) va xe cua player; dem no may thi day toi keo xe tai sang ben duong
+  raoXe(g, d) { const c = this.c, s = this.s, no = g.no && g.ph !== 'dusk' && g.ph !== 'day', k = g.keo || 0, mo = no && k >= 1, y = -1.15 * k, xt = -9 - .2 * k, run = no && !mo && this.khoi && g.ph === 'night' ? Math.sin(performance.now() / 28) * .012 : 0;
+    this.o(xt, y + .12, 2.1, 1.25, d('#8c8f94'), .05); for (const o of [.35, .85, 1.35]) this.o(xt + o, y + .16, .06, 1.17, d('#6f7378')); this.o(xt + 2.1, y + .12, .75, .95, d('#a8553c'), .1); this.o(xt + 2.3, y + .55, .4, .36, d('#2c3640'), .05); // thung va cabin nam nghieng
+    for (const o of [.3, 1.15, 2.3]) { c.fillStyle = d('#22262c'); c.beginPath(); c.arc(this.sx(xt + o + .2), this.sy(y + 1.42), .21 * s, 0, 7); c.fill(); c.fillStyle = d('#7d838a'); c.beginPath(); c.arc(this.sx(xt + o + .2), this.sy(y + 1.42), .09 * s, 0, 7); c.fill(); }
+    if (no && !mo) { c.strokeStyle = '#c9c3a4'; c.lineWidth = 2; c.beginPath(); c.moveTo(this.sx(xt + 2.8), this.sy(y + .4)); c.lineTo(this.sx(X.xe - 1.3), this.sy(.42)); c.stroke(); }
+    if (mo) { const q = c.createLinearGradient(this.sx(X.xe - 1.3), 0, this.sx(X.xe - 6), 0); q.addColorStop(0, 'rgba(255,240,190,.55)'); q.addColorStop(1, 'rgba(255,240,190,0)'); c.fillStyle = q; c.beginPath(); c.moveTo(this.sx(X.xe - 1.28), this.sy(.5)); c.lineTo(this.sx(X.xe - 6), this.sy(1.5)); c.lineTo(this.sx(X.xe - 6), this.sy(-.2)); c.fill(); }
+    const x = X.xe, xe = d('#3f7c86'); this.o(x - 1.3, .22 + run, 2.6, .46, xe, .12); c.fillStyle = xe; c.beginPath(); c.moveTo(this.sx(x - .75), this.sy(.66 + run)); c.lineTo(this.sx(x - .42), this.sy(1.08 + run)); c.lineTo(this.sx(x + .55), this.sy(1.08 + run)); c.lineTo(this.sx(x + .95), this.sy(.66 + run)); c.fill();
+    c.fillStyle = d('#c5dbe0', .35); c.beginPath(); c.moveTo(this.sx(x - .58), this.sy(.68 + run)); c.lineTo(this.sx(x - .35), this.sy(1 + run)); c.lineTo(this.sx(x + .02), this.sy(1 + run)); c.lineTo(this.sx(x + .02), this.sy(.68 + run)); c.fill(); c.beginPath(); c.moveTo(this.sx(x + .1), this.sy(.68 + run)); c.lineTo(this.sx(x + .1), this.sy(1 + run)); c.lineTo(this.sx(x + .5), this.sy(1 + run)); c.lineTo(this.sx(x + .78), this.sy(.68 + run)); c.fill();
+    for (const o of [-.8, .8]) { c.fillStyle = d('#1c2026'); c.beginPath(); c.arc(this.sx(x + o), this.sy(.23), .23 * s, 0, 7); c.fill(); c.fillStyle = d('#9aa2aa'); c.beginPath(); c.arc(this.sx(x + o), this.sy(.23), .1 * s, 0, 7); c.fill(); }
+    this.o(x - 1.32, .42 + run, .12, .16, no ? '#fff3c0' : d('#d8d2b8'), .04); this.o(x + 1.22, .42 + run, .1, .16, no ? '#ff6a55' : d('#8a3a34'), .03);
+    if (mo && g.ph === 'night') this.chu('E: lên xe', x, 1.55, 15, '#ffd36b'); else if (g.ph === 'day' && g.duocNo() && Math.abs(g.p.x - x) < 5) this.chu('E: nổ máy', x, 1.35, 14, '#ffd36b'); }
   oTrong(x, h, t) { const c = this.c; c.setLineDash([5, 4]); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.5; c.strokeRect(this.sx(x - .35), this.sy(h), .7 * this.s, h * this.s); c.setLineDash([]); this.chu(t, x, h + .18, 12, 'rgba(255,255,255,.85)'); }
   wall(x, w) { const k = w.hp / w.max; for (let i = 0; i < 4; i++) { this.o(x - .22 + (i % 2) * .05, i * .42, .42, .39, ['#8a6238', '#7d5832', '#94693d', '#775330'][i], .04); if (k < .7 && i % 2 === 0) this.o(x - .1, i * .42 + .1, .2, .05, '#2d2015'); if (k < .35) this.o(x - .18, i * .42 + .22, .28, .06, '#2d2015'); } this.o(x - .3, 0, .1, 1.75, '#5d4226'); this.thanh(x, 1.95, 1.3, k, k > .5 ? '#7fcf83' : k > .25 ? '#efb24c' : '#e8604f'); this.chu(Math.ceil(w.hp), x, 2.13, 12); }
   bay(x, t) { if (t.t === 'spike') for (let i = 0; i < 5; i++) { const c = this.c, a = this.sx(x - .5 + i * .2); c.fillStyle = '#c9d0d8'; c.beginPath(); c.moveTo(a, this.g0); c.lineTo(a + .1 * this.s, this.sy(.34)); c.lineTo(a + .2 * this.s, this.g0); c.fill(); } else { this.o(x - .4, 0, .8, .1, '#aeb6bf'); for (let i = 0; i < 4; i++) this.o(x - .36 + i * .2, .08, .08, .14, '#e4e8ec'); } this.chu(t.t === 'spike' ? 'x' + t.n : 'Bear', x, .5, 12); }
@@ -78,12 +89,12 @@ export class Ve {
     this.o(.25, 0, 1.1, 1.75, '#c9973f'); this.o(.37, 0, .86, 1.62, '#6a4b22'); this.chu('CỬA RA', .85, 1.9, 12, '#ffd98c');
     if (d.tang > 1) { for (let y = .15; y < 3.3; y += .3) this.o(R.thang - .35, y, .7, .07, '#aab2bd'); this.o(R.thang - .4, 0, .08, 3.5, '#8e97a3'); this.o(R.thang + .32, 0, .08, 3.5, '#8e97a3'); if (Math.abs(g.p.x - R.thang) < 1) this.chu(g.p.f ? 'S: xuống' : 'W: lên', R.thang, g.p.f * 3 + 1.9, 14); }
     const gan = g.gan(); for (const h of R.hop) { const y = h.f * 3, x = h.x, a = h.xong ? .45 : 1; c.globalAlpha = a;
-      if (h.loai === 0) { this.o(x - .45, y, .9, 1.35, '#8a6a48', .03); for (const k of [.12, .52, .92]) this.o(x - .37, y + k, .74, .3, h.xong ? '#2c2620' : '#c8a878'); } else if (h.loai === 1) { this.o(x - .4, y, .8, 1.15, '#6d7d8c', .04); this.o(x - .02, y + .08, .04, 1, '#46525e'); this.o(x + .08, y + .5, .06, .16, '#d8dee4'); } else if (h.loai === 2) { this.o(x - .42, y, .84, .65, '#a47b4a', .04); this.o(x - .42, y + .28, .84, .08, '#6e5130'); } else if (h.loai === 3) { this.o(x - .45, y, .9, .95, '#434a57', .06); this.o(x - .2, y + .3, .4, .4, '#e8b84a', .2); } else { this.o(x - .4, y, .8, .7, '#e0b43c', .05); this.o(x - .08, y + .15, .16, .4, '#3a2f10'); }
-      c.globalAlpha = 1; if (h === gan && !h.xong) { this.chu(h.t > 0 ? 'Đang lục' : h.hiem ? 'Giữ E: mở két hiếm' : h.quest ? 'Giữ E: đồ quest' : 'Giữ E', x, y + 1.72, 14); if (h.t > 0) this.thanh(x, y + 1.5, 1.2, h.t / h.can, '#ffd36b'); } }
+      if (h.loai === 0) { this.o(x - .45, y, .9, 1.35, '#8a6a48', .03); for (const k of [.12, .52, .92]) this.o(x - .37, y + k, .74, .3, h.xong ? '#2c2620' : '#c8a878'); } else if (h.loai === 1) { this.o(x - .4, y, .8, 1.15, '#6d7d8c', .04); this.o(x - .02, y + .08, .04, 1, '#46525e'); this.o(x + .08, y + .5, .06, .16, '#d8dee4'); } else if (h.loai === 2) { this.o(x - .42, y, .84, .65, '#a47b4a', .04); this.o(x - .42, y + .28, .84, .08, '#6e5130'); } else if (h.loai === 3) { this.o(x - .45, y, .9, .95, '#434a57', .06); this.o(x - .2, y + .3, .4, .4, '#e8b84a', .2); } else if (h.nguoi) { if (!h.xong) this.nguoi(g, { x, f: h.f, face: g.p.x < x ? -1 : 1, w: 'tay', rl: 0, heal: 0, swing: 0, move: 0, step: 0 }, '#4f8fb8'); } else { this.o(x - .4, y, .8, .7, '#e0b43c', .05); this.o(x - .08, y + .15, .16, .4, '#3a2f10'); }
+      c.globalAlpha = 1; if (h === gan && !h.xong) { this.chu(h.t > 0 ? (h.nguoi ? 'Đang cứu' : 'Đang lục') : h.nguoi ? 'Giữ E: cứu người' : h.hiem ? 'Giữ E: mở két hiếm' : h.quest ? 'Giữ E: đồ quest' : 'Giữ E', x, y + 1.72, 14); if (h.t > 0) this.thanh(x, y + 1.5, 1.2, h.t / h.can, '#ffd36b'); } }
     if (g.p.f === 0 && g.p.x < 1.8) this.chu('E: rút ra ngoài', 1.6, 2.2, 14); }
 
   /* phan de xuat (de-xuat.js): survivor o chot gac, qua axit, vung axit */
-  dongDoi(g) { for (const s of g.sv) { this.nguoi(g, { x: s.x, f: 0, face: 1, w: s.w || 'knife', rl: s.rl, move: 0, step: 0, swing: 0, heal: 0 }, s.hurt > 0 ? '#ffffff' : '#4f8fb8'); this.thanh(s.x, 1.32, .8, s.hp / s.max, '#7fc4ef'); } }
+  dongDoi(g) { for (const s of g.sv) { this.nguoi(g, { x: s.x, f: 0, face: 1, w: s.w || 'tay', rl: s.rl, move: 0, step: 0, swing: 0, heal: 0 }, s.hurt > 0 ? '#ffffff' : '#4f8fb8'); this.thanh(s.x, 1.32, .8, s.hp / s.max, '#7fc4ef'); } }
   axit(g) { const c = this.c, s = this.s;
     for (const v of g.vung) { c.globalAlpha = Math.min(1, v.t) * .75; c.fillStyle = '#9ccc3c'; c.beginPath(); c.ellipse(this.sx(v.x), this.sy(.02), v.r * s, .16 * s, 0, 0, 7); c.fill(); } c.globalAlpha = 1;
     for (const a of g.axit) { const k = Math.min(1, a.t / a.T), y = .9 * (1 - k) + 13 * k * (1 - k); if (a.wall == null) { c.strokeStyle = `rgba(214,240,110,${.35 + .6 * k})`; c.lineWidth = 2.5; c.beginPath(); c.ellipse(this.sx(a.x), this.sy(0), a.r * s, .15 * s, 0, 0, 7); c.stroke(); }
@@ -91,7 +102,8 @@ export class Ve {
   nguoi(g, p = g.p, ao = '#d07a3a') { const c = this.c, s = this.s, x = this.sx(p.x), y = this.sy(p.f * 3), f = p.face, b = p.move ? Math.sin(p.step * 13) : 0; c.save(); c.translate(x, y); c.scale(f * s, s);
     this.chan2(b * .2 * (p.move * f < 0 ? -1 : 1), '#2f3b52'); this.r(-.17, -.76, .34, .42, ao, .08); this.r(-.25, -.72, .13, .32, '#4d5b3f', .05); c.fillStyle = '#e9b98d'; c.beginPath(); c.arc(.02, -.88, .13, 0, 7); c.fill(); this.r(-.13, -1.03, .29, .1, '#3b2d25', .04);
     const w = p.w; c.save(); c.translate(.02, -.62);
-    if (w === 'knife' || w === 'axe') { c.rotate(p.swing > 0 ? -.9 + (1 - p.swing / .25) * 1.7 : -.15); this.r(0, -.04, .3, .09, '#e9b98d', .04); w === 'axe' ? (this.r(.26, -.03, .42, .05, '#8a6238'), this.r(.58, -.13, .13, .22, '#c5ccd4', .03)) : this.r(.28, -.04, .3, .06, '#d8dee4', .02); }
+    if (w === 'tay') { c.rotate(1.2); this.r(0, -.04, .3, .09, '#e9b98d', .04); }
+    else if (w === 'knife' || w === 'axe') { c.rotate(p.swing > 0 ? -.9 + (1 - p.swing / .25) * 1.7 : -.15); this.r(0, -.04, .3, .09, '#e9b98d', .04); w === 'axe' ? (this.r(.26, -.03, .42, .05, '#8a6238'), this.r(.58, -.13, .13, .22, '#c5ccd4', .03)) : this.r(.28, -.04, .3, .06, '#d8dee4', .02); }
     else { if (p.rl > 0) c.rotate(.6); const d = { pistol: .22, shotgun: .52, smg: .38, rifle: .66 }[w]; this.r(0, -.04, .26, .09, '#e9b98d', .04); this.r(w === 'pistol' ? .22 : .05, -.08, d, .08, w === 'shotgun' ? '#6b4a2c' : '#20242b', .02); this.r(w === 'pistol' ? .22 : .12, -.04, .07, .13, '#20242b', .01); }
     c.restore(); c.restore();
     if (p.rl > 0) this.thanh(p.x, p.f * 3 + 1.2, .9, 1 - p.rl / g.P[p.w + '.reload'], '#ffe08a'); else if (p.heal > 0) this.thanh(p.x, p.f * 3 + 1.2, .9, 1 - p.heal / Math.max(.01, g.P['heal.time']), '#8be29a'); }

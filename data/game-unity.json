@@ -125,12 +125,28 @@
    "md": "**Tới đêm 10 mà quest chưa xong:** chơi tiếp, mỗi đêm lặp lại bảng wave đêm 10 cho tới khi đủ đồ."
   },
   {
+   "phan": "wave-va-dieu-kien-thang-thua",
+   "md": "**Đêm 10 có Boss:** thanh kéo rào dừng ở 90% cho tới khi Boss chết. Lặp lại bảng wave đêm 10 thì Boss cũng ra lại."
+  },
+  {
    "phan": "progression-roguelike-questline-nhieu-town",
    "md": "**Địa điểm thứ 11 của City** là Đài phát thanh, nơi Vy đang ở."
   },
   {
    "phan": "progression-roguelike-questline-nhieu-town",
    "md": "**Thua một run** thì đầu run sau có một ba lô chứa đồ của run đó. Chủ ba lô là một người lạ đến thị trấn trước Minh."
+  },
+  {
+   "phan": "combat-va-zombie",
+   "md": "**Spitter “Vũng axit”:** đi 0,8 unit/s, dừng cách wall 8 unit, mỗi 4,5 giây phun vào chỗ player đứng. Trúng mất 5 HP, chỗ rơi còn vũng axit 5 giây, ai đứng trong mất 8 HP mỗi giây."
+  },
+  {
+   "phan": "combat-va-zombie",
+   "md": "**Boss Town 1 “Đồ tể”:** 1500 HP, vào ở giây 124 đêm 10, thay ba Tank. Đập wall 8 HP mỗi giây; còn 70% máu thì lùi 5 unit, gồng 1,5 giây rồi húc wall mất 25 HP và choáng 4 giây (đạn mạnh gấp 1,5); còn 25% máu thì đập liên tục, nhanh hơn."
+  },
+  {
+   "phan": "survivor-dong-doi-milestone-6",
+   "md": "**Survivor “Biết nhặt đạn”:** 80 HP, bắn bằng 50% tốc độ của súng, mỗi chuyến loot có 20% gặp một người. Ăn đủ thì sáng nào cũng hồi 15 HP và mang về 10 viên 9mm. Thiếu ăn thì đêm đó không bắn và mất 20 HP, đói 2 ngày thì bỏ đi. Survivor chết thì sáng sau nhặt lại được súng."
   }
  ],
  "kich_ban": [
@@ -465,7 +481,7 @@
      "id": "chot-gac",
      "buoi": 12,
      "ten": "Survivor đứng chốt và tự bắn",
-     "xong": "2 chốt sau wall, bắn ngang về bên phải, chậm hơn player."
+     "xong": "2 chốt sau wall, 80 HP, bắn ngang về bên phải bằng 50% tốc độ của súng."
     },
     {
      "id": "giao-sung",
@@ -477,13 +493,13 @@
      "id": "giai-cuu",
      "buoi": 28,
      "ten": "Gặp và cứu survivor khi đi loot",
-     "xong": "Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1."
+     "xong": "Mỗi chuyến loot có 20% gặp một người. Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1."
     },
     {
      "id": "thuc-an",
      "buoi": 29,
      "ten": "Mỗi survivor tốn 1 thức ăn mỗi ngày",
-     "xong": "Kho tự trừ khi sang ngày mới. Cần chốt trước hậu quả khi thiếu thức ăn."
+     "xong": "Kho tự trừ mỗi sáng. Ăn đủ thì hồi 15 HP và mang về 10 viên 9mm; thiếu thì đêm đó không bắn và mất 20 HP; đói 2 ngày thì bỏ đi."
     },
     {
      "id": "survivor-ten",
@@ -630,13 +646,13 @@
      "id": "spitter",
      "buoi": null,
      "ten": "Spitter phun axit qua wall",
-     "xong": "Cần chốt trước tốc độ và sát thương."
+     "xong": "Đi 0,8 unit/s, dừng cách wall 8 unit. Mỗi 4,5 giây phun vào chỗ player đứng: trúng mất 5 HP, để lại vũng axit 5 giây, 8 HP mỗi giây."
     },
     {
      "id": "boss",
      "buoi": null,
      "ten": "Boss đêm cuối mỗi town",
-     "xong": "Cần chốt trước các pha tấn công."
+     "xong": "Boss Town 1 là Đồ tể, 1500 HP: đập wall; dưới 70% máu thì lùi, gồng, húc wall rồi choáng 4 giây; dưới 25% thì đập liên tục."
     },
     {
      "id": "town-2",
