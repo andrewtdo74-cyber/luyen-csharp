@@ -414,6 +414,11 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 .nk-tha{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:150px;padding:16px;border:2px dashed var(--line);border-radius:var(--r);cursor:pointer}.nk-tha b{color:var(--accent)}.nk-tha span{font-size:13.5px;color:var(--muted)}
 .nk-tha:hover,.nk-o.keo .nk-tha,.nk-o.keo .nk-xem{border-color:var(--accent);background:var(--accent-soft)}
 .ht{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:14px 0}.ht img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r)}
+.at-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin:10px 0 14px}.at-canh{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.at-tung>summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.at-tung[open]>summary::after{margin-top:4px;transform:rotate(225deg)}.at-tung h3{margin:18px 0 0}.at-tung h3:first-child{margin-top:4px}
+.at-nut{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);text-align:left}.at-nut:hover,.at-nut[aria-pressed=true]{border-color:var(--accent)}
+.at-nut>i{flex:none;width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--accent)}.at-nut[aria-pressed=true]>i{width:12px;height:12px;border:0;background:var(--accent);border-radius:2px}
+.at-nut>span{display:grid;justify-items:start;gap:2px;min-width:0}.at-nut b{font-size:15px}.at-nut code{font-size:12.5px;overflow-wrap:anywhere}.at-nut small{font-size:13px;color:var(--muted)}
 .nk-xem{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--plane)}.nk-xem img{display:block;width:100%;height:200px;object-fit:contain}
 .nk-chon{position:relative;cursor:pointer}.nk-chon input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.nk-chon:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .nk-an{display:flex;gap:10px;align-items:center;margin-top:12px;min-height:44px;font-size:15px}.nk-an input{width:20px;height:20px;accent-color:var(--accent)}
@@ -650,6 +655,7 @@ textarea.in{min-height:64px;resize:vertical}
 <script src="nhanh.js"></script>
 <script src="kiem-tra.js"></script>
 <script src="nhat-ky.js"></script>
+<script src="am-thanh.js"></script>
 <script src="du-an-lop.js"></script>
 <script src="sao-luu.js"></script>
 <script src="app.js"></script>
