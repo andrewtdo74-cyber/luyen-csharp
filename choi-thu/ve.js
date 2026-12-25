@@ -1,6 +1,6 @@
 // Ve canh game bang hinh khoi tren canvas. Khong doi trang thai game.
 import { DIA_DIEM } from './du-lieu.js';
-import { X, rng } from './mo-phong.js';
+import { X, rng, to } from './mo-phong.js';
 const mix = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join()})`; };
 const TROI = [[0, '#0d1426', '#27304d'], [.18, '#33304f', '#c0664a'], [.5, '#6f9ab0', '#e8c08c'], [1, '#86b4c9', '#d5e2d8']];
 const mau = (L, i) => { for (let k = 1; k < TROI.length; k++) if (L <= TROI[k][0]) return mix(TROI[k - 1][i], TROI[k][i], (L - TROI[k - 1][0]) / (TROI[k][0] - TROI[k - 1][0])); return TROI[3][i]; };
@@ -13,7 +13,9 @@ export class Ve {
   bao(k, e, f) { // hieu ung theo su kien
     if (k === 'ha' || k === 'trung') for (let i = 0; i < (k === 'ha' ? 12 : 3); i++) this.hat.push({ x: e.x, y: (e.f || 0) * 3 + .4 + Math.random() * .4, vx: (Math.random() - .5) * 5, vy: Math.random() * 4, t: .5, m: '#8d2f36' });
     if (k === 'ban') { this.hat.push({ x: e.x + e.face * .75, y: f * 3 + .62, vx: 0, vy: 0, t: .05, m: '#fff0b0', r: .24 }); if (e.w === 'shotgun') this.rung = .18; }
-    if (k === 'dau') this.rung = .25; if (k === 'sap') this.rung = .4;
+    if (k === 'dau') this.rung = .25; if (k === 'sap') this.rung = .4; if (k === 'huc') this.rung = .5;
+    if (k === 'axit') for (let i = 0; i < 12; i++) this.hat.push({ x: e.x, y: .1, vx: (Math.random() - .5) * 6, vy: 1 + Math.random() * 4, t: .5, m: '#b9e34a' });
+    if (k === 'svban') this.hat.push({ x: e.x + .75, y: .62, vx: 0, vy: 0, t: .05, m: '#fff0b0', r: .24 });
   }
   noi(x, y, s, m = '#fff') { this.so.push({ x, y, s, m, t: 1.3 }); }
   sx(x) { return (x - this.cam) * this.s; }
@@ -32,7 +34,9 @@ export class Ve {
     c.save(); if (this.rung > 0) { this.rung -= dt; if (this.khoi) c.translate((Math.random() - .5) * this.rung * 26, (Math.random() - .5) * this.rung * 26); }
     loot ? this.phong(g, ui) : this.pho(g, dem);
     if (g.ph !== 'over' || g.p.hp > 0) this.nguoi(g); else this.xac(g.p.x, g.p.f);
+    if (g.sv) this.dongDoi(g);
     for (const z of [...g.zs].sort((a, b) => b.x - a.x)) this.zom(z, g);
+    if (g.axit) this.axit(g);
     for (const b of g.bul) { c.strokeStyle = '#ffe9a8'; c.lineWidth = b.w === 'rifle' ? 3 : 2; const y = b.y + b.f * 3; c.beginPath(); c.moveTo(this.sx(b.x), this.sy(y)); c.lineTo(this.sx(b.x - Math.sign(b.vx) * .6), this.sy(y - b.vy / Math.abs(b.vx) * .6)); c.stroke(); }
     this.hat = this.hat.filter(h => (h.t -= dt) > 0); for (const h of this.hat) { h.x += h.vx * dt; h.y += h.vy * dt; h.vy -= 14 * dt; c.globalAlpha = Math.min(1, h.t * 4); const r = h.r || .07; h.r ? this.o(h.x - r, h.y - r, r * 2, r * 2, h.m, r) : this.o(h.x - r / 2, h.y, r, r, h.m); } c.globalAlpha = 1;
     this.so = this.so.filter(n => (n.t -= dt) > 0); for (const n of this.so) { c.globalAlpha = Math.min(1, n.t * 2); n.y += dt * .5; c.lineWidth = 4; c.strokeStyle = 'rgba(8,10,18,.8)'; c.font = '700 15px "Hanken Grotesk",system-ui,sans-serif'; c.textAlign = 'center'; c.strokeText(n.s, this.sx(n.x), this.sy(n.y)); this.chu(n.s, n.x, n.y, 15, n.m); } c.globalAlpha = 1;
@@ -78,8 +82,14 @@ export class Ve {
       c.globalAlpha = 1; if (h === gan && !h.xong) { this.chu(h.t > 0 ? 'Đang lục' : h.hiem ? 'Giữ E: mở két hiếm' : h.quest ? 'Giữ E: đồ quest' : 'Giữ E', x, y + 1.72, 14); if (h.t > 0) this.thanh(x, y + 1.5, 1.2, h.t / h.can, '#ffd36b'); } }
     if (g.p.f === 0 && g.p.x < 1.8) this.chu('E: rút ra ngoài', 1.6, 2.2, 14); }
 
-  nguoi(g) { const p = g.p, c = this.c, s = this.s, x = this.sx(p.x), y = this.sy(p.f * 3), f = p.face, b = p.move ? Math.sin(p.step * 13) : 0; c.save(); c.translate(x, y); c.scale(f * s, s);
-    this.chan2(b * .2 * (p.move * f < 0 ? -1 : 1), '#2f3b52'); this.r(-.17, -.76, .34, .42, '#d07a3a', .08); this.r(-.25, -.72, .13, .32, '#4d5b3f', .05); c.fillStyle = '#e9b98d'; c.beginPath(); c.arc(.02, -.88, .13, 0, 7); c.fill(); this.r(-.13, -1.03, .29, .1, '#3b2d25', .04);
+  /* phan de xuat (de-xuat.js): survivor o chot gac, qua axit, vung axit */
+  dongDoi(g) { for (const s of g.sv) { this.nguoi(g, { x: s.x, f: 0, face: 1, w: s.w || 'knife', rl: s.rl, move: 0, step: 0, swing: 0, heal: 0 }, s.hurt > 0 ? '#ffffff' : '#4f8fb8'); this.thanh(s.x, 1.32, .8, s.hp / s.max, '#7fc4ef'); } }
+  axit(g) { const c = this.c, s = this.s;
+    for (const v of g.vung) { c.globalAlpha = Math.min(1, v.t) * .75; c.fillStyle = '#9ccc3c'; c.beginPath(); c.ellipse(this.sx(v.x), this.sy(.02), v.r * s, .16 * s, 0, 0, 7); c.fill(); } c.globalAlpha = 1;
+    for (const a of g.axit) { const k = Math.min(1, a.t / a.T), y = .9 * (1 - k) + 13 * k * (1 - k); if (a.wall == null) { c.strokeStyle = `rgba(214,240,110,${.35 + .6 * k})`; c.lineWidth = 2.5; c.beginPath(); c.ellipse(this.sx(a.x), this.sy(0), a.r * s, .15 * s, 0, 0, 7); c.stroke(); }
+      c.fillStyle = '#b9e34a'; c.beginPath(); c.arc(this.sx(a.x0 + (a.x - a.x0) * k), this.sy(y), .2 * s, 0, 7); c.fill(); c.fillStyle = '#eaffa0'; c.beginPath(); c.arc(this.sx(a.x0 + (a.x - a.x0) * k) - .05 * s, this.sy(y + .06), .07 * s, 0, 7); c.fill(); } }
+  nguoi(g, p = g.p, ao = '#d07a3a') { const c = this.c, s = this.s, x = this.sx(p.x), y = this.sy(p.f * 3), f = p.face, b = p.move ? Math.sin(p.step * 13) : 0; c.save(); c.translate(x, y); c.scale(f * s, s);
+    this.chan2(b * .2 * (p.move * f < 0 ? -1 : 1), '#2f3b52'); this.r(-.17, -.76, .34, .42, ao, .08); this.r(-.25, -.72, .13, .32, '#4d5b3f', .05); c.fillStyle = '#e9b98d'; c.beginPath(); c.arc(.02, -.88, .13, 0, 7); c.fill(); this.r(-.13, -1.03, .29, .1, '#3b2d25', .04);
     const w = p.w; c.save(); c.translate(.02, -.62);
     if (w === 'knife' || w === 'axe') { c.rotate(p.swing > 0 ? -.9 + (1 - p.swing / .25) * 1.7 : -.15); this.r(0, -.04, .3, .09, '#e9b98d', .04); w === 'axe' ? (this.r(.26, -.03, .42, .05, '#8a6238'), this.r(.58, -.13, .13, .22, '#c5ccd4', .03)) : this.r(.28, -.04, .3, .06, '#d8dee4', .02); }
     else { if (p.rl > 0) c.rotate(.6); const d = { pistol: .22, shotgun: .52, smg: .38, rifle: .66 }[w]; this.r(0, -.04, .26, .09, '#e9b98d', .04); this.r(w === 'pistol' ? .22 : .05, -.08, d, .08, w === 'shotgun' ? '#6b4a2c' : '#20242b', .02); this.r(w === 'pistol' ? .22 : .12, -.04, .07, .13, '#20242b', .01); }
@@ -87,9 +97,10 @@ export class Ve {
     if (p.rl > 0) this.thanh(p.x, p.f * 3 + 1.2, .9, 1 - p.rl / g.P[p.w + '.reload'], '#ffe08a'); else if (p.heal > 0) this.thanh(p.x, p.f * 3 + 1.2, .9, 1 - p.heal / Math.max(.01, g.P['heal.time']), '#8be29a'); }
   r(x, y, w, h, m, r = 0) { const c = this.c; c.fillStyle = m; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); }
   chan2(b, m) { const c = this.c; c.strokeStyle = m; c.lineWidth = .13; c.lineCap = 'round'; for (const k of [1, -1]) { c.beginPath(); c.moveTo(0, -.38); c.lineTo(b * k, -.06); c.stroke(); } }
-  zom(z, g) { const c = this.c, k = z.t === 'T' ? 2 : 1, s = this.s * k, m = { W: ['#5d7a55', '#7fa06f'], R: ['#93483f', '#a9b06a'], T: ['#4c5470', '#7b8f7a'] }[z.t]; z.ph += z.ngu || z.hold > 0 || g.ph === 'over' ? 0 : .016 * g.P[z.t + '.speed'] * 5 + .02; const b = Math.sin(z.ph * 1.6);
+  zom(z, g) { const c = this.c, k = to(z) ? 2 : 1, s = this.s * k, m = { W: ['#5d7a55', '#7fa06f'], R: ['#93483f', '#a9b06a'], T: ['#4c5470', '#7b8f7a'], S: ['#7c5a94', '#b9e34a'], B: ['#7a2c34', '#a88f78'] }[z.t]; z.ph += z.ngu || z.hold > 0 || g.ph === 'over' ? 0 : .016 * g.P[z.t + '.speed'] * 5 + .02; const b = Math.sin(z.ph * 1.6);
     c.save(); c.translate(this.sx(z.x), this.sy(z.f * 3)); if (z.ngu) { c.rotate(-z.face * Math.PI / 2 * .97); c.translate(0, -.05 * s); } c.scale(z.face * s, s); if (z.t === 'R') c.transform(1, 0, -.22, 1, 0, 0);
-    const tr = z.hurt > 0; this.chan2(z.ngu ? 0 : b * .17, tr ? '#fff' : '#3b3a45'); this.r(-.18, -.75, z.t === 'T' ? .42 : .34, .42, tr ? '#fff' : m[0], .07); this.r(-.1, -.5, .1, .16, tr ? '#fff' : m[1], .02); c.fillStyle = tr ? '#fff' : m[1]; c.beginPath(); c.arc(.04, -.87, .135, 0, 7); c.fill(); c.fillStyle = '#ffdf6b'; c.fillRect(.08, -.91, .05, .045); const v = z.dang ? Math.sin(z.ph * 3) * .12 : b * .03; if (z.ngu) this.r(-.05, -.68, .1, .36, m[1], .04); else { this.r(.06, -.68 + v, .36, .09, tr ? '#fff' : m[1], .04); this.r(.02, -.58 - v, .34, .09, tr ? '#fff' : m[1], .04); } c.restore();
-    const t = z.f * 3 + (z.ngu ? .5 : k * 1.1); if (z.hp < z.max) this.thanh(z.x, t, k * .8, z.hp / z.max, '#e8604f'); if (z.ngu) this.chu('z z', z.x, t, 13, '#c8d2e6'); else if (z.hold > 0) this.chu('Bị giữ', z.x, t + .15, 12, '#ffd36b'); }
+    const tr = z.hurt > 0; this.chan2(z.ngu ? 0 : b * .17, tr ? '#fff' : '#3b3a45'); this.r(-.18, -.75, to(z) ? .42 : .34, .42, tr ? '#fff' : m[0], .07); this.r(-.1, -.5, .1, .16, tr ? '#fff' : m[1], .02); c.fillStyle = tr ? '#fff' : m[1]; c.beginPath(); c.arc(.04, -.87, .135, 0, 7); c.fill(); c.fillStyle = '#ffdf6b'; c.fillRect(.08, -.91, .05, .045); const v = z.dang ? Math.sin(z.ph * 3) * .12 : b * .03; if (z.ngu) this.r(-.05, -.68, .1, .36, m[1], .04); else { this.r(.06, -.68 + v, .36, .09, tr ? '#fff' : m[1], .04); this.r(.02, -.58 - v, .34, .09, tr ? '#fff' : m[1], .04); } c.restore();
+    const t = z.f * 3 + (z.ngu ? .5 : k * 1.1) + (z.t === 'B' ? .3 : 0); if (z.hp < z.max) this.thanh(z.x, t, k * .8, z.hp / z.max, '#e8604f'); if (z.ngu) this.chu('z z', z.x, t, 13, '#c8d2e6'); else if (z.hold > 0) this.chu('Bị giữ', z.x, t + .15, 12, '#ffd36b');
+    else if (z.t === 'B') { const tt = { gong: 'Sắp húc!', huc: 'Húc!', choang: 'Choáng, bắn ngay', gao: 'Đang gồng' }[z.tt]; this.chu(`Boss · pha ${z.pha || 1}${tt ? ' · ' + tt : ''}`, z.x, t + .22, 14, tt ? '#ffd36b' : '#fff'); } }
   xac(x, f) { this.o(x - .5, f * 3, 1, .22, '#d07a3a', .1); this.o(x + .45, f * 3 + .02, .24, .24, '#e9b98d', .12); }
 }

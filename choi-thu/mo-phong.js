@@ -11,6 +11,7 @@ export function xepMap(seed) { // rang buoc GDD: Police o slot 3-4; Hardware hoa
     if (at('canhsat') >= 3 && Math.min(at('dungcu'), at('nhatho')) <= 2) return m;
   }
 }
+export const to = z => z.t === 'T' || z.t === 'B'; // con to: cao gap doi, mien day lui
 const logMoi = () => ({ ban: 0, trung: 0, dan9: 0, shell: 0, wall: 0, mau: 0, sung: 0, can: 0, bay: 0, ha: 0, giay: 0, loot9: 0, nguoc: 0 });
 
 export class Game {
@@ -100,7 +101,7 @@ export class Game {
   /* ----- hoang hon, dem ----- */
   hoangHon() { this.cat(); this.zs = []; this.bul = []; this.ph = 'dusk'; this.t = this.P['night.dusk']; this.p.x = kep(this.p.x, X.left + 1, 3); this.p.face = 1; this.e('hoanghon'); }
   batDem() { const d = this.DEM[this.day - 1]; this.ph = 'night'; this.t = 0; this.yen = 0; this.song = d.song; const wx = X.wall[1], P = this.P;
-    this.cho = []; for (const [t, g] of docDot(d.w, d.song)) { let i = 0; for (const [k, n] of g) for (let j = 0; j < n; j++) this.cho.push([t, k, wx + P['night.spawn'] + (k === 'R' ? j : i++) * P['night.gap']]); }
+    this.cho = []; for (const [t, g] of docDot(d.w, d.song, this.loai)) { let i = 0; for (const [k, n] of g) for (let j = 0; j < n; j++) this.cho.push([t, k, wx + P['night.spawn'] + (k === 'R' ? j : i++) * P['night.gap']]); }
     this.tong = this.cho.length; this.e('dem'); }
   xongDem() { const P = this.P; this.cur.giay = Math.round(this.t); this.cur.dem = this.day; this.cur.conWall = this.walls.map(w => w ? Math.round(w.hp) : null); this.cur.conMau = Math.round(this.p.hp); this.log.push(this.cur); this.ph = 'summary';
     this.stock.a9 += P['reward.a9']; this.stock.wood += P['reward.wood']; this.bul = []; this.e('xongdem');
@@ -130,7 +131,7 @@ export class Game {
     const auto = !am || W === 'smg' || (W === 'pistol' && P['pistol.auto']);
     if ((inp.nhan || (inp.ban && auto)) && p.cd <= 0 && p.heal <= 0) {
       if (!am) { p.cd = 1 / P[W + '.rate']; p.swing = Math.min(.25, p.cd); this.e('chem');
-        const z = this.zs.filter(z => z.hp > 0 && z.f === p.f && (z.x - p.x) * p.face > -.3 && Math.abs(z.x - p.x) < P['melee.range'] + (z.t === 'T' ? .4 : 0)).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0]; if (z) this.dau(z, P[W + '.dmg'], 'can');
+        const z = this.zs.filter(z => z.hp > 0 && z.f === p.f && (z.x - p.x) * p.face > -.3 && Math.abs(z.x - p.x) < P['melee.range'] + (to(z) ? .4 : 0)).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0]; if (z) this.dau(z, P[W + '.dmg'], 'can');
       } else if (p.rl > 0) { /* dang nap */ } else if (p.mag[W] > 0) {
         p.mag[W]--; p.cd = 1 / P[W + '.rate']; const n = W === 'shotgun' ? P['shotgun.pellets'] : 1;
         if (this.ph === 'night' || this.ph === 'dusk') { this.cur.ban++; if (am === 'a9') this.cur.dan9++; else this.cur.shell++; } else this.cur.nguoc += am === 'a9' ? 1 : 3;
@@ -143,15 +144,20 @@ export class Game {
     // dan bay
     const xa = this.ph === 'night' ? X.wall[1] + P['night.sight'] : 1e9;
     for (const b of this.bul) { const x0 = b.x; b.x += b.vx * dt; b.y += b.vy * dt; b.d += Math.abs(b.vx * dt); const a = Math.min(x0, b.x) - .25, c = Math.max(x0, b.x) + .25, s = Math.sign(b.vx);
-      const tr = this.zs.filter(z => z.hp > 0 && z.f === b.f && z.x >= a && z.x <= c && z.x < xa + .3 && b.y > 0 && b.y < (z.t === 'T' ? 2 : 1) && !b.hit.includes(z.id)).sort((u, v) => (u.x - v.x) * s);
-      for (const z of tr) { if (b.con <= 0) break; b.con--; b.hit.push(z.id); if (!b.phat.trung) { b.phat.trung = 1; if (this.ph === 'night') this.cur.trung++; } if (b.w === 'shotgun' && z.t !== 'T') z.x += s * P['shotgun.knock']; this.dau(z, b.dmg, 'sung'); }
+      const tr = this.zs.filter(z => z.hp > 0 && z.f === b.f && z.x >= a && z.x <= c && z.x < xa + .3 && b.y > 0 && b.y < (to(z) ? 2 : 1) && !b.hit.includes(z.id)).sort((u, v) => (u.x - v.x) * s);
+      for (const z of tr) { if (b.con <= 0) break; b.con--; b.hit.push(z.id); if (!b.phat.trung) { b.phat.trung = 1; if (this.ph === 'night' && !b.src) this.cur.trung++; } if (b.w === 'shotgun' && !to(z)) z.x += s * P['shotgun.knock']; this.dau(z, b.dmg, b.src || 'sung'); }
       if (b.con <= 0 || b.d > 26 || b.y < 0 || (this.ph === 'loot' && (b.x < 0 || b.x > this.room.d.rong))) b.xoa = 1; }
     this.bul = this.bul.filter(b => !b.xoa);
     if (this.ph === 'loot') this.buocLoot(dt, inp); else if (this.ph === 'day') { for (const z of this.zs) this.zNgay(z, dt, 0); if (this.ph === 'day' && Math.abs(p.x) < X.baseR) this.cat(); if (this.ph === 'day' && this.ap <= 0 && Math.abs(p.x) < X.baseR) this.hoangHon(); }
     else if (this.ph === 'dusk') { if ((this.t -= dt) <= 0) this.batDem(); } else this.buocDem(dt);
     this.zs = this.zs.filter(z => z.hp > 0);
   }
-  danh(z, dt) { z.atk += dt; z.dang = 1; if (z.atk >= this.P['z.interval']) { z.atk = 0; this.biDanh(this.P[z.t + '.hit']); } }
+  danh(z, dt, m = this.p) { z.atk += dt; z.dang = 1; if (z.atk >= this.P['z.interval']) { z.atk = 0; this.trungDon(m, this.P[z.t + '.hit']); } }
+  // Ba cho de lop con (de-xuat.js) them zombie va dong doi: zombie nham ai, ai an don, va con nao tu xu ly rieng (tra ve true)
+  dich() { return this.p; }
+  trungDon(m, n) { this.biDanh(n); }
+  rieng() { return false; }
+  coBoss() { return false; }
   zNgay(z, dt, trong) { const P = this.P, p = this.p, d = p.x - z.x, cung = z.f === p.f; if (z.hurt > 0) z.hurt -= dt; z.dang = 0; if (this.ph === 'over') return;
     if (z.ngu) { if (cung && Math.abs(d) < P['wake.near']) { z.ngu = 0; z.seen = 8; this.e('day', { x: z.x, f: z.f }); } return; }
     const trongBase = !trong && Math.abs(p.x) < X.baseR + 1.5; // ban ngay base an toan
@@ -167,12 +173,12 @@ export class Game {
     const h = this.gan(); if (inp.e && h && !inp.dx) { h.t += dt; if (h.t >= h.can) { const duoc = [], du = []; for (const [k, n] of h.do) { const c = this.bo(k, n); if (n - c) duoc.push([k, n - c]); if (c) du.push([k, c]); } h.do = du; h.t = 0;
       if (!du.length) { h.xong = 1; if (!h.hiem && !h.quest) this.loc[R.id]--; } this.e('luc', { duoc, day: du.length, x: h.x, f: h.f }); } } else if (h) h.t = Math.max(0, h.t - dt * 2);
     if (R.t <= 0) this.ra(true); }
-  buocDem(dt) { const P = this.P, p = this.p; this.t += dt; this.yen += dt;
+  buocDem(dt) { const P = this.P; this.t += dt; this.yen += dt;
     while (this.cho.length && this.cho[0][0] <= this.t) { const [, k, x] = this.cho.shift(); this.z(k, x); }
-    const con = this.zs.length + this.cho.length, lao = !this.song && !this.cho.length && this.zs.length <= P['rush.count'];
-    for (const z of this.zs) { if (this.ph !== 'night') return; z.dang = 0; if (z.hurt > 0) z.hurt -= dt; if (z.slow > 0) z.slow -= dt; if (z.hold > 0) { z.hold -= dt; continue; }
-      const d = p.x - z.x, dir = Math.sign(d) || -1; z.face = dir; if (Math.abs(d) < P['z.reach'] + (z.t === 'T' ? .3 : 0) && !this.chan(z, p.x, lao)) { this.danh(z, dt); continue; }
-      const wi = this.chan(z, p.x, lao); const wx = wi ? X.wall[wi - 1] + dir * -(.45 + z.j) : null;
+    const con = this.zs.length + this.cho.length, lao = !this.song && !this.coBoss() && !this.cho.length && this.zs.length <= P['rush.count'];
+    for (const z of this.zs) { if (this.ph !== 'night') return; z.dang = 0; if (z.hurt > 0) z.hurt -= dt; if (z.slow > 0) z.slow -= dt; if (z.hold > 0) { z.hold -= dt; continue; } if (this.rieng(z, dt, lao)) continue;
+      const m = this.dich(z, lao), d = m.x - z.x, dir = Math.sign(d) || -1; z.face = dir; if (Math.abs(d) < P['z.reach'] + (to(z) ? .3 : 0) && !this.chan(z, m.x, lao)) { this.danh(z, dt, m); continue; }
+      const wi = this.chan(z, m.x, lao); const wx = wi ? X.wall[wi - 1] + dir * -(.45 + z.j) : null;
       if (wi && (wx - z.x) * dir <= 0) { const w = this.walls[wi - 1], n = Math.min(w.hp, P[z.t + '.wall'] * dt); w.hp -= n; this.cur.wall += n; this.yen = 0; z.dang = 1; z.go = 1; if (w.hp <= 0) { this.walls[wi - 1] = null; this.e('sap'); } continue; }
       z.go = 0; const x0 = z.x; z.x += dir * P[z.t + '.speed'] * (lao ? P['rush.speed'] : 1) * (z.slow > 0 ? P['spike.slow'] : 1) * dt; z.atk = Math.min(z.atk, P['z.interval'] * .5);
       this.traps.forEach((t, i) => { const tx = X.trap[i]; if (t && t.n > 0 && z.bay !== t.id && (x0 - tx) * (z.x - tx) <= 0) { z.bay = t.id; t.n--; this.e('bay', { x: tx, v: t.t }); if (t.t === 'spike') { z.slow = P['spike.time']; this.dau(z, P['spike.dmg'], 'bay'); } else z.hold = P['bear.time']; if (t.n <= 0) this.traps[i] = null; } }); }
