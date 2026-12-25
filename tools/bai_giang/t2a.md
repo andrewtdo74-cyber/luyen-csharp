@@ -72,6 +72,15 @@ Console.WriteLine(soBan);
 {{overwrite}}
 :::
 
+Bấm từng bước và nhìn chiếc hộp `soBan` đổi giá trị:
+
+:::chay Một chiếc hộp, hai giá trị
+int soBan = 3;
+Console.WriteLine(soBan);
+soBan = 5;
+Console.WriteLine(soBan);
+:::
+
 - Dòng `soBan = 5;` **không** có chữ `int` ở đầu, vì hộp `soBan` đã được tạo ở dòng 1. Chỉ ghi kiểu **một lần**, lúc tạo hộp.
 - Một hộp chỉ chứa **một** giá trị. Cất giá trị mới vào thì giá trị cũ mất.
 
@@ -90,6 +99,15 @@ a = 7;
 
 :::fig Hình 5. b = a chỉ chép giá trị tại thời điểm đó
 {{copy}}
+:::
+
+**Đoán trước:** sau dòng `a = 7;`, hộp `b` chứa số mấy? Bấm từng bước để kiểm tra.
+
+:::chay Đổi a thì b có đổi theo không?
+int a = 2;
+int b = a;
+a = 7;   //? Hộp `b` vẫn giữ bản chép cũ, không đổi theo.
+Console.WriteLine(b);
 :::
 
 `b = a` nghĩa là "mở hộp `a`, chép số bên trong, cất bản chép vào hộp `b`". Hai hộp hoàn toàn riêng biệt: đổi `a` sau này không làm `b` đổi theo.

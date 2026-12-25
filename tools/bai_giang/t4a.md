@@ -52,6 +52,18 @@ Console.WriteLine($"Nam sau ban {tuoi + 1} tuoi");
 
 Đọc dòng `int tuoi = int.Parse(Console.ReadLine());` từ **trong ra ngoài**: `Console.ReadLine()` chạy trước, lấy chữ người dùng gõ; `int.Parse(...)` đổi chữ đó thành số; cuối cùng số được cất vào `tuoi`.
 
+Bấm từng bước để thấy lúc nào máy chờ bạn gõ, và chữ `"20"` thành số `20` lúc nào:
+
+:::chay Hỏi tên, hỏi tuổi rồi tính
+@@IN: An
+@@IN: 20
+Console.Write("Nhap ten: ");
+string ten = Console.ReadLine();
+Console.Write("Nhap tuoi: ");
+int tuoi = int.Parse(Console.ReadLine());
+Console.WriteLine($"Chao {ten}, nam sau ban {tuoi + 1} tuoi");
+:::
+
 Ví dụ đầy đủ:
 ```csharp
 Console.Write("Nhap ten: ");
@@ -87,6 +99,15 @@ int i = (int)d;               // 9   (cat bo phan le)
 int j = Convert.ToInt32(d);   // 10  (lam tron)
 string s = i.ToString();      // "9" (so thanh chuoi)
 ```
+
+:::chay Ba cách đổi kiểu
+double d = 9.8;
+int i = (int)d;   //? `(int)` **cắt bỏ** phần lẻ.
+int j = Convert.ToInt32(d);   //? `Convert.ToInt32` thì **làm tròn**.
+string s = i.ToString();   //? Giờ đây là chữ, nên có nháy kép.
+Console.WriteLine(s + 1);   //? `s` là chữ nên dấu `+` là nối, không phải cộng.
+:::
+
 - **`(int)`** đặt trước giá trị gọi là **ép kiểu**: "tôi biết sẽ mất phần lẻ, cứ đổi đi". Nó **cắt** phần lẻ, không làm tròn: `(int)9.8` = `9`.
 - **`Convert.ToInt32`** đổi và **làm tròn**: `Convert.ToInt32(9.8)` = `10`.
 - **`.ToString()`** đổi bất kỳ giá trị nào thành chuỗi.

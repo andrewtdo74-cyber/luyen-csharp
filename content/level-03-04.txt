@@ -73,6 +73,12 @@ Console.WriteLine(tb);   // 3, khong phai 3.5
 Máy tính `tong / soNguoi` trước (hai `int` → `3`), **rồi** mới cất `3` vào hộp `double`. Lúc cất vào thì phần lẻ đã mất rồi. Phải đổi kiểu **trước khi chia**: `(double)tong / soNguoi`.
 :::
 
+Chạy từng dòng để thấy phần lẻ mất ở **đúng dòng nào**:
+
+:::chay Phần lẻ mất lúc nào?
+{"nhan":"","ban":[{"t":"","c":"int tong = 7, soNguoi = 2;\ndouble sai = tong / soNguoi;\ndouble dung = (double)tong / soNguoi;\nConsole.WriteLine(sai);\nConsole.WriteLine(dung);","s":[{"n":"Tạo hộp `tong` kiểu `int`, cất `7` vào. Tạo hộp `soNguoi` kiểu `int`, cất `2` vào.","l":[0,0],"v":[["tong","int","7"],["soNguoi","int","2"]]},{"n":"Tính `tong / soNguoi`: `7 / 2` ra `3`. Tạo hộp `sai` kiểu `double`, cất `3` vào. Hai số đều là `int` nên phần lẻ đã mất **trước khi** cất vào hộp `double`.","l":[1,1],"v":[["tong","int","7"],["soNguoi","int","2"],["sai","double","3"]]},{"n":"Tính `(double)tong / soNguoi`: `(double)7 / 2` ra `3.5`. Tạo hộp `dung` kiểu `double`, cất `3.5` vào. `tong` được đổi sang `double` trước, nên phép chia giữ phần lẻ.","l":[2,2],"v":[["tong","int","7"],["soNguoi","int","2"],["sai","double","3"],["dung","double","3.5"]]},{"n":"Mở hộp `sai`, thấy `3`. In ra, rồi **xuống dòng**.","o":"3\n","l":[3,3],"v":[["tong","int","7"],["soNguoi","int","2"],["sai","double","3"],["dung","double","3.5"]]},{"n":"Mở hộp `dung`, thấy `3.5`. In ra, rồi **xuống dòng**. Máy đặt vùng Việt Nam in số lẻ bằng dấu phẩy.","o":"3,5\n","l":[4,4],"v":[["tong","int","7"],["soNguoi","int","2"],["sai","double","3"],["dung","double","3.5"]]}]}]}
+:::
+
 ## 4. Thứ tự tính
 Giống như trong toán ở trường: `*`, `/`, `%` làm **trước**, `+`, `-` làm **sau**. Các phép cùng mức thì làm từ **trái sang phải**. Ngoặc `( )` làm trước tất cả.
 
@@ -110,6 +116,10 @@ int phut = tongPhut % 60;   // 15
 Console.WriteLine($"{gio} gio {phut} phut");   // 2 gio 15 phut
 ```
 Chia lấy phần nguyên ra đơn vị lớn, chia lấy dư ra phần còn lại.
+
+:::chay Đổi phút thành giờ và phút
+{"nhan":"Thử với số phút","ban":[{"t":"135","c":"int tongPhut = 135;\nint gio = tongPhut / 60;\nint phut = tongPhut % 60;\nConsole.WriteLine($\"{gio} gio {phut} phut\");","s":[{"n":"Tạo hộp `tongPhut` kiểu `int`, cất `135` vào.","l":[0,0],"v":[["tongPhut","int","135"]]},{"n":"Tính `tongPhut / 60`: `135 / 60` ra `2`. Tạo hộp `gio` kiểu `int`, cất `2` vào. Phần lẻ bị bỏ, còn lại số giờ tròn.","l":[1,1],"v":[["tongPhut","int","135"],["gio","int","2"]]},{"n":"Tính `tongPhut % 60`: `135 % 60` ra `15`. Tạo hộp `phut` kiểu `int`, cất `15` vào. Phần dư chính là số phút lẻ.","l":[2,2],"v":[["tongPhut","int","135"],["gio","int","2"],["phut","int","15"]]},{"n":"Điền giá trị vào chỗ trống: `{gio}` thành `2`, `{phut}` thành `15`. In cả câu, rồi **xuống dòng**.","o":"2 gio 15 phut\n","l":[3,3],"v":[["tongPhut","int","135"],["gio","int","2"],["phut","int","15"]]}]},{"t":"200","c":"int tongPhut = 200;\nint gio = tongPhut / 60;\nint phut = tongPhut % 60;\nConsole.WriteLine($\"{gio} gio {phut} phut\");","s":[{"n":"Tạo hộp `tongPhut` kiểu `int`, cất `200` vào.","l":[0,0],"v":[["tongPhut","int","200"]]},{"n":"Tính `tongPhut / 60`: `200 / 60` ra `3`. Tạo hộp `gio` kiểu `int`, cất `3` vào. Phần lẻ bị bỏ, còn lại số giờ tròn.","l":[1,1],"v":[["tongPhut","int","200"],["gio","int","3"]]},{"n":"Tính `tongPhut % 60`: `200 % 60` ra `20`. Tạo hộp `phut` kiểu `int`, cất `20` vào. Phần dư chính là số phút lẻ.","l":[2,2],"v":[["tongPhut","int","200"],["gio","int","3"],["phut","int","20"]]},{"n":"Điền giá trị vào chỗ trống: `{gio}` thành `3`, `{phut}` thành `20`. In cả câu, rồi **xuống dòng**.","o":"3 gio 20 phut\n","l":[3,3],"v":[["tongPhut","int","200"],["gio","int","3"],["phut","int","20"]]}]},{"t":"45","c":"int tongPhut = 45;\nint gio = tongPhut / 60;\nint phut = tongPhut % 60;\nConsole.WriteLine($\"{gio} gio {phut} phut\");","s":[{"n":"Tạo hộp `tongPhut` kiểu `int`, cất `45` vào.","l":[0,0],"v":[["tongPhut","int","45"]]},{"n":"Tính `tongPhut / 60`: `45 / 60` ra `0`. Tạo hộp `gio` kiểu `int`, cất `0` vào. Phần lẻ bị bỏ, còn lại số giờ tròn.","l":[1,1],"v":[["tongPhut","int","45"],["gio","int","0"]]},{"n":"Tính `tongPhut % 60`: `45 % 60` ra `45`. Tạo hộp `phut` kiểu `int`, cất `45` vào. Phần dư chính là số phút lẻ.","l":[2,2],"v":[["tongPhut","int","45"],["gio","int","0"],["phut","int","45"]]},{"n":"Điền giá trị vào chỗ trống: `{gio}` thành `0`, `{phut}` thành `45`. In cả câu, rồi **xuống dòng**.","o":"0 gio 45 phut\n","l":[3,3],"v":[["tongPhut","int","45"],["gio","int","0"],["phut","int","45"]]}]}]}
+:::
 
 ## Lỗi hay gặp
 Kéo thanh giữa mỗi khung để so bản sai (bên trái) với bản đã sửa (bên phải).
@@ -293,6 +303,12 @@ Console.WriteLine(x);
 | 6 | `x++;` | `6 + 1` | `7` |
 | 7 | `x--;` | `7 - 1` | `6` |
 
+Muốn tự kiểm tra bảng của bạn, bấm từng bước ở đây:
+
+:::chay Theo dấu hộp x
+{"nhan":"","ban":[{"t":"","c":"int x = 10;\nx += 5;\nx -= 3;\nx *= 2;\nx /= 4;\nx++;\nx--;\nConsole.WriteLine(x);","s":[{"n":"Tạo hộp `x` kiểu `int`, cất `10` vào.","l":[0,0],"v":[["x","int","10"]]},{"n":"Dòng này nghĩa là `x = x + 5`. Máy tính `10 + 5` ra `15`, cất lại vào hộp `x`.","l":[1,1],"v":[["x","int","15"]]},{"n":"Dòng này nghĩa là `x = x - 3`. Máy tính `15 - 3` ra `12`, cất lại vào hộp `x`.","l":[2,2],"v":[["x","int","12"]]},{"n":"Dòng này nghĩa là `x = x * 2`. Máy tính `12 * 2` ra `24`, cất lại vào hộp `x`.","l":[3,3],"v":[["x","int","24"]]},{"n":"Dòng này nghĩa là `x = x / 4`. Máy tính `24 / 4` ra `6`, cất lại vào hộp `x`.","l":[4,4],"v":[["x","int","6"]]},{"n":"Tăng hộp `x` thêm 1: từ `6` thành `7`.","l":[5,5],"v":[["x","int","7"]]},{"n":"Giảm hộp `x` đi 1: từ `7` thành `6`.","l":[6,6],"v":[["x","int","6"]]},{"n":"Mở hộp `x`, thấy `6`. In ra, rồi **xuống dòng**.","o":"6\n","l":[7,7],"v":[["x","int","6"]]}]}]}
+:::
+
 Chương trình in ra `6`. Kỹ thuật **kẻ bảng theo dấu biến** này (bạn đã gặp ở Level 2) là cách chắc chắn nhất để đọc code có nhiều phép gán. Bài tập trắc nghiệm "Theo dấu biến" bên dưới dùng đúng kỹ năng này.
 
 ### Ví dụ thực tế: ví tiền
@@ -364,6 +380,13 @@ int c = 5;
 int d = ++c;   // c tang len 6 truoc, roi d nhan 6
 Console.WriteLine($"c = {c}, d = {d}");   // c = 6, d = 6
 ```
+
+Bấm từng bước, chú ý **cả hai** hộp cùng thay đổi trong một dòng:
+
+:::chay a++ và ++c
+{"nhan":"","ban":[{"t":"","c":"int a = 5;\nint b = a++;\nint c = 5;\nint d = ++c;\nConsole.WriteLine($\"a = {a}, b = {b}\");\nConsole.WriteLine($\"c = {c}, d = {d}\");","s":[{"n":"Tạo hộp `a` kiểu `int`, cất `5` vào.","l":[0,0],"v":[["a","int","5"]]},{"n":"`a++` đưa ra giá trị **cũ** `5` để cất vào hộp `b`, rồi hộp `a` mới tăng lên `6`.","l":[1,1],"v":[["a","int","6"],["b","int","5"]]},{"n":"Tạo hộp `c` kiểu `int`, cất `5` vào.","l":[2,2],"v":[["a","int","6"],["b","int","5"],["c","int","5"]]},{"n":"`++c` tăng hộp `c` lên `6` **trước**, rồi hộp `d` nhận giá trị mới `6`.","l":[3,3],"v":[["a","int","6"],["b","int","5"],["c","int","6"],["d","int","6"]]},{"n":"Điền giá trị vào chỗ trống: `{a}` thành `6`, `{b}` thành `5`. In cả câu, rồi **xuống dòng**.","o":"a = 6, b = 5\n","l":[4,4],"v":[["a","int","6"],["b","int","5"],["c","int","6"],["d","int","6"]]},{"n":"Điền giá trị vào chỗ trống: `{c}` thành `6`, `{d}` thành `6`. In cả câu, rồi **xuống dòng**.","o":"c = 6, d = 6\n","l":[5,5],"v":[["a","int","6"],["b","int","5"],["c","int","6"],["d","int","6"]]}]}]}
+:::
+
 Mẹo nhớ: đọc từ trái sang phải. `a++`: thấy `a` trước (lấy giá trị), rồi mới thấy `++` (tăng). `++c`: thấy `++` trước (tăng), rồi mới thấy `c`.
 
 :::tip Lời khuyên khi tự viết code
@@ -820,6 +843,12 @@ Console.WriteLine($"Nam sau ban {tuoi + 1} tuoi");
 
 Đọc dòng `int tuoi = int.Parse(Console.ReadLine());` từ **trong ra ngoài**: `Console.ReadLine()` chạy trước, lấy chữ người dùng gõ; `int.Parse(...)` đổi chữ đó thành số; cuối cùng số được cất vào `tuoi`.
 
+Bấm từng bước để thấy lúc nào máy chờ bạn gõ, và chữ `"20"` thành số `20` lúc nào:
+
+:::chay Hỏi tên, hỏi tuổi rồi tính
+{"nhan":"","ban":[{"t":"","c":"Console.Write(\"Nhap ten: \");\nstring ten = Console.ReadLine();\nConsole.Write(\"Nhap tuoi: \");\nint tuoi = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Chao {ten}, nam sau ban {tuoi + 1} tuoi\");","s":[{"n":"In chữ trong nháy kép. Vị trí viết **đứng lại** ngay sau đó, cùng dòng.","o":"Nhap ten: ","l":[0,0],"v":[]},{"n":"Máy **dừng lại chờ** bạn gõ chữ và nhấn **Enter**. Chưa có gì xảy ra cho tới lúc đó.","w":1,"l":[1,1],"v":[]},{"n":"Bạn gõ `An` rồi nhấn **Enter**. `ReadLine` trả về chuỗi `\"An\"`. Cất vào hộp `ten` kiểu `string`.","o":"\u0001An\u0002\n","l":[1,1],"v":[["ten","string","\"An\""]]},{"n":"In chữ trong nháy kép. Vị trí viết **đứng lại** ngay sau đó, cùng dòng.","o":"Nhap tuoi: ","l":[2,2],"v":[["ten","string","\"An\""]]},{"n":"Máy **dừng lại chờ** bạn gõ chữ và nhấn **Enter**. Chưa có gì xảy ra cho tới lúc đó.","w":1,"l":[3,3],"v":[["ten","string","\"An\""]]},{"n":"Bạn gõ `20` rồi nhấn **Enter**. `ReadLine` trả về chuỗi `\"20\"`, rồi `int.Parse` đổi chuỗi đó thành số `20`. Cất vào hộp `tuoi` kiểu `int`.","o":"\u000120\u0002\n","l":[3,3],"v":[["ten","string","\"An\""],["tuoi","int","20"]]},{"n":"Điền giá trị vào chỗ trống: `{ten}` thành `An`, `{tuoi + 1}` thành `21` (vì `20 + 1`). In cả câu, rồi **xuống dòng**.","o":"Chao An, nam sau ban 21 tuoi\n","l":[4,4],"v":[["ten","string","\"An\""],["tuoi","int","20"]]}]}]}
+:::
+
 Ví dụ đầy đủ:
 ```csharp
 Console.Write("Nhap ten: ");
@@ -855,6 +884,11 @@ int i = (int)d;               // 9   (cat bo phan le)
 int j = Convert.ToInt32(d);   // 10  (lam tron)
 string s = i.ToString();      // "9" (so thanh chuoi)
 ```
+
+:::chay Ba cách đổi kiểu
+{"nhan":"","ban":[{"t":"","c":"double d = 9.8;\nint i = (int)d;\nint j = Convert.ToInt32(d);\nstring s = i.ToString();\nConsole.WriteLine(s + 1);","s":[{"n":"Tạo hộp `d` kiểu `double`, cất `9.8` vào.","l":[0,0],"v":[["d","double","9.8"]]},{"n":"Tính `(int)d`: `(int)9.8` ra `9`. Tạo hộp `i` kiểu `int`, cất `9` vào. `(int)` **cắt bỏ** phần lẻ.","l":[1,1],"v":[["d","double","9.8"],["i","int","9"]]},{"n":"Tính `Convert.ToInt32(d)`: `Convert.ToInt32(9.8)` ra `10`. Tạo hộp `j` kiểu `int`, cất `10` vào. `Convert.ToInt32` thì **làm tròn**.","l":[2,2],"v":[["d","double","9.8"],["i","int","9"],["j","int","10"]]},{"n":"Tính `i.ToString()`: `9.ToString()` ra `\"9\"`. Tạo hộp `s` kiểu `string`, cất `\"9\"` vào. Giờ đây là chữ, nên có nháy kép.","l":[3,3],"v":[["d","double","9.8"],["i","int","9"],["j","int","10"],["s","string","\"9\""]]},{"n":"Tính `s + 1`: `\"9\" + 1` ra `\"91\"`. In ra, rồi **xuống dòng**. `s` là chữ nên dấu `+` là nối, không phải cộng.","o":"91\n","l":[4,4],"v":[["d","double","9.8"],["i","int","9"],["j","int","10"],["s","string","\"9\""]]}]}]}
+:::
+
 - **`(int)`** đặt trước giá trị gọi là **ép kiểu**: "tôi biết sẽ mất phần lẻ, cứ đổi đi". Nó **cắt** phần lẻ, không làm tròn: `(int)9.8` = `9`.
 - **`Convert.ToInt32`** đổi và **làm tròn**: `Convert.ToInt32(9.8)` = `10`.
 - **`.ToString()`** đổi bất kỳ giá trị nào thành chuỗi.
@@ -1011,6 +1045,12 @@ bool hopLe = int.TryParse(Console.ReadLine(), out int tuoi);
 Console.WriteLine($"Hop le: {hopLe}, tuoi = {tuoi}");
 ```
 Gõ `25` → `Hop le: True, tuoi = 25`. Gõ `abc` → `Hop le: False, tuoi = 0`, và chương trình **vẫn chạy tiếp**.
+
+Bấm các nút để so hai lần chạy, một lần gõ đúng và một lần gõ sai:
+
+:::chay TryParse khi gõ đúng và khi gõ sai
+{"nhan":"Thử gõ","ban":[{"t":"25","c":"Console.Write(\"Nhap tuoi: \");\nbool hopLe = int.TryParse(Console.ReadLine(), out int tuoi);\nConsole.WriteLine($\"Hop le: {hopLe}, tuoi = {tuoi}\");","s":[{"n":"In chữ trong nháy kép. Vị trí viết **đứng lại** ngay sau đó, cùng dòng.","o":"Nhap tuoi: ","l":[0,0],"v":[]},{"n":"Máy **dừng lại chờ** bạn gõ chữ và nhấn **Enter**. Chưa có gì xảy ra cho tới lúc đó.","w":1,"l":[1,1],"v":[]},{"n":"Đổi được sang số, nên hộp `tuoi` nhận `25` và `TryParse` trả về `true`. Kết quả `true` cất vào hộp `hopLe` kiểu `bool`.","o":"\u000125\u0002\n","l":[1,1],"v":[["hopLe","bool","true"],["tuoi","int","25"]]},{"n":"Điền giá trị vào chỗ trống: `{hopLe}` thành `True`, `{tuoi}` thành `25`. In cả câu, rồi **xuống dòng**.","o":"Hop le: True, tuoi = 25\n","l":[2,2],"v":[["hopLe","bool","true"],["tuoi","int","25"]]}]},{"t":"abc","c":"Console.Write(\"Nhap tuoi: \");\nbool hopLe = int.TryParse(Console.ReadLine(), out int tuoi);\nConsole.WriteLine($\"Hop le: {hopLe}, tuoi = {tuoi}\");","s":[{"n":"In chữ trong nháy kép. Vị trí viết **đứng lại** ngay sau đó, cùng dòng.","o":"Nhap tuoi: ","l":[0,0],"v":[]},{"n":"Máy **dừng lại chờ** bạn gõ chữ và nhấn **Enter**. Chưa có gì xảy ra cho tới lúc đó.","w":1,"l":[1,1],"v":[]},{"n":"Không đổi được sang số, nhưng chương trình **không dừng**: hộp `tuoi` nhận `0` và `TryParse` trả về `false`. Kết quả `false` cất vào hộp `hopLe` kiểu `bool`.","o":"\u0001abc\u0002\n","l":[1,1],"v":[["hopLe","bool","false"],["tuoi","int","0"]]},{"n":"Điền giá trị vào chỗ trống: `{hopLe}` thành `False`, `{tuoi}` thành `0`. In cả câu, rồi **xuống dòng**.","o":"Hop le: False, tuoi = 0\n","l":[2,2],"v":[["hopLe","bool","false"],["tuoi","int","0"]]}]}]}
+:::
 
 Ở Level 5 (rẽ nhánh) bạn sẽ dùng `true` / `false` này để chương trình tự chọn: hợp lệ thì tính tiếp, không hợp lệ thì báo "Ban nhap sai".
 

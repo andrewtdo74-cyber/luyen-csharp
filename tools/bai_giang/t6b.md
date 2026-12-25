@@ -37,6 +37,18 @@ for (int i = 1; i <= 10; i++)
 {{bc}}
 :::
 
+Bấm từng bước và chú ý lần thứ 3: gặp `continue` thì dòng in bị bỏ qua.
+
+:::chay continue bỏ một lần, break dừng hẳn
+for (int i = 1; i <= 10; i++)
+{
+    if (i % 3 == 0) continue;
+    if (i > 4) break;
+    Console.Write(i + " ");
+}
+Console.WriteLine("het");
+:::
+
 Theo từng vòng:
 - `i` = 1, 2: không chia hết cho 3, không lớn hơn 8 → in.
 - `i` = 3: chia hết cho 3 → `continue`, **không in**, sang `i = 4`.
@@ -69,6 +81,17 @@ for (int row = 1; row <= 3; row++)
 
 :::fig Hình 2. Mỗi hàng (row) chạy vòng trong (col) một lượt
 {{nested}}
+:::
+
+:::chay Vẽ tam giác bằng hai vòng lặp
+for (int row = 1; row <= 3; row++)
+{
+    for (int col = 1; col <= row; col++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
 :::
 
 - Vòng ngoài `row` quyết định **đang ở hàng nào**.
