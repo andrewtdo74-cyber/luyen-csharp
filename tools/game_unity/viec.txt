@@ -43,10 +43,10 @@ runner-tank | 29 | Thêm Runner và Tank từ data | Runner có từ đêm 3, Ta
 nhay-dem | 31 | Nút nhảy tới đêm bất kỳ để test | Chuột phải vào component trong Inspector là chọn được đêm.
 pool | - | Object pooling cho zombie và đạn | Đêm 10 chạy không giật.
 == m6 | Survivor đồng đội | Có người cùng phòng thủ
-chot-gac | 12 | Survivor đứng chốt và tự bắn | 2 chốt sau wall, bắn ngang về bên phải, chậm hơn player.
+chot-gac | 12 | Survivor đứng chốt và tự bắn | 2 chốt sau wall, 80 HP, bắn ngang về bên phải bằng 50% tốc độ của súng.
 giao-sung | 27 | Giao vũ khí và dùng đạn của kho chung | Súng đã giao thì player không cầm được, hết đạn thì survivor ngừng bắn.
-giai-cuu | 28 | Gặp và cứu survivor khi đi loot | Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1.
-thuc-an | 29 | Mỗi survivor tốn 1 thức ăn mỗi ngày | Kho tự trừ khi sang ngày mới. Cần chốt trước hậu quả khi thiếu thức ăn.
+giai-cuu | 28 | Gặp và cứu survivor khi đi loot | Mỗi chuyến loot có 20% gặp một người. Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1.
+thuc-an | 29 | Mỗi survivor tốn 1 thức ăn mỗi ngày | Kho tự trừ mỗi sáng. Ăn đủ thì hồi 15 HP và mang về 10 viên 9mm; thiếu thì đêm đó không bắn và mất 20 HP; đói 2 ngày thì bỏ đi.
 == m7 | Progression | Có mục tiêu dài hơn một run
 json | 13 | Thử ghi và đọc kho đồ bằng JSON | Tắt Play rồi bật lại vẫn đọc ra đúng số lượng.
 quest | 28 | Questline Town 1 | Pin, 3 can xăng, radio, rồi rời thị trấn.
@@ -62,7 +62,7 @@ hieu-ung | 23 | Máu, khói, lửa, nổ | Hiệu ứng tự biến mất, khôn
 anim-nang-cao | 25 | Animation mượt hơn cho player | Vừa đi vừa bắn hoặc nạp đạn mà không bị khựng.
 can-bang | - | Chơi thử và chỉnh số liệu | So lượng wall mất mỗi đêm với bảng mục tiêu khi test.
 == m9 | Town 2, 3, Spitter và Boss | Chỉ làm khi Town 1 đã chơi ổn
-spitter | - | Spitter phun axit qua wall | Cần chốt trước tốc độ và sát thương.
-boss | - | Boss đêm cuối mỗi town | Cần chốt trước các pha tấn công.
+spitter | - | Spitter phun axit qua wall | Đi 0,8 unit/s, dừng cách wall 8 unit. Mỗi 4,5 giây phun vào chỗ player đứng: trúng mất 5 HP, để lại vũng axit 5 giây, 8 HP mỗi giây.
+boss | - | Boss đêm cuối mỗi town | Boss Town 1 là Đồ tể, 1500 HP: đập wall; dưới 70% máu thì lùi, gồng, húc wall rồi choáng 4 giây; dưới 25% thì đập liên tục.
 town-2 | - | Town 2: Suburb | 12 đêm, 9 địa điểm, mở SMG, wall kim loại, Fire trap.
 town-3 | - | Town 3: City | 14 đêm, 11 địa điểm, mở Rifle và Turret.

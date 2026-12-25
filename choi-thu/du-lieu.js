@@ -1,4 +1,4 @@
-// So lieu cua ban choi thu. Moi dong: [ma, ten hien, gia tri, nguon]. nguon 'gdd' = lay tu GDD v6, 'gd' = GDD chua ghi, tam gia dinh.
+// So lieu cua ban choi thu. Moi dong: [ma, ten hien, gia tri, nguon]. nguon 'gdd' = lay tu GDD v6, 'gd' = GDD chua ghi, tam gia dinh, 'chot' = Andrew chon 2026-12-25 tu cac phuong an o de-xuat.js.
 export const NHOM = [
   ['Người chơi', [
     ['player.hp', 'Máu tối đa', 100, 'gdd'], ['player.speed', 'Tốc độ (unit/s)', 5, 'gdd'],
@@ -14,6 +14,13 @@ export const NHOM = [
   ['Walker', [['W.hp', 'Máu', 60, 'gdd'], ['W.speed', 'Tốc độ', 1, 'gdd'], ['W.hit', 'Mỗi đòn lên player', 10, 'gdd'], ['W.wall', 'Lên wall mỗi giây', 5, 'gdd']]],
   ['Runner', [['R.hp', 'Máu', 35, 'gdd'], ['R.speed', 'Tốc độ', 3.5, 'gdd'], ['R.hit', 'Mỗi đòn lên player', 6, 'gdd'], ['R.wall', 'Lên wall mỗi giây', 3, 'gdd']]],
   ['Tank', [['T.hp', 'Máu', 400, 'gdd'], ['T.speed', 'Tốc độ', 0.8, 'gdd'], ['T.hit', 'Mỗi đòn lên player', 30, 'gdd'], ['T.wall', 'Lên wall mỗi giây', 20, 'gdd']]],
+  ['Spitter', [['S.hp', 'Máu', 50, 'gdd'], ['S.speed', 'Tốc độ', .8, 'chot'], ['phun.xa', 'Dừng cách wall ngoài (unit)', 8, 'chot'], ['phun.moi', 'Phun mỗi (giây)', 4.5, 'chot'], ['phun.gio', 'Axit bay (giây)', 1.2, 'chot'], ['phun.dmg', 'Axit trúng người', 5, 'chot'], ['phun.r', 'Axit trúng trong bán kính (unit)', 1, 'chot'],
+    ['vung.t', 'Vũng axit tồn tại (giây)', 5, 'chot'], ['vung.dps', 'Vũng axit: máu mỗi giây', 8, 'chot'], ['vung.r', 'Vũng axit: bán kính (unit)', 1.2, 'chot'], ['S.hit', 'Mỗi đòn khi lao vào', 8, 'chot']]],
+  ['Boss Đồ tể', [['B.hp', 'Máu', 1500, 'gdd'], ['B.speed', 'Tốc độ', 1, 'chot'], ['B.hit', 'Mỗi đòn lên player', 25, 'chot'], ['B.wall', 'Lên wall mỗi giây', 8, 'chot'], ['B.pha2', 'Sang pha 2 khi còn (phần máu)', .7, 'chot'], ['B.pha3', 'Sang pha 3 khi còn (phần máu)', .25, 'chot'],
+    ['huc.lui', 'Húc: lùi lấy đà (unit)', 5, 'chot'], ['huc.toc', 'Húc: tốc độ', 7, 'chot'], ['huc.wall', 'Húc: sát thương lên wall', 25, 'chot'], ['huc.choang', 'Húc xong choáng (giây)', 4, 'chot'], ['huc.them', 'Lúc choáng: sát thương nhân', 1.5, 'chot']]],
+  ['Survivor', [['sv.hp', 'Máu', 80, 'chot'], ['sv.ban', 'Tốc độ bắn (phần của súng)', .5, 'chot'], ['sv.gap', 'Tỉ lệ gặp mỗi chuyến loot (0–1)', .2, 'chot'], ['sv.toida', 'Số người tối đa', 2, 'gdd'], ['sv.nhat', 'Ăn đủ: mang về đạn 9mm mỗi sáng', 10, 'chot'], ['sv.hoi', 'Ăn đủ: hồi máu mỗi sáng', 15, 'chot'],
+    ['sv.doi.mau', 'Thiếu ăn: mất máu', 20, 'chot'], ['sv.doi.di', 'Đói mấy ngày thì bỏ đi', 2, 'chot'], ['sv.tam', 'Cầm shotgun: bắn trong tầm (unit)', 7, 'chot']]],
+  ['Đêm nổ máy', [['keo.gio', 'Kéo rào xong sau (giây)', 150, 'chot'], ['keo.boss', 'Boss còn sống thì dừng ở (%)', 90, 'chot']]],
   ['Luật ban đêm', [['z.interval', 'Giãn cách đòn đánh player (giây)', 1, 'gd'], ['z.reach', 'Tầm đánh của zombie (unit)', 0.8, 'gd'],
     ['night.spawn', 'Spawn cách wall ngoài (unit)', 14, 'gdd'], ['night.sight', 'Bắn trúng được trong tầm (unit)', 12, 'gdd'], ['night.gap', 'Khoảng cách zombie cùng đợt (unit)', 1, 'gd'],
     ['night.dusk', 'Hoàng hôn (giây)', 10, 'gdd'], ['rush.count', 'Chống kẹt khi còn từ (con)', 3, 'gdd'], ['rush.speed', 'Chống kẹt: tốc độ nhân', 1.5, 'gdd'], ['rush.pass', 'Chống kẹt: bỏ qua wall (1 = có)', 1, 'gdd'], ['rush.idle', 'Tự chết sau (giây)', 20, 'gdd'],
@@ -40,7 +47,8 @@ export const ITEM = {
   a9: ['Đạn 9mm', 24, '#e8b84a'], shell: ['Đạn shotgun', 12, '#d9583f'], wood: ['Gỗ', 5, '#b07a45'], nail: ['Đinh', 10, '#aab4c0'], metal: ['Kim loại', 3, '#7f93a8'],
   food: ['Thức ăn', 3, '#8fbf5a'], bandage: ['Băng gạc', 3, '#f0ece0'], medkit: ['Medkit', 2, '#e0554f'],
   shotgun: ['Shotgun', 1, '#c98d4e'], axe: ['Rìu', 1, '#c5ccd4'], backpack: ['Ba lô lớn', 1, '#5f8f6b'],
-  qpin: ['Pin (quest)', 1, '#ffd84d'], qxang: ['Can xăng (quest)', 1, '#ffd84d'], qradio: ['Radio (quest)', 1, '#ffd84d'] };
+  qpin: ['Pin (quest)', 1, '#ffd84d'], qxang: ['Can xăng (quest)', 1, '#ffd84d'], qradio: ['Radio (quest)', 1, '#ffd84d'],
+  nguoi: ['Survivor', 1, '#7fc4ef'] };
 export const VK = { knife: ['Dao', null], pistol: ['Pistol', 'a9'], shotgun: ['Shotgun', 'shell'], axe: ['Rìu', null], smg: ['SMG', 'a9'], rifle: ['Rifle', 'r556'] };
 export const ZTEN = { W: 'Walker', R: 'Runner', T: 'Tank', S: 'Spitter', B: 'Boss' };
 

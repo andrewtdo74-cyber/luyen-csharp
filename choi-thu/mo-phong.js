@@ -1,6 +1,6 @@
 // Mo phong game, khong dung toi trinh duyet: trang choi va tools/game_unity/can_bang.mjs dung chung file nay.
 import { DIA_DIEM, QUEST, ITEM, VK, docDot } from './du-lieu.js';
-export const X = { wall: [5, 7], trap: [9, 11.5, 14], left: -6, baseR: 7.6, slotL: [-16, -29, -42, -55], slotR: [24, 37, 50] };
+export const X = { wall: [5, 7], trap: [9, 11.5, 14], left: -6, xe: -4.4, baseR: 7.6, slotL: [-16, -29, -42, -55], slotR: [24, 37, 50] };
 export const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const xao = (a, r) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const kep = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -15,9 +15,9 @@ export const to = z => z.t === 'T' || z.t === 'B'; // con to: cao gap doi, mien 
 const logMoi = () => ({ ban: 0, trung: 0, dan9: 0, shell: 0, wall: 0, mau: 0, sung: 0, can: 0, bay: 0, ha: 0, giay: 0, loot9: 0, nguoc: 0 });
 
 export class Game {
-  // opt: { seed, che: 'run' | 'dem', dem, vk, a9, shell, r556, walls, traps, save }
+  // opt: { seed, che: 'run' | 'dem', dem, vk, a9, shell, r556, walls, traps, no (dem thu la dem no may), save }
   constructor(P, DEM, opt = {}) {
-    Object.assign(this, { P, DEM, seed: opt.seed ?? 1, che: opt.che || 'run', day: opt.dem || 1, ev: [], zs: [], bul: [], nid: 1, t: 0, bag: [], plus: 0, room: null, log: [] });
+    Object.assign(this, { P, DEM, seed: opt.seed ?? 1, che: opt.che || 'run', day: opt.dem || 1, ev: [], zs: [], bul: [], nid: 1, t: 0, bag: [], plus: 0, room: null, log: [], no: 0, keo: 0 });
     this.r = rng((this.seed * 7919 + (opt.save?.day || 0) * 101) | 0);
     this.map = xepMap(this.seed);
     this.loc = Object.fromEntries(Object.entries(DIA_DIEM).map(([k, d]) => [k, d.hop]));
@@ -32,8 +32,8 @@ export class Game {
       for (const k of ['a9', 'shell', 'r556']) this.stock[k] = opt[k] || 0;
       this.p.mag = {}; for (const w of this.vk) if (VK[w][1]) this.p.mag[w] = this.nap(w);
       this.walls = opt.walls === 2 ? [{ hp: P['wall.hp'], max: P['wall.hp'] }, { hp: P['wall.hp'], max: P['wall.hp'] }] : opt.walls === 0 ? [null, null] : this.walls;
-      this.traps = (opt.traps || []).concat([null, null, null]).slice(0, 3).map(t => this.trap(t)); this.hoangHon();
-    } else this.sang();
+      this.traps = (opt.traps || []).concat([null, null, null]).slice(0, 3).map(t => this.trap(t)); this.no = opt.no ? 1 : 0; this.hoangHon();
+    } else this.sang(!!opt.save);
   }
   nap(w) { const k = VK[w][1], n = Math.min(this.P[w + '.mag'], this.stock[k]); this.stock[k] -= n; return n; }
   trap(t) { return t ? { t, n: t === 'spike' ? this.P['spike.uses'] : 1, id: this.nid++ } : null; }
@@ -42,9 +42,9 @@ export class Game {
   z(t, x, o = {}) { const hp = this.P[t + '.hp']; const z = { id: this.nid++, t, x, f: 0, hp, max: hp, atk: 0, j: this.r() * .7, slow: 0, hold: 0, hurt: 0, face: -1, seen: 0, ph: this.r() * 6, ...o }; this.zs.push(z); return z; }
 
   /* ----- ban ngay ----- */
-  sang() {
-    this.ph = 'day'; this.ap = this.P['day.ap']; this.zs = []; this.bul = []; this.cur = logMoi(); this.p.x = 0; this.p.f = 0; this.p.rl = this.p.heal = 0;
-    if (this.day > 1) for (const k in this.loc) this.loc[k] = Math.min(DIA_DIEM[k].hop, this.loc[k] + this.P['loot.regen']);
+  sang(tai) { // tai: mo lai ban luu, viec dau ngay da lam luc luu
+    this.ph = 'day'; this.no = this.keo = 0; this.ap = this.P['day.ap']; this.zs = []; this.bul = []; this.cur = logMoi(); this.p.x = 0; this.p.f = 0; this.p.rl = this.p.heal = 0;
+    if (this.day > 1 && !tai) for (const k in this.loc) this.loc[k] = Math.min(DIA_DIEM[k].hop, this.loc[k] + this.P['loot.regen']);
     for (let i = 0; i < 4; i++) { const tr = i < 2; this.z('W', tr ? -14 - this.r() * 42 : 18 + this.r() * 34, { lang: 1 }); }
     this.e('sang');
   }
@@ -100,12 +100,19 @@ export class Game {
 
   /* ----- hoang hon, dem ----- */
   hoangHon() { this.cat(); this.zs = []; this.bul = []; this.ph = 'dusk'; this.t = this.P['night.dusk']; this.p.x = kep(this.p.x, X.left + 1, 3); this.p.face = 1; this.e('hoanghon'); }
-  batDem() { const d = this.DEM[this.day - 1]; this.ph = 'night'; this.t = 0; this.yen = 0; this.song = d.song; const wx = X.wall[1], P = this.P;
+  // Roi thi tran: tu dem 10, du do quest thi no may cho xe keo rao. Rao mo (keo = 1) thi ve xe bam E la thang, du con zombie.
+  // Boss con song thi thanh dung o keo.boss %; Boss chet sau giay 150 thi phan con lai xong trong khoang 2 giay, khoi bat nguoi choi dung cho.
+  // Chua no may thi dem nao cung giet het nhu dem 10.
+  duocNo() { return !this.no && this.che === 'run' && this.day >= this.DEM.length && this.quest.b >= QUEST.length && (this.ph === 'day' || this.ph === 'dusk'); }
+  noMay() { if (!this.duocNo()) return false; this.no = 1; if (this.ph === 'day') this.hoangHon(); this.e('nomay'); return true; }
+  buocKeo(dt, inp) { const P = this.P, tran = this.coBoss() ? Math.min(1, P['keo.boss'] / 100) : 1, cu = this.keo; this.keo = Math.max(cu, Math.min(tran, this.t / P['keo.gio'], cu + dt * Math.max(.05, 1 / P['keo.gio'])));
+    if (cu < tran && this.keo >= tran) this.e(tran < 1 ? 'ketrao' : 'raomo');
+    if (this.keo >= 1 && inp?.e && Math.abs(this.p.x - X.xe) < 1.6) this.xongDem(true); }
+  batDem() { const d = this.DEM[Math.min(this.day, this.DEM.length) - 1]; this.ph = 'night'; this.t = this.keo = 0; this.yen = 0; this.song = d.song; const wx = X.wall[1], P = this.P;
     this.cho = []; for (const [t, g] of docDot(d.w, d.song, this.loai)) { let i = 0; for (const [k, n] of g) for (let j = 0; j < n; j++) this.cho.push([t, k, wx + P['night.spawn'] + (k === 'R' ? j : i++) * P['night.gap']]); }
     this.tong = this.cho.length; this.e('dem'); }
-  xongDem() { const P = this.P; this.cur.giay = Math.round(this.t); this.cur.dem = this.day; this.cur.conWall = this.walls.map(w => w ? Math.round(w.hp) : null); this.cur.conMau = Math.round(this.p.hp); this.log.push(this.cur); this.ph = 'summary';
-    this.stock.a9 += P['reward.a9']; this.stock.wood += P['reward.wood']; this.bul = []; this.e('xongdem');
-    if (this.che === 'run' && this.day >= this.DEM.length) this.ph = 'win'; }
+  xongDem(thoat) { const P = this.P; this.cur.giay = Math.round(this.t); this.cur.dem = this.day; this.cur.conWall = this.walls.map(w => w ? Math.round(w.hp) : null); this.cur.conMau = Math.round(this.p.hp); this.log.push(this.cur); this.ph = thoat ? 'win' : 'summary';
+    this.stock.a9 += P['reward.a9']; this.stock.wood += P['reward.wood']; this.bul = []; this.e('xongdem'); }
   tiep() { if (this.ph === 'summary') { this.day++; this.sang(); } }
   chet() { this.cur.dem = this.day; this.cur.giay = this.ph === 'night' ? Math.round(this.t) : 0; this.cur.chet = this.ph === 'night' ? 1 : 2; this.log.push(this.cur); this.ph = 'over'; this.e('chet'); }
 
@@ -149,7 +156,7 @@ export class Game {
       if (b.con <= 0 || b.d > 26 || b.y < 0 || (this.ph === 'loot' && (b.x < 0 || b.x > this.room.d.rong))) b.xoa = 1; }
     this.bul = this.bul.filter(b => !b.xoa);
     if (this.ph === 'loot') this.buocLoot(dt, inp); else if (this.ph === 'day') { for (const z of this.zs) this.zNgay(z, dt, 0); if (this.ph === 'day' && Math.abs(p.x) < X.baseR) this.cat(); if (this.ph === 'day' && this.ap <= 0 && Math.abs(p.x) < X.baseR) this.hoangHon(); }
-    else if (this.ph === 'dusk') { if ((this.t -= dt) <= 0) this.batDem(); } else this.buocDem(dt);
+    else if (this.ph === 'dusk') { if ((this.t -= dt) <= 0) this.batDem(); } else this.buocDem(dt, inp);
     this.zs = this.zs.filter(z => z.hp > 0);
   }
   danh(z, dt, m = this.p) { z.atk += dt; z.dang = 1; if (z.atk >= this.P['z.interval']) { z.atk = 0; this.trungDon(m, this.P[z.t + '.hit']); } }
@@ -173,7 +180,7 @@ export class Game {
     const h = this.gan(); if (inp.e && h && !inp.dx) { h.t += dt; if (h.t >= h.can) { const duoc = [], du = []; for (const [k, n] of h.do) { const c = this.bo(k, n); if (n - c) duoc.push([k, n - c]); if (c) du.push([k, c]); } h.do = du; h.t = 0;
       if (!du.length) { h.xong = 1; if (!h.hiem && !h.quest) this.loc[R.id]--; } this.e('luc', { duoc, day: du.length, x: h.x, f: h.f }); } } else if (h) h.t = Math.max(0, h.t - dt * 2);
     if (R.t <= 0) this.ra(true); }
-  buocDem(dt) { const P = this.P; this.t += dt; this.yen += dt;
+  buocDem(dt, inp) { const P = this.P; this.t += dt; this.yen += dt;
     while (this.cho.length && this.cho[0][0] <= this.t) { const [, k, x] = this.cho.shift(); this.z(k, x); }
     const con = this.zs.length + this.cho.length, lao = !this.song && !this.coBoss() && !this.cho.length && this.zs.length <= P['rush.count'];
     for (const z of this.zs) { if (this.ph !== 'night') return; z.dang = 0; if (z.hurt > 0) z.hurt -= dt; if (z.slow > 0) z.slow -= dt; if (z.hold > 0) { z.hold -= dt; continue; } if (this.rieng(z, dt, lao)) continue;
@@ -184,7 +191,7 @@ export class Game {
       this.traps.forEach((t, i) => { const tx = X.trap[i]; if (t && t.n > 0 && z.bay !== t.id && (x0 - tx) * (z.x - tx) <= 0) { z.bay = t.id; t.n--; this.e('bay', { x: tx, v: t.t }); if (t.t === 'spike') { z.slow = P['spike.time']; this.dau(z, P['spike.dmg'], 'bay'); } else z.hold = P['bear.time']; if (t.n <= 0) this.traps[i] = null; } }); }
     if (this.ph !== 'night') return;
     if (lao && this.yen > P['rush.idle']) for (const z of this.zs) z.hp = 0;
-    if (this.song ? this.t >= this.song : con === 0) { this.zs = []; this.xongDem(); } }
+    if (this.no) this.buocKeo(dt, inp); else if (this.song ? this.t >= this.song : con === 0) { this.zs = []; this.xongDem(); } }
   chan(z, tx, lao) { if (lao && this.P['rush.pass']) return 0; let k = 0, best = 1e9; this.walls.forEach((w, i) => { if (!w) return; const x = X.wall[i]; if ((z.x - x) * (tx - x) < 0 && Math.abs(z.x - x) < best) { best = Math.abs(z.x - x); k = i + 1; } }); return k; }
   conLai() { return this.zs.length + (this.cho?.length || 0); }
 }
