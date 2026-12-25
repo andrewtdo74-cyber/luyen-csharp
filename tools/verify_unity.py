@@ -3,7 +3,7 @@
 
 - Khoi ```csharp: phai bien dich duoc. Khoi dung toi class viet o khoi khac (vd DamageTester dung Health) thi duoc ghep them
   ban GAN NHAT truoc do cua class ay (buoi truoc hoac cung buoi), nen bai sau sua lai script cua bai truoc van thu dung ban moi.
-- Khung :::doi (cu phap @@ nhu verify_doi.py): ben co LOI: phai bao dung loi do; ben khong co LOI: phai bien dich duoc.
+- Khung :::doi (cu phap @@ nhu verify_doi.py): ben co LOI: phai bao dung loi do; ben khong co LOI: phai bien dich duoc; VANG: phai co canh bao do.
 Khong chay duoc code (can Unity that), nen dong KQ: khong duoc kiem tra. Can dotnet 8 va mang toi nuget.org.
 Chay: python3 tools/verify_unity.py [u03 u04 ...]
 """
@@ -51,8 +51,8 @@ def main():
         for cap, sides in vd.blocks(uid):
             for i, s in enumerate(sides):
                 d = vd.parse([l for l in s if not l.startswith("NHANKQ:")])
-                jobs.append((uid, f"{uid} «{cap}» ben {'Sai' if i == 0 else 'Dung'}", ["\n".join(d["pre"] + d["code"] + d["post"])], d["loi"]))
-    jobs += [(uid, f"{uid} {', '.join(ten) or c[:40]}", [c] + ghep(i, khoi), []) for i, (uid, ten, c) in enumerate(khoi)]
+                jobs.append((uid, f"{uid} «{cap}» ben {'Sai' if i == 0 else 'Dung'}", ["\n".join(d["pre"] + d["code"] + d["post"])], d["loi"], d["vang"]))
+    jobs += [(uid, f"{uid} {', '.join(ten) or c[:40]}", [c] + ghep(i, khoi), [], []) for i, (uid, ten, c) in enumerate(khoi)]
     jobs = [j for j in jobs if not chi or j[0] in chi]
     n = min(4, os.cpu_count() or 2)
 
@@ -63,7 +63,7 @@ def main():
             r = subprocess.run(["dotnet", "restore"], cwd=wd, capture_output=True, text=True)
             if r.returncode:
                 return [("restore", [], [r.stdout[-1500:]])]
-            for _, tag, files, loi in jobs[k::n]:
+            for _, tag, files, loi, vang in jobs[k::n]:
                 for f in glob.glob(os.path.join(wd, "*.cs")):
                     os.remove(f)
                 for i, src in enumerate([INPUT] + files):
@@ -72,6 +72,8 @@ def main():
                 errs = sorted(set(re.findall(r"error (\w+: .+?) \[", r.stdout)))
                 if not (all(any(t in e for e in errs) for t in loi) if loi else r.returncode == 0):
                     out.append((tag, loi, errs or [r.stdout[-300:]]))
+                if any(v not in r.stdout for v in vang):
+                    out.append((tag, vang, [r.stdout[-300:]]))
         return out
 
     with cf.ThreadPoolExecutor(n) as ex:
