@@ -42,16 +42,24 @@ wave-so | 28 | Đủ 10 đêm bằng ScriptableObject | Mỗi đêm một file d
 runner-tank | 29 | Thêm Runner và Tank từ data | Runner có từ đêm 3, Tank từ đêm 5 và không bị đẩy lùi.
 nhay-dem | 31 | Nút nhảy tới đêm bất kỳ để test | Chuột phải vào component trong Inspector là chọn được đêm.
 pool | - | Object pooling cho zombie và đạn | Đêm 10 chạy không giật.
+su-kien-sang | 28 | Khung sự kiện buổi sáng và 10 sự kiện đầu | Từ ngày 2, mỗi sáng hiện một sự kiện có hai nút, thiếu đồ hoặc AP thì nút tự khóa. Làm số 3, 4, 5, 6 và 9 trước.
+keo-rao | - | Đêm 10: nổ máy, kéo rào rồi lên xe | Thanh kéo rào chạy đủ 150 giây thì xe sáng đèn, chạy tới xe bấm E là thắng dù còn zombie.
 == m6 | Survivor đồng đội | Có người cùng phòng thủ
 chot-gac | 12 | Survivor đứng chốt và tự bắn | 2 chốt sau wall, bắn ngang về bên phải, chậm hơn player.
 giao-sung | 27 | Giao vũ khí và dùng đạn của kho chung | Súng đã giao thì player không cầm được, hết đạn thì survivor ngừng bắn.
 giai-cuu | 28 | Gặp và cứu survivor khi đi loot | Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1.
 thuc-an | 29 | Mỗi survivor tốn 1 thức ăn mỗi ngày | Kho tự trừ khi sang ngày mới. Cần chốt trước hậu quả khi thiếu thức ăn.
+survivor-ten | 28 | Bốn survivor có tên | Hà, ông Tư, Khải, Diễm có điểm mạnh, điểm yếu và câu thoại riêng, đổi được trong data mà không đụng code.
+su-kien-m6 | 28 | Thêm sự kiện buổi sáng 11 đến 13 | Sự kiện chỉ hiện khi đủ điều kiện, ví dụ số 13 cần 2 survivor và 1 shotgun.
 == m7 | Progression | Có mục tiêu dài hơn một run
 json | 13 | Thử ghi và đọc kho đồ bằng JSON | Tắt Play rồi bật lại vẫn đọc ra đúng số lượng.
 quest | 28 | Questline Town 1 | Pin, 3 can xăng, radio, rồi rời thị trấn.
 tu-luu | 30 | Tự lưu mỗi sáng | Mở lại game vào đúng ngày, đúng map và đúng kho đồ.
 diem-survivor | 30 | Điểm Survivor giữ lại sau khi chết | Mua được lợi thế khởi đầu: thêm đạn, thêm AP, ba lô lớn.
+radio | 28 | Radio của Vy mỗi tối | Lúc hoàng hôn hiện đúng câu của đêm đó, theo đồ đang có: chưa có pin, đã có pin, đã có radio hai chiều.
+no-may | 28 | Nút Nổ máy và đoạn kết Town 1 | Từ ngày 10, đủ quest thì có nút Nổ máy, chưa đủ thì mỗi đêm lặp lại bảng wave đêm 10.
+ba-lo-cu | 30 | Ba lô của run cũ | Thua rồi chơi lại thì có một ba lô ở slot 1 hoặc 2, lấy được một trong ba món, mất sau ngày 3.
+su-kien-m7 | 28 | Thêm sự kiện buổi sáng 14 và 15 | Số 15 chỉ hiện khi đã có pin. Chọn giữ kiện hàng ở số 14 thì save ghi lại để dùng ở Town 2.
 == m8 | Polish | Nhìn, nghe và cân bằng
 am-thanh | 16 | Tiếng súng, nạp đạn, zombie, bước chân, nhạc ngày và đêm | Nhạc đổi khi chuyển ngày đêm, chỉnh được âm lượng.
 co-man-hinh | 18 | Giao diện vừa mọi cỡ màn hình | Đổi độ phân giải mà nút và khung không vỡ.
@@ -61,8 +69,10 @@ duong-dan | 22 | Vệt đạn khi bắn | Vệt hiện theo đường bay rồi 
 hieu-ung | 23 | Máu, khói, lửa, nổ | Hiệu ứng tự biến mất, không dồn lại trong scene.
 anim-nang-cao | 25 | Animation mượt hơn cho player | Vừa đi vừa bắn hoặc nạp đạn mà không bị khựng.
 can-bang | - | Chơi thử và chỉnh số liệu | So lượng wall mất mỗi đêm với bảng mục tiêu khi test.
+dem-dac-biet | - | Đêm sương mù, mất điện và mưa | Mỗi run có 2 đêm đặc biệt, báo từ buổi sáng, tầm nhìn đổi đúng số unit trong kịch bản.
+radio-thay-the | 28 | Câu radio thay thế từ run thứ hai | Đêm 1 đến 3 rút ngẫu nhiên một trong ba câu.
 == m9 | Town 2, 3, Spitter và Boss | Chỉ làm khi Town 1 đã chơi ổn
 spitter | - | Spitter phun axit qua wall | Cần chốt trước tốc độ và sát thương.
 boss | - | Boss đêm cuối mỗi town | Cần chốt trước các pha tấn công.
-town-2 | - | Town 2: Suburb | 12 đêm, 9 địa điểm, mở SMG, wall kim loại, Fire trap.
-town-3 | - | Town 3: City | 14 đêm, 11 địa điểm, mở Rifle và Turret.
+town-2 | - | Town 2: Suburb | 12 đêm, 9 địa điểm, mở SMG, wall kim loại, Fire trap. Đêm cuối giữ base cho 22 người lên xe buýt.
+town-3 | - | Town 3: City | 14 đêm, 11 địa điểm, mở Rifle và Turret. Đêm cuối phát bản tin ở Đài phát thanh, có hai cách kết thúc.

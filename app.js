@@ -1517,15 +1517,18 @@ function uGame(go) {
   const v = $('#v-upage'), u = uState(), G = D.game;
   if (!u || !G) { v.innerHTML = uHead('Game của tôi', 'Không tải được dữ liệu game.'); return; }
   const all = gViec(), tiep = gTiep(u);
-  if (go === 'cong-cu' || go === 'nhat-ky' || go === 'hinh-tam' || go === 'am-thanh-tam') { UL.gtab = go === 'cong-cu' ? 'cc' : go === 'nhat-ky' ? 'nk' : 'as'; if (go === 'am-thanh-tam') requestAnimationFrame(() => $('#am-thanh-tam')?.scrollIntoView()); go = ''; history.replaceState(null, '', '#u-game'); }
+  const moTab = { 'cong-cu': 'cc', 'nhat-ky': 'nk', 'kich-ban': 'kb', 'hinh-tam': 'as', 'am-thanh-tam': 'as' }[go];
+  if (moTab) { UL.gtab = moTab; if (go === 'am-thanh-tam') requestAnimationFrame(() => $('#am-thanh-tam')?.scrollIntoView()); go = ''; history.replaceState(null, '', '#u-game'); }
   if (go) { const x = all.find(y => y.id === go); UL.gtab = 'viec'; if (x) UL.gmoc = x.m.id; history.replaceState(null, '', '#u-game'); }
   const dem = m => m.viec.filter(x => gXong(x.id)).length, tab = UL.gtab || 'viec';
   const sel = G.moc.find(m => m.id === UL.gmoc) || tiep?.m || G.moc.find(m => dem(m) < m.viec.length) || G.moc[0];
   UL.gmoc = sel.id; // danh dau xong viec cuoi thi khong nhay sang milestone khac
-  const as = G.asset || [], tl = G.tai_lieu || [], ph = tl.find(x => x.id === UL.gphan) || tl[0];
-  const tabs = [['viec', 'Lộ trình'], ['nk', 'Nhật ký'], tl.length && ['tl', 'Thiết kế và số liệu'], as.length && ['as', 'Asset'], ['cc', 'Công cụ Unity']].filter(Boolean);
+  const as = G.asset || [], tl = G.tai_lieu || [], ph = tl.find(x => x.id === UL.gphan) || tl[0], kb = G.kich_ban || [], kp = kb.find(x => x.id === UL.gkb) || kb[0], sua = (G.sua || []).filter(x => x.phan === ph?.id);
+  const tabs = [['viec', 'Lộ trình'], ['nk', 'Nhật ký'], kb.length && ['kb', 'Kịch bản'], tl.length && ['tl', 'Thiết kế và số liệu'], as.length && ['as', 'Asset'], ['cc', 'Công cụ Unity']].filter(Boolean);
+  const doc = (ds, x, khoa, tren = '') => `<div class="learn"><div class="ladder gl">${ds.map(y => `<button class="rung" aria-pressed="${y === x}" data-${khoa}="${y.id}"><span class="nm">${esc(y.ten)}</span></button>`).join('')}</div><div class="md${khoa === 'gkb' ? ' kb' : ''}"><h2 style="margin-top:0">${esc(x.ten)}</h2>${tren}${md(x.md)}</div></div>`;
   let main;
-  if (tab === 'tl' && ph) main = `<div class="learn"><div class="ladder gl">${tl.map(x => `<button class="rung" aria-pressed="${x === ph}" data-gphan="${x.id}"><span class="nm">${esc(x.ten)}</span></button>`).join('')}</div><div class="md"><h2 style="margin-top:0">${esc(ph.ten)}</h2>${md(ph.md)}</div></div>`;
+  if (tab === 'tl' && ph) main = doc(tl, ph, 'gphan', sua.length ? `<div class="call key"><b class="call-t">Đã đổi so với GDD</b>${md(sua.map(x => `- ${x.md}`).join('\n'))}${kb.length ? '<p><button class="btn small ghost" data-gtab="kb">Mở kịch bản</button></p>' : ''}</div>` : '');
+  else if (tab === 'kb' && kp) main = doc(kb, kp, 'gkb');
   else if (tab === 'cc') main = eCaiDat();
   else if (tab === 'nk') main = NhatKy.html();
   else if (tab === 'as') main = `${G_HINH_TAM}${AmThanh.html()}<p class="muted">Đánh dấu asset đã có. Quy chuẩn hình ảnh nằm ở tab Thiết kế và số liệu, mục Danh sách asset.</p>${as.map(x => `<div class="ustep${gXong(x.id) ? ' done' : ''}"><div class="ustep-h gv"><div>${inline(x.md)}</div>${uCheck('ugame', x.id, 'Đã có')}</div></div>`).join('')}`;
@@ -1535,6 +1538,10 @@ function uGame(go) {
     + uKpis([[`${all.filter(x => gXong(x.id)).length}/${all.length}`, 'Việc đã xong'], [`${G.moc.filter(m => dem(m) === m.viec.length).length}/${G.moc.length}`, 'Milestone hoàn thành'], [all.filter(x => !gXong(x.id) && x.buoi && gHoc(u, x)).length, 'Việc đã học tới, chưa làm'], S.lt.uedit ? [uPhut(eSec()), 'Giờ làm game trong Unity'] : as.length ? [`${as.filter(x => gXong(x.id)).length}/${as.length}`, 'Asset đã có'] : [u.tot - u.passed, 'Buổi học còn lại']])
     + `<div class="card ucard" style="margin:20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px"><div style="flex:1 1 320px"><span class="lbl">Bản chơi thử</span><b class="t">Chơi thử Town 1 ngay trên trình duyệt</b><span class="s">Hình khối đơn giản, dùng số liệu trong GDD. Thử súng, zombie và wave, chỉnh số rồi mới làm trong Unity. Cần chuột và bàn phím.</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="choi-thu/index.html">Mở bản chơi thử</a><a class="btn ghost" href="choi-thu/de-xuat.html">Chọn Spitter, Boss, survivor</a></div></div>`
     + `<div class="utabs" role="tablist" aria-label="Nội dung game">${tabs.map(([k, t]) => `<button type="button" role="tab" aria-selected="${tab === k}" data-gtab="${k}">${t}</button>`).join('')}</div>${main}`;
+  for (const t of v.querySelectorAll('.kb table')) { // dien thoai: bang tu 3 cot tro len xep thanh tung khoi, moi o mang ten cot
+    const h = [...t.tHead.rows[0].cells].map(c => c.textContent); if (h.length < 3) continue;
+    t.classList.add('xep'); for (const tr of t.tBodies[0].rows) [...tr.cells].forEach((c, i) => c.dataset.h = h[i]);
+  }
   if (go) requestAnimationFrame(() => $(`[data-udone="ugame:${go}"]`, v)?.closest('.ustep').scrollIntoView({ block: 'center' }));
 }
 NhatKy.batDau({ S: () => S, D: () => D, esc, md, save, toast, today, uDate, slider: sliderHTML, xongMoc: m => m.viec.every(x => gXong(x.id)), mocDangLam: () => gTiep(uState())?.m.id || UL.gmoc,
@@ -1755,6 +1762,7 @@ document.addEventListener('click', async ev => {
   if (d.gtab) { UL.gtab = d.gtab; return uGame(); }
   if (d.gmoc) { UL.gmoc = d.gmoc; return uGame(); }
   if (d.gphan) { UL.gphan = d.gphan; return uGame(); }
+  if (d.gkb) { UL.gkb = d.gkb; return uGame(); }
   if (d.uphan) { UL.phan = +d.uphan; return uBuoi(); }
   if (d.uloc) { UL.loc = d.uloc; return uBaiTap(); }
   if ('uloiThem' in d) return uLoiThem();
