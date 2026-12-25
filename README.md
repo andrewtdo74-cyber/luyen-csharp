@@ -12,7 +12,7 @@ sao-luu.js                 xem bản sao lưu tiến độ và quay lại ngày 
 data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
 data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, trang Hôm nay của Unity; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
 data/match3.json           lộ trình dự án lớp Match-3 RPG (trang #u-match3) — SINH TỰ ĐỘNG bằng tools/match3/build.mjs
-data/game-unity.json        lộ trình, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
+data/game-unity.json        lộ trình, kịch bản, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
 data/unity-lessons.json    bài học Unity (trang #unity-N) — SINH TỰ ĐỘNG từ tools/bai_giang_unity/
 data/nhan-xet.json         nhận xét của Claude cho phần giải thích lại bài (lịch 23:30 ghi bằng tools/giai_thich.mjs)
 kiem-tra.js                bài kiểm tra cuối level (trang #test-N)
@@ -107,7 +107,8 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Khi có video buổi học: thêm dòng `VIDEO: <link>` ở đầu file, video hiện ở tab Video buổi học.
 - Khóa Unity có giao diện riêng (`<html data-khoa="unity">`: cùng bố cục với C#, menu riêng, màu tím), chuyển qua lại với C# bằng nút C# / Unity. Các trang: `#u-homnay`, `#u-buoi`, `#u-baitap`, `#u-ghichu`, `#u-loi`, `#u-thongke`, `#unity` (lịch lớp). Máy nhớ khóa mở gần nhất trong localStorage `khoa`.
 - Bài "Tự làm" và "Bài về nhà" của mọi buổi làm thẳng trong project game ZombieTown, dùng số liệu trong GDD. Bài nào trùng một việc của lộ trình game thì ghi `GAME: <mã việc>` ngay dưới dòng `--- BAI`, đánh dấu một bên thì bên kia đổi theo.
-- Trang `#u-game` (Game của tôi, dự án cá nhân, tách với dự án Match-3 của lớp) đọc `data/game-unity.json`. Sinh lại bằng `python3 tools/build_game.py <GDD.docx>` (cần pandoc). Việc và buổi học tương ứng viết tay ở `tools/game_unity/viec.txt`; đổi tên việc được nhưng không đổi mã, vì tiến độ lưu theo mã ở `S.lt.ugame.done`. Bản GDD mới thì phải truyền lại file .docx, không thì mất phần số liệu.
+- Trang `#u-game` (Game của tôi, dự án cá nhân, tách với dự án Match-3 của lớp) đọc `data/game-unity.json`. Sinh lại bằng `python3 tools/build_game.py`; có bản GDD mới thì thêm đường dẫn file .docx (cần pandoc), không thêm thì phần GDD đang có được giữ nguyên. Việc và buổi học tương ứng viết tay ở `tools/game_unity/viec.txt`; đổi tên việc được nhưng không đổi mã, vì tiến độ lưu theo mã ở `S.lt.ugame.done`.
+- Kịch bản game (tab Kịch bản ở `#u-game`, mở thẳng bằng `#u-game-kich-ban`) viết ở `tools/game_unity/kich-ban.md`, mỗi `## ` là một mục. Chỗ nào đã chốt khác với GDD thì ghi một dòng ở `tools/game_unity/sua_gdd.txt`, câu đó hiện ở đầu đúng phần GDD trong tab Thiết kế và số liệu. Sửa xong chạy `python3 tools/build_game.py`.
 - Bản chơi thử game zombie: `choi-thu/` (mở từ `#u-game`), trang riêng, không dùng `app.js` hay kho đồng bộ. `du-lieu.js` là số liệu (mỗi dòng ghi `gdd` hoặc `gd` = tạm đặt), `mo-phong.js` là luật chơi không đụng trình duyệt, `ve.js` vẽ, `game.js` là giao diện. GDD đổi số thì sửa `du-lieu.js`, rồi chạy `node tools/game_unity/can_bang.mjs 20` để máy tự chơi và so với bảng mục tiêu trong GDD.
 - Spitter, Boss, survivor (GDD chưa chốt): các phương án nằm ở `choi-thu/de-xuat.js` (lớp `GameDX` thừa kế `Game`), trang so sánh là `choi-thu/de-xuat.html`, máy chơi là `choi-thu/may.js`. Đây là đề xuất, không phải số GDD. Đổi số thì chạy lại `node tools/game_unity/de_xuat.mjs 200 200` (khoảng 3 phút) để cập nhật `choi-thu/ket-qua.json`; thêm `--chi=b` để chỉ in thử một nhóm. Mở thẳng một phương án: `choi-thu/index.html?dx=s-a`, thêm `&may=1` để máy chơi.
 - Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
