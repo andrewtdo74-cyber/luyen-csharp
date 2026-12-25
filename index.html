@@ -59,6 +59,7 @@ body{padding-left:var(--side)}
   <div class="ksw" role="group" aria-label="Chọn khóa học"><button type="button" data-khoa="cs">C#</button><button type="button" data-khoa="unity">Unity</button></div>
   <nav class="nav" aria-label="Chính">
     <a href="#today" data-nav="today"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Hôm nay</a>
+    <a href="#nhanh" data-nav="nhanh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>10 phút</a>
     <a href="#learn" data-nav="learn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-10M18 15l-4-10M12 7v2M12 12v2"/></svg>Học</a>
     <a href="#homework" data-nav="homework"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg>Bài về nhà</a>
     <a href="#stats" data-nav="stats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
@@ -192,6 +193,7 @@ a.lvi:hover{border-color:var(--accent)}
 <section class="view" id="v-today" aria-labelledby="hello">
   <div class="pagehead"><div><h1 id="hello">Chào bạn</h1><p class="muted" id="h-today"></p></div></div>
   <div id="today-banner"></div>
+  <div id="n10-card"></div>
   <div class="dash">
     <div class="dash-main">
       <h2 class="h">Tổng quan</h2>
@@ -294,6 +296,39 @@ button.errdaychip{cursor:pointer;border:1px solid var(--line);min-height:32px}
 button.errdaychip.on{border-color:currentColor;font-weight:600}
 </style>
 <section class="view" id="v-errlog" hidden></section>
+
+<!-- HOC 10 PHUT -->
+<style>
+.n10{max-width:680px;margin:0 auto}
+.n10-the{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--accent-soft);padding:12px 14px;margin-bottom:18px}
+.n10-the>span{display:grid;gap:2px}.n10-the .muted{font-size:14px}.n10-the .btn{flex:none}
+.n10-bd{display:grid;gap:12px}.n10-bd .t{font-size:19px}.n10-bd .so{font-size:44px;line-height:1}.n10-bd p{margin:0;font-size:14px}
+.n10-bd ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.n10-to{width:100%;justify-content:center;min-height:52px;font-size:17px}
+.n10-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:16px}
+#n10-gio{font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.n10-ng{margin:0 0 8px;font-size:13.5px}.n10-hoi{font-size:19px;line-height:1.35;margin-bottom:14px;text-wrap:pretty}
+.n10-code{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.n10-code code{font-size:1em}.n10-code mark{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:1px 3px}
+.n10-dong,.n10-chon{display:grid;gap:8px;margin-bottom:14px}
+.n10-dong button,.n10-chon button{border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:left;min-height:52px;padding:10px 14px}
+.n10-dong button{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:center;background:var(--code-bg)}
+.n10-dong .ln{color:var(--muted);font:13px var(--mono)}.n10-dong code{white-space:pre-wrap;font-size:14.5px}
+.n10-chon.ma button{font-family:var(--mono);font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.n10-dong button:not(:disabled):hover,.n10-chon button:not(:disabled):hover{border-color:var(--accent)}
+.n10 button:disabled{cursor:default;color:inherit}
+.n10 button.dung{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.n10 button.sai{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.n10 button.mo{opacity:.55}
+.n10-so{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-bottom:14px;font-size:14px}
+.n10-so pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.n10-kq{border-radius:10px;padding:12px 14px;background:var(--plane);scroll-margin-bottom:90px}.n10-kq p{margin:6px 0 0}.n10-kq .n10-code{margin:6px 0 0}
+.n10-kq.ok>b{color:var(--ok)}.n10-kq.bad>b{color:var(--bad)}
+.n10-duoi{position:sticky;bottom:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:var(--bg)}
+.n10-da{white-space:pre-wrap;display:inline-block;vertical-align:top}
+@media(max-width:860px){.n10-on .side{display:none!important}.n10-on .wrap{padding-top:14px;padding-bottom:0}}
+</style>
+<section class="view" id="v-nhanh" hidden></section>
 
 <!-- LICH UNITY -->
 <style>
@@ -583,6 +618,7 @@ textarea.in{min-height:64px;resize:vertical}
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="box"><div class="mh"><h2 id="modal-title" style="font-size:20px"></h2><button class="iconbtn" id="modal-close" aria-label="Đóng">✕</button></div><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <script src="ke-hoach.js"></script>
+<script src="nhanh.js"></script>
 <script src="nhat-ky.js"></script>
 <script src="app.js"></script>
 </body>
