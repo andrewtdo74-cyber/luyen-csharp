@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Hinh dung chung cho bai giang Unity: khoi 3D don gian (chieu truc giao) va khung cua so Unity Editor."""
-from math import cos, radians, sin
+from math import cos, radians, sin, tan
 from hinh_chung import *
 
 SKY, GROUND = "#a9c7e8", "#7f9a78"
@@ -113,3 +113,88 @@ def xyz(x, y, w, label, vals, hl=()):
 
 def tri(x, y, s, col):
     return f'<path d="M{x} {y}L{x} {y + s}L{x + s * .85:.1f} {y + s / 2}z" fill="{col}"/>'
+
+
+class PCam:
+    """May anh phoi canh that (FOV doc nhu Unity). pos: cho dung, nhin: diem nhin toi. Ve khoi hop, bong do va qua cau."""
+
+    def __init__(self, pos, nhin, fov, w, h, x0=0, y0=0):
+        self.pos, self.c, self.k = pos, (x0 + w / 2, y0 + h / 2), h / 2 / tan(radians(fov / 2))
+        self.f = _dv([b - a for a, b in zip(pos, nhin)])
+        self.r = _dv((self.f[2], 0, -self.f[0]))
+        self.u = _cheo(self.f, self.r)
+
+    def sau(self, v):
+        return sum((a - b) * c for a, b, c in zip(v, self.pos, self.f))
+
+    def p(self, v):
+        d, z = [a - b for a, b in zip(v, self.pos)], max(.05, self.sau(v))
+        return (round(self.c[0] + sum(a * b for a, b in zip(d, self.r)) * self.k / z, 1), round(self.c[1] - sum(a * b for a, b in zip(d, self.u)) * self.k / z, 1))
+
+    def poly(self, pts, fill, extra=""):
+        return f'<path d="M{"L".join(f"{x} {y}" for x, y in map(self.p, pts))}z" fill="{fill}" {extra}/>'
+
+    def dat(self, a, b, z1, z2, fill):
+        """Mat dat chu nhat x tu a toi b, z tu z1 toi z2; phan sau lung may anh bi cat."""
+        z1 = max(z1, self.pos[2] + .3)
+        return self.poly([(a, 0, z1), (b, 0, z1), (b, 0, z2), (a, 0, z2)], fill)
+
+    def hop(self, pos, size, col, den=(-.45, -.8, .4), phang=False):
+        """Khoi hop thang truc, pos la tam. den: huong chieu; phang: khong do bong khoi."""
+        o, den = "", _dv(den)
+        for i in range(3):
+            s = 1 if self.pos[i] > pos[i] else -1
+            j, k = [a for a in range(3) if a != i]
+            pts = []
+            for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                v = list(pos)
+                v[i] += s * size[i] / 2
+                v[j] += a * size[j] / 2
+                v[k] += b * size[k] / 2
+                pts.append(v)
+            if abs(self.pos[i] - pos[i]) > size[i] / 2:
+                sang = (.92, .86, .8)[i] if phang else .5 + .55 * max(0, -s * den[i])
+                o += self.poly(pts, "rgb(%d %d %d)" % tuple(min(255, round(c * sang)) for c in col))
+        return o
+
+    def bong(self, pos, size, den=(-.45, -.8, .4)):
+        """Bong cua khoi hop tren mat dat y = 0."""
+        q = []
+        for a in (-1, 1):
+            for b in (-1, 1):
+                for c in (-1, 1):
+                    x, y, z = pos[0] + a * size[0] / 2, max(0, pos[1] + b * size[1] / 2), pos[2] + c * size[2] / 2
+                    q.append((x - den[0] / den[1] * y, z - den[2] / den[1] * y))
+        return self.poly([(x, 0, z) for x, z in _bao(q)], "#000")
+
+    def cau(self, pos, r, col, phang=False):
+        x, y = self.p(pos)
+        R = r * self.k / max(.05, self.sau(pos))
+        m = "rgb(%d %d %d)" % tuple(col)
+        o = f'<circle cx="{x}" cy="{y}" r="{R:.1f}" fill="{m}"/>'
+        return o if phang else o + f'<circle cx="{x + R * .28:.1f}" cy="{y - R * .3:.1f}" r="{R * .55:.1f}" fill="rgb(255 255 255/.18)"/>'
+
+
+def _dv(v):
+    m = sum(a * a for a in v) ** .5
+    return tuple(a / m for a in v)
+
+
+def _cheo(a, b):
+    return a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]
+
+
+def _bao(q):
+    """Bao loi cua cac diem 2D."""
+    q = sorted(set(q))
+    if len(q) < 3:
+        return q
+    ra = []
+    for ds in (q, q[::-1]):
+        o = []
+        for p in ds:
+            while len(o) > 1 and (o[-1][0] - o[-2][0]) * (p[1] - o[-2][1]) - (o[-1][1] - o[-2][1]) * (p[0] - o[-2][0]) <= 0:
+                o.pop()
+            o.append(p)
+        ra += o[:-1]
+    return ra
