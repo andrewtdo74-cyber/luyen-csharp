@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zombie Town Survival – bản chơi thử</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--nen:#121724;--the:#1b2233;--vien:#38425a;--chu:#eef1f6;--mo:#aab4c6;--nhan:#f0b04a;--nhan-chu:#1d1503;--do:#f0705f;--xanh:#7fcf83}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#0c0f17;color:var(--chu);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;padding:7px 14px;border-radius:8px;border:1px solid var(--vien);background:var(--the);font-weight:600}
+button:hover:not(:disabled){border-color:var(--nhan)}button:disabled{opacity:.5;cursor:not-allowed}
+button.chinh{background:var(--nhan);border-color:var(--nhan);color:var(--nhan-chu)}
+:focus-visible{outline:3px solid var(--nhan);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.1;text-wrap:balance}h2{font-size:23px;line-height:1.2}h3{font-size:16px}
+a{color:var(--nhan)}.mo{color:var(--mo)}.so{font-variant-numeric:tabular-nums}
+#hud{position:fixed;inset:0;pointer-events:none;padding:14px;text-shadow:0 1px 3px #000a}
+#hud button,#hud .bam{pointer-events:auto}
+.k{position:absolute;background:rgb(15 19 31/.8);border-radius:10px;padding:10px 12px;font-size:14px}
+#h-trai{left:14px;top:14px;width:268px;display:grid;gap:7px}#h-giua{left:50%;top:14px;transform:translateX(-50%);text-align:center;min-width:250px}#h-phai{right:14px;top:14px;text-align:right;max-width:260px;display:grid;gap:7px;justify-items:end}
+#h-duoi{left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:7px;max-width:calc(100vw - 28px)}#h-kho{left:14px;bottom:14px;max-width:260px}#h-nut{right:14px;bottom:14px;display:grid;gap:6px;background:none;padding:0}
+.mau{height:12px;border-radius:6px;background:#0008;overflow:hidden}.mau i{display:block;height:100%;background:var(--xanh)}
+.lon{font-size:21px;font-weight:700;line-height:1.2}.ap{display:flex;gap:3px;justify-content:center;margin:7px 0 3px}.ap i{width:14px;height:9px;border-radius:2px;background:#fff3}.ap i.c{background:var(--nhan)}
+.vk{min-width:88px;min-height:0;padding:6px 9px;border-radius:7px;text-align:left;font-size:14px;line-height:1.25;background:none;border-color:transparent}.vk[aria-pressed=true]{background:#ffffff1c;border-color:var(--nhan)}.vk b{display:block}
+kbd{font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--vien);border-radius:4px;padding:1px 5px;background:#0006}
+.kho{display:grid;grid-template-columns:repeat(2,auto);gap:1px 14px}.kho b{float:right;margin-left:10px}
+.tui{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;justify-content:center}.tui button{min-height:0;width:58px;height:46px;padding:2px;font-size:11px;line-height:1.15;border-radius:6px;background:#ffffff14}.tui button i{display:block;font-style:normal;font-size:14px}
+#tb{position:fixed;left:50%;top:128px;transform:translateX(-50%);background:rgb(15 19 31/.9);border-radius:9px;padding:9px 16px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:90vw}#tb.hien{opacity:1}
+dialog{border:1px solid var(--vien);border-radius:14px;background:var(--nen);color:var(--chu);padding:24px;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog.hep{width:min(460px,calc(100vw - 24px))}dialog.rong{width:min(920px,calc(100vw - 24px))}dialog::backdrop{background:rgb(6 8 14/.62)}
+.cot{display:grid;gap:16px}.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hang.cuoi{justify-content:flex-end}
+.phim{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:5px 18px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--vien)}th{color:var(--mo);font-weight:600}.p{text-align:right;font-variant-numeric:tabular-nums}.cuon{overflow-x:auto}
+label.o{display:flex;gap:8px;align-items:center;min-height:34px}input[type=number],input[type=text],select{background:var(--the);border:1px solid var(--vien);border-radius:7px;padding:6px 9px;min-height:38px}input[type=number]{width:92px}input[type=text]{width:100%}input[type=checkbox]{width:18px;height:18px;accent-color:var(--nhan)}
+details{border-top:1px solid var(--vien);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+.chinhso{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:4px 26px;margin-top:8px}.chinhso label{display:grid;grid-template-columns:1fr auto 92px;gap:10px;align-items:center;font-size:14px}.chinhso .doi input{border-color:var(--nhan)}
+.nguon{font-size:12px;color:var(--mo)}.nguon.gd{color:#9fc3f5}
+.xay{display:grid;gap:8px}.xay>div{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;border-top:1px solid var(--vien);padding-top:8px}.xay small{display:block;font-weight:400;color:var(--mo)}.xay button{text-align:left}
+.loi{color:var(--do);font-size:14px}
+@media(max-width:900px){#h-kho{bottom:92px;font-size:12px}#h-nut{bottom:92px}#h-trai{width:165px}#h-giua{min-width:0;width:220px}#h-phai{max-width:170px;font-size:12px}.vk{min-width:66px;font-size:12px}.xay>div{grid-template-columns:1fr}.chinhso{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="Màn hình game"></canvas>
+<div id="hud" hidden>
+  <div class="k" id="h-trai"></div><div class="k" id="h-giua"></div><div class="k" id="h-phai"></div>
+  <div class="k" id="h-kho"></div><div class="k bam" id="h-duoi"></div><div class="k" id="h-nut"></div>
+</div>
+<div id="tb" role="status"></div>
+<dialog id="dl"></dialog>
+<dialog id="dc" class="rong"></dialog>
+<script type="module" src="game.js"></script>
+</body>
+</html>
