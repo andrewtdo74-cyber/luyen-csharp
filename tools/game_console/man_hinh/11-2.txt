@@ -1,0 +1,103 @@
+#a495fd56cf758630
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[1]]
+Vao game...
+Vu khi: Pistol, moi vien 20 sat thuong.
+
+--- DEM 1/5 ---
+4 Walker, 0 Runner dang toi.
+3... 2... 1... Chung toi roi!
+
+#...............W
+#..............W.
+#.............W..
+1.Walker(60) 2.Walker(60) 3.Walker(60) | sap toi: 1
+Mau   [##########] 100
+Tuong [##########] 200
+Kho: dan 36, bang gac 2, go 4, do an 0
+ban / dau / dao [so] hoac bang: [[ban]]
+Trung Walker, con 40 mau.
+Truot.
+Trung Walker, con 20 mau.
+
+#............W.W.
+#...........W....
+#..........W.....
+1.Walker(60) 2.Walker(60) 3.Walker(20) 4.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Kho: dan 33, bang gac 2, go 4, do an 0
+ban / dau / dao [so] hoac bang: [[ban 2]]
+Trung Walker, con 40 mau.
+Trung Walker, con 20 mau.
+Walker guc!
+
+#.........W.W....
+#................
+#.......W........
+1.Walker(60) 2.Walker(20) 3.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Kho: dan 30, bang gac 2, go 4, do an 0
+ban / dau / dao [so] hoac bang: [[ban]]
+Walker guc!
+Truot.
+Truot.
+
+#......W.W.......
+#................
+#................
+1.Walker(60) 2.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Kho: dan 27, bang gac 2, go 4, do an 0
+ban / dau / dao [so] hoac bang: [[ban 1]]
+Truot.
+Trung Walker, con 40 mau.
+Truot.
+
+#...W.W..........
+#................
+#................
+1.Walker(40) 2.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Kho: dan 24, bang gac 2, go 4, do an 0
+ban / dau / dao [so] hoac bang: [[bang]]
+Bang bo xong, mau 100.
+
+#W.W.............
+#................
+#................
+1.Walker(40) 2.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Kho: dan 24, bang gac 1, go 4, do an 0
+ban / dau / dao [so] hoac bang: [[ban]]
+Trung Walker, con 20 mau.
+Walker guc!
+Truot.
+
+#W...............
+#................
+#................
+1.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Kho: dan 21, bang gac 1, go 4, do an 0
+ban / dau / dao [so] hoac bang: 

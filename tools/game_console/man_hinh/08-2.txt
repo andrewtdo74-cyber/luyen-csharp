@@ -1,0 +1,77 @@
+#a406748a97c645a1
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[1]]
+Vao game...
+Vu khi: Pistol, moi vien 20 sat thuong.
+
+--- DEM 1/3 ---
+4 Walker, 0 Runner dang toi.
+
+#........W..W....
+#.........W......
+#..........W.....
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Mau 100 | Tuong 200 | Dan 36 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban 2]]
+Trung Walker so 2, con 40 mau.
+Truot.
+Trung Walker so 2, con 20 mau.
+
+#.....W..W.......
+#......W.........
+#.......W........
+1.Walker(60) 2.Walker(20) 3.Walker(60) 4.Walker(60) 
+Mau 100 | Tuong 200 | Dan 33 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dau]]
+Walker so 1 guc! Con lai 3.
+
+#.....W..........
+#...W............
+#....W...........
+2.Walker(20) 3.Walker(60) 4.Walker(60) 
+Mau 100 | Tuong 200 | Dan 32 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban 4]]
+Trung Walker so 4, con 40 mau.
+Trung Walker so 4, con 20 mau.
+Walker so 4 guc! Con lai 2.
+
+#................
+#W...............
+#.W..............
+2.Walker(20) 3.Walker(60) 
+Mau 100 | Tuong 200 | Dan 29 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[dao]]
+Walker so 2 guc! Con lai 1.
+
+#................
+#................
+#W...............
+3.Walker(60) 
+Mau 100 | Tuong 200 | Dan 29 | Bang gac 2
+ban / dau / dao [so] hoac bang: [[ban]]
+Truot.
+Truot.
+Trung Walker so 3, con 40 mau.
+Ram! 1 con dap tuong, tuong con 195.
+
+#................
+#................
+#W...............
+3.Walker(40) 
+Mau 100 | Tuong 195 | Dan 26 | Bang gac 2
+ban / dau / dao [so] hoac bang: 

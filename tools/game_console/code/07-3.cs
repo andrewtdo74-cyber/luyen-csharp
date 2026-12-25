@@ -1,0 +1,258 @@
+const int MauToiDa = 100;
+const int SatThuong = 20;
+const int MauWalker = 60;
+const int TuongToiDa = 200;
+const int HoiMau = 25;
+const int ApMoiNgay = 12;
+const int DanMoiAp = 4;
+const int SuaMoiAp = 25;
+const int NghiMoiAp = 10;
+const int DanThuong = 12;
+
+Console.WriteLine("====================================");
+Console.WriteLine("        ZOMBIE TOWN SURVIVAL");
+Console.WriteLine("====================================");
+Console.WriteLine();
+Console.WriteLine("  (x_x)     (x_x)     (x_x)");
+Console.WriteLine("  /|_|\\     /|_|\\     /|_|\\");
+Console.WriteLine("   / \\       / \\       / \\");
+Console.WriteLine();
+Console.Write("Radio: ");
+Console.WriteLine("\"Khoa cua lai. Chung dang toi!\"");
+Console.WriteLine();
+Console.Write("Ten nguoi song sot: ");
+string ten = Console.ReadLine();
+Console.WriteLine($"Chao {ten}, dem nay se dai day.");
+
+int[] soWalker = { 4, 8, 12 };
+
+Random xucXac = new Random(7);
+string chon = "";
+while (chon != "0")
+{
+    Console.WriteLine();
+    Console.WriteLine("1. Choi");
+    Console.WriteLine("2. Huong dan");
+    Console.WriteLine("0. Thoat");
+    Console.Write("Chon: ");
+    chon = Console.ReadLine();
+    switch (chon)
+    {
+        case "1":
+            Console.WriteLine("Vao game...");
+            break;
+        case "2":
+            Console.WriteLine("Ban ngay chia 12 AP: tim dan, sua tuong, nghi.");
+            Console.WriteLine("Ban dem giu tuong va song sot toi sang.");
+            break;
+        case "0":
+            Console.WriteLine("Hen gap lai.");
+            break;
+        default:
+            Console.WriteLine("Khong co lua chon nay.");
+            break;
+    }
+
+    if (chon == "1")
+    {
+        int mau = MauToiDa;
+        int dan = 36;
+        int tuong = TuongToiDa;
+        int bangGac = 2;
+        int[] daHa = new int[soWalker.Length];
+        string vuKhi = "Pistol";
+        Console.WriteLine($"Vu khi: {vuKhi}, moi vien {SatThuong} sat thuong.");
+        for (int dem = 1; dem <= soWalker.Length; dem++)
+        {
+            Console.WriteLine();
+            Console.WriteLine($"--- DEM {dem}/{soWalker.Length} ---");
+            int so = soWalker[dem - 1];
+            int[] mauZ = new int[so];
+            int[] cachZ = new int[so];
+            for (int i = 0; i < so; i++)
+            {
+                mauZ[i] = MauWalker;
+                cachZ[i] = Math.Min(15, 8 + i);
+            }
+
+            int conSong = so;
+            while (conSong > 0 && mau > 0)
+            {
+                Console.WriteLine();
+                char[,] san = new char[3, 16];
+                for (int hang = 0; hang < 3; hang++)
+                {
+                    for (int cot = 0; cot < 16; cot++)
+                    {
+                        san[hang, cot] = '.';
+                    }
+                }
+                for (int i = 0; i < so; i++)
+                {
+                    if (mauZ[i] > 0)
+                    {
+                        san[i % 3, cachZ[i]] = 'W';
+                    }
+                }
+                for (int hang = 0; hang < 3; hang++)
+                {
+                    Console.Write(tuong > 0 ? "#" : " ");
+                    for (int cot = 0; cot < 16; cot++)
+                    {
+                        Console.Write(san[hang, cot]);
+                    }
+                    Console.WriteLine();
+                }
+                Console.WriteLine($"Mau {mau} | Tuong {tuong} | Dan {dan} | Bang gac {bangGac}");
+                Console.Write("1. Ban 3 vien  2. Nham dau  3. Bang bo  4. Dam dao: ");
+                string lenh = Console.ReadLine();
+                int soDon = 0;
+                int tiLe = 100;
+                int satThuong = SatThuong;
+                if (lenh == "1")
+                {
+                    soDon = Math.Min(3, dan);
+                    tiLe = 80;
+                }
+                else if (lenh == "2")
+                {
+                    soDon = Math.Min(1, dan);
+                    tiLe = 40;
+                    satThuong = SatThuong * 3;
+                }
+                else if (lenh == "3" && bangGac > 0)
+                {
+                    bangGac--;
+                    mau = Math.Min(MauToiDa, mau + HoiMau);
+                    Console.WriteLine($"Bang bo xong, mau {mau}.");
+                }
+                else if (lenh == "4")
+                {
+                    soDon = 1;
+                }
+                else
+                {
+                    Console.WriteLine("Ban luong cuong, mat mot luot.");
+                }
+
+                for (int don = 1; don <= soDon; don++)
+                {
+                    int gan = -1;
+                    for (int i = 0; i < so; i++)
+                    {
+                        if (mauZ[i] > 0 && (gan == -1 || cachZ[i] < cachZ[gan]))
+                        {
+                            gan = i;
+                        }
+                    }
+                    if (gan == -1)
+                    {
+                        break;
+                    }
+                    if (lenh == "4" && cachZ[gan] > 0)
+                    {
+                        Console.WriteLine("Chua con nao trong tam dao.");
+                        break;
+                    }
+                    if (lenh != "4")
+                    {
+                        dan--;
+                    }
+                    if (xucXac.Next(1, 101) > tiLe)
+                    {
+                        Console.WriteLine("Truot.");
+                        continue;
+                    }
+                    mauZ[gan] -= satThuong;
+                    if (mauZ[gan] > 0)
+                    {
+                        Console.WriteLine($"Trung con {gan + 1}, con {mauZ[gan]} mau.");
+                    }
+                    else
+                    {
+                        conSong--;
+                        Console.WriteLine($"Con {gan + 1} guc! Con lai {conSong}.");
+                    }
+                }
+
+                int soDap = 0;
+                int soCan = 0;
+                for (int i = 0; i < so; i++)
+                {
+                    if (mauZ[i] <= 0)
+                    {
+                        continue;
+                    }
+                    if (cachZ[i] > 0)
+                    {
+                        cachZ[i] = Math.Max(0, cachZ[i] - 3);
+                    }
+                    else if (tuong > 0)
+                    {
+                        tuong = Math.Max(0, tuong - 5);
+                        soDap++;
+                    }
+                    else if (soCan < 3)
+                    {
+                        mau = Math.Max(0, mau - 10);
+                        soCan++;
+                    }
+                }
+                if (soDap > 0)
+                {
+                    Console.WriteLine($"Ram! {soDap} con dap tuong, tuong con {tuong}.");
+                }
+                if (soCan > 0)
+                {
+                    Console.WriteLine($"{soCan} con cao ban, mau con {mau}.");
+                }
+            }
+
+            daHa[dem - 1] = so - conSong;
+            Console.WriteLine();
+            if (mau == 0)
+            {
+                Console.WriteLine($"{ten} guc nga trong dem {dem}. THUA CUOC.");
+                break;
+            }
+            Console.WriteLine($"{ten} song sot qua dem {dem}!");
+            dan += DanThuong;
+            Console.WriteLine($"Nhat duoc {DanThuong} vien dan, dan: {dan}.");
+            if (dem == soWalker.Length)
+            {
+                Console.WriteLine("Truc thang toi roi. BAN DA THANG!");
+                break;
+            }
+
+            Console.WriteLine();
+            Console.WriteLine($"--- SANG NGAY {dem + 1} ---");
+            Console.WriteLine($"Ban co {ApMoiNgay} diem hanh dong (AP). Mau {mau}, tuong {tuong}.");
+            int apTim;
+            Console.Write($"Danh may AP di tim dan (0-{ApMoiNgay})? ");
+            while (!int.TryParse(Console.ReadLine(), out apTim) || apTim < 0 || apTim > ApMoiNgay)
+            {
+                Console.Write("Nhap lai: ");
+            }
+            dan += apTim * DanMoiAp;
+            int apSua;
+            Console.Write($"Danh may AP sua tuong (0-{ApMoiNgay - apTim})? ");
+            while (!int.TryParse(Console.ReadLine(), out apSua) || apSua < 0 || apSua > ApMoiNgay - apTim)
+            {
+                Console.Write("Nhap lai: ");
+            }
+            tuong = Math.Min(TuongToiDa, tuong + apSua * SuaMoiAp);
+            int apNghi = ApMoiNgay - apTim - apSua;
+            mau = Math.Min(MauToiDa, mau + apNghi * NghiMoiAp);
+            Console.WriteLine($"Dan {dan}, tuong {tuong}, mau {mau}.");
+        }
+
+        Console.WriteLine();
+        int tongHa = 0;
+        for (int i = 0; i < daHa.Length; i++)
+        {
+            Console.WriteLine($"Dem {i + 1}: ha {daHa[i]} con");
+            tongHa += daHa[i];
+        }
+        Console.WriteLine($"Tong cong {tongHa} con.");
+    }
+}

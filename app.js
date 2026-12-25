@@ -463,7 +463,7 @@ function renderToday() {
   $('#ring-num').innerHTML = `${done}<small>/ ${g} bài</small>`;
   $('#goal-title').textContent = day.met ? 'Đã đạt mục tiêu hôm nay' : `Hôm nay cần ${g} bài`;
   const lopHom = KeHoach.buoiUnity(D.lichUnity, vnNow().d);
-  $('#today-banner').innerHTML += KiemTra.nhac(!!lopHom);
+  $('#today-banner').innerHTML += KiemTra.nhac(!!lopHom) + (day.met && !lopHom ? GameChu.nhac() : '');
   if (lopHom) $('#goal-sub').textContent = `Tối nay có lớp Unity buổi ${lopHom.buoi} lúc ${D.lichUnity.gio_bat_dau}: kế hoạch nhẹ, tối đa ${KeHoach.TOI_DA_NGAY_LOP} việc ôn tập, không học bài mới. Nhắc học lúc ${S.settings.reminder}.`;
   else $('#goal-sub').textContent = `${day.src === 'claude' ? 'Claude soạn lúc 23:30 tối qua' : day.src === 'auto' ? 'Tự soạn' : 'Kế hoạch cũ'} theo thống kê: tối đa 1 bài mới, phần lớn luyện chỗ còn vướng, 1 bài tổng hợp. Nhắc học lúc ${S.settings.reminder}.`;
   tickCountdown();
@@ -618,7 +618,7 @@ function renderLearn() {
     return `<a class="item ${lessonDone(lid) ? '' : ''}" href="#lesson-${lid}"><span class="tag">Bài ${i + 1}</span><span><span class="t">${esc(l.title)}</span><br><span class="s">${g.length} bài có hướng dẫn${h.length ? ` · về nhà ${hd}/${h.length}` : ''}${hx.length ? ` · ${hx.length} bài luyện thêm` : ''}${l.video ? ' · có video' : ''}</span></span><span class="chip ${st[1]}">${st[0]}</span></a>`;
   }).join('');
   const keyLine = k ? `<div class="card" style="margin-top:16px"><span class="chip key">Nhiệm vụ bắt buộc</span> <b>${esc(k.id)} · ${esc(k.title)}</b><p class="muted" style="margin:6px 0 0">Tự làm bài này (không mở trợ giúp) để mở Level ${L.n + 1}. ${exDone(k.id) ? (S.ex[k.id].mode === 'independent' ? 'Đã đạt.' : 'Bạn đã làm nhưng có dùng trợ giúp — làm lại khi đến lượt ôn để đạt.') : ''}</p></div>` : '';
-  $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted" style="margin:6px 0 0">${esc(L.goal)}</p></div><div style="min-width:180px"><div class="bar"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></div><span class="muted" style="font-size:13px">${Math.round(levelPct(L.n) * 100)}% hoàn thành</span></div></div>${lock}<div class="list">${rows}</div>${keyLine}${KiemTra.the(L.n)}${linksHTML(L)}`;
+  $('#level-detail').innerHTML = `<div class="lvhead"><div><span class="muted">Level ${L.n}</span><h2>${esc(L.name)}</h2><p class="muted" style="margin:6px 0 0">${esc(L.goal)}</p></div><div style="min-width:180px"><div class="bar"><i style="width:${Math.round(levelPct(L.n) * 100)}%"></i></div><span class="muted" style="font-size:13px">${Math.round(levelPct(L.n) * 100)}% hoàn thành</span></div></div>${lock}<div class="list">${rows}</div>${keyLine}${GameChu.the(L.n)}${KiemTra.the(L.n)}${linksHTML(L)}`;
 }
 
 function linksHTML(L) {
@@ -1536,7 +1536,7 @@ function uGame(go) {
     <div><div class="lvhead"><div><span class="muted">Milestone ${sel.id.slice(1)}</span><h2>${esc(sel.ten)}</h2><p class="muted" style="margin:4px 0 0">${esc(sel.y)}</p></div></div>${sel.viec.map(x => gThe({ ...x, m: sel })).join('')}</div></div>`;
   v.innerHTML = uHead('Game của tôi', `${esc(G.ten)}${G.cap_nhat ? ` · theo GDD cập nhật ${esc(G.cap_nhat)}` : ''} · dự án cá nhân, tách với dự án ${esc(u.L.du_an_cuoi_khoa)} của lớp`)
     + uKpis([[`${all.filter(x => gXong(x.id)).length}/${all.length}`, 'Việc đã xong'], [`${G.moc.filter(m => dem(m) === m.viec.length).length}/${G.moc.length}`, 'Milestone hoàn thành'], [all.filter(x => !gXong(x.id) && x.buoi && gHoc(u, x)).length, 'Việc đã học tới, chưa làm'], S.lt.uedit ? [uPhut(eSec()), 'Giờ làm game trong Unity'] : as.length ? [`${as.filter(x => gXong(x.id)).length}/${as.length}`, 'Asset đã có'] : [u.tot - u.passed, 'Buổi học còn lại']])
-    + `<div class="card ucard" style="margin:20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px"><div style="flex:1 1 320px"><span class="lbl">Bản chơi thử</span><b class="t">Chơi thử Town 1 ngay trên trình duyệt</b><span class="s">Hình khối đơn giản, dùng số liệu trong GDD. Thử súng, zombie và wave, chỉnh số rồi mới làm trong Unity. Cần chuột và bàn phím.</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="choi-thu/index.html">Mở bản chơi thử</a><a class="btn ghost" href="choi-thu/de-xuat.html">Spitter, Boss, survivor</a></div></div>`
+    + `<div class="card ucard" style="margin:20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px"><div style="flex:1 1 320px"><span class="lbl">Bản chơi thử</span><b class="t">Chơi thử Town 1 ngay trên trình duyệt</b><span class="s">Hình khối đơn giản, dùng số liệu trong GDD. Thử súng, zombie và wave, chỉnh số rồi mới làm trong Unity. Cần chuột và bàn phím.</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" href="choi-thu/index.html">Mở bản chơi thử</a><a class="btn ghost" href="choi-thu/de-xuat.html">Chọn Spitter, Boss, survivor</a></div></div>`
     + `<div class="utabs" role="tablist" aria-label="Nội dung game">${tabs.map(([k, t]) => `<button type="button" role="tab" aria-selected="${tab === k}" data-gtab="${k}">${t}</button>`).join('')}</div>${main}`;
   for (const t of v.querySelectorAll('.kb table')) { // dien thoai: bang tu 3 cot tro len xep thanh tung khoi, moi o mang ten cot
     const h = [...t.tHead.rows[0].cells].map(c => c.textContent); if (h.length < 3) continue;
@@ -1656,16 +1656,17 @@ const curHash = () => (location.hash || (khoa() === 'unity' ? '#u-homnay' : '#to
 // Hai khoa hoc co giao dien va menu rieng: <html data-khoa="cs|unity">. May nho khoa dang mo gan nhat.
 const khoa = () => localStorage.getItem('khoa') === 'unity' ? 'unity' : 'cs';
 function setKhoa(k) { try { localStorage.setItem('khoa', k); } catch (e) { /* bo nho bi chan */ } document.documentElement.dataset.khoa = k; document.title = k === 'unity' ? 'Học Unity' : 'Luyện C#'; }
-const VIEWS = ['today', 'learn', 'homework', 'stats', 'errlog', 'nhanh', 'unity', 'ulesson', 'upage', 'settings', 'lesson', 'ex', 'test'];
+const VIEWS = ['today', 'learn', 'homework', 'zombie', 'stats', 'errlog', 'nhanh', 'unity', 'ulesson', 'upage', 'settings', 'lesson', 'ex', 'test'];
 function route() {
   stopTimer();
-  const h = curHash(), kt = h.match(/^test-(\d+)$/), um = h.match(/^unity-(\d+)(?:-([a-z0-9-]+))?$/), gm = h.match(/^(u-game|u-match3)-([a-z0-9-]+)$/), up = gm ? gm[1] : h;
+  const h = curHash(), kt = h.match(/^test-(\d+)$/), zc = h.match(/^zombie-(\d+)$/), um = h.match(/^unity-(\d+)(?:-([a-z0-9-]+))?$/), gm = h.match(/^(u-game|u-match3)-([a-z0-9-]+)$/), up = gm ? gm[1] : h;
   setKhoa(um || h === 'unity' || UPAGES[up] ? 'unity' : h === 'settings' ? khoa() : 'cs');
   let view = 'today';
   if (VIEWS.includes(h)) view = h;
   else if (h.startsWith('lesson-')) view = 'lesson';
   else if (h.startsWith('ex-')) view = 'ex';
   else if (kt) view = 'test';
+  else if (zc) view = 'zombie';
   else if (um) view = 'ulesson';
   else if (UPAGES[up]) view = 'upage';
   for (const v of VIEWS) $('#v-' + v).hidden = v !== view;
@@ -1676,6 +1677,7 @@ function route() {
   if (view === 'today') renderToday();
   if (view === 'learn') renderLearn();
   if (view === 'homework') renderHomework();
+  if (view === 'zombie') GameChu.ve(zc ? +zc[1] : 0);
   if (view === 'stats') renderStats();
   if (view === 'errlog') renderErrLog();
   if (view === 'nhanh') renderNhanh();
@@ -2064,7 +2066,7 @@ async function syncNow(o = {}) {
   try {
     const changed = await run;
     syncKeep();
-    if (changed) { if (!W && !N10 && !KiemTra.dangLam() && !document.activeElement?.closest('#v-lesson textarea, #v-ulesson textarea, #v-upage textarea, #v-upage input')) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
+    if (changed) { if (!W && !N10 && !KiemTra.dangLam() && !document.activeElement?.closest('#v-lesson textarea, #v-ulesson textarea, #v-upage textarea, #v-upage input, #v-zombie textarea')) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
     else if (o.ui) toast('Đã đồng bộ');
     return changed;
   } catch (e) {
@@ -2141,6 +2143,7 @@ async function boot() {
   if (S.learnLevel == null || !LV[S.learnLevel]) S.learnLevel = currentLevel();
   KiemTra.batDau({ S: () => S, D: () => D, EX: () => EX, LV: n => LV[n], LS: l => LS[l], esc, md, inline, codeBlock, expectHTML, toast, today, dstr, addDays, rng, shuffle, exS, ltS, logDone, logWrong, compareOut, hashFor, keyOf, lessonDone, levelUnlocked, levelComplete, route,
     phan: (id, i) => { const p = EX[id]?.parts; return p?.[Math.min(i, p.length - 1)]; }, xongBai: () => { refreshMet(); save(true); renderMeta(); } });
+  GameChu.batDau({ S: () => S, LV: n => LV[n], LS: l => LS[l], $, esc, md, inline, hl, codeBlock, expectHTML, compareOut, toast, copyText, today, ltS, lessonDone, save });
   window.addEventListener('hashchange', route);
   route();
   startTimer();

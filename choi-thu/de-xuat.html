@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spitter, Boss và survivor – Zombie Town Survival</title>
+<title>Chọn Spitter, Boss và survivor – Zombie Town Survival</title>
 <link rel="icon" href="data:,">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--nen:#121724;--the:#1b2233;--vien:#38425a;--chu:#eef1f6;--mo:#aab4c6;--nhan:#f0b04a;--nhan-chu:#1d1503}
 *{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
-main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 130px}
 h1,h2,h3,p,ul{margin:0}h1{font-size:32px;line-height:1.15;text-wrap:balance}h2{font-size:25px;line-height:1.2}h3{font-size:19px;line-height:1.25}
 a{color:var(--nhan)}.mo{color:var(--mo)}p{max-width:75ch}
 section{margin-top:44px;scroll-margin-top:16px;display:grid;gap:14px}
 .ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pa{background:var(--the);border:1px solid var(--vien);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}.pa.da{border-color:var(--nhan);box-shadow:0 0 0 1px var(--nhan)}
+.pa{background:var(--the);border:1px solid var(--vien);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}.pa:has(input:checked){border-color:var(--nhan);box-shadow:0 0 0 1px var(--nhan)}
 .pa ul{padding-left:19px;display:grid;gap:5px;font-size:15px}
 .nen{display:inline-block;background:var(--nhan);color:var(--nhan-chu);font-weight:700;font-size:13px;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;border-top:1px solid var(--vien);padding-top:10px}dt{color:var(--mo)}dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
@@ -22,20 +22,21 @@ dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:1
 .btn,button{font:inherit;font-weight:600;color:inherit;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;min-height:42px;padding:7px 14px;border-radius:8px;border:1px solid var(--vien);background:none}.btn:hover,button:hover{border-color:var(--nhan)}
 .chinh{background:var(--nhan);border-color:var(--nhan);color:var(--nhan-chu)}
 :focus-visible{outline:3px solid var(--nhan);outline-offset:2px}
+label.chon{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer;border-top:1px solid var(--vien);padding-top:10px}input[type=radio]{width:20px;height:20px;accent-color:var(--nhan);margin:0}
 .cuon{overflow-x:auto;border:1px solid var(--vien);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:15px;min-width:620px}caption{text-align:left;padding:10px 12px;color:var(--mo);font-size:14px}th,td{padding:8px 12px;text-align:right;border-top:1px solid var(--vien);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{color:var(--mo);font-weight:600;vertical-align:bottom}tr.r td{font-weight:700}
 .ket{display:grid;gap:12px;padding-left:22px;margin:0}.ket li{max-width:75ch}
-@media(max-width:860px){.ds{grid-template-columns:minmax(0,1fr)}h1{font-size:26px}main{padding-top:20px}}
+#thanh{position:fixed;left:0;right:0;bottom:0;background:#0c0f17f2;border-top:1px solid var(--vien);padding:12px 20px}#thanh>div{max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+@media(max-width:860px){.ds{grid-template-columns:minmax(0,1fr)}h1{font-size:26px}main{padding-top:20px}#thanh{padding:10px 16px;font-size:14px}}
 </style>
 </head>
 <body>
 <main>
   <p><a href="../index.html#u-game">Game của tôi</a> · <a href="index.html">Bản chơi thử</a></p>
-  <h1 style="margin-top:10px">Spitter, Boss và survivor</h1>
-  <p style="margin-top:10px">Ngày 25/12 bạn đã chọn Spitter C, Boss A và survivor B. Cả ba đã có trong run Town 1 của bản chơi thử, số liệu cũng đã ghi ở tab Thiết kế và số liệu của trang Game của tôi. Các phương án còn lại vẫn ở đây để bạn so sánh, muốn đổi thì nhắn Claude.</p>
+  <h1 style="margin-top:10px">Chọn Spitter, Boss và survivor</h1>
+  <p style="margin-top:10px">GDD còn để trống ba phần này. Mỗi phần có ba phương án, bạn chọn một. Mọi con số ở đây là đề xuất, chưa có số nào được ghi vào GDD.</p>
   <p class="mo" style="margin-top:8px">Nút Tự chơi cần chuột và bàn phím. Trên điện thoại bạn bấm Xem máy chơi.</p>
-  <p style="margin-top:14px"><a class="btn chinh" href="index.html">Chơi trọn run Town 1</a></p>
   <div id="noi"></div>
-  <section id="gdd"><h2>Chỗ GDD cần sửa thêm</h2><ol class="ket">
+  <section id="gdd"><h2>Chỗ GDD cần sửa thêm, dù bạn chọn phương án nào</h2><ol class="ket">
     <li><b>Đạn quyết định cả run.</b> Loot đang cho khoảng 60 viên mỗi ngày, cao hơn mức 45–55 trong GDD, mà máy đi một mình vẫn chỉ qua đủ 10 đêm khoảng <span id="mot-minh"></span> số run. Nên chốt lượng đạn trước khi chỉnh máu zombie.</li>
     <li><b>Boss phải nằm ngoài luật chống kẹt.</b> GDD cho zombie bỏ qua wall khi còn 3 con trở xuống. Nếu Boss cũng theo luật đó, nó sẽ đi xuyên wall ở cuối đêm 10. Bản thử đã tắt luật này khi Boss còn sống.</li>
     <li><b>Đêm 8 không có chỗ thay Spitter.</b> GDD ghi thay 3 Walker trong đợt lớn, nhưng đợt lớn của đêm 8 toàn Runner. Bản thử thay ở nhóm 7 Walker lúc giây 27.</li>
@@ -43,25 +44,27 @@ dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:1
     <li><b>Survivor cần súng thứ hai.</b> Bạn bắt đầu với một khẩu pistol, nên survivor đầu tiên phải chờ tới khi loot được shotgun. Bản thử cho két hiếm ở Gun Store và Police Station ra thêm shotgun khi khẩu cũ đã giao cho survivor.</li></ol></section>
   <section><h2>Máy chơi thử thế nào</h2><p>Mỗi ô về một đêm là trung bình của <span id="so-dem"></span> đêm, mỗi ô về cả run là <span id="so-run"></span> run. "Trung bình" bắn bằng 60% tốc độ tối đa, "khá" bằng 75%, đúng như GDD. Tỉ lệ kịp né axit là tôi tự đặt: trung bình né một nửa, khá né 85%.</p><p class="mo">Máy không phải người, nên hãy dùng số để so các phương án với nhau, đừng coi là độ khó thật. Phần cả run chưa tính nguy hiểm khi đi loot.</p></section>
 </main>
+<div id="thanh"><div><span id="chon-gi" role="status"></span><button class="chinh" id="chep">Chép lựa chọn</button></div></div>
 <script type="module">
-import { PA, CHON, soDX } from './de-xuat.js';
+import { PA, soDX } from './de-xuat.js';
 const so = v => String(v).replace('.', ','), $ = s => document.querySelector(s);
 const NOI = {
-  s: { ten: 'Spitter', mo: 'GDD đã có: 50 HP, đi chậm, đứng xa phun axit qua wall, ra từ đêm 7. Cả ba phương án đi 0,8 unit/s và dừng cách wall 8 unit.', vi: 'Bạn đã chọn C. Axit nhắm chỗ bạn đứng, không nhắm survivor, nhưng vũng axit thì ai đứng trong cũng mất máu. Survivor đứng yên ở chốt nên đừng né về phía họ. Khi làm trong Unity, làm trước phần axit rơi trúng người, chạy ổn rồi mới thêm vũng axit.',
+  s: { ten: 'Spitter', nen: 'a', mo: 'GDD đã có: 50 HP, đi chậm, đứng xa phun axit qua wall, ra từ đêm 7. Cả ba phương án đi 0,8 unit/s và dừng cách wall 8 unit.', vi: 'Chọn A cho Town 1. Walker và Tank đã lo phần phá wall, nên Spitter nên làm việc khác: bắt bạn di chuyển. A cũng ít code nhất. Muốn khó hơn thì đổi sang C ở Town 2 bằng cách bật thêm vũng axit.',
     a: ['Nhắm chỗ bạn đang đứng, vòng đỏ hiện trước 1,2 giây. Bước ra là né được.', ['Phạt người đứng yên, người chịu di chuyển gần như không mất máu', 'Không ảnh hưởng tới wall', 'Code: một prefab axit bay vòng cung, chạm đất thì kiểm tra khoảng cách']],
     b: ['Nhắm vào wall, bào mòn từ xa. Bạn phải bắn nó trước hoặc chịu tốn gỗ sửa wall.', ['Không cần né, nhưng wall mất máu nhiều hơn hẳn', 'Khá giống Tank: cũng là một con chuyên phá wall', 'Code: như A, đổi mục tiêu sang wall']],
     c: ['Trúng thì nhẹ, nhưng để lại vũng axit 5 giây. Chỗ đứng an toàn hẹp dần.', ['Mất máu ngang A, nhưng căng hơn vì phải đổi chỗ liên tục', 'Có survivor đứng chốt thì họ dễ dính vũng axit', 'Code: như A, thêm một vùng gây sát thương theo thời gian']],
     hang: P => [['Một phát axit', P['phun.wall'] ? `${P['phun.wall']} HP lên wall` : `${P['phun.dmg']} HP`], ['Phun mỗi', so(P['phun.moi']) + ' giây'], ['Vũng axit', P['vung.t'] ? `${P['vung.dps']} HP/giây, ${P['vung.t']} giây` : 'Không']] },
-  b: { ten: 'Boss Town 1', mo: 'GDD đã có: từ 1500 HP, tốc độ vừa, nhiều pha, thay 3 Tank ở đêm 10. Cả ba phương án có 1500 HP và ra ở giây 124, đúng chỗ Tank cuối.', vi: 'Bạn đã chọn A. Boss này thử đúng việc giữ wall và gần như không tốn thêm đạn. GDD cần một Boss cho mỗi town, nên C hợp với Town 2 và B hợp với Town 3 khi đã có Turret. Hai Boss đó đứng xa tầm dao, nên khi làm phải có cách cho người đã hết đạn. Máy đã gặp một đêm không kết thúc được với Boss C vì lý do này.',
+  b: { ten: 'Boss Town 1', nen: 'a', mo: 'GDD đã có: từ 1500 HP, tốc độ vừa, nhiều pha, thay 3 Tank ở đêm 10. Cả ba phương án có 1500 HP và ra ở giây 124, đúng chỗ Tank cuối.', vi: 'Chọn A cho Town 1. Boss này thử đúng thứ người chơi đã tập suốt 10 đêm là giữ wall, và gần như không tốn thêm đạn. GDD cần một Boss cho mỗi town, nên C hợp với Town 2 và B hợp với Town 3 khi đã có Turret.',
     a: ['Lùi lại, gồng 1,5 giây rồi húc thẳng vào wall. Húc xong thì choáng 4 giây, đây là lúc xả đạn.', ['Base sơ sài thì thua, chuẩn bị đủ 2 wall và trap thì qua', 'Tốn ít đạn nhất trong ba Boss', 'Code: một state machine bốn trạng thái lùi, gồng, húc, choáng']],
     b: ['Đứng xa gào lên gọi thêm Walker, sau đó là Runner. Đàn đông che đạn cho nó.', ['Đêm dài hơn hẳn và tốn nhiều đạn nhất, trong khi đạn đang là thứ thiếu nhất', 'Hợp khi đã có SMG hoặc Turret', 'Code: gọi lại hàm spawn đã có, thêm giới hạn số con']],
     c: ['Ném ba quả axit một lượt từ xa, sau đó tới đập wall mà vẫn ném.', ['Đánh vào máu của bạn nhiều hơn wall', 'Đi chung với Spitter C thì rất căng', 'Code: dùng lại axit của Spitter, nên phải làm Spitter trước']],
     hang: (P, k) => [['Pha 2, pha 3', `còn ${P['B.pha2'] * 100}% và ${P['B.pha3'] * 100}% máu`], ['Đập wall', P['B.wall'] + ' HP/giây'], k === 'a' ? ['Một cú húc', P['huc.wall'] + ' HP lên wall'] : k === 'b' ? ['Gọi thêm', `4–5 con mỗi ${P['goi.moi']} giây`] : ['Một quả axit', P['phun.dmg'] + ' HP']] },
-  v: { ten: 'Survivor', mo: 'GDD đã có: dùng chung súng, đạn và đồ ăn trong kho, đứng ở chốt sau wall, tối đa 2 người ở Town 1. Ban đêm A và B gần như giống nhau, khác ở phần ban ngày.', vi: 'Bạn đã chọn B. Theo đúng GDD thì survivor chỉ làm hết đạn nhanh hơn, có họ cũng không dễ qua 10 đêm hơn đi một mình. Cho họ mang về ít đạn mỗi sáng thì cứu người mới đáng công, và để họ đói cũng thành một mất mát thật.',
+  v: { ten: 'Survivor', nen: 'b', mo: 'GDD đã có: dùng chung súng, đạn và đồ ăn trong kho, đứng ở chốt sau wall, tối đa 2 người ở Town 1. Ban đêm A và B gần như giống nhau, khác ở phần ban ngày.', vi: 'Chọn B. Theo đúng GDD thì survivor chỉ làm hết đạn nhanh hơn, có họ cũng không dễ qua 10 đêm hơn đi một mình. Cho họ mang về ít đạn mỗi sáng thì cứu người mới đáng công, và để họ đói cũng thành một mất mát thật.',
     a: ['Giữ nguyên luật GDD, chỉ điền số còn thiếu. Thiếu ăn thì đêm đó không bắn.', ['Ít việc phải làm nhất', 'Cứu người gần như không có lợi, vì họ bắn cùng một kho đạn', 'Code: đúng phần đã có trong lộ trình Milestone 6']],
     b: ['Ai được ăn đủ thì mỗi sáng mang về 10 viên 9mm. Đói thì yếu đi, đói 2 ngày thì bỏ đi.', ['Tỉ lệ qua 10 đêm tăng rõ nhất', 'Đồ ăn trở nên đáng loot', 'Code: như A, thêm vài dòng ở bước sang ngày mới']],
     c: ['Bắn nhanh hơn nhưng mỏng máu, khó gặp hơn, chết là mất luôn khẩu súng.', ['Vẫn có lợi, nhưng dễ mất người và mất súng', 'Hợp với chế độ khó hơn là lần chơi đầu', 'Code: ngang B']],
     hang: P => [['HP', P['sv.hp']], ['Tốc độ bắn', P['sv.ban'] * 100 + '% của súng'], ['Tỉ lệ gặp', P['sv.gap'] * 100 + '% mỗi chuyến loot'], ['Đạn mang về', P['sv.nhat'] ? P['sv.nhat'] + ' viên mỗi sáng' : 'Không'], ['Thiếu ăn', `không bắn${P['sv.doi.mau'] ? `, mất ${P['sv.doi.mau']} HP` : ''}`], ['Đói 2 ngày', P['sv.doi.di'] ? 'bỏ đi' : 'vẫn ở lại'], ['Ăn đủ', P['sv.hoi'] ? `hồi ${P['sv.hoi']} HP` : 'không hồi máu'], ['Súng khi chết', ['mất luôn', 'sáng sau nhặt lại', 'về kho ngay'][P['sv.sung']]]] } };
+let chon = {}; try { chon = JSON.parse(localStorage.getItem('zts.dexuat')) || {}; } catch (e) { /* bo nho bi chan */ }
 
 const kq = await fetch('ket-qua.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const tim = o => kq.o.find(x => Object.entries(o).every(([k, v]) => x[k] === v)), hai = (o, f) => `${f(tim({ ...o, kieu: 'tb' }))} / ${f(tim({ ...o, kieu: 'kha' }))}`;
@@ -69,15 +72,20 @@ const BANG = {
   s: ['Đêm 8, base có chuẩn bị (2 wall, 3 Spike, pistol và shotgun). Mỗi ô: người chơi trung bình / khá.', 'Không có Spitter', ['Bạn mất máu', 'Wall mất máu', 'Đạn dùng', 'Qua đêm 10 nếu base chỉ có 1 wall và pistol'], pa => { const o = { nhom: 's', pa, n: 8, dk: 'cb' }; return [hai(o, x => x.mau) + ' HP', hai(o, x => x.wall) + ' HP', hai(o, x => x.dan), hai({ nhom: 's', pa, n: 10, dk: 'gdd' }, x => x.song + '%')]; }],
   b: ['Đêm 10, base có chuẩn bị (2 wall, 3 Spike, pistol và shotgun), chưa có Spitter. Mỗi ô: người chơi trung bình / khá.', '3 Tank như hiện nay', ['Bạn mất máu', 'Wall mất máu', 'Đạn dùng', 'Đêm dài', 'Qua đêm nếu base chỉ có 1 wall và pistol'], pa => { const o = { nhom: 'b', pa, dk: 'cb' }; return [hai(o, x => x.mau) + ' HP', hai(o, x => x.wall) + ' HP', hai(o, x => x.dan), hai(o, x => x.giay) + ' giây', hai({ nhom: 'b', pa, dk: 'gdd' }, x => x.song + '%')]; }],
   v: ['Cả run Town 1, chưa có Spitter và Boss. Mỗi ô: người chơi trung bình / khá.', 'Đi một mình', ['Qua đủ 10 đêm', 'Số đêm có người cầm súng gác', 'Survivor chết mỗi run'], pa => { const o = { nhom: 'run', pa }; return [hai(o, x => x.song + '%'), pa ? hai(o, x => x.demSung + '%') : '–', pa ? hai(o, x => so(x.chet)) : '–']; }] };
-$('#noi').innerHTML = Object.entries(NOI).map(([k, n]) => `<section id="${k}"><h2>${n.ten}</h2><p class="mo">${n.mo}</p><p>${n.vi}</p>
-  <div class="ds">${Object.entries(PA[k]).map(([v, p]) => `<article class="pa${CHON[k] === v ? ' da' : ''}"><h3>${v.toUpperCase()}. ${p.ten}${CHON[k] === v ? '<span class="nen">Đã chọn</span>' : ''}</h3><p>${n[v][0]}</p><ul>${n[v][1].map(x => `<li>${x}</li>`).join('')}</ul>
+$('#noi').innerHTML = Object.entries(NOI).map(([k, n]) => `<section id="${k}"><h2>${n.ten}</h2><p class="mo">${n.mo}</p><p><b>Tôi khuyên:</b> ${n.vi}</p>
+  <div class="ds" role="radiogroup" aria-label="Chọn ${n.ten}">${Object.entries(PA[k]).map(([v, p]) => `<article class="pa"><h3>${v.toUpperCase()}. ${p.ten}${n.nen === v ? '<span class="nen">Nên chọn</span>' : ''}</h3><p>${n[v][0]}</p><ul>${n[v][1].map(x => `<li>${x}</li>`).join('')}</ul>
     <dl>${n.hang(soDX({ [k]: v }), v).map(([t, x]) => `<dt>${t}</dt><dd>${x}</dd>`).join('')}</dl>
-    <div class="nut"><a class="btn" href="index.html?dx=${k}-${v}">Tự chơi</a><a class="btn" href="index.html?dx=${k}-${v}&may=1">Xem máy chơi</a></div></article>`).join('')}</div>
-  ${kq ? `<div class="cuon" tabindex="0" role="region" aria-label="Kết quả máy chơi thử ${n.ten}"><table><caption>${BANG[k][0]}</caption><thead><tr><th scope="col">Phương án</th>${BANG[k][2].map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${['', 'a', 'b', 'c'].map(v => `<tr${CHON[k] === v ? ' class="r"' : ''}><td>${v ? `${v.toUpperCase()}. ${PA[k][v].ten}` : BANG[k][1]}</td>${BANG[k][3](v).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="mo">Không tải được kết quả máy chơi thử.</p>'}
-  ${k === 'v' && kq ? `<p>Dùng cả bộ bạn đã chọn (Spitter C, Boss A, survivor B) thì máy qua đủ 10 đêm ${hai({ nhom: 'run', pa: 'cab' }, x => x.song + '%')} số run. Có Spitter và Boss mà không cứu ai thì còn ${hai({ nhom: 'run', pa: 'ca-' }, x => x.song + '%')}.</p>${tim({ nhom: 'no' }) ? `<p>Các số trên tính đêm 10 là đêm giết hết. Theo kịch bản bạn đã duyệt, đủ đồ quest thì đêm 10 giữ base 150 giây cho xe kéo rào rồi lên xe, và thanh kéo dừng ở 90% cho tới khi Boss chết. Máy chơi kiểu này thì rời được thị trấn ${hai({ nhom: 'no', pa: 'cab' }, x => x.song + '%')} số run, coi như đã gom đủ đồ quest.</p>` : ''}` : ''}</section>`).join('');
+    <div class="nut"><a class="btn" href="index.html?dx=${k}-${v}">Tự chơi</a><a class="btn" href="index.html?dx=${k}-${v}&may=1">Xem máy chơi</a></div>
+    <label class="chon"><input type="radio" name="${k}" value="${v}"${chon[k] === v ? ' checked' : ''}>Chọn ${v.toUpperCase()}</label></article>`).join('')}</div>
+  ${kq ? `<div class="cuon" tabindex="0" role="region" aria-label="Kết quả máy chơi thử ${n.ten}"><table><caption>${BANG[k][0]}</caption><thead><tr><th scope="col">Phương án</th>${BANG[k][2].map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${['', 'a', 'b', 'c'].map(v => `<tr${n.nen === v ? ' class="r"' : ''}><td>${v ? `${v.toUpperCase()}. ${PA[k][v].ten}` : BANG[k][1]}</td>${BANG[k][3](v).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="mo">Không tải được kết quả máy chơi thử.</p>'}
+  ${k === 'v' && kq ? `<p>Dùng cả bộ tôi khuyên (Spitter A, Boss A, survivor B) thì máy qua đủ 10 đêm ${hai({ nhom: 'run', pa: 'aab' }, x => x.song + '%')} số run. Có Spitter A và Boss A mà không có survivor thì còn ${hai({ nhom: 'run', pa: 'aa-' }, x => x.song + '%')}.</p>` : ''}</section>`).join('');
 $('#mot-minh').textContent = kq ? hai({ nhom: 'run', pa: '' }, x => x.song + '%').replace(' / ', '–') : 'một phần tư'; $('#so-dem').textContent = kq?.soDem ?? 'nhiều'; $('#so-run').textContent = kq?.soRun ?? 'nhiều';
 
-if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+const chu = () => Object.entries(NOI).map(([k, n]) => `${n.ten}: ${chon[k] ? `${chon[k].toUpperCase()} (${PA[k][chon[k]].ten})` : 'chưa chọn'}`);
+const ve = () => { $('#chon-gi').textContent = Object.entries(NOI).map(([k, n]) => `${n.ten.replace(' Town 1', '')}: ${chon[k] ? chon[k].toUpperCase() : 'chưa chọn'}`).join(' · '); $('#chep').disabled = !Object.keys(chon).length; };
+addEventListener('change', e => { if (e.target.type !== 'radio') return; chon[e.target.name] = e.target.value; try { localStorage.setItem('zts.dexuat', JSON.stringify(chon)); } catch (x) { /* bo nho bi chan */ } ve(); });
+$('#chep').onclick = async () => { const s = 'Tôi chọn cho game zombie:\n' + chu().join('\n'); let ok = true; try { await navigator.clipboard.writeText(s); } catch (e) { const t = document.createElement('textarea'); t.value = s; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); } $('#chep').textContent = ok ? 'Đã chép, dán vào chat với Claude' : 'Trình duyệt chặn việc chép'; setTimeout(() => { $('#chep').textContent = 'Chép lựa chọn'; }, 3000); };
+ve(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 </script>
 </body>
 </html>

@@ -18,6 +18,8 @@ data/unity-lessons.json    bài học Unity (trang #unity-N) — SINH TỰ ĐỘ
 data/nhan-xet.json         nhận xét của Claude cho phần giải thích lại bài (lịch 23:30 ghi bằng tools/giai_thich.mjs)
 kiem-tra.js                bài kiểm tra cuối level (trang #test-N)
 data/kiem-tra.json         câu trắc nghiệm của bài kiểm tra cuối level — SINH TỰ ĐỘNG từ tools/kiem_tra/
+game-chu.js                game zombie bản console, viết dần theo level (trang #zombie, #zombie-N)
+data/game-console.json     16 mảnh của game console — SINH TỰ ĐỘNG từ tools/game_console/
 content/*.txt              nội dung gốc: bài giảng + bài tập (sửa ở đây)
                            them-*.txt: bộ bài luyện thêm thứ hai (206 bài, cờ x)
 tools/build_lessons.py     content/*.txt -> data/lessons.json
@@ -110,8 +112,8 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Bài "Tự làm" và "Bài về nhà" của mọi buổi làm thẳng trong project game ZombieTown, dùng số liệu trong GDD. Bài nào trùng một việc của lộ trình game thì ghi `GAME: <mã việc>` ngay dưới dòng `--- BAI`, đánh dấu một bên thì bên kia đổi theo.
 - Trang `#u-game` (Game của tôi, dự án cá nhân, tách với dự án Match-3 của lớp) đọc `data/game-unity.json`. Sinh lại bằng `python3 tools/build_game.py`; có bản GDD mới thì thêm đường dẫn file .docx (cần pandoc), không thêm thì phần GDD đang có được giữ nguyên. Việc và buổi học tương ứng viết tay ở `tools/game_unity/viec.txt`; đổi tên việc được nhưng không đổi mã, vì tiến độ lưu theo mã ở `S.lt.ugame.done`.
 - Kịch bản game (tab Kịch bản ở `#u-game`, mở thẳng bằng `#u-game-kich-ban`) viết ở `tools/game_unity/kich-ban.md`, mỗi `## ` là một mục. Chỗ nào đã chốt khác với GDD thì ghi một dòng ở `tools/game_unity/sua_gdd.txt`, câu đó hiện ở đầu đúng phần GDD trong tab Thiết kế và số liệu. Sửa xong chạy `python3 tools/build_game.py`.
-- Bản chơi thử game zombie: `choi-thu/` (mở từ `#u-game`), trang riêng, không dùng `app.js` hay kho đồng bộ. `du-lieu.js` là số liệu (mỗi dòng ghi `gdd`, `gd` = tạm đặt, hoặc `chot` = Andrew đã chọn), `mo-phong.js` là luật chơi không đụng trình duyệt, `ve.js` vẽ, `game.js` là giao diện. Từ đêm 10, đủ đồ quest thì người chơi được nổ máy (`noMay`, `buocKeo`): giữ base 150 giây rồi lên xe là thắng; chưa đủ thì đêm nào cũng dùng bảng wave đêm 10. GDD đổi số thì sửa `du-lieu.js`, rồi chạy `node tools/game_unity/can_bang.mjs 20` để máy tự chơi và so với bảng mục tiêu trong GDD.
-- Spitter, Boss, survivor (GDD v6 để trống): Andrew đã chọn một phương án cho mỗi phần, mã ghi ở `CHON` trong `choi-thu/de-xuat.js`, số nằm ở `du-lieu.js` với nguồn `chot`. Luật chơi của ba phần này là lớp `GameDX` (thừa kế `Game`) trong `de-xuat.js`, trang so sánh các phương án là `choi-thu/de-xuat.html`, máy chơi là `choi-thu/may.js`. Ở menu có ô để tắt cả ba, khi đó 10 đêm đúng bảng wave GDD. Đổi số thì chạy lại `node tools/game_unity/de_xuat.mjs 200 200` (khoảng 3 phút) để cập nhật `choi-thu/ket-qua.json`; thêm `--chi=b` để chỉ in thử một nhóm. Mở thẳng một phương án: `choi-thu/index.html?dx=s-a`, thêm `&may=1` để máy chơi.
+- Bản chơi thử game zombie: `choi-thu/` (mở từ `#u-game`), trang riêng, không dùng `app.js` hay kho đồng bộ. `du-lieu.js` là số liệu (mỗi dòng ghi `gdd` hoặc `gd` = tạm đặt), `mo-phong.js` là luật chơi không đụng trình duyệt, `ve.js` vẽ, `game.js` là giao diện. GDD đổi số thì sửa `du-lieu.js`, rồi chạy `node tools/game_unity/can_bang.mjs 20` để máy tự chơi và so với bảng mục tiêu trong GDD.
+- Spitter, Boss, survivor (GDD chưa chốt): các phương án nằm ở `choi-thu/de-xuat.js` (lớp `GameDX` thừa kế `Game`), trang so sánh là `choi-thu/de-xuat.html`, máy chơi là `choi-thu/may.js`. Đây là đề xuất, không phải số GDD. Đổi số thì chạy lại `node tools/game_unity/de_xuat.mjs 200 200` (khoảng 3 phút) để cập nhật `choi-thu/ket-qua.json`; thêm `--chi=b` để chỉ in thử một nhóm. Mở thẳng một phương án: `choi-thu/index.html?dx=s-a`, thêm `&may=1` để máy chơi.
 - Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
 - Đánh dấu bước, ghi chú, chỗ chưa hiểu lưu ở `S.lt.uNN` nên đồng bộ giữa các máy như tiến độ C#. Không tính vào kế hoạch hay thống kê C#.
 
@@ -148,6 +150,15 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Bài code lấy từ kho luyện ngẫu nhiên, ưu tiên bối cảnh chưa gặp. Trang so kết quả chạy dán vào: đúng 20đ, chỉ lệch chữ hoa, dấu câu, khoảng trắng hoặc dấu tiếng Việt 10đ. Trang không tự chạy code.
 - Bài đang làm chỉ nằm ở `localStorage` (`luyen-csharp:kiem-tra`), nên phải làm xong trên cùng một máy và mỗi lần nộp chỉ tốn một lần ghi kho Blob. Kết quả lưu ở `S.tests`.
 - Thêm câu: viết vào `tools/kiem_tra/cau-hoi-*.txt` (định dạng ở đầu `tools/build_kiem_tra.py`), rồi chạy `python3 tools/build_kiem_tra.py`, `python3 tools/verify_kiem_tra.py` (chạy thử từng câu bằng .NET 8) và `node --test tools/test/kiem-tra.test.mjs`.
+
+## Game zombie console (trang `#zombie`)
+
+- 16 mảnh, học xong Level N thì viết mảnh N vào cùng một project Rider `ZombieConsole`. Mỗi mảnh có 4 hoặc 5 bước: yêu cầu, màn hình mẫu, gợi ý mở từng cái, ô so kết quả, lời giải nằm sau một nút. Mỗi mảnh chỉ dùng kiến thức tới level đó; thứ nào chưa dạy thì gợi ý phải giải thích. Không đưa nội dung Unity vào đây.
+- Nguồn ở `tools/game_console/`: `code/NN-K.cs` là **cả chương trình** sau mảnh NN bước K (không ghi chú, chữ trong code không dấu), `huong_dan/NN.md` là bài hướng dẫn, `man_hinh/NN-K.txt` là màn hình mẫu do máy chạy ra, không sửa tay.
+- `huong_dan/NN.md`: đầu file `TEN:`, `PHUT:`, `DUNG:`, `MOTA:` rồi lời mở đầu. Mỗi bước mở bằng `=== BUOC <tên>`, thân là markdown, rồi các dòng `GOIY:` và `IN:` (chữ gõ vào, ngăn bằng ` | `; nhiều dòng `IN:` là thoát ra mở lại; `IN: khong` là bước không có màn hình mẫu). Cuối file `=== THEM` là phần tự chế.
+- Sửa code hoặc `IN:` thì chạy `python3 tools/verify_game_console.py 07` (chạy thật mảnh 7 bằng .NET, `07-2` là một bước, `--het` là chạy lại hết), rồi `python3 tools/build_game_console.py`. Sửa code một bước thì phải sửa cả các bước sau nó, vì file nào cũng là cả chương trình. Game dùng `new Random(7)` nên lần nào chạy cũng ra cùng màn hình.
+- Số liệu lấy theo GDD nếu có; phần chỉ có ở bản chữ (tầm bắn, giá đồ, bảng 10 đêm) là số tự đặt.
+- Tiến độ lưu ở `S.lt.zc<N>.done`, code cất hộ ở `S.lt.zcode` (chỉ giữ bản mới nhất).
 
 ## Bộ hình tạm cho game (tab Asset ở `#u-game`)
 - Hình được vẽ bằng code: `tools/hinh_tam/nhan_vat.py` (người và zombie, một bộ xương chung), `do_vat.py` (mọi thứ còn lại), `ve.py` (lõi vẽ). Không sửa tay file PNG.

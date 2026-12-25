@@ -1,0 +1,193 @@
+#7e2a10a358af1280
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+1. Choi
+2. Huong dan
+0. Thoat
+Chon: [[1]]
+Vao game...
+
+--- DEM 1/5 ---
+4 Walker, 0 Runner dang toi.
+3... 2... 1... Chung toi roi!
+
+#...............W
+#..............W.
+#.............W..
+1.Walker(60) 2.Walker(60) 3.Walker(60) | sap toi: 1
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Kho: dan 24, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[ban]]
+Trung Walker, con 40 mau.
+Truot.
+Trung Walker, con 20 mau.
+
+#............W.W.
+#...........W....
+#..........W.....
+1.Walker(60) 2.Walker(60) 3.Walker(20) 4.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 9/12
+Kho: dan 24, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[ban]]
+Walker guc!
+Trung Walker, con 40 mau.
+Trung Walker, con 20 mau.
+
+#.........W.W....
+#........W.......
+#................
+1.Walker(60) 2.Walker(20) 3.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 6/12
+Kho: dan 24, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[ban]]
+Walker guc!
+Truot.
+Truot.
+
+#......W.W.......
+#................
+#................
+1.Walker(60) 2.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 3/12
+Kho: dan 24, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[dau]]
+Truot.
+
+#...W.W..........
+#................
+#................
+1.Walker(60) 2.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 2/12
+Kho: dan 24, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[ban]]
+Trung Walker, con 40 mau.
+Truot.
+Cach! Bang rong, go nap.
+
+#W.W.............
+#................
+#................
+1.Walker(40) 2.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 0/12
+Kho: dan 24, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[nap]]
+Nap xong: 12/12.
+Ram! 1 con dap tuong, tuong con 195.
+
+#W...............
+#................
+#................
+1.Walker(40) 2.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [#########.] 195
+Pistol 12/12
+Kho: dan 12, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[ban]]
+Trung Walker, con 20 mau.
+Walker guc!
+Truot.
+Ram! 1 con dap tuong, tuong con 190.
+
+#W...............
+#................
+#................
+1.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [#########.] 190
+Pistol 9/12
+Kho: dan 12, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[ban]]
+Trung Walker, con 40 mau.
+Truot.
+Trung Walker, con 20 mau.
+Ram! 1 con dap tuong, tuong con 185.
+
+#W...............
+#................
+#................
+1.Walker(20) | sap toi: 0
+Mau   [##########] 100
+Tuong [#########.] 185
+Pistol 6/12
+Kho: dan 12, shell 0, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[ban]]
+Truot.
+Walker guc!
+
+An song sot qua dem 1!
+Nhat duoc 12 vien dan, dan: 24.
+
+--- SANG NGAY 2 ---
+Radio nhan ma: SVOOFS EBOH UPJ, HJV WJFO EBO
+Giai ma: RUNNER DANG TOI, GIU VIEN DAN
+
+AP 12 | Mau 100 | Tuong 185
+Kho: dan 24, shell 0, bang gac 2, go 4, do an 0
+di <noi> / sua / nghi / an / xong: [[di sung]]
+Tim thay Shotgun!
++24 dan
++4 shell
+
+AP 8 | Mau 100 | Tuong 185
+Kho: dan 48, shell 4, bang gac 2, go 4, do an 0
+di <noi> / sua / nghi / an / xong: [[xong]]
+
+--- DEM 2/5 ---
+5 Walker, 2 Runner dang toi.
+3... 2... 1... Chung toi roi!
+
+#...............W
+#..............R.
+#.............W..
+1.Walker(60) 2.Runner(35) 3.Walker(60) | sap toi: 4
+Mau   [##########] 100
+Tuong [#########.] 185
+Pistol 12/12
+Kho: dan 40, shell 4, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[doi]]
+Doi sang Shotgun.
+Walker guc!
+
+#............W.R.
+#........R....W..
+#................
+1.Walker(60) 2.Runner(35) 3.Runner(35) 4.Walker(60) | sap toi: 2
+Mau   [##########] 100
+Tuong [#########.] 185
+Shotgun 5/6
+Kho: dan 40, shell 4, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: [[ban]]
+Truot.
+
+#........RW...W..
+#..R.......W.....
+#..............W.
+1.Walker(60) 2.Runner(35) 3.Runner(35) 4.Walker(60) 5.Walker(60) 6.Walker(60) | sap toi: 0
+Mau   [##########] 100
+Tuong [#########.] 185
+Shotgun 4/6
+Kho: dan 40, shell 4, bang gac 2, go 4, do an 0
+ban / dau / dao [so], doi, nap, bang: 

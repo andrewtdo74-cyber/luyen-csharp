@@ -1,0 +1,305 @@
+#63c06846937e94ed
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+Menu: choi / tiep / huongdan / nhatky / xephang / thoat
+Chon: [[choi]]
+
+--- DEM 1/5 ---
+4 Walker, 0 Runner, 0 Tank dang toi.
+3... 2... 1... Chung toi roi!
+Walker: Grrr...
+Walker: Grrr...
+Walker: Grrr...
+
+#...............W
+#..............W.
+#.............W..
+1.Walker(60) 2.Walker(60) 3.Walker(60) 
+Tren san: Walker x3 | sap toi: 1, tong 180 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Walker: Grrr...
+
+#............W.W.
+#...........W....
+#..........W.....
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+
+#.........W.W....
+#........W.......
+#.......W........
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+
+#......W.W.......
+#.....W..........
+#....W...........
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+
+#...W.W..........
+#..W.............
+#.W..............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+
+#W.W.............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 3 con dap tuong, tuong con 185.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [#########.] 185
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 165.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [########..] 165
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 145.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [#######...] 145
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 125.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [######....] 125
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 105.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [#####.....] 105
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 85.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [####......] 85
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 65.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [###.......] 65
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 45.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [##........] 45
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 25.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [#.........] 25
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+Ram! 4 con dap tuong, tuong con 5.
+
+#W...............
+#W...............
+#W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [..........] 5
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+!!! TUONG SAP !!! Chung vao toi noi roi.
+Ram! 1 con dap tuong, tuong con 0.
+3 con cao ban, mau con 70.
+
+ W...............
+ W...............
+ W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [#######...] 70
+Tuong [..........] 0
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+!!! Chi con 40 mau. Xem Tui, go: dung <so>.
+3 con cao ban, mau con 40.
+
+ W...............
+ W...............
+ W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [####......] 40
+Tuong [..........] 0
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+3 con cao ban, mau con 10.
+
+ W...............
+ W...............
+ W...............
+1.Walker(60) 2.Walker(60) 3.Walker(60) 4.Walker(60) 
+Tren san: Walker x4 | sap toi: 0, tong 240 mau
+Mau   [#.........] 10
+Tuong [..........] 0
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 24, Shell 0, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> 

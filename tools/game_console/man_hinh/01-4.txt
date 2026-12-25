@@ -1,0 +1,16 @@
+#cb3819c35ca93da6
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
+
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Mau: 100	Dan: 36	Dem: 1
+
+1. Choi
+2. Huong dan
+0. Thoat
