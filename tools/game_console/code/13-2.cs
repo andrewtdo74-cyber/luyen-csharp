@@ -31,7 +31,7 @@ var apDiaDiem = new Dictionary<string, int>
     ["canhsat"] = 5,
     ["benhvien"] = 4
 };
-string[] radio = { "SVOOFS EBOH UPJ, HJV WJFO EBO", "DBOI TBU DPO SBU OIJFV EBO", "DIVOH EBOH LFP UPJ SBU EPOH", "USVD UIBOH EFO TBOH NBJ" };
+string[] radio = { "SVOOFS EBOH UPJ, HJV WJFO EBO", "DBOI TBU DPO SBU OIJFV EBO", "DIVOH EBOH LFP UPJ SBU EPOH", "HJV UIFN NPU EFN OVB UIPJ" };
 
 Random xucXac = new Random(7);
 string chon = "";
@@ -92,7 +92,7 @@ while (chon != "0")
             Console.WriteLine($"Nhat duoc {DanThuong} vien dan, dan: {nguoi.Kho["dan"]}.");
             if (dem == soWalker.Length)
             {
-                Console.WriteLine("Truc thang toi roi. BAN DA THANG!");
+                Console.WriteLine("Troi sang roi. BAN DA THANG!");
                 break;
             }
 

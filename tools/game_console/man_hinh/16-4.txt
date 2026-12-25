@@ -1,4 +1,4 @@
-#c0d2a55d520af4b0
+#2a4e1a85f669683e
 ====================================
         ZOMBIE TOWN SURVIVAL
 ====================================
@@ -15,7 +15,7 @@ Chao An, dem nay se dai day.
 Menu: choi / tiep / huongdan / nhatky / xephang / thoat
 Chon: [[choi]]
 
---- DEM 1/10 ---
+--- DEM 1/5 ---
 4 Walker, 0 Runner, 0 Tank dang toi.
 3... 2... 1... Chung toi roi!
 Walker: Grrr...
@@ -156,41 +156,353 @@ Nhat duoc 12 vien dan, dan: 24.
 
 --- SANG NGAY 2 --- (da luu game)
 Radio nhan ma: SVOOFS EBOH UPJ, HJV WJFO EBO
-Giai ma: RUNNER DANG TOI, GIU VIEN DAN
+Giai ma: RUNNER DANG TO... (het pin)
 Tin don: hom nay BenhVien con nhieu do, luc duoc gap doi.
 
-AP 12 | Mau 100 | Tuong 195/200 | Tim pin o SieuThi
+AP 12 | Mau 100 | Tuong 195 | Tim pin o SieuThi
 Tui: 1.Bang gac 2.Bang gac
 Kho: Dan 28, Shell 0, Go 4, DoAn 0
-di <noi> / sua / giaco / nghi / an / xong: [[di dungcu]]
-+8 Go
+di <noi> / sua / nghi / an / xong: 
+===TAT GAME, SUA save.json, MO LAI===
+====================================
+        ZOMBIE TOWN SURVIVAL
+====================================
 
-AP 9 | Mau 100 | Tuong 195/200 | Tim pin o SieuThi
+  (x_x)     (x_x)     (x_x)
+  /|_|\     /|_|\     /|_|\
+   / \       / \       / \
+
+Radio: "Khoa cua lai. Chung dang toi!"
+
+Ten nguoi song sot: [[An]]
+Chao An, dem nay se dai day.
+
+Menu: choi / tiep / huongdan / nhatky / xephang / thoat
+Chon: [[tiep]]
+Chao mung tro lai, An. Ngay 5, mau 100, tuong 200.
+
+--- SANG NGAY 5 --- (da luu game)
+Radio nhan ma: HJV UIFN NPU EFN OVB UIPJ
+Giai ma: GIU THEM MOT DEM NUA THOI
+Tin don: hom nay DungCu con nhieu do, luc duoc gap doi.
+
+AP 12 | Mau 100 | Tuong 200 | Tim radio o CanhSat
 Tui: 1.Bang gac 2.Bang gac
-Kho: Dan 28, Shell 0, Go 12, DoAn 0
-di <noi> / sua / giaco / nghi / an / xong: [[giaco]]
+Kho: Dan 90, Shell 0, Go 4, DoAn 0
+di <noi> / sua / nghi / an / xong: [[di canhsat]]
+Nhat duoc Bom xang: dot ca bay 40 sat thuong, Tank chi 20
++31 Dan
++6 Shell
+*** NHIEM VU: No may tu dem 5 ***
 
-AP 7 | Mau 100 | Tuong 245/250 | Tim pin o SieuThi
-Tui: 1.Bang gac 2.Bang gac
-Kho: Dan 28, Shell 0, Go 6, DoAn 0
-di <noi> / sua / giaco / nghi / an / xong: [[xong]]
+AP 7 | Mau 100 | Tuong 200 | No may tu dem 5
+Tui: 1.Bang gac 2.Bang gac 3.Bom xang
+Kho: Dan 121, Shell 6, Go 4, DoAn 0
+di <noi> / sua / nghi / an / xong: [[xong]]
 
---- DEM 2/10 ---
-5 Walker, 2 Runner, 0 Tank dang toi.
+An: Dai City, co ai nghe khong?
+Vy: Co. Ai do? Ban o dau?
+An: An day. Dem nao toi cung nghe dai.
+Vy: Toi tuong toi noi mot minh.
+An: Xe du xang roi. Toi toi City.
+Vy: Duoi chan dai dong lam. Toi gan thi dung bam coi.
+Do du ca roi. No may keo rao dem nay (co / khong)? [[co]]
+
+--- DEM 5/5 ---
+8 Walker, 5 Runner, 1 Tank dang toi.
 3... 2... 1... Chung toi roi!
+May de ba lan moi no. Day toi cang ra.
+Tank: RAAAH! Mat dat rung len.
+Walker: Grrr...
+Runner: Kheeec!
+
+#...............T
+#..............W.
+#.............R..
+1.Tank(160) 2.Walker(60) 3.Runner(35) 
+Tren san: Tank x1, Walker x1, Runner x1 | sap toi: 11, tong 255 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Rao   [..........] 0/150 giay
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac 3.Bom xang
+Kho: Dan 109, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Trung Runner, con 15 mau.
+Runner guc!
+Trung Walker, con 40 mau.
 Walker: Grrr...
 Runner: Kheeec!
 Walker: Grrr...
 
-#...............W
-#..............R.
+#...........T...W
+#...........W..R.
 #.............W..
-1.Walker(60) 2.Runner(35) 3.Walker(60) 
-Tren san: Walker x2, Runner x1 | sap toi: 4, tong 155 mau
+1.Tank(160) 2.Walker(40) 3.Walker(60) 4.Runner(35) 5.Walker(60) 
+Tren san: Tank x1, Walker x3, Runner x1 | sap toi: 8, tong 355 mau
 Mau   [##########] 100
-Tuong [#########.] 245
+Tuong [##########] 200
+Rao   [..........] 10/150 giay
+Pistol 9/12
+Tui: 1.Bang gac 2.Bang gac 3.Bom xang
+Kho: Dan 109, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Trung Tank, con 145 mau.
+Truot.
+Truot.
+Runner: Kheeec!
+Walker: Grrr...
+Runner: Kheeec!
+
+#...........TW..R
+#........R.....W.
+#..........W..R..
+1.Tank(145) 2.Walker(40) 3.Walker(60) 4.Runner(35) 5.Walker(60) 6.Runner(35) 7.Walker(60) 8.Runner(35) 
+Tren san: Tank x1, Walker x4, Runner x3 | sap toi: 5, tong 470 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Rao   [#.........] 20/150 giay
+Pistol 6/12
+Tui: 1.Bang gac 2.Bang gac 3.Bom xang
+Kho: Dan 109, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Truot.
+Trung Walker, con 20 mau.
+Truot.
+Walker: Grrr...
+Runner: Kheeec!
+Walker: Grrr...
+
+#.......T.R.....W
+#..R..W.....W..R.
+#.......R.....W..
+1.Tank(145) 2.Walker(20) 3.Walker(60) 4.Runner(35) 5.Walker(60) 6.Runner(35) 7.Walker(60) 8.Runner(35) 9.Walker(60) 10.Runner(35) 11.Walker(60) 
+Tren san: Tank x1, Walker x6, Runner x4 | sap toi: 2, tong 605 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Rao   [##........] 30/150 giay
+Pistol 3/12
+Tui: 1.Bang gac 2.Bang gac 3.Bom xang
+Kho: Dan 109, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Trung Runner, con 15 mau.
+Runner guc!
+Truot.
+Walker: Grrr...
+Walker: Grrr...
+
+#...R..WT....W..W
+#..W.....R.....W.
+#.R..W.....W.....
+1.Tank(145) 2.Walker(20) 3.Walker(60) 4.Walker(60) 5.Runner(35) 6.Walker(60) 7.Runner(35) 8.Walker(60) 9.Runner(35) 10.Walker(60) 11.Walker(60) 12.Walker(60) 
+Tren san: Tank x1, Walker x8, Runner x3 | sap toi: 0, tong 690 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Rao   [##........] 40/150 giay
+Pistol 0/12
+Tui: 1.Bang gac 2.Bang gac 3.Bom xang
+Kho: Dan 109, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+
+#R..W.....W..W...
+#W.R..W.....W....
+#RW.....W........
+1.Tank(145) 2.Walker(20) 3.Walker(60) 4.Walker(60) 5.Runner(35) 6.Walker(60) 7.Runner(35) 8.Walker(60) 9.Runner(35) 10.Walker(60) 11.Walker(60) 12.Walker(60) 
+Tren san: Tank x1, Walker x8, Runner x3 | sap toi: 0, tong 690 mau
+Mau   [##########] 100
+Tuong [##########] 200
+Rao   [###.......] 50/150 giay
+Pistol 12/12
+Tui: 1.Bang gac 2.Bang gac 3.Bom xang
+Kho: Dan 97, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Walker guc!
+Truot.
+Trung Runner, con 15 mau.
+Ram! 2 con dap tuong, tuong con 194.
+Vy: Toi nghe duoc ca tieng may.
+
+#R..T..W..W......
+#R.W.....W.......
+#R...W...........
+1.Tank(145) 2.Walker(60) 3.Walker(60) 4.Runner(15) 5.Walker(60) 6.Runner(35) 7.Walker(60) 8.Runner(35) 9.Walker(60) 10.Walker(60) 11.Walker(60) 
+Tren san: Tank x1, Walker x7, Runner x3 | sap toi: 0, tong 650 mau
+Mau   [##########] 100
+Tuong [#########.] 194
+Rao   [####......] 60/150 giay
+Pistol 9/12
+Tui: 1.Bang gac 2.Bang gac 3.Bom xang
+Kho: Dan 97, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[dung 3]]
+Dung Bom xang.
+Runner guc!
+Runner guc!
+Runner guc!
+Ram! 2 con dap tuong, tuong con 184.
+
+#W..W..W.........
+#W....W..........
+#WW..............
+1.Tank(130) 2.Walker(20) 3.Walker(20) 4.Walker(20) 5.Walker(20) 6.Walker(20) 7.Walker(20) 8.Walker(20) 
+Tren san: Tank x1, Walker x7 | sap toi: 0, tong 270 mau
+Mau   [##########] 100
+Tuong [#########.] 184
+Rao   [####......] 70/150 giay
+Pistol 9/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 97, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Truot.
+Trung Tank, con 115 mau.
+Trung Tank, con 100 mau.
+Ram! 4 con dap tuong, tuong con 149.
+
+#W..W............
+#W.W.............
+#W...............
+1.Tank(100) 2.Walker(20) 3.Walker(20) 4.Walker(20) 5.Walker(20) 6.Walker(20) 7.Walker(20) 8.Walker(20) 
+Tren san: Tank x1, Walker x7 | sap toi: 0, tong 240 mau
+Mau   [##########] 100
+Tuong [#######...] 149
+Rao   [#####.....] 80/150 giay
+Pistol 6/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 97, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Trung Tank, con 85 mau.
+Trung Tank, con 70 mau.
+Trung Tank, con 55 mau.
+Ram! 6 con dap tuong, tuong con 104.
+
+#W...............
+#W...............
+#W...............
+1.Tank(55) 2.Walker(20) 3.Walker(20) 4.Walker(20) 5.Walker(20) 6.Walker(20) 7.Walker(20) 8.Walker(20) 
+Tren san: Tank x1, Walker x7 | sap toi: 0, tong 195 mau
+Mau   [##########] 100
+Tuong [#####.....] 104
+Rao   [######....] 90/150 giay
+Pistol 3/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 97, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Trung Tank, con 40 mau.
+Trung Tank, con 25 mau.
+Truot.
+Ram! 8 con dap tuong, tuong con 49.
+
+#W...............
+#W...............
+#W...............
+1.Tank(25) 2.Walker(20) 3.Walker(20) 4.Walker(20) 5.Walker(20) 6.Walker(20) 7.Walker(20) 8.Walker(20) 
+Tren san: Tank x1, Walker x7 | sap toi: 0, tong 165 mau
+Mau   [##########] 100
+Tuong [##........] 49
+Rao   [######....] 100/150 giay
+Pistol 0/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 97, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[nap]]
+Nap xong: 12/12.
+!!! TUONG SAP !!! Chung vao toi noi roi.
+Ram! 7 con dap tuong, tuong con 0.
+1 con cao ban, mau con 90.
+
+ W...............
+ W...............
+ W...............
+1.Tank(25) 2.Walker(20) 3.Walker(20) 4.Walker(20) 5.Walker(20) 6.Walker(20) 7.Walker(20) 8.Walker(20) 
+Tren san: Tank x1, Walker x7 | sap toi: 0, tong 165 mau
+Mau   [#########.] 90
+Tuong [..........] 0
+Rao   [#######...] 110/150 giay
 Pistol 12/12
 Tui: 1.Bang gac 2.Bang gac
-Kho: Dan 16, Shell 0, Go 6, DoAn 0
+Kho: Dan 85, Shell 6, Go 4, DoAn 0
 ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
-> 
+> [[ban]]
+Trung Tank, con 10 mau.
+Tank guc!
+Walker guc!
+3 con cao ban, mau con 60.
+
+ W...............
+ W...............
+ W...............
+1.Walker(20) 2.Walker(20) 3.Walker(20) 4.Walker(20) 5.Walker(20) 6.Walker(20) 
+Tren san: Walker x6 | sap toi: 0, tong 120 mau
+Mau   [######....] 60
+Tuong [..........] 0
+Rao   [########..] 120/150 giay
+Pistol 9/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 85, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Walker guc!
+Walker guc!
+Walker guc!
+!!! Chi con 40 mau. Xem Tui, go: dung <so>.
+3 con cao ban, mau con 30.
+
+ W...............
+ W...............
+ W...............
+1.Walker(20) 2.Walker(20) 3.Walker(20) 
+Tren san: Walker x3 | sap toi: 0, tong 60 mau
+Mau   [###.......] 30
+Tuong [..........] 0
+Rao   [########..] 130/150 giay
+Pistol 6/12
+Tui: 1.Bang gac 2.Bang gac
+Kho: Dan 85, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[dung 1]]
+Dung Bang gac.
+!!! Chi con 35 mau. Xem Tui, go: dung <so>.
+3 con cao ban, mau con 25.
+
+ W...............
+ W...............
+ W...............
+1.Walker(20) 2.Walker(20) 3.Walker(20) 
+Tren san: Walker x3 | sap toi: 0, tong 60 mau
+Mau   [##........] 25
+Tuong [..........] 0
+Rao   [#########.] 140/150 giay
+Pistol 6/12
+Tui: 1.Bang gac
+Kho: Dan 85, Shell 6, Go 4, DoAn 0
+ban / dau / dao [so], doi, nap, dung <so>, ngam: gan / yeu / khoe
+> [[ban]]
+Walker guc!
+Walker guc!
+Walker guc!
+
+Ket qua: ha 14, mat 75 mau, mat 200 tuong. Suyt chet!
+
+Rao da mo. Xe truon qua, thi tran tat dan sau lung.
+Vy: Ban toi dau roi?
+An: Vua ra khoi thi tran.
+Vy: Vay toi noi tiep nhe. Cho ban do buon ngu.
+BAN DA THOAT KHOI THI TRAN!
+Tong ha 18 con.
+=== BANG XEP HANG ===
+1. An          1180 diem (5 dem, 18 con)
+Da choi 1 van, trung binh 5,0 dem.
+
+Menu: choi / tiep / huongdan / nhatky / xephang / thoat
+Chon: [[thoat]]
+Hen gap lai.

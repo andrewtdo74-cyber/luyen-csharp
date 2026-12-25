@@ -166,7 +166,7 @@ while (chon != "0")
             Console.WriteLine($"Nhat duoc {DanThuong} vien dan, dan: {dan}.");
             if (dem == SoDem)
             {
-                Console.WriteLine("Truc thang toi roi. BAN DA THANG!");
+                Console.WriteLine("Troi sang roi. BAN DA THANG!");
                 break;
             }
 

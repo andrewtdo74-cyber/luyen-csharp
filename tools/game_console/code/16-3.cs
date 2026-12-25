@@ -72,6 +72,18 @@ static async Task HuongDanAsync()
     await GoChuAsync("Ban dem giu tuong va song sot toi sang.");
 }
 
+static async Task GoiVyAsync(string ten)
+{
+    Console.WriteLine();
+    await GoChuAsync($"{ten}: Dai City, co ai nghe khong?");
+    await Task.Delay(NhipDem * 5);
+    await GoChuAsync("Vy: Co. Ai do? Ban o dau?");
+    await GoChuAsync($"{ten}: {ten} day. Dem nao toi cung nghe dai.");
+    await GoChuAsync("Vy: Toi tuong toi noi mot minh.");
+    await GoChuAsync($"{ten}: Xe du xang roi. Toi toi City.");
+    await GoChuAsync("Vy: Duoi chan dai dong lam. Toi gan thi dung bam coi.");
+}
+
 static async Task GoChuAsync(string chu)
 {
     foreach (char c in chu)
@@ -89,28 +101,40 @@ static async Task ChoiGameAsync(NguoiChoi nguoi, CanCu canCu, int tuDem, Random 
     nguoi.NhiemVu.CoTin += tin => Console.WriteLine($"*** NHIEM VU: {tin} ***");
     nguoi.MauYeu += mau => Console.WriteLine($"!!! Chi con {mau} mau. Xem Tui, go: dung <so>.");
 
-    for (int dem = tuDem; dem <= BangDem.SoDem; dem++)
+    for (int dem = tuDem; ; dem++)
     {
+        int o = Math.Min(dem, BangDem.SoDem) - 1;
         if (dem > 1)
         {
             nguoi.ThaoDan();
             LuuGame(nguoi, canCu, dem);
             Console.WriteLine();
             Console.WriteLine($"--- SANG NGAY {dem} --- (da luu game)");
-            Console.WriteLine($"Radio nhan ma: {BangDem.Radio[dem - 2]}");
+            Console.WriteLine($"Radio nhan ma: {BangDem.Radio[o - 1]}");
+            string tin = GiaiMa(BangDem.Radio[o - 1]);
+            if (!nguoi.NhiemVu.CoPin)
+            {
+                tin = tin.Substring(0, tin.Length / 2) + "... (het pin)";
+            }
             Console.Write("Giai ma: ");
-            await GoChuAsync(GiaiMa(BangDem.Radio[dem - 2]));
+            await GoChuAsync(tin);
+
+            bool daCoRadio = nguoi.NhiemVu.CoRadio;
             DiBanNgay(nguoi, canCu, xucXac);
+            if (nguoi.NhiemVu.CoRadio && !daCoRadio)
+            {
+                await GoiVyAsync(nguoi.Ten);
+            }
         }
 
-        int soWalker = BangDem.Walker[dem - 1];
-        int soRunner = BangDem.Runner[dem - 1];
-        int soTank = BangDem.Tank[dem - 1];
+        int soWalker = BangDem.Walker[o];
+        int soRunner = BangDem.Runner[o];
+        int soTank = BangDem.Tank[o];
         int haTruoc = Zombie.TongHa;
         int mauTruoc = nguoi.Mau;
         int tuongTruoc = canCu.Tuong;
         Console.WriteLine();
-        Console.WriteLine($"--- DEM {dem}/{BangDem.SoDem} ---");
+        Console.WriteLine($"--- DEM {dem}/{Math.Max(dem, BangDem.SoDem)} ---");
         Console.WriteLine($"{soWalker} Walker, {soRunner} Runner, {soTank} Tank dang toi.");
         await ChienDemAsync(soWalker, soRunner, soTank, nguoi, canCu, xucXac);
         var kq = new KetQuaDem(dem, Zombie.TongHa - haTruoc, mauTruoc - nguoi.Mau, tuongTruoc - canCu.Tuong);
@@ -126,20 +150,17 @@ static async Task ChoiGameAsync(NguoiChoi nguoi, CanCu canCu, int tuDem, Random 
             return;
         }
         Console.WriteLine($"{nguoi.Ten} song sot qua dem {dem}!");
+        if (dem >= BangDem.SoDem && nguoi.NhiemVu.CoRadio)
+        {
+            await GoChuAsync("Do du ca roi. Ban len xe, di tim dai City. BAN DA THANG!");
+            Console.WriteLine($"Tong ha {Zombie.TongHa} con.");
+            File.Delete(FileLuu);
+            GhiDiem(nguoi.Ten, dem, true);
+            return;
+        }
         nguoi.Kho[VatLieu.Dan] += DanThuong;
         Console.WriteLine($"Nhat duoc {DanThuong} vien dan, dan: {nguoi.Kho[VatLieu.Dan]}.");
     }
-    if (nguoi.NhiemVu.DaGoi)
-    {
-        await GoChuAsync("Truc thang ha canh tren noc nha. BAN DA THOAT KHOI TOWN!");
-    }
-    else
-    {
-        await GoChuAsync("Khong ai biet ban o day. Ban khoac ba lo, di bo sang town ben.");
-    }
-    Console.WriteLine($"Tong ha {Zombie.TongHa} con.");
-    File.Delete(FileLuu);
-    GhiDiem(nguoi.Ten, BangDem.SoDem, nguoi.NhiemVu.DaGoi);
 }
 
 static List<Diem> DocDiem()
@@ -181,7 +202,7 @@ static async Task ChoiTiepAsync(Random xucXac)
     try
     {
         BanLuu? ban = JsonSerializer.Deserialize<BanLuu>(File.ReadAllText(FileLuu));
-        if (ban == null || ban.Dem < 2 || ban.Dem > BangDem.SoDem)
+        if (ban == null || ban.Dem < 2)
         {
             throw new JsonException("Ban luu khong dung.");
         }
@@ -213,7 +234,7 @@ static void LuuGame(NguoiChoi nguoi, CanCu canCu, int dem)
         TuiDo = nguoi.TuiDo.Select(mon => mon.Ten).ToList(),
         CoPin = nguoi.NhiemVu.CoPin,
         SoXang = nguoi.NhiemVu.SoXang,
-        DaGoi = nguoi.NhiemVu.DaGoi
+        CoRadio = nguoi.NhiemVu.CoRadio
     };
     var tuyChon = new JsonSerializerOptions { WriteIndented = true };
     File.WriteAllText(FileLuu, JsonSerializer.Serialize(ban, tuyChon));
@@ -747,7 +768,7 @@ class NguoiChoi
     {
         Mau = ban.Mau;
         Kho = ban.Kho;
-        NhiemVu = new NhiemVu(ban.CoPin, ban.SoXang, ban.DaGoi);
+        NhiemVu = new NhiemVu(ban.CoPin, ban.SoXang, ban.CoRadio);
         TuiDo.Clear();
         foreach (string tenMon in ban.TuiDo)
         {
@@ -911,23 +932,23 @@ class NhiemVu
     public event Action<string>? CoTin;
     public bool CoPin { get; private set; }
     public int SoXang { get; private set; }
-    public bool DaGoi { get; private set; }
+    public bool CoRadio { get; private set; }
 
     public NhiemVu() { }
 
-    public NhiemVu(bool coPin, int soXang, bool daGoi)
+    public NhiemVu(bool coPin, int soXang, bool coRadio)
     {
         CoPin = coPin;
         SoXang = soXang;
-        DaGoi = daGoi;
+        CoRadio = coRadio;
     }
 
     public string MucTieu => this switch
     {
-        { DaGoi: true } => "Cho truc thang",
         { CoPin: false } => "Tim pin o SieuThi",
         { SoXang: < XangCan } => $"Gom xang o TramXang ({SoXang}/{XangCan})",
-        _ => "Goi radio o CanhSat"
+        { CoRadio: false } => "Tim radio o CanhSat",
+        _ => $"Giu nha het dem {BangDem.SoDem}"
     };
 
     public void DenNoi(DiaDiem noi)
@@ -943,7 +964,7 @@ class NhiemVu
         }
         else if (noi == DiaDiem.CanhSat && CoPin && SoXang == XangCan)
         {
-            DaGoi = true;
+            CoRadio = true;
         }
         if (MucTieu != mucTieuCu)
         {
@@ -1012,7 +1033,7 @@ static class BangDem
         "SVOOFS EBOH UPJ, HJV WJFO EBO",
         "DBOI TBU DPO SBU OIJFV EBO",
         "DIVOH EBOH LFP UPJ SBU EPOH",
-        "USVD UIBOH EFO TBOH NBJ"
+        "HJV UIFN NPU EFN OVB UIPJ"
     };
 }
 
@@ -1028,7 +1049,7 @@ class BanLuu
     public List<string> TuiDo { get; set; } = new List<string>();
     public bool CoPin { get; set; }
     public int SoXang { get; set; }
-    public bool DaGoi { get; set; }
+    public bool CoRadio { get; set; }
 }
 
 record Diem(string Ten, int SoDem, int Ha, bool ThoatTown = false)
