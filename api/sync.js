@@ -2,30 +2,17 @@
 // GET  /api/sync            -> { state, etag }  (state = null neu chua co)
 // PUT  /api/sync {state, base} -> { etag }  hoac 409 { conflict, state, etag } neu may khac vua luu
 // Mac dinh dung kho chung sync/default.json; header x-sync-key (tuy chon, ban cu) chon kho rieng theo SHA-256 cua ma.
-import { get, put } from '@vercel/blob';
+import { put } from '@vercel/blob';
 import { createHash } from 'node:crypto';
+import { json, readCurrent, strongEtag } from './_kho.js';
 
 const MAX_BYTES = 2_000_000;
-const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
-  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
-});
 
 function blobPath(req) {
   const key = (req.headers.get('x-sync-key') || '').trim();
   if (!key) return 'sync/default.json'; // kho chung mac dinh (dashboard chi mot nguoi dung)
   if (!/^[A-Za-z0-9-]{12,64}$/.test(key)) return null;
   return 'sync/' + createHash('sha256').update('luyen-csharp:' + key).digest('hex') + '.json';
-}
-
-// ETag doc qua get() la header HTTP; khi CDN nen gzip/br no thanh ETag "yeu" (W/"..."), ma put({ ifMatch }) chi nhan ETag "manh".
-// Truoc day client giu ETag yeu nen moi lan luu deu bi tu choi (kho chung dung yen tu 12/12). Luon dua ve dang manh.
-const strongEtag = e => String(e || '').replace(/^W\//, '') || null;
-
-async function readCurrent(path) {
-  const r = await get(path, { access: 'private', useCache: false, headers: { 'accept-encoding': 'identity' } });
-  if (!r || r.statusCode !== 200) return null;
-  const text = await new Response(r.stream).text();
-  return { etag: strongEtag(r.blob.etag), state: JSON.parse(text).state ?? null };
 }
 
 export async function GET(req) {
