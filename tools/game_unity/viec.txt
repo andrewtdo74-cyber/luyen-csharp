@@ -45,10 +45,10 @@ pool | - | Object pooling cho zombie và đạn | Đêm 10 chạy không giật.
 su-kien-sang | 28 | Khung sự kiện buổi sáng và 10 sự kiện đầu | Từ ngày 2, mỗi sáng hiện một sự kiện có hai nút, thiếu đồ hoặc AP thì nút tự khóa. Làm số 3, 4, 5, 6 và 9 trước.
 keo-rao | - | Đêm 10: nổ máy, kéo rào rồi lên xe | Thanh kéo rào chạy đủ 150 giây thì xe sáng đèn, chạy tới xe bấm E là thắng dù còn zombie.
 == m6 | Survivor đồng đội | Có người cùng phòng thủ
-chot-gac | 12 | Survivor đứng chốt và tự bắn | 2 chốt sau wall, bắn ngang về bên phải, chậm hơn player.
+chot-gac | 12 | Survivor đứng chốt và tự bắn | 2 chốt sau wall, 80 HP, bắn ngang về bên phải bằng 50% tốc độ của súng.
 giao-sung | 27 | Giao vũ khí và dùng đạn của kho chung | Súng đã giao thì player không cầm được, hết đạn thì survivor ngừng bắn.
-giai-cuu | 28 | Gặp và cứu survivor khi đi loot | Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1.
-thuc-an | 29 | Mỗi survivor tốn 1 thức ăn mỗi ngày | Kho tự trừ khi sang ngày mới. Cần chốt trước hậu quả khi thiếu thức ăn.
+giai-cuu | 28 | Gặp và cứu survivor khi đi loot | Mỗi chuyến loot có 20% gặp một người. Giữ E để cứu, thoát kịp giờ thì về base, tối đa 2 người ở Town 1.
+thuc-an | 29 | Mỗi survivor tốn 1 thức ăn mỗi ngày | Kho tự trừ mỗi sáng. Ăn đủ thì hồi 15 HP và mang về 10 viên 9mm; thiếu thì đêm đó không bắn và mất 20 HP; đói 2 ngày thì bỏ đi.
 survivor-ten | 28 | Bốn survivor có tên | Hà, ông Tư, Khải, Diễm có điểm mạnh, điểm yếu và câu thoại riêng, đổi được trong data mà không đụng code.
 su-kien-m6 | 28 | Thêm sự kiện buổi sáng 11 đến 13 | Sự kiện chỉ hiện khi đủ điều kiện, ví dụ số 13 cần 2 survivor và 1 shotgun.
 == m7 | Progression | Có mục tiêu dài hơn một run
@@ -72,7 +72,7 @@ can-bang | - | Chơi thử và chỉnh số liệu | So lượng wall mất mỗ
 dem-dac-biet | - | Đêm sương mù, mất điện và mưa | Mỗi run có 2 đêm đặc biệt, báo từ buổi sáng, tầm nhìn đổi đúng số unit trong kịch bản.
 radio-thay-the | 28 | Câu radio thay thế từ run thứ hai | Đêm 1 đến 3 rút ngẫu nhiên một trong ba câu.
 == m9 | Town 2, 3, Spitter và Boss | Chỉ làm khi Town 1 đã chơi ổn
-spitter | - | Spitter phun axit qua wall | Cần chốt trước tốc độ và sát thương.
-boss | - | Boss đêm cuối mỗi town | Cần chốt trước các pha tấn công.
+spitter | - | Spitter phun axit qua wall | Đi 0,8 unit/s, dừng cách wall 8 unit. Mỗi 4,5 giây phun vào chỗ player đứng: trúng mất 5 HP, để lại vũng axit 5 giây, 8 HP mỗi giây.
+boss | - | Boss đêm cuối mỗi town | Boss Town 1 là Đồ tể, 1500 HP: đập wall; dưới 70% máu thì lùi, gồng, húc wall rồi choáng 4 giây; dưới 25% thì đập liên tục.
 town-2 | - | Town 2: Suburb | 12 đêm, 9 địa điểm, mở SMG, wall kim loại, Fire trap. Đêm cuối giữ base cho 22 người lên xe buýt.
 town-3 | - | Town 3: City | 14 đêm, 11 địa điểm, mở Rifle và Turret. Đêm cuối phát bản tin ở Đài phát thanh, có hai cách kết thúc.
