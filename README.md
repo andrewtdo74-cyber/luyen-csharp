@@ -155,8 +155,9 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 
 - 16 mảnh, học xong Level N thì viết mảnh N vào cùng một project Rider `ZombieConsole`. Mỗi mảnh có 4 hoặc 5 bước: yêu cầu, màn hình mẫu, gợi ý mở từng cái, ô so kết quả, lời giải nằm sau một nút. Mỗi mảnh chỉ dùng kiến thức tới level đó; thứ nào chưa dạy thì gợi ý phải giải thích. Không đưa nội dung Unity vào đây.
 - Nguồn ở `tools/game_console/`: `code/NN-K.cs` là **cả chương trình** sau mảnh NN bước K (không ghi chú, chữ trong code không dấu), `huong_dan/NN.md` là bài hướng dẫn, `man_hinh/NN-K.txt` là màn hình mẫu do máy chạy ra, không sửa tay.
-- `huong_dan/NN.md`: đầu file `TEN:`, `PHUT:`, `DUNG:`, `MOTA:` rồi lời mở đầu. Mỗi bước mở bằng `=== BUOC <tên>`, thân là markdown, rồi các dòng `GOIY:` và `IN:` (chữ gõ vào, ngăn bằng ` | `; nhiều dòng `IN:` là thoát ra mở lại; `IN: khong` là bước không có màn hình mẫu). Cuối file `=== THEM` là phần tự chế.
+- `huong_dan/NN.md`: đầu file `TEN:`, `PHUT:`, `DUNG:`, `MOTA:` rồi lời mở đầu. Mỗi bước mở bằng `=== BUOC <tên>`, thân là markdown, rồi các dòng `GOIY:` và `IN:` (chữ gõ vào, ngăn bằng ` | `; nhiều dòng `IN:` là thoát ra mở lại; `IN: khong` là bước không có màn hình mẫu; `SUA: {json}` giữa hai dòng `IN:` là sửa `save.json` trước khi mở lại, dùng để xem đoạn kết mà không phải chơi hết). Cuối file `=== THEM` là phần tự chế.
 - Sửa code hoặc `IN:` thì chạy `python3 tools/verify_game_console.py 07` (chạy thật mảnh 7 bằng .NET, `07-2` là một bước, `--het` là chạy lại hết), rồi `python3 tools/build_game_console.py`. Sửa code một bước thì phải sửa cả các bước sau nó, vì file nào cũng là cả chương trình. Game dùng `new Random(7)` nên lần nào chạy cũng ra cùng màn hình.
+- Đoạn kết theo kịch bản đã duyệt (tab Kịch bản ở `#u-game`): đủ pin, xăng, radio thì nổ máy kéo rào 150 giây, chưa đủ thì đêm cuối lặp lại. Vy nói với người nghe đài chung, vì người chơi tự đặt tên.
 - Số liệu lấy theo GDD nếu có; phần chỉ có ở bản chữ (tầm bắn, giá đồ, bảng 10 đêm) là số tự đặt.
 - Tiến độ lưu ở `S.lt.zc<N>.done`, code cất hộ ở `S.lt.zcode` (chỉ giữ bản mới nhất).
 

@@ -1,4 +1,4 @@
-#70653bd55cfff518
+#1707c235864692eb
 ====================================
         ZOMBIE TOWN SURVIVAL
 ====================================
@@ -156,7 +156,7 @@ Nhat duoc 12 vien dan, dan: 24.
 
 --- SANG NGAY 2 --- (da luu game)
 Radio nhan ma: SVOOFS EBOH UPJ, HJV WJFO EBO
-Giai ma: RUNNER DANG TOI, GIU VIEN DAN
+Giai ma: RUNNER DANG TO... (het pin)
 Tin don: hom nay BenhVien con nhieu do, luc duoc gap doi.
 
 AP 12 | Mau 100 | Tuong 195 | Tim pin o SieuThi

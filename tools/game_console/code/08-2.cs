@@ -260,7 +260,7 @@ while (chon != "0")
             Console.WriteLine($"Nhat duoc {DanThuong} vien dan, dan: {dan}.");
             if (dem == soWalker.Length)
             {
-                Console.WriteLine("Truc thang toi roi. BAN DA THANG!");
+                Console.WriteLine("Troi sang roi. BAN DA THANG!");
                 break;
             }
 

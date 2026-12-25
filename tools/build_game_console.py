@@ -29,16 +29,18 @@ def doc_huong_dan():
             tua, _, md = p.partition('\n')
             if tua.strip() == 'THEM': x['them'] = md.strip(); continue
             assert tua.startswith('BUOC '), (f.name, tua)
-            goi_y, lan, giu = [], [], []
+            goi_y, lan, giu, sua = [], [], [], None
             for l in md.splitlines():
                 if l.startswith('GOIY: '): goi_y.append(l[6:].strip())
                 elif l.startswith('IN:'):
                     v = l[3:][1:] if l[3:4] == ' ' else l[3:]
                     if v.strip() == 'khong': lan = None
                     else: lan.append(v.split(' | ') if v.strip() else [])
+                elif l.startswith('SUA: '): sua = json.loads(l[5:])
                 else: giu.append(l)
             assert goi_y and lan != [], (f.name, tua, 'thieu GOIY hoac IN')
-            x['buoc'].append({'ten': tua[5:].strip(), 'md': '\n'.join(giu).strip(), 'goi_y': goi_y, 'lan': lan})
+            assert not sua or lan and len(lan) == 2, (f.name, tua, 'SUA can dung hai dong IN')
+            x['buoc'].append({'ten': tua[5:].strip(), 'md': '\n'.join(giu).strip(), 'goi_y': goi_y, 'lan': lan, 'sua': sua})
         ds.append(x)
     return ds
 
@@ -63,11 +65,11 @@ def main():
             if '//' in re.sub(r'"[^"\n]*"', '', code): loi.append(f'{ma}: code mau co ghi chu')
             if re.search(r'[^\x00-\x7f]', code): loi.append(f'{ma}: code mau co dau tieng Viet')
             b['khac'] = khac(truoc, code)
-            lan = b.pop('lan'); b['so'] = lan is not None and len(lan) == 1
+            lan, sua = b.pop('lan'), b.pop('sua'); b['so'] = lan is not None and len(lan) == 1
             if lan is None: b['man'] = ''
             else:
                 f = GOC / 'man_hinh' / f'{ma}.txt'; bam, _, man = f.read_text().partition('\n') if f.exists() else ('', '', '')
-                if bam != '#' + ma_bam((GOC / 'code' / f'{ma}.cs').read_text(), lan): loi.append(f'{ma}: man hinh mau cu, chay lai verify_game_console.py')
+                if bam != '#' + ma_bam((GOC / 'code' / f'{ma}.cs').read_text(), lan, sua): loi.append(f'{ma}: man hinh mau cu, chay lai verify_game_console.py')
                 b['man'] = man.rstrip('\n'); b['go'] = lan
                 # dong moi so voi buoc truoc (ke ca manh truoc), de trang lam mo phan cu; giong = khong doi chu nao
                 x, y = man_cu.splitlines(), b['man'].splitlines()

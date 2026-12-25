@@ -128,7 +128,7 @@ static async Task ChoiGameAsync(NguoiChoi nguoi, CanCu canCu, int tuDem, Random 
         nguoi.Kho[VatLieu.Dan] += DanThuong;
         Console.WriteLine($"Nhat duoc {DanThuong} vien dan, dan: {nguoi.Kho[VatLieu.Dan]}.");
     }
-    Console.WriteLine($"Truc thang toi roi. BAN DA THANG! Tong ha {Zombie.TongHa} con.");
+    Console.WriteLine($"Troi sang roi. BAN DA THANG! Tong ha {Zombie.TongHa} con.");
     File.Delete(FileLuu);
     GhiDiem(nguoi.Ten, BangDem.SoDem);
 }
@@ -945,7 +945,7 @@ static class BangDem
         "SVOOFS EBOH UPJ, HJV WJFO EBO",
         "DBOI TBU DPO SBU OIJFV EBO",
         "DIVOH EBOH LFP UPJ SBU EPOH",
-        "USVD UIBOH EFO TBOH NBJ"
+        "HJV UIFN NPU EFN OVB UIPJ"
     };
 }
 

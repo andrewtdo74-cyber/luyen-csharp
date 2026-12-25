@@ -29,7 +29,7 @@ int[] soWalker = { 4, 6, 9 };
 int[] soRunner = { 0, 3, 6 };
 string[] tenLoai = { "Walker", "Runner" };
 int[] mauLoai = { 60, 35 };
-string[] radio = { "SVOOFS EBOH UPJ, HJV WJFO EBO", "USVD UIBOH EFO TBOH NBJ" };
+string[] radio = { "SVOOFS EBOH UPJ, HJV WJFO EBO", "HJV UIFN NPU EFN OVB UIPJ" };
 
 Random xucXac = new Random(7);
 string chon = "";
@@ -207,7 +207,7 @@ while (chon != "0")
             Console.WriteLine($"Nhat duoc {DanThuong} vien dan, dan: {kho["dan"]}.");
             if (dem == soWalker.Length)
             {
-                Console.WriteLine("Truc thang toi roi. BAN DA THANG!");
+                Console.WriteLine("Troi sang roi. BAN DA THANG!");
                 break;
             }
 
