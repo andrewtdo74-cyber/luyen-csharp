@@ -20,7 +20,7 @@ from tong_hop import SR  # noqa: E402
 GOC = "Assets/_Game/Audio/AmThanhTam"
 OUT = os.path.join(ROOT, "unity", "ZombieTown-AmThanhTam.unitypackage")
 WEB = os.path.join(ROOT, "unity", "am-thanh")
-NHOM = {"Music": "Nhạc nền", "Weapons": "Vũ khí", "Player": "Player", "Zombies": "Zombie", "Building": "Wall và trap", "Loot": "Lúc đi loot", "UI": "Giao diện và báo hiệu"}
+NHOM = {"Music": "Nhạc nền", "Weapons": "Vũ khí", "Player": "Player", "Zombies": "Zombie", "Building": "Wall và trap", "Loot": "Lúc đi loot", "Story": "Xe và radio", "UI": "Giao diện và báo hiệu"}
 CANH = [("canh-ngay", nghe_thu.canh_ngay, 25, "Cảnh ban ngày", "Đi trên phố, vào nhà lục đồ, đánh một Walker bằng dao, còi hoàng hôn"),
         ("canh-dem", nghe_thu.canh_dem, 16, "Cảnh ban đêm", "Bắn Walker và Runner, Tank phá wall, qua đêm")]
 DUOI = "  userData: \n  assetBundleName: \n  assetBundleVariant: \n"

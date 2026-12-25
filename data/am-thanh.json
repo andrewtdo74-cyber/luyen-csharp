@@ -393,6 +393,44 @@
    ]
   },
   {
+   "ten": "Xe và radio",
+   "thu_muc": "Story",
+   "tieng": [
+    {
+     "f": "car_start",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Nổ máy xe",
+     "khi": "đêm 10 trong kịch bản",
+     "giay": 3.4
+    },
+    {
+     "f": "car_engine",
+     "n": 1,
+     "lap": 1,
+     "nhan": "Máy xe chạy",
+     "khi": "lúc xe kéo rào, lặp",
+     "giay": 3.0
+    },
+    {
+     "f": "radio_static",
+     "n": 1,
+     "lap": 1,
+     "nhan": "Radio rè",
+     "khi": "nền cho các câu của Vy, lặp",
+     "giay": 4.0
+    },
+    {
+     "f": "radio_press",
+     "n": 1,
+     "lap": 0,
+     "nhan": "Bấm máy radio",
+     "khi": "",
+     "giay": 0.4
+    }
+   ]
+  },
+  {
    "ten": "Giao diện và báo hiệu",
    "thu_muc": "UI",
    "tieng": [

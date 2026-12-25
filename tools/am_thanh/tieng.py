@@ -337,6 +337,37 @@ def loot_time_up(r, i):
     return y
 
 
+# ---------- Xe va radio: dem 10 va cac cau radio trong kich ban Town 1 ----------
+def may_no(r, T, cao, mieng, khan, hoi, co, run, ep, giu=(), vong=False):
+    """May xe: dung lai ham giong, xung cua day thanh lam tieng no trong xi lanh, khoang mieng lam ong xa."""
+    return manh(giong(T, r, cao, ((0, *mieng, 2300), (T, *mieng, 2300)), khan=khan, hoi=hoi, co=co, run=run, giu=giu, vong=vong), ep)
+
+
+def car_start(r, i):
+    """De may: bo de quay, may bat lua, vot ga roi xuong deu."""
+    de = truc(1.3); nhip = np.sin(2 * np.pi * 5.4 * de)
+    quay = (.55 + .45 * nhip) * (loc(2 * (np.cumsum(181 * (1 + .12 * nhip)) / SR % 1) - 1, ("bp", 1022, .6)) + .52 * on(1.3, r, ("bp", 2044, .7)))
+    no = may_no(r, 2.2, ((0, 50), (.35, 175), (.8, 150), (2.2, 105)), (422, 613), .64, .48, .89, .035, .6, ((0, 0), (.12, .9), (.4, 1), (1.6, .75), (2.2, 0)))
+    return cong(3.4, (cach(r, 1700, .006), 0, .4), (chuan(quay) * duong(1.3, (0, 0), (.05, 1), (1.2, 1), (1.3, 0)), .08, .9), (no, 1.2, 1))
+
+
+def car_engine(r, i):
+    return may_no(r, 3.0, ((0, 105), (3, 105)), (365, 1377), .74, .59, .76, .028, 2.3, vong=True)
+
+
+def radio_static(r, i):
+    """Tieng re cua radio, lap khit: on o dai giua, tieng no lach tach, tieng rit nhe troi len xuong."""
+    T = 4.0; n = mau(T); tach = np.zeros(n); tach[r.integers(0, n, 773)] = r.uniform(-1, 1, 773)
+    x = chuan(on(T, r, ("hp", 370), ("lp", 4230), ("pk", 1390, 1.1, 14.8), vong=True)) + 2.6 * loc(tach, ("bp", 1390, 1), vong=True)
+    rit = 2460 * (1 + .1 * np.sin(2 * np.pi * truc(T) / T)); rit *= round(rit.sum() / SR) * SR / rit.sum()
+    return manh(x + .035 * loc(np.sign(song(np.full(n, 100.0))), ("lp", 900), vong=True) + .1 * song(rit), 2.7)
+
+
+def radio_press(r, i):
+    """Bam may roi tha: mot tieng tach va mot nhip re ngan."""
+    return cong(.42, (cach(r, 1900, .005), 0, .9), (on(.24, r, ("hp", 600), ("lp", 3200)) * duong(.24, (0, 0), (.01, 1), (.2, .8), (.24, 0)), .03, .4), (cach(r, 1500, .005), .29, .7))
+
+
 # ---------- Giao dien va trang thai ----------
 def ui_click(r, i):
     return cong(.09, (go(.08, r, 820, .007, GO, .005), 0, 1), (on(.02, r, ("bp", 2600, 1)) * tat(.02, .002, .0003), 0, .5))
@@ -422,6 +453,10 @@ BANG = [
     ("Loot", "item_pickup", 1, -27, 0, "Nhặt đồ", ""),
     ("Loot", "loot_tick", 1, -31, 0, "Đồng hồ loot", "mỗi giây khi gần hết giờ"),
     ("Loot", "loot_time_up", 1, -21, 0, "Hết giờ loot", ""),
+    ("Story", "car_start", 1, -17, 0, "Nổ máy xe", "đêm 10 trong kịch bản"),
+    ("Story", "car_engine", 1, -24, 1, "Máy xe chạy", "lúc xe kéo rào, lặp"),
+    ("Story", "radio_static", 1, -32, 1, "Radio rè", "nền cho các câu của Vy, lặp"),
+    ("Story", "radio_press", 1, -26, 0, "Bấm máy radio", ""),
     ("UI", "ui_click", 1, -31, 0, "Bấm nút", ""),
     ("UI", "ui_confirm", 1, -28, 0, "Đồng ý", "xác nhận trừ AP"),
     ("UI", "ui_denied", 1, -29, 0, "Không được", "thiếu AP hoặc vật liệu"),
@@ -441,6 +476,7 @@ HAT = {
     "zombie_runner_scream_2": 17, "zombie_runner_attack_1": 19, "zombie_runner_attack_2": 16, "zombie_runner_hurt": 9, "zombie_runner_death": 10,
     "zombie_tank_attack": 11, "zombie_tank_hurt": 16, "zombie_tank_death": 9, "wall_wood_hit_1": 5, "wall_wood_hit_2": 16, "wall_wood_hit_3": 8, "wall_wood_crack": 13,
     "wall_wood_break": 24, "wall_wood_repair": 9, "build_place": 9, "trap_spike_hit": 15, "container_locked": 13,
+    "car_start": 6, "car_engine": 2, "radio_static": 8, "radio_press": 7,
 }
 
 

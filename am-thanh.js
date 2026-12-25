@@ -18,7 +18,7 @@ function html() {
   <details class="xtra at-tung"${mo ? ' open' : ''}><summary>Nghe từng tiếng (${D.nhom.reduce((a, g) => a + g.tieng.length, 0)})</summary><div>${D.nhom.map(g => `<h3>${esc(g.ten)}</h3><div class="at-ds">${g.tieng.map(t => nut(t.f, t.nhan, { ...t, phu: `<code>${esc(t.f)}</code>${t.khi || t.n > 1 ? `<small>${esc([t.n > 1 && `${t.n} bản khác nhau`, t.khi].filter(Boolean).join(', '))}</small>` : ''}` })).join('')}</div>`).join('')}</div></details>`
     : `<p class="muted">${loi ? 'Không tải được danh sách nghe thử. Bạn vẫn tải được gói bên dưới.' : 'Đang tải danh sách nghe thử...'}</p>`;
   return `<div class="md" id="am-thanh-tam" style="margin-bottom:28px"><h2 style="margin-top:0">Bộ âm thanh tạm cho Town 1</h2>
-  <p>Tiếng súng, zombie, wall, trap, lúc đi loot, giao diện, cùng nhạc nền ngày và đêm. Dùng để làm game trước khi có âm thanh thật.</p>
+  <p>Tiếng súng, zombie, wall, trap, lúc đi loot, xe và radio trong kịch bản, giao diện, cùng nhạc nền ngày và đêm. Dùng để làm game trước khi có âm thanh thật.</p>
   ${nghe}
   <p><a class="btn" href="unity/ZombieTown-AmThanhTam.unitypackage" download>Tải bộ âm thanh</a></p>
   <ol><li>Mở project ZombieTown, nhấp đúp vào file vừa tải rồi bấm <b>Import</b>. Âm thanh nằm ở <code>Assets/_Game/Audio/AmThanhTam</code>.</li>
@@ -26,7 +26,7 @@ function html() {
   <li><b>Tiếng súng, zombie, wall</b> phải gọi bằng code đúng lúc chuyện đó xảy ra. Phần này học ở <a href="#unity-16">buổi 16 về Audio</a>.</li></ol>
   <ul><li>File có đuôi <code>_1</code>, <code>_2</code> là các bản khác nhau của cùng một tiếng. Mỗi lần phát chọn ngẫu nhiên một bản để nghe không bị lặp.</li>
   <li>Độ to đã cân sẵn giữa các tiếng: súng to, bước chân nhỏ. Cứ để Volume là 1, chỉ giảm nhạc.</li>
-  <li><code>music_day</code>, <code>music_night</code>, <code>container_search</code> và <code>zombie_sleep</code> lặp liền mạch, dùng với Loop.</li>
+  <li>Nhạc nền và các tiếng ghi "lặp" ở danh sách trên nối liền mạch khi tick Loop.</li>
   <li><code>pistol_reload</code> và <code>shotgun_reload</code> dài đúng thời gian nạp đạn trong GDD.</li>
   <li>Tiếng nào nghe chưa ổn thì nhắn Claude tên tiếng đó. Nhập gói mới là âm thanh trong game tự đổi theo.</li></ul></div>`;
 }
