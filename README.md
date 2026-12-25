@@ -35,13 +35,22 @@ vercel.json                header cache
 
 Tiến độ học lưu trong `localStorage` của trình duyệt và **tự đồng bộ** giữa mọi máy mở trang (không cần tài khoản hay mã). Vẫn có Xuất / Nhập file để sao lưu.
 
+## Trang Hôm nay và menu
+
+- Trang Hôm nay của mỗi khóa chỉ có **một nút đậm**: thẻ "Làm việc này trước" (`theTruoc` trong `app.js`, chọn việc ở `viecTruoc` cho C# và `uTruoc` cho Unity). Thứ tự của C#: bài kiểm tra đang chạy đồng hồ, việc chưa xong đầu tiên trong kế hoạch ngày, rồi mới tới học thêm. Của Unity: nút Vào lớp từ 19:15 tới hết giờ học, còn lại là việc đầu tiên của `uViec` (hôm nay hoặc ngày mai có lớp thì ôn C# và đọc bài trước, không thì làm nốt việc của buổi đã học).
+- Phần mới muốn nhắc ở trang Hôm nay thì thêm một dòng vào danh sách "Khi còn thời gian" bằng hàm `hang(...)`, không thêm khung màu hay nút đậm. Số liệu nằm dưới cùng.
+- Trang C# không nhắc tới khóa Unity. Kế hoạch ngày có thể chứa chữ "lớp Unity" (tin nhắn buổi sáng cần), trang C# đổi thành "lớp" lúc hiện (`boUnity`).
+- Menu có bốn mục chính và nhóm phụ dưới vạch. Trên điện thoại nhóm phụ nằm sau nút "Thêm".
+
 ## Đồng bộ tiến độ
 
 - `api/sync.js` (Vercel Function) lưu tiến độ vào một file JSON riêng tư trên **Vercel Blob** (`sync/default.json`, dùng chung cho mọi máy — dashboard chỉ một người dùng, ai biết URL đều đọc/ghi được). Cần một Blob store **private** nối với project để có biến `BLOB_READ_WRITE_TOKEN`. Máy nào từng dùng "mã đồng bộ" ở bản trước sẽ tự gộp tiến độ của mã đó vào kho chung.
 - Tab Thống kê → Đồng bộ giữa các máy: xem trạng thái, Đồng bộ ngay, hoặc tắt đồng bộ trên một máy.
-- Trình duyệt tự tải bản mới nhất khi mở trang / quay lại tab, và tự lưu lên 15 giây sau lần sửa cuối (hoặc ngay khi rời tab). Mất mạng thì vẫn học bình thường, có mạng lại sẽ tự đồng bộ.
+- Trình duyệt tự tải bản mới nhất khi mở trang / quay lại tab, và tự lưu lên theo nhịp ở mục dưới. Mất mạng thì vẫn học bình thường, có mạng lại sẽ tự đồng bộ.
 - Gộp khi hai máy cùng sửa: mỗi mục (bài tập, bài học, ngày, kiểm tra, cài đặt) mang thời điểm sửa trong `S._mt`; mục sửa sau thắng, nhật ký và level đã mở thì hợp lại, bài đã từng xong không bị bản "chưa làm" đè. "Xóa toàn bộ" và "Nhập file" đặt `S._resetAt` để áp dụng cho mọi máy.
-- Bấm giờ học thật: `S.ex[id].timeSec` (bài tập) và `S.lt[lid].sec` (trang bài học), kèm `dsec` = số giây theo từng ngày. Chỉ đếm khi tab đang hiện và có thao tác trong 5 phút (15 phút nếu đang ở cửa sổ khác như Rider, 3 giờ nếu đang bấm vào video). Thời gian lưu trên máy mỗi 15 giây nhưng chỉ gửi lên kho chung sau mỗi 5 phút học thật (hoặc khi có thao tác khác/rời tab), để không tăng số lần ghi Blob.
+- Bấm giờ học thật: `S.ex[id].timeSec` (bài tập) và `S.lt[lid].sec` (trang bài học), kèm `dsec` = số giây theo từng ngày. Chỉ đếm khi tab đang hiện và có thao tác trong 5 phút (15 phút nếu đang ở cửa sổ khác như Rider, 3 giờ nếu đang bấm vào video). Thời gian lưu trên máy mỗi 15 giây nhưng chỉ gửi lên kho chung theo nhịp thưa.
+- **Nhịp ghi** (mục "Nhip ghi len kho chung" trong `app.js`): gói Blob miễn phí cho 2.000 lượt ghi mỗi tháng, quá thì kho bị khóa 30 ngày. Vừa xong một việc (`save(true)`) thì ghi sau khoảng 20 giây; đang gõ code, ghi chú thì 3 phút một lần (rời tab thì 1 phút); chỉ có đồng hồ học chạy thì 10 phút một lần. Một máy ghi quá 25 rồi 40 lượt trong ngày, hoặc cả tháng quá 1.500 lượt, thì tự thưa ra. Đóng tab thì việc vừa làm luôn được gửi. Đo bằng kho giả: một buổi tối 2 giờ học trên lớp cộng ôn và bài về nhà tốn khoảng 23 lượt.
+- **Đếm lượt**: `sync/default.json` có thêm `luot: { t: tháng, tu: ngày bắt đầu đếm, n: số lượt }`, máy chủ tăng ngay trong lần ghi đó. Trang Cài đặt hiện con số này. Tới 1.850 lượt thì máy chủ ngừng nhận (`TRAN_THANG` trong `api/_kho.js`), tiến độ vẫn nằm trên máy và sang tháng tự lưu lại. Ảnh nhật ký và lượt mở danh sách bản sao lưu không được đếm. File nào sau này ghi vào `sync/default.json` thì phải giữ `luot` bằng `congLuot`.
 - "Đang kẹt": bài tập chưa xong ≥ 30 phút, bài học chưa xong ≥ 3 giờ, hoặc đã quay lại ≥ 3 ngày khác nhau (ngày có ≥ 1 phút). Danh sách ở tab Thống kê.
 - `package.json` chỉ khai báo `@vercel/blob` cho function; trang vẫn không cần build.
 

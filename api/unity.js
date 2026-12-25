@@ -7,7 +7,7 @@
 //   lo:  so thu tu lan gui cua may; lo da nhan roi thi bo qua phan loi, nen mat mang giua chung van gui lai duoc.
 import { put } from '@vercel/blob';
 import { readFileSync } from 'node:fs';
-import { json, readCurrent } from './_kho.js';
+import { LOI_HET_LUOT, TRAN_THANG, congLuot, json, readCurrent } from './_kho.js';
 import { saoLuu } from './_sao_luu.js';
 
 const PATH = 'sync/default.json';
@@ -103,9 +103,11 @@ export async function POST(req) {
       const st = structuredClone(cur.state), ghi = st.lt?.uedit?.ghi; // giu cur.state nguyen ven de sao luu
       if (!gop(st, g)) return json(xem(st)); // khong co gi moi thi khong ton luot ghi
       if (ghi?.d === gioVN(Date.now()).d && ghi.n >= GIOI_HAN.ghiMoiNgay) return json({ error: 'Hôm nay đã ghi quá nhiều lần, mai sẽ tự gửi tiếp' }, 429);
+      const luot = congLuot(cur.luot, 1);
+      if (luot.n > TRAN_THANG) return json({ error: LOI_HET_LUOT }, 429);
       try {
-        await saoLuu(cur, st);
-        await put(PATH, JSON.stringify({ app: 'luyen-csharp', savedAt: new Date().toISOString(), state: st }),
+        luot.n += await saoLuu(cur, st);
+        await put(PATH, JSON.stringify({ app: 'luyen-csharp', savedAt: new Date().toISOString(), luot, state: st }),
           { access: 'private', contentType: 'application/json', addRandomSuffix: false, cacheControlMaxAge: 60, ifMatch: cur.etag });
         return json(xem(st));
       } catch (e) { // trang web vua luu xen vao: doc lai ban moi roi gop lai

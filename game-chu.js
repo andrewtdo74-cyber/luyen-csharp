@@ -101,7 +101,7 @@ function the(n) {
 function nhac() { // chi nhac khi da dat muc tieu ngay va manh ke tiep da du kien thuc
   if (!G) return theTrong(0, 'nhac');
   const t = tiep(); if (!t || conHoc(t.n).length) return '';
-  return `<div class="notice row" style="justify-content:space-between"><span><b>Còn sức? Viết tiếp game zombie.</b> Mảnh ${t.n}: ${C.esc(t.ten)}, khoảng ${t.phut} phút.</span><a class="btn small" href="#zombie-${t.n}">Mở mảnh ${t.n}</a></div>`;
+  return C.hang(`#zombie-${t.n}`, 'Game', 'Viết tiếp game zombie', `Mảnh ${t.n}: ${C.esc(t.ten)} · khoảng ${t.phut} phút`, 'Mở mảnh ' + t.n);
 }
 
 function hoiClaude(m) {

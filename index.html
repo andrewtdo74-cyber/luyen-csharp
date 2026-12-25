@@ -45,13 +45,17 @@ button{cursor:pointer}
 .nav a svg,.nav button svg{flex:none}
 .nav a:hover,.nav button:hover{color:var(--ink);background:var(--plane)}
 .nav a[aria-current=page]{color:var(--accent);background:var(--accent-soft);font-weight:600}
+.nav .nav-mo{display:none}.nav-them{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
 .meta{margin-top:auto;background:var(--plane);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px;font-size:14px;color:var(--muted)}
 .meta b{color:var(--ink);font-weight:600}
 .meta .big{font-size:26px;font-weight:700;color:var(--ink);line-height:1.1}
 .iconbtn{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;display:grid;place-items:center}
 body{padding-left:var(--side)}
 @media(max-width:860px){body{padding-left:0}.side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 16px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;overflow:visible}
-.nav{flex-direction:row;order:3;width:100%;overflow-x:auto}.nav a,.nav button{width:auto;flex:none;white-space:nowrap;padding:8px 10px}
+/* dien thoai: 4 muc chinh luon thay, cac muc con lai nam sau nut Them */
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));order:3;width:100%}.nav>a,.nav .nav-mo{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;min-height:56px;font-size:12px;line-height:1.2;text-align:center}
+.nav .rong{display:none}.nav-them{display:none;grid-column:1/-1;margin-top:4px;padding-top:8px}.nav-mo[aria-expanded=true]+.nav-them{display:grid;grid-template-columns:1fr 1fr}
+.nav-mo[aria-expanded=true]{color:var(--ink);background:var(--plane)}.nav:has(.nav-them [aria-current]) .nav-mo{color:var(--accent);background:var(--accent-soft);font-weight:600}
 .meta{margin:0 0 0 auto;background:none;padding:0;display:flex;gap:12px;align-items:center}.meta .big{font-size:14px}.meta .hide-s{display:none}}
 </style>
 <aside class="side">
@@ -59,13 +63,16 @@ body{padding-left:var(--side)}
   <div class="ksw" role="group" aria-label="Chọn khóa học"><button type="button" data-khoa="cs">C#</button><button type="button" data-khoa="unity">Unity</button></div>
   <nav class="nav" aria-label="Chính">
     <a href="#today" data-nav="today"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Hôm nay</a>
-    <a href="#nhanh" data-nav="nhanh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>10 phút</a>
     <a href="#learn" data-nav="learn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-10M18 15l-4-10M12 7v2M12 12v2"/></svg>Học</a>
     <a href="#homework" data-nav="homework"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg>Bài về nhà</a>
-    <a href="#zombie" data-nav="zombie"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>Game zombie</a>
-    <a href="#stats" data-nav="stats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
-    <a href="#errlog" data-nav="errlog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l5 5M14 13l-5 5"/></svg>Nhật ký lỗi</a>
-    <a href="#settings" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg>Cài đặt</a>
+    <a href="#nhanh" data-nav="nhanh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>10 phút</a>
+    <button type="button" class="nav-mo" data-nav-mo aria-expanded="false" aria-controls="nav-cs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Thêm</button>
+    <div class="nav-them" id="nav-cs">
+      <a href="#zombie" data-nav="zombie"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>Game zombie</a>
+      <a href="#errlog" data-nav="errlog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l5 5M14 13l-5 5"/></svg>Nhật ký lỗi</a>
+      <a href="#stats" data-nav="stats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
+      <a href="#settings" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.74 9.46 L21.41 10.09 L21.41 13.91 L18.74 14.54 L18.56 14.97 L20.00 17.30 L17.30 20.00 L14.97 18.56 L14.54 18.74 L13.91 21.41 L10.09 21.41 L9.46 18.74 L9.03 18.56 L6.70 20.00 L4.00 17.30 L5.44 14.97 L5.26 14.54 L2.59 13.91 L2.59 10.09 L5.26 9.46 L5.44 9.03 L4.00 6.70 L6.70 4.00 L9.03 5.44 L9.46 5.26 L10.09 2.59 L13.91 2.59 L14.54 5.26 L14.97 5.44 L17.30 4.00 L20.00 6.70 L18.56 9.03Z"/><circle cx="12" cy="12" r="3"/></svg>Cài đặt</a>
+    </div>
   </nav>
   <div class="meta">
     <span>Chuỗi ngày học</span><span class="big"><b id="m-streak">0</b> ngày</span>
@@ -79,13 +86,16 @@ body{padding-left:var(--side)}
     <a href="#u-homnay" data-nav="u-homnay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Hôm nay</a>
     <a href="#u-buoi" data-nav="u-buoi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Buổi học</a>
     <a href="#u-baitap" data-nav="u-baitap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM15 5h4v16H5V5h4M9 13l2 2 4-4"/></svg>Bài về nhà</a>
-    <a href="#u-game" data-nav="u-game"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15 11.5v.01M17.5 13.5v.01"/></svg>Game của tôi</a>
-    <a href="#u-match3" data-nav="u-match3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 3l4 4-4 4-4-4z"/><circle cx="17" cy="17" r="3.5"/></svg>Dự án lớp</a>
-    <a href="#u-ghichu" data-nav="u-ghichu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6"/></svg>Ghi chú</a>
-    <a href="#u-loi" data-nav="u-loi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg>Sổ lỗi</a>
-    <a href="#u-thongke" data-nav="u-thongke"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
-    <a href="#unity" data-nav="unity"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lịch lớp</a>
-    <a href="#settings" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Cài đặt</a>
+    <a href="#u-game" data-nav="u-game"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15 11.5v.01M17.5 13.5v.01"/></svg><span>Game<span class="rong"> của tôi</span></span></a>
+    <button type="button" class="nav-mo" data-nav-mo aria-expanded="false" aria-controls="nav-u"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Thêm</button>
+    <div class="nav-them" id="nav-u">
+      <a href="#u-match3" data-nav="u-match3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 3l4 4-4 4-4-4z"/><circle cx="17" cy="17" r="3.5"/></svg>Dự án lớp</a>
+      <a href="#unity" data-nav="unity"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lịch lớp</a>
+      <a href="#u-ghichu" data-nav="u-ghichu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6"/></svg>Ghi chú</a>
+      <a href="#u-loi" data-nav="u-loi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg>Sổ lỗi</a>
+      <a href="#u-thongke" data-nav="u-thongke"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
+      <a href="#settings" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Cài đặt</a>
+    </div>
   </nav>
   <div class="meta">
     <span>Buổi đã qua</span><span class="big"><b id="m-ubuoi">0/36</b></span>
@@ -131,6 +141,7 @@ a.item:hover{border-color:var(--accent)}
 .item.sl{grid-template-columns:minmax(0,1fr) auto}.item .t{font-weight:600}.item .s{font-size:13.5px;color:var(--muted)}
 .tag{font:600 11.5px var(--mono);padding:4px 7px;border-radius:6px;background:var(--plane);min-width:48px;text-align:center}
 .item.done .t{color:var(--muted);text-decoration:line-through}
+@media(max-width:600px){.item:not(.sl):has(>.tag+span+.chip){grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.item:not(.sl)>.tag:has(+span+.chip){justify-self:start}.item:not(.sl)>.tag+span:has(+.chip){grid-column:1/-1;grid-row:2}}
 .rowx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
 .rowx .solbtn{height:auto;min-height:44px;white-space:nowrap}
 details.xtra{margin-top:10px;border:1px dashed var(--line);border-radius:var(--r);padding:0 10px}
@@ -149,7 +160,17 @@ details.xtra>.list{padding-bottom:10px}
 .pagehead h1{font-size:28px;line-height:1.2;margin:0}.pagehead p{margin:4px 0 0;font-size:14px}
 .dash{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
 .dash-main,.dash-side{display:flex;flex-direction:column;gap:20px;min-width:0}
-@media(max-width:1100px){.dash{grid-template-columns:minmax(0,1fr)}#v-today .dash-side,.dash.u-hn .dash-side{order:-1}}
+/* trang Hom nay: viec phai lam o cot chinh, cot phai la tien do, so lieu (dash-cuoi) nam duoi cot chinh. Man hep: viec, tien do, so lieu */
+.dash.hn{grid-template-rows:auto 1fr;row-gap:32px}.dash.hn .dash-side{grid-column:2;grid-row:1/3}.dash-cuoi{display:flex;flex-direction:column;gap:20px;min-width:0}
+.hn .dash-main{gap:28px}.dash.hn h2.h{margin-bottom:12px}.dash.hn .dash-cuoi h2.h{margin-bottom:0}.hn #drills:empty{display:none}.hn #drills .sec{margin-top:0}.hn #drills h2{font-size:18px}
+@media(max-width:1100px){.dash,.dash.hn{grid-template-columns:minmax(0,1fr)}.dash.hn .dash-side{grid-column:auto;grid-row:auto}}
+.truoc{border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:clamp(18px,2.4vw,26px)}
+.truoc .lbl{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--accent)}.truoc .lbl span{font-weight:500;color:var(--muted)}
+.truoc h2{font-size:clamp(21px,2.3vw,27px);line-height:1.25;margin:8px 0 6px}.truoc p{margin:0;color:var(--muted);font-size:15px;max-width:68ch}
+.truoc .row{margin-top:18px}.truoc .btn{min-height:48px;padding:12px 22px;font-size:16px}
+.truoc.xong{border:1px solid var(--line);background:var(--plane)}.truoc.xong .lbl{color:var(--c-teal)}
+@media(max-width:600px){.truoc .btn{flex:1 1 100%;justify-content:center}}
+.loi-nhan{font-size:14px;color:var(--muted);margin:12px 0 0;max-width:72ch}
 .card h2,.dash h2.h{font-size:18px;margin:0}
 .card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .dash-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
@@ -167,11 +188,6 @@ details.xtra>.list{padding-bottom:10px}
 .wkst{display:flex;flex-direction:column;gap:14px}.wkst span{display:block;font-size:12.5px;color:var(--muted)}.wkst b{font-size:18px}
 .gcard{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.gcard h2,.gcard .s{align-self:flex-start;text-align:left}
 .gcard .s{font-size:13px;color:var(--muted)}.gcard svg{width:180px;height:auto;max-width:100%}
-.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--bg)}
-.nx-ic{width:52px;height:52px;border-radius:999px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
-.next .lbl{display:block;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
-.next b{display:block;font-size:17px;margin:2px 0}.next .sub{font-size:13.5px;color:var(--muted)}
-@media(max-width:600px){.next{grid-template-columns:auto minmax(0,1fr)}.next .btn{grid-column:1/-1;justify-content:center}}
 .goal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .ring{width:132px;height:132px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -194,18 +210,11 @@ a.lvi:hover{border-color:var(--accent)}
 </style>
 <section class="view" id="v-today" aria-labelledby="hello">
   <div class="pagehead"><div><h1 id="hello">Chào bạn</h1><p class="muted" id="h-today"></p></div></div>
-  <div id="today-banner"></div>
-  <div id="n10-card"></div>
-  <div class="dash">
+  <div class="dash hn">
     <div class="dash-main">
-      <h2 class="h">Tổng quan</h2>
-      <div class="kpis" id="ov-kpis"></div>
-      <div class="dash-row">
-        <div class="card"><div class="card-h"><h2>Việc đã làm trong tuần</h2><span class="chip">Tuần này</span></div><div class="wkchart" id="wk-chart"></div></div>
-        <div class="card gcard"><h2 id="lv-title">Tiến độ level</h2><span class="s" id="lv-sub"></span><div id="lv-gauge"></div><b id="lv-text"></b><div class="bar" hidden><i id="lv-bar"></i></div></div>
-      </div>
-      <div class="next" id="next-card"></div>
-      <div><h2 class="h" style="margin-bottom:12px">Việc của hôm nay</h2><div id="plan-note"></div><div class="list" id="plan"></div><div id="gt-today"></div><p id="week-report-link" hidden style="margin:10px 0 0;font-size:14px"><a href="#stats">Xem báo cáo tuần ở trang Thống kê →</a></p></div>
+      <div id="lam-truoc"></div>
+      <div><h2 class="h" id="plan-ten">Việc còn lại hôm nay</h2><div class="list" id="plan"></div><div id="plan-note"></div></div>
+      <div><h2 class="h">Khi còn thời gian</h2><div class="list" id="them"></div></div>
       <div id="drills"></div>
     </div>
     <div class="dash-side">
@@ -217,6 +226,15 @@ a.lvi:hover{border-color:var(--accent)}
       </div>
       <div class="card calcard"><div class="card-h" style="justify-content:center"><b id="cal-title"></b></div><div class="week" id="week"></div><p class="muted" style="font-size:13.5px;margin:12px 0 0" id="cal-streak"></p></div>
       <div><h2 class="h" style="margin-bottom:12px">Cấp độ</h2><div class="list" id="lv-list"></div></div>
+    </div>
+    <div class="dash-cuoi">
+      <h2 class="h">Tổng quan</h2>
+      <div class="kpis" id="ov-kpis"></div>
+      <div class="dash-row">
+        <div class="card"><div class="card-h"><h2>Việc đã làm trong tuần</h2><span class="chip">Tuần này</span></div><div class="wkchart" id="wk-chart"></div></div>
+        <div class="card gcard"><h2 id="lv-title">Tiến độ level</h2><span class="s" id="lv-sub"></span><div id="lv-gauge"></div><b id="lv-text"></b><div class="bar" hidden><i id="lv-bar"></i></div></div>
+      </div>
+      <p id="week-report-link" hidden style="margin:0;font-size:14px"><a href="#stats">Xem báo cáo tuần ở trang Thống kê →</a></p>
     </div>
   </div>
 </section>
@@ -302,8 +320,6 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 <!-- HOC 10 PHUT -->
 <style>
 .n10{max-width:680px;margin:0 auto}
-.n10-the{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--accent-soft);padding:12px 14px;margin-bottom:18px}
-.n10-the>span{display:grid;gap:2px}.n10-the .muted{font-size:14px}.n10-the .btn{flex:none}
 .n10-bd{display:grid;gap:12px}.n10-bd .t{font-size:19px}.n10-bd .so{font-size:44px;line-height:1}.n10-bd p{margin:0;font-size:14px}
 .n10-bd ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
 .n10-to{width:100%;justify-content:center;min-height:52px;font-size:17px}
@@ -367,9 +383,6 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 .btn.mo{opacity:.6}.btn.mo:hover{opacity:1}
 .ubanner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:12px 14px 12px 16px;margin-bottom:18px;font-size:15px}
 .ubanner .ub-txt{display:grid;gap:4px}
-.ubanner.gap{border-color:var(--c-orange);border-left-color:var(--c-orange);background:color-mix(in srgb,var(--c-orange) 12%,var(--bg))}
-.ubanner.gap b{color:var(--c-orange)}
-.ubanner.dang{border-color:var(--accent)}
 .ubanner .ub-act{display:flex;align-items:center;gap:6px}
 .ub-x{border:0;background:none;font-size:22px;line-height:1;width:36px;height:36px;border-radius:8px;color:var(--muted)}.ub-x:hover{background:var(--plane);color:var(--ink)}
 .uinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}
@@ -395,7 +408,7 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 
 <!-- BAI HOC UNITY -->
 <style>
-.utbl tr.past td:has(.chip.ok){opacity:.8}.notice a{color:var(--accent)}
+.utbl tr.past td:has(.chip.ok){opacity:.8}.notice a:not(.btn){color:var(--accent)}
 .uhead h1{font-size:clamp(26px,3.2vw,38px);margin:10px 0 6px}.uhead p{margin:0;max-width:70ch}
 .utbl a,.ucard b.t a{color:inherit;text-decoration-color:var(--plane2);text-underline-offset:3px}.utbl a:hover,.ucard b.t a:hover{color:var(--accent)}
 .utabs{display:flex;gap:4px;margin:20px 0 22px;border-bottom:1px solid var(--line);overflow-x:auto}
@@ -503,7 +516,7 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 .lrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .lmini{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin:12px 0 6px}.lmini b{color:var(--ink)}
 .toc{display:flex;flex-direction:column;border-left:2px solid var(--line)}
-.toc button{all:unset;cursor:pointer;font-size:14px;line-height:1.35;color:var(--muted);padding:6px 10px;margin-left:-2px;border-left:2px solid transparent}
+.toc button{all:unset;cursor:pointer;font-size:14px;line-height:1.35;color:var(--muted);padding:8px 10px;margin-left:-2px;border-left:2px solid transparent}
 .toc button:hover{color:var(--ink)}.toc button:focus-visible{outline:2px solid var(--accent)}
 .toc button.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
 .lvl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -659,7 +672,6 @@ textarea.in{min-height:64px;resize:vertical}
 .kt-to b{font-size:52px;line-height:1}.kt-to span{color:var(--muted);font-size:17px}.kt-kl{font-size:20px;color:var(--bad)}.dat .kt-kl{color:var(--ok)}
 .kt-bai .chip{min-width:74px;justify-content:center}.kt-so{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
 .kt-the{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:12px}.kt-the p{margin:4px 0 0}.kt-the .btn{flex:none}
-.kt-nhac{justify-content:space-between}
 @media(max-width:600px){.kt-an{display:none}.kt-top>b{flex-basis:100%;font-size:16px}.kt-diem{grid-template-columns:minmax(0,1fr);gap:10px}.kt-bai{grid-template-columns:auto minmax(0,1fr)}.kt-so{grid-column:2;text-align:left}.kt-so br{display:none}#v-test div.opt{display:block}.kt-d{display:block;margin-top:4px}}
 </style>
 <section class="view" id="v-test" hidden></section>
