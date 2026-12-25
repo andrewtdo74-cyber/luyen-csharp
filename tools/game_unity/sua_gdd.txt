@@ -1,0 +1,5 @@
+# Cho nao da chot khac voi GDD. Moi dong: ma phan trong GDD (tai_lieu.id cua data/game-unity.json) | cau hien o dau phan do
+wave-va-dieu-kien-thang-thua | **Đêm 10 của Town 1:** khi quest đã xong thì nổ máy xe, giữ base 150 giây tới khi xe kéo xong rào, rồi chạy tới xe bấm E là thắng. Không cần giết hết. Bảng các đợt vẫn giữ nguyên.
+wave-va-dieu-kien-thang-thua | **Tới đêm 10 mà quest chưa xong:** chơi tiếp, mỗi đêm lặp lại bảng wave đêm 10 cho tới khi đủ đồ.
+progression-roguelike-questline-nhieu-town | **Địa điểm thứ 11 của City** là Đài phát thanh, nơi Vy đang ở.
+progression-roguelike-questline-nhieu-town | **Thua một run** thì đầu run sau có một ba lô chứa đồ của run đó. Chủ ba lô là một người lạ đến thị trấn trước Minh.
