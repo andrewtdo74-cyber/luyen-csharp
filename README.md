@@ -7,6 +7,7 @@ Dashboard tự học C# cho người mới 100%. Web tĩnh (HTML + JS thuần), 
 ```text
 index.html                 giao diện + CSS
 app.js                     toàn bộ logic (tab, bài học, làm bài, daily, ôn tập, kiểm tra tháng)
+nhat-ky.js, game.html      nhật ký làm game và trang giới thiệu game
 data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
 data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, trang Hôm nay của Unity; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
 data/game-unity.json        lộ trình, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
@@ -90,6 +91,12 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Bản chơi thử game zombie: `choi-thu/` (mở từ `#u-game`), trang riêng, không dùng `app.js` hay kho đồng bộ. `du-lieu.js` là số liệu (mỗi dòng ghi `gdd` hoặc `gd` = tạm đặt), `mo-phong.js` là luật chơi không đụng trình duyệt, `ve.js` vẽ, `game.js` là giao diện. GDD đổi số thì sửa `du-lieu.js`, rồi chạy `node tools/game_unity/can_bang.mjs 20` để máy tự chơi và so với bảng mục tiêu trong GDD.
 - Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
 - Đánh dấu bước, ghi chú, chỗ chưa hiểu lưu ở `S.lt.uNN` nên đồng bộ giữa các máy như tiến độ C#. Không tính vào kế hoạch hay thống kê C#.
+
+## Nhật ký làm game (tab Nhật ký ở `#u-game`, và `game.html`)
+- `nhat-ky.js` vẽ tab và form. Mỗi mục là một khóa `S.lt['nk-<id>'] = {moc, ten, ghi, d, truoc, sau, an}` nên hai máy cùng thêm mục không đè nhau; xóa thì để lại `{xoa: 1}` để máy khác xóa theo.
+- Ảnh được trình duyệt thu về tối đa 1600px, nén còn khoảng 350 KB trở xuống rồi gửi `api/anh.js`, lưu ở `nhat-ky/<mã>` trong kho Blob. Mã là SHA-256 của nội dung nên ảnh trùng không tốn thêm lượt ghi. Mỗi máy gửi tối đa 40 ảnh một ngày. Xóa mục không xóa file ảnh trong kho.
+- `game.html` là trang giới thiệu game, chỉ đọc, lấy dữ liệu từ `api/nhat-ky.js` (chỉ các mục được chọn hiện). Đừng gửi link dashboard cho người khác, vì ai có link đó cũng ghi được vào tiến độ học.
+- Kiểm tra: `npm install && node --test unity/test/nhat-ky-api.test.mjs`.
 
 ## Công cụ trong Unity Editor
 - Mã nguồn ở `unity/LuyenCSharp/Editor`: `SoMay.cs` (sổ trên máy, gom lỗi, đóng gói), `MayChu.cs` (gọi mạng), `TheoDoi.cs` (chạy ngầm trong Editor), `CuaSoDashboard.cs` (cửa sổ). Người dùng tải `unity/LuyenCSharp.unitypackage` ở trang `#u-game`, tab Công cụ Unity.
