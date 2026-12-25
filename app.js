@@ -382,9 +382,9 @@ function md(src) {
       out.push(`<div class="scroll"><table><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
     }
     if (/^\s*[-*] /.test(l) || /^\s*\d+\. /.test(l)) {
-      const ol = /^\s*\d+\. /.test(l); const items = [];
+      const ol = /^\s*\d+\. /.test(l), so = parseInt(l); const items = [];
       while (i < L.length && (ol ? /^\s*\d+\. /.test(L[i]) : /^\s*[-*] /.test(L[i]))) items.push(L[i++].replace(/^\s*(?:[-*]|\d+\.)\s+/, ''));
-      out.push(`<${ol ? 'ol' : 'ul'}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${ol ? 'ol' : 'ul'}>`); continue;
+      out.push(`<${ol ? 'ol' + (so > 1 ? ` start="${so}"` : '') : 'ul'}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${ol ? 'ol' : 'ul'}>`); continue; // danh sach bi ngat giua chung thi danh so tiep
     }
     if (!l.trim()) { i++; continue; }
     const p = []; while (i < L.length && L[i].trim() && !/^(```|:::|#{2,3}\s|\||\s*[-*] |\s*\d+\. )/.test(L[i])) p.push(L[i++]);
