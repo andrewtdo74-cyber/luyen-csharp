@@ -11,6 +11,7 @@ data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa 
 data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, trang Hôm nay của Unity; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
 data/game-unity.json        lộ trình, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
 data/unity-lessons.json    bài học Unity (trang #unity-N) — SINH TỰ ĐỘNG từ tools/bai_giang_unity/
+data/nhan-xet.json         nhận xét của Claude cho phần giải thích lại bài (lịch 23:30 ghi bằng tools/giai_thich.mjs)
 content/*.txt              nội dung gốc: bài giảng + bài tập (sửa ở đây)
                            them-*.txt: bộ bài luyện thêm thứ hai (206 bài, cờ x)
 tools/build_lessons.py     content/*.txt -> data/lessons.json
@@ -92,6 +93,7 @@ python3 tools/verify_solutions.py        # cần .NET SDK 8+
 - Khóa Unity có giao diện riêng (`<html data-khoa="unity">`: cùng bố cục với C#, menu riêng, màu tím), chuyển qua lại với C# bằng nút C# / Unity. Các trang: `#u-homnay`, `#u-buoi`, `#u-baitap`, `#u-ghichu`, `#u-loi`, `#u-thongke`, `#unity` (lịch lớp). Máy nhớ khóa mở gần nhất trong localStorage `khoa`.
 - Bài "Tự làm" và "Bài về nhà" của mọi buổi làm thẳng trong project game ZombieTown, dùng số liệu trong GDD. Bài nào trùng một việc của lộ trình game thì ghi `GAME: <mã việc>` ngay dưới dòng `--- BAI`, đánh dấu một bên thì bên kia đổi theo.
 - Trang `#u-game` (Game của tôi, dự án cá nhân, tách với dự án Match-3 của lớp) đọc `data/game-unity.json`. Sinh lại bằng `python3 tools/build_game.py <GDD.docx>` (cần pandoc). Việc và buổi học tương ứng viết tay ở `tools/game_unity/viec.txt`; đổi tên việc được nhưng không đổi mã, vì tiến độ lưu theo mã ở `S.lt.ugame.done`. Bản GDD mới thì phải truyền lại file .docx, không thì mất phần số liệu.
+- Bản chơi thử game zombie: `choi-thu/` (mở từ `#u-game`), trang riêng, không dùng `app.js` hay kho đồng bộ. `du-lieu.js` là số liệu (mỗi dòng ghi `gdd` hoặc `gd` = tạm đặt), `mo-phong.js` là luật chơi không đụng trình duyệt, `ve.js` vẽ, `game.js` là giao diện. GDD đổi số thì sửa `du-lieu.js`, rồi chạy `node tools/game_unity/can_bang.mjs 20` để máy tự chơi và so với bảng mục tiêu trong GDD.
 - Giờ học Unity lưu ở `S.lt.uNN.tg` (số giây theo ngày), sổ lỗi ở `S.lt.uloi.list`.
 - Đánh dấu bước, ghi chú, chỗ chưa hiểu lưu ở `S.lt.uNN` nên đồng bộ giữa các máy như tiến độ C#. Không tính vào kế hoạch hay thống kê C#.
 

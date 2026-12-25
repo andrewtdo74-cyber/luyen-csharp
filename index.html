@@ -201,7 +201,7 @@ a.lvi:hover{border-color:var(--accent)}
         <div class="card gcard"><h2 id="lv-title">Tiến độ level</h2><span class="s" id="lv-sub"></span><div id="lv-gauge"></div><b id="lv-text"></b><div class="bar" hidden><i id="lv-bar"></i></div></div>
       </div>
       <div class="next" id="next-card"></div>
-      <div><h2 class="h" style="margin-bottom:12px">Việc của hôm nay</h2><div id="plan-note"></div><div class="list" id="plan"></div><p id="week-report-link" hidden style="margin:10px 0 0;font-size:14px"><a href="#stats">Xem báo cáo tuần ở trang Thống kê →</a></p></div>
+      <div><h2 class="h" style="margin-bottom:12px">Việc của hôm nay</h2><div id="plan-note"></div><div class="list" id="plan"></div><div id="gt-today"></div><p id="week-report-link" hidden style="margin:10px 0 0;font-size:14px"><a href="#stats">Xem báo cáo tuần ở trang Thống kê →</a></p></div>
       <div id="drills"></div>
     </div>
     <div class="dash-side">
@@ -286,6 +286,9 @@ td.num{text-align:right;white-space:nowrap}
 <style>
 .erritem{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:8px}
 .erritem details.xtra{margin-top:6px}
+.gt-nx{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-top:16px;background:var(--plane)}
+.gt-nx .md{font-size:15px}.gt-nx .md>:last-child{margin-bottom:0}
+#gt-box{scroll-margin-top:20px}
 h4.errday{margin:14px 0 6px;font-size:14px;color:var(--muted)}
 button.errdaychip{cursor:pointer;border:1px solid var(--line);min-height:32px}
 button.errdaychip.on{border-color:currentColor;font-weight:600}
@@ -396,7 +399,7 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 
 <!-- BAI HOC -->
 <style>
-.reader{width:100%;max-width:780px;margin:0 auto;min-width:0}
+.reader{max-width:780px;margin:0 auto;min-width:0}.lgrid>.reader{width:100%}
 /* trang bai hoc: man hinh rong co cot phai dinh (tien do, muc luc, chuyen bai); hep hon thi can giua */
 .wrap:has(>#v-lesson:not([hidden])){max-width:none}
 .lgrid{display:grid;grid-template-columns:minmax(0,780px);justify-content:center}
