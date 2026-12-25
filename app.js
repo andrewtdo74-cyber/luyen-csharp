@@ -435,6 +435,7 @@ function renderToday() {
   const dw = (new Date().getDay() + 6) % 7; $('#week-report-link') && ($('#week-report-link').hidden = !(dw === 6 || dw === 0));
   $('#plan').innerHTML = day.plan.length ? day.plan.map(it => { const p = planLabel(it), dn = itemDone(it), sk = !dn && (it.t === 'lesson' ? lessonStuck(it.id) : exStuck(it.id)); return `<a class="item ${dn ? 'done' : ''}" href="${p.href}"><span class="tag">${esc(p.tag)}</span><span><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.sub)}</span></span><span class="chip ${dn ? 'ok' : sk ? 'bad' : ''}">${dn ? 'Xong' : sk ? 'Đang kẹt' : 'Chưa làm'}</span></a>`; }).join('')
     : `<p class="muted">Chưa có việc nào mở được.</p>`;
+  gtToday();
   drillSection();
 }
 function tickCountdown() {
@@ -512,8 +513,46 @@ function renderLesson(lid) {
   v.innerHTML = `<div class="lgrid"><div class="reader"><a class="crumb" href="#learn">← Level ${l.level} · ${esc(L.name)}</a><h1 style="font-size:clamp(28px,3.4vw,40px);margin:4px 0 6px">${esc(l.title)}</h1><div class="row" style="gap:8px;margin:0 0 10px">${lessonStuck(lid) ? `<span class="chip bad" title="${esc(stuckWhy(S.lt[lid], lessonSec(lid), STUCK_LESSON))}">Đang kẹt</span>` : ''}<span class="timer ls-timer" id="ls-timer" title="Thời gian học thật trên trang bài này (tự dừng khi chuyển tab hoặc không thao tác)">${fmtT(lessonSec(lid))}</span></div>
   ${videoHTML(l.video)}<div class="md">${md(l.md)}</div>
   ${g.length ? `<div class="gex"><h2 style="font-size:21px;margin-bottom:4px">Bài tập có hướng dẫn</h2><p class="muted" style="margin:0 0 12px">Ở phần này bạn được mở gợi ý, bài giảng và lời giải thoải mái, không bị trừ điểm.</p><div class="list">${g.map(e => exRow(e, open)).join('')}</div></div>` : ''}
-  ${lessonErrBox(lid)}<div style="margin-top:24px">${foot}</div></div>${side}</div>`;
+  ${gtHTML(lid)}${lessonErrBox(lid)}<div style="margin-top:24px">${foot}</div></div>${side}</div>`;
   buildToc(v);
+  gtDaXem(lid);
+}
+/* ---------- Giai thich lai bai bang loi minh ----------
+   S.lt['gt' + ma bai]: nhap (ban dang go), t (ban da gui), at (ms luc gui, cung la ma cua ban do), d (ngay gui), xem (at cua nhan xet da doc).
+   De rieng khoi S.lt[ma bai] vi muc do bi dong ho tinh gio ghi lien tuc: hai may cung mo mot bai thi ban viet co the bi ghi de.
+   Nhan xet cua Claude nam trong data/nhan-xet.json (lich 23:30 ghi, tools/giai_thich.mjs), khop voi ban da gui qua at. */
+let NX = {};
+const GT_IT = 20, GT_MAX = 1200;
+const GT_KET = { dung: ['Hiểu đúng', 'ok'], gan: ['Gần đúng, còn thiếu ý', 'warn'], sai: ['Có chỗ hiểu chưa đúng', 'bad'] };
+const gtO = lid => S.lt['gt' + lid] || {};
+const gtNx = lid => { const o = gtO(lid); return o.at ? (NX[lid] || []).find(x => x.at === o.at) : null; };
+const gtMoi = () => D.lessons.map(l => l.id).filter(lid => gtNx(lid) && gtO(lid).xem !== gtO(lid).at); // co nhan xet chua doc
+const gtGuiDuoc = lid => { const o = gtO(lid), t = (o.nhap ?? '').trim(); return t.length >= GT_IT && t !== o.t; };
+function gtNxHTML(x, cu) {
+  const [ten, mau] = GT_KET[x.ket] || GT_KET.gan;
+  return `<div class="gt-nx"><div class="row" style="gap:8px"><b>${cu ? 'Nhận xét cho bản trước' : 'Claude nhận xét'}</b><span class="chip ${mau}">${ten}</span></div><div class="md">${md(x.md)}${x.hoi ? `<p><b>Thử nghĩ thêm:</b> ${inline(x.hoi)}</p>` : ''}</div></div>`;
+}
+function gtHTML(lid) {
+  if (!lessonDone(lid)) return '';
+  const o = gtO(lid), nx = gtNx(lid), cu = nx ? null : (NX[lid] || []).at(-1);
+  const luc = o.at ? new Date(o.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
+  return `<section class="gex" id="gt-box"><h2 style="font-size:21px;margin-bottom:4px">Giải thích lại bằng lời của bạn</h2>
+  <p class="muted" style="margin:0 0 12px" id="gt-hd">Viết 2–3 câu như đang kể cho một người bạn chưa học C#: bài này dùng để làm gì, dùng khi nào, chỗ nào dễ nhầm. Không cần mở lại bài giảng.</p>
+  <label class="f" for="gt-t" style="margin-top:0">Bạn hiểu bài này thế nào?</label>
+  <textarea class="in" id="gt-t" data-gt="${lid}" maxlength="${GT_MAX}" aria-describedby="gt-hd" style="min-height:120px">${esc(o.nhap ?? o.t ?? '')}</textarea>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn small" data-gt-gui="${lid}" ${gtGuiDuoc(lid) ? '' : 'disabled'}>${o.at ? 'Gửi bản mới' : 'Gửi cho Claude đọc'}</button><span class="muted" style="font-size:13.5px" role="status">${o.at && !nx ? `Đã gửi lúc ${luc}. Claude đọc lúc 23:30, nhận xét sẽ hiện ở đây.` : nx ? 'Muốn viết lại cho rõ hơn thì sửa rồi gửi bản mới.' : 'Claude đọc lúc 23:30 mỗi tối. Không tính điểm.'}</span></div>
+  ${nx ? gtNxHTML(nx) : cu ? gtNxHTML(cu, true) : ''}</section>`;
+}
+function gtDaXem(lid) { const o = S.lt['gt' + lid]; if (o && gtNx(lid) && o.xem !== o.at) { o.xem = o.at; save(); } }
+function gtGui(lid) {
+  if (!gtGuiDuoc(lid)) return;
+  const o = ltS('gt' + lid); o.t = o.nhap.trim(); o.at = Date.now(); o.d = today(); delete o.nhap;
+  save(true); $('#gt-box').outerHTML = gtHTML(lid); toast('Đã gửi, Claude sẽ đọc lúc 23:30');
+}
+function gtToday() { // trang Hom nay: nhan xet moi, va bai vua hoc xong chua giai thich lai
+  const moi = gtMoi(), nhac = D.lessons.filter(l => l.level > 0 && S.lessons[l.id] >= addDays(today(), -3) && !gtO(l.id).at).slice(-1);
+  const dong = (lid, tag, sub, chip) => `<a class="item" href="#lesson-${lid}-gt"><span class="tag">${tag}</span><span><span class="t">${esc(LS[lid].title)}</span><br><span class="s">${sub}</span></span>${chip}</a>`;
+  $('#gt-today').innerHTML = moi.length || nhac.length ? `<div class="list" style="margin-top:12px">${moi.map(lid => { const [ten, mau] = GT_KET[gtNx(lid).ket] || GT_KET.gan; return dong(lid, 'Nhận xét', 'Claude đã đọc phần bạn giải thích lại', `<span class="chip ${mau}">${ten}</span>`); }).join('')}${nhac.map(l => dong(l.id, 'Viết lại', 'Giải thích lại bài vừa học bằng 2–3 câu · không bắt buộc', '<span class="chip">Chưa viết</span>')).join('')}</div>` : '';
 }
 // Muc luc cot phai: lay cac heading h2 cua bai, bam de cuon toi, to dam muc dang doc
 let tocObs = null;
@@ -1468,7 +1507,7 @@ function route() {
   if (view === 'ulesson') { uCur = uId(+um[1]); renderULesson(+um[1], um[2]); }
   if (view === 'upage') UPAGES[up](gm?.[1]);
   if (view === 'settings') { $('#settings-form').innerHTML = settingsHTML(); renderSync(); }
-  if (view === 'lesson') { curLesson = h.slice(7); renderLesson(curLesson); }
+  if (view === 'lesson') { const gt = h.endsWith('-gt'); curLesson = h.slice(7, gt ? -3 : undefined); renderLesson(curLesson); if (gt) { history.replaceState(null, '', '#lesson-' + curLesson); requestAnimationFrame(() => $('#gt-box')?.scrollIntoView({ block: 'start' })); } }
   if (view === 'ex') openEx(idFromHash(h));
   if (view === 'test') renderTest();
   renderMeta();
@@ -1560,6 +1599,7 @@ document.addEventListener('click', async ev => {
   if (d.eld) { const base = EL.d === 'all' || !EL.d ? today() : EL.d, n = addDays(base, Number(d.eld)); EL.d = n > today() ? today() : n; return renderErrLog(); }
   if (d.eldSet) { EL.d = d.eldSet; return renderErrLog(); }
   if (d.hwf) { S.hwFilter = d.hwf; save(); return renderHomework(); }
+  if (d.gtGui) return gtGui(d.gtGui);
   if (d.finishLesson) return finishLesson(d.finishLesson);
   if (d.theory) { const l = LS[d.theory]; return modal(l.title, `<div class="md">${md(l.md)}</div>`); }
   if (b.id === 'modal-close' || b.id === 'modal-close2') return closeModal();
@@ -1644,6 +1684,7 @@ document.addEventListener('input', ev => {
   if (W && t.dataset.note) { const st = exS(W.id); (st.note ||= {})[t.dataset.note] = t.value; save(); }
   if (t.dataset.tcode) { const a = testStatus().attempt; a.codeText[t.dataset.tcode] = t.value; save(); }
   if (t.dataset.unote) { ltS(uId(UL.n))[t.dataset.unote] = t.value; syncTrack(); persist(); } // luu ngay tren may; len kho chung khi roi o (su kien change)
+  if (t.dataset.gt) { ltS('gt' + t.dataset.gt).nhap = t.value; $('[data-gt-gui]').disabled = !gtGuiDuoc(t.dataset.gt); syncTrack(); persist(); } // ban nhap chi luu tren may, len kho chung cung lan luu ke tiep
   if (t.id === 'set-name') { S.settings.name = t.value; save(); }
   if (t.classList.contains('doi-r')) { const f = t.closest('.doi'), v = +t.value, e = v <= 3 ? 'l' : v >= 97 ? 'r' : '';
     f.style.setProperty('--p', v + '%'); f.dataset.edge = e; f.querySelector('.doi-knob').textContent = e === 'l' ? '\u203a' : e === 'r' ? '\u2039' : '\u2039\u203a'; }
@@ -1824,7 +1865,7 @@ async function syncNow(o = {}) {
   try {
     const changed = await run;
     syncKeep();
-    if (changed) { if (!W && !document.activeElement?.closest('#v-ulesson textarea, #v-upage textarea, #v-upage input')) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
+    if (changed) { if (!W && !document.activeElement?.closest('#v-lesson textarea, #v-ulesson textarea, #v-upage textarea, #v-upage input')) route(); else toast('Đã nhận tiến độ mới từ máy khác'); }
     else if (o.ui) toast('Đã đồng bộ');
     return changed;
   } catch (e) {
@@ -1884,8 +1925,9 @@ async function boot() {
   } catch (e) {
     $('#v-today').innerHTML = '<div class="notice warn">Không tải được dữ liệu bài học (data/lessons.json). Nếu bạn mở file trực tiếp trên máy, hãy chạy qua một web server hoặc mở bản đã deploy.</div>'; return;
   }
-  const [kh, br, lu, ul, gu] = await Promise.all(['data/ke-hoach.json', 'data/bai-rieng.json', 'data/lich-unity.json', 'data/unity-lessons.json', 'data/game-unity.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
+  const [kh, br, lu, ul, gu, nx] = await Promise.all(['data/ke-hoach.json', 'data/bai-rieng.json', 'data/lich-unity.json', 'data/unity-lessons.json', 'data/game-unity.json', 'data/nhan-xet.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
   if (kh?.plans) K = kh;
+  NX = nx?.nx || {};
   D.lichUnity = lu?.buoi ? lu : null;
   D.unity = ul || {};
   D.game = gu?.moc ? gu : null;
