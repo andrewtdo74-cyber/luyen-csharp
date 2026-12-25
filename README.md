@@ -8,6 +8,7 @@ Dashboard tự học C# cho người mới 100%. Web tĩnh (HTML + JS thuần), 
 index.html                 giao diện + CSS
 app.js                     toàn bộ logic (tab, bài học, làm bài, daily, ôn tập, kiểm tra tháng)
 nhat-ky.js, game.html      nhật ký làm game và trang giới thiệu game
+sao-luu.js                 xem bản sao lưu tiến độ và quay lại ngày trước
 data/lessons.json          ngân hàng bài — SINH TỰ ĐỘNG, không sửa tay
 data/lich-unity.json       lịch lớp Unity CodeGym (36 buổi): trang Lịch Unity, trang Hôm nay của Unity; ngày có lớp kế hoạch C# chỉ 2 việc ôn tập
 data/game-unity.json        lộ trình, số liệu, asset của game zombie (trang #u-game) — SINH TỰ ĐỘNG bằng tools/build_game.py
@@ -39,6 +40,16 @@ Tiến độ học lưu trong `localStorage` của trình duyệt và **tự đ�
 - Bấm giờ học thật: `S.ex[id].timeSec` (bài tập) và `S.lt[lid].sec` (trang bài học), kèm `dsec` = số giây theo từng ngày. Chỉ đếm khi tab đang hiện và có thao tác trong 5 phút (15 phút nếu đang ở cửa sổ khác như Rider, 3 giờ nếu đang bấm vào video). Thời gian lưu trên máy mỗi 15 giây nhưng chỉ gửi lên kho chung sau mỗi 5 phút học thật (hoặc khi có thao tác khác/rời tab), để không tăng số lần ghi Blob.
 - "Đang kẹt": bài tập chưa xong ≥ 30 phút, bài học chưa xong ≥ 3 giờ, hoặc đã quay lại ≥ 3 ngày khác nhau (ngày có ≥ 1 phút). Danh sách ở tab Thống kê.
 - `package.json` chỉ khai báo `@vercel/blob` cho function; trang vẫn không cần build.
+
+## Sao lưu tiến độ (nút "Quay lại ngày trước" ở trang Cài đặt)
+
+- Không có lịch chạy riêng. `api/_sao_luu.js` chụp bản cũ **ngay trước khi** `api/sync.js` hoặc `api/unity.js` ghi đè kho chung, nên ghi từ đâu cũng được giữ. File nào sau này ghi vào `sync/default.json` thì phải gọi `saoLuu(cur, moi)` trước lệnh `put`.
+  - Loại `ngay`: lần ghi đầu tiên của một ngày giữ lại bản cuối của ngày học trước đó.
+  - Loại `truoc`: lần ghi làm mất dữ liệu (Xóa toàn bộ, Nhập file, khôi phục, hoặc bản ghi thiếu mục đã có) giữ lại bản ngay trước đó, tối đa 20 bản mỗi ngày. Không chụp được thì máy chủ từ chối ghi đè.
+- File nằm ở `sao-luu/<ngày giờ VN>-<loại>-b<số bài tập xong>-h<số bài học xong>.json` trong kho Blob riêng tư, không nằm trong repo. Giữ đủ 60 ngày, xa hơn thì mỗi tháng giữ một bản. Mỗi ngày học tốn khoảng 2 trong 2.000 lượt ghi miễn phí mỗi tháng.
+- `api/sao-luu.js` chỉ cho xem, không có đường xóa hay sửa bản sao lưu. Khôi phục đi qua đường đồng bộ sẵn có với `S._resetAt` mới (`thayTienDo` trong `app.js`), nên mọi máy theo cùng một bản.
+- Bản sao lưu ở cùng kho Blob với tiến độ. Muốn có bản ngoài Vercel thì dùng "Xuất file tiến độ".
+- Kiểm tra bằng kho giả: `npm install && node --test --experimental-test-module-mocks unity/test/sao-luu.test.mjs`.
 
 ## Thêm hoặc sửa bài
 

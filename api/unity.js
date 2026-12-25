@@ -8,6 +8,7 @@
 import { put } from '@vercel/blob';
 import { readFileSync } from 'node:fs';
 import { json, readCurrent } from './_kho.js';
+import { saoLuu } from './_sao_luu.js';
 
 const PATH = 'sync/default.json';
 // viet thang tung duong dan (khong ghep chuoi) de Vercel nhan ra va dong goi kem 3 file nay
@@ -59,7 +60,7 @@ export function docGoi(b) { // kiem tra goi gui len; null = sai dang
 
 export function gop(st, g, now = Date.now()) { // sua st tai cho, tra ve true neu co thay doi
   const lt = (st.lt ||= {}), mt = (st._mt ||= {}), hom = gioVN(now).d;
-  const cham = k => { mt['lt.' + k] = Math.max(now, (mt['lt.' + k] || 0) + 1); };
+  const cham = k => { mt['lt.' + k] = Math.max(now, (mt['lt.' + k] || 0) + 1, +st._resetAt || 0); };
   const muc = k => (lt[k] ||= { sec: 0, dsec: {} });
   let doi = false;
   const cu = lt.uedit, loMoi = g.lo > (cu?.may?.[g.may]?.lo || 0);
@@ -99,10 +100,11 @@ export async function POST(req) {
     for (let i = 0; i < 4; i++) {
       const cur = await readCurrent(PATH);
       if (!cur?.state) return json({ error: 'Chưa có tiến độ trên mạng. Hãy mở dashboard một lần rồi thử lại.' }, 409);
-      const st = cur.state, ghi = st.lt?.uedit?.ghi;
+      const st = structuredClone(cur.state), ghi = st.lt?.uedit?.ghi; // giu cur.state nguyen ven de sao luu
       if (!gop(st, g)) return json(xem(st)); // khong co gi moi thi khong ton luot ghi
       if (ghi?.d === gioVN(Date.now()).d && ghi.n >= GIOI_HAN.ghiMoiNgay) return json({ error: 'Hôm nay đã ghi quá nhiều lần, mai sẽ tự gửi tiếp' }, 429);
       try {
+        await saoLuu(cur, st);
         await put(PATH, JSON.stringify({ app: 'luyen-csharp', savedAt: new Date().toISOString(), state: st }),
           { access: 'private', contentType: 'application/json', addRandomSuffix: false, cacheControlMaxAge: 60, ifMatch: cur.etag });
         return json(xem(st));
