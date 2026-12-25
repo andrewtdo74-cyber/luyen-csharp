@@ -137,11 +137,11 @@ def giai_thich(nd, ev, v, st):
         e, dung = i["e"], ev["r"] == "1"; t = the(e, v)
         hoi = f"Hỏi: {q(e['s'])}? " + (f"Thay số vào: {q(t)} là " if t != e["s"] else "Câu trả lời là ") + ("**đúng**" if dung else "**sai**")
         if i["of"] == "if":
-            return hoi + (", nên đi vào phần việc của nó." if dung else {"": ", nên **bỏ qua** phần việc của nó.", "else": ", nên bỏ qua khối này và đi vào `else`.", "if": ", nên bỏ qua khối này, hỏi tiếp `else if`."}[i["el"]])
+            return hoi + (f", nên làm lệnh đi kèm {q(i['lenh'])}." if dung and i["lenh"] else ", nên đi vào khối `{ }` ngay bên dưới." if dung else {"": f", nên **bỏ qua** lệnh đi kèm {q(i['lenh'])}." if i["lenh"] else ", nên **bỏ qua** khối `{ }` ngay bên dưới.", "else": ", nên bỏ qua khối này và đi vào `else`.", "if": ", nên bỏ qua khối này, hỏi tiếp `else if`."}[i["el"]])
         if i["of"] == "do": return hoi + (", nên quay lên `do` làm thêm lần nữa." if dung else ", nên **thoát** vòng lặp.")
         if dung: return hoi + f", nên làm thân vòng lặp, lần thứ {st['lan']}."
         dem = i.get("dem") or []
-        return hoi + ", nên **thoát** vòng lặp." + (f" Hộp {q(dem[0])} chỉ dùng trong vòng lặp nên được dọn đi." if dem else "")
+        return hoi + ", nên **thoát** vòng lặp." + (f" Hộp {q(dem[0])} chỉ dùng trong vòng lặp nên sẽ biến mất ở bước sau." if dem else "")
     if k == "moi": return f"Lấy phần tử tiếp theo là {q(v2[i['n']])}, cất vào hộp {q(i['n'])}. Đây là lần lặp thứ {st['lan']}."
     if k == "moihet": return f"Đã lấy hết phần tử của {q(i['e']['s'])}, **thoát** vòng lặp."
     if k == "switch": return f"Lấy giá trị của {q(i['e']['s'])} là {q(ev['r'])}, đem so với từng `case` từ trên xuống."

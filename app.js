@@ -348,7 +348,8 @@ function chayDraw(id, focus) {
 function chayStop() { if (chayAuto) { clearTimeout(chayAuto.t); const id = chayAuto.id; chayAuto = null; chayDraw(id); } }
 function chayTick() { // tu chay: cau giai thich dai thi dung lau hon
   const id = chayAuto.id, T = CHAY.get(id), n = T.ban[T.k].s.length;
-  if (!document.querySelector(`[data-chay="${id}"]`)?.offsetParent) { chayAuto = null; return; }
+  if (![...document.querySelectorAll(`[data-chay="${id}"]`)].some(f => f.offsetParent)) { // da roi trang; cung mot khung co the vua o trang bai (dang an) vua o cua so noi
+    chayAuto = null; return; }
   if (T.i >= n) return chayStop();
   T.i++; chayDraw(id); const s = T.ban[T.k].s[T.i - 1];
   chayAuto.t = setTimeout(chayTick, Math.max(1600, s.n.length * 38));

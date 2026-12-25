@@ -146,7 +146,7 @@ class Gen
             case IfStatementSyntax f:
                 {
                     string el = f.Else == null ? "" : f.Else.Statement is IfStatementSyntax ? "if" : "else";
-                    int id = Node(f.Condition, "dk", new { of = "if", e = Expr(f.Condition), el });
+                    int id = Node(f.Condition, "dk", new { of = "if", e = Expr(f.Condition), el, lenh = f.Statement is BlockSyntax ? null : f.Statement.ToString() });
                     return $"T.P({id}); if (T.C({id}, {f.Condition}{Vars(f.Condition)})) {Body(f.Statement)}" + (f.Else == null ? "" : " else " + Body(f.Else.Statement));
                 }
             case WhileStatementSyntax w:
