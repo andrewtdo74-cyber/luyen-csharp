@@ -100,7 +100,7 @@ VISAO: `&&` cần cả hai đúng nên ra `False`. `||` chỉ cần một cái �
 - `banNgay || ap >= 2`
 + `banNgay && ap >= 2`
 - `banNgay && ap > 2`
-VISAO: "Và" là `&&`. Dòng thứ ba bỏ mất trường hợp còn đúng 2 AP.
+VISAO: "Và" là `&&`. Viết `ap > 2` thì bỏ mất trường hợp còn đúng 2 AP.
 --- Vì sao đạn cần layer riêng, tách với layer của player?
 + Để tắt va chạm giữa đạn và wall mà player vẫn bị wall chặn nếu muốn
 - Để đạn bay nhanh hơn

@@ -1308,7 +1308,7 @@ function uThongKe() {
   const loai = [['Ôn C#', 'color-mix(in srgb,var(--accent) 45%,var(--bg))'], ['Đọc', 'var(--c-orange)'], ['Làm theo', 'var(--accent)'], ['Tự làm', 'var(--c-teal)'], ['Về nhà', 'var(--c-red)']].map(([t, c]) => { let a = 0, b = 0; for (const { b: bu } of ts) for (const i of uItems(D.unity[uId(bu.buoi)])) if (i.loai === t) { a++; if (S.lt[uId(bu.buoi)]?.done?.[i.id]) b++; } return { t, c, k: b, all: a }; });
   const C = 2 * Math.PI * 50; let off = 0;
   const segs = loai.map(x => { const len = all ? x.k / all * C : 0, r = x.k ? `<circle cx="60" cy="60" r="50" fill="none" stroke="${x.c}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>` : ''; off += len; return r; }).join('');
-  const hang = ts.filter(t => t.x.all || t.sec >= 60);
+  const hang = ts.filter(t => uSoan(t.b) || t.x.k || t.sec >= 60);
   $('#v-upage').innerHTML = uHead('Thống kê', 'Chỉ tính phần Unity, tách riêng với thống kê C#')
     + uKpis([[`${k}/${all}`, 'Bước và bài đã xong'], [`${u.passed}/${u.tot}`, 'Buổi đã qua trên lớp'], [o.filter(x => x.l).length, 'Ngày có học trong 12 tuần'], [uPhut(tong), 'Thời gian học thật']])
     + `<div class="sec"><h2>Theo từng buổi</h2><div class="scroll"><table><thead><tr><th>Buổi</th><th>Nội dung</th><th class="num">Thời gian học</th><th class="num">Đã xong</th></tr></thead><tbody>${hang.map(({ b, sec, x }) => `<tr><td>${b.buoi}</td><td><a href="#unity-${b.buoi}">${esc(uTen(b))}</a></td><td class="num">${uPhut(sec)}</td><td class="num">${x.all ? `${x.k}/${x.all}` : 'Chưa soạn'}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="font-size:13px;margin:10px 0 0">Đồng hồ chỉ chạy khi bạn đang mở trang của buổi học.</p></div>

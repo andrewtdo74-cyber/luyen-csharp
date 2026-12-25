@@ -86,7 +86,7 @@ VISAO: `b = a` chép con số tại thời điểm đó. Về sau `a` đổi th�
 - `for (int i = 0; i <= 5; i++)`
 + `for (int i = 0; i < 5; i++)`
 - `for (int i = 1; i < 5; i++)`
-VISAO: Bắt đầu từ 0 và dùng `<` thì số lần chạy đúng bằng con số bên phải. Dòng đầu chạy 6 lần, dòng cuối chạy 4 lần.
+VISAO: Bắt đầu từ 0 và dùng `<` thì số lần chạy đúng bằng con số bên phải. Bắt đầu từ 0 mà dùng `<= 5` thì chạy 6 lần, bắt đầu từ 1 mà dùng `< 5` thì chạy 4 lần.
 --- Đoạn code này in ra gì?
 ```csharp
 Zombie z = new Tank();
