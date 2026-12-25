@@ -42,7 +42,7 @@ export const ITEM = {
   shotgun: ['Shotgun', 1, '#c98d4e'], axe: ['Rìu', 1, '#c5ccd4'], backpack: ['Ba lô lớn', 1, '#5f8f6b'],
   qpin: ['Pin (quest)', 1, '#ffd84d'], qxang: ['Can xăng (quest)', 1, '#ffd84d'], qradio: ['Radio (quest)', 1, '#ffd84d'] };
 export const VK = { knife: ['Dao', null], pistol: ['Pistol', 'a9'], shotgun: ['Shotgun', 'shell'], axe: ['Rìu', null], smg: ['SMG', 'a9'], rifle: ['Rifle', 'r556'] };
-export const ZTEN = { W: 'Walker', R: 'Runner', T: 'Tank' };
+export const ZTEN = { W: 'Walker', R: 'Runner', T: 'Tank', S: 'Spitter', B: 'Boss' };
 
 // Dia diem: thoi gian va rui ro theo GDD; so container, so zombie, bang loot la gia dinh. loot: [vat pham, trong so, it nhat, nhieu nhat]
 export const DIA_DIEM = {
@@ -56,12 +56,12 @@ export const DIA_DIEM = {
 export const QUEST = [['qpin', 'sieuthi', 1, 'Tìm pin ở Supermarket'], ['qxang', 'xang', 3, 'Gom 3 can xăng ở Gas Station'], ['qradio', 'canhsat', 1, 'Tìm radio ở Police Station']];
 
 export const macDinh = () => Object.fromEntries(NHOM.flatMap(([, r]) => r.map(([k, , v]) => [k, v])));
-export function docDot(s, song) {
-  const out = [];
+export function docDot(s, song, loai = 'WRT') { // loai: cac chu cai zombie duoc dung (de-xuat.js them S, B)
+  const out = [], mot = new RegExp(`(\\d+)\\s*([${loai}])`, 'g'), ca = new RegExp(`^(moi\\s+)?(\\d+(?:\\.\\d+)?)\\s*:\\s*((?:\\d+\\s*[${loai}]\\s*)+)$`, 'i');
   for (const p of s.split('|').map(x => x.trim()).filter(Boolean)) {
-    const m = p.match(/^(moi\s+)?(\d+(?:\.\d+)?)\s*:\s*((?:\d+\s*[WRT]\s*)+)$/i);
+    const m = p.match(ca);
     if (!m || (m[1] && (!song || +m[2] <= 0))) throw new Error('Không đọc được đoạn "' + p + '"');
-    const g = [...m[3].toUpperCase().matchAll(/(\d+)\s*([WRT])/g)].map(x => [x[2], +x[1]]);
+    const g = [...m[3].toUpperCase().matchAll(mot)].map(x => [x[2], +x[1]]);
     if (g.some(x => x[1] > 200)) throw new Error('Một đợt tối đa 200 con');
     if (m[1]) for (let t = 0; t < song; t += Math.max(+m[2], .5)) out.push([t, g]); else out.push([+m[2], g]);
   }

@@ -79,6 +79,7 @@ body{padding-left:var(--side)}
     <a href="#u-buoi" data-nav="u-buoi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Buổi học</a>
     <a href="#u-baitap" data-nav="u-baitap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM15 5h4v16H5V5h4M9 13l2 2 4-4"/></svg>Bài về nhà</a>
     <a href="#u-game" data-nav="u-game"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15 11.5v.01M17.5 13.5v.01"/></svg>Game của tôi</a>
+    <a href="#u-match3" data-nav="u-match3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 3l4 4-4 4-4-4z"/><circle cx="17" cy="17" r="3.5"/></svg>Dự án lớp</a>
     <a href="#u-ghichu" data-nav="u-ghichu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6"/></svg>Ghi chú</a>
     <a href="#u-loi" data-nav="u-loi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></svg>Sổ lỗi</a>
     <a href="#u-thongke" data-nav="u-thongke"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
@@ -397,6 +398,11 @@ button.errdaychip.on{border-color:currentColor;font-weight:600}
 .canh .doi-box{background:var(--plane)}
 .canh .canh-s{padding:42px 0 0;gap:0;background:var(--plane)}.canh-s svg,.canh-s img{display:block;width:100%;height:auto}
 .canh .doi-a .doi-tag{color:var(--muted);background:var(--bg)}
+/* Du an lop Match-3 (du-an-lop.js) */
+.m3-hang{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:20px 0}.m3-hang .card{display:flex;flex-direction:column;align-items:flex-start}.m3-hang .uc-act{margin-top:auto;padding-top:12px}.m3-hang .btn{color:var(--accent-ink)!important}
+.m3-hai{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:20px clamp(24px,3vw,48px);align-items:start}.m3-hai h2:first-child{margin-top:0}.m3-de{position:sticky;top:20px}.m3-de textarea.in{min-height:260px}
+.m3-gy{margin-top:6px}.md.m3-gy details{margin:0;border:0;padding:0;background:none}.md.m3-gy summary{padding:6px 0;font-size:15px;color:var(--accent)}.md.m3-gy details>div{padding:0}@media(max-width:900px){.m3-hai{grid-template-columns:minmax(0,1fr)}.m3-de{position:static;order:-1}.m3-de textarea.in{min-height:140px}}
+@media(max-width:520px){#v-upage .fig{padding:8px;overflow-x:auto}#v-upage .fig svg{min-width:560px}}
 /* Nhat ky lam game (nhat-ky.js) */
 .nk-dau{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}.nk-dau p{margin:0;max-width:60ch}
 .nk-moc{font-size:20px;margin:28px 0 0}.nk .doi,.nk-1{margin:14px 0 0;max-width:960px}.nk-ghi{margin-top:12px}.nk-ghi>:last-child{margin-bottom:0}
@@ -643,6 +649,7 @@ textarea.in{min-height:64px;resize:vertical}
 <script src="nhanh.js"></script>
 <script src="kiem-tra.js"></script>
 <script src="nhat-ky.js"></script>
+<script src="du-an-lop.js"></script>
 <script src="sao-luu.js"></script>
 <script src="app.js"></script>
 </body>
