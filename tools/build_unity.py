@@ -10,6 +10,11 @@ Dau file uNN.md: cac dong 'KHOA: gia tri' (TOMTAT, NGUON, VIDEO). Sau do la cac 
                                       Bai tap lam thang trong project game ZombieTown cua Andrew, lay so lieu tu data/game-unity.json.
 Ma buoc/bai la khoa luu tien do (S.lt.uNN.done), dung doi ma da co. Dong '{{ten}}' = hinh trong figs_uNN.py.
 Buoi chua co file uNN.md van co trang khung (chi phan C# nen on trong ON_CSHARP).
+Tab 'On C#' (10-15 phut truoc buoi hoc) nam o file rieng on_uNN.md, co duoc ca khi chua co uNN.md:
+  PHUT: 12, TOINAY: <toi nay dung vao viec gi>
+  === Y <ten>       moi y mot muc, markdown. Khoi ```csharp dung ngay truoc ```text = chuong trinh va ket qua chay (verify_on.py kiem tra)
+  === HOI           moi cau: '--- <cau hoi>', code (neu co), '- sai' / '+ dung', 'VISAO: <giai thich>'
+  === LAM <ten>     bai lam nhanh trong Rider: markdown, 'GOIY:' (nhieu lan), 'GIAI:'
 Chay: python3 tools/build_unity.py
 """
 import glob, importlib.util, json, os, re, sys
@@ -93,6 +98,36 @@ def build(path):
     return uid, o
 
 
+def goi_y_giai(body):
+    body, _, giai = body.partition("\nGIAI:\n")
+    body, *goi_y = re.split(r"^GOIY:\s*", body, flags=re.M)
+    return {"md": body.strip(), "goi_y": [g.strip() for g in goi_y], "giai": giai.strip()}
+
+
+def on_tap(path):
+    ten = os.path.basename(path)
+    src = open(path, encoding="utf-8").read().replace("\n```\n```text\n", "\n```\nKết quả chạy:\n```text\n")
+    head, *parts = re.split(r"^=== ", src, flags=re.M)
+    kv = dict(re.findall(r"^([A-Z]+): *(.+)$", head, re.M))
+    o = {"phut": int(kv["PHUT"]), "toinay": kv["TOINAY"], "y": [], "hoi": []}
+    for p in parts:
+        dau, _, body = p.partition("\n")
+        if dau.startswith("Y "): o["y"].append({"ten": dau[2:].strip(), "md": body.strip()})
+        elif dau.startswith("LAM "): o["lam"] = {"ten": dau[4:].strip(), **goi_y_giai(body)}
+        elif dau.strip() == "HOI":
+            for q in re.split(r"^--- ", body, flags=re.M)[1:]:
+                q, _, why = q.partition("\nVISAO:")
+                opts = re.findall(r"^([-+]) (.+)$", q, re.M)
+                if [k for k, _ in opts].count("+") != 1 or not why.strip():
+                    sys.exit(f"{ten}: cau hoi can dung 1 dap an '+' va co VISAO: {q[:50]}")
+                o["hoi"].append({"md": re.split(r"^[-+] ", q, maxsplit=1, flags=re.M)[0].strip(), "chon": [t.strip() for _, t in opts],
+                                 "dung": [k for k, _ in opts].index("+"), "vi_sao": why.strip()})
+        else: sys.exit(f"{ten}: phan la '{dau}'")
+    if not (o["y"] and o["hoi"] and "lam" in o):
+        sys.exit(f"{ten}: can du ba phan Y, HOI, LAM")
+    return o
+
+
 if __name__ == "__main__":
     co = {l["id"] for l in json.load(open(os.path.join(ROOT, "data", "lessons.json"), encoding="utf-8"))["lessons"]}
     out = {f"u{n:02d}": {"on": ids} for n, ids in ON_CSHARP.items()}
@@ -103,6 +138,10 @@ if __name__ == "__main__":
         uid, o = build(p)
         out[uid].update(o)
         print(uid, len(o.get("buoc", [])), "buoc,", len(o.get("tu_lam", [])), "tu lam,", len(o.get("ve_nha", [])), "ve nha")
+    for p in sorted(glob.glob(os.path.join(DIR, "on_u[0-9][0-9].md"))):
+        uid = os.path.basename(p)[3:-3]
+        out[uid]["onc"] = on_tap(p)
+        print(uid, "on C#:", len(out[uid]["onc"]["y"]), "y,", len(out[uid]["onc"]["hoi"]), "cau hoi")
     viec = {v["id"] for m in json.load(open(os.path.join(ROOT, "data", "game-unity.json"), encoding="utf-8"))["moc"] for v in m["viec"]}
     noi = [x["game"] for o in out.values() for k in ("tu_lam", "ve_nha") for x in o.get(k, []) if "game" in x]
     if set(noi) - viec or len(noi) != len(set(noi)):
