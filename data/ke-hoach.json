@@ -137,6 +137,41 @@
    "vanDe": [],
    "co_lop_unity": true,
    "buoi_unity": 3
+  },
+  "2026-12-27": {
+   "at": "2026-12-26T16:33:24.516Z",
+   "plan": [
+    {
+     "t": "lesson",
+     "id": "t1c",
+     "why": "Học tiếp bài đang dở"
+    },
+    {
+     "t": "review",
+     "id": "1.12",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "review",
+     "id": "1.5",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "review",
+     "id": "1.6",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "drill",
+     "id": "r1b.1.5",
+     "why": "Ôn chéo kiến thức cũ"
+    }
+   ],
+   "ghichu": [],
+   "note": "Hôm qua (26/12) chưa ghi nhận bài C# nào, không có lỗi mới hay bài kẹt; bài gần nhất bạn làm xong là hôm 16/12. Hôm nay không có lớp Unity, nên học nốt bài Ký tự đặc biệt trong chuỗi trước, rồi ôn 3 bài đã quá hạn và làm 1 bài luyện để nhớ lại Console.Write.",
+   "vanDe": [],
+   "co_lop_unity": false,
+   "buoi_unity": null
   }
  }
 }
