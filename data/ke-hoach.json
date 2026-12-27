@@ -172,6 +172,29 @@
    "vanDe": [],
    "co_lop_unity": false,
    "buoi_unity": null
+  },
+  "2026-12-28": {
+   "at": "2026-12-27T16:33:34.883Z",
+   "plan": [
+    {
+     "t": "review",
+     "id": "1.12",
+     "why": "Ôn tập (tối có lớp Unity)"
+    },
+    {
+     "t": "review",
+     "id": "1.5",
+     "why": "Ôn tập (tối có lớp Unity)"
+    }
+   ],
+   "ghichu": [
+    "Tối nay có lớp Unity buổi 4 (19:30): chỉ 2 việc ôn tập, không học bài mới."
+   ],
+   "note": "Hôm qua (27/12) chưa ghi nhận bài C# nào, không có lỗi mới hay bài kẹt. Hôm nay tối có lớp Unity buổi 4 (19:30), nên chỉ ôn 2 bài ngắn về Console.WriteLine đã quá hạn từ 15/12: Thực đơn quán cà phê và Bắt lỗi chính tả. Bài Ký tự đặc biệt trong chuỗi đang dở, để dành cho ngày mai không có lớp.",
+   "baoCao": "Tuần 21–27/12 chưa ghi nhận bài C# nào hoàn thành và cũng không có lỗi mới. Tuần trước đó bạn xong 10 bài tập trong khoảng 32 phút, chỉ vướng 1 lần chọn sai trắc nghiệm. Tuần này lớp Unity học thứ Hai và thứ Tư, nên thứ Ba và thứ Năm hợp để học C#. Hai buổi bạn làm được nhiều bài nhất đều vào khoảng 20–21 giờ, thử giữ khung giờ đó và bắt đầu bằng bài Ký tự đặc biệt trong chuỗi.",
+   "vanDe": [],
+   "co_lop_unity": true,
+   "buoi_unity": 4
   }
  }
 }
