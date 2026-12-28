@@ -16,7 +16,7 @@
  ],
  "so_buoi": 36,
  "tu_ngay": "2026-12-21",
- "den_ngay": "2027-03-22",
+ "den_ngay": "2027-03-24",
  "nghi": [
   {
    "tu": "2027-02-04",
@@ -48,128 +48,128 @@
   },
   {
    "buoi": 3,
-   "ngay": "2026-12-25",
-   "thu": "Thu 6",
+   "ngay": "2026-12-28",
+   "thu": "Thu 2",
    "ten_bai": "Lap trinh C# co ban trong Unity",
    "ten": "Lập trình C# cơ bản trong Unity",
    "phan": 1
   },
   {
    "buoi": 4,
-   "ngay": "2026-12-28",
-   "thu": "Thu 2",
+   "ngay": "2026-12-30",
+   "thu": "Thu 4",
    "ten_bai": "On tap kien thuc co ban va lap trinh OOP trong Unity",
    "ten": "Ôn tập kiến thức cơ bản và lập trình OOP trong Unity",
    "phan": 1
   },
   {
    "buoi": 5,
-   "ngay": "2026-12-30",
-   "thu": "Thu 4",
+   "ngay": "2027-01-04",
+   "thu": "Thu 2",
    "ten_bai": "Du an 1 - Lap ke hoach va xay dung game co ban",
    "ten": "Dự án 1 - Lập kế hoạch và xây dựng game cơ bản",
    "phan": 1
   },
   {
    "buoi": 6,
-   "ngay": "2027-01-04",
-   "thu": "Thu 2",
+   "ngay": "2027-01-06",
+   "thu": "Thu 4",
    "ten_bai": "Cau hinh tro choi 2D trong Unity",
    "ten": "Cấu hình trò chơi 2D trong Unity",
    "phan": 2
   },
   {
    "buoi": 7,
-   "ngay": "2027-01-06",
-   "thu": "Thu 4",
+   "ngay": "2027-01-08",
+   "thu": "Thu 6",
    "ten_bai": "Cau hinh choi 3D trong Unity",
    "ten": "Cấu hình chơi 3D trong Unity",
    "phan": 2
   },
   {
    "buoi": 8,
-   "ngay": "2027-01-08",
-   "thu": "Thu 6",
+   "ngay": "2027-01-11",
+   "thu": "Thu 2",
    "ten_bai": "Toan hoc trong Unity",
    "ten": "Toán học trong Unity",
    "phan": 2
   },
   {
    "buoi": 9,
-   "ngay": "2027-01-11",
-   "thu": "Thu 2",
+   "ngay": "2027-01-13",
+   "thu": "Thu 4",
    "ten_bai": "MonoBehaviour",
    "ten": "MonoBehaviour",
    "phan": 2
   },
   {
    "buoi": 10,
-   "ngay": "2027-01-13",
-   "thu": "Thu 4",
+   "ngay": "2027-01-15",
+   "thu": "Thu 6",
    "ten_bai": "Collider & Trigger",
    "ten": "Collider & Trigger",
    "phan": 3
   },
   {
    "buoi": 11,
-   "ngay": "2027-01-15",
-   "thu": "Thu 6",
+   "ngay": "2027-01-18",
+   "thu": "Thu 2",
    "ten_bai": "Layer Collision Matrices va Rigidbody",
    "ten": "Layer Collision Matrices và Rigidbody",
    "phan": 3
   },
   {
    "buoi": 12,
-   "ngay": "2027-01-18",
-   "thu": "Thu 2",
+   "ngay": "2027-01-20",
+   "thu": "Thu 4",
    "ten_bai": "Raycast, Shape Casting",
    "ten": "Raycast, Shape Casting",
    "phan": 3
   },
   {
    "buoi": 13,
-   "ngay": "2027-01-20",
-   "thu": "Thu 4",
+   "ngay": "2027-01-22",
+   "thu": "Thu 6",
    "ten_bai": "Physics 2D Settings va JSON",
    "ten": "Physics 2D Settings và JSON",
    "phan": 3
   },
   {
    "buoi": 14,
-   "ngay": "2027-01-22",
-   "thu": "Thu 6",
+   "ngay": "2027-01-25",
+   "thu": "Thu 2",
    "ten_bai": "Tao AI co ban trong Unity",
    "ten": "Tạo AI cơ bản trong Unity",
    "phan": 3
   },
   {
    "buoi": 15,
-   "ngay": "2027-01-25",
-   "thu": "Thu 2",
+   "ngay": "2027-01-27",
+   "thu": "Thu 4",
    "ten_bai": "State Machine",
    "ten": "State Machine",
    "phan": 3
   },
   {
    "buoi": 16,
-   "ngay": "2027-01-27",
-   "thu": "Thu 4",
+   "ngay": "2027-01-29",
+   "thu": "Thu 6",
    "ten_bai": "He thong Audio trong Unity",
    "ten": "Hệ thống Audio trong Unity",
    "phan": 4
   },
   {
    "buoi": 17,
-   "ngay": "2027-01-29",
-   "thu": "Thu 6",
+   "ngay": "2027-02-01",
+   "thu": "Thu 2",
    "ten_bai": "Layout va ScrollView",
    "ten": "Layout và ScrollView",
    "phan": 4
   },
   {
    "buoi": 18,
-   "ngay": "2027-02-01",
-   "thu": "Thu 2",
+   "ngay": "2027-02-03",
+   "thu": "Thu 4",
    "ten_bai": "Canvas Scaler va 9-Slices",
    "ten": "Canvas Scaler và 9-Slices",
    "phan": 4,
@@ -177,126 +177,118 @@
   },
   {
    "buoi": 19,
-   "ngay": "2027-02-03",
-   "thu": "Thu 4",
+   "ngay": "2027-02-12",
+   "thu": "Thu 6",
    "ten_bai": "Cai tien giao dien nguoi dung",
    "ten": "Cải tiến giao diện người dùng",
    "phan": 4
   },
   {
    "buoi": 20,
-   "ngay": "2027-02-12",
-   "thu": "Thu 6",
+   "ngay": "2027-02-15",
+   "thu": "Thu 2",
    "ten_bai": "Mask",
    "ten": "Mask",
    "phan": 4
   },
   {
    "buoi": 21,
-   "ngay": "2027-02-15",
-   "thu": "Thu 2",
+   "ngay": "2027-02-17",
+   "thu": "Thu 4",
    "ten_bai": "Font Asset Generation",
    "ten": "Font Asset Generation",
    "phan": 4
   },
   {
    "buoi": 22,
-   "ngay": "2027-02-17",
-   "thu": "Thu 4",
+   "ngay": "2027-02-19",
+   "thu": "Thu 6",
    "ten_bai": "Line Renderer",
    "ten": "Line Renderer",
    "phan": 5
   },
   {
    "buoi": 23,
-   "ngay": "2027-02-19",
-   "thu": "Thu 6",
+   "ngay": "2027-02-22",
+   "thu": "Thu 2",
    "ten_bai": "Particle System",
    "ten": "Particle System",
    "phan": 5
   },
   {
    "buoi": 24,
-   "ngay": "2027-02-22",
-   "thu": "Thu 2",
+   "ngay": "2027-02-24",
+   "thu": "Thu 4",
    "ten_bai": "Animator co ban",
    "ten": "Animator cơ bản",
    "phan": 5
   },
   {
    "buoi": 25,
-   "ngay": "2027-02-24",
-   "thu": "Thu 4",
+   "ngay": "2027-02-26",
+   "thu": "Thu 6",
    "ten_bai": "Animator nang cao",
    "ten": "Animator nâng cao",
    "phan": 5
   },
   {
    "buoi": 26,
-   "ngay": "2027-02-26",
-   "thu": "Thu 6",
+   "ngay": "2027-03-01",
+   "thu": "Thu 2",
    "ten_bai": "Event va Delegate trong Unity",
    "ten": "Event và Delegate trong Unity",
    "phan": 6
   },
   {
    "buoi": 27,
-   "ngay": "2027-03-01",
-   "thu": "Thu 2",
+   "ngay": "2027-03-03",
+   "thu": "Thu 4",
    "ten_bai": "Interface va tinh ung dung",
    "ten": "Interface và tính ứng dụng",
    "phan": 6
   },
   {
    "buoi": 28,
-   "ngay": "2027-03-03",
-   "thu": "Thu 4",
+   "ngay": "2027-03-05",
+   "thu": "Thu 6",
    "ten_bai": "Scriptable Object",
    "ten": "Scriptable Object",
    "phan": 6
   },
   {
    "buoi": 29,
-   "ngay": "2027-03-05",
-   "thu": "Thu 6",
+   "ngay": "2027-03-08",
+   "thu": "Thu 2",
    "ten_bai": "Data & config trong game",
    "ten": "Data & config trong game",
    "phan": 6
   },
   {
    "buoi": 30,
-   "ngay": "2027-03-08",
-   "thu": "Thu 2",
+   "ngay": "2027-03-10",
+   "thu": "Thu 4",
    "ten_bai": "He thong Save/Load trong Unity",
    "ten": "Hệ thống Save/Load trong Unity",
    "phan": 6
   },
   {
    "buoi": 31,
-   "ngay": "2027-03-10",
-   "thu": "Thu 4",
+   "ngay": "2027-03-12",
+   "thu": "Thu 6",
    "ten_bai": "Execution Order va Context Menu",
    "ten": "Execution Order và Context Menu",
    "phan": 6
   },
   {
    "buoi": 32,
-   "ngay": "2027-03-12",
-   "thu": "Thu 6",
+   "ngay": "2027-03-15",
+   "thu": "Thu 2",
    "ten_bai": "Du an cuoi ky",
    "ten": "Dự án cuối kỳ",
    "phan": 7
   },
   {
    "buoi": 33,
-   "ngay": "2027-03-15",
-   "thu": "Thu 2",
-   "ten_bai": "Review code",
-   "ten": "Review code",
-   "phan": 7
-  },
-  {
-   "buoi": 34,
    "ngay": "2027-03-17",
    "thu": "Thu 4",
    "ten_bai": "Review code",
@@ -304,7 +296,7 @@
    "phan": 7
   },
   {
-   "buoi": 35,
+   "buoi": 34,
    "ngay": "2027-03-19",
    "thu": "Thu 6",
    "ten_bai": "Review code",
@@ -312,9 +304,17 @@
    "phan": 7
   },
   {
-   "buoi": 36,
+   "buoi": 35,
    "ngay": "2027-03-22",
    "thu": "Thu 2",
+   "ten_bai": "Review code",
+   "ten": "Review code",
+   "phan": 7
+  },
+  {
+   "buoi": 36,
+   "ngay": "2027-03-24",
+   "thu": "Thu 4",
    "ten_bai": "Bao ve du an",
    "ten": "Bảo vệ dự án",
    "phan": 7,
