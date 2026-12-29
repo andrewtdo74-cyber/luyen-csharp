@@ -195,6 +195,28 @@
    "vanDe": [],
    "co_lop_unity": true,
    "buoi_unity": 4
+  },
+  "2026-12-30": {
+   "at": "2026-12-29T16:33:20.595Z",
+   "plan": [
+    {
+     "t": "review",
+     "id": "1.12",
+     "why": "Ôn tập (tối có lớp Unity)"
+    },
+    {
+     "t": "review",
+     "id": "1.5",
+     "why": "Ôn tập (tối có lớp Unity)"
+    }
+   ],
+   "ghichu": [
+    "Tối nay có lớp Unity buổi 4 (19:30): chỉ 2 việc ôn tập, không học bài mới."
+   ],
+   "note": "Hôm qua (29/12) chưa ghi nhận bài C# nào, không có lỗi mới hay bài kẹt. Hôm nay tối có lớp Unity buổi 4 (19:30), nên chỉ ôn 2 bài ngắn về Console.WriteLine đã quá hạn từ 15/12: Thực đơn quán cà phê và Bắt lỗi chính tả. Bài Ký tự đặc biệt trong chuỗi đang dở, để dành cho ngày mai không có lớp.",
+   "vanDe": [],
+   "co_lop_unity": true,
+   "buoi_unity": 4
   }
  }
 }
