@@ -39,6 +39,7 @@ Tiến độ học lưu trong `localStorage` của trình duyệt và **tự đ�
 
 - Trang Hôm nay của mỗi khóa chỉ có **một nút đậm**: thẻ "Làm việc này trước" (`theTruoc` trong `app.js`, chọn việc ở `viecTruoc` cho C# và `uTruoc` cho Unity). Thứ tự của C#: bài kiểm tra đang chạy đồng hồ, việc chưa xong đầu tiên trong kế hoạch ngày, rồi mới tới học thêm. Của Unity: nút Vào lớp từ 19:15 tới hết giờ học, còn lại là việc đầu tiên của `uViec` (hôm nay hoặc ngày mai có lớp thì ôn C# và đọc bài trước, không thì làm nốt việc của buổi đã học).
 - Phần mới muốn nhắc ở trang Hôm nay thì thêm một dòng vào danh sách "Khi còn thời gian" bằng hàm `hang(...)`, không thêm khung màu hay nút đậm. Số liệu nằm dưới cùng.
+- Phong cách: "vở ô ly và màn hình console". Khung tối (`--con-*`) chỉ dành cho chữ máy in ra, vàng (`--hl`) là phần người học gõ, chữ dài luôn nằm trên mặt thẻ (`--bg`). Màn hình trong thẻ "Làm việc này trước" lấy từ chính bài đó (`manHinhViec`, Unity: `uCanh` trong `app.js`). Quy ước đầy đủ ở chú thích đầu CSS trong `index.html`.
 - Trang C# không nhắc tới khóa Unity. Kế hoạch ngày có thể chứa chữ "lớp Unity" (tin nhắn buổi sáng cần), trang C# đổi thành "lớp" lúc hiện (`boUnity`).
 - Menu có bốn mục chính và nhóm phụ dưới vạch. Trên điện thoại nhóm phụ nằm sau nút "Thêm".
 

@@ -251,7 +251,7 @@ function hl(code, lang) {
   });
   return out + esc(code.slice(last));
 }
-const codeBlock = (code, lang) => `<div class="cb"><pre><code>${hl(code, lang === 'text' ? 'text' : lang)}</code></pre><button type="button" class="cp" data-copy>Sao chép</button></div>`;
+const codeBlock = (code, lang) => `<div class="cb${lang === 'text' ? ' may' : ''}"><pre><code>${hl(code, lang === 'text' ? 'text' : lang)}</code></pre><button type="button" class="cp" data-copy>Sao chép</button></div>`;
 function inline(s) {
   const codes = [];
   let t = esc(s).replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
@@ -449,19 +449,33 @@ function nextAction() {
   return extra ? { ...planLabel(extra), it: extra, bonus: true } : null;
 }
 /* Trang Hom nay chi co mot nut dam: viec nen lam truoc. Moi thu khac la hang trong danh sach (hang). */
-const theTruoc = o => `<div class="truoc${o.xong ? ' xong' : ''}"><div class="lbl">${o.lbl}${o.phai ? `<span>${o.phai}</span>` : ''}</div><h2>${o.ten}</h2><p>${o.sub}</p>${o.href ? `<div class="row"><a class="btn${o.xong ? ' ghost' : ''}" href="${esc(o.href)}"${/^http/.test(o.href) ? ' target="_blank" rel="noopener"' : ''}>${o.nut}</a>${o.phu || ''}</div>` : ''}</div>`;
+const theTruoc = o => `<div class="truoc-o"><div class="truoc${o.xong ? ' xong' : ''}"><div class="truoc-t"><div class="lbl"><b>${o.lbl}</b>${o.phai ? `<span>${o.phai}</span>` : ''}</div><h2>${o.ten}</h2><p>${o.sub}</p>${o.href ? `<div class="row"><a class="btn${o.xong ? ' ghost' : ''}" href="${esc(o.href)}"${/^http/.test(o.href) ? ' target="_blank" rel="noopener"' : ''}>${o.nut}</a>${o.phu || ''}</div>` : ''}</div>${o.man || ''}</div></div>`;
+/* Man hinh ben canh viec nen lam truoc: lay tu chinh bai do. Bai viet code: ket qua can in ra; doc code, trac nghiem: doan code cua cau hoi
+   (khong hien ket qua vi do la dap an); bai hoc: doan code dau tien trong bai giang. Bai khong co gi de hien thi the chi con cot chu. */
+const manHinh = (ten, phu, dong) => { const d = dong.length > 9 ? [...dong.slice(0, 8), '<span class="mo">...</span>'] : dong;
+  return `<div class="con" aria-hidden="true"><div class="con-h">${ten}<span>${phu}</span></div><pre class="con-b">${d.map((x, i) => `<span style="--i:${i}">${x || ' '}${i === d.length - 1 ? '<i class="con-tro"></i>' : ''}</span>`).join('')}</pre></div>`; };
+function manHinhViec(it) {
+  const dong = (s, f) => s.replace(/\r/g, '').replace(/^\n+|\s+$/g, '').split('\n').map(f);
+  if (it.t === 'lesson') { const m = (LS[it.id]?.md || '').match(/^```(?:csharp|cs)?\n([\s\S]*?)^```/m); return m ? manHinh('Code trong bài', '', dong(m[1], x => hl(x))) : ''; }
+  const e = EX[it.id]; if (!e) return '';
+  if (e.type === 'quiz' || e.type === 'read') return e.code ? manHinh('Code của câu hỏi', esc(e.id), dong(e.code, x => hl(x))) : '';
+  return e.expect ? manHinh('Kết quả cần đạt', esc(e.id), dong(e.expect, expectHTML)) : '';
+}
+const manHinhXong = (k, n) => manHinh('Hôm nay', '', [n ? `Xong ${k}/${n} việc` : 'Không có việc bắt buộc', '', '<span class="mo">Process finished with exit code 0.</span>']);
+// Tien do theo phan tram: 20 o ly, moi o 5%
+const oLy = (pc, nhan) => `<div class="oly" role="img" aria-label="${nhan}"><b>${pc}%</b><i style="--p:${pc}%"></i></div>`;
 const hang = (href, tag, ten, sub, chip, mau = '') => `<a class="item" href="${href}"><span class="tag">${tag}</span><span><span class="t">${ten}</span><br><span class="s">${sub}</span></span><span class="chip ${mau}">${chip}</span></a>`;
 function viecTruoc(day, t) {
   const kt = KiemTra.dangDo(); // bai kiem tra dang chay dong ho thi luon la viec truoc nhat
   if (kt) return { lbl: 'Làm việc này trước', ten: `Làm nốt bài kiểm tra Level ${kt.n}`, sub: `Đồng hồ đang chạy, còn ${kt.gio}.`, href: `#test-${kt.n}`, nut: 'Làm tiếp' };
   if (t.running) return { lbl: 'Làm việc này trước', ten: `Làm nốt bài kiểm tra tháng ${esc(t.label)}`, sub: 'Bạn đang làm dở, đồng hồ vẫn chạy.', href: '#test', nut: 'Làm tiếp' };
   const na = nextAction(), n = day.plan.length, k = day.plan.filter(x => itemDone(x)).length;
-  if (!na) return { xong: 1, lbl: 'Hôm nay', ten: 'Đã làm hết bài hiện có', sub: 'Hãy ôn lại các bài có trợ giúp ở trang Thống kê, hoặc nhắn Claude để thêm bài cho mục bạn thấy còn yếu.', href: '#stats', nut: 'Mở Thống kê' };
-  if (na.bonus) return { xong: 1, lbl: n ? `Đã xong ${k}/${n} việc hôm nay` : 'Hôm nay không có việc bắt buộc', ten: n ? 'Hôm nay vậy là đủ' : 'Học thêm nếu còn sức', sub: `Còn sức thì học thêm: ${esc(na.title)}.`, href: na.href, nut: 'Học thêm' };
+  if (!na) return { xong: 1, lbl: 'Hôm nay', ten: 'Đã làm hết bài hiện có', sub: 'Hãy ôn lại các bài có trợ giúp ở trang Thống kê, hoặc nhắn Claude để thêm bài cho mục bạn thấy còn yếu.', href: '#stats', nut: 'Mở Thống kê', man: manHinhXong(k, n) };
+  if (na.bonus) return { xong: 1, lbl: n ? `Đã xong ${k}/${n} việc hôm nay` : 'Hôm nay không có việc bắt buộc', ten: n ? 'Hôm nay vậy là đủ' : 'Học thêm nếu còn sức', sub: `Còn sức thì học thêm: ${esc(na.title)}.`, href: na.href, nut: 'Học thêm', man: manHinhXong(k, n) };
   const { it } = na, e = EX[it.id], moi = !Object.keys(S.ex).length && !Object.keys(S.lessons).length, ket = it.t === 'lesson' ? lessonStuck(it.id) : exStuck(it.id);
   const giay = it.t !== 'lesson' && e ? KeHoach.tbThoiGian(S, D)[e.type] : 0, dang = it.t === 'lesson' ? lessonSec(it.id) > 60 : S.ex[it.id]?.status === 'doing';
   return { it, lbl: moi ? 'Bắt đầu từ đây' : 'Làm việc này trước', phai: n > 1 ? `Việc ${k + 1} trong ${n} việc hôm nay` : '', ten: esc(na.title),
-    sub: (na.sub.startsWith(na.tag) ? '' : esc(na.tag) + ' · ') + esc(na.sub) + (giay ? ` · khoảng ${Math.max(5, Math.round(giay / 300) * 5)} phút` : '') + (ket ? ' <span class="chip bad">Đang kẹt</span>' : ''), href: na.href, nut: moi ? 'Bắt đầu học' : dang ? 'Làm tiếp' : 'Bắt đầu' };
+    sub: (na.sub.startsWith(na.tag) ? '' : esc(na.tag) + ' · ') + esc(na.sub) + (giay ? ` · khoảng ${Math.max(5, Math.round(giay / 300) * 5)} phút` : '') + (ket ? ' <span class="chip bad">Đang kẹt</span>' : ''), href: na.href, nut: moi ? 'Bắt đầu học' : dang ? 'Làm tiếp' : 'Bắt đầu', man: manHinhViec(it) };
 }
 function renderToday() {
   const day = ensureDay(); refreshMet();
@@ -493,20 +507,22 @@ function renderToday() {
   // bieu do tuan
   const cnt = wkDays.map(x => (S.log[x] || []).filter(y => !y.startsWith('g:')).length), mx = Math.max(4, ...cnt);
   const metN = wkDays.filter(x => S.days[x]?.met).length, tot = cnt.reduce((a, b) => a + b, 0);
-  $('#wk-chart').innerHTML = `<div class="bars" role="img" aria-label="Số việc đã làm mỗi ngày trong tuần: ${cnt.map((c, i) => DN[i] + ' ' + c).join(', ')}">${cnt.map((c, i) => `<div class="${wkDays[i] === today() ? 'now' : ''}" title="${wkDays[i]}: ${c} việc"><span class="tr"><i style="height:${Math.round(c / mx * 100)}%"></i></span><span>${DN[i]}</span></div>`).join('')}</div>
+  $('#wk-chart').innerHTML = `<div class="bars" style="--n:${mx}" role="img" aria-label="Số việc đã làm mỗi ngày trong tuần: ${cnt.map((c, i) => DN[i] + ' ' + c).join(', ')}">${cnt.map((c, i) => `<div class="${wkDays[i] === today() ? 'now' : ''}" title="${wkDays[i]}: ${c} việc"><span class="tr"><i style="height:${Math.round(c / mx * 100)}%"></i></span><span>${DN[i]}</span></div>`).join('')}</div>
     <div class="wkst"><div><span>Việc trong tuần</span><b>${tot}</b></div><div><span>Ngày đạt mục tiêu</span><b>${metN}/7</b></div><div><span>Chuỗi hiện tại</span><b>${si.cur} ngày</b></div></div>`;
   const cl = currentLevel(), L = LV[cl];
-  const pc = Math.round(levelPct(cl) * 100), arc = 219.9;
+  const pc = Math.round(levelPct(cl) * 100);
   $('#lv-title').textContent = `Tiến độ Level ${cl}`;
   $('#lv-sub').textContent = L.name;
-  $('#lv-gauge').innerHTML = `<svg viewBox="0 0 180 120" role="img" aria-label="Level ${cl} hoàn thành ${pc}%"><path d="M20 105 A70 70 0 0 1 160 105" fill="none" stroke="var(--plane2)" stroke-width="14" stroke-linecap="round"/><path d="M20 105 A70 70 0 0 1 160 105" fill="none" stroke="var(--c-teal)" stroke-width="14" stroke-linecap="round" stroke-opacity="${pc ? 1 : 0}" stroke-dasharray="${(arc * pc / 100).toFixed(1)} ${arc}"/><text x="90" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="var(--ink)">${pc}%</text></svg>`;
+  $('#lv-gauge').innerHTML = oLy(pc, `Level ${cl} hoàn thành ${pc}%`);
   $('#lv-text').textContent = pc >= 100 ? 'Đã hoàn thành level này' : 'Làm tiếp bài học và bài về nhà để lên level';
   $('#lv-bar').style.width = pc + '%';
   // danh sach cap do: level hien tai va 2 level ke tiep
   $('#lv-list').innerHTML = lvs.filter(x => x.n >= cl).slice(0, 3).map(x => { const open = levelUnlocked(x.n), p = Math.round(levelPct(x.n) * 100);
     return `<a class="lvi ${x.n === cl ? 'cur' : levelComplete(x.n) ? 'full' : ''}" href="#learn" data-level="${x.n}"><span class="n">${pad(x.n)}</span><span><span class="t">${esc(x.name)}</span><span class="s">${open ? p + '% hoàn thành' : 'Chưa mở'}</span></span></a>`; }).join('');
   // loi nhan soan luc 23:30 toi truoc nen noi ro la cua toi qua; chuyen toi co lop da ghi o the muc tieu
-  $('#plan-note').innerHTML = [day.note && `Claude nhận xét tối qua: ${day.note}`, ...(day.ghichu || []).filter(x => !lopHom || !/có lớp/.test(x))].filter(Boolean).map(x => `<p class="loi-nhan">${inline(boUnity(x))}</p>`).join('');
+  const nhan = [day.note, ...(day.ghichu || []).filter(x => !lopHom || !/có lớp/.test(x))].filter(Boolean);
+  $('#plan-note').hidden = !nhan.length;
+  $('#plan-note').innerHTML = (day.note ? '<b class="phe-t">Claude nhận xét tối qua</b>' : '') + nhan.map(x => `<p class="loi-nhan">${inline(boUnity(x))}</p>`).join('');
   const dw = (new Date().getDay() + 6) % 7; $('#week-report-link') && ($('#week-report-link').hidden = !(dw === 6 || dw === 0));
   const sau = day.plan.filter(it => it !== tr.it); // viec dau tien da nam o the lon
   $('#plan-ten').textContent = !sau.length || sau.some(it => !itemDone(it)) ? 'Việc còn lại hôm nay' : 'Đã làm hôm nay';
@@ -1050,7 +1066,7 @@ function renderTest() {
   if (left() <= 0) { submitTest(a); renderTest(); return; }
   const q = a.quiz.map((id, i) => { const e = EX[id]; return `<div class="panel"><h3>Câu ${i + 1}</h3><div class="md">${md(e.question)}</div>${e.code ? codeBlock(e.code, 'csharp') : ''}<div class="opts">${e.options.map((o, j) => `<button class="opt" style="${a.ans[id] === j ? 'border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)' : ''}" data-tq="${id}" data-tj="${j}">${esc(o)}</button>`).join('')}</div></div>`; }).join('');
   const c = a.code.map((id, i) => { const e = EX[id]; return `<div class="panel"><h3>Bài code ${i + 1} · ${stars(e.difficulty)}</h3><div class="md">${md(e.task)}</div>${e.starter ? codeBlock(e.starter, 'csharp') : ''}<div class="expect">${expectHTML(e.expect)}</div><label class="f" for="tc-${i}">Code bạn đã chạy (dán vào để lưu)</label><textarea class="code" style="min-height:160px" id="tc-${i}" data-tcode="${id}">${esc(a.codeText[id] || '')}</textarea><label class="f" for="ts-${i}">Tự chấm (hoặc theo Claude)</label><select class="in" id="ts-${i}" data-tscore="${id}"><option value="">Chưa chấm</option><option value="20" ${a.codeScore[id] == 20 ? 'selected' : ''}>Đúng hoàn toàn (20)</option><option value="10" ${a.codeScore[id] == 10 ? 'selected' : ''}>Đúng một phần (10)</option><option value="0" ${a.codeScore[id] === '0' ? 'selected' : ''}>Sai / chưa làm (0)</option></select><button class="btn small ghost" style="margin-top:8px" data-tclaude="${id}">Gửi Claude chấm</button></div>`; }).join('');
-  v.innerHTML = `<div class="ws-top" style="position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 0"><h1>Kiểm tra tháng ${esc(t.label)}</h1><span class="timer" id="test-left" style="font-size:18px;color:var(--ink)"></span><button class="btn accent" data-test-submit>Nộp bài</button></div><div id="test-confirm"></div><h2 style="font-size:20px;margin:10px 0">Trắc nghiệm</h2>${q}<h2 style="font-size:20px;margin:22px 0 10px">Bài code</h2>${c}`;
+  v.innerHTML = `<div class="ws-top" style="position:sticky;top:0;background:var(--canvas);z-index:5;padding:8px 0"><h1>Kiểm tra tháng ${esc(t.label)}</h1><span class="timer" id="test-left" style="font-size:18px;color:var(--ink)"></span><button class="btn accent" data-test-submit>Nộp bài</button></div><div id="test-confirm"></div><h2 style="font-size:20px;margin:10px 0">Trắc nghiệm</h2>${q}<h2 style="font-size:20px;margin:22px 0 10px">Bài code</h2>${c}`;
   const tick = () => { const l = left(); const el = $('#test-left'); if (!el) { clearInterval(testTimer); return; } el.textContent = `Còn ${Math.floor(l / 6e4)}:${pad(Math.floor(l % 6e4 / 1e3))}`; if (l <= 0) { clearInterval(testTimer); submitTest(a); renderTest(); toast('Hết giờ — đã tự nộp bài'); } };
   tick(); testTimer = setInterval(tick, 1000);
 }
@@ -1404,6 +1420,11 @@ function uTruoc(u, vn, k) { // the "Lam viec nay truoc": tu gio vao lop toi het 
   return { lbl: k ? 'Làm việc này trước' : 'Bắt đầu từ đây', phai: h && u.phase === 'truoc' ? `Tối nay ${esc(L.gio_bat_dau)} có lớp` : '', ten: inline(x.ten),
     sub: `Buổi ${b.buoi}${muc} · ${esc(uTen(b))}${con > 1 ? ` · còn ${con} việc cùng loại` : ''}`, href: `#unity-${b.buoi}-${x.id}`, nut: 'Bắt đầu' };
 }
+function uCanh(b) { // canh game cuoi buoi, lay tu khung :::canh dau tien cua bai hoc (hinh sau khi lam xong)
+  const m = (D.unity[uId(b.buoi)]?.hieu || '').match(/^:::canh .*\n(?:NHAN:.*\n)?([\s\S]*?)^:::/m), svg = m?.[1].split(/^---$/m)[1]?.trim();
+  if (!svg?.startsWith('<svg')) return '';
+  return `<div class="con canhg" aria-hidden="true"><div class="con-h">Cảnh game<span>Buổi ${b.buoi}</span></div>${svg.replace(/(\bid="|url\(#|href="#)/g, '$1hn-')}</div>`; // doi ma id de khong trung voi hinh trong trang bai hoc
+}
 function uHomNay() {
   const v = $('#v-upage'), u = uState(); if (!u) { v.innerHTML = uHead('Hôm nay', 'Không tải được lịch lớp.'); return; }
   const { L, next: nx } = u, phut = nx ? daysBetween(u.v.d, nx.ngay) * 1440 + u.bd - u.v.m : 0;
@@ -1412,11 +1433,11 @@ function uHomNay() {
   const viec = uViec(u), days = uTuan(), nay = uNgay(today()), hoi = L.buoi.filter(b => S.lt[uId(b.buoi)]?.ask?.trim());
   const xongNay = L.buoi.flatMap(b => uItems(D.unity[uId(b.buoi)]).filter(x => S.lt[uId(b.buoi)]?.done?.[x.id] === today()).map(x => ({ b, x })));
   const tong = L.buoi.map(b => uXong(b)), k = tong.reduce((a, x) => a + x.k, 0), all = tong.reduce((a, x) => a + x.all, 0);
-  const vn = viec[0], sau = u.hot ? viec : viec.slice(1), gb = vn?.b || nx || L.buoi[L.buoi.length - 1], gx = uXong(gb), pc = gx.all ? Math.round(gx.k / gx.all * 100) : 0, arc = 219.9, d = new Date();
+  const vn = viec[0], sau = u.hot ? viec : viec.slice(1), gb = vn?.b || nx || L.buoi[L.buoi.length - 1], gx = uXong(gb), pc = gx.all ? Math.round(gx.k / gx.all * 100) : 0, d = new Date();
   const gt = D.game && gTiep(u);
   v.innerHTML = uHead(`Chào ${esc(S.settings.name?.trim() || 'bạn')}`, esc(d.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/^./, c => c.toUpperCase()))) + `<div id="unity-banner"></div><div class="dash hn">
     <div class="dash-main">
-      ${theTruoc(uTruoc(u, vn, k))}
+      ${theTruoc({ ...uTruoc(u, vn, k), man: uCanh(gb) })}
       ${sau.length ? `<div><h2 class="h">Việc nên làm tiếp</h2><div class="list">${sau.map(x => uItem(x)).join('')}</div></div>` : ''}
       ${xongNay.length ? `<div><h2 class="h">Đã xong hôm nay</h2><div class="list">${xongNay.map(x => uItem(x, true)).join('')}</div></div>` : ''}
     </div>
@@ -1438,7 +1459,7 @@ function uHomNay() {
       ${uKpis([[uPhut(nay.sec), 'Học hôm nay'], [`${k}/${all}`, 'Bước và bài đã xong'], [`${u.passed}/${u.tot}`, 'Buổi đã qua'], [hoi.length, 'Buổi còn câu hỏi']])}
       <div class="dash-row">
         <div class="card"><div class="card-h"><h2>Số phút học trong tuần</h2><span class="chip">Tuần này</span></div>${uBieuDo(days)}</div>
-        <div class="card gcard"><h2>Tiến độ buổi ${gb.buoi}</h2><span class="s">${esc(uTen(gb))}</span><svg viewBox="0 0 180 120" role="img" aria-label="Buổi ${gb.buoi} hoàn thành ${pc}%"><path d="M20 105 A70 70 0 0 1 160 105" fill="none" stroke="var(--plane2)" stroke-width="14" stroke-linecap="round"/><path d="M20 105 A70 70 0 0 1 160 105" fill="none" stroke="var(--c-teal)" stroke-width="14" stroke-linecap="round" stroke-opacity="${pc ? 1 : 0}" stroke-dasharray="${(arc * pc / 100).toFixed(1)} ${arc}"/><text x="90" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="var(--ink)">${pc}%</text></svg><b>${gx.all ? `Đã xong ${gx.k}/${gx.all} việc của buổi này` : 'Chưa soạn nội dung buổi này'}</b></div>
+        <div class="card gcard"><h2>Tiến độ buổi ${gb.buoi}</h2><span class="s">${esc(uTen(gb))}</span><div>${oLy(pc, `Buổi ${gb.buoi} hoàn thành ${pc}%`)}</div><b>${gx.all ? `Đã xong ${gx.k}/${gx.all} việc của buổi này` : 'Chưa soạn nội dung buổi này'}</b></div>
       </div>
     </div>
     </div>`;
@@ -1680,6 +1701,7 @@ const curHash = () => (location.hash || (khoa() === 'unity' ? '#u-homnay' : '#to
 // Hai khoa hoc co giao dien va menu rieng: <html data-khoa="cs|unity">. May nho khoa dang mo gan nhat.
 const khoa = () => localStorage.getItem('khoa') === 'unity' ? 'unity' : 'cs';
 function setKhoa(k) { try { localStorage.setItem('khoa', k); } catch (e) { /* bo nho bi chan */ } document.documentElement.dataset.khoa = k; document.title = k === 'unity' ? 'Học Unity' : 'Luyện C#'; }
+let trangCu = null; // trang vua mo: chi chay hieu ung vao trang khi doi sang trang khac, khong chay lai khi dong bo ve lai
 const VIEWS = ['today', 'learn', 'homework', 'zombie', 'stats', 'errlog', 'nhanh', 'unity', 'ulesson', 'upage', 'settings', 'lesson', 'ex', 'test'];
 function route() {
   stopTimer();
@@ -1714,6 +1736,7 @@ function route() {
   if (view === 'ex') openEx(idFromHash(h));
   if (view === 'test') { if (kt) { clearInterval(testTimer); KiemTra.ve(+kt[1]); } else renderTest(); }
   renderMeta();
+  if (h !== trangCu) { trangCu = h; const v = $('#v-' + view); v.classList.add('vao'); setTimeout(() => v.classList.remove('vao'), 1800); }
   window.scrollTo(0, 0);
 }
 /* ---------- Bam gio hoc that ----------
@@ -2216,6 +2239,7 @@ async function boot() {
   GameChu.batDau({ hang, S: () => S, LV: n => LV[n], LS: l => LS[l], $, esc, md, inline, hl, codeBlock, expectHTML, compareOut, toast, copyText, today, ltS, lessonDone, save });
   // trinh duyet moi tinh: cho tien do ve truoc (toi da 4 giay), neu khong se lap ke hoach ngay cho nguoi chua hoc gi roi ghi de len kho
   if (!SY.off && !SY.etag && !SY.code) await Promise.race([syncNow({ pull: true }), new Promise(r => setTimeout(r, 4000))]);
+  applyTheme(); // giao dien sang/toi vua tai ve tu kho chung
   window.addEventListener('hashchange', route);
   route();
   startTimer();
