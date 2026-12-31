@@ -217,6 +217,41 @@
    "vanDe": [],
    "co_lop_unity": true,
    "buoi_unity": 4
+  },
+  "2027-01-01": {
+   "at": "2026-12-31T16:33:27.133Z",
+   "plan": [
+    {
+     "t": "lesson",
+     "id": "t1c",
+     "why": "Học tiếp bài đang dở"
+    },
+    {
+     "t": "review",
+     "id": "1.12",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "review",
+     "id": "1.5",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "review",
+     "id": "1.6",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "drill",
+     "id": "r1a.5.2",
+     "why": "Ôn chéo kiến thức cũ"
+    }
+   ],
+   "ghichu": [],
+   "note": "Hôm qua (31/12) bạn thử chế độ 10 phút, sai cả 3 câu về Console.WriteLine và Console.Write, và lượt ôn bài Bắt lỗi chính tả chưa đạt. Lâu ngày không gõ code nên quên là bình thường. Hôm nay không có lớp Unity: ôn trước 3 bài ngắn về Console.WriteLine, để ý chữ L viết hoa, nháy kép và dấu ; cuối lệnh, rồi mới học tiếp bài Ký tự đặc biệt trong chuỗi.",
+   "vanDe": [],
+   "co_lop_unity": false,
+   "buoi_unity": null
   }
  }
 }
