@@ -252,6 +252,41 @@
    "vanDe": [],
    "co_lop_unity": false,
    "buoi_unity": null
+  },
+  "2027-01-02": {
+   "at": "2027-01-01T16:33:29.864Z",
+   "plan": [
+    {
+     "t": "lesson",
+     "id": "t1c",
+     "why": "Học tiếp bài đang dở"
+    },
+    {
+     "t": "review",
+     "id": "1.12",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "review",
+     "id": "1.5",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "review",
+     "id": "1.6",
+     "why": "Đến hạn ôn tập"
+    },
+    {
+     "t": "drill",
+     "id": "r1a.2.7",
+     "why": "Ôn chéo kiến thức cũ"
+    }
+   ],
+   "ghichu": [],
+   "note": "Hôm qua (1/1) chưa ghi nhận hoạt động C# nào. Lần học gần nhất (31/12), 3 câu hỏi nhanh về Console.WriteLine và Write đều chưa đúng, nên hôm nay đọc lại kỹ chỗ viết hoa, dấu ngoặc và khi nào xuống dòng. Học tiếp bài \"Ký tự đặc biệt trong chuỗi\" đang dở, rồi ôn 3 bài đến hạn và làm 1 bài luyện ngắn.",
+   "vanDe": [],
+   "co_lop_unity": false,
+   "buoi_unity": null
   }
  }
 }
